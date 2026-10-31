@@ -1,0 +1,213 @@
+{
+  "run": "runs/HalfCheetah-v4__sepclip_microscopy_v12_adam_control__1__1791260590",
+  "initial": {
+    "actor": {
+      "first": {
+        "bias": -0.07336769253015518,
+        "activation_rms": 0.6788362860679626,
+        "bias_over_rms": -0.10807862877845764,
+        "removed_energy": 0.032735444605350494,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.27407798171043396,
+        "neuron_mean_positive_fraction": 0.41860464215278625,
+        "gate_up_correlation_mean": -0.10467167943716049,
+        "gate_up_correlation_abs_mean": 0.33315858244895935,
+        "down_sharpness": 4.242686748504639,
+        "down_sharpness_fixed_shift": 4.0375165939331055,
+        "down_sharpness_centered": 4.0360426902771,
+        "top_eigenvector_ones_cosine": 0.2462242990732193,
+        "input_mean": 0.06502002477645874
+      },
+      "second": {
+        "bias": 0.005381328985095024,
+        "activation_rms": 0.5862631797790527,
+        "bias_over_rms": 0.009179032407701015,
+        "removed_energy": 0.021994998678565025,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.19274069368839264,
+        "neuron_mean_positive_fraction": 0.4651162624359131,
+        "gate_up_correlation_mean": -0.004413770977407694,
+        "gate_up_correlation_abs_mean": 0.24829302728176117,
+        "down_sharpness": 3.4361515045166016,
+        "down_sharpness_fixed_shift": 3.426224946975708,
+        "down_sharpness_centered": 3.338002920150757,
+        "top_eigenvector_ones_cosine": 0.1775732934474945,
+        "input_mean": 0.01957780495285988
+      }
+    },
+    "critic": {
+      "first": {
+        "bias": 0.0069417329505085945,
+        "activation_rms": 0.7427623867988586,
+        "bias_over_rms": 0.009345832280814648,
+        "removed_energy": 0.011095975525677204,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.33441364765167236,
+        "neuron_mean_positive_fraction": 0.41860464215278625,
+        "gate_up_correlation_mean": -0.027809353545308113,
+        "gate_up_correlation_abs_mean": 0.34066247940063477,
+        "down_sharpness": 9.30554485321045,
+        "down_sharpness_fixed_shift": 9.316326141357422,
+        "down_sharpness_centered": 9.267799377441406,
+        "top_eigenvector_ones_cosine": 0.06470512598752975,
+        "input_mean": 0.06502002477645874
+      },
+      "second": {
+        "bias": 0.06257322430610657,
+        "activation_rms": 0.593754768371582,
+        "bias_over_rms": 0.10538563877344131,
+        "removed_energy": 0.03955284133553505,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.199082151055336,
+        "neuron_mean_positive_fraction": 0.5813953280448914,
+        "gate_up_correlation_mean": 0.050334058701992035,
+        "gate_up_correlation_abs_mean": 0.267375648021698,
+        "down_sharpness": 4.022677898406982,
+        "down_sharpness_fixed_shift": 3.801387310028076,
+        "down_sharpness_centered": 3.6594185829162598,
+        "top_eigenvector_ones_cosine": 0.3126039505004883,
+        "input_mean": -0.06891095638275146
+      }
+    }
+  },
+  "4013696": {
+    "actor": {
+      "first": {
+        "bias": -0.12998317182064056,
+        "activation_rms": 0.7836045622825623,
+        "bias_over_rms": -0.1658785343170166,
+        "removed_energy": 0.03687838092446327,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.399692177772522,
+        "neuron_mean_positive_fraction": 0.3720930218696594,
+        "gate_up_correlation_mean": -0.12561950087547302,
+        "gate_up_correlation_abs_mean": 0.4292522668838501,
+        "down_sharpness": 7.7322869300842285,
+        "down_sharpness_fixed_shift": 7.014318943023682,
+        "down_sharpness_centered": 7.01247501373291,
+        "top_eigenvector_ones_cosine": 0.3117193579673767,
+        "input_mean": 0.06502002477645874
+      },
+      "second": {
+        "bias": -0.009802795946598053,
+        "activation_rms": 0.8078680634498596,
+        "bias_over_rms": -0.012134154327213764,
+        "removed_energy": 0.018973898142576218,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.28837478160858154,
+        "neuron_mean_positive_fraction": 0.5348837375640869,
+        "gate_up_correlation_mean": -0.01741095632314682,
+        "gate_up_correlation_abs_mean": 0.2965293824672699,
+        "down_sharpness": 8.040000915527344,
+        "down_sharpness_fixed_shift": 8.025092124938965,
+        "down_sharpness_centered": 7.975475311279297,
+        "top_eigenvector_ones_cosine": 0.09303422272205353,
+        "input_mean": -0.015368245542049408
+      }
+    },
+    "critic": {
+      "first": {
+        "bias": 0.019689543172717094,
+        "activation_rms": 0.8427942991256714,
+        "bias_over_rms": 0.023362217471003532,
+        "removed_energy": 0.013774750754237175,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.47806158661842346,
+        "neuron_mean_positive_fraction": 0.5116279125213623,
+        "gate_up_correlation_mean": 0.004322072956711054,
+        "gate_up_correlation_abs_mean": 0.5839305520057678,
+        "down_sharpness": 12.046637535095215,
+        "down_sharpness_fixed_shift": 12.072145462036133,
+        "down_sharpness_centered": 12.043172836303711,
+        "top_eigenvector_ones_cosine": 0.017472852021455765,
+        "input_mean": 0.06502002477645874
+      },
+      "second": {
+        "bias": -0.23248906433582306,
+        "activation_rms": 1.5168951749801636,
+        "bias_over_rms": -0.15326640009880066,
+        "removed_energy": 0.032786041498184204,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 1.198473334312439,
+        "neuron_mean_positive_fraction": 0.39534884691238403,
+        "gate_up_correlation_mean": 0.04458167403936386,
+        "gate_up_correlation_abs_mean": 0.6064321994781494,
+        "down_sharpness": 64.49459838867188,
+        "down_sharpness_fixed_shift": 62.565303802490234,
+        "down_sharpness_centered": 62.55412673950195,
+        "top_eigenvector_ones_cosine": 0.17550812661647797,
+        "input_mean": 0.00531346071511507
+      }
+    }
+  },
+  "7995008": {
+    "actor": {
+      "first": {
+        "bias": -0.10876261442899704,
+        "activation_rms": 0.6959638595581055,
+        "bias_over_rms": -0.15627624094486237,
+        "removed_energy": 0.034023791551589966,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.34687626361846924,
+        "neuron_mean_positive_fraction": 0.44186046719551086,
+        "gate_up_correlation_mean": -0.1193893700838089,
+        "gate_up_correlation_abs_mean": 0.4698432683944702,
+        "down_sharpness": 5.8885884284973145,
+        "down_sharpness_fixed_shift": 5.431228160858154,
+        "down_sharpness_centered": 5.430570602416992,
+        "top_eigenvector_ones_cosine": 0.2884148061275482,
+        "input_mean": 0.0930742621421814
+      },
+      "second": {
+        "bias": 0.03332061693072319,
+        "activation_rms": 0.8172396421432495,
+        "bias_over_rms": 0.040772151201963425,
+        "removed_energy": 0.01264959666877985,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.2804568409919739,
+        "neuron_mean_positive_fraction": 0.5348837375640869,
+        "gate_up_correlation_mean": 0.025161584839224815,
+        "gate_up_correlation_abs_mean": 0.3019622564315796,
+        "down_sharpness": 9.27822494506836,
+        "down_sharpness_fixed_shift": 9.244172096252441,
+        "down_sharpness_centered": 9.229098320007324,
+        "top_eigenvector_ones_cosine": 0.07418037950992584,
+        "input_mean": -0.011018086224794388
+      }
+    },
+    "critic": {
+      "first": {
+        "bias": 0.05184188485145569,
+        "activation_rms": 0.7919523119926453,
+        "bias_over_rms": 0.06546086817979813,
+        "removed_energy": 0.015513834543526173,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 0.4595898687839508,
+        "neuron_mean_positive_fraction": 0.5116279125213623,
+        "gate_up_correlation_mean": 0.03192652389407158,
+        "gate_up_correlation_abs_mean": 0.6043205261230469,
+        "down_sharpness": 10.122930526733398,
+        "down_sharpness_fixed_shift": 10.044780731201172,
+        "down_sharpness_centered": 10.043264389038086,
+        "top_eigenvector_ones_cosine": 0.09108832478523254,
+        "input_mean": 0.0930742621421814
+      },
+      "second": {
+        "bias": -0.2264333814382553,
+        "activation_rms": 1.5163918733596802,
+        "bias_over_rms": -0.14932379126548767,
+        "removed_energy": 0.03033985011279583,
+        "iid_energy_floor": 0.023255813953488372,
+        "neuron_mean_rms": 1.198604702949524,
+        "neuron_mean_positive_fraction": 0.3720930218696594,
+        "gate_up_correlation_mean": 0.013158376328647137,
+        "gate_up_correlation_abs_mean": 0.6045721173286438,
+        "down_sharpness": 67.2192611694336,
+        "down_sharpness_fixed_shift": 65.69312286376953,
+        "down_sharpness_centered": 65.66345977783203,
+        "top_eigenvector_ones_cosine": 0.15409809350967407,
+        "input_mean": 0.02215898223221302
+      }
+    }
+  }
+}
