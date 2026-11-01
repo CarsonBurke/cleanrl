@@ -418,6 +418,62 @@ static void beta_rescale(float *restrict action, float *restrict native,
     }
 }
 
+/* scale * unit-sphere direction per row; dst may equal src. */
+void cleanrl_unit_scale(float *dst, const float *src, float scale, int rows, int cols)
+{
+    justnorm(dst, src, rows, cols);
+    for (size_t i = 0; i < (size_t)rows * (size_t)cols; ++i) dst[i] *= scale;
+}
+
+/* One recurrent trace unit step for rows of [re (units); im (units)]:
+ * z = lambda * (live * z) + gamma * input, then state = scale * z / |z|.
+ * FP32 with no reassociation; matches the device recurrence to the mirrors'
+ * usual ~1e-6 order, not bitwise. */
+void cleanrl_rtu_advance(float *restrict z, float *restrict state, const float *restrict input,
+                         const float *restrict live, const float *restrict a,
+                         const float *restrict b, const float *restrict gamma,
+                         float scale, int rows, int units)
+{
+    for (int r = 0; r < rows; ++r) {
+        float *re = z + (size_t)r * 2 * (size_t)units;
+        float *im = re + units;
+        const float *in_re = input + (size_t)r * 2 * (size_t)units;
+        const float *in_im = in_re + units;
+        const float keep = live[r];
+        for (int k = 0; k < units; ++k) {
+            const float old_re = keep * re[k], old_im = keep * im[k];
+            re[k] = a[k] * old_re - b[k] * old_im + gamma[k] * in_re[k];
+            im[k] = a[k] * old_im + b[k] * old_re + gamma[k] * in_im[k];
+        }
+    }
+    cleanrl_unit_scale(state, z, scale, rows, 2 * units);
+}
+
+/* One recurrent trace unit step in a trunk's input rows [obs (width); re (units); im (units)]:
+ * copy the observation and advance the raw, unnormalized z in place, so a first-stage graph
+ * reads one permanent buffer. Same recurrence and numerics as cleanrl_rtu_advance. */
+void cleanrl_rtu_fuse(float *restrict fused, const float *restrict obs, const float *restrict input,
+                      const float *restrict live, const float *restrict a,
+                      const float *restrict b, const float *restrict gamma,
+                      int width, int rows, int units)
+{
+    const size_t stride = (size_t)width + 2 * (size_t)units;
+    for (int r = 0; r < rows; ++r) {
+        float *row = fused + (size_t)r * stride;
+        for (int c = 0; c < width; ++c) row[c] = obs[(size_t)r * (size_t)width + c];
+        float *re = row + width;
+        float *im = re + units;
+        const float *in_re = input + (size_t)r * 2 * (size_t)units;
+        const float *in_im = in_re + units;
+        const float keep = live[r];
+        for (int k = 0; k < units; ++k) {
+            const float old_re = keep * re[k], old_im = keep * im[k];
+            re[k] = a[k] * old_re - b[k] * old_im + gamma[k] * in_re[k];
+            im[k] = a[k] * old_im + b[k] * old_re + gamma[k] * in_im[k];
+        }
+    }
+}
+
 void cleanrl_host_forward(const cleanrl_host_graph *graph, const float *x, float *out)
 {
     float **bufs = graph->bufs;

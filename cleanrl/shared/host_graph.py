@@ -172,6 +172,12 @@ def _kernel_library():
     lib = ctypes.CDLL(str(output))
     lib.cleanrl_host_forward.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
     lib.cleanrl_host_forward.restype = None
+    lib.cleanrl_unit_scale.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_float, ctypes.c_int, ctypes.c_int]
+    lib.cleanrl_unit_scale.restype = None
+    lib.cleanrl_rtu_advance.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_float, ctypes.c_int, ctypes.c_int]
+    lib.cleanrl_rtu_advance.restype = None
+    lib.cleanrl_rtu_fuse.argtypes = [ctypes.c_void_p] * 7 + [ctypes.c_int] * 3
+    lib.cleanrl_rtu_fuse.restype = None
     _LIBRARY = lib
     return lib
 
