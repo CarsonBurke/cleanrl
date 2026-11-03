@@ -121,9 +121,9 @@ A reset observation still reads 0 in the slot, because no step has happened. The
 |---|---|---|---|---|---|---|
 | v8 `off`, masked + differences | 16771 (bit-identical to v2 15854) | **Control, reused, not rerun** | 3932 | 5809 | 6624 | 6979 |
 | Sepclip control, unmasked | 15835 | Upper reference only | 4626 | 6773 | 8309 | 8923 |
-| v10 + forward velocity, both heads | see below | Oracle value | | | | |
-| v10 + forward velocity, actor only | see below | Control-feedback route | | | | |
-| v10 + forward velocity, critic only | see below | Credit route: baseline changes, policy input does not | | | | |
+| v10 + forward velocity, both heads | 17130 | Oracle value | | | | |
+| v10 + forward velocity, actor only | 17131 | Control-feedback route | | | | |
+| v10 + forward velocity, critic only | 17132 | Credit route: baseline changes, policy input does not | | | | |
 
 Job 16771 matches on env, 16 envs, 8M steps, seed 1, lr 0.0024, `--no-norm-adv --no-clip-vloss --clip-coef-upper 0.2`, compile mode, env threads and thread environment. Only `--forward-velocity` and the probes it turns on differ, and the trainer file is v10 rather than v8. A short bitwise test pins v10's control path to v8's, with compile off, 2 envs and no warmup. v10 has not been run to 8M without the oracle, so full-length equality is inferred from that test and the gated diff, not measured. The control has no probes, so decodes exist only on oracle-driven policies.
 
