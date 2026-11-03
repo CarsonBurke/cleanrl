@@ -121,9 +121,9 @@ A reset observation still reads 0 in the slot, because no step has happened. The
 |---|---|---|---|---|---|---|
 | v8 `off`, masked + differences | 16771 (bit-identical to v2 15854) | **Control, reused, not rerun** | 3932 | 5809 | 6624 | 6979 |
 | Sepclip control, unmasked | 15835 | Upper reference only | 4626 | 6773 | 8309 | 8923 |
-| v10 + forward velocity, both heads | 17130 | Oracle value | | | | |
-| v10 + forward velocity, actor only | 17131 | Control-feedback route | | | | |
-| v10 + forward velocity, critic only | 17132 | Credit route: baseline changes, policy input does not | | | | |
+| v10 + forward velocity, both heads | 17130 | Oracle value | 4016 | 4631 | 5042 | 5108 |
+| v10 + forward velocity, actor only | 17131 | Control-feedback route | 3221 | 5040 | 6184 | 6696 |
+| v10 + forward velocity, critic only | 17132 | Credit route: baseline changes, policy input does not | 3756 | 4604 | 5040 | 5195 |
 
 Job 16771 matches on env, 16 envs, 8M steps, seed 1, lr 0.0024, `--no-norm-adv --no-clip-vloss --clip-coef-upper 0.2`, compile mode, env threads and thread environment. Only `--forward-velocity` and the probes it turns on differ, and the trainer file is v10 rather than v8. A short bitwise test pins v10's control path to v8's, with compile off, 2 envs and no warmup. v10 has not been run to 8M without the oracle, so full-length equality is inferred from that test and the gated diff, not measured. The control has no probes, so decodes exist only on oracle-driven policies.
 
@@ -163,3 +163,14 @@ The forward probe has swung widely before (.45 to -1.29 within five probes in v3
 | Unresolved or loss | Any | No support for this channel as memory's target. Study RTRL where memory pays. |
 
 No outcome here measures memory or RTRL directly.
+
+### Result
+
+All three arms reached 7,995,008 steps, one seed each.
+
+- **Primary:** both heads scored 5108 last-20 against the control's 6979, under the 5780 line, so this is a resolved loss from adding the input. The run does not identify why. The last-320 score of 5193 against 7015 agrees.
+- **Routes:** the split arms are read only after a resolved gain, so no route is named.
+- **Decode:** the positive control passes at .869. `history_32` is .561 and `two_frames` .458, a difference of .103 under the required .2, so history does not count as helping.
+- **Next step, from the table:** no support for this channel as memory's target. Study RTRL where memory pays.
+
+Outside the declared rule, as a hypothesis only: the actor arm (6696, last-320 6719) stays within the noise floor of the control, while both arms that give the critic the slot sit near 5100-5200 with explained variance of .95 and .85 over the last 20 iterations, above the control's .647. That pattern would fit the critic's input hurting the policy, but it is one seed, and v10 without the oracle has still not been run to 8M, so the loss is not separated from the trainer file.
