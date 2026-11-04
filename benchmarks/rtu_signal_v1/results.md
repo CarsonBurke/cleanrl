@@ -174,3 +174,46 @@ All three arms reached 7,995,008 steps, one seed each.
 - **Next step, from the table:** no support for this channel as memory's target. Study RTRL where memory pays.
 
 Outside the declared rule, as a hypothesis only: the actor arm (6696, last-320 6719) stays within the noise floor of the control, while both arms that give the critic the slot sit near 5100-5200 with explained variance of .95 and .85 over the last 20 iterations, above the control's .647. That pattern would fit the critic's input hurting the policy, but it is one seed, and v10 without the oracle has still not been run to 8M, so the loss is not separated from the trainer file.
+
+## Seed follow-up to v10, reading fixed 2026-11-03 before any job ran
+
+This adds to the one-seed result above, which stays recorded as read. **v10 with forward velocity stays an oracle diagnostic: nothing here measures memory or says anything about RTRL credit, whichever way it comes out.**
+
+### Runs
+
+Same flags as jobs 17130-17132, same trainer at commit 6dfa9ead, no code change. No existing run matches exactly: the only no-oracle masked runs are v2 and v8 at seed 1, and neither is this trainer.
+
+| Arm | Seed 1 | Seeds 2, 3 |
+|---|---|---|
+| No oracle (`--forward-velocity` dropped) | new | new |
+| Both heads | 17130 | new |
+| Actor only | 17131 | new |
+| Critic only | 17132 | new |
+
+The score is the mean of the last 20 episodes, as before, with the last 320 as the secondary check.
+
+### A: is the 8M no-oracle path the v8 control?
+
+The seed 1 no-oracle run passes if `charts/episodic_return` and the logged `losses/policy_loss`, `losses/value_loss`, `grad/actor_preclip_norm` and `grad/critic_preclip_norm` are exactly equal to run `rtu_rtrl_v8_maskd_off` (job 16771) at every logged step. Scoring 6979 with other values underneath is a fail. On a fail, the comparison of the v10 arms to 16771 is suspect and is withdrawn, and only v10's own no-oracle arm serves as control. All of B uses that arm either way.
+
+### B: does "critic input hurts" replicate?
+
+The four arms are a 2x2: the actor sees the slot or not, and the critic sees it or not. The spread is measured, not assumed:
+
+- **s_p,** the pooled seed SD: the square root of the mean of the four arms' sample variances over seeds 1-3, with 8 degrees of freedom. This assumes the arms share a variance, so each arm's own SD and range are reported too. The no-oracle arm's SD is the first masked seed spread.
+- **Critic effect:** E_c = (mean(both) + mean(critic) - mean(no oracle) - mean(actor)) / 2. It is computed over all three seeds and for each seed alone. E_a is the same with actor and critic swapped.
+- **Effect threshold:** 2.306 * s_p / sqrt(3) = 1.33 s_p, the 95% two-sided t bound for a main effect over 6 runs per side.
+- **Single-pair threshold:** 2.306 * s_p * sqrt(2/3) = 1.88 s_p, for one arm's mean against another's.
+
+The critic-input pattern came from seed 1, so seed 1 cannot confirm it alone. **Replicated** requires all of:
+
+1. E_c is negative and at least 1.33 s_p in size, on last-20.
+2. Each of seeds 2 and 3 has a negative E_c on its own.
+3. Both heads and critic-only are each below the no-oracle arm by at least 1.88 s_p.
+4. Last-320 gives conditions 1 and 3 the same way, using s_p computed from last-320 scores.
+
+**Not replicated** means E_c is positive overall, or seed 2 or 3 has a positive E_c. Anything else is **unresolved**, and the report gives the smallest effect these seeds could detect, 1.33 s_p, so a null is not read as no effect. The actor-only arm's gap to the no-oracle arm is read with the 1.88 s_p threshold, and a gap under it is unresolved, not "harmless".
+
+Also reported, not part of the verdict: the E_a effect, the interaction, explained variance over the last 20 iterations per arm, and the position decode per seed by the earlier rule. A replicated effect would show that this input to the critic lowers the score in this trainer. It would not establish why. The earlier 1200-point floor stays as the reading for the one-seed verdict; these thresholds apply only to this section.
+
+Three seeds are few, and the three pairs and one main effect are not corrected for multiple comparisons. Conditions 1-4 must hold together to limit that, and any verdict here is still a small-sample one.
