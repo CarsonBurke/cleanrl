@@ -159,10 +159,9 @@ import time
 import traceback
 from pathlib import Path
 
-import numpy as np
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+# Before NumPy: _runs limits its BLAS thread pool.
 from _runs import (  # noqa: E402
     RETURN_TAG,
     RunScalars,
@@ -173,6 +172,8 @@ from _runs import (  # noqa: E402
     parse_steps,
     run_timestamp,
 )
+
+import numpy as np  # noqa: E402
 
 VALUE_LOSS_TAG = "losses/value_loss"
 DECISION_LOG = "runs/.autocull.jsonl"
@@ -265,14 +266,11 @@ def norm_slope(steps: np.ndarray, ema: np.ndarray, window: int) -> float | None:
 class CurveCache:
     """Parsed curves shared across sweeps, refreshed incrementally.
 
-    Parsing a 50M-step run's tfevents costs ~2.3 s (measured: 188k events, 50k
-    return samples); a sweep re-parsing every live run, the reference, and in
-    auto-reference mode up to --ref-scan candidates from scratch made a tick
-    scale with the campaign's history instead of with what changed since the
-    last tick. Each dir keeps one RunScalars restricted to the two tags autocull
-    reads, plus the EMA per half-life; a later visit reloads only appended
-    events and extends the EMA from where it stopped (measured: 2.1 s -> 44 ms
-    for a 50M run). Finished runs cost a stat.
+    Rebuilding every series on each sweep would make a tick scale with the campaign's
+    history instead of with what changed since the last tick. Each dir keeps one
+    RunScalars restricted to the two tags autocull reads, plus the EMA per half-life;
+    a later visit parses only appended events (see `_runs.load_scalars`, which also
+    rereads that run's cache entry) and extends the EMA from where it stopped.
 
     `prune()` at the start of each sweep drops the dirs the previous sweep did
     not visit, so the cache tracks the live set plus the reference scan window

@@ -24,8 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
-
+# Before NumPy: _runs limits its BLAS thread pool.
 from _runs import (
     RETURN_TAG,
     RunScalars,
@@ -34,6 +33,8 @@ from _runs import (
     last_active,
     parse_step,
 )
+
+import numpy as np
 
 SPS_TAG = "charts/SPS"
 

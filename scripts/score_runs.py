@@ -53,9 +53,8 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
-import numpy as np
-
 # Shared helpers (run-dir globbing, scalar loading, step parsing, window-mean).
+# Before NumPy: _runs limits its BLAS thread pool.
 from _runs import (
     RETURN_TAG,
     RunScalars,
@@ -65,6 +64,8 @@ from _runs import (
     parse_run_name,
     parse_steps,
 )
+
+import numpy as np
 
 TAG = RETURN_TAG
 
