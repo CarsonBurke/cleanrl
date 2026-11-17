@@ -85,6 +85,10 @@ def _native_library():
     lib.cleanrl_pool_step.restype = None
     lib.cleanrl_pool_destroy.argtypes = [ctypes.c_void_p]
     lib.cleanrl_pool_destroy.restype = None
+    lib.cleanrl_pool_submit.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.cleanrl_pool_submit.restype = None
+    lib.cleanrl_pool_wait.argtypes = [ctypes.c_void_p]
+    lib.cleanrl_pool_wait.restype = None
     return lib
 
 
@@ -287,6 +291,8 @@ class NativeMujocoVectorEnv(gym.vector.SyncVectorEnv):
         self._columns = dict.fromkeys(keys)
         self._column_masks = tuple((key, "_" + key) for key in keys)
         self._pool = None
+        self._runner_busy = False
+        self._submitted = None
         self._episode_returns = np.zeros(self.num_envs, dtype=np.float32)
         self._episode_lengths = np.zeros(self.num_envs, dtype=np.int32)
         self._episode_starts = np.zeros(self.num_envs, dtype=np.float32)
@@ -351,8 +357,18 @@ class NativeMujocoVectorEnv(gym.vector.SyncVectorEnv):
         # Workers must be joined before the sub-environments release their
         # mjData. Tolerates the constructor's early failure paths, which call
         # close() before the pool exists, and repeated close() calls.
+        submitted = getattr(self, "_submitted", None)
+        if submitted is not None and submitted._pool:
+            # Another pool is stepping this env's mjData: let it finish before release.
+            self._native.cleanrl_pool_wait(submitted._pool)
+            submitted._runner_busy = False
+            self._submitted = None
         pool = getattr(self, "_pool", None)
         if pool:
+            if getattr(self, "_runner_busy", False):
+                # A submitted batch is still stepping someone's mjData: finish it first.
+                self._native.cleanrl_pool_wait(pool)
+                self._runner_busy = False
             self._pool = None
             self._native.cleanrl_pool_destroy(pool)
         super().close_extras(**kwargs)
@@ -389,9 +405,49 @@ class NativeMujocoVectorEnv(gym.vector.SyncVectorEnv):
     def step_wait(self):
         if not self._ready:
             raise gym.error.ResetNeeded("Call reset before stepping the environment")
-        actions = self._actions
-        np.copyto(self._controls, actions)
+        if self._runner_busy:
+            raise RuntimeError("this env's worker pool has a submitted batch in flight")
+        np.copyto(self._controls, self._actions)
         self._native.cleanrl_pool_step(self._pool)
+        return self._finish_step()
+
+    def step_submit(self, actions, runner=None):
+        """Start physics for ``actions`` on ``runner``'s workers and return at once.
+
+        ``runner`` (default: this env) is a NativeMujocoVectorEnv whose worker
+        pool steps this env's batch; several envs may share one runner, one
+        batch at a time. The actions are copied (clipped) before returning, so
+        the caller may overwrite its buffer. Pair every submit with
+        :meth:`step_collect` before the next submit to the same runner.
+        """
+        runner = self if runner is None else runner
+        if not self._ready:
+            raise gym.error.ResetNeeded("Call reset before stepping the environment")
+        if not isinstance(runner, NativeMujocoVectorEnv) or not runner._pool:
+            raise ValueError("runner must be an open NativeMujocoVectorEnv")
+        if runner._runner_busy:
+            raise RuntimeError("runner already has a submitted batch in flight")
+        if self._submitted is not None:
+            raise RuntimeError("this env already has a submitted step; collect it first")
+        self.step_async(actions)
+        np.copyto(self._controls, self._actions)
+        runner._runner_busy = True
+        self._submitted = runner
+        self._native.cleanrl_pool_submit(runner._pool, self._pool)
+
+    def step_collect(self):
+        """Finish a :meth:`step_submit` (helping with any unclaimed envs); returns ``step``'s tuple."""
+        runner = self._submitted
+        if runner is None:
+            raise RuntimeError("step_collect without a submitted step")
+        self._native.cleanrl_pool_wait(runner._pool)
+        runner._runner_busy = False
+        self._submitted = None
+        return self._finish_step()
+
+    def _finish_step(self):
+        """Task equations and Gymnasium bookkeeping after the physics of one step."""
+        actions = self._actions
         x = self._positions[:, 0]
         velocity = (x - self._before) / self._dt
         forward = self._forward_weight * velocity

@@ -190,10 +190,103 @@ void NAME(const cleanrl_norm_state *restrict state,                            \
     }                                                                          \
 }
 
+/* Pooled (vector-level) statistics: one Chan batch-moment merge per call over
+   all num_envs rows, mirrored into every row. Sums run sequentially over
+   rows, matching the reference's cumsum, so the result stays bit-identical
+   to the PooledObsNorm / PooledRewardNorm reference. */
+#define CLEANRL_POOLED_OBS_KERNEL(NAME, OUT_T)                                 \
+void NAME(const cleanrl_norm_state *restrict state,                            \
+          const double *restrict obs, OUT_T *restrict out) {                   \
+    const long num_envs = state->num_envs;                                     \
+    const long dim = state->dim;                                               \
+    const double epsilon = state->epsilon;                                     \
+    const double low = state->low;                                             \
+    const double high = state->high;                                           \
+    double *restrict means = state->means;                                     \
+    double *restrict variances = state->variances;                             \
+    double *restrict counts = state->counts;                                   \
+    const double k = (double)num_envs;                                         \
+    const double count = counts[0];                                            \
+    const double total = count + k;                                            \
+    const double mean_weight = k / total;                                      \
+    const double cross_weight = count * k / total;                             \
+    for (long j = 0; j < dim; ++j) {                                           \
+        double sum = obs[j];                                                   \
+        for (long i = 1; i < num_envs; ++i) sum = sum + obs[i * dim + j];      \
+        const double batch_mean = sum / k;                                     \
+        double first = obs[j] - batch_mean;                                    \
+        double m2 = first * first;                                             \
+        for (long i = 1; i < num_envs; ++i) {                                  \
+            const double centered = obs[i * dim + j] - batch_mean;             \
+            m2 = m2 + centered * centered;                                     \
+        }                                                                      \
+        const double mean = means[j];                                          \
+        const double delta = batch_mean - mean;                                \
+        const double updated_mean = mean + delta * mean_weight;                \
+        const double updated_variance =                                        \
+            (variances[j] * count + m2 + delta * delta * cross_weight) / total;\
+        const double scale = __builtin_sqrt(updated_variance + epsilon);       \
+        for (long i = 0; i < num_envs; ++i) {                                  \
+            double value = (obs[i * dim + j] - updated_mean) / scale;          \
+            CLEANRL_CLIP(value, low, high);                                    \
+            out[i * dim + j] = (OUT_T)value;                                   \
+            means[i * dim + j] = updated_mean;                                 \
+            variances[i * dim + j] = updated_variance;                         \
+        }                                                                      \
+    }                                                                          \
+    for (long i = 0; i < num_envs; ++i) counts[i] = total;                     \
+}
+
+#define CLEANRL_POOLED_REWARD_KERNEL(NAME, OUT_T)                              \
+void NAME(const cleanrl_norm_state *restrict state,                            \
+          const double *restrict rewards, const double *restrict terminated,   \
+          OUT_T *restrict out) {                                               \
+    const long num_envs = state->num_envs;                                     \
+    const double epsilon = state->epsilon;                                     \
+    const double low = state->low;                                             \
+    const double high = state->high;                                           \
+    const double gamma = state->gamma;                                         \
+    double *restrict means = state->means;                                     \
+    double *restrict variances = state->variances;                             \
+    double *restrict counts = state->counts;                                   \
+    double *restrict returns = state->returns;                                 \
+    const double k = (double)num_envs;                                         \
+    double sum = 0.0;                                                          \
+    for (long i = 0; i < num_envs; ++i) {                                      \
+        returns[i] = returns[i] * gamma * (1.0 - terminated[i]) + rewards[i];  \
+        sum = i ? sum + returns[i] : returns[i];                               \
+    }                                                                          \
+    const double batch_mean = sum / k;                                         \
+    double m2 = 0.0;                                                           \
+    for (long i = 0; i < num_envs; ++i) {                                      \
+        const double centered = returns[i] - batch_mean;                       \
+        m2 = i ? m2 + centered * centered : centered * centered;               \
+    }                                                                          \
+    const double count = counts[0];                                            \
+    const double total = count + k;                                            \
+    const double delta = batch_mean - means[0];                                \
+    const double updated_mean = means[0] + delta * (k / total);                \
+    const double updated_variance =                                            \
+        (variances[0] * count + m2 + delta * delta * (count * k / total)) / total;\
+    const double scale = __builtin_sqrt(updated_variance + epsilon);           \
+    for (long i = 0; i < num_envs; ++i) {                                      \
+        means[i] = updated_mean;                                               \
+        variances[i] = updated_variance;                                       \
+        counts[i] = total;                                                     \
+        double value = rewards[i] / scale;                                     \
+        CLEANRL_CLIP(value, low, high);                                        \
+        out[i] = (OUT_T)value;                                                 \
+    }                                                                          \
+}
+
 CLEANRL_OBS_KERNEL(cleanrl_vector_obs_normalize_f32, float)
 CLEANRL_OBS_KERNEL(cleanrl_vector_obs_normalize_f64, double)
 CLEANRL_REWARD_KERNEL(cleanrl_vector_reward_normalize_f32, float)
 CLEANRL_REWARD_KERNEL(cleanrl_vector_reward_normalize_f64, double)
+CLEANRL_POOLED_OBS_KERNEL(cleanrl_pooled_obs_normalize_f32, float)
+CLEANRL_POOLED_OBS_KERNEL(cleanrl_pooled_obs_normalize_f64, double)
+CLEANRL_POOLED_REWARD_KERNEL(cleanrl_pooled_reward_normalize_f32, float)
+CLEANRL_POOLED_REWARD_KERNEL(cleanrl_pooled_reward_normalize_f64, double)
 """
 
 # -ffp-contract=off is load-bearing: without it GCC fuses `a * b + c` into an
@@ -209,6 +302,10 @@ _KERNEL_NAMES = (
     "cleanrl_vector_obs_normalize_f64",
     "cleanrl_vector_reward_normalize_f32",
     "cleanrl_vector_reward_normalize_f64",
+    "cleanrl_pooled_obs_normalize_f32",
+    "cleanrl_pooled_obs_normalize_f64",
+    "cleanrl_pooled_reward_normalize_f32",
+    "cleanrl_pooled_reward_normalize_f64",
 )
 
 _native = None
@@ -399,6 +496,17 @@ class VectorObsNorm(_NativeNormalizer):
         shape = self.means.shape
         self._setup_native(num_envs, shape, int(np.prod(obs_shape, dtype=np.int64)), (shape,))
 
+    def reset(self, rows=None):
+        """Return the selected rows (default: all) to fresh statistics, in place.
+
+        A reset row behaves exactly like a row of a newly built normalizer, as
+        a freshly wrapped env would. ``rows`` is a slice or an int array.
+        """
+        rows = slice(None) if rows is None else rows
+        self.means[rows] = 0.0
+        self.variances[rows] = 1.0
+        self.counts[rows] = _RMS_COUNT_INIT
+
     def normalize(self, obs, rows=None, out_dtype=np.float32):
         """Update the selected rows' moments and return clipped normalization.
 
@@ -517,6 +625,14 @@ class VectorRewardNorm(_NativeNormalizer):
         shape = self.returns.shape
         self._setup_native(num_envs, shape, 1, (shape, shape), returns=self.returns)
 
+    def reset(self, rows=None):
+        """Return the selected rows (default: all) to fresh statistics and a zero return, in place."""
+        rows = slice(None) if rows is None else rows
+        self.returns[rows] = 0.0
+        self.means[rows] = 0.0
+        self.variances[rows] = 1.0
+        self.counts[rows] = _RMS_COUNT_INIT
+
     def normalize(self, rewards, terminations, out_dtype=np.float32):
         """Update discounted returns and return clipped normalized rewards."""
         native = self._native.get(out_dtype)
@@ -552,3 +668,104 @@ class VectorRewardNorm(_NativeNormalizer):
         if self.clip is not None:
             out = ufunc_clip(out, -self.clip, self.clip)
         return out.astype(out_dtype, copy=False)
+
+
+class PooledObsNorm(VectorObsNorm):
+    """One observation mean/variance shared by every env (vector-level normalization).
+
+    ``VectorObsNorm`` keeps an independent running estimate per env. Those
+    estimates are per-env state that survives episode resets, and they are
+    cumulative and never forget. Once one env's estimates drift, the policy
+    and critic see that env's states in a shifted frame. The policy then
+    behaves differently there, which feeds the drift. In q_sale v16
+    (HalfCheetah) one of 16 envs locked into a failing gait this way for the
+    whole run (benchmarks/q_sale_v16_failure). Pooled statistics remove the
+    loop: the normalized observation depends only on the physical state, never
+    on which env produced it.
+
+    The update is the batch-moment (Chan) merge of gymnasium's
+    ``RunningMeanStd`` (count init 1e-4), i.e. ``NormalizeObservation`` applied
+    to the vector env as a whole, as in SB3's ``VecNormalize``. ``means`` /
+    ``variances`` / ``counts`` keep their per-env shape, with every row holding
+    the shared statistics, so code that indexes them by env id (checkpoints,
+    canonical critic coordinates) is unchanged. ``rows`` only selects how many
+    observations arrive. Pooling has no identity to use it for. Whole-batch
+    calls run a bit-identical native kernel; row subsets use the reference.
+    """
+
+    _kernel_prefix = "cleanrl_pooled_obs_normalize"
+
+    def _normalize_numpy(self, obs, rows, out_dtype):
+        """Reference implementation; the native kernel mirrors it operation for operation."""
+        obs = np.asarray(obs, dtype=np.float64)
+        batch = obs.reshape((-1,) + self.means.shape[1:])
+        k = batch.shape[0]
+        mean, variance, count = self.means[0], self.variances[0], self.counts[0]
+        # cumsum is strictly sequential, the order the kernel uses; add.reduce's
+        # pairwise order is a NumPy internal and differs in the last ulp.
+        batch_mean = np.cumsum(batch, 0)[-1] / k
+        centered = batch - batch_mean
+        batch_m2 = np.cumsum(centered * centered, 0)[-1]
+        delta = batch_mean - mean
+        total = count + k
+        new_mean = mean + delta * (k / total)
+        new_variance = (variance * count + batch_m2 + delta * delta * (count * k / total)) / total
+        self.means[...] = new_mean
+        self.variances[...] = new_variance
+        self.counts[...] = total
+        out = (obs - new_mean) / np.sqrt(new_variance + self.epsilon)
+        if self.clip is not None:
+            out = ufunc_clip(out, -self.clip, self.clip)
+        return out.astype(out_dtype, copy=False)
+
+    def reset(self, rows=None):
+        """Reset the shared statistics. Resetting a subset of envs is meaningless for a pool."""
+        _require_whole_pool(rows, len(self.counts))
+        super().reset()
+
+
+class PooledRewardNorm(VectorRewardNorm):
+    """``VectorRewardNorm`` with one return variance shared by every env.
+
+    Each env still tracks its own discounted return (terminated-only reset),
+    but the scale dividing rewards is one estimate over all envs' returns, as
+    in SB3's ``VecNormalize``. A per-env scale amplifies the rewards of a slow
+    or failing env, because its returns vary little. Without advantage
+    normalization that env's advantages then outweigh the others', so the
+    per-env scale is per-env state that feeds back on behavior too. ``means`` /
+    ``variances`` / ``counts`` keep their per-env shape with identical rows.
+    """
+
+    _kernel_prefix = "cleanrl_pooled_reward_normalize"
+
+    def _normalize_numpy(self, rewards, terminations, out_dtype):
+        """Reference implementation; the native kernel mirrors it operation for operation."""
+        raw = np.asarray(rewards, dtype=np.float64)
+        terminated = np.asarray(terminations, dtype=np.float64)
+        self.returns[...] = self.returns * self.gamma * (1.0 - terminated) + raw
+        k = self.returns.shape[0]
+        batch_mean = np.cumsum(self.returns)[-1] / k  # sequential, as in the kernel
+        centered = self.returns - batch_mean
+        batch_m2 = np.cumsum(centered * centered)[-1]
+        count = self.counts[0]
+        total = count + k
+        delta = batch_mean - self.means[0]
+        new_mean = self.means[0] + delta * (k / total)
+        new_variance = (self.variances[0] * count + batch_m2 + delta * delta * (count * k / total)) / total
+        self.means[...] = new_mean
+        self.variances[...] = new_variance
+        self.counts[...] = total
+        out = raw / np.sqrt(new_variance + self.epsilon)
+        if self.clip is not None:
+            out = ufunc_clip(out, -self.clip, self.clip)
+        return out.astype(out_dtype, copy=False)
+
+    def reset(self, rows=None):
+        """Reset the shared scale and every env's return. Subsets are meaningless for a pool."""
+        _require_whole_pool(rows, len(self.counts))
+        super().reset()
+
+
+def _require_whole_pool(rows, num_envs):
+    if rows is not None and not np.array_equal(np.arange(num_envs)[rows], np.arange(num_envs)):
+        raise ValueError("pooled statistics have no per-env rows to reset; reset all or none")

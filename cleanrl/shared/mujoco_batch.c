@@ -60,6 +60,10 @@ typedef struct {
 
 typedef struct {
   batch_t batch;
+  /* The batch the current generation steps: this pool's own, or another
+   * pool's (cleanrl_pool_submit), so one worker team can serve several
+   * vector envs. Written before the generation is published (release). */
+  const batch_t *current;
   int threads;          /* total workers, including the submitting thread */
   int helpers;          /* threads - 1 */
   int spin;             /* pause iterations before parking */
@@ -106,7 +110,7 @@ static void step_env(const batch_t *batch, int index) {
 /* Claim environments until the batch is exhausted. Every worker of a
  * generation runs this, including late wakers (which simply find nothing). */
 static void drain(pool_t *pool) {
-  const batch_t *batch = &pool->batch;
+  const batch_t *batch = pool->current;
   const int count = batch->count;
   for (;;) {
     int index = atomic_fetch_add_explicit(&pool->cursor, 1, memory_order_relaxed);
@@ -201,6 +205,7 @@ void cleanrl_pool_step(void *handle) {
     }
     return;
   }
+  pool->current = &pool->batch;
   atomic_store_explicit(&pool->cursor, 0, memory_order_relaxed);
   atomic_store_explicit(&pool->active, pool->threads, memory_order_relaxed);
   pthread_mutex_lock(&pool->lock);
@@ -212,6 +217,40 @@ void cleanrl_pool_step(void *handle) {
    * to wait for and no lock is taken at all. */
   if (atomic_fetch_sub_explicit(&pool->active, 1, memory_order_release) != 1) {
     await_completion(pool);
+  }
+}
+
+/* Asynchronous stepping, for rollouts that compute one env group's actions
+ * while another group's physics runs (cleanrl/shared/pipelined_rollout.py).
+ *
+ * cleanrl_pool_submit publishes `owner`'s batch (actions already in its
+ * controls buffer) to `runner`'s helpers and returns at once; the caller is
+ * free to do other work. cleanrl_pool_wait then makes the caller a worker
+ * again -- it claims whatever envs are still unclaimed -- and returns once
+ * every helper has checked out, so a runner without helpers simply steps the
+ * whole batch inside the wait. A runner serves one batch at a time: every
+ * submit must be followed by its wait before the next submit (to any owner),
+ * and cleanrl_pool_step must not run on a runner with a batch in flight.
+ * Env results are independent of which thread steps them. */
+void cleanrl_pool_submit(void *runner_handle, void *owner_handle) {
+  pool_t *runner = (pool_t *)runner_handle;
+  runner->current = &((pool_t *)owner_handle)->batch;
+  atomic_store_explicit(&runner->cursor, 0, memory_order_relaxed);
+  if (runner->helpers == 0) {
+    return;
+  }
+  atomic_store_explicit(&runner->active, runner->helpers, memory_order_relaxed);
+  pthread_mutex_lock(&runner->lock);
+  atomic_fetch_add_explicit(&runner->generation, 1, memory_order_release);
+  pthread_cond_broadcast(&runner->ready);
+  pthread_mutex_unlock(&runner->lock);
+}
+
+void cleanrl_pool_wait(void *runner_handle) {
+  pool_t *runner = (pool_t *)runner_handle;
+  drain(runner);
+  if (runner->helpers > 0) {
+    await_completion(runner);
   }
 }
 
@@ -268,6 +307,7 @@ void *cleanrl_pool_create(int count, const mjModel **models, mjData **data,
   pool->batch.clip_velocity = clip_velocity;
   pool->batch.count = count;
   pool->batch.frame_skip = frame_skip;
+  pool->current = &pool->batch;
   pool->threads = threads > count ? count : threads;
   pool->helpers = pool->threads - 1;
   pool->spin = spin < 0 ? 0 : spin;

@@ -213,3 +213,125 @@ def test_halfcheetah_parity_and_report_speedup(capsys):
             f"\n[vector_norm] legacy wrappers: {t_legacy:.3f}s, "
             f"vectorized: {t_vec:.3f}s, speedup: {t_legacy / t_vec:.2f}x"
         )
+
+
+def test_reset_rows_match_a_fresh_normalizer_and_leave_others_alone():
+    rng = np.random.default_rng(5)
+    n, rows = 6, np.array([1, 4])
+    obs_norm, rew_norm = VectorObsNorm(n, OBS_SHAPE), VectorRewardNorm(n, gamma=GAMMA)
+    for _ in range(50):
+        obs_norm.normalize(rng.normal(size=(n,) + OBS_SHAPE).astype(np.float32))
+        rew_norm.normalize(rng.normal(size=n), np.zeros(n, dtype=bool))
+    kept = [s.copy() for s in (obs_norm.means, obs_norm.variances, rew_norm.returns, rew_norm.variances)]
+    obs_norm.reset(rows)
+    rew_norm.reset(rows)
+    others = np.setdiff1d(np.arange(n), rows)
+    for before, after in zip(kept, (obs_norm.means, obs_norm.variances, rew_norm.returns, rew_norm.variances)):
+        np.testing.assert_array_equal(before[others], after[others])
+    # The native kernel holds the arrays' addresses: reset rows must now evolve exactly as fresh ones.
+    fresh_obs, fresh_rew = VectorObsNorm(len(rows), OBS_SHAPE), VectorRewardNorm(len(rows), gamma=GAMMA)
+    for _ in range(20):
+        obs = rng.normal(size=(n,) + OBS_SHAPE).astype(np.float32)
+        raw, terms = rng.normal(size=n), rng.random(n) < 0.1
+        np.testing.assert_array_equal(obs_norm.normalize(obs)[rows], fresh_obs.normalize(obs[rows]))
+        np.testing.assert_array_equal(rew_norm.normalize(raw, terms)[rows], fresh_rew.normalize(raw[rows], terms[rows]))
+    obs_norm.reset()
+    np.testing.assert_array_equal(obs_norm.counts, VectorObsNorm(n, OBS_SHAPE).counts)
+
+
+def test_pooled_obs_matches_gym_batch_running_mean_std_and_boundary_order():
+    from cleanrl.shared.vector_norm import PooledObsNorm
+
+    rng = np.random.default_rng(3)
+    n, dim = 6, 7
+    pooled = PooledObsNorm(n, (dim,))
+    rms = gym.wrappers.normalize.RunningMeanStd(shape=(dim,))
+    for step in range(40):
+        batch = rng.normal(loc=3.0, scale=2.0, size=(n, dim))
+        if step % 7 == 3:  # autoreset boundary: final rows first, then the reset rows
+            terms = np.zeros(n, dtype=bool); terms[[1, 4]] = True
+            finals = np.empty(n, dtype=object); finals[[1, 4]] = list(rng.normal(size=(2, dim)))
+            infos = {"final_observation": finals, "_final_observation": terms.copy()}
+            next_obs, trans_obs = pooled.normalize_step(batch, terms, np.zeros(n, dtype=bool), infos)
+            transition = batch.copy(); transition[[1, 4]] = np.stack(finals[[1, 4]])
+            rms.update(transition)
+            np.testing.assert_allclose(trans_obs, np.clip((transition - rms.mean) / np.sqrt(rms.var + 1e-8), -10, 10), atol=1e-6)
+            rms.update(batch[[1, 4]])
+            out = next_obs[[1, 4]]; batch = batch[[1, 4]]
+        else:
+            out = pooled.normalize(batch, out_dtype=np.float64)
+            rms.update(batch)
+        np.testing.assert_allclose(out, np.clip((batch - rms.mean) / np.sqrt(rms.var + 1e-8), -10, 10), rtol=0, atol=1e-6)
+        np.testing.assert_allclose(pooled.means, np.broadcast_to(rms.mean, (n, dim)), rtol=0, atol=1e-12)
+        np.testing.assert_allclose(pooled.variances, np.broadcast_to(rms.var, (n, dim)), rtol=0, atol=1e-12)
+        assert np.all(pooled.counts == pytest.approx(rms.count))
+
+
+def test_pooled_obs_is_env_permutation_equivariant_and_resets_whole():
+    from cleanrl.shared.vector_norm import PooledObsNorm
+
+    rng = np.random.default_rng(4)
+    n = 5
+    a, b = PooledObsNorm(n, OBS_SHAPE), PooledObsNorm(n, OBS_SHAPE)
+    perm = rng.permutation(n)
+    for _ in range(30):
+        batch = rng.normal(size=(n,) + OBS_SHAPE)
+        np.testing.assert_allclose(a.normalize(batch)[perm], b.normalize(batch[perm]), rtol=0, atol=1e-6)
+    with pytest.raises(ValueError):
+        a.reset(np.array([0, 2]))
+    a.reset()
+    np.testing.assert_array_equal(a.counts, PooledObsNorm(n, OBS_SHAPE).counts)
+
+
+def _twin_trace(make, step, steps, rng):
+    """Drive a native-backed normalizer and a reference-only twin through one trace."""
+    native, reference = make(), make()
+    for t in range(steps):
+        args = step(t, rng)
+        for dtype in (np.float32, np.float64):
+            if dtype is np.float64 and t % 2:
+                continue
+            a = native.normalize(*args, out_dtype=dtype)
+            b = reference._normalize_numpy(*(args + ((None,) if isinstance(native, VectorObsNorm) else ())), dtype)
+            np.testing.assert_array_equal(a, b)
+    return native, reference
+
+
+def test_pooled_native_kernels_are_bit_identical_to_reference():
+    from cleanrl.shared.vector_norm import PooledObsNorm, PooledRewardNorm
+
+    rng = np.random.default_rng(11)
+    n = 16
+    obs_native, obs_ref = _twin_trace(
+        lambda: PooledObsNorm(n, OBS_SHAPE),
+        lambda t, r: (r.normal(loc=r.normal(size=OBS_SHAPE) * 4, scale=3.0, size=(n,) + OBS_SHAPE).astype(np.float32),),
+        300, rng)
+    rew_native, rew_ref = _twin_trace(
+        lambda: PooledRewardNorm(n, gamma=GAMMA),
+        lambda t, r: (r.normal(loc=2.0, size=n), r.random(n) < 0.02),
+        300, rng)
+    for a, b in ((obs_native, obs_ref), (rew_native, rew_ref)):
+        np.testing.assert_array_equal(a.means, b.means)
+        np.testing.assert_array_equal(a.variances, b.variances)
+        np.testing.assert_array_equal(a.counts, b.counts)
+    np.testing.assert_array_equal(rew_native.returns, rew_ref.returns)
+
+
+def test_pooled_reward_matches_shared_running_return_variance():
+    from cleanrl.shared.vector_norm import PooledRewardNorm
+
+    rng = np.random.default_rng(12)
+    n = 6
+    pooled = PooledRewardNorm(n, gamma=GAMMA)
+    rms = gym.wrappers.normalize.RunningMeanStd(shape=())
+    returns = np.zeros(n)
+    for _ in range(200):
+        rewards, terms = rng.normal(size=n), rng.random(n) < 0.05
+        out = pooled.normalize(rewards, terms, out_dtype=np.float64)
+        returns = returns * GAMMA * (1 - terms) + rewards
+        rms.update(returns)
+        np.testing.assert_allclose(out, np.clip(rewards / np.sqrt(rms.var + 1e-8), -10, 10), rtol=0, atol=1e-10)
+        np.testing.assert_allclose(pooled.returns, returns, rtol=0, atol=1e-12)
+        assert np.all(pooled.variances == pooled.variances[0])
+    with pytest.raises(ValueError):
+        pooled.reset(np.array([1]))

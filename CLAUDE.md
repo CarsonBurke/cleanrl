@@ -19,6 +19,11 @@ Many ideas in these files are implemented poorly and are regressions on standard
 
 ## How to Work
 
+Do ablations in the main repo, no worktrees needed. Keep each variant in its own
+versioned files, coordinate shared-file edits with other agents, and preserve
+their changes. Run experiments from the main repo so their logs appear in the
+shared `runs/` directory watched by TensorWatch.
+
 Sufficiently novel approaches get their own folder. Follow CleanRL convention:
 
 ```

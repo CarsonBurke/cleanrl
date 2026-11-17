@@ -130,15 +130,19 @@ static inline float sigmoid_fast(float x)
  * neither arm can produce a non-finite intermediate for finite x. */
 static inline float tanh_fast(float x)
 {
-    const float z = x * x;
+    const float near = fabsf(x) < 0.625f ? 1.0f : 0.0f;
+    /* The polynomial overflows to inf for |x| > ~3e3, and 0 * inf would turn
+     * the blend into NaN; evaluating it at 0 off its range changes nothing
+     * else (the blend then returns `big` exactly, as before). */
+    const float xp = fabsf(x) < 0.625f ? x : 0.0f;
+    const float z = xp * xp;
     float poly = fmaf(-5.70498872745e-3f, z, 2.06390887954e-2f);
     poly = fmaf(poly, z, -5.37397155531e-2f);
     poly = fmaf(poly, z, 1.33314422036e-1f);
     poly = fmaf(poly, z, -3.33332819422e-1f);
-    poly = fmaf(poly * z, x, x);
+    poly = fmaf(poly * z, xp, xp);
     const float e = exp_nonpos(-2.0f * fabsf(x));
     const float big = copysignf((1.0f - e) / (1.0f + e), x);
-    const float near = fabsf(x) < 0.625f ? 1.0f : 0.0f;
     return fmaf(near, poly - big, big);
 }
 
@@ -627,4 +631,175 @@ void cleanrl_host_forward(const cleanrl_host_graph *graph, const float *x, float
             return;
         }
     }
+}
+
+/* Population SiTU-GLU actor: every row (env) owns its own weight set.
+ *
+ * The sepclip two-stage actor of meta_writer (cleanrl/shared/host_population_actor.py
+ * documents the network and packs the weights). One row's weights are ~57 KB, so
+ * a 64-env population is ~3.6 MB: larger than L2, and each step streams it once.
+ * The forward is therefore organized around one pass over each row's block,
+ * in storage order, with the row's activations (<= 2 * 48 + 64 floats) in L1:
+ *
+ *   block = [W1: in x 2hp | D1: hidden x width | W2: width x 2hp |
+ *            D2: hidden x width | HD: width x lp | gain: lp | bias: lp]
+ *
+ * W1/W2 hold the gate and up columns side by side ([gate | up], each padded
+ * with zero columns to hp = ceil16(hidden)), so a stage is one broadcast-FMA
+ * sweep over 2hp contiguous accumulators. Padded columns compute
+ * situ_glu(0, 0) = 0 and are never read by the down projection. HD is padded
+ * to lp = ceil16(logits) columns. Every section is a multiple of 16 floats, so
+ * a 64-byte aligned buffer keeps every row block 64-byte aligned.
+ *
+ * Numerics follow the rest of this file: FP32 fmaf accumulation (with up to
+ * four interleaved partial sums on the vector path, see pop_vsweep); norms via justnorm
+ * (clamp 1e-12, true division); SiTU-GLU via the shared polynomials.
+ * Pure function of its arguments: rows may be split across concurrent calls. */
+static inline int ceil16(int n) { return (n + 15) & ~15; }
+
+long cleanrl_population_stride(int in, int hidden, int width, int logits)
+{
+    const long hp = ceil16(hidden), lp = ceil16(logits);
+    return 2 * hp * ((long)in + width) + 2L * hidden * width + (long)width * lp + 2 * lp;
+}
+
+#define CLEANRL_POP_MAX_HP 128
+#define CLEANRL_POP_MAX_WIDTH 256
+#define CLEANRL_POP_MAX_LP 64
+
+/* acc(cols) = x(in) @ w(in, cols): the portable path, for any shape and ISA. */
+static void pop_sweep(float *restrict acc, const float *restrict x, const float *restrict w,
+                      int in, int cols)
+{
+    for (int t = 0; t < cols; ++t) acc[t] = 0.0f;
+    for (int i = 0; i < in; ++i) {
+        const float xi = x[i];
+        const float *restrict wi = w + (size_t)i * (size_t)cols;
+        for (int t = 0; t < cols; ++t) acc[t] = fmaf(xi, wi[t], acc[t]);
+    }
+}
+
+/* The same product with register-resident accumulators, for constant `cols`.
+ * Written with intrinsics because the plain loop's accumulators live in the
+ * output array, which escapes into situ_glu/justnorm: GCC then keeps them in
+ * memory and every FMA becomes load-FMA-store through store forwarding (3x
+ * slower, measured). `split` interleaves the reduction over that many
+ * independent accumulator sets, summed at the end, so narrow outputs (the
+ * 16-column head is a single vector) are not bound by FMA latency. Summation
+ * order therefore differs from pop_sweep's, within FP32 rounding. */
+#if defined(__AVX512F__)
+#include <immintrin.h>
+#define POP_LANES 16
+typedef __m512 pop_vec;
+#define POP_ZERO() _mm512_setzero_ps()
+#define POP_SET1(v) _mm512_set1_ps(v)
+#define POP_LOAD(p) _mm512_loadu_ps(p)
+#define POP_FMA(a, b, c) _mm512_fmadd_ps(a, b, c)
+#define POP_ADD(a, b) _mm512_add_ps(a, b)
+#define POP_STORE(p, v) _mm512_storeu_ps(p, v)
+#elif defined(__AVX2__) && defined(__FMA__)
+#include <immintrin.h>
+#define POP_LANES 8
+typedef __m256 pop_vec;
+#define POP_ZERO() _mm256_setzero_ps()
+#define POP_SET1(v) _mm256_set1_ps(v)
+#define POP_LOAD(p) _mm256_loadu_ps(p)
+#define POP_FMA(a, b, c) _mm256_fmadd_ps(a, b, c)
+#define POP_ADD(a, b) _mm256_add_ps(a, b)
+#define POP_STORE(p, v) _mm256_storeu_ps(p, v)
+#endif
+
+#ifdef POP_LANES
+#define POP_MAX_VECS 12
+static inline __attribute__((always_inline)) void pop_vsweep(
+    float *restrict out, const float *restrict x, const float *restrict w, int in, const int cols)
+{
+    const int nv = cols / POP_LANES;
+    const int split = nv >= 6 ? 1 : nv >= 3 ? 2 : 4;
+    pop_vec acc[4][POP_MAX_VECS];
+    for (int s = 0; s < split; ++s)
+        for (int v = 0; v < nv; ++v) acc[s][v] = POP_ZERO();
+    int i = 0;
+    for (; i + split <= in; i += split)
+        for (int s = 0; s < split; ++s) {
+            const pop_vec xi = POP_SET1(x[i + s]);
+            const float *restrict wi = w + (size_t)(i + s) * (size_t)cols;
+            for (int v = 0; v < nv; ++v) acc[s][v] = POP_FMA(xi, POP_LOAD(wi + v * POP_LANES), acc[s][v]);
+        }
+    for (; i < in; ++i) {
+        const pop_vec xi = POP_SET1(x[i]);
+        const float *restrict wi = w + (size_t)i * (size_t)cols;
+        for (int v = 0; v < nv; ++v) acc[0][v] = POP_FMA(xi, POP_LOAD(wi + v * POP_LANES), acc[0][v]);
+    }
+    for (int v = 0; v < nv; ++v) {
+        pop_vec sum = acc[0][v];
+        for (int s = 1; s < split; ++s) sum = POP_ADD(sum, acc[s][v]);
+        POP_STORE(out + v * POP_LANES, sum);
+    }
+}
+#define POP_SWEEP(out, x, w, in, cols, fixed) \
+    do { if (fixed) pop_vsweep(out, x, w, in, cols); else pop_sweep(out, x, w, in, cols); } while (0)
+#else
+#define POP_SWEEP(out, x, w, in, cols, fixed) pop_sweep(out, x, w, in, cols)
+#endif
+
+static inline __attribute__((always_inline)) void pop_rows(
+    const float *restrict packed, const float *restrict obs, float *restrict out, int in, int hidden,
+    int hp, int width, int lp, int logits, size_t stride, int first, int count, const int fixed)
+{
+    float gu[2 * CLEANRL_POP_MAX_HP] __attribute__((aligned(64)));
+    float s[CLEANRL_POP_MAX_HP] __attribute__((aligned(64)));
+    float o[CLEANRL_POP_MAX_WIDTH] __attribute__((aligned(64)));
+    float h[CLEANRL_POP_MAX_WIDTH] __attribute__((aligned(64)));
+    float x[CLEANRL_POP_MAX_WIDTH] __attribute__((aligned(64)));
+    float y[CLEANRL_POP_MAX_LP] __attribute__((aligned(64)));
+    for (int r = 0; r < count; ++r) {
+        const float *restrict w1 = packed + (size_t)(first + r) * stride;
+        const float *restrict d1 = w1 + (size_t)in * 2 * hp;
+        const float *restrict w2 = d1 + (size_t)hidden * width;
+        const float *restrict d2 = w2 + (size_t)width * 2 * hp;
+        const float *restrict hd = d2 + (size_t)hidden * width;
+        const float *restrict gain = hd + (size_t)width * lp;
+        const float *restrict bias = gain + lp;
+        const float *restrict ob = obs + (size_t)r * (size_t)in;
+
+        /* h = normalize(situ(x W_g, x W_u) D1). SiTU runs over the zero-padded
+         * width hp (situ(0, 0) = 0, never read) so it has no scalar tail. */
+        POP_SWEEP(gu, ob, w1, in, 2 * hp, fixed);
+        situ_glu(s, gu, gu + hp, hp);
+        POP_SWEEP(o, s, d1, hidden, width, fixed);
+        justnorm(h, o, 1, width);
+        /* b = normalize(situ(8h W_g, 8h W_u) D2) */
+        for (int c = 0; c < width; ++c) x[c] = 8.0f * h[c];
+        POP_SWEEP(gu, x, w2, width, 2 * hp, fixed);
+        situ_glu(s, gu, gu + hp, hp);
+        POP_SWEEP(o, s, d2, hidden, width, fixed);
+        justnorm(o, o, 1, width);
+        /* x3 = 8 normalize(h + b) */
+        for (int c = 0; c < width; ++c) o[c] = h[c] + o[c];
+        justnorm(x, o, 1, width);
+        for (int c = 0; c < width; ++c) x[c] = 8.0f * x[c];
+        /* y = gain * (x3 HD + bias) */
+        POP_SWEEP(y, x, hd, width, lp, fixed);
+        float *restrict dst = out + (size_t)r * (size_t)logits;
+        for (int t = 0; t < logits; ++t) dst[t] = gain[t] * (y[t] + bias[t]);
+    }
+}
+
+int cleanrl_population_forward(const float *restrict packed, const float *restrict obs,
+                               float *restrict out, int in, int hidden, int width,
+                               int logits, int first, int count)
+{
+    const int hp = ceil16(hidden), lp = ceil16(logits);
+    if (hp > CLEANRL_POP_MAX_HP || width > CLEANRL_POP_MAX_WIDTH || lp > CLEANRL_POP_MAX_LP
+        || width % 16 || in <= 0 || hidden <= 0 || logits <= 0 || first < 0 || count < 0)
+        return -1;
+    const size_t stride = (size_t)cleanrl_population_stride(in, hidden, width, logits);
+    /* meta_writer's shape (hidden 43, width 64, <= 16 logits) gets constant sweep
+     * widths and the vector sweeps; every other shape takes the portable path. */
+    if (hp == 48 && width == 64 && lp == 16)
+        pop_rows(packed, obs, out, in, hidden, 48, 64, 16, logits, stride, first, count, 1);
+    else
+        pop_rows(packed, obs, out, in, hidden, hp, width, lp, logits, stride, first, count, 0);
+    return 0;
 }
