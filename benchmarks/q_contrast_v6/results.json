@@ -1,0 +1,1767 @@
+{
+  "updated_at_utc": "2026-11-14T03:03:53.083888+00:00",
+  "scope": "Fast on-policy polynomial-Q experiments; queue state and TensorBoard metrics recorded separately.",
+  "requested_steps": 8000000,
+  "seed": 1,
+  "env_id": "HalfCheetah-v4",
+  "matched_window_steps": 50000,
+  "limitations": [
+    "Episode confidence intervals are not multi-seed confidence intervals.",
+    "8M requested may collect7,995,008 due rollout granularity; unreached exact8M checkpoints are not extrapolated.",
+    "Uncertainty is conditional on fixed features and TD targets; it does not certify neural misspecification.",
+    "V2 pureQ actor step units were confounded; v6 controls correct units.",
+    "V2CV almost entirely suppressed Q coefficients at completion; policy return does not establish improved critic learning."
+  ],
+  "v5_training_job_ids": [],
+  "jobs": [
+    {
+      "id": 20180,
+      "name": "q_contrast_v1_ppo_ref",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 6,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_sepclip_covreg_v1.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v1_ppo_ref",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--cov-method",
+        "none"
+      ],
+      "createdAt": 1794622546071,
+      "finishedAt": 1794622664944,
+      "attempts": [
+        {
+          "id": 16119,
+          "state": "succeeded",
+          "exitCode": 0,
+          "termSignal": null,
+          "createdAt": 1794622546078,
+          "finishedAt": 1794622664944
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_contrast_v1_ppo_ref__1__1794622548",
+          "max_return_step": 7995008,
+          "latest": {
+            "losses/entropy": -4.653302192687988,
+            "losses/exact_kl": null,
+            "losses/post_update_kl": null,
+            "uncertainty/supported_fraction": null,
+            "uncertainty/curvature_supported_fraction": null,
+            "q/mean_evidence_cosine": null,
+            "q/concentration_evidence_cosine": null,
+            "charts/SPS": 71031.0,
+            "charts/interval_SPS": 75586.9296875,
+            "timing/env_s": 0.1405251920223236,
+            "timing/rollout_s": 0.04745049774646759,
+            "timing/targets_s": null,
+            "timing/uncertainty_s": null,
+            "timing/update_s": 0.012506784871220589
+          },
+          "final20_return": {
+            "mean": 7698.315991210938,
+            "n": 20,
+            "episode_ci95": 72.26133166918481
+          },
+          "matched": {
+            "1000000": {
+              "reached": true,
+              "return_window": [
+                3307.751102258663,
+                30.847534424637978,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  -0.6407149533430735,
+                  0.07932111925215618,
+                  6
+                ],
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": [
+                  36603.0,
+                  495.89394446796786,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  82666.11328125,
+                  2301.10099857114,
+                  6
+                ],
+                "timing/env_s": [
+                  0.1305714671810468,
+                  0.0031690608114034193,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.043804569790760674,
+                  0.0017628765896568481,
+                  6
+                ],
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": [
+                  0.010142255884905657,
+                  0.0005641933591672175,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "reached": true,
+              "return_window": [
+                4891.652989151454,
+                89.49359050028319,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  -2.2850908041000366,
+                  0.04547640970777718,
+                  6
+                ],
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": [
+                  50228.5,
+                  243.4473333871894,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  82642.41796875,
+                  2930.0688274324493,
+                  6
+                ],
+                "timing/env_s": [
+                  0.1273005170126756,
+                  0.003747209897453067,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04590725339949131,
+                  0.0019220123301218585,
+                  6
+                ],
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": [
+                  0.010547162654499212,
+                  0.0010345576677438823,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "reached": true,
+              "return_window": [
+                6465.696994894802,
+                26.67441455866144,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  -4.05415924390157,
+                  0.01883128013648587,
+                  6
+                ],
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": [
+                  62250.166666666664,
+                  65.66325033414388,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  73058.15169270833,
+                  3968.3150423506313,
+                  6
+                ],
+                "timing/env_s": [
+                  0.14401287833849588,
+                  0.008460150017743938,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.051540312046806015,
+                  0.002724751521995409,
+                  6
+                ],
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": [
+                  0.012538954460372528,
+                  0.0021190627961488193,
+                  6
+                ]
+              }
+            },
+            "8000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 20191,
+      "name": "q_contrast_v2_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_analytic_kl_v2.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v2_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "0",
+        "--critic-data",
+        "fresh",
+        "--save-model"
+      ],
+      "createdAt": 1794622896856,
+      "finishedAt": 1794623168851,
+      "attempts": [
+        {
+          "id": 16128,
+          "state": "cancelled",
+          "exitCode": null,
+          "termSignal": 15,
+          "createdAt": 1794623026499,
+          "finishedAt": 1794623168851
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_contrast_v2_fresh_q__1__1794623028",
+          "max_return_step": 6717008,
+          "latest": {
+            "losses/entropy": 0.843959391117096,
+            "losses/exact_kl": 0.00016070721903815866,
+            "losses/post_update_kl": null,
+            "uncertainty/supported_fraction": 1.0,
+            "uncertainty/curvature_supported_fraction": 1.0,
+            "q/mean_evidence_cosine": 0.010489878244698048,
+            "q/concentration_evidence_cosine": 0.006533661391586065,
+            "charts/SPS": 48576.6171875,
+            "charts/interval_SPS": 46107.96875,
+            "timing/env_s": 0.21849249303340912,
+            "timing/rollout_s": 0.06558892875909805,
+            "timing/targets_s": 0.005452608224004507,
+            "timing/uncertainty_s": 0.011971999891102314,
+            "timing/update_s": 0.024998655542731285
+          },
+          "final20_return": {
+            "mean": 466.6067260742187,
+            "n": 20,
+            "episode_ci95": 49.19974470194007
+          },
+          "matched": {
+            "1000000": {
+              "reached": true,
+              "return_window": [
+                -59.18121576545262,
+                9.05833983251929,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  2.912141799926758,
+                  0.011831189105730772,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.00023267179737255597,
+                  1.606269220639857e-05,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.02944441915800174,
+                  0.003999897377893593,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.004309455514885485,
+                  0.0018122238938499855,
+                  6
+                ],
+                "charts/SPS": [
+                  21180.019856770832,
+                  332.86510750987526,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  60081.210286458336,
+                  1140.0843882844051,
+                  6
+                ],
+                "timing/env_s": [
+                  0.16967623929182687,
+                  0.0035703263457491463,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04898276676734289,
+                  0.001549098444247787,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.004148320062085986,
+                  0.000417559005659249,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011496325333913168,
+                  0.00015623923732792196,
+                  6
+                ],
+                "timing/update_s": [
+                  0.017835925643642742,
+                  0.0015962207829020624,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "reached": true,
+              "return_window": [
+                5.11171945073817,
+                6.0545311385732745,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  2.6490527391433716,
+                  0.005310386169490084,
+                  6
+                ],
+                "losses/exact_kl": [
+                  7.899774815693188e-05,
+                  1.5335244023498587e-05,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.021255534142255783,
+                  0.003415576517324871,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.015223972499370575,
+                  0.003480776058460428,
+                  6
+                ],
+                "charts/SPS": [
+                  31596.182291666668,
+                  188.58251768990363,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  61855.673828125,
+                  757.8878740331228,
+                  6
+                ],
+                "timing/env_s": [
+                  0.16979544113079706,
+                  0.0011750958473645704,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04536135494709015,
+                  0.000909466859512877,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003773605373377601,
+                  0.0001774009681398933,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011559290656199058,
+                  0.00035402817774536996,
+                  6
+                ],
+                "timing/update_s": [
+                  0.01579316270848115,
+                  0.0012489247834202523,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "reached": true,
+              "return_window": [
+                -40.44119351807207,
+                11.252972278127057,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  2.273693641026815,
+                  0.030542136785263952,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.00010753989772638306,
+                  4.141031434656758e-06,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.03317099033544461,
+                  0.0014408844067096355,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.014468340979268154,
+                  0.002017916885884176,
+                  6
+                ],
+                "charts/SPS": [
+                  42166.784505208336,
+                  82.0802197352057,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  62454.233723958336,
+                  3180.983475232303,
+                  6
+                ],
+                "timing/env_s": [
+                  0.16631180296341577,
+                  0.00937171865290022,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04592367882529894,
+                  0.0030592892776116014,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003961456047060589,
+                  0.00030145570939091657,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.01149049075320363,
+                  0.0001399885237408804,
+                  6
+                ],
+                "timing/update_s": [
+                  0.01645672010878722,
+                  0.0006053265180926555,
+                  6
+                ]
+              }
+            },
+            "8000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 20192,
+      "name": "q_contrast_v2_fresh_uncertain",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_analytic_kl_v2.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v2_fresh_uncertain",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "1",
+        "--critic-data",
+        "fresh",
+        "--save-model"
+      ],
+      "createdAt": 1794622896901,
+      "finishedAt": 1794623282543,
+      "attempts": [
+        {
+          "id": 16130,
+          "state": "cancelled",
+          "exitCode": null,
+          "termSignal": 15,
+          "createdAt": 1794623227006,
+          "finishedAt": 1794623282543
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_contrast_v2_fresh_uncertain__1__1794623229",
+          "max_return_step": 2454000,
+          "latest": {
+            "losses/entropy": 3.0892767906188965,
+            "losses/exact_kl": 3.869823558488861e-05,
+            "losses/post_update_kl": null,
+            "uncertainty/supported_fraction": 0.1021050363779068,
+            "uncertainty/curvature_supported_fraction": 0.1714375913143158,
+            "q/mean_evidence_cosine": 0.03833601996302605,
+            "q/concentration_evidence_cosine": 0.027349036186933517,
+            "charts/SPS": 48707.4765625,
+            "charts/interval_SPS": 62501.4765625,
+            "timing/env_s": 0.16553448140621185,
+            "timing/rollout_s": 0.04634083807468414,
+            "timing/targets_s": 0.0037668158765882254,
+            "timing/uncertainty_s": 0.011267168447375298,
+            "timing/update_s": 0.016171807423233986
+          },
+          "final20_return": {
+            "mean": -16.725060796737672,
+            "n": 20,
+            "episode_ci95": 26.544682037625506
+          },
+          "matched": {
+            "1000000": {
+              "reached": true,
+              "return_window": [
+                -178.59710073943185,
+                14.113898536594224,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  3.186284859975179,
+                  0.005846115079019054,
+                  6
+                ],
+                "losses/exact_kl": [
+                  5.874799838541852e-05,
+                  4.5188637584844555e-06,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  0.24306459973255792,
+                  0.005049292464362838,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  0.3540073086818059,
+                  0.007758319466997772,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.022478346712887287,
+                  0.004136289275711519,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.004930220738363762,
+                  0.0014421195903247506,
+                  6
+                ],
+                "charts/SPS": [
+                  37760.022786458336,
+                  388.135653450807,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  65061.001302083336,
+                  1650.742267420836,
+                  6
+                ],
+                "timing/env_s": [
+                  0.1545043090979258,
+                  0.0027757611671132966,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.046998294070363045,
+                  0.00185797443456207,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.0038381120345244804,
+                  0.0003101587286065927,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011353754593680302,
+                  0.00028896715567552873,
+                  6
+                ],
+                "timing/update_s": [
+                  0.016960373613983393,
+                  0.002524142397808881,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "reached": true,
+              "return_window": [
+                -26.21116782975669,
+                8.062783942335875,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  3.1102047761281333,
+                  0.0024190033199147933,
+                  6
+                ],
+                "losses/exact_kl": [
+                  9.852862179589768e-05,
+                  4.006396023419668e-05,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  0.1266927868127823,
+                  0.013012278148264165,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  0.18963793168465296,
+                  0.021156835577347863,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.03541090960303942,
+                  0.0021636736037474766,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.014430974144488573,
+                  0.002906558329793034,
+                  6
+                ],
+                "charts/SPS": [
+                  46300.694661458336,
+                  159.83248532299504,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  65624.56770833333,
+                  1940.3021745381848,
+                  6
+                ],
+                "timing/env_s": [
+                  0.1602221503853798,
+                  0.004227533393467799,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04342815590401491,
+                  0.0018174041688404604,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003767941379919648,
+                  0.00017666582387415746,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011271461378782988,
+                  0.00012979440314879538,
+                  6
+                ],
+                "timing/update_s": [
+                  0.014051738816003004,
+                  0.0007050153855859867,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            },
+            "8000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 20193,
+      "name": "q_contrast_v2_fresh_cv",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_analytic_kl_v2.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v2_fresh_cv",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "cv",
+        "--confidence",
+        "1",
+        "--critic-data",
+        "fresh",
+        "--save-model"
+      ],
+      "createdAt": 1794622896950,
+      "finishedAt": 1794623427031,
+      "attempts": [
+        {
+          "id": 16131,
+          "state": "succeeded",
+          "exitCode": 0,
+          "termSignal": null,
+          "createdAt": 1794623282546,
+          "finishedAt": 1794623427031
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_contrast_v2_fresh_cv__1__1794623284",
+          "max_return_step": 7995008,
+          "latest": {
+            "losses/entropy": -0.2420261800289154,
+            "losses/exact_kl": 8.81921914697159e-06,
+            "losses/post_update_kl": null,
+            "uncertainty/supported_fraction": 0.001109935576096177,
+            "uncertainty/curvature_supported_fraction": 0.000762939453125,
+            "q/mean_evidence_cosine": 0.011779356747865677,
+            "q/concentration_evidence_cosine": -0.01707015000283718,
+            "charts/SPS": 57478.03125,
+            "charts/interval_SPS": 75921.9375,
+            "timing/env_s": 0.12740713357925415,
+            "timing/rollout_s": 0.042118046432733536,
+            "timing/targets_s": 0.003892927896231413,
+            "timing/uncertainty_s": 0.011190623976290226,
+            "timing/update_s": 0.014138463884592056
+          },
+          "final20_return": {
+            "mean": 3225.5198608398437,
+            "n": 20,
+            "episode_ci95": 212.70861029437114
+          },
+          "matched": {
+            "1000000": {
+              "reached": true,
+              "return_window": [
+                149.91311625295347,
+                31.396213917943687,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  2.8979342381159463,
+                  0.06292737897493302,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.0053456611931324005,
+                  0.000465699938508921,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  0.2645873998602231,
+                  0.01603581247114897,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  0.4174397836128871,
+                  0.02717113974777778,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.0034899172102692924,
+                  0.00238634236264546,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.0020802233290548124,
+                  0.003014079658344706,
+                  6
+                ],
+                "charts/SPS": [
+                  24527.305338541668,
+                  372.6984649120341,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  64712.666015625,
+                  1359.3870436697446,
+                  6
+                ],
+                "timing/env_s": [
+                  0.15789474050203958,
+                  0.0034219765999241756,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04646354975799719,
+                  0.0012991236886131278,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.004256853329328199,
+                  0.0003934393432555067,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.01133301854133606,
+                  0.00011669736326626341,
+                  6
+                ],
+                "timing/update_s": [
+                  0.015369445240745941,
+                  0.0007810169312469837,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "reached": true,
+              "return_window": [
+                1114.300322277711,
+                54.957821066271315,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  0.8768464823563894,
+                  0.09240909583487263,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.003119261081640919,
+                  5.7266262061010476e-05,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  0.0633277427405119,
+                  0.010096106181132432,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  0.1167619526386261,
+                  0.011922617159608481,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.010004794302706918,
+                  0.002338839192830855,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.002909253652129943,
+                  0.002676821022719944,
+                  6
+                ],
+                "charts/SPS": [
+                  35714.1171875,
+                  208.130263111318,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  68606.98567708333,
+                  602.1362967950766,
+                  6
+                ],
+                "timing/env_s": [
+                  0.14837865283091864,
+                  0.0013204341571296568,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.044741409520308174,
+                  0.0005522058823430942,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003754911944270134,
+                  0.00010008619358314999,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011197626745949188,
+                  3.6761003516805624e-05,
+                  6
+                ],
+                "timing/update_s": [
+                  0.013478261263420185,
+                  0.00034766121716194904,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "reached": true,
+              "return_window": [
+                2330.478877605778,
+                43.15894672551557,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  0.10931957513093948,
+                  0.04334053822706477,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.0021811117961381874,
+                  0.002684381143552806,
+                  6
+                ],
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": [
+                  0.006343511864542961,
+                  0.0015415123536815607,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  0.0056881377240642905,
+                  0.0024911278522222516,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.014806505603094896,
+                  0.007742917611807045,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.008966811377225289,
+                  0.00519207493606401,
+                  6
+                ],
+                "charts/SPS": [
+                  47444.266276041664,
+                  86.40881172823846,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  68515.90364583333,
+                  2395.072189166906,
+                  6
+                ],
+                "timing/env_s": [
+                  0.14455007761716843,
+                  0.005400402874577026,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.045756567269563675,
+                  0.0017185279229902449,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003996213277180989,
+                  0.00040662913309273376,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011388431924084822,
+                  0.00018673375944702587,
+                  6
+                ],
+                "timing/update_s": [
+                  0.01534678398941954,
+                  0.0007690318779224088,
+                  6
+                ]
+              }
+            },
+            "8000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 20206,
+      "name": "q_contrast_v4_contracts",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_contrast_trust_v4.py"
+      ],
+      "createdAt": 1794623540941,
+      "finishedAt": 1794623955887,
+      "attempts": [
+        {
+          "id": 16136,
+          "state": "failed",
+          "exitCode": 1,
+          "termSignal": null,
+          "createdAt": 1794623927423,
+          "finishedAt": 1794623955887
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": 20215,
+      "name": "q_contrast_v6_contracts",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_contrast_trust_fp32_v6.py"
+      ],
+      "createdAt": 1794624036137,
+      "finishedAt": 1794624170855,
+      "attempts": [
+        {
+          "id": 16139,
+          "state": "succeeded",
+          "exitCode": 0,
+          "termSignal": null,
+          "createdAt": 1794624144890,
+          "finishedAt": 1794624170855
+        }
+      ],
+      "runs": []
+    },
+    {
+      "id": 20217,
+      "name": "q_contrast_v6_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_trust_fp32_v6.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v6_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "0",
+        "--critic-data",
+        "fresh",
+        "--q-target",
+        "td",
+        "--save-model"
+      ],
+      "createdAt": 1794624080691,
+      "finishedAt": 1794624681875,
+      "attempts": [
+        {
+          "id": 16145,
+          "state": "cancelled",
+          "exitCode": null,
+          "termSignal": 15,
+          "createdAt": 1794624567891,
+          "finishedAt": 1794624681875
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_contrast_v6_fresh_q__1__1794624570",
+          "max_return_step": 5439008,
+          "latest": {
+            "losses/entropy": -3.0871596336364746,
+            "losses/exact_kl": 0.004731849767267704,
+            "losses/post_update_kl": 0.004633404780179262,
+            "uncertainty/supported_fraction": 1.0,
+            "uncertainty/curvature_supported_fraction": 1.0,
+            "q/mean_evidence_cosine": -0.0033264977391809225,
+            "q/concentration_evidence_cosine": -0.0011947662569582462,
+            "charts/SPS": 50028.59375,
+            "charts/interval_SPS": 35001.71875,
+            "timing/env_s": 0.2756012976169586,
+            "timing/rollout_s": 0.07651081681251526,
+            "timing/targets_s": 0.00518800038844347,
+            "timing/uncertainty_s": 0.016335008665919304,
+            "timing/update_s": 0.05582050979137421
+          },
+          "final20_return": {
+            "mean": 1086.87646484375,
+            "n": 20,
+            "episode_ci95": 15.157294135203342
+          },
+          "matched": {
+            "1000000": {
+              "reached": true,
+              "return_window": [
+                -147.74953392708656,
+                5.703191405429319,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  0.4112825294335683,
+                  0.0849583305910332,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.009039950867493948,
+                  0.0006360972451553067,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.008935459346200028,
+                  0.0011527835413157263,
+                  6
+                ],
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.0054970018294019,
+                  0.003245352396215313,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.0019111135431254904,
+                  0.001396205243877952,
+                  6
+                ],
+                "charts/SPS": [
+                  25544.699544270832,
+                  396.43595566843555,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  70248.20833333333,
+                  911.5219506782735,
+                  6
+                ],
+                "timing/env_s": [
+                  0.14416848868131638,
+                  0.0017528264993386905,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.042577123269438744,
+                  0.000612598535929667,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.003654981303649644,
+                  0.00014714466879537397,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.011482677267243465,
+                  6.243108150514e-05,
+                  6
+                ],
+                "timing/update_s": [
+                  0.014142522743592659,
+                  0.0005002627185056208,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "reached": true,
+              "return_window": [
+                327.7082379218375,
+                22.97692071375084,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  -1.5804595351219177,
+                  0.019067280398425115,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.010359305888414383,
+                  0.0016996281279129648,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.01106128857160608,
+                  0.0014004003495261797,
+                  6
+                ],
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.0039129894284997135,
+                  0.003885174281811922,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.0017220925316602613,
+                  0.002090005598034023,
+                  6
+                ],
+                "charts/SPS": [
+                  37024.852864583336,
+                  184.78041293608968,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  63748.358723958336,
+                  2010.4831427648173,
+                  6
+                ],
+                "timing/env_s": [
+                  0.15629023065169653,
+                  0.004215219121805116,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.047546188036600746,
+                  0.0015348112729742657,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.0038125973660498857,
+                  0.00012061306364833587,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.01178835735966762,
+                  0.000285944307265471,
+                  6
+                ],
+                "timing/update_s": [
+                  0.0178204959568878,
+                  0.002540986290735989,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "reached": true,
+              "return_window": [
+                789.2138838059832,
+                11.806131381827859,
+                101
+              ],
+              "metrics": {
+                "losses/entropy": [
+                  -2.5350626707077026,
+                  0.005384591644950846,
+                  6
+                ],
+                "losses/exact_kl": [
+                  0.00853968357356886,
+                  0.0012331138473555172,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.008601415747155746,
+                  0.0016939268204197665,
+                  6
+                ],
+                "uncertainty/supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "uncertainty/curvature_supported_fraction": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "q/mean_evidence_cosine": [
+                  0.003442812264741709,
+                  0.0021471051092951006,
+                  6
+                ],
+                "q/concentration_evidence_cosine": [
+                  0.004565169627312571,
+                  0.0026277093758458863,
+                  6
+                ],
+                "charts/SPS": [
+                  48356.717447916664,
+                  101.34117111646329,
+                  6
+                ],
+                "charts/interval_SPS": [
+                  72999.23567708333,
+                  1216.4442162545222,
+                  6
+                ],
+                "timing/env_s": [
+                  0.13749717424313226,
+                  0.002805815356349706,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.0422774242858092,
+                  0.0006751293198159976,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.0035592907030756273,
+                  9.800490133521039e-05,
+                  6
+                ],
+                "timing/uncertainty_s": [
+                  0.01144713597993056,
+                  5.510225472927636e-05,
+                  6
+                ],
+                "timing/update_s": [
+                  0.013716917174557844,
+                  0.00025187064128338264,
+                  6
+                ]
+              }
+            },
+            "8000000": {
+              "reached": false,
+              "return_window": null,
+              "metrics": {
+                "losses/entropy": null,
+                "losses/exact_kl": null,
+                "losses/post_update_kl": null,
+                "uncertainty/supported_fraction": null,
+                "uncertainty/curvature_supported_fraction": null,
+                "q/mean_evidence_cosine": null,
+                "q/concentration_evidence_cosine": null,
+                "charts/SPS": null,
+                "charts/interval_SPS": null,
+                "timing/env_s": null,
+                "timing/rollout_s": null,
+                "timing/targets_s": null,
+                "timing/uncertainty_s": null,
+                "timing/update_s": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 20218,
+      "name": "q_contrast_v6_fresh_uncertain",
+      "state": "queued",
+      "stateReason": null,
+      "eligibility": "waiting_for_higher_priority: job 20232 (pri 2)",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_trust_fp32_v6.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v6_fresh_uncertain",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "1",
+        "--critic-data",
+        "fresh",
+        "--q-target",
+        "td",
+        "--save-model"
+      ],
+      "createdAt": 1794624080740,
+      "finishedAt": null,
+      "attempts": [],
+      "runs": []
+    },
+    {
+      "id": 20219,
+      "name": "q_contrast_v6_replay_q",
+      "state": "queued",
+      "stateReason": null,
+      "eligibility": "waiting_for_higher_priority: job 20232 (pri 2)",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_trust_fp32_v6.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v6_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "0",
+        "--critic-data",
+        "replay",
+        "--q-target",
+        "td",
+        "--save-model"
+      ],
+      "createdAt": 1794624080781,
+      "finishedAt": null,
+      "attempts": [],
+      "runs": []
+    },
+    {
+      "id": 20220,
+      "name": "q_contrast_v6_fresh_lambda",
+      "state": "queued",
+      "stateReason": null,
+      "eligibility": "waiting_for_higher_priority: job 20232 (pri 2)",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_trust_fp32_v6.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v6_fresh_lambda",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "0",
+        "--critic-data",
+        "fresh",
+        "--q-target",
+        "lambda",
+        "--save-model"
+      ],
+      "createdAt": 1794624080824,
+      "finishedAt": null,
+      "attempts": [],
+      "runs": []
+    },
+    {
+      "id": 20221,
+      "name": "q_contrast_v6_fresh_lambda_uncertain",
+      "state": "queued",
+      "stateReason": null,
+      "eligibility": "waiting_for_higher_priority: job 20232 (pri 2)",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_contrast_trust_fp32_v6.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_contrast_v6_fresh_lambda_uncertain",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--confidence",
+        "1",
+        "--critic-data",
+        "fresh",
+        "--q-target",
+        "lambda",
+        "--save-model"
+      ],
+      "createdAt": 1794624080869,
+      "finishedAt": null,
+      "attempts": [],
+      "runs": []
+    },
+    {
+      "id": 20231,
+      "name": "q_contrast_v5_contracts",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_contrast_advantage_v5.py"
+      ],
+      "createdAt": 1794625202063,
+      "finishedAt": 1794625337769,
+      "attempts": [
+        {
+          "id": 16150,
+          "state": "succeeded",
+          "exitCode": 0,
+          "termSignal": null,
+          "createdAt": 1794625309079,
+          "finishedAt": 1794625337769
+        }
+      ],
+      "runs": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "selection_rule": "Fresh pathwise 3M archive selected before that archive exists, its 3M outcome, or any new physical probes. Use the same stage as prior fresh/replay audits; no selection by physical error.",
+  "stage": "immutable archive hash recorded before physics submission",
+  "checkpoints": [
+    {
+      "path": "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+      "step": 3014272,
+      "sha256": "67aac8cf336ea9e43a78d10e737030759f3540c79c3007a72445d9cce68384bd"
+    }
+  ]
+}

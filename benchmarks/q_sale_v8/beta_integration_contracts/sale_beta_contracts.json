@@ -1,0 +1,17 @@
+{
+  "passed": 8,
+  "beta_mean_score_max_mc_z": 1.8368033088007356,
+  "checks": [
+    "Beta analytic mean score identity",
+    "baseline invariance",
+    "zero continuation covariance for identical streams",
+    "cross-stream jackknife variance identity",
+    "interaction-only cross-stream subtraction with raw negative retention",
+    "normalized pressure directional finite difference",
+    "normalization scale invariance",
+    "frozen dynamic-module compiled joint-feature/Q integration"
+  ],
+  "compiled_reference_sha256": "555cbe4df3cbbd435673093c56ba4eb376e35e41e254821eef9d1d7c5be1c247",
+  "compiled_model_module": "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+  "compiled_model_module_sha256": "08c8bbac3775df0cac799fd360e6551773f1f3ed87fa58c75819b8288288ffe7"
+}

@@ -1,0 +1,6300 @@
+{
+  "jobs": [
+    {
+      "id": 20240,
+      "name": "q_sale_v7_legacy_mechanism",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/audit_q_contrast_legacy_mechanism.py",
+        "--out-dir",
+        "benchmarks/q_sale_v7"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1500000,
+      "readySequence": 18485,
+      "attemptCount": 1,
+      "createdAt": 1794626770583,
+      "updatedAt": 1794626920319,
+      "finishedAt": 1794626920319,
+      "attempts": [
+        {
+          "id": 16162,
+          "jobId": 20240,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "termSignal": 15,
+          "message": "cancelled by request",
+          "createdAt": 1794626821615,
+          "finishedAt": 1794626920319,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16162"
+        }
+      ]
+    },
+    {
+      "id": 20241,
+      "name": "q_sale_v7_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_v7.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18486,
+      "attemptCount": 1,
+      "createdAt": 1794626789524,
+      "updatedAt": 1794626952191,
+      "finishedAt": 1794626952191,
+      "attempts": [
+        {
+          "id": 16163,
+          "jobId": 20241,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794626920328,
+          "finishedAt": 1794626952191,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16163"
+        }
+      ]
+    },
+    {
+      "id": 20242,
+      "name": "q_sale_v7_legacy_mechanism_frozen",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_legacy_audit_4353e028.py",
+        "--out-dir",
+        "benchmarks/q_sale_v7/legacy_verified"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1500000,
+      "readySequence": 18487,
+      "attemptCount": 1,
+      "createdAt": 1794626919710,
+      "updatedAt": 1794627048490,
+      "finishedAt": 1794627048490,
+      "attempts": [
+        {
+          "id": 16164,
+          "jobId": 20242,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794626952197,
+          "finishedAt": 1794627048490,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16164"
+        }
+      ]
+    },
+    {
+      "id": 20243,
+      "name": "q_sale_v7_contracts_priority",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_v7.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18488,
+      "attemptCount": 1,
+      "createdAt": 1794627090377,
+      "updatedAt": 1794627158214,
+      "finishedAt": 1794627158214,
+      "attempts": [
+        {
+          "id": 16166,
+          "jobId": 20243,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794627138209,
+          "finishedAt": 1794627158214,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16166"
+        }
+      ]
+    },
+    {
+      "id": 20245,
+      "name": "q_sale_v7_fresh_q",
+      "state": "failed",
+      "stateReason": "command terminated by signal 6",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_v7.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v7_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 2400000,
+      "readySequence": 18490,
+      "attemptCount": 1,
+      "createdAt": 1794627514716,
+      "updatedAt": 1794628654106,
+      "finishedAt": 1794628654106,
+      "dependencies": [
+        {
+          "parent": 20243,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794627514716
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16171,
+          "jobId": 20245,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "termSignal": 6,
+          "message": "command terminated by signal 6",
+          "createdAt": 1794628607768,
+          "finishedAt": 1794628654106,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16171"
+        }
+      ]
+    },
+    {
+      "id": 20246,
+      "name": "q_sale_v7_replay_q",
+      "state": "failed",
+      "stateReason": "command terminated by signal 11",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_v7.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v7_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 2400000,
+      "readySequence": 18491,
+      "attemptCount": 1,
+      "createdAt": 1794627514745,
+      "updatedAt": 1794628698122,
+      "finishedAt": 1794628698122,
+      "dependencies": [
+        {
+          "parent": 20243,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794627514745
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16173,
+          "jobId": 20246,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "termSignal": 11,
+          "message": "command terminated by signal 11",
+          "createdAt": 1794628672653,
+          "finishedAt": 1794628698122,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16173"
+        }
+      ]
+    },
+    {
+      "id": 20247,
+      "name": "q_sale_v7_fresh_gae",
+      "state": "failed",
+      "stateReason": "command terminated by signal 6",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_v7.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v7_fresh_gae",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--actor-mode",
+        "gae",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 2400000,
+      "readySequence": 18492,
+      "attemptCount": 1,
+      "createdAt": 1794627514791,
+      "updatedAt": 1794628709501,
+      "finishedAt": 1794628709501,
+      "dependencies": [
+        {
+          "parent": 20243,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794627514791
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16174,
+          "jobId": 20247,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "termSignal": 6,
+          "message": "command terminated by signal 6",
+          "createdAt": 1794628698125,
+          "finishedAt": 1794628709501,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16174"
+        }
+      ]
+    },
+    {
+      "id": 20248,
+      "name": "q_sale_v7_audit_contracts",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_230593fdaf68.py",
+        "--contracts-only"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18493,
+      "attemptCount": 1,
+      "createdAt": 1794627596396,
+      "updatedAt": 1794628373815,
+      "finishedAt": 1794628373815,
+      "attempts": [
+        {
+          "id": 16168,
+          "jobId": 20248,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794628353939,
+          "finishedAt": 1794628373815,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16168"
+        }
+      ]
+    },
+    {
+      "id": 20251,
+      "name": "q_sale_v7_calibration_controls",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/analyze_q_calibration_controls.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 300000,
+      "readySequence": 18496,
+      "attemptCount": 1,
+      "createdAt": 1794627971601,
+      "updatedAt": 1794628374813,
+      "finishedAt": 1794628374813,
+      "attempts": [
+        {
+          "id": 16169,
+          "jobId": 20251,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794628373821,
+          "finishedAt": 1794628374813,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16169"
+        }
+      ]
+    },
+    {
+      "id": 20260,
+      "name": "q_sale_v8_lifecycle_v7_repro",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_graph_v8.py",
+        "-k",
+        "production_graph_lifetime_across_rollouts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 480000,
+      "readySequence": 18505,
+      "attemptCount": 1,
+      "createdAt": 1794629117548,
+      "updatedAt": 1794629266518,
+      "finishedAt": 1794629266518,
+      "attempts": [
+        {
+          "id": 16182,
+          "jobId": 20260,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794629254345,
+          "finishedAt": 1794629266518,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16182"
+        }
+      ]
+    },
+    {
+      "id": 20261,
+      "name": "q_sale_v8_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_graph_v8.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18506,
+      "attemptCount": 1,
+      "createdAt": 1794629117606,
+      "updatedAt": 1794629291384,
+      "finishedAt": 1794629291384,
+      "attempts": [
+        {
+          "id": 16183,
+          "jobId": 20261,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794629266528,
+          "finishedAt": 1794629291384,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16183"
+        }
+      ]
+    },
+    {
+      "id": 20262,
+      "name": "q_sale_v8_audit_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_227e5e0f.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18507,
+      "attemptCount": 1,
+      "createdAt": 1794629117663,
+      "updatedAt": 1794629320164,
+      "finishedAt": 1794629320164,
+      "attempts": [
+        {
+          "id": 16184,
+          "jobId": 20262,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794629291388,
+          "finishedAt": 1794629320164,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16184"
+        }
+      ]
+    },
+    {
+      "id": 20263,
+      "name": "q_sale_v8_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_graph_v8.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v8_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18508,
+      "attemptCount": 1,
+      "createdAt": 1794629147863,
+      "updatedAt": 1794629500969,
+      "finishedAt": 1794629500969,
+      "dependencies": [
+        {
+          "parent": 20261,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794629291384
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16185,
+          "jobId": 20263,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794629320168,
+          "finishedAt": 1794629500969,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16185"
+        }
+      ]
+    },
+    {
+      "id": 20264,
+      "name": "q_sale_v8_replay_q",
+      "state": "cancelled",
+      "stateReason": "cancelled before start",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_graph_v8.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v8_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18509,
+      "attemptCount": 0,
+      "createdAt": 1794629147916,
+      "updatedAt": 1794630233263,
+      "finishedAt": 1794630233263,
+      "dependencies": [
+        {
+          "parent": 20261,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794629291384
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20265,
+      "name": "q_sale_v8_fresh_gae",
+      "state": "cancelled",
+      "stateReason": "cancelled before start",
+      "maxParallelRuns": 1,
+      "priority": 0,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_graph_v8.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v8_fresh_gae",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "gae",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18510,
+      "attemptCount": 0,
+      "createdAt": 1794629147967,
+      "updatedAt": 1794630233280,
+      "finishedAt": 1794630233280,
+      "dependencies": [
+        {
+          "parent": 20261,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794629291384
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20266,
+      "name": "q_sale_v8_early_mechanism",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20263] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v8/fresh_q_1M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "attemptCount": 0,
+      "createdAt": 1794629395361,
+      "updatedAt": 1794629500969,
+      "finishedAt": 1794629500969,
+      "dependencies": [
+        {
+          "parent": 20263,
+          "condition": "succeeded",
+          "parentState": "cancelled",
+          "resolution": "violated",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794629500969
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20273,
+      "name": "q_sale_v8_early_mechanism_terminal",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v8/fresh_q_1M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18517,
+      "attemptCount": 1,
+      "createdAt": 1794629515528,
+      "updatedAt": 1794630131034,
+      "finishedAt": 1794630131034,
+      "dependencies": [
+        {
+          "parent": 20263,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794629515528
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16187,
+          "jobId": 20273,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630071738,
+          "finishedAt": 1794630131034,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16187"
+        }
+      ]
+    },
+    {
+      "id": 20274,
+      "name": "q_sale_v8_leading_mechanism",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18518,
+      "attemptCount": 1,
+      "createdAt": 1794629515590,
+      "updatedAt": 1794630151497,
+      "finishedAt": 1794630151497,
+      "dependencies": [
+        {
+          "parent": 20263,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794629515590
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16188,
+          "jobId": 20274,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630131039,
+          "finishedAt": 1794630151497,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16188"
+        }
+      ]
+    },
+    {
+      "id": 20275,
+      "name": "q_sale_v9_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_fast_v9.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18519,
+      "attemptCount": 1,
+      "createdAt": 1794629720914,
+      "updatedAt": 1794630178822,
+      "finishedAt": 1794630178822,
+      "attempts": [
+        {
+          "id": 16189,
+          "jobId": 20275,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630151502,
+          "finishedAt": 1794630178822,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16189"
+        }
+      ]
+    },
+    {
+      "id": 20276,
+      "name": "q_sale_v8_precise_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--out-dir",
+        "benchmarks/q_sale_v8/precise_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18520,
+      "attemptCount": 1,
+      "createdAt": 1794630014320,
+      "updatedAt": 1794630185521,
+      "finishedAt": 1794630185521,
+      "attempts": [
+        {
+          "id": 16190,
+          "jobId": 20276,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630178827,
+          "finishedAt": 1794630185521,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16190"
+        }
+      ]
+    },
+    {
+      "id": 20277,
+      "name": "q_sale_v8_precise_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--policy-source",
+        "behavior",
+        "--state-source",
+        "behavior",
+        "--out-dir",
+        "benchmarks/q_sale_v8/precise_3M",
+        "--contract-report",
+        "benchmarks/q_sale_v8/precise_contracts/precise_contracts.json",
+        "--selection-manifest",
+        "benchmarks/q_sale_v8/audit_selection.json",
+        "--action-bank-samples",
+        "64",
+        "--action-bank-replicates",
+        "4"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18523,
+      "attemptCount": 1,
+      "createdAt": 1794630014376,
+      "updatedAt": 1794630371271,
+      "finishedAt": 1794630371271,
+      "dependencies": [
+        {
+          "parent": 20276,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630185521
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16192,
+          "jobId": 20277,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630188445,
+          "finishedAt": 1794630371271,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16192"
+        }
+      ]
+    },
+    {
+      "id": 20279,
+      "name": "q_sale_v8_beta_bank_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_a3d128cd.py",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_bank_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18522,
+      "attemptCount": 1,
+      "createdAt": 1794630166863,
+      "updatedAt": 1794630188439,
+      "finishedAt": 1794630188439,
+      "attempts": [
+        {
+          "id": 16191,
+          "jobId": 20279,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630185527,
+          "finishedAt": 1794630188439,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16191"
+        }
+      ]
+    },
+    {
+      "id": 20280,
+      "name": "q_sale_v8_beta_bank_contracts_crossed",
+      "state": "cancelled",
+      "stateReason": "cancelled before start",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_65a54665.py",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_bank_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18524,
+      "attemptCount": 0,
+      "createdAt": 1794630233306,
+      "updatedAt": 1794630276900,
+      "finishedAt": 1794630276900,
+      "attempts": []
+    },
+    {
+      "id": 20281,
+      "name": "q_sale_v9_replay_q",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fast_v9.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v9_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18525,
+      "attemptCount": 1,
+      "createdAt": 1794630233354,
+      "updatedAt": 1794630617153,
+      "finishedAt": 1794630617153,
+      "dependencies": [
+        {
+          "parent": 20275,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630233354
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16196,
+          "jobId": 20281,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630405263,
+          "finishedAt": 1794630617153,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16196"
+        }
+      ]
+    },
+    {
+      "id": 20282,
+      "name": "q_sale_v9_fresh_gae",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fast_v9.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v9_fresh_gae",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "gae",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18526,
+      "attemptCount": 1,
+      "createdAt": 1794630233398,
+      "updatedAt": 1794630844019,
+      "finishedAt": 1794630844019,
+      "dependencies": [
+        {
+          "parent": 20275,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630233398
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16198,
+          "jobId": 20282,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630622344,
+          "finishedAt": 1794630844019,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16198"
+        }
+      ]
+    },
+    {
+      "id": 20284,
+      "name": "q_sale_v8_leading_mechanism_physics",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--counterfactuals",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--output-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M_physics"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18529,
+      "attemptCount": 1,
+      "createdAt": 1794630262240,
+      "updatedAt": 1794630400690,
+      "finishedAt": 1794630400690,
+      "dependencies": [
+        {
+          "parent": 20274,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630262240
+        },
+        {
+          "parent": 20277,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630371271
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16194,
+          "jobId": 20284,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630373584,
+          "finishedAt": 1794630400690,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16194"
+        }
+      ]
+    },
+    {
+      "id": 20286,
+      "name": "q_sale_v8_beta_bank_contracts_final",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_b13e7d97.py",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_bank_contracts_final"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18528,
+      "attemptCount": 1,
+      "createdAt": 1794630276947,
+      "updatedAt": 1794630373578,
+      "finishedAt": 1794630373578,
+      "attempts": [
+        {
+          "id": 16193,
+          "jobId": 20286,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630371275,
+          "finishedAt": 1794630373578,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16193"
+        }
+      ]
+    },
+    {
+      "id": 20287,
+      "name": "q_sale_v8_beta_pressure_3M",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_b13e7d97.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--earlier-checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--bank",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_pressure_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18530,
+      "attemptCount": 1,
+      "createdAt": 1794630276995,
+      "updatedAt": 1794630405258,
+      "finishedAt": 1794630405258,
+      "dependencies": [
+        {
+          "parent": 20274,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630276995
+        },
+        {
+          "parent": 20277,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630371271
+        },
+        {
+          "parent": 20286,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630373578
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16195,
+          "jobId": 20287,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794630400695,
+          "finishedAt": 1794630405258,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16195"
+        }
+      ]
+    },
+    {
+      "id": 20288,
+      "name": "q_sale_v8_beta_pressure_precision",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_1fbcf04c.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--earlier-checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--bank",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_pressure_3M_precision"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18531,
+      "attemptCount": 1,
+      "createdAt": 1794630538597,
+      "updatedAt": 1794630622339,
+      "finishedAt": 1794630622339,
+      "dependencies": [
+        {
+          "parent": 20274,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630538597
+        },
+        {
+          "parent": 20277,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630538597
+        },
+        {
+          "parent": 20286,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630538597
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16197,
+          "jobId": 20288,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794630617159,
+          "finishedAt": 1794630622339,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16197"
+        }
+      ]
+    },
+    {
+      "id": 20289,
+      "name": "q_sale_v8_calibration_controls",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/analyze_q_sale_calibration_controls.py",
+        "--directory",
+        "benchmarks/q_sale_v8/fresh_q_3M_physics"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 300000,
+      "readySequence": 18532,
+      "attemptCount": 1,
+      "createdAt": 1794630642987,
+      "updatedAt": 1794630844949,
+      "finishedAt": 1794630844949,
+      "dependencies": [
+        {
+          "parent": 20284,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630642987
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16199,
+          "jobId": 20289,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630844022,
+          "finishedAt": 1794630844949,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16199"
+        }
+      ]
+    },
+    {
+      "id": 20290,
+      "name": "q_sale_v9_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fast_v9.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v9_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18533,
+      "attemptCount": 1,
+      "createdAt": 1794630643042,
+      "updatedAt": 1794631058343,
+      "finishedAt": 1794631058343,
+      "dependencies": [
+        {
+          "parent": 20275,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630643042
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16203,
+          "jobId": 20290,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794630874978,
+          "finishedAt": 1794631058343,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16203"
+        }
+      ]
+    },
+    {
+      "id": 20291,
+      "name": "q_sale_v8_beta_integration_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_9d489fd7.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_integration_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18534,
+      "attemptCount": 1,
+      "createdAt": 1794630766574,
+      "updatedAt": 1794630855716,
+      "finishedAt": 1794630855716,
+      "attempts": [
+        {
+          "id": 16200,
+          "jobId": 20291,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630844952,
+          "finishedAt": 1794630855716,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16200"
+        }
+      ]
+    },
+    {
+      "id": 20292,
+      "name": "q_sale_v8_beta_pressure_import_fixed",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_9d489fd7.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--earlier-checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--bank",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_pressure_3M_import_fixed"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18536,
+      "attemptCount": 1,
+      "createdAt": 1794630766635,
+      "updatedAt": 1794630874976,
+      "finishedAt": 1794630874976,
+      "dependencies": [
+        {
+          "parent": 20274,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630766635
+        },
+        {
+          "parent": 20277,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630766635
+        },
+        {
+          "parent": 20291,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630855716
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16202,
+          "jobId": 20292,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630868902,
+          "finishedAt": 1794630874976,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16202"
+        }
+      ]
+    },
+    {
+      "id": 20293,
+      "name": "q_sale_v9_replay_mechanism",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_fast_v9",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v9_replay_q__1__1794630406/checkpoint_7995008.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v9/replay_q_8M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18535,
+      "attemptCount": 1,
+      "createdAt": 1794630766683,
+      "updatedAt": 1794630868899,
+      "finishedAt": 1794630868899,
+      "dependencies": [
+        {
+          "parent": 20281,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794630766683
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16201,
+          "jobId": 20293,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794630855720,
+          "finishedAt": 1794630868899,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16201"
+        }
+      ]
+    },
+    {
+      "id": 20294,
+      "name": "q_sale_v10_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_raw_v10.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18537,
+      "attemptCount": 1,
+      "createdAt": 1794631156781,
+      "updatedAt": 1794632329473,
+      "finishedAt": 1794632329473,
+      "attempts": [
+        {
+          "id": 16205,
+          "jobId": 20294,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632305807,
+          "finishedAt": 1794632329473,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16205"
+        }
+      ]
+    },
+    {
+      "id": 20295,
+      "name": "q_sale_v9_fresh_late_mechanism",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_fast_v9",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v9_fresh_q__1__1794630876/checkpoint_6012544.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v9/fresh_q_6M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18538,
+      "attemptCount": 1,
+      "createdAt": 1794631156962,
+      "updatedAt": 1794632351192,
+      "finishedAt": 1794632351192,
+      "dependencies": [
+        {
+          "parent": 20290,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794631156962
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16206,
+          "jobId": 20295,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632329480,
+          "finishedAt": 1794632351192,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16206"
+        }
+      ]
+    },
+    {
+      "id": 20296,
+      "name": "q_sale_v10_raw_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_raw_v10.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v10_raw_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18543,
+      "attemptCount": 1,
+      "createdAt": 1794631168742,
+      "updatedAt": 1794632619106,
+      "finishedAt": 1794632619106,
+      "dependencies": [
+        {
+          "parent": 20294,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632329473
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16211,
+          "jobId": 20296,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794632420501,
+          "finishedAt": 1794632619106,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16211"
+        }
+      ]
+    },
+    {
+      "id": 20297,
+      "name": "q_sale_v10_raw_replay_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_raw_v10.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v10_raw_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18544,
+      "attemptCount": 1,
+      "createdAt": 1794631168788,
+      "updatedAt": 1794632787108,
+      "finishedAt": 1794632787108,
+      "dependencies": [
+        {
+          "parent": 20294,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632329473
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16214,
+          "jobId": 20297,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794632629160,
+          "finishedAt": 1794632787108,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16214"
+        }
+      ]
+    },
+    {
+      "id": 20298,
+      "name": "q_sale_v8_prior_p001",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--precision",
+        "0.01",
+        "--counterfactuals",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--output-dir",
+        "benchmarks/q_sale_v8/prior_p001"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18539,
+      "attemptCount": 1,
+      "createdAt": 1794631225670,
+      "updatedAt": 1794632379229,
+      "finishedAt": 1794632379229,
+      "dependencies": [
+        {
+          "parent": 20284,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794631225670
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16207,
+          "jobId": 20298,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632351280,
+          "finishedAt": 1794632379229,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16207"
+        }
+      ]
+    },
+    {
+      "id": 20299,
+      "name": "q_sale_v8_prior_p100",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--precision",
+        "100",
+        "--counterfactuals",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--output-dir",
+        "benchmarks/q_sale_v8/prior_p100"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18540,
+      "attemptCount": 1,
+      "createdAt": 1794631225719,
+      "updatedAt": 1794632402263,
+      "finishedAt": 1794632402263,
+      "dependencies": [
+        {
+          "parent": 20284,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794631225719
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16208,
+          "jobId": 20299,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632379232,
+          "finishedAt": 1794632402263,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16208"
+        }
+      ]
+    },
+    {
+      "id": 20300,
+      "name": "q_sale_v10_mechanism_unit_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_unit_c4a6b20a.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_raw_v10"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18541,
+      "attemptCount": 1,
+      "createdAt": 1794631774782,
+      "updatedAt": 1794632413956,
+      "finishedAt": 1794632413956,
+      "attempts": [
+        {
+          "id": 16209,
+          "jobId": 20300,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632402268,
+          "finishedAt": 1794632413956,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16209"
+        }
+      ]
+    },
+    {
+      "id": 20301,
+      "name": "q_sale_v10_beta_unit_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_unit_3f0898de.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_raw_v10",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_unit_c4a6b20a.py",
+        "--output-dir",
+        "benchmarks/q_sale_v10/unit_audit_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18542,
+      "attemptCount": 1,
+      "createdAt": 1794631774828,
+      "updatedAt": 1794632420493,
+      "finishedAt": 1794632420493,
+      "attempts": [
+        {
+          "id": 16210,
+          "jobId": 20301,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632413960,
+          "finishedAt": 1794632420493,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16210"
+        }
+      ]
+    },
+    {
+      "id": 20302,
+      "name": "q_sale_study_figures",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/plot_q_sale_study.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 300000,
+      "readySequence": 18548,
+      "attemptCount": 1,
+      "createdAt": 1794631774871,
+      "updatedAt": 1794632815040,
+      "finishedAt": 1794632815040,
+      "dependencies": [
+        {
+          "parent": 20296,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794632619106
+        },
+        {
+          "parent": 20297,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794632787108
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16216,
+          "jobId": 20302,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632813910,
+          "finishedAt": 1794632815040,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16216"
+        }
+      ]
+    },
+    {
+      "id": 20303,
+      "name": "q_sale_v10_beta_export_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_unit_be222525.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_raw_v10",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_unit_c4a6b20a.py",
+        "--output-dir",
+        "benchmarks/q_sale_v10/unit_beta_export_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18545,
+      "attemptCount": 1,
+      "createdAt": 1794632504644,
+      "updatedAt": 1794632623982,
+      "finishedAt": 1794632623982,
+      "attempts": [
+        {
+          "id": 16212,
+          "jobId": 20303,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632619110,
+          "finishedAt": 1794632623982,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16212"
+        }
+      ]
+    },
+    {
+      "id": 20304,
+      "name": "q_sale_v8_beta_pressure_units_export",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_unit_be222525.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+        "--earlier-checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+        "--bank",
+        "benchmarks/q_sale_v8/precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v8/fresh_q_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_555cbe4d.py",
+        "--output-dir",
+        "benchmarks/q_sale_v8/beta_pressure_3M_units_export"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18546,
+      "attemptCount": 1,
+      "createdAt": 1794632504700,
+      "updatedAt": 1794632629157,
+      "finishedAt": 1794632629157,
+      "dependencies": [
+        {
+          "parent": 20274,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632504700
+        },
+        {
+          "parent": 20277,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632504700
+        },
+        {
+          "parent": 20303,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632623982
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16213,
+          "jobId": 20304,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632623986,
+          "finishedAt": 1794632629157,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16213"
+        }
+      ]
+    },
+    {
+      "id": 20305,
+      "name": "q_sale_v10_fresh_raw_mechanism",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_unit_c4a6b20a.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_raw_v10",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v10_raw_fresh_q__1__1794632421/checkpoint_6012544.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v10/fresh_raw_6M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18547,
+      "attemptCount": 1,
+      "createdAt": 1794632634800,
+      "updatedAt": 1794632813900,
+      "finishedAt": 1794632813900,
+      "dependencies": [
+        {
+          "parent": 20296,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794632634800
+        },
+        {
+          "parent": 20300,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794632634800
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16215,
+          "jobId": 20305,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794632787112,
+          "finishedAt": 1794632813900,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16215"
+        }
+      ]
+    },
+    {
+      "id": 20307,
+      "name": "q_sale_v9_gae_signal_contracts",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_gae_signal_2db4d0e.py",
+        "--contracts-only",
+        "--out-dir",
+        "benchmarks/q_sale_v9/gae_signal_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18551,
+      "attemptCount": 1,
+      "createdAt": 1794633652773,
+      "updatedAt": 1794633685459,
+      "finishedAt": 1794633685459,
+      "attempts": [
+        {
+          "id": 16225,
+          "jobId": 20307,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794633677857,
+          "finishedAt": 1794633685459,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16225"
+        }
+      ]
+    },
+    {
+      "id": 20308,
+      "name": "q_sale_v9_gae_signal",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20307] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_gae_signal_2db4d0e.py",
+        "--out-dir",
+        "benchmarks/q_sale_v9/gae_signal"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "attemptCount": 0,
+      "createdAt": 1794633652832,
+      "updatedAt": 1794633685459,
+      "finishedAt": 1794633685459,
+      "dependencies": [
+        {
+          "parent": 20307,
+          "condition": "succeeded",
+          "parentState": "failed",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794633685459
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20309,
+      "name": "q_sale_v11_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_td7_update_v11.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18552,
+      "attemptCount": 1,
+      "createdAt": 1794633652877,
+      "updatedAt": 1794633708953,
+      "finishedAt": 1794633708953,
+      "attempts": [
+        {
+          "id": 16226,
+          "jobId": 20309,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794633685464,
+          "finishedAt": 1794633708953,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16226"
+        }
+      ]
+    },
+    {
+      "id": 20310,
+      "name": "q_sale_v11_td7_fresh_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_td7_update_v11.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v11_td7_fresh_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18553,
+      "attemptCount": 1,
+      "createdAt": 1794633753814,
+      "updatedAt": 1794634073098,
+      "finishedAt": 1794634073098,
+      "dependencies": [
+        {
+          "parent": 20309,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794633753814
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16230,
+          "jobId": 20310,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794633891100,
+          "finishedAt": 1794634073098,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16230"
+        }
+      ]
+    },
+    {
+      "id": 20311,
+      "name": "q_sale_v11_td7_replay_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_td7_update_v11.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v11_td7_replay_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18554,
+      "attemptCount": 1,
+      "createdAt": 1794633753865,
+      "updatedAt": 1794634208863,
+      "finishedAt": 1794634208863,
+      "dependencies": [
+        {
+          "parent": 20309,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794633753865
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16231,
+          "jobId": 20311,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794634073102,
+          "finishedAt": 1794634208863,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16231"
+        }
+      ]
+    },
+    {
+      "id": 20312,
+      "name": "q_sale_v9_gae_signal_contracts_precision",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_gae_signal_5d5fa927.py",
+        "--contracts-only",
+        "--out-dir",
+        "benchmarks/q_sale_v9/gae_signal_contracts_precision"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18555,
+      "attemptCount": 1,
+      "createdAt": 1794633799427,
+      "updatedAt": 1794633877294,
+      "finishedAt": 1794633877294,
+      "attempts": [
+        {
+          "id": 16228,
+          "jobId": 20312,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794633862897,
+          "finishedAt": 1794633877294,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16228"
+        }
+      ]
+    },
+    {
+      "id": 20313,
+      "name": "q_sale_v9_gae_signal_precision",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_gae_signal_5d5fa927.py",
+        "--out-dir",
+        "benchmarks/q_sale_v9/gae_signal_precision"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18556,
+      "attemptCount": 1,
+      "createdAt": 1794633799480,
+      "updatedAt": 1794633891096,
+      "finishedAt": 1794633891096,
+      "dependencies": [
+        {
+          "parent": 20312,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794633877294
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16229,
+          "jobId": 20313,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794633877298,
+          "finishedAt": 1794633891096,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16229"
+        }
+      ]
+    },
+    {
+      "id": 20314,
+      "name": "q_sale_v11_td7_fresh_u16",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_td7_update_v11.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v11_td7_fresh_u16",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18557,
+      "attemptCount": 1,
+      "createdAt": 1794634023206,
+      "updatedAt": 1794634375644,
+      "finishedAt": 1794634375644,
+      "dependencies": [
+        {
+          "parent": 20309,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634023206
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16232,
+          "jobId": 20314,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794634208867,
+          "finishedAt": 1794634375644,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16232"
+        }
+      ]
+    },
+    {
+      "id": 20315,
+      "name": "q_sale_v11_td7_replay_u16",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_td7_update_v11.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v11_td7_replay_u16",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "replay",
+        "--critic-updates-per-rollout",
+        "1024"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18558,
+      "attemptCount": 1,
+      "createdAt": 1794634023252,
+      "updatedAt": 1794634814865,
+      "finishedAt": 1794634814865,
+      "dependencies": [
+        {
+          "parent": 20309,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634023252
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16233,
+          "jobId": 20315,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634375647,
+          "finishedAt": 1794634814865,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16233"
+        }
+      ]
+    },
+    {
+      "id": 20316,
+      "name": "q_sale_v11_audit_rules_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18559,
+      "attemptCount": 1,
+      "createdAt": 1794634675385,
+      "updatedAt": 1794634828084,
+      "finishedAt": 1794634828084,
+      "attempts": [
+        {
+          "id": 16234,
+          "jobId": 20316,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634814874,
+          "finishedAt": 1794634828084,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16234"
+        }
+      ]
+    },
+    {
+      "id": 20317,
+      "name": "q_sale_v11_mechanism_fresh_u16_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_fresh_u16__1__1794634210/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v11/fresh_u16_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18561,
+      "attemptCount": 1,
+      "createdAt": 1794634675439,
+      "updatedAt": 1794634854506,
+      "finishedAt": 1794634854506,
+      "dependencies": [
+        {
+          "parent": 20316,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634828084
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16236,
+          "jobId": 20317,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634835706,
+          "finishedAt": 1794634854506,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16236"
+        }
+      ]
+    },
+    {
+      "id": 20318,
+      "name": "q_sale_v11_mechanism_replay_u16_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v11/replay_u16_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18562,
+      "attemptCount": 1,
+      "createdAt": 1794634675484,
+      "updatedAt": 1794634871212,
+      "finishedAt": 1794634871212,
+      "dependencies": [
+        {
+          "parent": 20316,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634828084
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16237,
+          "jobId": 20318,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634854511,
+          "finishedAt": 1794634871212,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16237"
+        }
+      ]
+    },
+    {
+      "id": 20319,
+      "name": "q_sale_v11_mechanism_replay_u16_8M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_7995008.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v11/replay_u16_8M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18563,
+      "attemptCount": 1,
+      "createdAt": 1794634675529,
+      "updatedAt": 1794634885464,
+      "finishedAt": 1794634885464,
+      "dependencies": [
+        {
+          "parent": 20315,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634814865
+        },
+        {
+          "parent": 20316,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634828084
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16238,
+          "jobId": 20319,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634871217,
+          "finishedAt": 1794634885464,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16238"
+        }
+      ]
+    },
+    {
+      "id": 20320,
+      "name": "q_sale_v11_precise_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--out-dir",
+        "benchmarks/q_sale_v11/precise_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18560,
+      "attemptCount": 1,
+      "createdAt": 1794634707753,
+      "updatedAt": 1794634835699,
+      "finishedAt": 1794634835699,
+      "attempts": [
+        {
+          "id": 16235,
+          "jobId": 20320,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634828089,
+          "finishedAt": 1794634835699,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16235"
+        }
+      ]
+    },
+    {
+      "id": 20321,
+      "name": "q_sale_v11_replay_precise_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--policy-source",
+        "behavior",
+        "--state-source",
+        "behavior",
+        "--out-dir",
+        "benchmarks/q_sale_v11/replay_precise_3M",
+        "--contract-report",
+        "benchmarks/q_sale_v11/precise_contracts/precise_contracts.json",
+        "--selection-manifest",
+        "benchmarks/q_sale_v11/physics_selection.json",
+        "--action-bank-samples",
+        "64",
+        "--action-bank-replicates",
+        "4"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18564,
+      "attemptCount": 1,
+      "createdAt": 1794634707798,
+      "updatedAt": 1794635073773,
+      "finishedAt": 1794635073773,
+      "dependencies": [
+        {
+          "parent": 20320,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634835699
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16239,
+          "jobId": 20321,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794634885468,
+          "finishedAt": 1794635073773,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16239"
+        }
+      ]
+    },
+    {
+      "id": 20322,
+      "name": "q_sale_v11_replay_physics_mechanism",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_3014272.pt",
+        "--counterfactuals",
+        "benchmarks/q_sale_v11/replay_precise_3M/precise_mechanism_arrays.npz",
+        "--output-dir",
+        "benchmarks/q_sale_v11/replay_physics_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18565,
+      "attemptCount": 1,
+      "createdAt": 1794634707840,
+      "updatedAt": 1794635086360,
+      "finishedAt": 1794635086360,
+      "dependencies": [
+        {
+          "parent": 20316,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634828084
+        },
+        {
+          "parent": 20321,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794635073773
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16240,
+          "jobId": 20322,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794635073777,
+          "finishedAt": 1794635086360,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16240"
+        }
+      ]
+    },
+    {
+      "id": 20323,
+      "name": "q_sale_v11_replay_beta_pressure",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_unit_be222525.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_td7_update_v11",
+        "--bank",
+        "benchmarks/q_sale_v11/replay_precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v11/replay_u16_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_rules_0ae10605.py",
+        "--output-dir",
+        "benchmarks/q_sale_v11/replay_beta_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 720000,
+      "readySequence": 18566,
+      "attemptCount": 1,
+      "createdAt": 1794634707884,
+      "updatedAt": 1794635091684,
+      "finishedAt": 1794635091684,
+      "dependencies": [
+        {
+          "parent": 20318,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794634871212
+        },
+        {
+          "parent": 20321,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794635073773
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16241,
+          "jobId": 20323,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794635086364,
+          "finishedAt": 1794635091684,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16241"
+        }
+      ]
+    },
+    {
+      "id": 20328,
+      "name": "q_sale_v12_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_v12.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18571,
+      "attemptCount": 1,
+      "createdAt": 1794636380186,
+      "updatedAt": 1794636451464,
+      "finishedAt": 1794636451464,
+      "attempts": [
+        {
+          "id": 16246,
+          "jobId": 20328,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794636402547,
+          "finishedAt": 1794636451464,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16246"
+        }
+      ]
+    },
+    {
+      "id": 20329,
+      "name": "q_sale_v12_audit_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v12/audit_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18572,
+      "attemptCount": 1,
+      "createdAt": 1794636394790,
+      "updatedAt": 1794636474859,
+      "finishedAt": 1794636474859,
+      "attempts": [
+        {
+          "id": 16247,
+          "jobId": 20329,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794636451471,
+          "finishedAt": 1794636474859,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16247"
+        }
+      ]
+    },
+    {
+      "id": 20331,
+      "name": "q_sale_v12_fresh_pathwise",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_fresh_pathwise",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18574,
+      "attemptCount": 1,
+      "createdAt": 1794636492957,
+      "updatedAt": 1794637043338,
+      "finishedAt": 1794637043338,
+      "dependencies": [
+        {
+          "parent": 20328,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636492957
+        },
+        {
+          "parent": 20329,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636492957
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16249,
+          "jobId": 20331,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794636513335,
+          "finishedAt": 1794637043338,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16249"
+        }
+      ]
+    },
+    {
+      "id": 20332,
+      "name": "q_sale_v12_replay_pathwise",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_replay_pathwise",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "replay",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18575,
+      "attemptCount": 1,
+      "createdAt": 1794636493157,
+      "updatedAt": 1794678473544,
+      "finishedAt": 1794678473544,
+      "dependencies": [
+        {
+          "parent": 20328,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636493157
+        },
+        {
+          "parent": 20329,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636493157
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16257,
+          "jobId": 20332,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794678205249,
+          "finishedAt": 1794678473544,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16257"
+        }
+      ]
+    },
+    {
+      "id": 20333,
+      "name": "q_sale_v12_fresh_postfit_q",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_fresh_postfit_q",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "q",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18576,
+      "attemptCount": 1,
+      "createdAt": 1794636493222,
+      "updatedAt": 1794678717352,
+      "finishedAt": 1794678717352,
+      "dependencies": [
+        {
+          "parent": 20328,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636493222
+        },
+        {
+          "parent": 20329,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794636493222
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16258,
+          "jobId": 20333,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794678473640,
+          "finishedAt": 1794678717352,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16258"
+        }
+      ]
+    },
+    {
+      "id": 20334,
+      "name": "q_sale_v12_precise_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--contracts-only",
+        "--out-dir",
+        "benchmarks/q_sale_v12/precise_contracts",
+        "--prefix",
+        "precise"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18577,
+      "attemptCount": 1,
+      "createdAt": 1794636710031,
+      "updatedAt": 1794637048507,
+      "finishedAt": 1794637048507,
+      "attempts": [
+        {
+          "id": 16250,
+          "jobId": 20334,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794637043341,
+          "finishedAt": 1794637048507,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16250"
+        }
+      ]
+    },
+    {
+      "id": 20335,
+      "name": "q_sale_v12_fresh_precise_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_precise_c88641ef.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--policy-source",
+        "behavior",
+        "--state-source",
+        "behavior",
+        "--states",
+        "16",
+        "--replicates",
+        "128",
+        "--horizons",
+        "32",
+        "128",
+        "512",
+        "--radii",
+        ".5",
+        "1",
+        "--action-bank-samples",
+        "64",
+        "--action-bank-replicates",
+        "4",
+        "--contract-report",
+        "benchmarks/q_sale_v12/precise_contracts/precise_contracts.json",
+        "--selection-manifest",
+        "benchmarks/q_sale_v12/physics_selection.json",
+        "--out-dir",
+        "benchmarks/q_sale_v12/fresh_precise_3M",
+        "--prefix",
+        "precise"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18582,
+      "attemptCount": 1,
+      "createdAt": 1794636772259,
+      "updatedAt": 1794637324480,
+      "finishedAt": 1794637324480,
+      "dependencies": [
+        {
+          "parent": 20334,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637048507
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16253,
+          "jobId": 20335,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794637081297,
+          "finishedAt": 1794637324480,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16253"
+        }
+      ]
+    },
+    {
+      "id": 20336,
+      "name": "q_sale_v12_fresh_core_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--output-dir",
+        "benchmarks/q_sale_v12/fresh_core_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18578,
+      "attemptCount": 1,
+      "createdAt": 1794636772333,
+      "updatedAt": 1794637063153,
+      "finishedAt": 1794637063153,
+      "attempts": [
+        {
+          "id": 16251,
+          "jobId": 20336,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794637048510,
+          "finishedAt": 1794637063153,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16251"
+        }
+      ]
+    },
+    {
+      "id": 20337,
+      "name": "q_sale_v12_pathwise_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_pathwise_a024c884.py",
+        "--contracts-only",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--output-dir",
+        "benchmarks/q_sale_v12/sale_pathwise_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18579,
+      "attemptCount": 1,
+      "createdAt": 1794636991322,
+      "updatedAt": 1794637081190,
+      "finishedAt": 1794637081190,
+      "attempts": [
+        {
+          "id": 16252,
+          "jobId": 20337,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794637063157,
+          "finishedAt": 1794637081190,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16252"
+        }
+      ]
+    },
+    {
+      "id": 20338,
+      "name": "q_sale_v12_fresh_pathwise_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_pathwise_a024c884.py",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v12/fresh_core_3M",
+        "--output-dir",
+        "benchmarks/q_sale_v12/fresh_pathwise_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18583,
+      "attemptCount": 1,
+      "createdAt": 1794636991371,
+      "updatedAt": 1794678181968,
+      "finishedAt": 1794678181968,
+      "dependencies": [
+        {
+          "parent": 20336,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637063153
+        },
+        {
+          "parent": 20337,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637081190
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16254,
+          "jobId": 20338,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794678119099,
+          "finishedAt": 1794678181968,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16254"
+        }
+      ]
+    },
+    {
+      "id": 20339,
+      "name": "q_sale_v12_fresh_pathwise_u4",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_fresh_pathwise_u4",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "256",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18580,
+      "attemptCount": 1,
+      "createdAt": 1794637002172,
+      "updatedAt": 1794678899567,
+      "finishedAt": 1794678899567,
+      "dependencies": [
+        {
+          "parent": 20328,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637002172
+        },
+        {
+          "parent": 20329,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637002172
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16259,
+          "jobId": 20339,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794678717360,
+          "finishedAt": 1794678899567,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16259"
+        }
+      ]
+    },
+    {
+      "id": 20341,
+      "name": "q_sale_v12_fresh_physics_join_3M",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--counterfactuals",
+        "benchmarks/q_sale_v12/fresh_precise_3M/precise_mechanism_arrays.npz",
+        "--output-dir",
+        "benchmarks/q_sale_v12/fresh_physics_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18584,
+      "attemptCount": 1,
+      "createdAt": 1794637041023,
+      "updatedAt": 1794678198237,
+      "finishedAt": 1794678198237,
+      "dependencies": [
+        {
+          "parent": 20335,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637324480
+        },
+        {
+          "parent": 20336,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794637063153
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16255,
+          "jobId": 20341,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794678181976,
+          "finishedAt": 1794678198237,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16255"
+        }
+      ]
+    },
+    {
+      "id": 20342,
+      "name": "q_sale_v12_fresh_beta_3M",
+      "state": "cancelled",
+      "stateReason": "cancelled before start",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_pathwise_92bbbd8d.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--bank",
+        "benchmarks/q_sale_v12/fresh_precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v12/fresh_physics_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--output-dir",
+        "benchmarks/q_sale_v12/fresh_beta_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "attemptCount": 0,
+      "createdAt": 1794637041065,
+      "updatedAt": 1794637051451,
+      "finishedAt": 1794637051451,
+      "dependencies": [
+        {
+          "parent": 20340,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794678952243
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20348,
+      "name": "q_sale_v12_fresh_beta_3M_matched",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/.q_sale_beta_bank_pathwise_92bbbd8d.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise__1__1794636516/checkpoint_3014272.pt",
+        "--module",
+        "cleanrl.ppo_continuous_action_q_sale_pathwise_v12",
+        "--bank",
+        "benchmarks/q_sale_v12/fresh_precise_3M/precise_mechanism_arrays.npz",
+        "--mechanism-dir",
+        "benchmarks/q_sale_v12/fresh_physics_3M",
+        "--mechanism-source",
+        "scripts/.q_sale_mechanism_actor_afc87749.py",
+        "--output-dir",
+        "benchmarks/q_sale_v12/fresh_beta_3M"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 600000,
+      "readySequence": 18585,
+      "attemptCount": 1,
+      "createdAt": 1794637051494,
+      "updatedAt": 1794678205245,
+      "finishedAt": 1794678205245,
+      "dependencies": [
+        {
+          "parent": 20341,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794678198237
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16256,
+          "jobId": 20348,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794678198243,
+          "finishedAt": 1794678205245,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16256"
+        }
+      ]
+    },
+    {
+      "id": 20349,
+      "name": "q_sale_v12_learning_figures",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 1,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/plot_q_sale_pathwise_study.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 180000,
+      "readySequence": 18587,
+      "attemptCount": 1,
+      "createdAt": 1794637413636,
+      "updatedAt": 1794678902689,
+      "finishedAt": 1794678902689,
+      "dependencies": [
+        {
+          "parent": 20332,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794678473544
+        },
+        {
+          "parent": 20333,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794678717352
+        },
+        {
+          "parent": 20339,
+          "condition": "terminal",
+          "parentState": "cancelled",
+          "resolution": "satisfied",
+          "parentOutcome": "cancelled",
+          "resolvedAt": 1794678899567
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16260,
+          "jobId": 20349,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794678899575,
+          "finishedAt": 1794678902689,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16260"
+        }
+      ]
+    },
+    {
+      "id": 20350,
+      "name": "q_sale_v12_fresh_pathwise_50M",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_fresh_pathwise_50M",
+        "--total-timesteps",
+        "50000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--checkpoint-interval",
+        "1000000",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 9000000,
+      "readySequence": 18586,
+      "attemptCount": 1,
+      "createdAt": 1794678438353,
+      "updatedAt": 1794686535725,
+      "finishedAt": 1794686535725,
+      "attempts": [
+        {
+          "id": 16277,
+          "jobId": 20350,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794681523818,
+          "finishedAt": 1794686535725,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16277"
+        }
+      ]
+    },
+    {
+      "id": 20351,
+      "name": "q_sale_v12_fresh_pathwise_u4_criticlr4x",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_v12.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v12_fresh_pathwise_u4_criticlr4x",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "256",
+        "--critic-lr",
+        "0.0012",
+        "--encoder-lr",
+        "0.0003",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18593,
+      "attemptCount": 1,
+      "createdAt": 1794678966640,
+      "updatedAt": 1794680229454,
+      "finishedAt": 1794680229454,
+      "attempts": [
+        {
+          "id": 16266,
+          "jobId": 20351,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794680145514,
+          "finishedAt": 1794680229454,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16266"
+        }
+      ]
+    },
+    {
+      "id": 20352,
+      "name": "q_sale_v13_kl_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_q_sale_pathwise_kl_v13.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18600,
+      "attemptCount": 2,
+      "createdAt": 1794679459990,
+      "updatedAt": 1794680257788,
+      "finishedAt": 1794680257788,
+      "attempts": [
+        {
+          "id": 16265,
+          "jobId": 20352,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794680112377,
+          "finishedAt": 1794680145506,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16265"
+        },
+        {
+          "id": 16267,
+          "jobId": 20352,
+          "number": 2,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794680229464,
+          "finishedAt": 1794680257788,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16267"
+        }
+      ]
+    },
+    {
+      "id": 20353,
+      "name": "q_sale_v14_distribution_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_distribution_kl_v14.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18595,
+      "attemptCount": 1,
+      "createdAt": 1794679530160,
+      "updatedAt": 1794680112365,
+      "finishedAt": 1794680112365,
+      "attempts": [
+        {
+          "id": 16264,
+          "jobId": 20353,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794680071060,
+          "finishedAt": 1794680112365,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16264"
+        }
+      ]
+    },
+    {
+      "id": 20354,
+      "name": "q_sale_v13_fresh_kl003",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20352] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_kl_v13.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v13_fresh_kl003",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "attemptCount": 0,
+      "createdAt": 1794679530257,
+      "updatedAt": 1794680145506,
+      "finishedAt": 1794680145506,
+      "dependencies": [
+        {
+          "parent": 20352,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794680145506
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20355,
+      "name": "q_sale_v13_fresh_kl003_actor_fullbatch",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20352] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_kl_v13.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v13_fresh_kl003_actor_fullbatch",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--num-minibatches",
+        "1"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "attemptCount": 0,
+      "createdAt": 1794679530313,
+      "updatedAt": 1794680145506,
+      "finishedAt": 1794680145506,
+      "dependencies": [
+        {
+          "parent": 20352,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794680145506
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20356,
+      "name": "q_sale_v14_fresh_distribution_kl003",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_distribution_kl_v14.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v14_fresh_distribution_kl003",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18597,
+      "attemptCount": 1,
+      "createdAt": 1794679530393,
+      "updatedAt": 1794680299060,
+      "finishedAt": 1794680299060,
+      "dependencies": [
+        {
+          "parent": 20353,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680112365
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16270,
+          "jobId": 20356,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794680296111,
+          "finishedAt": 1794680299060,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16270"
+        }
+      ]
+    },
+    {
+      "id": 20357,
+      "name": "q_sale_v12_learning_figures_labels",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/plot_q_sale_pathwise_study.py",
+        "--output-dir",
+        "benchmarks/q_sale_v12/learning_figures_v2"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 180000,
+      "readySequence": 18596,
+      "attemptCount": 1,
+      "createdAt": 1794680009364,
+      "updatedAt": 1794680296103,
+      "finishedAt": 1794680296103,
+      "attempts": [
+        {
+          "id": 16269,
+          "jobId": 20357,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794680293078,
+          "finishedAt": 1794680296103,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16269"
+        }
+      ]
+    },
+    {
+      "id": 20360,
+      "name": "q_sale_v15_fullbatch_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_fullbatch_v15.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18604,
+      "attemptCount": 2,
+      "createdAt": 1794680195463,
+      "updatedAt": 1794680888580,
+      "finishedAt": 1794680888580,
+      "attempts": [
+        {
+          "id": 16268,
+          "jobId": 20360,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794680257796,
+          "finishedAt": 1794680292999,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16268"
+        },
+        {
+          "id": 16272,
+          "jobId": 20360,
+          "number": 2,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794680854012,
+          "finishedAt": 1794680888580,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16272"
+        }
+      ]
+    },
+    {
+      "id": 20361,
+      "name": "q_sale_v15_fresh_fullbatch",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20360] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fullbatch_v15.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v15_fresh_fullbatch",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "attemptCount": 0,
+      "createdAt": 1794680195731,
+      "updatedAt": 1794680292999,
+      "finishedAt": 1794680292999,
+      "dependencies": [
+        {
+          "parent": 20360,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794680292999
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20362,
+      "name": "q_sale_v13_fresh_kl003",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_kl_v13.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v13_fresh_kl003",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18602,
+      "attemptCount": 1,
+      "createdAt": 1794680208430,
+      "updatedAt": 1794680854006,
+      "finishedAt": 1794680854006,
+      "dependencies": [
+        {
+          "parent": 20352,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680257788
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16271,
+          "jobId": 20362,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794680299070,
+          "finishedAt": 1794680854006,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16271"
+        }
+      ]
+    },
+    {
+      "id": 20363,
+      "name": "q_sale_v13_fresh_kl003_actor_fullbatch",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 2,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_kl_v13.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v13_fresh_kl003_actor_fullbatch",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead",
+        "--num-minibatches",
+        "1"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18603,
+      "attemptCount": 1,
+      "createdAt": 1794680208603,
+      "updatedAt": 1794681784337,
+      "finishedAt": 1794681784337,
+      "dependencies": [
+        {
+          "parent": 20352,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680257788
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16276,
+          "jobId": 20363,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794681333990,
+          "finishedAt": 1794681784337,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16276"
+        }
+      ]
+    },
+    {
+      "id": 20364,
+      "name": "q_sale_v14_fresh_distribution_kl003",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 2,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_distribution_kl_v14.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v14_fresh_distribution_kl003",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18605,
+      "attemptCount": 1,
+      "createdAt": 1794680385891,
+      "updatedAt": 1794682202107,
+      "finishedAt": 1794682202107,
+      "dependencies": [
+        {
+          "parent": 20353,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680385891
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16278,
+          "jobId": 20364,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794681867890,
+          "finishedAt": 1794682202107,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16278"
+        }
+      ]
+    },
+    {
+      "id": 20365,
+      "name": "q_sale_v15_fresh_fullbatch",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 2,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fullbatch_v15.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v15_fresh_fullbatch",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18607,
+      "attemptCount": 1,
+      "createdAt": 1794680385941,
+      "updatedAt": 1794682418167,
+      "finishedAt": 1794682418167,
+      "dependencies": [
+        {
+          "parent": 20360,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680888580
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16282,
+          "jobId": 20365,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794682281112,
+          "finishedAt": 1794682418167,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16282"
+        }
+      ]
+    },
+    {
+      "id": 20366,
+      "name": "q_sale_v16_clip_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_clip_v16.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18606,
+      "attemptCount": 1,
+      "createdAt": 1794680690803,
+      "updatedAt": 1794680922084,
+      "finishedAt": 1794680922084,
+      "attempts": [
+        {
+          "id": 16273,
+          "jobId": 20366,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "createdAt": 1794680888586,
+          "finishedAt": 1794680922084,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16273"
+        }
+      ]
+    },
+    {
+      "id": 20367,
+      "name": "q_sale_v16_fresh_ratio_clip02",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 1,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_clip_v16.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v16_fresh_ratio_clip02",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--clip-coef",
+        "0.2",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18608,
+      "attemptCount": 1,
+      "createdAt": 1794680788471,
+      "updatedAt": 1794681300581,
+      "finishedAt": 1794681300581,
+      "dependencies": [
+        {
+          "parent": 20366,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794680922084
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16274,
+          "jobId": 20367,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 1,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794680922091,
+          "finishedAt": 1794681300581,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16274"
+        }
+      ]
+    },
+    {
+      "id": 20368,
+      "name": "q_sale_v17_canonical_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_canonical_v17.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18610,
+      "attemptCount": 2,
+      "createdAt": 1794681118276,
+      "updatedAt": 1794682221975,
+      "finishedAt": 1794682221975,
+      "attempts": [
+        {
+          "id": 16275,
+          "jobId": 20368,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 1,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794681300584,
+          "finishedAt": 1794681333974,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16275"
+        },
+        {
+          "id": 16279,
+          "jobId": 20368,
+          "number": 2,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794682202110,
+          "finishedAt": 1794682221975,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16279"
+        }
+      ]
+    },
+    {
+      "id": 20369,
+      "name": "q_sale_v17_fresh_canonical_unconstrained",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20368] did not satisfy required outcomes",
+      "maxParallelRuns": 1,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_canonical_v17.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v17_fresh_canonical_unconstrained",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--actor-mode",
+        "pathwise",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "attemptCount": 0,
+      "createdAt": 1794681118479,
+      "updatedAt": 1794681333974,
+      "finishedAt": 1794681333974,
+      "dependencies": [
+        {
+          "parent": 20368,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794681333974
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20373,
+      "name": "q_sale_v15_fresh_fullbatch_criticlr16x",
+      "state": "cancelled",
+      "stateReason": "cancelled by request",
+      "maxParallelRuns": 2,
+      "priority": 2,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_fullbatch_v15.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v15_fresh_fullbatch_criticlr16x",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--critic-lr",
+        "0.0048",
+        "--encoder-lr",
+        "0.0003",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18614,
+      "attemptCount": 1,
+      "createdAt": 1794683059256,
+      "updatedAt": 1794683490871,
+      "finishedAt": 1794683490871,
+      "dependencies": [
+        {
+          "parent": 20360,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794683059256
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16284,
+          "jobId": 20373,
+          "number": 1,
+          "state": "cancelled",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "message": "cancelled by request",
+          "createdAt": 1794683359584,
+          "finishedAt": 1794683490871,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16284"
+        }
+      ]
+    },
+    {
+      "id": 20374,
+      "name": "q_sale_v18_fisher_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_fisher_v18.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18615,
+      "attemptCount": 1,
+      "createdAt": 1794683605495,
+      "updatedAt": 1794683674215,
+      "finishedAt": 1794683674215,
+      "attempts": [
+        {
+          "id": 16285,
+          "jobId": 20374,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794683605498,
+          "finishedAt": 1794683674215,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16285"
+        }
+      ]
+    },
+    {
+      "id": 20375,
+      "name": "q_sale_v18_fresh_fisher_kl003",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 3,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_v18.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v18_fresh_fisher_kl003",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--critic-data",
+        "fresh",
+        "--critic-updates-per-rollout",
+        "1024",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18616,
+      "attemptCount": 1,
+      "createdAt": 1794683605574,
+      "updatedAt": 1794684657549,
+      "finishedAt": 1794684657549,
+      "dependencies": [
+        {
+          "parent": 20374,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794683674215
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16286,
+          "jobId": 20375,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794683674222,
+          "finishedAt": 1794684657549,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16286"
+        }
+      ]
+    },
+    {
+      "id": 20376,
+      "name": "q_sale_v19_critic_profile",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/profile_q_sale_critic_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/critic_profile_3M",
+        "--repetitions",
+        "5",
+        "--section-replays",
+        "64",
+        "--trace-replays",
+        "32"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18617,
+      "attemptCount": 1,
+      "createdAt": 1794684939818,
+      "updatedAt": 1794684964379,
+      "finishedAt": 1794684964379,
+      "attempts": [
+        {
+          "id": 16287,
+          "jobId": 20376,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794684939823,
+          "finishedAt": 1794684964379,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16287"
+        }
+      ]
+    },
+    {
+      "id": 20377,
+      "name": "q_sale_v19_critic_candidates",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_critic_fast_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/critic_candidates_3M",
+        "--pairs",
+        "3",
+        "--candidates",
+        "block16,cache1,cache16"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18618,
+      "attemptCount": 1,
+      "createdAt": 1794685369822,
+      "updatedAt": 1794685436427,
+      "finishedAt": 1794685436427,
+      "attempts": [
+        {
+          "id": 16288,
+          "jobId": 20377,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794685369828,
+          "finishedAt": 1794685436427,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16288"
+        }
+      ]
+    },
+    {
+      "id": 20378,
+      "name": "q_sale_packed_critic_contracts",
+      "state": "failed",
+      "stateReason": "command exited with code 1",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_packed_critic.py",
+        "--contracts-only"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18619,
+      "attemptCount": 1,
+      "createdAt": 1794685369944,
+      "updatedAt": 1794685458854,
+      "finishedAt": 1794685458854,
+      "attempts": [
+        {
+          "id": 16289,
+          "jobId": 20378,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 2,
+          "exitCode": 1,
+          "message": "command exited with code 1",
+          "createdAt": 1794685436430,
+          "finishedAt": 1794685458854,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16289"
+        }
+      ]
+    },
+    {
+      "id": 20379,
+      "name": "q_sale_packed_critic_benchmark",
+      "state": "skipped",
+      "stateReason": "prerequisite jobs [20378] did not satisfy required outcomes",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_packed_critic.py",
+        "--profile",
+        "--context-label",
+        "v18_50M_two_run_baseline"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "attemptCount": 0,
+      "createdAt": 1794685469360,
+      "updatedAt": 1794685469360,
+      "finishedAt": 1794685469360,
+      "dependencies": [
+        {
+          "parent": 20378,
+          "condition": "succeeded",
+          "parentState": "failed",
+          "resolution": "violated",
+          "parentOutcome": "failed",
+          "resolvedAt": 1794685469360
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "id": 20380,
+      "name": "q_sale_v19_critic_diagnosis",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_critic_fast_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/critic_diagnosis_3M",
+        "--pairs",
+        "3",
+        "--candidates",
+        "block1,block16,cache1,autotune1,autotune_cache1"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1800000,
+      "readySequence": 18620,
+      "attemptCount": 1,
+      "createdAt": 1794685769615,
+      "updatedAt": 1794686129368,
+      "finishedAt": 1794686129368,
+      "attempts": [
+        {
+          "id": 16290,
+          "jobId": 20380,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794685769621,
+          "finishedAt": 1794686129368,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16290"
+        }
+      ]
+    },
+    {
+      "id": 20381,
+      "name": "q_sale_packed_critic_diagnosis",
+      "state": "failed",
+      "stateReason": "command exited with code 2",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_packed_critic.py",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v18/packed_critic_diagnosis"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18621,
+      "attemptCount": 1,
+      "createdAt": 1794685819910,
+      "updatedAt": 1794686230550,
+      "finishedAt": 1794686230550,
+      "attempts": [
+        {
+          "id": 16291,
+          "jobId": 20381,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 2,
+          "exitCode": 2,
+          "message": "command exited with code 2",
+          "createdAt": 1794686129391,
+          "finishedAt": 1794686230550,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16291"
+        }
+      ]
+    },
+    {
+      "id": 20382,
+      "name": "q_sale_v19_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_fisher_fast_v19.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18622,
+      "attemptCount": 1,
+      "createdAt": 1794685942511,
+      "updatedAt": 1794686327372,
+      "finishedAt": 1794686327372,
+      "attempts": [
+        {
+          "id": 16292,
+          "jobId": 20382,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794686230557,
+          "finishedAt": 1794686327372,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16292"
+        }
+      ]
+    },
+    {
+      "id": 20386,
+      "name": "q_sale_v19_critic_fusion",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_critic_fusion_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/critic_fusion_3M",
+        "--pairs",
+        "6",
+        "--profile"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18626,
+      "attemptCount": 1,
+      "createdAt": 1794686137645,
+      "updatedAt": 1794686441813,
+      "finishedAt": 1794686441813,
+      "attempts": [
+        {
+          "id": 16293,
+          "jobId": 20386,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794686327380,
+          "finishedAt": 1794686441813,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16293"
+        }
+      ]
+    },
+    {
+      "id": 20389,
+      "name": "q_sale_packed_critic_timing_diagnostic",
+      "state": "failed",
+      "stateReason": "command exited with code 2",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_packed_critic.py",
+        "--benchmark-despite-parity-failure",
+        "--profile",
+        "--output-dir",
+        "benchmarks/q_sale_v18/packed_critic_timing_diagnosis",
+        "--context-label",
+        "v18_50M_two_run_baseline"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 900000,
+      "readySequence": 18629,
+      "attemptCount": 1,
+      "createdAt": 1794686297091,
+      "updatedAt": 1794686488176,
+      "finishedAt": 1794686488176,
+      "attempts": [
+        {
+          "id": 16294,
+          "jobId": 20389,
+          "number": 1,
+          "state": "failed",
+          "maxParallelRuns": 2,
+          "exitCode": 2,
+          "message": "command exited with code 2",
+          "createdAt": 1794686441817,
+          "finishedAt": 1794686488176,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16294"
+        }
+      ]
+    },
+    {
+      "id": 20390,
+      "name": "q_sale_v19_fusion_foreach_final",
+      "state": "succeeded",
+      "maxParallelRuns": 3,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_critic_fusion_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/critic_fusion_foreach_3M",
+        "--pairs",
+        "9",
+        "--profile"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1500000,
+      "readySequence": 18630,
+      "attemptCount": 1,
+      "createdAt": 1794686576958,
+      "updatedAt": 1794687569111,
+      "finishedAt": 1794687569111,
+      "attempts": [
+        {
+          "id": 16300,
+          "jobId": 20390,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687424408,
+          "finishedAt": 1794687569111,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16300"
+        }
+      ]
+    },
+    {
+      "id": 20391,
+      "name": "q_sale_v19_fusion_contracts",
+      "state": "succeeded",
+      "maxParallelRuns": 3,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_fisher_v18.py",
+        "tests/test_q_sale_pathwise_fisher_fast_v19.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18631,
+      "attemptCount": 1,
+      "createdAt": 1794686720843,
+      "updatedAt": 1794687578576,
+      "finishedAt": 1794687578576,
+      "attempts": [
+        {
+          "id": 16301,
+          "jobId": 20391,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687520205,
+          "finishedAt": 1794687578576,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16301"
+        }
+      ]
+    },
+    {
+      "id": 20394,
+      "name": "q_sale_v19_head_reduction_benchmark",
+      "state": "succeeded",
+      "maxParallelRuns": 3,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_critic_heads_v19.py",
+        "--checkpoint",
+        "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+        "--output-dir",
+        "benchmarks/q_sale_v19/head_reductions",
+        "--pairs",
+        "9"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18634,
+      "attemptCount": 1,
+      "createdAt": 1794687118677,
+      "updatedAt": 1794687595418,
+      "finishedAt": 1794687595418,
+      "attempts": [
+        {
+          "id": 16302,
+          "jobId": 20394,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687540579,
+          "finishedAt": 1794687595418,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16302"
+        }
+      ]
+    },
+    {
+      "id": 20395,
+      "name": "q_sale_tf32x3_contracts",
+      "state": "cancelled",
+      "stateReason": "cancelled before start",
+      "maxParallelRuns": 2,
+      "priority": 4,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/benchmark_q_sale_tf32x3_v19.py",
+        "--contracts-only",
+        "--output-dir",
+        "benchmarks/q_sale_v18/tf32x3_contracts"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18635,
+      "attemptCount": 0,
+      "createdAt": 1794687325298,
+      "updatedAt": 1794687925285,
+      "finishedAt": 1794687925285,
+      "attempts": []
+    },
+    {
+      "id": 20397,
+      "name": "q_sale_v19_fresh_fisher_fast",
+      "state": "succeeded",
+      "maxParallelRuns": 2,
+      "priority": 5,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_fast_v19.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v19_fresh_fisher_fast",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--checkpoint-interval",
+        "1000000",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 2400000,
+      "readySequence": 18637,
+      "attemptCount": 1,
+      "createdAt": 1794687531021,
+      "updatedAt": 1794688284392,
+      "finishedAt": 1794688284392,
+      "dependencies": [
+        {
+          "parent": 20390,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794687569111
+        },
+        {
+          "parent": 20391,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794687578576
+        }
+      ],
+      "attempts": [
+        {
+          "id": 16304,
+          "jobId": 20397,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 2,
+          "exitCode": 0,
+          "createdAt": 1794687595423,
+          "finishedAt": 1794688284392,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16304"
+        }
+      ]
+    }
+  ],
+  "priority_reason": "Short correctness/mechanism audits use priority 3; first restored training priority 2 gates checkpoints; subsequent matched learning/unit controls priority 1 gate this ongoing analysis. All novel workloads declare maxParallelRuns=1. Queue waits are not training time.",
+  "priority_note": "Priority 3 is for bounded correctness/mechanistic audits; priority 1 is for matched actor/critic controls needed to resolve the current research question. All new jobs declare maxParallelRuns=1.",
+  "updated_at_utc": "2026-11-14T18:34:04.135044+00:00",
+  "queue_status": "Validation gates passed13/14/15/16; v17 gate queued. V16 actual clipping20367 running; later controls priority2;50M20350queuedpriority1 with health-only monitoring. User authorized prioritization; all limits1."
+}

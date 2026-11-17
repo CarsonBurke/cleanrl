@@ -1,0 +1,12 @@
+{
+  "passed": 6,
+  "beta_mean_score_max_mc_z": 1.8368033088007356,
+  "checks": [
+    "Beta analytic mean score identity",
+    "baseline invariance",
+    "zero continuation covariance for identical streams",
+    "cross-stream jackknife variance identity",
+    "normalized pressure directional finite difference",
+    "normalization scale invariance"
+  ]
+}

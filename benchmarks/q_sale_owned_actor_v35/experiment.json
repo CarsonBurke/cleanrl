@@ -1,0 +1,51 @@
+{
+  "hypothesis": "Training a policy-owned state encoder through expected Q, jointly constrained with the policy head, improves over transferring critic SALE features.",
+  "script": "cleanrl/ppo_continuous_action_q_sale_owned_actor_v35.py",
+  "implementation_sha256": "1eff0613c86aeee74862434d97fa59af7c5194abe42009e185898d03f739ef4f",
+  "reference": "HalfCheetah-v4__q_sale_v28_fast_zs_distill__1__1794693544",
+  "validation_job_id": 20941,
+  "training_job_id": 20942,
+  "max_parallel_runs": 1,
+  "env_id": "HalfCheetah-v4",
+  "seed": 1,
+  "requested_timesteps": 8000000,
+  "critic_control": "v28 fast critic, SALE objective, LAP, raw rewards, target staging and normalization unchanged",
+  "policy": "same head and initial state features as v28; actor encoder learns from Q only; no auxiliary SALE loss, snapshot transfer or distillation",
+  "constraint": "full joint encoder/head analytic Beta Fisher; exact stored-behavior forward KL <= 0.03; same Q gain acceptance",
+  "monitoring": {
+    "autocull_reference": "q_sale_v28_fast_zs_distill__1__1794693544",
+    "only": "q_sale_v35_owned_actor",
+    "enforce": "all",
+    "watch_seconds": 600
+  },
+  "status": "blocked before CUDA validation: machine-wide mlq queue is paused",
+  "baseline_last100_return": 15785.278747177124,
+  "comparison_steps": [
+    1000000,
+    2000000,
+    3000000,
+    4000000,
+    6000000,
+    7995008
+  ],
+  "last_queue_observation": {
+    "time_utc": "2026-11-17T16:44:44.466574+00:00",
+    "daemon_paused": true,
+    "active_leases": 0,
+    "jobs": [
+      {
+        "id": 20941,
+        "state": "queued",
+        "eligibility": "paused"
+      },
+      {
+        "id": 20942,
+        "state": "queued",
+        "eligibility": "waiting_for_dependencies: jobs [20941]"
+      }
+    ]
+  },
+  "validation_result": null,
+  "benchmark_result": null,
+  "stewardship_note": "Observed shared queue progression and starvation, then a global daemon pause; no priorities, global pause state, or other jobs were changed. CUDA tests and full dependent training remain submitted."
+}

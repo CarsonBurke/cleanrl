@@ -1,0 +1,50 @@
+{
+  "source_trace": "critic_trace.json",
+  "filter": "ph == 'X' and cat == 'kernel'; CUDA user annotation, runtime calls and memory activity excluded",
+  "scope": "Instrumented same-process kernel duration attribution, not end-to-end or aggregate throughput. Overlapping kernels need not sum to wall time.",
+  "replays": 32,
+  "kernel_count": 10592,
+  "summed_kernel_duration_us": 20473.757000000114,
+  "categories": {
+    "other_kernels": {
+      "count": 5728,
+      "duration_us": 6645.099000000119,
+      "share_of_summed_kernel_time": 0.3245666635586269
+    },
+    "lap_scan": {
+      "count": 64,
+      "duration_us": 82.33599999999998,
+      "share_of_summed_kernel_time": 0.004021538401574246
+    },
+    "indexing": {
+      "count": 672,
+      "duration_us": 1263.6229999999953,
+      "share_of_summed_kernel_time": 0.061719155893077575
+    },
+    "lap_search": {
+      "count": 32,
+      "duration_us": 99.77399999999999,
+      "share_of_summed_kernel_time": 0.004873262879890556
+    },
+    "matrix_other": {
+      "count": 2016,
+      "duration_us": 7876.901999999999,
+      "share_of_summed_kernel_time": 0.3847316347458825
+    },
+    "split_k_reduction": {
+      "count": 1952,
+      "duration_us": 2823.766000000001,
+      "share_of_summed_kernel_time": 0.1379212423005697
+    },
+    "adam": {
+      "count": 64,
+      "duration_us": 1569.5580000000002,
+      "share_of_summed_kernel_time": 0.07666194338440138
+    },
+    "beta_sampling": {
+      "count": 64,
+      "duration_us": 112.69899999999996,
+      "share_of_summed_kernel_time": 0.005504558835977165
+    }
+  }
+}

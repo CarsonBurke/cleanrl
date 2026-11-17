@@ -1,0 +1,59 @@
+{
+  "fresh1M": {
+    "source": "benchmarks/q_sale_v8/fresh_q_1M/sale_mechanisms.npz",
+    "sha256": "decb867ef9d4c24864005a2c0435483f92da707ef54e8c68e1589782d05dd0e4",
+    "all": {
+      "relative_delta": 0.3444232090310029,
+      "cosine": 0.9438436450839363,
+      "norm_ratio": 1.0411481839531262
+    },
+    "mean": {
+      "relative_delta": 0.3461033469473755,
+      "cosine": 0.9432803310076902,
+      "norm_ratio": 1.0410827319708202
+    },
+    "concentration": {
+      "relative_delta": 0.2020550665495582,
+      "cosine": 0.981467043623471,
+      "norm_ratio": 1.0455280117502688
+    }
+  },
+  "fresh3M": {
+    "source": "benchmarks/q_sale_v8/fresh_q_3M/sale_mechanisms.npz",
+    "sha256": "737b57bd05a3421d9cef80763dc9e3d9ab5f2c8022b9e44f277eff59902ea3ae",
+    "all": {
+      "relative_delta": 0.2112428069563082,
+      "cosine": 0.9777804119238209,
+      "norm_ratio": 1.0038199478777663
+    },
+    "mean": {
+      "relative_delta": 0.21161574640070457,
+      "cosine": 0.9776923693456132,
+      "norm_ratio": 1.003452672165388
+    },
+    "concentration": {
+      "relative_delta": 0.1773022260643902,
+      "cosine": 0.9853611515512909,
+      "norm_ratio": 1.0340712978647049
+    }
+  },
+  "replay8M": {
+    "source": "benchmarks/q_sale_v9/replay_q_8M/sale_mechanisms.npz",
+    "sha256": "0605fd1b200210c8f9ecc67649760c21c9dfc850fcc3c9dd79b57332cdae27e1",
+    "all": {
+      "relative_delta": 0.23041003791902967,
+      "cosine": 0.9787009157832267,
+      "norm_ratio": 1.0833157719403497
+    },
+    "mean": {
+      "relative_delta": 0.23092919268810397,
+      "cosine": 0.9786640364120667,
+      "norm_ratio": 1.0840755547672143
+    },
+    "concentration": {
+      "relative_delta": 0.1745850154402049,
+      "cosine": 0.984936619205714,
+      "norm_ratio": 1.0090212921044293
+    }
+  }
+}

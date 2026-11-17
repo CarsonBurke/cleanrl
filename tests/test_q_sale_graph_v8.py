@@ -1,0 +1,475 @@
+"""TD7 representation, target staging, on-policy labels, and captured-update contracts."""
+from types import SimpleNamespace
+
+import gymnasium as gym
+import numpy as np
+import pytest
+import torch
+from torch.distributions import Beta
+
+from cleanrl.ppo_continuous_action_q_sale_graph_v8 import (
+    Agent, Args, CriticTrainer, LAPBuffer, TrackingObsNorm, actor_loss, avg_l1_norm,
+    beta_kl, checkpoint_payload, lap_huber, normalize_rows, raw_transition_observations,
+    save_checkpoint, validate_args,
+)
+from cleanrl.shared.rollout_graph import graph_compile
+from cleanrl.shared.runtime import configure_runtime
+from cleanrl.shared.vector_norm import VectorRewardNorm
+
+
+@pytest.fixture(autouse=True)
+def cuda_runtime():
+    assert torch.cuda.is_available(), "SALE-Q tests require CUDA"
+    configure_runtime(cudnn_deterministic=True, matmul_precision="highest", allow_tf32=False)
+    torch.manual_seed(1)
+
+
+def small_system(**overrides):
+    options = dict(num_envs=2, num_steps=8, num_minibatches=2, hidden_dim=16,
+                   zs_dim=8, critic_batch_size=4, critic_updates_per_rollout=4,
+                   target_update_samples=8, replay_capacity=32, baseline_samples=3,
+                   next_policy_samples=2, compile=False)
+    options.update(overrides)
+    args = validate_args(Args(**options))
+    spaces = SimpleNamespace(single_action_space=gym.spaces.Box(-1., 1., (2,), np.float32),
+                             single_observation_space=gym.spaces.Box(-np.inf, np.inf, (4,), np.float32))
+    agent = Agent(spaces, args).cuda()
+    buffer = LAPBuffer(args.replay_capacity, 4, 2, torch.device("cuda"))
+    trainer = CriticTrainer(agent, buffer, args, torch.device("cuda"))
+    return args, agent, buffer, trainer
+
+
+def add_data(buffer):
+    fields = {
+        "raw_observations": torch.randn(8, 2, 4, device="cuda"),
+        "raw_next": torch.randn(8, 2, 4, device="cuda"),
+        "native_actions": torch.rand(8, 2, 2, device="cuda")*.8+.1,
+        "raw_rewards": torch.randn(8, 2, 1, device="cuda"),
+        "env_ids": torch.tensor([0., 1.], device="cuda").view(1, 2, 1).expand(8, -1, -1),
+        "clusters": torch.arange(16, device="cuda").view(8, 2, 1).float()//4,
+    }
+    buffer.add(fields, torch.zeros(8, 2, device="cuda"), torch.zeros(8, 2, device="cuda"), fresh=True)
+    return fields
+
+
+def test_sale_encoder_matches_author_formula_and_uses_action_path():
+    _, agent, _, _ = small_system()
+    state = torch.randn(12, 4, device="cuda")
+    action = torch.randn(12, 2, device="cuda", requires_grad=True)
+    encoder = agent.encoder
+    expected = avg_l1_norm(encoder.zs3(torch.nn.functional.elu(encoder.zs2(torch.nn.functional.elu(encoder.zs1(state))))))
+    zs = encoder.zs(state)
+    torch.testing.assert_close(zs, expected)
+    torch.testing.assert_close(zs.abs().mean(-1), torch.ones(12, device="cuda"))
+    zsa = encoder.zsa(zs, action)
+    expected_zsa = encoder.zsa3(torch.nn.functional.elu(encoder.zsa2(torch.nn.functional.elu(encoder.zsa1(torch.cat((zs, action), 1))))))
+    torch.testing.assert_close(zsa, expected_zsa)
+    assert torch.autograd.grad(zsa.square().sum(), action)[0].abs().sum() > 0
+
+
+def test_critic_features_reconstruct_unrestricted_twins_and_reach_all_inputs():
+    _, agent, _, _ = small_system()
+    state = torch.randn(12, 4, device="cuda", requires_grad=True)
+    action = torch.randn(12, 2, device="cuda", requires_grad=True)
+    zs = torch.randn(12, 8, device="cuda", requires_grad=True)
+    zsa = torch.randn(12, 8, device="cuda", requires_grad=True)
+    features = agent.critic.features(state, action, zsa, zs)
+    values = agent.critic(state, action, zsa, zs)
+    reconstructed = (features*agent.critic.head_weight[:, None, :]).sum(-1)+agent.critic.head_bias[:, None]
+    torch.testing.assert_close(values, reconstructed.T)
+    assert features.shape == (2, 12, 16)
+    for gradient in torch.autograd.grad(values.sum(), (state, action, zsa, zs)):
+        assert gradient.abs().sum() > 0
+
+
+def test_encoder_refresh_copies_old_fixed_before_online_encoder():
+    _, agent, buffer, trainer = small_system()
+    add_data(buffer)
+    with torch.no_grad():
+        for p in agent.encoder.parameters():
+            p.fill_(3.)
+        for p in agent.fixed_encoder.parameters():
+            p.fill_(2.)
+        for p in agent.fixed_encoder_target.parameters():
+            p.fill_(1.)
+        for p in agent.critic.parameters():
+            p.fill_(4.)
+        trainer.running_min.fill_(-2.)
+        trainer.running_max.fill_(7.)
+    trainer.hard_update()
+    assert all(torch.all(p == 2.) for p in agent.fixed_encoder_target.parameters())
+    assert all(torch.all(p == 3.) for p in agent.fixed_encoder.parameters())
+    assert all(torch.all(p == 4.) for p in agent.critic_target.parameters())
+    assert trainer.min_target == -2 and trainer.max_target == 7
+
+
+def test_target_refresh_counts_sampled_examples_not_full_rollout_updates():
+    _, _, buffer, trainer = small_system(critic_updates_per_rollout=3)
+    add_data(buffer)
+    class Replay:
+        def replay(self):
+            trainer.metrics.zero_()
+    trainer.graph = Replay()
+    trainer.train_rollout()
+    assert trainer.sampled_examples == 12 and trainer.updates == 3
+    assert trainer.target_version == 1 and trainer.next_target_update == 16
+    trainer.train_rollout()
+    assert trainer.sampled_examples == 24 and trainer.target_version == 3
+
+
+def test_huber_scale_and_priority_floor_match_author_td7():
+    errors = torch.tensor([[.25, 2.], [.5, 1.5]], device="cuda", requires_grad=True)
+    loss = lap_huber(errors, 1.)
+    torch.testing.assert_close(loss, torch.tensor((.5*.25**2+2+.5*.5**2+1.5)/2, device="cuda"))
+    loss.backward()
+    torch.testing.assert_close(errors.grad, torch.tensor([[.125, .5], [.25, .5]], device="cuda"))
+    priorities = errors.detach().max(1).values.clamp_min(1.).pow(.4)
+    assert torch.all(priorities >= 1.)
+
+
+def test_fresh_buffer_discards_old_rows_and_resets_priorities():
+    _, _, buffer, _ = small_system()
+    fields = add_data(buffer)
+    buffer.priority[:buffer.size].fill_(5.)
+    buffer.max_priority.fill_(5.)
+    buffer.add(fields, torch.ones(8, 2, device="cuda"), torch.zeros(8, 2, device="cuda"), fresh=True)
+    assert buffer.size == 16
+    torch.testing.assert_close(buffer.priority[:16], torch.ones(16, device="cuda"))
+    assert torch.count_nonzero(buffer.priority[16:]) == 0
+    buffer.add(fields, torch.zeros(8, 2, device="cuda"), torch.zeros(8, 2, device="cuda"), fresh=False)
+    assert buffer.size == 32
+
+
+def test_lap_sampling_never_selects_unused_rows_and_reports_actual_probabilities():
+    _, _, buffer, _ = small_system()
+    add_data(buffer)
+    buffer.priority[:15].fill_(1.)
+    buffer.priority[15] = 1000.
+    _, indices, probability = buffer.sample(1024)
+    assert torch.all(indices < buffer.size)
+    assert (indices == 15).float().mean() > .95
+    torch.testing.assert_close(probability, buffer.priority[indices]/buffer.priority.sum())
+
+
+def test_raw_replay_renormalizes_using_current_per_environment_statistics():
+    _, _, buffer, _ = small_system()
+    add_data(buffer)
+    rows = buffer.data[:2].clone()
+    f = buffer.fields
+    rows[:, f["raw_observations"]] = torch.tensor([[2., 4., 6., 8.], [6., 8., 10., 12.]], device="cuda")
+    rows[:, f["raw_next"]] = rows[:, f["raw_observations"]]+1
+    rows[:, f["raw_rewards"]] = torch.tensor([[2.], [8.]], device="cuda")
+    means = torch.tensor([[1., 2., 3., 4.], [3., 4., 5., 6.]], device="cuda")
+    scales = means.clone()
+    norm, _, _, reward, _ = normalize_rows(rows, f, means, scales, torch.tensor([2., 4.], device="cuda"))
+    torch.testing.assert_close(norm, torch.ones_like(norm))
+    torch.testing.assert_close(reward.flatten(), torch.tensor([1., 2.], device="cuda"))
+
+
+@pytest.mark.parametrize("range_enabled", [True, False])
+def test_twin_min_bootstrap_target_range_and_terminal_mask(range_enabled):
+    args, agent, _, trainer = small_system(target_range=range_enabled)
+    with torch.no_grad():
+        for p in agent.critic_target.parameters():
+            p.zero_()
+        agent.critic_target.q3.bias.fill_(5.)
+        agent.critic_target.q6.bias.fill_(3.)
+        trainer.min_target.fill_(-1.)
+        trainer.max_target.fill_(1.)
+    state = torch.randn(4, 4, device="cuda")
+    action = torch.randn(4, 2, device="cuda")
+    done = torch.tensor([[0.], [1.], [0.], [1.]], device="cuda")
+    _, _, target, _, clipped_fraction, before, after = trainer._critic_loss(state, action, state, torch.full((4, 1), 2., device="cuda"), done)
+    expected_bootstrap = 1. if range_enabled else 3.
+    torch.testing.assert_close(target, 2.+args.gamma*(1-done)*expected_bootstrap)
+    torch.testing.assert_close(before, torch.full_like(before, 3.))
+    torch.testing.assert_close(after, torch.full_like(after, expected_bootstrap))
+    assert clipped_fraction == float(range_enabled)
+
+
+def test_sale_and_critic_losses_do_not_update_actor_or_frozen_encoder():
+    _, agent, _, trainer = small_system()
+    state, next_state = torch.randn(4, 4, device="cuda"), torch.randn(4, 4, device="cuda")
+    action = torch.randn(4, 2, device="cuda")
+    trainer._encoder_loss(state, action, next_state).backward()
+    assert any(p.grad is not None for p in agent.encoder.parameters())
+    assert all(p.grad is None for p in agent.critic.parameters())
+    agent.zero_grad(set_to_none=True)
+    trainer._critic_loss(state, action, next_state, torch.ones(4, 1, device="cuda"), torch.zeros(4, 1, device="cuda"))[0].backward()
+    assert any(p.grad is not None for p in agent.critic.parameters())
+    assert all(p.grad is None for p in agent.encoder.parameters())
+    assert all(p.grad is None for p in agent.actor.parameters())
+    assert all(p.grad is None for p in agent.fixed_encoder.parameters())
+
+
+def test_pre_fit_actor_labels_are_detached_snapshots():
+    _, agent, _, _ = small_system()
+    state, native = torch.randn(12, 4, device="cuda"), torch.rand(12, 2, device="cuda")*.8+.1
+    with torch.no_grad():
+        snapshot = tuple(x.clone() for x in agent.rollout_statistics(state, native))
+        old_q_adv = snapshot[4].clone()
+        for p in agent.critic.parameters():
+            p.mul_(2.)
+    assert all(not x.requires_grad for x in snapshot)
+    torch.testing.assert_close(snapshot[4], old_q_adv)
+    with torch.no_grad():
+        new_q = agent.q_values(state, 2*native-1).mean(1)
+    assert not torch.allclose(snapshot[6], new_q)
+
+
+def test_mc_value_is_twin_mean_policy_expectation_with_reproducible_draws():
+    _, agent, _, _ = small_system()
+    states = torch.randn(7, 4, device="cuda")
+    with torch.no_grad():
+        rng = torch.cuda.get_rng_state()
+        actual = agent.get_value(states)
+        torch.cuda.set_rng_state(rng)
+        alpha, beta = agent.policy(states)
+        native = Beta(alpha, beta).sample((agent.baseline_samples,)).clamp(1e-6, 1-1e-6)
+        repeated = states[None].expand(agent.baseline_samples, -1, -1).reshape(-1, 4)
+        expected = agent.q_values(repeated, (2*native-1).reshape(-1, 2)).mean(1).view(agent.baseline_samples, -1).mean(0)
+    torch.testing.assert_close(actual, expected)
+
+
+def test_compiled_beta_draws_are_capture_safe_and_advance_rng():
+    alpha = torch.full((16, 2), 2., device="cuda")
+    beta = torch.full_like(alpha, 3.)
+    output = torch.empty_like(alpha)
+    sample = graph_compile(lambda a, b: Beta(a, b, validate_args=False).sample())
+    stream = torch.cuda.Stream()
+    stream.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(stream):
+        for _ in range(3):
+            output.copy_(sample(alpha, beta))
+    stream.synchronize()
+    graph = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph, stream=stream):
+        output.copy_(sample(alpha, beta))
+    torch.cuda.current_stream().wait_stream(stream)
+    graph.replay()
+    first = output.clone()
+    graph.replay()
+    second = output.clone()
+    assert torch.all((first > 0) & (first < 1))
+    assert not torch.equal(first, second)
+
+
+def test_captured_sale_step_restores_warmup_and_preserves_fixed_models():
+    _, agent, buffer, trainer = small_system(compile=True, target_range=False)
+    add_data(buffer)
+    before = {name: p.detach().clone() for name, p in agent.named_parameters()}
+    priorities = buffer.priority.clone()
+    trainer.capture()
+    for name, p in agent.named_parameters():
+        torch.testing.assert_close(p, before[name], rtol=0, atol=0)
+    torch.testing.assert_close(buffer.priority, priorities, rtol=0, atol=0)
+    trainer.graph.replay()
+    assert any(not torch.equal(p, before[name]) for name, p in agent.named_parameters() if name.startswith("critic."))
+    assert any(not torch.equal(p, before[name]) for name, p in agent.named_parameters() if name.startswith("encoder."))
+    for name, p in agent.named_parameters():
+        if name.startswith(("actor.", "fixed_encoder.", "critic_target.", "fixed_encoder_target.")):
+            torch.testing.assert_close(p, before[name], rtol=0, atol=0)
+    assert trainer.history_position == 1
+    torch.testing.assert_close(trainer.history["probabilities"][0], torch.full((4,), 1/16, device="cuda"))
+
+
+def test_compiled_ppo_forward_backward_matches_eager_and_routes_only_actor():
+    args, agent, _, _ = small_system()
+    state, native = torch.randn(16, 4, device="cuda"), torch.rand(16, 2, device="cuda")*.8+.1
+    with torch.no_grad():
+        alpha, beta = agent.policy(state)
+        old_logprob = (Beta(alpha, beta).log_prob(native)-agent.log_action_scale).sum(-1)
+    labels = torch.randn(16, device="cuda")
+    def objective(obs, act, old, adv):
+        return actor_loss(agent, obs, act, old, adv, args)
+    expected_loss, expected_metrics = objective(state, native, old_logprob, labels)
+    expected_loss.backward()
+    gradients = [p.grad.clone() for p in agent.actor.parameters()]
+    agent.zero_grad(set_to_none=True)
+    compiled = graph_compile(objective)
+    loss, metrics = compiled(state, native, old_logprob, labels)
+    loss.backward()
+    torch.testing.assert_close(loss, expected_loss, atol=1e-6, rtol=1e-5)
+    torch.testing.assert_close(metrics, expected_metrics, atol=1e-6, rtol=1e-5)
+    for p, expected in zip(agent.actor.parameters(), gradients):
+        torch.testing.assert_close(p.grad, expected, atol=1e-5, rtol=1e-4)
+    assert all(p.grad is None for p in agent.critic.parameters())
+    assert all(p.grad is None for p in agent.encoder.parameters())
+
+
+def test_checkpoint_preserves_prefit_sources_optimizers_history_and_normalizers(tmp_path):
+    args, agent, buffer, trainer = small_system()
+    add_data(buffer)
+    obs_norm, rew_norm = TrackingObsNorm(2, (4,)), VectorRewardNorm(2, args.gamma)
+    optimizer = torch.optim.Adam(agent.actor.parameters(), lr=args.actor_lr)
+    prefit = {"critic": {k: v.detach().clone() for k, v in agent.critic.state_dict().items()},
+              "fixed_encoder": agent.fixed_encoder.state_dict(), "actor": agent.actor.state_dict()}
+    audit = {"observations": torch.randn(16, 4, device="cuda"), "native_actions": torch.rand(16, 2, device="cuda")}
+    payload = checkpoint_payload(agent, trainer, optimizer, args, obs_norm, rew_norm, 100, 2, audit, prefit, None)
+    save_checkpoint(tmp_path, payload, "test")
+    loaded = torch.load(tmp_path/"checkpoint.pt", weights_only=False)
+    assert loaded["prefit_matches_audit"]
+    assert set(loaded["optimizers"]) == {"actor", "critic", "encoder"}
+    assert loaded["training_history"]["targets"].device.type == "cpu"
+    assert loaded["training_history"]["clusters"].shape == (4, 4, 1)
+    assert (tmp_path/"checkpoint_100.pt").exists()
+    torch.testing.assert_close(loaded["prefit"]["critic"]["q3.weight"], prefit["critic"]["q3.weight"].cpu())
+    assert "obs_counts" in loaded["normalizers"]
+
+
+def test_tracking_normalization_keeps_final_transition_and_reset_distinct():
+    norm = TrackingObsNorm(2, (4,))
+    reset = np.zeros((2, 4))
+    finals = np.empty(2, dtype=object)
+    finals[:] = [None, np.full(4, 7.)]
+    infos = {"final_observation": finals, "_final_observation": [False, True]}
+    actual_transition = raw_transition_observations(reset, [False, False], [False, True], infos)
+    norm.normalize_step(reset, [False, False], [False, True], infos)
+    np.testing.assert_array_equal(actual_transition[1], np.full(4, 7.))
+    np.testing.assert_array_equal(norm.raw, reset)
+
+
+def test_duplicate_priority_updates_use_the_largest_observed_error():
+    _, _, buffer, _ = small_system()
+    add_data(buffer)
+    indices = torch.tensor([3, 3, 4, 3], device="cuda")
+    buffer.update_priorities(indices, torch.tensor([2., 7., 4., 5.], device="cuda"))
+    torch.testing.assert_close(buffer.priority[3:5], torch.tensor([7., 4.], device="cuda"))
+    torch.testing.assert_close(buffer.priority[:3], torch.ones(3, device="cuda"))
+
+
+def test_production_graph_lifetime_across_rollouts():
+    """Exercise graph ownership across the large intervening forwards that v7 missed.
+
+    Q_SALE_GRAPH_IMPL=v7 checks the frozen failing implementation. Interleave
+    can be none, refill, beta, forward, gae, or all to isolate the failing boundary.
+    """
+    import importlib
+    import os
+    implementation = os.environ.get("Q_SALE_GRAPH_IMPL", "v8")
+    module = importlib.import_module(
+        "cleanrl.ppo_continuous_action_q_sale_v7" if implementation == "v7"
+        else "cleanrl.ppo_continuous_action_q_sale_graph_v8")
+    interleave = os.environ.get("Q_SALE_GRAPH_INTERLEAVE", "all")
+    assert interleave in {"none", "refill", "beta", "forward", "gae", "all"}
+    target_updates = os.environ.get("Q_SALE_GRAPH_TARGET_UPDATES", "1") != "0"
+    args = module.validate_args(module.Args(
+        actor_mode="q", critic_data="fresh", num_envs=16, num_steps=1024,
+        hidden_dim=256, zs_dim=256, critic_batch_size=256,
+        critic_updates_per_rollout=256,
+        target_update_samples=64000 if target_updates else 640000000,
+        compile=True, baseline_samples=8,
+    ))
+    spaces = SimpleNamespace(single_action_space=gym.spaces.Box(-1., 1., (6,), np.float32),
+                             single_observation_space=gym.spaces.Box(-np.inf, np.inf, (17,), np.float32))
+    agent = module.Agent(spaces, args).cuda()
+    buffer = module.LAPBuffer(args.batch_size, 17, 6, torch.device("cuda"))
+    trainer = module.CriticTrainer(agent, buffer, args, torch.device("cuda"))
+    states = torch.randn(args.batch_size, 17, device="cuda")
+    native = torch.rand(args.batch_size, 6, device="cuda")*.8+.1
+    next_states = torch.randn_like(states)
+    fields = {
+        "raw_observations": states.view(1024, 16, 17),
+        "raw_next": next_states.view(1024, 16, 17),
+        "native_actions": native.view(1024, 16, 6),
+        "raw_rewards": torch.randn(1024, 16, 1, device="cuda")*.1,
+        "env_ids": torch.arange(16, device="cuda").float().view(1, 16, 1).expand(1024, -1, -1),
+        "clusters": torch.arange(16, device="cuda").float().view(1, 16, 1).expand(1024, -1, -1),
+    }
+    terms = torch.zeros(1024, 16, device="cuda")
+    observations_norm = SimpleNamespace(means=np.zeros((16, 17)), variances=np.ones((16, 17)), epsilon=1e-8)
+    reward_norm = SimpleNamespace(variances=np.ones(16), epsilon=1e-8)
+    statistics = graph_compile(agent.rollout_statistics)
+    values = graph_compile(agent.get_value)
+    gae = (module.make_gae_fn(args) if implementation != "v7" else
+           module.get_gae_fn(compiled=True, mode=args.compile_mode, explicit_next_values=True))
+    retained = None
+    gae_values = torch.zeros(1024, 16, device="cuda")
+    actor_optimizer = torch.optim.Adam(agent.actor.parameters(), lr=args.actor_lr, fused=True)
+    def actor_objective(obs, actions, old_logprobs, labels):
+        return module.actor_loss(agent, obs, actions, old_logprobs, labels, args)
+    compiled_actor = (torch.compile(actor_objective, fullgraph=True, dynamic=False, mode=args.compile_mode)
+                      if implementation == "v7" else graph_compile(actor_objective))
+    for rollout in range(3):
+        # Match first-iteration compilation order and retain snapshots through
+        # the critic burst just as the real actor update does.
+        if rollout == 0 or interleave in {"forward", "all"}:
+            with torch.no_grad():
+                retained = tuple(value.clone() for value in statistics(states, native))
+                tail = values(next_states).clone()
+            torch.cuda.synchronize()
+            assert all(torch.isfinite(value).all() for value in retained)
+            assert torch.isfinite(tail).all()
+            print(f"{implementation} {interleave} rollout={rollout} large-forwards-complete", flush=True)
+        elif interleave == "beta":
+            alpha = torch.full((8, args.batch_size, 6), 2., device="cuda")
+            beta = torch.full_like(alpha, 3.)
+            with torch.no_grad():
+                detached_draws = Beta(alpha, beta, validate_args=False).sample()
+            torch.cuda.synchronize()
+            assert torch.isfinite(detached_draws).all()
+            print(f"{implementation} beta rollout={rollout} beta-draws-complete", flush=True)
+        if rollout == 0 or interleave in {"gae", "all"}:
+            with torch.no_grad():
+                base = retained[0].view(1024, 16) if retained is not None else gae_values
+                next_base = tail.view(1024, 16) if retained is not None else gae_values
+                advantages, returns = gae(fields["raw_rewards"].squeeze(-1), base,
+                                          terms, terms, next_base, args.gamma, args.gae_lambda)
+                advantages, returns = advantages.clone(), returns.clone()
+            torch.cuda.synchronize()
+            assert torch.isfinite(advantages).all() and torch.isfinite(returns).all()
+            print(f"{implementation} {interleave} rollout={rollout} gae-complete", flush=True)
+        if rollout == 0 or interleave in {"refill", "all"}:
+            buffer.add(fields, terms, terms, fresh=True)
+            trainer.set_normalizers(observations_norm, reward_norm)
+            torch.cuda.synchronize()
+        print(f"{implementation} {interleave} rollout={rollout} critic-burst-start", flush=True)
+        metrics = trainer.train_rollout()
+        torch.cuda.synchronize()
+        assert torch.isfinite(metrics).all()
+        assert trainer.updates == (rollout+1)*256
+        print(f"{implementation} {interleave} rollout={rollout} critic-burst-complete", flush=True)
+        if rollout > 0 and interleave == "all":
+            # The real trainer skips only the initial actor burst. Two calls
+            # cover the actor compiler's warmup/record boundary before the
+            # following manual critic replay.
+            for _ in range(2):
+                loss, _ = compiled_actor(states[:512], native[:512], retained[1][:512], retained[4][:512])
+                actor_optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(agent.actor.parameters(), args.max_grad_norm)
+                actor_optimizer.step()
+            torch.cuda.synchronize()
+            print(f"{implementation} all rollout={rollout} actor-updates-complete", flush=True)
+    assert retained is not None
+
+
+def test_beta_graph_survives_large_eager_and_compiled_sampling_between_replays():
+    small_alpha = torch.full((256, 6), 2., device="cuda")
+    small_beta = torch.full_like(small_alpha, 3.)
+    output = torch.empty_like(small_alpha)
+    sample = graph_compile(lambda a, b: Beta(a, b, validate_args=False).sample())
+    stream = torch.cuda.Stream()
+    stream.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(stream):
+        for _ in range(3):
+            output.copy_(sample(small_alpha, small_beta))
+    stream.synchronize()
+    graph = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(graph, stream=stream):
+        output.copy_(sample(small_alpha, small_beta))
+    torch.cuda.current_stream().wait_stream(stream)
+    graph.replay()
+    first = output.clone()
+    large_alpha = torch.full((8, 16384, 6), 2., device="cuda")
+    large_beta = torch.full_like(large_alpha, 3.)
+    for large_sample in (lambda: Beta(large_alpha, large_beta, validate_args=False).sample(),
+                         lambda: sample(large_alpha, large_beta)):
+        large_output = large_sample()
+        torch.cuda.synchronize()
+        assert torch.isfinite(large_output).all()
+        graph.replay()
+        torch.cuda.synchronize()
+        assert torch.isfinite(output).all()
+        assert not torch.equal(output, first)
+        first = output.clone()

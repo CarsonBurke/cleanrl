@@ -1,0 +1,5196 @@
+{
+  "checkpoint_sha256": "67aac8cf336ea9e43a78d10e737030759f3540c79c3007a72445d9cce68384bd",
+  "module_sha256": "56a8abda4cc58c7cb6083779fe91cc7a5d23e06e7d6ef35e036b1f479237ddb1",
+  "audit_sha256": "92bbbd8dd7e3419d8f8204f210cb43f1f3107f338080567efb6004506d9a3097",
+  "mechanism_source_sha256": "afc87749d3f075581a65bd4ed84179c47a49818eba82836a424060f18c203543",
+  "physics_bank_sha256": "622c00c514988b2f8723cfaabe72b7c87496c9bf1a4af7dedc8915f286011dd9",
+  "physics_metadata_sha256": "8400ed10cfe17358d27abc0b9152007313ff8cf334c82a25d889be7bd3f93483",
+  "runtime_precision": {
+    "float32_matmul_precision": "highest",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_deterministic": true,
+    "note": "Matches precise physics-bank and conditional-head audit highest/TF32-disabled policy."
+  },
+  "behavior_actor_bank_identity_errors": {
+    "alpha": {
+      "max_absolute": 0.0,
+      "max_relative": 0.0
+    },
+    "beta": {
+      "max_absolute": 0.0,
+      "max_relative": 0.0
+    }
+  },
+  "behavior_actor_bank_identity_tolerance": {
+    "rtol": 2e-05,
+    "atol": 2e-06
+  },
+  "actor_update": "pathwise",
+  "actor_score_integral_scope": "Score-function integration estimates derivatives of frozen expected Q for the saved behavior Beta policy, including for a pathwise actor. This does not reconstruct the optimizer estimator or any PPO update.",
+  "critic_reward_units": "raw",
+  "checkpoint_reward_units_metadata": {
+    "critic": "raw",
+    "mc_baseline": "raw",
+    "point_q": "raw",
+    "actor_advantages": "raw",
+    "gae_values": "normalized_frozen_owner_scale",
+    "gae_rewards": "normalized_frozen_owner_scale_clipped_10",
+    "gae_scale_snapshot": "end_of_rollout",
+    "rollout_normalized_rewards": "normalized_time_varying_scale_clipped_10"
+  },
+  "states": 16,
+  "first_actions_per_state": 64,
+  "source_episode_clusters": 16,
+  "score_mean": {
+    "n": 192,
+    "mean": 0.006116824998617707,
+    "median": 0.013838947748099645,
+    "min": -1.3506306184131147,
+    "max": 0.7220742942913677,
+    "rms": 0.2580380600974282
+  },
+  "action_bank_sampling": {
+    "method": "Independent CUDA Beta draws, isolated CUDA RNG fork",
+    "first_action_seed": 310002,
+    "native_clipping_epsilon": 1e-06,
+    "native_clipping_fraction": 0.0,
+    "replicate_semantics": "The same IID first-action bank is reused across independent continuation replicates; every action at one state shares its continuation quantiles."
+  },
+  "normalization_diagnostic": {
+    "bank_expected_action_advantage_std": 1.2402101646368113,
+    "global_scale_derivative_max_absolute": 5.4544180658200325e-08,
+    "expected_eps_only_scale_derivative_max_absolute": 5.4544179549498466e-08,
+    "scale_identity_max_error": 4.281778406097797e-15,
+    "scope": "Fresh action-bank within-state centering and global action variance; full normalizer derivative included. Not historical MC8 baseline/minibatch512 PPO uncertainty.",
+    "actual_movement_projected_normalized_pressure": 1.3791076686352772,
+    "actual_movement_projected_normalized_head_variance": 4.4572489512768
+  },
+  "reward_normalization": {
+    "reward_scale": {
+      "n": 16,
+      "mean": 299.5611145763871,
+      "median": 301.02886521999085,
+      "min": 282.4935047877228,
+      "max": 306.9326291650312,
+      "rms": 299.62850888361277
+    },
+    "reward_scale_cv": 0.021213303759423534,
+    "per_owner_reward_scale": [
+      296.9671437623741,
+      293.1277419249426,
+      301.29093868735936,
+      302.4313501334412,
+      303.9060040632135,
+      305.42571264358554,
+      299.0702777139275,
+      304.22888289903733,
+      306.9326291650312,
+      288.7351338694251,
+      305.4078014509981,
+      300.7667917526223,
+      303.16144888880206,
+      282.4935047877228,
+      299.4290163867905,
+      299.60345509292114
+    ],
+    "scope": "Per-owner associations are descriptive. History was LAP-resampled; sampling frequency is not reweighted again.",
+    "owner": [
+      {
+        "id": 0,
+        "rows": 17497,
+        "sampled_row_fraction": 0.06674575805664062,
+        "absolute_target_mass_fraction": 0.07102693617343903,
+        "target": {
+          "n": 17497,
+          "mean": 712.6189581854463,
+          "median": 765.3883666992188,
+          "min": -41.295860290527344,
+          "max": 830.7203369140625,
+          "rms": 727.8937908922866
+        },
+        "absolute_residual": {
+          "n": 17497,
+          "mean": 12.293384749310121,
+          "median": 4.6748046875,
+          "min": 0.0015869140625,
+          "max": 508.1019592285156,
+          "rms": 32.52895529821221
+        },
+        "recorded_sampling_probability": {
+          "n": 17497,
+          "mean": 8.254872028864786e-05,
+          "median": 6.767907325411215e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.000632822688203305,
+          "rms": 9.823538545330442e-05
+        },
+        "recomputed_priority_mass_fraction": 0.07339257746934891
+      },
+      {
+        "id": 1,
+        "rows": 15509,
+        "sampled_row_fraction": 0.059162139892578125,
+        "absolute_target_mass_fraction": 0.06928398460149765,
+        "target": {
+          "n": 15509,
+          "mean": 784.6077734892907,
+          "median": 807.259765625,
+          "min": 433.778564453125,
+          "max": 851.8839111328125,
+          "rms": 787.5474534079333
+        },
+        "absolute_residual": {
+          "n": 15509,
+          "mean": 6.498790595600488,
+          "median": 3.76751708984375,
+          "min": 0.00042724609375,
+          "max": 306.5296325683594,
+          "rms": 15.585062829302542
+        },
+        "recorded_sampling_probability": {
+          "n": 15509,
+          "mean": 6.810725204840528e-05,
+          "median": 6.105640932219103e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0004516871413215995,
+          "rms": 7.528569518244104e-05
+        },
+        "recomputed_priority_mass_fraction": 0.055186934769153595
+      },
+      {
+        "id": 2,
+        "rows": 16095,
+        "sampled_row_fraction": 0.061397552490234375,
+        "absolute_target_mass_fraction": 0.053687941282987595,
+        "target": {
+          "n": 16095,
+          "mean": 566.3251956115305,
+          "median": 787.2669067382812,
+          "min": -61.65857696533203,
+          "max": 836.2635498046875,
+          "rms": 668.464133036652
+        },
+        "absolute_residual": {
+          "n": 16095,
+          "mean": 9.445705834002405,
+          "median": 4.0172119140625,
+          "min": 0.00030517578125,
+          "max": 464.4438781738281,
+          "rms": 25.07443069637102
+        },
+        "recorded_sampling_probability": {
+          "n": 16095,
+          "mean": 7.320483084149815e-05,
+          "median": 6.215518806129694e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0005142290610820055,
+          "rms": 8.532610890290957e-05
+        },
+        "recomputed_priority_mass_fraction": 0.0620386116206646
+      },
+      {
+        "id": 3,
+        "rows": 16103,
+        "sampled_row_fraction": 0.061428070068359375,
+        "absolute_target_mass_fraction": 0.07102958858013153,
+        "target": {
+          "n": 16103,
+          "mean": 774.7043913856824,
+          "median": 784.5279541015625,
+          "min": 499.7682189941406,
+          "max": 833.7070922851562,
+          "rms": 776.1454658964795
+        },
+        "absolute_residual": {
+          "n": 16103,
+          "mean": 5.674805856806695,
+          "median": 3.5726318359375,
+          "min": 0.0003662109375,
+          "max": 126.4696044921875,
+          "rms": 9.28334431183831
+        },
+        "recorded_sampling_probability": {
+          "n": 16103,
+          "mean": 6.742939288925707e-05,
+          "median": 6.140400364529341e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.00025116794859059155,
+          "rms": 7.300871721513307e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05593714863061905
+      },
+      {
+        "id": 4,
+        "rows": 15305,
+        "sampled_row_fraction": 0.058383941650390625,
+        "absolute_target_mass_fraction": 0.02781662344932556,
+        "target": {
+          "n": 15305,
+          "mean": 284.05988480187625,
+          "median": -24.39961814880371,
+          "min": -48.06796646118164,
+          "max": 835.3623657226562,
+          "rms": 470.74470345699154
+        },
+        "absolute_residual": {
+          "n": 15305,
+          "mean": 11.228419956980149,
+          "median": 3.75140380859375,
+          "min": 0.000354766845703125,
+          "max": 795.7435302734375,
+          "rms": 47.20168468524754
+        },
+        "recorded_sampling_probability": {
+          "n": 15305,
+          "mean": 7.076237360029584e-05,
+          "median": 5.765681271441281e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0006121012265793979,
+          "rms": 8.74209688451387e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05814734473824501
+      },
+      {
+        "id": 5,
+        "rows": 15707,
+        "sampled_row_fraction": 0.059917449951171875,
+        "absolute_target_mass_fraction": 0.058294977992773056,
+        "target": {
+          "n": 15707,
+          "mean": 642.958568222214,
+          "median": 797.4813842773438,
+          "min": -39.66322326660156,
+          "max": 847.415283203125,
+          "rms": 713.7718649416728
+        },
+        "absolute_residual": {
+          "n": 15707,
+          "mean": 8.154284062919562,
+          "median": 3.50592041015625,
+          "min": 0.0001220703125,
+          "max": 475.68914794921875,
+          "rms": 24.569185992247824
+        },
+        "recorded_sampling_probability": {
+          "n": 15707,
+          "mean": 6.993438888525235e-05,
+          "median": 5.9751364460680634e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0005187102360650897,
+          "rms": 8.27691019592186e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05721276253461838
+      },
+      {
+        "id": 6,
+        "rows": 17650,
+        "sampled_row_fraction": 0.06732940673828125,
+        "absolute_target_mass_fraction": 0.07402892410755157,
+        "target": {
+          "n": 17650,
+          "mean": 736.6483475863968,
+          "median": 790.4171142578125,
+          "min": 288.6839904785156,
+          "max": 844.3367309570312,
+          "rms": 745.2386339343082
+        },
+        "absolute_residual": {
+          "n": 17650,
+          "mean": 11.918100087973619,
+          "median": 4.780029296875,
+          "min": 0.0001220703125,
+          "max": 353.61883544921875,
+          "rms": 27.85882085711159
+        },
+        "recorded_sampling_probability": {
+          "n": 17650,
+          "mean": 8.259929486126778e-05,
+          "median": 6.78722390148323e-05,
+          "min": 3.544044739101082e-05,
+          "max": 0.0004979259101673961,
+          "rms": 9.634371584676883e-05
+        },
+        "recomputed_priority_mass_fraction": 0.07446648180484772
+      },
+      {
+        "id": 7,
+        "rows": 16775,
+        "sampled_row_fraction": 0.06399154663085938,
+        "absolute_target_mass_fraction": 0.07289966940879822,
+        "target": {
+          "n": 16775,
+          "mean": 763.249542465551,
+          "median": 779.2349853515625,
+          "min": 407.4273986816406,
+          "max": 839.7066040039062,
+          "rms": 765.2939589455651
+        },
+        "absolute_residual": {
+          "n": 16775,
+          "mean": 8.279158182385782,
+          "median": 4.162841796875,
+          "min": 0.00042724609375,
+          "max": 276.5644226074219,
+          "rms": 17.462226080338546
+        },
+        "recorded_sampling_probability": {
+          "n": 16775,
+          "mean": 7.51928488447469e-05,
+          "median": 6.43748280708678e-05,
+          "min": 3.544044739101082e-05,
+          "max": 0.0004533036844804883,
+          "rms": 8.502475754038785e-05
+        },
+        "recomputed_priority_mass_fraction": 0.06423049420118332
+      },
+      {
+        "id": 8,
+        "rows": 16055,
+        "sampled_row_fraction": 0.061244964599609375,
+        "absolute_target_mass_fraction": 0.07040717452764511,
+        "target": {
+          "n": 16055,
+          "mean": 770.2117230914605,
+          "median": 787.8226928710938,
+          "min": 496.0757141113281,
+          "max": 841.8645629882812,
+          "rms": 772.230358905708
+        },
+        "absolute_residual": {
+          "n": 16055,
+          "mean": 5.923772107994249,
+          "median": 3.75250244140625,
+          "min": 0.00103759765625,
+          "max": 184.92535400390625,
+          "rms": 10.05489507168508
+        },
+        "recorded_sampling_probability": {
+          "n": 16055,
+          "mean": 6.885175365315531e-05,
+          "median": 6.18473713984713e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.00030887211323715746,
+          "rms": 7.513433663992925e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05661318451166153
+      },
+      {
+        "id": 9,
+        "rows": 16275,
+        "sampled_row_fraction": 0.062084197998046875,
+        "absolute_target_mass_fraction": 0.07424105703830719,
+        "target": {
+          "n": 16275,
+          "mean": 801.1737715245025,
+          "median": 819.1713256835938,
+          "min": 468.62921142578125,
+          "max": 858.0368041992188,
+          "rms": 803.0060845377774
+        },
+        "absolute_residual": {
+          "n": 16275,
+          "mean": 6.287958862492199,
+          "median": 3.89306640625,
+          "min": 0.00067138671875,
+          "max": 149.83331298828125,
+          "rms": 10.980915471590656
+        },
+        "recorded_sampling_probability": {
+          "n": 16275,
+          "mean": 7.07148531982575e-05,
+          "median": 6.353082426358014e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0003484973858576268,
+          "rms": 7.781542247381308e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05834351107478142
+      },
+      {
+        "id": 10,
+        "rows": 15547,
+        "sampled_row_fraction": 0.059307098388671875,
+        "absolute_target_mass_fraction": 0.044892046600580215,
+        "target": {
+          "n": 15547,
+          "mean": 486.38647528025535,
+          "median": 759.2460327148438,
+          "min": -46.991539001464844,
+          "max": 833.2807006835938,
+          "rms": 617.9486633302448
+        },
+        "absolute_residual": {
+          "n": 15547,
+          "mean": 10.122567891415166,
+          "median": 3.6821517944335938,
+          "min": 0.000591278076171875,
+          "max": 712.3902587890625,
+          "rms": 42.959850178406846
+        },
+        "recorded_sampling_probability": {
+          "n": 15547,
+          "mean": 7.11801784793267e-05,
+          "median": 5.9491925640031695e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0006362475105561316,
+          "rms": 8.65793805449019e-05
+        },
+        "recomputed_priority_mass_fraction": 0.057913195341825485
+      },
+      {
+        "id": 11,
+        "rows": 15177,
+        "sampled_row_fraction": 0.057895660400390625,
+        "absolute_target_mass_fraction": 0.019470328465104103,
+        "target": {
+          "n": 15177,
+          "mean": 180.99988905913145,
+          "median": -29.82956886291504,
+          "min": -47.54180145263672,
+          "max": 823.7718505859375,
+          "rms": 387.95741972150904
+        },
+        "absolute_residual": {
+          "n": 15177,
+          "mean": 8.641935015795216,
+          "median": 3.4495315551757812,
+          "min": 0.000331878662109375,
+          "max": 289.0462951660156,
+          "rms": 25.203918998938367
+        },
+        "recorded_sampling_probability": {
+          "n": 15177,
+          "mean": 6.7854119323936e-05,
+          "median": 5.652959953295067e-05,
+          "min": 3.544044739101082e-05,
+          "max": 0.0006775512010790408,
+          "rms": 8.351578502434878e-05
+        },
+        "recomputed_priority_mass_fraction": 0.05534065142273903
+      },
+      {
+        "id": 12,
+        "rows": 15724,
+        "sampled_row_fraction": 0.0599822998046875,
+        "absolute_target_mass_fraction": 0.07077468186616898,
+        "target": {
+          "n": 15724,
+          "mean": 790.5300881039608,
+          "median": 802.8094177246094,
+          "min": 484.7650451660156,
+          "max": 848.2172241210938,
+          "rms": 792.0095668704379
+        },
+        "absolute_residual": {
+          "n": 15724,
+          "mean": 5.511148548344564,
+          "median": 3.70233154296875,
+          "min": 0.000244140625,
+          "max": 166.40826416015625,
+          "rms": 8.548030008697411
+        },
+        "recorded_sampling_probability": {
+          "n": 15724,
+          "mean": 6.667489028016401e-05,
+          "median": 6.135380317573436e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.0003536927397362888,
+          "rms": 7.162858083990571e-05
+        },
+        "recomputed_priority_mass_fraction": 0.054645899683237076
+      },
+      {
+        "id": 13,
+        "rows": 17510,
+        "sampled_row_fraction": 0.06679534912109375,
+        "absolute_target_mass_fraction": 0.07569944858551025,
+        "target": {
+          "n": 17510,
+          "mean": 759.2942529300361,
+          "median": 777.4164123535156,
+          "min": 369.8775634765625,
+          "max": 837.38623046875,
+          "rms": 761.9274235548518
+        },
+        "absolute_residual": {
+          "n": 17510,
+          "mean": 9.270997153412337,
+          "median": 4.49383544921875,
+          "min": 6.103515625e-05,
+          "max": 337.11431884765625,
+          "rms": 20.291937928547668
+        },
+        "recorded_sampling_probability": {
+          "n": 17510,
+          "mean": 7.79608482208433e-05,
+          "median": 6.769795800209977e-05,
+          "min": 3.543942511896603e-05,
+          "max": 0.00039816246135160327,
+          "rms": 8.757595961449074e-05
+        },
+        "recomputed_priority_mass_fraction": 0.06921682506799698
+      },
+      {
+        "id": 14,
+        "rows": 17738,
+        "sampled_row_fraction": 0.06766510009765625,
+        "absolute_target_mass_fraction": 0.07293873280286789,
+        "target": {
+          "n": 17738,
+          "mean": 722.1993058871653,
+          "median": 760.7710876464844,
+          "min": 105.54684448242188,
+          "max": 847.5040893554688,
+          "rms": 730.3503658331499
+        },
+        "absolute_residual": {
+          "n": 17738,
+          "mean": 13.191403621562184,
+          "median": 4.900299072265625,
+          "min": 0.0013427734375,
+          "max": 470.3332824707031,
+          "rms": 32.66120934064245
+        },
+        "recorded_sampling_probability": {
+          "n": 17738,
+          "mean": 8.51448104276037e-05,
+          "median": 6.910985030117445e-05,
+          "min": 3.544044739101082e-05,
+          "max": 0.0005026315338909626,
+          "rms": 0.00010056704764529702
+        },
+        "recomputed_priority_mass_fraction": 0.0765426903963089
+      },
+      {
+        "id": 15,
+        "rows": 17477,
+        "sampled_row_fraction": 0.06666946411132812,
+        "absolute_target_mass_fraction": 0.07350779324769974,
+        "target": {
+          "n": 17477,
+          "mean": 738.7032294201621,
+          "median": 756.365234375,
+          "min": 183.60055541992188,
+          "max": 824.2785034179688,
+          "rms": 742.3919826121103
+        },
+        "absolute_residual": {
+          "n": 17477,
+          "mean": 10.452273446593983,
+          "median": 4.69049072265625,
+          "min": 0.000244140625,
+          "max": 296.03192138671875,
+          "rms": 27.13082617081412
+        },
+        "recorded_sampling_probability": {
+          "n": 17477,
+          "mean": 7.935955031134005e-05,
+          "median": 6.795633817091584e-05,
+          "min": 3.544044739101082e-05,
+          "max": 0.0004246730240993202,
+          "rms": 9.13148644405343e-05
+        },
+        "recomputed_priority_mass_fraction": 0.07077174633741379
+      }
+    ],
+    "row_reward_scale_correlation": {
+      "absolute_residual": -0.0031735320700191096,
+      "target": -0.19776034615225957,
+      "recorded_sampling_probability": -0.03744496573946505
+    },
+    "priority_note": "Recomputed priorities use final mean-Q residual with trainer floor/exponent, a diagnostic proxy; not actual historical twin-max priorities or full-buffer priority shares."
+  },
+  "array_objectives": {
+    "advantage_normalized_*": "Score objective divided by estimated bank-global within-state advantage std; Jacobian differentiates std.",
+    "reward_normalized_*": "Unnormalized score objective in frozen per-owner normalized reward units; variance uses identical per-owner unit conversion.",
+    "model_gradient/model_head_variance": "Unnormalized score objective in checkpoint critic reward units."
+  },
+  "coordinate_order": [
+    "logit(mean) for all action dimensions",
+    "log(concentration) for all action dimensions"
+  ],
+  "concentration_sign_semantics": "Positive dJ/dlog(kappa) rewards increasing concentration and contracts variance at fixed mean; negative rewards expansion. These are local score pressures, not guaranteed whole-network update signs.",
+  "actual_actor_distribution_change": {
+    "log_concentration_change": {
+      "n": 96,
+      "mean": 0.016247061391671497,
+      "median": -0.0018453598022460938,
+      "min": -0.11895465850830078,
+      "max": 1.1280889511108398,
+      "rms": 0.13596853733433745
+    },
+    "concentration_increased_fraction": {
+      "source_episode_clusters": 16,
+      "episode_balanced_mean": 0.46875,
+      "bootstrap_95": [
+        0.3330729166666666,
+        0.6145833333333333
+      ]
+    },
+    "concentration_only_variance_ratio": {
+      "n": 96,
+      "mean": 0.991831806686676,
+      "median": 1.001822488699641,
+      "min": 0.4008463240421968,
+      "max": 1.1231421289296926,
+      "rms": 0.9957705480632957
+    },
+    "actual_variance_ratio_including_mean_change": {
+      "n": 96,
+      "mean": 1.0588861273375132,
+      "median": 0.9774333482804475,
+      "min": 0.18159523866173927,
+      "max": 8.259281409936095,
+      "rms": 1.3949303788310385
+    },
+    "actual_variance_contracted_fraction": {
+      "source_episode_clusters": 16,
+      "episode_balanced_mean": 0.6041666666666666,
+      "bootstrap_95": [
+        0.5104166666666666,
+        0.6979166666666666
+      ]
+    }
+  },
+  "source_occupancy_scope": "Fresh saved-behavior source episodes with frozen checkpoint normalization.",
+  "comparisons": {
+    "raw": {
+      "horizons": {
+        "32": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": -0.03432250369818709,
+            "median": -0.017840069295667574,
+            "min": -11.094460081881447,
+            "max": 12.008142221060865,
+            "rms": 2.3552798971530557
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": 0.1263875532576222,
+            "median": 0.06981787302513282,
+            "min": -14.068863227017077,
+            "max": 10.002010145880426,
+            "rms": 2.1432522846882733
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.546875,
+            "bootstrap_95": [
+              0.4583333333333333,
+              0.6302083333333333
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.043138409310776116,
+            "bootstrap_95": [
+              -0.20347512119947134,
+              0.3035434644868442
+            ]
+          },
+          "valid_raw_variance_entries": 179,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 179,
+            "mean": 0.9720670391061452,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9859346018403783
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 8,
+            "episode_balanced_mean": 0.9583333333333333,
+            "bootstrap_95": [
+              0.9166666666666666,
+              0.9895833333333333
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -10.335134143638044,
+              "raw_negative_eigenvalues": 95,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.08500592363129687,
+                "median": 0.004192040469095372,
+                "min": -4.181764395374512,
+                "max": 4.752138029635812,
+                "rms": 1.0658619912165412
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -5.1187404752762646e-15,
+              "raw_negative_eigenvalues": 72,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 3.2048286803308415,
+                "median": 0.2948344864233999,
+                "min": 0.0002242587729984266,
+                "max": 93.75846400746228,
+                "rms": 10.234143259088079
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -8.073802206396573,
+              "raw_negative_eigenvalues": 71,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 3.289834603962138,
+                "median": 0.36969754555677586,
+                "min": -0.993555507668148,
+                "max": 90.96067108600299,
+                "rms": 10.196814180611762
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.032999146807150326,
+              "median": 0.08730964213529892,
+              "min": -11.094460081881447,
+              "max": 12.008142221060865,
+              "rms": 3.28805708094347
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.17764801505149297,
+              "median": 0.09970649983879437,
+              "min": -14.068863227017077,
+              "max": 10.002010145880426,
+              "rms": 2.9747553880827073
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.40625,
+                0.6041666666666667
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.02877657976814192,
+              "bootstrap_95": [
+                -0.24220347670434234,
+                0.3028996535565694
+              ]
+            },
+            "valid_raw_variance_entries": 94,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 94,
+              "mean": 0.9574468085106383,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9784921095801633
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 14,
+              "episode_balanced_mean": 0.9523809523809524,
+              "bootstrap_95": [
+                0.892857142857143,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -9.554412622207916,
+                "raw_negative_eigenvalues": 41,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.15414254997126342,
+                  "median": 0.0073856780937180825,
+                  "min": -4.181764395374512,
+                  "max": 4.752138029635812,
+                  "rms": 1.4960820665232315
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -2.6390171448829574e-14,
+                "raw_negative_eigenvalues": 24,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 6.171340396983511,
+                  "median": 1.363514014177345,
+                  "min": 0.0016482577704403784,
+                  "max": 93.75846400746228,
+                  "rms": 14.461142050401593
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -7.619126722695215,
+                "raw_negative_eigenvalues": 25,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 6.325482946954775,
+                  "median": 1.451785278571215,
+                  "min": -0.993555507668148,
+                  "max": 90.96067108600299,
+                  "rms": 14.406623543400391
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.03564586058922379,
+              "median": -0.0364414059174182,
+              "min": -1.7804774577415816,
+              "max": 1.470358385602881,
+              "rms": 0.5323226656118678
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.07512709146375146,
+              "median": 0.050985712444097706,
+              "min": -1.561728664010272,
+              "max": 2.1813174394573496,
+              "rms": 0.5812840034921932
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5833333333333333,
+              "bootstrap_95": [
+                0.46875,
+                0.6666666666666667
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.2358100799347831,
+              "bootstrap_95": [
+                0.0023433978865190623,
+                0.4409565120895991
+              ]
+            },
+            "valid_raw_variance_entries": 85,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 85,
+              "mean": 0.9882352941176471,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9941002434954168
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 8,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.8999582544398771,
+                "raw_negative_eigenvalues": 46,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.01586929729133031,
+                  "median": 0.002116116211931003,
+                  "min": -0.8516741829486466,
+                  "max": 0.5730464109868576,
+                  "rms": 0.1840163548920505
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -2.3598720490344606e-16,
+                "raw_negative_eigenvalues": 27,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.2383169636781719,
+                  "median": 0.1193356952879254,
+                  "min": 0.0002242587729984266,
+                  "max": 4.719738974767138,
+                  "rms": 0.5922390507073757
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.5241606653601447,
+                "raw_negative_eigenvalues": 27,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.2541862609695022,
+                  "median": 0.1225686434609795,
+                  "min": -0.20650205784715145,
+                  "max": 5.292785385753995,
+                  "rms": 0.6318519973789734
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333333,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5729166666666666,
+              "bootstrap_95": [
+                0.47916666666666663,
+                0.65625
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.4270833333333333,
+              "bootstrap_95": [
+                0.34375,
+                0.5104166666666667
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 2.221874663780671,
+              "bootstrap_95": [
+                -0.07289498653324143,
+                4.947155484639848
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.7277176857375335,
+                3.004035295962082
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.21833884465783565,
+                2.6722732321777087
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              1.8291516535457928,
+              82.33571695715634,
+              6.296290927952101,
+              0.9761145572027496,
+              0.04280259087731434,
+              0.3173647469054184,
+              5.663905558841929,
+              1.3547324615179408,
+              10.510512262329055,
+              2.4709735148915972,
+              1.047707026072732,
+              0.3334112683542717,
+              10.349178949961765,
+              4.63398606107599,
+              1.4725128457620968,
+              5.113561758182815
+            ],
+            "paired_continuation_variance_per_state": [
+              1.0680945432158881,
+              78.49765370596926,
+              12.779514991991677,
+              1.7329077738411225,
+              0.04070411195616546,
+              1.3569921365808961,
+              6.273763540654845,
+              1.8292316696404536,
+              14.50217331346786,
+              2.2030914840460136,
+              0.759423612090688,
+              0.23844627558637646,
+              2.5620234292454698,
+              2.9894331868761204,
+              1.4762798117569584,
+              5.588265130087779
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "128": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": -0.16801945538024446,
+            "median": 0.12961204214711058,
+            "min": -83.08486749114935,
+            "max": 70.43364230591568,
+            "rms": 12.700511895785283
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": 0.2600845049396799,
+            "median": -0.0927042494694196,
+            "min": -62.04408599426924,
+            "max": 80.35781019584837,
+            "rms": 12.465159362980888
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.515625,
+            "bootstrap_95": [
+              0.44270833333333337,
+              0.5885416666666667
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": -0.035088160214165456,
+            "bootstrap_95": [
+              -0.2725793363192651,
+              0.2254866901648944
+            ]
+          },
+          "valid_raw_variance_entries": 179,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 179,
+            "mean": 0.9664804469273743,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9830973740822291
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 9,
+            "episode_balanced_mean": 0.9537037037037037,
+            "bootstrap_95": [
+              0.9074074074074073,
+              1.0
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -428.8523408214152,
+              "raw_negative_eigenvalues": 108,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.2081622688477894,
+                "median": -0.9549120476870713,
+                "min": -224.90007731155436,
+                "max": 466.04450899906897,
+                "rms": 53.341636725123045
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -1.6706264266965522e-12,
+              "raw_negative_eigenvalues": 74,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 137.20008233784196,
+                "median": 12.31929240879505,
+                "min": 0.0060894827700566055,
+                "max": 5531.1617540549205,
+                "rms": 528.3930187730767
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -250.0944511708504,
+              "raw_negative_eigenvalues": 80,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 137.40824460668978,
+                "median": 11.265993724772164,
+                "min": -35.47164188412839,
+                "max": 5643.444062339259,
+                "rms": 549.1177085886604
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.1475143020181807,
+              "median": 0.36192527719566825,
+              "min": -83.08486749114935,
+              "max": 70.43364230591568,
+              "rms": 17.694210718272014
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.2921631702625234,
+              "median": -0.2124770634638576,
+              "min": -62.04408599426924,
+              "max": 80.35781019584837,
+              "rms": 17.3515588053227
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.40625,
+                0.625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": -0.04766152410077734,
+              "bootstrap_95": [
+                -0.29362337948727313,
+                0.22381301237773568
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.9560439560439561,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.977775002771065
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9487179487179489,
+              "bootstrap_95": [
+                0.8974358974358977,
+                0.9871794871794872
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -399.5752621716467,
+                "raw_negative_eigenvalues": 54,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.6576170388292297,
+                  "median": -3.2114167210659934,
+                  "min": -224.90007731155436,
+                  "max": 466.04450899906897,
+                  "rms": 74.95460764579236
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -6.003791305709211e-13,
+                "raw_negative_eigenvalues": 23,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 266.16526280419447,
+                  "median": 71.68062898117326,
+                  "min": 0.08423701334108857,
+                  "max": 5531.1617540549205,
+                  "rms": 747.1527303268188
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -208.34439285124785,
+                "raw_negative_eigenvalues": 28,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 266.82287984302366,
+                  "median": 61.3568443095997,
+                  "min": -35.47164188412839,
+                  "max": 5643.444062339259,
+                  "rms": 776.4409236968337
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.18852460874230872,
+              "median": 0.11404283799063045,
+              "min": -7.3782037540584575,
+              "max": 11.38251295888888,
+              "rms": 3.0855974927645136
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.22800583961683643,
+              "median": -0.0816383615523053,
+              "min": -11.254165918270846,
+              "max": 7.4837539353586955,
+              "rms": 3.1118809287067033
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5208333333333333,
+              "bootstrap_95": [
+                0.4270833333333333,
+                0.6145833333333333
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.068726519333348,
+              "bootstrap_95": [
+                -0.10925015535964405,
+                0.262927127029126
+              ]
+            },
+            "valid_raw_variance_entries": 88,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 88,
+              "mean": 0.9772727272727273,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9885710532241612
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 10,
+              "episode_balanced_mean": 0.9666666666666668,
+              "bootstrap_95": [
+                0.9166666666666667,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -59.62038307324539,
+                "raw_negative_eigenvalues": 53,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -0.24129250113365164,
+                  "median": -0.3168497240883833,
+                  "min": -49.49099468120277,
+                  "max": 40.9390936378654,
+                  "rms": 8.512767452204661
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -4.697836933189788e-15,
+                "raw_negative_eigenvalues": 22,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 8.234901871489464,
+                  "median": 4.887981700891379,
+                  "min": 0.0060894827700566055,
+                  "max": 52.432615304889815,
+                  "rms": 12.694965200032943
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -31.203625586850375,
+                "raw_negative_eigenvalues": 30,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 7.993609370355813,
+                  "median": 4.709291289971578,
+                  "min": -20.306036739659174,
+                  "max": 58.439227728717256,
+                  "rms": 14.142410690174431
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333333,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.4895833333333333,
+              "bootstrap_95": [
+                0.38541666666666663,
+                0.59375
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.40625,
+                0.6145833333333334
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 5.7483248566842775,
+              "bootstrap_95": [
+                -2.7961638101888213,
+                16.36316867475883
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.7643716033327825,
+                3.016242612033693
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.19895289425698717,
+                2.6580926002505536
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              38.79283445599084,
+              507.5662368626268,
+              1008.5899389392072,
+              41.47282033608899,
+              0.1785703757015485,
+              13.56461657046002,
+              9.953445055060651,
+              83.89355453071691,
+              2023.533956542608,
+              7.059136482964575,
+              19.846917795344126,
+              65.0775868861647,
+              201.79159871266978,
+              501.8335695215408,
+              7.713208607649952,
+              160.90947319968953
+            ],
+            "paired_continuation_variance_per_state": [
+              24.836233265899892,
+              479.7988492074722,
+              1153.2073263213651,
+              64.37547954702727,
+              0.17235409685259923,
+              18.494780285914253,
+              9.320674861798587,
+              112.96114596079524,
+              1984.025726983673,
+              18.74833319670821,
+              15.810120225469555,
+              65.73560354111332,
+              138.30757689879027,
+              485.00621925219633,
+              13.811719507089188,
+              740.4188903115072
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "512": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": 0.14749967669568606,
+            "median": 0.09812442454008119,
+            "min": -150.3273726932329,
+            "max": 128.32924072003547,
+            "rms": 20.46142251674329
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": -0.055434627136251656,
+            "median": -0.10887741667682975,
+            "min": -119.93968440838904,
+            "max": 147.60031539793192,
+            "rms": 20.162753297017044
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.5364583333333334,
+            "bootstrap_95": [
+              0.4479166666666667,
+              0.6199218749999994
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.008116426486722686,
+            "bootstrap_95": [
+              -0.2352209342969412,
+              0.25972444820241336
+            ]
+          },
+          "valid_raw_variance_entries": 182,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 182,
+            "mean": 0.9615384615384616,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9805806756909202
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 10,
+            "episode_balanced_mean": 0.9583333333333333,
+            "bootstrap_95": [
+              0.9249999999999998,
+              0.9916666666666666
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -1224.3052814333123,
+              "raw_negative_eigenvalues": 101,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": -0.23526329342317828,
+                "median": -0.49397711683533235,
+                "min": -578.5458958855114,
+                "max": 913.6151318123882,
+                "rms": 133.69949593270607
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -7.829226118462504e-13,
+              "raw_negative_eigenvalues": 67,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 334.3164576906067,
+                "median": 31.169814486431775,
+                "min": 0.015264517616822045,
+                "max": 12642.722772887164,
+                "rms": 1290.973408042573
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -681.0371418888118,
+              "raw_negative_eigenvalues": 76,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 334.0811943971835,
+                "median": 27.800251736468212,
+                "min": -174.0194284425964,
+                "max": 12927.97027895415,
+                "rms": 1328.6601969062592
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": 0.3431665151577687,
+              "median": 0.461638809877287,
+              "min": -150.3273726932329,
+              "max": 128.32924072003547,
+              "rms": 28.488659899746335
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": -0.19851764691342577,
+              "median": -0.34653846909146185,
+              "min": -119.93968440838904,
+              "max": 147.60031539793192,
+              "rms": 28.054563288697967
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.3958333333333333,
+                0.625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0032881579376829867,
+              "bootstrap_95": [
+                -0.26320402471745646,
+                0.2613556498533651
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.978021978021978,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9889499370655614
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9743589743589745,
+              "bootstrap_95": [
+                0.935897435897436,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -1165.6411503929467,
+                "raw_negative_eigenvalues": 51,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.6033014765793515,
+                  "median": -5.488140099371364,
+                  "min": -578.5458958855114,
+                  "max": 913.6151318123882,
+                  "rms": 188.1336007811652
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.4271382616760547e-12,
+                "raw_negative_eigenvalues": 22,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 647.0016915282877,
+                  "median": 157.7560786003421,
+                  "min": 0.06611211227286368,
+                  "max": 12642.722772887164,
+                  "rms": 1825.36995402771
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -612.02374269444,
+                "raw_negative_eigenvalues": 31,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 647.6049930048671,
+                  "median": 136.78586992415916,
+                  "min": -174.0194284425964,
+                  "max": 12927.97027895415,
+                  "rms": 1878.6245661448754
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.04816716176639572,
+              "median": 0.054623961395211806,
+              "min": -14.221389058571603,
+              "max": 15.587879641593416,
+              "rms": 5.073054300316892
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.08764839264092349,
+              "median": -0.08557287020899448,
+              "min": -15.459532600975383,
+              "max": 14.326939239871841,
+              "rms": 5.100462695989832
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5625,
+              "bootstrap_95": [
+                0.45833333333333326,
+                0.65625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.06146082138000844,
+              "bootstrap_95": [
+                -0.11701063632721223,
+                0.22470153385871125
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.945054945054945,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9721393650372075
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 12,
+              "episode_balanced_mean": 0.9583333333333334,
+              "bootstrap_95": [
+                0.9166666666666669,
+                0.9864583333333314
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -151.0771792193625,
+                "raw_negative_eigenvalues": 48,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -1.073828063425704,
+                  "median": -0.34783195599371786,
+                  "min": -127.64745189361099,
+                  "max": 72.4305563781421,
+                  "rms": 18.890703598133175
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.8888163757147726e-14,
+                "raw_negative_eigenvalues": 25,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 21.631223852925633,
+                  "median": 12.881593748683791,
+                  "min": 0.015264517616822045,
+                  "max": 178.60063554438636,
+                  "rms": 35.34418592905712
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -92.27650707120846,
+                "raw_negative_eigenvalues": 33,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 20.557395789499928,
+                  "median": 10.688290277709115,
+                  "min": -68.30472920943649,
+                  "max": 184.8622890009146,
+                  "rms": 38.0207464805309
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5625,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.48958333333333326,
+              "bootstrap_95": [
+                0.3958333333333333,
+                0.5729166666666667
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.42708333333333326,
+                0.6041666666666667
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 5.365389890911443,
+              "bootstrap_95": [
+                -5.537438838322298,
+                17.443410029606852
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.7562344394593551,
+                2.9466850849225743
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.1833299611099317,
+                2.623899432638633
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              65.71931708504681,
+              763.1999970878231,
+              1834.7779777854034,
+              292.50396862952107,
+              0.41149365971365764,
+              37.54125399692296,
+              13.502543270012582,
+              423.05661595864996,
+              2751.222756352237,
+              31.653082841387672,
+              154.6053183196597,
+              136.0219061330183,
+              518.4289933227385,
+              563.2282272342572,
+              -0.8532207167871843,
+              783.9524401921
+            ],
+            "paired_continuation_variance_per_state": [
+              61.669759106804996,
+              616.2153215800523,
+              2132.7324530448996,
+              382.79580863685703,
+              0.3158476391955201,
+              20.13436060095936,
+              8.32309921328259,
+              497.9750118955987,
+              2956.2773671363334,
+              73.96317331184936,
+              133.0164033016587,
+              175.51167775077198,
+              266.3285025528783,
+              487.45071635761656,
+              12.813044474032537,
+              2522.4630274297815
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        }
+      },
+      "critic_reward_units": "raw",
+      "model_conversion_factors": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "normalized_reward_clip_count": 0,
+      "return_units": "raw",
+      "conversion_note": "Identity conversion in critic units.",
+      "tail_note": "Original bank returns retained."
+    },
+    "normalized": {
+      "horizons": {
+        "32": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": -0.0001229057556667815,
+            "median": -5.953813476594887e-05,
+            "min": -0.03682307914807162,
+            "max": 0.03960972697905722,
+            "rms": 0.007842594210156003
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": 0.0004247268337631372,
+            "median": 0.00023287031518184654,
+            "min": -0.046407164494643424,
+            "max": 0.03412167705519157,
+            "rms": 0.007138560370211957
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.0003018210780963558,
+            "median": 8.018401545643788e-05,
+            "min": -0.015891663158611107,
+            "max": 0.027845365506833367,
+            "rms": 0.003958916475023361
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.546875,
+            "bootstrap_95": [
+              0.4583333333333333,
+              0.6302083333333333
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.04313840931077614,
+            "bootstrap_95": [
+              -0.2068577111618814,
+              0.3017390743582131
+            ]
+          },
+          "valid_raw_variance_entries": 179,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 179,
+            "mean": 0.9720670391061452,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9859346018403783
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 8,
+            "episode_balanced_mean": 0.9583333333333333,
+            "bootstrap_95": [
+              0.9166666666666666,
+              0.9895833333333333
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -0.00011385286846343496,
+              "raw_negative_eigenvalues": 95,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 9.807832533955457e-07,
+                "median": 4.562997907919996e-08,
+                "min": -4.6753384227541925e-05,
+                "max": 5.094819393632197e-05,
+                "rms": 1.1841627194938064e-05
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -1.0553769820362179e-19,
+              "raw_negative_eigenvalues": 71,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 3.562639437638482e-05,
+                "median": 3.302405480824813e-06,
+                "min": 2.4281241094178117e-09,
+                "max": 0.0010050769013690319,
+                "rms": 0.00011281066645789291
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -8.894181031704422e-05,
+              "raw_negative_eigenvalues": 71,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 3.660717762978036e-05,
+                "median": 4.001407243935704e-06,
+                "min": -1.0862718334470654e-05,
+                "max": 0.0009750849740274243,
+                "rms": 0.00011249894332884376
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.0001337675982992372,
+              "median": 0.00028728680074367903,
+              "min": -0.03682307914807162,
+              "max": 0.03960972697905722,
+              "rms": 0.010946685988073891
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.00060526738688194,
+              "median": 0.00032943114794309347,
+              "min": -0.046407164494643424,
+              "max": 0.03412167705519157,
+              "rms": 0.009906637046830492
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00047149978858270256,
+              "median": 0.00010692653926783904,
+              "min": -0.015891663158611107,
+              "max": 0.027845365506833367,
+              "rms": 0.005576732862093832
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.40625,
+                0.6041666666666666
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.02877657976814184,
+              "bootstrap_95": [
+                -0.25575452968419965,
+                0.30631861238801755
+              ]
+            },
+            "valid_raw_variance_entries": 94,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 94,
+              "mean": 0.9574468085106383,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9784921095801633
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 14,
+              "episode_balanced_mean": 0.9523809523809524,
+              "bootstrap_95": [
+                0.892857142857143,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.00010525236232093123,
+                "raw_negative_eigenvalues": 41,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 1.776135792164786e-06,
+                  "median": 7.996718613938854e-08,
+                  "min": -4.6753384227541925e-05,
+                  "max": 5.094819393632197e-05,
+                  "rms": 1.66199057899281e-05
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -5.781151976514113e-20,
+                "raw_negative_eigenvalues": 21,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 6.855546442773973e-05,
+                  "median": 1.5893900956967402e-05,
+                  "min": 1.7846233515999936e-08,
+                  "max": 0.0010050769013690319,
+                  "rms": 0.00015939245830513406
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -8.39330598431799e-05,
+                "raw_negative_eigenvalues": 25,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 7.033160021990451e-05,
+                  "median": 1.6582138128166736e-05,
+                  "min": -1.0862718334470654e-05,
+                  "max": 0.0009750849740274243,
+                  "rms": 0.0001589300765179286
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.00011204391303432565,
+              "median": -0.0001193039199590316,
+              "min": -0.006074066705694091,
+              "max": 0.00501610108939937,
+              "rms": 0.0017839937692861274
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.0002441862806443347,
+              "median": 0.00017054917287660093,
+              "min": -0.005151475128960419,
+              "max": 0.007336335414999335,
+              "rms": 0.0019433555363563685
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00013214236761000905,
+              "median": 7.513156789149848e-05,
+              "min": -0.0012250922571978254,
+              "max": 0.0030840460138924276,
+              "rms": 0.0004960744876180658
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5833333333333333,
+              "bootstrap_95": [
+                0.46875,
+                0.6666666666666667
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.23581007993478345,
+              "bootstrap_95": [
+                -0.0059199709394209,
+                0.4393155549853869
+              ]
+            },
+            "valid_raw_variance_entries": 85,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 85,
+              "mean": 0.9882352941176471,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9941002434954168
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 8,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -1.005273100452249e-05,
+                "raw_negative_eigenvalues": 46,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 1.854307146263058e-07,
+                  "median": 2.291189202464626e-08,
+                  "min": -9.521973632976143e-06,
+                  "max": 6.669233944018993e-06,
+                  "rms": 2.055967115911149e-06
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -4.0962088976091484e-21,
+                "raw_negative_eigenvalues": 23,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 2.697324325029909e-06,
+                  "median": 1.36043521710064e-06,
+                  "min": 2.4281241094178117e-09,
+                  "max": 5.492930899474649e-05,
+                  "rms": 6.821815652304296e-06
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -5.7742061648702176e-06,
+                "raw_negative_eigenvalues": 27,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 2.8827550396562153e-06,
+                  "median": 1.3234216051018195e-06,
+                  "min": -2.2748472639780374e-06,
+                  "max": 6.159854293876548e-05,
+                  "rms": 7.297621408250162e-06
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333334,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.4375
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5729166666666666,
+              "bootstrap_95": [
+                0.48958333333333326,
+                0.65625
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.4270833333333333,
+              "bootstrap_95": [
+                0.34375,
+                0.5208333333333333
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.007422980664591002,
+              "bootstrap_95": [
+                -0.0002455046088119434,
+                0.01664703230352018
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.005684136299998827,
+              "bootstrap_95": [
+                0.0025278915543791845,
+                0.01000103982775238
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0039076028013039265,
+              "bootstrap_95": [
+                0.0007469661551504086,
+                0.008984104041192063
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 2.728176693158313e-06,
+            "post_q_mean_per_state_head_variance": [
+              4.841435928115079e-06,
+              6.265832959685049e-05,
+              0.0002918857081935464,
+              1.1666488248477787e-05,
+              8.734630309389338e-06,
+              7.72557022352547e-06,
+              6.747641024805579e-06,
+              1.4102940529214899e-05,
+              2.7160212323632747e-05,
+              7.143034884946579e-06,
+              3.742206421530802e-05,
+              6.963033110318135e-06,
+              0.00012656577184981093,
+              0.00013322530087746687,
+              4.374059647034763e-06,
+              0.00012085612952142497
+            ],
+            "paired_raw_mc_variance_per_state": [
+              2.0741153715181886e-05,
+              0.0009582402887580802,
+              6.936056880005671e-05,
+              1.0672033334055353e-05,
+              4.6343784666780485e-07,
+              3.4021032639579465e-06,
+              6.332416840937883e-05,
+              1.4637019513282624e-05,
+              0.00011156751608532494,
+              2.9639360196602727e-05,
+              1.1232582138799912e-05,
+              3.6857044511850355e-06,
+              0.00011260507092878342,
+              5.806812319499931e-05,
+              1.642371215077334e-05,
+              5.6967855420777126e-05
+            ],
+            "paired_continuation_variance_per_state": [
+              1.2111359416395642e-05,
+              0.0009135721061757495,
+              0.0001407804116703567,
+              1.894618760760439e-05,
+              4.407169194397656e-07,
+              1.4546755498344397e-05,
+              7.014256415148911e-05,
+              1.9763680581507933e-05,
+              0.00015393840129195862,
+              2.642611167144487e-05,
+              8.141863983606083e-06,
+              2.6359112085059383e-06,
+              2.787630123764089e-05,
+              3.746035751743897e-05,
+              1.6465727108645858e-05,
+              6.225630881926429e-05
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "128": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": -0.0005500282914958636,
+            "median": 0.0004264872704527137,
+            "min": -0.27576291491913774,
+            "max": 0.23377285295327965,
+            "rms": 0.042298681116590055
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": 0.0008518493695922189,
+            "median": -0.00030651875094117224,
+            "min": -0.2059274874464463,
+            "max": 0.266711672597739,
+            "rms": 0.041508375508920184
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.0003018210780963558,
+            "median": 8.018401545643788e-05,
+            "min": -0.015891663158611107,
+            "max": 0.027845365506833367,
+            "rms": 0.003958916475023361
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.515625,
+            "bootstrap_95": [
+              0.44791666666666663,
+              0.59375
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": -0.03508816021416588,
+            "bootstrap_95": [
+              -0.266748408568996,
+              0.22282332559294407
+            ]
+          },
+          "valid_raw_variance_entries": 179,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 179,
+            "mean": 0.9664804469273743,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9830973740822291
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 9,
+            "episode_balanced_mean": 0.9537037037037037,
+            "bootstrap_95": [
+              0.9074074074074076,
+              1.0
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -0.004777648008197267,
+              "raw_negative_eigenvalues": 108,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 2.9164321060280393e-06,
+                "median": -1.0645091514947507e-05,
+                "min": -0.002505509015883876,
+                "max": 0.0051339927903925,
+                "rms": 0.0005916874925616785
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -2.3660073485503544e-18,
+              "raw_negative_eigenvalues": 66,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.0015240484071921128,
+                "median": 0.00013724360866620262,
+                "min": 6.593284949419855e-08,
+                "max": 0.06093182951302498,
+                "rms": 0.005813904701140882
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -0.0027861880250180894,
+              "raw_negative_eigenvalues": 80,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.001526964839298141,
+                "median": 0.00012077677873364645,
+                "min": -0.00039517335703610854,
+                "max": 0.06216874261915402,
+                "rms": 0.006043943575972732
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.0005064648346249113,
+              "median": 0.0011935926152276647,
+              "min": -0.27576291491913774,
+              "max": 0.23377285295327965,
+              "rms": 0.058925614236745416
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.0009779646232076136,
+              "median": -0.0007005537734196322,
+              "min": -0.2059274874464463,
+              "max": 0.266711672597739,
+              "rms": 0.05777535317016084
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00047149978858270256,
+              "median": 0.00010692653926783904,
+              "min": -0.015891663158611107,
+              "max": 0.027845365506833367,
+              "rms": 0.005576732862093832
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.40625,
+                0.625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": -0.0476615241007778,
+              "bootstrap_95": [
+                -0.30119328085625235,
+                0.22317991467871715
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.9560439560439561,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.977775002771065
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9487179487179489,
+              "bootstrap_95": [
+                0.9102564102564104,
+                0.9871794871794872
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.004451485450173252,
+                "raw_negative_eigenvalues": 54,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 8.357895243727027e-06,
+                  "median": -3.594372590831862e-05,
+                  "min": -0.002505509015883876,
+                  "max": 0.0051339927903925,
+                  "rms": 0.0008314562699186036
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.8456943090871835e-17,
+                "raw_negative_eigenvalues": 26,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.002956417144603684,
+                  "median": 0.0007966086110250739,
+                  "min": 9.120620801768294e-07,
+                  "max": 0.06093182951302498,
+                  "rms": 0.008220884742787912
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.00232106969876455,
+                "raw_negative_eigenvalues": 28,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.0029647750398474108,
+                  "median": 0.0006777483273877562,
+                  "min": -0.00039517335703610854,
+                  "max": 0.06216874261915402,
+                  "rms": 0.008545977415497893
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.0005935917483668155,
+              "median": 0.0003771183163943716,
+              "min": -0.024252147540202575,
+              "max": 0.03799192821510901,
+              "rms": 0.01030188503276027
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.0007257341159768246,
+              "median": -0.0002721631368192664,
+              "min": -0.03756353849384152,
+              "max": 0.02459909086883869,
+              "rms": 0.010387446309956793
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00013214236761000905,
+              "median": 7.513156789149848e-05,
+              "min": -0.0012250922571978254,
+              "max": 0.0030840460138924276,
+              "rms": 0.0004960744876180658
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5208333333333333,
+              "bootstrap_95": [
+                0.4270833333333333,
+                0.6145833333333333
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.06872651933334818,
+              "bootstrap_95": [
+                -0.11353166403629245,
+                0.2639862989661617
+              ]
+            },
+            "valid_raw_variance_entries": 88,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 88,
+              "mean": 0.9772727272727273,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9885710532241612
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 10,
+              "episode_balanced_mean": 0.9666666666666668,
+              "bootstrap_95": [
+                0.9166666666666667,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.0006642034502884176,
+                "raw_negative_eigenvalues": 53,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -2.525031031670935e-06,
+                  "median": -3.6039316867014037e-06,
+                  "min": -0.000551356561816724,
+                  "max": 0.0004509891384267426,
+                  "rms": 9.417350434647079e-05
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -8.417144421163346e-20,
+                "raw_negative_eigenvalues": 24,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 9.16796697805423e-05,
+                  "median": 5.44150887437797e-05,
+                  "min": 6.593284949419855e-08,
+                  "max": 0.0005945449802478485,
+                  "rms": 0.00014152665364879923
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.0003476253373084167,
+                "raw_negative_eigenvalues": 30,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 8.915463874887136e-05,
+                  "median": 5.0237799263949947e-05,
+                  "min": -0.000226220278517757,
+                  "max": 0.0006437723608839673,
+                  "rms": 0.00015741001519614659
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333334,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.4895833333333333,
+              "bootstrap_95": [
+                0.375,
+                0.59375
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.40625,
+                0.625
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.019216295885870125,
+              "bootstrap_95": [
+                -0.010872618788395618,
+                0.056900618759507714
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.005684136299998827,
+              "bootstrap_95": [
+                0.0025151841090471825,
+                0.009774603570583042
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0039076028013039265,
+              "bootstrap_95": [
+                0.0006351640535094273,
+                0.008961347583401509
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 2.728176693158313e-06,
+            "post_q_mean_per_state_head_variance": [
+              4.841435928115079e-06,
+              6.265832959685049e-05,
+              0.0002918857081935464,
+              1.1666488248477787e-05,
+              8.734630309389338e-06,
+              7.72557022352547e-06,
+              6.747641024805579e-06,
+              1.4102940529214899e-05,
+              2.7160212323632747e-05,
+              7.143034884946579e-06,
+              3.742206421530802e-05,
+              6.963033110318135e-06,
+              0.00012656577184981093,
+              0.00013322530087746687,
+              4.374059647034763e-06,
+              0.00012085612952142497
+            ],
+            "paired_raw_mc_variance_per_state": [
+              0.00043988049921370545,
+              0.005907161986919727,
+              0.011110727355413696,
+              0.0004534296900072935,
+              1.933440679583912e-06,
+              0.00014541068835995628,
+              0.00011128251069373757,
+              0.0009064163069723608,
+              0.02147951038075636,
+              8.46744360611819e-05,
+              0.00021278098627806254,
+              0.0007194020551334929,
+              0.0021956096609920877,
+              0.006288437892192367,
+              8.602948238821459e-05,
+              0.001792618929536645
+            ],
+            "paired_continuation_variance_per_state": [
+              0.00028162352250867646,
+              0.00558399932376372,
+              0.012703846917706148,
+              0.0007038285194623919,
+              1.8661349668923367e-06,
+              0.0001982613160107696,
+              0.00010420794953337189,
+              0.0012204730783657708,
+              0.02106013643143732,
+              0.00022488650621070756,
+              0.00016950203600577947,
+              0.0007266761191627908,
+              0.001504866674156171,
+              0.0060775756592018,
+              0.0001540493898878377,
+              0.008248668597104606
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "512": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": 0.0005749631141224396,
+            "median": 0.0003228775451230388,
+            "min": -0.49894422098509694,
+            "max": 0.42593129842912064,
+            "rms": 0.06801529844652524
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": -0.0002731420360260837,
+            "median": -0.0003572647851659608,
+            "min": -0.3980859329222873,
+            "max": 0.4898929786636982,
+            "rms": 0.06702022395808746
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.0003018210780963558,
+            "median": 8.018401545643788e-05,
+            "min": -0.015891663158611107,
+            "max": 0.027845365506833367,
+            "rms": 0.003958916475023361
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.5364583333333334,
+            "bootstrap_95": [
+              0.4479166666666667,
+              0.6197916666666667
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.008116426486721909,
+            "bootstrap_95": [
+              -0.23346068210932214,
+              0.2868526116105763
+            ]
+          },
+          "valid_raw_variance_entries": 182,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 182,
+            "mean": 0.9615384615384616,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9805806756909202
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 10,
+            "episode_balanced_mean": 0.9583333333333333,
+            "bootstrap_95": [
+              0.9249999999999998,
+              0.9916666666666666
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -0.013639425817430821,
+              "raw_negative_eigenvalues": 101,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": -1.0089705802831057e-06,
+                "median": -5.46714758348503e-06,
+                "min": -0.0064453155177696736,
+                "max": 0.010064475408136743,
+                "rms": 0.0014776068871570716
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -4.779886823475141e-17,
+              "raw_negative_eigenvalues": 72,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.0036926793618904017,
+                "median": 0.00035546402470405125,
+                "min": 1.652739946289567e-07,
+                "max": 0.13927349494222552,
+                "rms": 0.01415142146384732
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -0.007587123666437872,
+              "raw_negative_eigenvalues": 76,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.0036916703913101186,
+                "median": 0.0003072800322437521,
+                "min": -0.001847190212746674,
+                "max": 0.1424158099171848,
+                "rms": 0.01457825955890287
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": 0.0012795011209115331,
+              "median": 0.001519018392875437,
+              "min": -0.49894422098509694,
+              "max": 0.42593129842912064,
+              "rms": 0.09469528249571794
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": -0.0008080013323288326,
+              "median": -0.0011448074731237154,
+              "min": -0.3980859329222873,
+              "max": 0.4898929786636982,
+              "rms": 0.09324912161411852
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00047149978858270256,
+              "median": 0.00010692653926783904,
+              "min": -0.015891663158611107,
+              "max": 0.027845365506833367,
+              "rms": 0.005576732862093832
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.40625,
+                0.625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.003288157937682154,
+              "bootstrap_95": [
+                -0.25488436924684077,
+                0.2570253259038005
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.978021978021978,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9889499370655614
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9743589743589745,
+              "bootstrap_95": [
+                0.935897435897436,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.012985875534177646,
+                "raw_negative_eigenvalues": 51,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 9.62144374363691e-06,
+                  "median": -5.998371518945673e-05,
+                  "min": -0.0064453155177696736,
+                  "max": 0.010064475408136743,
+                  "rms": 0.002079204075500087
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -3.726395035195706e-17,
+                "raw_negative_eigenvalues": 25,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.007145816245100682,
+                  "median": 0.0018356759394090503,
+                  "min": 7.158177652893944e-07,
+                  "max": 0.13927349494222552,
+                  "rms": 0.020009312550952254
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.006818276914736864,
+                "raw_negative_eigenvalues": 31,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.007155437688844319,
+                  "median": 0.0015074940853432885,
+                  "min": -0.001847190212746674,
+                  "max": 0.1424158099171848,
+                  "rms": 0.020612462882909795
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.00012957489266665598,
+              "median": 0.00017979045979500175,
+              "min": -0.04674569003131477,
+              "max": 0.05202837075680222,
+              "rms": 0.016880909886495127
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.0002617172602766648,
+              "median": -0.0002815767673717841,
+              "min": -0.05159998103553473,
+              "max": 0.04709263335995088,
+              "rms": 0.01697121554219778
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.00013214236761000905,
+              "median": 7.513156789149848e-05,
+              "min": -0.0012250922571978254,
+              "max": 0.0030840460138924276,
+              "rms": 0.0004960744876180658
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5625,
+              "bootstrap_95": [
+                0.45833333333333337,
+                0.65625
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.06146082138000922,
+              "bootstrap_95": [
+                -0.1092972594325551,
+                0.2404963679666676
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.945054945054945,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9721393650372075
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 12,
+              "episode_balanced_mean": 0.9583333333333334,
+              "bootstrap_95": [
+                0.9166666666666669,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.0016830818341784987,
+                "raw_negative_eigenvalues": 48,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -1.1639384904203033e-05,
+                  "median": -3.880922029346011e-06,
+                  "min": -0.0014220619458969594,
+                  "max": 0.0007979022326604423,
+                  "rms": 0.0002086974805115049
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -3.7016300148156684e-19,
+                "raw_negative_eigenvalues": 25,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.00023954247868012205,
+                  "median": 0.0001401855532777549,
+                  "min": 1.652739946289567e-07,
+                  "max": 0.0020251919671473617,
+                  "rms": 0.0003909861035662601
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -0.0010280104088221508,
+                "raw_negative_eigenvalues": 33,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.00022790309377591903,
+                  "median": 0.000123507491944214,
+                  "min": -0.0007609517831542171,
+                  "max": 0.002096194235658731,
+                  "rms": 0.00042151801165765646
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5622395833333333,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.48958333333333326,
+              "bootstrap_95": [
+                0.40625,
+                0.5833333333333333
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.4166666666666667,
+                0.6041666666666666
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.017978321391395137,
+              "bootstrap_95": [
+                -0.017183892799560573,
+                0.0583696485215719
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.005684136299998827,
+              "bootstrap_95": [
+                0.0024743837270670885,
+                0.00995686392446759
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0039076028013039265,
+              "bootstrap_95": [
+                0.0006896306045344967,
+                0.008895801642769865
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 2.728176693158313e-06,
+            "post_q_mean_per_state_head_variance": [
+              4.841435928115079e-06,
+              6.265832959685049e-05,
+              0.0002918857081935464,
+              1.1666488248477787e-05,
+              8.734630309389338e-06,
+              7.72557022352547e-06,
+              6.747641024805579e-06,
+              1.4102940529214899e-05,
+              2.7160212323632747e-05,
+              7.143034884946579e-06,
+              3.742206421530802e-05,
+              6.963033110318135e-06,
+              0.00012656577184981093,
+              0.00013322530087746687,
+              4.374059647034763e-06,
+              0.00012085612952142497
+            ],
+            "paired_raw_mc_variance_per_state": [
+              0.0007452058199085627,
+              0.008882281136510363,
+              0.020212097188210845,
+              0.003197997694556877,
+              4.455378323283359e-06,
+              0.00040243670414364573,
+              0.00015096249665575416,
+              0.004570856695994088,
+              0.029203818183417392,
+              0.0003796791499442633,
+              0.0016575406042951633,
+              0.0015036580718095418,
+              0.005640808207771949,
+              0.007057769629618598,
+              -9.516420514720682e-06,
+              0.008733655988052133
+            ],
+            "paired_continuation_variance_per_state": [
+              0.0006992869895357873,
+              0.0071716427512896405,
+              0.023494393403078295,
+              0.004185174372991954,
+              3.419787138667411e-06,
+              0.00021583737509019304,
+              9.30547536138003e-05,
+              0.005380302143255502,
+              0.03138044221619853,
+              0.0008871892482303195,
+              0.001426083474398594,
+              0.0019401988874402356,
+              0.0028978086150915705,
+              0.006108207464562543,
+              0.00014291064069302045,
+              0.02810160820311254
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        }
+      },
+      "critic_reward_units": "raw",
+      "model_conversion_factors": [
+        0.0033673758899071195,
+        0.003411481947880788,
+        0.003319051028738937,
+        0.003306535514783014,
+        0.0032904910947136024,
+        0.003274118578113766,
+        0.0033436956946839742,
+        0.0032869988887013865,
+        0.0032580439646327764,
+        0.003463381773456883,
+        0.00327431059471625,
+        0.0033248351461037965,
+        0.0032985724394225154,
+        0.0035399043979840914,
+        0.0033396896936275532,
+        0.003337745219559811
+      ],
+      "normalized_reward_clip_count": 0,
+      "return_units": "normalized",
+      "conversion_note": "Frozen per-source reward-scale conversion. Exact reward-unit mapping for this bank only if recorded reward clip count is zero; this does not establish historical Bellman/normalizer stationarity.",
+      "tail_note": "Original bank returns retained."
+    },
+    "critic_bootstrapped": {
+      "horizons": {
+        "32": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": 0.1843322560963455,
+            "median": 0.30501889657478104,
+            "min": -147.4676367961359,
+            "max": 134.9339182372839,
+            "rms": 19.148575762454612
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": -0.09226720653691034,
+            "median": -0.2557936071921944,
+            "min": -126.54436192563746,
+            "max": 144.74057950083494,
+            "rms": 18.739975084289444
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.5052083333333334,
+            "bootstrap_95": [
+              0.42708333333333337,
+              0.5833333333333333
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": -0.11940613146831719,
+            "bootstrap_95": [
+              -0.325215991082039,
+              0.09793184119613707
+            ]
+          },
+          "valid_raw_variance_entries": 176,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 176,
+            "mean": 0.9602272727272727,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9799118698777317
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 7,
+            "episode_balanced_mean": 0.9285714285714286,
+            "bootstrap_95": [
+              0.8571428571428571,
+              0.9761904761904762
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -746.811496471922,
+              "raw_negative_eigenvalues": 100,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 4.976891615757046,
+                "median": -0.010081446099465256,
+                "min": -270.07164126591977,
+                "max": 752.2259369225585,
+                "rms": 79.98173428180394
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -2.1206359728806876e-12,
+              "raw_negative_eigenvalues": 71,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 257.5344461539444,
+                "median": 11.79586295912949,
+                "min": 0.00033944539953297356,
+                "max": 15309.971017424368,
+                "rms": 1344.0804144903848
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -409.8122489454688,
+              "raw_negative_eigenvalues": 75,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 262.5113377697014,
+                "median": 13.32052232179941,
+                "min": -107.44790039027728,
+                "max": 15494.948706008681,
+                "rms": 1378.9757908895947
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": 0.6023672960846941,
+              "median": 1.3551646474916508,
+              "min": -147.4676367961359,
+              "max": 134.9339182372839,
+              "rms": 26.828596796204884
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": -0.4577184278403517,
+              "median": -1.1255860459792502,
+              "min": -126.54436192563746,
+              "max": 144.74057950083494,
+              "rms": 26.242956729642252
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.46875,
+              "bootstrap_95": [
+                0.35416666666666663,
+                0.5833333333333333
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": -0.13602294719216493,
+              "bootstrap_95": [
+                -0.3584434988099863,
+                0.10531495288088127
+              ]
+            },
+            "valid_raw_variance_entries": 89,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 89,
+              "mean": 0.9550561797752809,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9772697579354848
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 10,
+              "episode_balanced_mean": 0.9333333333333333,
+              "bootstrap_95": [
+                0.8833333333333334,
+                0.9833333333333334
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -687.4454454076431,
+                "raw_negative_eigenvalues": 48,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 9.971131855168776,
+                  "median": -0.2547637596393321,
+                  "min": -270.07164126591977,
+                  "max": 752.2259369225585,
+                  "rms": 112.52400066477765
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -2.524975068313572e-12,
+                "raw_negative_eigenvalues": 23,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 502.96636427966087,
+                  "median": 74.09803648391872,
+                  "min": 0.004018246183485747,
+                  "max": 15309.971017424368,
+                  "rms": 1900.6585063973182
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -398.60087443387675,
+                "raw_negative_eigenvalues": 29,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 512.9374961348296,
+                  "median": 62.675834120824916,
+                  "min": -107.44790039027728,
+                  "max": 15494.948706008681,
+                  "rms": 1949.976982566611
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.23370278389200258,
+              "median": -0.025926205463319744,
+              "min": -10.899415902338994,
+              "max": 12.267501279759351,
+              "rms": 3.6827030029033705
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.2731840147665303,
+              "median": 0.023126320437716202,
+              "min": -12.139154239141318,
+              "max": 10.910789132520055,
+              "rms": 3.698723348089562
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5416666666666666,
+              "bootstrap_95": [
+                0.45833333333333326,
+                0.6354166666666667
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.139572443476915,
+              "bootstrap_95": [
+                -0.07354331886383932,
+                0.3538813546623854
+              ]
+            },
+            "valid_raw_variance_entries": 87,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 87,
+              "mean": 0.9655172413793104,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.982607368881035
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 9,
+              "episode_balanced_mean": 0.9444444444444444,
+              "bootstrap_95": [
+                0.8703703703703703,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -98.58646055556032,
+                "raw_negative_eigenvalues": 49,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -0.017348623654678264,
+                  "median": 0.0003544127597073064,
+                  "min": -80.85039797081406,
+                  "max": 61.14113291756387,
+                  "rms": 11.511077788083256
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.3164661044247813e-14,
+                "raw_negative_eigenvalues": 22,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 12.102528028227892,
+                  "median": 3.241006880355239,
+                  "min": 0.00033944539953297356,
+                  "max": 139.24779515957434,
+                  "rms": 24.52678724995776
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -45.31005057568998,
+                "raw_negative_eigenvalues": 28,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 12.085179404573212,
+                  "median": 2.99908192941014,
+                  "min": -27.791617060580094,
+                  "max": 133.56384157037473,
+                  "rms": 27.17041000024832
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333333,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.53125,
+              "bootstrap_95": [
+                0.4583333333333333,
+                0.6041666666666666
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.46874999999999994,
+              "bootstrap_95": [
+                0.3958333333333333,
+                0.5416666666666666
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 4.832179839471452,
+              "bootstrap_95": [
+                -6.120237482725544,
+                18.743387737511654
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.750007371523501,
+                2.902085495616802
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.22526940559734018,
+                2.6594067830746373
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              9.484331335426528,
+              1980.9297684376595,
+              3152.571247700089,
+              59.44716650356669,
+              0.05059920836012835,
+              17.048906654005368,
+              7.0413970921170295,
+              18.559887256905625,
+              1568.9062661080163,
+              -15.680528290119586,
+              0.4000949841127392,
+              46.7934159737524,
+              405.06920119996295,
+              652.9902799575667,
+              32.91157030813886,
+              589.3096203280559
+            ],
+            "paired_continuation_variance_per_state": [
+              6.045658587939884,
+              1872.1390602089348,
+              3520.083838046561,
+              66.44173357872728,
+              0.05134103538346835,
+              13.282506406347643,
+              12.626337038260845,
+              26.436915257305326,
+              1617.0990275102458,
+              3.878129274842275,
+              2.3998820631350046,
+              48.35009731146494,
+              390.37349407359244,
+              628.3825020360442,
+              28.53016215571766,
+              1027.3735425070506
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "128": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": -0.08101422415693153,
+            "median": 0.1964424988123083,
+            "min": -147.78566208926551,
+            "max": 132.99760633267175,
+            "rms": 20.049637357704995
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": 0.17307927371636675,
+            "median": -0.13932341174478002,
+            "min": -124.60805002102532,
+            "max": 145.05860479396455,
+            "rms": 19.74440594229286
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.5,
+            "bootstrap_95": [
+              0.41666666666666663,
+              0.5833333333333334
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": -0.0009068989936983143,
+            "bootstrap_95": [
+              -0.25646808177900615,
+              0.2591156586669596
+            ]
+          },
+          "valid_raw_variance_entries": 180,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 180,
+            "mean": 0.9777777777777777,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9888264649460884
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 9,
+            "episode_balanced_mean": 0.9907407407407407,
+            "bootstrap_95": [
+              0.9722222222222222,
+              1.0
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -1149.9707736123326,
+              "raw_negative_eigenvalues": 107,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": -0.3351340337651803,
+                "median": -1.669025521745727,
+                "min": -520.1760498344757,
+                "max": 1097.4803223018384,
+                "rms": 131.974799752774
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -9.155565168613855e-13,
+              "raw_negative_eigenvalues": 72,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 355.8080528027881,
+                "median": 32.117060080316534,
+                "min": 0.008306423539427883,
+                "max": 13583.829742755848,
+                "rms": 1398.1436283728553
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -643.65616928367,
+              "raw_negative_eigenvalues": 81,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 355.4729187690229,
+                "median": 30.151949994727516,
+                "min": -101.16893601547821,
+                "max": 13978.43505842988,
+                "rms": 1448.7947551676898
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.10791718806833295,
+              "median": 0.42244506814712673,
+              "min": -147.78566208926551,
+              "max": 132.99760633267175,
+              "rms": 27.906311789341498
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.252566056312675,
+              "median": -0.3577560725781578,
+              "min": -124.60805002102532,
+              "max": 145.05860479396455,
+              "rms": 27.464598241679596
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.48958333333333326,
+              "bootstrap_95": [
+                0.38541666666666663,
+                0.6041666666666666
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": -0.004423078577660132,
+              "bootstrap_95": [
+                -0.2780509831404981,
+                0.2634942485178202
+              ]
+            },
+            "valid_raw_variance_entries": 90,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 90,
+              "mean": 0.9888888888888889,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9944289260117533
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9871794871794872,
+              "bootstrap_95": [
+                0.9615384615384616,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -1084.4348358777042,
+                "raw_negative_eigenvalues": 56,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 0.27944473108027523,
+                  "median": -10.374571181058545,
+                  "min": -520.1760498344757,
+                  "max": 1097.4803223018384,
+                  "rms": 185.48971240113738
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -6.80672196652339e-13,
+                "raw_negative_eigenvalues": 19,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 689.4658093969414,
+                  "median": 163.49716136045373,
+                  "min": 0.08338974193243116,
+                  "max": 13583.829742755848,
+                  "rms": 1976.9243260334897
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -561.628154358649,
+                "raw_negative_eigenvalues": 33,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 689.7452541280218,
+                  "median": 121.5002312924154,
+                  "min": -101.16893601547821,
+                  "max": 13978.43505842988,
+                  "rms": 2048.5235593756333
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.05411126024553004,
+              "median": 0.14279738702979416,
+              "min": -16.06044557919774,
+              "max": 18.295943016103493,
+              "rms": 5.021322402218294
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.09359249112005778,
+              "median": -0.13024583269870743,
+              "min": -18.16759597548546,
+              "max": 16.165995760497978,
+              "rms": 5.037755001112031
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.40625,
+                0.6145833333333333
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": -0.0103133352005409,
+              "bootstrap_95": [
+                -0.21083631262181315,
+                0.19012641330049648
+              ]
+            },
+            "valid_raw_variance_entries": 90,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 90,
+              "mean": 0.9666666666666667,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.983192080250175
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 12,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -153.83561275694723,
+                "raw_negative_eigenvalues": 53,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -0.9497127986106318,
+                  "median": -0.6131227463543992,
+                  "min": -128.60577893491174,
+                  "max": 86.44090570757119,
+                  "rms": 20.69449523213683
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -3.2351983251267255e-14,
+                "raw_negative_eigenvalues": 20,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 22.150296208634643,
+                  "median": 11.639583808176898,
+                  "min": 0.008306423539427883,
+                  "max": 199.33903226630142,
+                  "rms": 37.1674623327873
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -90.1128611635194,
+                "raw_negative_eigenvalues": 34,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 21.200583410024013,
+                  "median": 11.34130947521207,
+                  "min": -64.74534024372196,
+                  "max": 173.0276144494611,
+                  "rms": 39.54379705843479
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333334,
+                0.7085937499999986
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.47916666666666663,
+              "bootstrap_95": [
+                0.39583333333333326,
+                0.5729166666666666
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5208333333333333,
+              "bootstrap_95": [
+                0.4270833333333333,
+                0.6145833333333333
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 7.641007050162119,
+              "bootstrap_95": [
+                -3.092162170117815,
+                20.20431819520205
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.7349585563555102,
+                2.979842744939641
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.19531072562548982,
+                2.6106286835169645
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              60.98507546637482,
+              567.9493743819287,
+              2232.9106966756913,
+              300.16916232000364,
+              0.25365456899689653,
+              -6.253913278525061,
+              -2.5382709633446967,
+              624.633246279224,
+              3846.908120523698,
+              55.5202629773959,
+              175.99869396216457,
+              88.4578661663478,
+              397.5530491734182,
+              713.4073153733174,
+              2.3248362536374003,
+              1539.5753779376666
+            ],
+            "paired_continuation_variance_per_state": [
+              61.682601995110865,
+              511.86302884794253,
+              2588.5458408446466,
+              353.11046236405275,
+              0.25326360087808997,
+              13.96956912696099,
+              10.131023067842783,
+              655.378811192148,
+              3831.884252960824,
+              89.2232226627077,
+              158.3195009115551,
+              112.56654905561918,
+              347.08754142267077,
+              739.3173846401779,
+              15.853476468799862,
+              2905.8980460877083
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        },
+        "512": {
+          "conditional_head_same_sign_probability": {
+            "n": 192,
+            "mean": 0.6992078446084701,
+            "median": 0.6708869943630082,
+            "min": 0.5020850992156954,
+            "max": 0.9993737507886253,
+            "rms": 0.7146802426911217
+          },
+          "error": {
+            "n": 192,
+            "mean": 0.14614283441207573,
+            "median": 0.09868964378006949,
+            "min": -151.7261230343343,
+            "max": 129.46971476456204,
+            "rms": 20.63734635397522
+          },
+          "reference_gradient": {
+            "n": 192,
+            "mean": -0.054077784852640885,
+            "median": -0.09432916112924178,
+            "min": -121.08015845291561,
+            "max": 148.99906573903334,
+            "rms": 20.338040350240345
+          },
+          "prediction_gradient": {
+            "n": 192,
+            "mean": 0.09206504955943513,
+            "median": 0.024018823378804892,
+            "min": -4.788014110361266,
+            "max": 8.389556311646443,
+            "rms": 1.190744338572789
+          },
+          "sign_agreement": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.5364583333333334,
+            "bootstrap_95": [
+              0.4479166666666667,
+              0.625
+            ]
+          },
+          "direction_cosine": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 0.008772791751598383,
+            "bootstrap_95": [
+              -0.24158350485548372,
+              0.2577723160877592
+            ]
+          },
+          "valid_raw_variance_entries": 182,
+          "total_entries": 192,
+          "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+            "n": 182,
+            "mean": 0.9615384615384616,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "rms": 0.9805806756909202
+          },
+          "coverage_episode_ci_complete_rows_only": {
+            "source_episode_clusters": 10,
+            "episode_balanced_mean": 0.9583333333333333,
+            "bootstrap_95": [
+              0.9249999999999998,
+              0.9916666666666666
+            ]
+          },
+          "conservative_df_Rminus1_coverage_episode_ci": {
+            "source_episode_clusters": 16,
+            "episode_balanced_mean": 1.0,
+            "bootstrap_95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mc_covariance": {
+            "action_pure_covariance_raw": {
+              "raw_minimum_eigenvalue": -1238.5617727599915,
+              "raw_negative_eigenvalues": 101,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 0.09571833043575377,
+                "median": -0.39858677373329265,
+                "min": -581.7218820638101,
+                "max": 936.7765719001742,
+                "rms": 136.51974956508744
+              }
+            },
+            "continuation_covariance": {
+              "raw_minimum_eigenvalue": -1.3777820772700225e-12,
+              "raw_negative_eigenvalues": 70,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 338.7677890831693,
+                "median": 31.879730750402686,
+                "min": 0.01530087497879557,
+                "max": 12807.338482106721,
+                "rms": 1307.8242147781148
+              }
+            },
+            "total_mc_covariance_raw": {
+              "raw_minimum_eigenvalue": -687.4807133799385,
+              "raw_negative_eigenvalues": 76,
+              "raw_diagonal": {
+                "n": 192,
+                "mean": 338.8635074136051,
+                "median": 28.51814377863685,
+                "min": -181.0552029284088,
+                "max": 13098.525586816091,
+                "rms": 1346.7566640165126
+              }
+            }
+          },
+          "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom.",
+          "mean_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.6982787496427196,
+              "median": 0.663222236429888,
+              "min": 0.5044933750030608,
+              "max": 0.9993737507886253,
+              "rms": 0.7147211472623698
+            },
+            "error": {
+              "n": 96,
+              "mean": 0.33770669722149194,
+              "median": 0.4631022190014691,
+              "min": -151.7261230343343,
+              "max": 129.46971476456204,
+              "rms": 28.73203172410941
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": -0.19305782897714993,
+              "median": -0.2837910779856078,
+              "min": -121.08015845291561,
+              "max": 148.99906573903334,
+              "rms": 28.296993224262156
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.14464886824434256,
+              "median": 0.03201690847861258,
+              "min": -4.788014110361266,
+              "max": 8.389556311646443,
+              "rms": 1.677280022044314
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666666,
+              "bootstrap_95": [
+                0.40624999999999994,
+                0.6354166666666666
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0039479395752082605,
+              "bootstrap_95": [
+                -0.2734751955841092,
+                0.2760858340591345
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.978021978021978,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9889499370655614
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 13,
+              "episode_balanced_mean": 0.9743589743589745,
+              "bootstrap_95": [
+                0.935897435897436,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -1179.5710511487812,
+                "raw_negative_eigenvalues": 51,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 1.276428667970779,
+                  "median": -4.937201225028102,
+                  "min": -581.7218820638101,
+                  "max": 936.7765719001742,
+                  "rms": 192.11177139511437
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.2378099685923427e-12,
+                "raw_negative_eigenvalues": 22,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 655.576337821068,
+                  "median": 163.06175263096839,
+                  "min": 0.06576945833697302,
+                  "max": 12807.338482106721,
+                  "rms": 1849.1940389284757
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -617.0984247893622,
+                "raw_negative_eigenvalues": 31,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 656.8527664890389,
+                  "median": 142.68802002720867,
+                  "min": -181.0552029284088,
+                  "max": 13098.525586816091,
+                  "rms": 1904.2088923327076
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_pressure": {
+            "conditional_head_same_sign_probability": {
+              "n": 96,
+              "mean": 0.7001369395742207,
+              "median": 0.6792716320656693,
+              "min": 0.5020850992156954,
+              "max": 0.9967837352729711,
+              "rms": 0.7146393357785751
+            },
+            "error": {
+              "n": 96,
+              "mean": -0.04542102839734028,
+              "median": 0.07503867709998135,
+              "min": -14.32753765773105,
+              "max": 15.667639169099592,
+              "rms": 5.125473838840561
+            },
+            "reference_gradient": {
+              "n": 96,
+              "mean": 0.08490225927186794,
+              "median": -0.084842278656767,
+              "min": -15.53929212848156,
+              "max": 14.433087839031288,
+              "rms": 5.152857948951274
+            },
+            "prediction_gradient": {
+              "n": 96,
+              "mean": 0.03948123087452767,
+              "median": 0.022660079636556654,
+              "min": -0.3691091961497487,
+              "max": 0.9418917126766007,
+              "rms": 0.14991960291210565
+            },
+            "sign_agreement": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5625,
+              "bootstrap_95": [
+                0.4583333333333333,
+                0.6666666666666666
+              ]
+            },
+            "direction_cosine": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0610933579493134,
+              "bootstrap_95": [
+                -0.11511585413321397,
+                0.23198164000597626
+              ]
+            },
+            "valid_raw_variance_entries": 91,
+            "total_entries": 96,
+            "conditional_head_plus_crossed_mc_t_sensitivity_coverage": {
+              "n": 91,
+              "mean": 0.945054945054945,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "rms": 0.9721393650372075
+            },
+            "coverage_episode_ci_complete_rows_only": {
+              "source_episode_clusters": 12,
+              "episode_balanced_mean": 0.9583333333333334,
+              "bootstrap_95": [
+                0.9166666666666669,
+                1.0
+              ]
+            },
+            "conservative_df_Rminus1_coverage_episode_ci": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.0,
+              "bootstrap_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "mc_covariance": {
+              "action_pure_covariance_raw": {
+                "raw_minimum_eigenvalue": -152.3281764136049,
+                "raw_negative_eigenvalues": 49,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": -1.0849920070992731,
+                  "median": -0.2505000773880857,
+                  "min": -128.7418582215614,
+                  "max": 74.50780507202363,
+                  "rms": 19.192481185602237
+                }
+              },
+              "continuation_covariance": {
+                "raw_minimum_eigenvalue": -1.8301524450533586e-14,
+                "raw_negative_eigenvalues": 23,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 21.959240345270572,
+                  "median": 12.764111171944313,
+                  "min": 0.01530087497879557,
+                  "max": 180.83153414637653,
+                  "rms": 35.91322752658954
+                }
+              },
+              "total_mc_covariance_raw": {
+                "raw_minimum_eigenvalue": -93.6555388484416,
+                "raw_negative_eigenvalues": 31,
+                "raw_diagonal": {
+                  "n": 96,
+                  "mean": 20.8742483381713,
+                  "median": 10.651558868348905,
+                  "min": -69.30769715890176,
+                  "max": 187.91970749400485,
+                  "rms": 38.671934355734805
+                }
+              }
+            },
+            "note": "Sensitivity intervals, not certified coverage. Jackknife action component can be unresolved/negative; R continuation streams give R-1 variance degrees of freedom."
+          },
+          "concentration_variance_pressure": {
+            "model_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.6354166666666667,
+              "bootstrap_95": [
+                0.5520833333333333,
+                0.71875
+              ]
+            },
+            "model_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.3645833333333333,
+              "bootstrap_95": [
+                0.28125,
+                0.44791666666666663
+              ]
+            },
+            "model_conditional_head_95_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.05208333333333333,
+              "bootstrap_95": [
+                0.020833333333333332,
+                0.09375
+              ]
+            },
+            "model_conditional_head_95_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_point_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.48958333333333326,
+              "bootstrap_95": [
+                0.3958333333333333,
+                0.5833333333333333
+              ]
+            },
+            "physics_point_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.5104166666666667,
+              "bootstrap_95": [
+                0.42708333333333326,
+                0.6041666666666666
+              ]
+            },
+            "physics_conservative_Rminus1_t_contraction_positive_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "physics_conservative_Rminus1_t_expansion_negative_fraction": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 0.0,
+              "bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "scope": "Fixed-mean log-concentration pressure; positive contracts variance, negative expands. Model intervals exclude feature/TD/optimization bias; physics t intervals are finite-bank MC sensitivity."
+          },
+          "actual_actor_movement_projection": {
+            "physics": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 5.273950448599184,
+              "bootstrap_95": [
+                -4.718344367086744,
+                17.838572847217648
+              ]
+            },
+            "post_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.7103833625611227,
+              "bootstrap_95": [
+                0.7565571697721963,
+                2.97754694035337
+              ]
+            },
+            "prefit_actor_q": {
+              "source_episode_clusters": 16,
+              "episode_balanced_mean": 1.1664090252579655,
+              "bootstrap_95": [
+                0.19280985500417414,
+                2.7211862352847396
+              ]
+            },
+            "post_q_global_state_mean_head_variance": 0.2428528326938122,
+            "post_q_mean_per_state_head_variance": [
+              0.4269637386162425,
+              5.383846360061817,
+              26.496284103372318,
+              1.0670720990379359,
+              0.8067204918319304,
+              0.7206787826412948,
+              0.6035294654387521,
+              1.3053006672872909,
+              2.5586994735698236,
+              0.5955003717884974,
+              3.4905028179667243,
+              0.6298805917976975,
+              11.632263192145084,
+              10.631722764238065,
+              0.3921682844450509,
+              10.848315731705856
+            ],
+            "paired_raw_mc_variance_per_state": [
+              66.00238590917492,
+              767.0931288934592,
+              1875.2775833262565,
+              293.5204426928118,
+              0.4115734086203603,
+              41.177468646168414,
+              15.420536770169052,
+              432.7787705417985,
+              2780.2506654011954,
+              33.68149614239268,
+              156.35920033864667,
+              136.98682313686612,
+              533.5572284703936,
+              563.2704380809336,
+              -0.5336530984136699,
+              783.4117957900422
+            ],
+            "paired_continuation_variance_per_state": [
+              61.68937303569094,
+              619.8379799281222,
+              2173.9748482890554,
+              386.40691344113327,
+              0.3164666567070123,
+              21.24817297107387,
+              9.29712026390281,
+              505.11017565844696,
+              2985.382887769017,
+              75.55710999435891,
+              134.0565707712815,
+              175.90584884861087,
+              276.92538166778303,
+              482.28673581653123,
+              13.65715281382342,
+              2539.523906761591
+            ],
+            "note": "Conditional head sharing across states retained for global mean. MC variances are per-state; no unsupported independence across source-state CRN streams is assumed."
+          }
+        }
+      },
+      "critic_reward_units": "raw",
+      "model_conversion_factors": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "normalized_reward_clip_count": 0,
+      "return_units": "raw",
+      "conversion_note": "Identity conversion in critic units.",
+      "tail_note": "Raw critic tail uses explicit raw-tail field, or verified legacy-engine rawR+(bootR-normalizedR) recovery; no resimulation or repeated conversion."
+    }
+  },
+  "limitations": [
+    "Beta score-function identity is exact; integration uses a finite IID first-action bank, not exact numerical quadrature.",
+    "Physics raw/normalized finite-horizon returns are independent of fitted Q but omit a discounted tail. Critic-bootstrapped tails share Q and are sensitivity checks.",
+    "Conditional frozen-head covariance excludes feature/SALE, target, optimizer, and policy-lag uncertainty; twins include their joint cross-covariance. Head sign probabilities use a local Gaussian sensitivity approximation, not a validated posterior.",
+    "Crossed action/continuation decomposition is a leading-order jackknife estimate. R=4 stream variances have only 3 degrees of freedom; negative action components are retained.",
+    "Same first-action bank is used for critic and physics; paired error decomposition accounts for that covariance.",
+    "Whole-burst actor-output coordinate movement is a first-order projection at saved source states, not historical PPO gradient replay or a predicted return improvement.",
+    "Source episodes determine independent state clusters; action draws and continuation streams do not increase the number of source episodes.",
+    "Normalized expected-bank pressure differentiates its own global variance; it is not historical MC8-baseline/minibatch512 PPO uncertainty. Raw gradient calibration is primary."
+  ],
+  "prefit_scope": "Before-fit critic diagnostic, not the postfit-Q source used by this actor; older-policy fitting means errors combine fit error with policy lag."
+}

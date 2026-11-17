@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "audit_sha256": "c88641efb09595440aea9d65972c7f4633ef156eb674d00faa74427170ddb8ac",
+  "engine_sha256": "4353e028e08408d8617579cede2c0c30b3f3bacd6e1cd9efc2be01a83af6a2d1",
+  "target_module": "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+  "target_module_sha256": "08c8bbac3775df0cac799fd360e6551773f1f3ed87fa58c75819b8288288ffe7",
+  "manual_tangent_origin_sha256": "227e5e0fe4537dd84b17577808911061b621f76a2c373d07a9dc9c8b2586cd90",
+  "manual_tangent_test_module": "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+  "manual_tangent_test_module_sha256": "08c8bbac3775df0cac799fd360e6551773f1f3ed87fa58c75819b8288288ffe7",
+  "checks": [
+    "compiled manual SALE gradient/Hessian inside inference mode vs independent CUDA reverse-over-reverse",
+    "CUDA FP32/FP64 derivative agreement",
+    "saved prefit/post actor change survives repeated policy configuration",
+    "unequal-step derivative weights",
+    "source-episode finite-probe filtering",
+    "executed FP32 zero-step exclusion",
+    "isolated reproducible independent CUDA first-action Beta draws"
+  ],
+  "scope": "Mathematical audit contracts; no training or policy-performance claim.",
+  "wall_seconds": 4.4463367510034
+}

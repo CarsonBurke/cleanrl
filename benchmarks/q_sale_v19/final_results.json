@@ -1,0 +1,116 @@
+{
+  "training": {
+    "q_sale_v18_fresh_fisher_kl003": {
+      "job_id": 20375,
+      "run": "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678",
+      "final_episode_step": 7995008,
+      "last20_mean": 9609.96044921875,
+      "last20_episode_ci95": 124.2493722717222,
+      "mean_all_episodes": 7926.589450966064,
+      "matched_windows_plus_minus_50k": {
+        "1000000": {
+          "episodes": 101,
+          "mean": 5949.927811726485,
+          "episode_ci95": 22.086297558654003
+        },
+        "2000000": {
+          "episodes": 101,
+          "mean": 7167.887792001857,
+          "episode_ci95": 24.266604879771013
+        },
+        "3000000": {
+          "episodes": 101,
+          "mean": 8270.642109181621,
+          "episode_ci95": 32.36985235556991
+        },
+        "4000000": {
+          "episodes": 101,
+          "mean": 8719.67194268255,
+          "episode_ci95": 66.33642534018003
+        },
+        "5000000": {
+          "episodes": 101,
+          "mean": 8937.309761878287,
+          "episode_ci95": 187.69932568302013
+        },
+        "6000000": {
+          "episodes": 101,
+          "mean": 9324.124564897897,
+          "episode_ci95": 55.84287826762645
+        },
+        "7000000": {
+          "episodes": 101,
+          "mean": 9441.861594020731,
+          "episode_ci95": 103.0544225332806
+        }
+      },
+      "max_logged_post_KL": 0.02999892458319664,
+      "final_cumulative_SPS": 8202.74609375,
+      "scope": "One seed. Episode intervals are not seed uncertainty. Co-running workloads differ, so cumulative SPS ratios are not controlled end-to-end speed comparisons."
+    },
+    "q_sale_v19_fresh_fisher_fast": {
+      "job_id": 20397,
+      "run": "runs/HalfCheetah-v4__q_sale_v19_fresh_fisher_fast__1__1794687599",
+      "final_episode_step": 7995008,
+      "last20_mean": 10249.20634765625,
+      "last20_episode_ci95": 353.2489005255833,
+      "mean_all_episodes": 9589.661946528173,
+      "matched_windows_plus_minus_50k": {
+        "1000000": {
+          "episodes": 101,
+          "mean": 7208.996267790842,
+          "episode_ci95": 251.7873505236321
+        },
+        "2000000": {
+          "episodes": 101,
+          "mean": 9174.439906054204,
+          "episode_ci95": 323.59493318205756
+        },
+        "3000000": {
+          "episodes": 101,
+          "mean": 10319.706333575863,
+          "episode_ci95": 212.46638544849193
+        },
+        "4000000": {
+          "episodes": 101,
+          "mean": 11585.612054881483,
+          "episode_ci95": 383.93571767490766
+        },
+        "5000000": {
+          "episodes": 101,
+          "mean": 10795.824017515277,
+          "episode_ci95": 571.9589199095692
+        },
+        "6000000": {
+          "episodes": 101,
+          "mean": 10582.693301361385,
+          "episode_ci95": 503.2361897240722
+        },
+        "7000000": {
+          "episodes": 101,
+          "mean": 10968.454236927599,
+          "episode_ci95": 284.7469356552692
+        }
+      },
+      "max_logged_post_KL": 0.02999899908900261,
+      "final_cumulative_SPS": 11795.0546875,
+      "scope": "One seed. Episode intervals are not seed uncertainty. Co-running workloads differ, so cumulative SPS ratios are not controlled end-to-end speed comparisons."
+    }
+  },
+  "selected_critic_benchmark": {
+    "mean_speed_ratio": 1.333068927543997,
+    "pair_bootstrap_95": [
+      1.1009340131283278,
+      1.584362361416611
+    ],
+    "baseline_kernels_per_step": 331.0,
+    "candidate_kernels_per_step": 251.0,
+    "scope": "Nine ABBA pairs of real checkpoint-restored1024-SGD critic bursts. Matching execution design; changing concurrent workload documented separately. Component speed only."
+  },
+  "tests": {
+    "job_id": 20391,
+    "passed": 28
+  },
+  "frozen_source_sha256": "7519243452c7e6303d242af7b636ccc50508aff639b8a82b48a2c6960e55ac19",
+  "score_interpretation": "Higher observed returns are not causally attributed to the optimization. Same high-level algorithm and budgets; floating-point evaluation changes can alter prioritized sampling and subsequent trajectories. One seed cannot establish systematic learning improvement."
+}

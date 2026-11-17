@@ -1,0 +1,363 @@
+{
+ "checkpoint": "runs/HalfCheetah-v4__q_sale_v16_fresh_ratio_clip02__1__1794680924/checkpoint_1015424.pt",
+ "episodes": 4,
+ "conditions": {
+  "env0": {
+   "returns": [
+    3743.3,
+    3632.9,
+    3670.6,
+    3347.8
+   ],
+   "mean_pitch": [
+    1.22,
+    1.22,
+    1.22,
+    1.19
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.1025507341511568
+  },
+  "env1": {
+   "returns": [
+    3864.7,
+    4022.0,
+    3930.1,
+    3872.8
+   ],
+   "mean_pitch": [
+    1.05,
+    1.03,
+    1.06,
+    1.04
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.05936176500143221
+  },
+  "env2": {
+   "returns": [
+    3999.9,
+    1938.4,
+    4146.9,
+    3934.4
+   ],
+   "mean_pitch": [
+    1.16,
+    2.59,
+    1.17,
+    1.18
+   ],
+   "flipped": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.033417998147275293
+  },
+  "env3": {
+   "returns": [
+    4073.4,
+    4050.2,
+    4045.5,
+    3919.0
+   ],
+   "mean_pitch": [
+    1.17,
+    1.17,
+    1.15,
+    1.16
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.03902232556142706
+  },
+  "env4": {
+   "returns": [
+    3887.2,
+    3773.7,
+    3670.9,
+    3532.6
+   ],
+   "mean_pitch": [
+    1.23,
+    1.21,
+    1.22,
+    1.22
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.09559822912068855
+  },
+  "env5": {
+   "returns": [
+    3566.8,
+    3784.3,
+    3691.7,
+    3524.1
+   ],
+   "mean_pitch": [
+    0.98,
+    1.01,
+    0.99,
+    1.02
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.08430681540193347
+  },
+  "env6": {
+   "returns": [
+    4175.8,
+    4230.2,
+    4035.9,
+    4059.0
+   ],
+   "mean_pitch": [
+    1.13,
+    1.12,
+    1.15,
+    1.16
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.05151704334701566
+  },
+  "env7": {
+   "returns": [
+    4084.7,
+    4103.9,
+    3738.4,
+    3978.8
+   ],
+   "mean_pitch": [
+    1.18,
+    1.18,
+    1.16,
+    1.19
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.0391269477006033
+  },
+  "env8": {
+   "returns": [
+    4010.5,
+    3927.2,
+    4132.8,
+    4004.1
+   ],
+   "mean_pitch": [
+    1.16,
+    1.18,
+    1.18,
+    1.17
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.06286353732820175
+  },
+  "env9": {
+   "returns": [
+    3939.9,
+    4028.5,
+    4080.8,
+    4053.3
+   ],
+   "mean_pitch": [
+    1.14,
+    1.09,
+    1.1,
+    1.08
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.06715943923427888
+  },
+  "env10": {
+   "returns": [
+    3948.0,
+    3828.4,
+    3899.7,
+    4024.1
+   ],
+   "mean_pitch": [
+    1.09,
+    1.09,
+    1.08,
+    1.12
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.07838228898229375
+  },
+  "env11": {
+   "returns": [
+    1719.8,
+    1705.6,
+    1628.8,
+    1822.3
+   ],
+   "mean_pitch": [
+    0.63,
+    0.58,
+    0.6,
+    0.67
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.31887115270408023
+  },
+  "env12": {
+   "returns": [
+    4111.2,
+    1179.7,
+    4013.1,
+    4133.7
+   ],
+   "mean_pitch": [
+    1.16,
+    3.04,
+    1.17,
+    1.15
+   ],
+   "flipped": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.03194146669985246
+  },
+  "env13": {
+   "returns": [
+    4027.6,
+    3584.5,
+    3971.9,
+    3878.9
+   ],
+   "mean_pitch": [
+    1.19,
+    1.22,
+    1.21,
+    1.21
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.08443801014986922
+  },
+  "env14": {
+   "returns": [
+    3985.4,
+    3816.0,
+    1007.4,
+    3769.2
+   ],
+   "mean_pitch": [
+    1.22,
+    1.2,
+    3.08,
+    1.2
+   ],
+   "flipped": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "stat_dev_sd": 0.06524555872836088
+  },
+  "env15": {
+   "returns": [
+    4031.8,
+    3826.1,
+    3411.6,
+    3792.9
+   ],
+   "mean_pitch": [
+    1.17,
+    1.19,
+    1.62,
+    1.18
+   ],
+   "flipped": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "stat_dev_sd": 0.0437755816510324
+  },
+  "pooled": {
+   "returns": [
+    3938.1,
+    4000.8,
+    4016.8,
+    4165.2
+   ],
+   "mean_pitch": [
+    1.09,
+    1.12,
+    1.09,
+    1.1
+   ],
+   "flipped": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "stat_dev_sd": 0.0
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "run": "runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678",
+  "scope": "Last100 completed rollout intervals in the original two-run workload. Fractions use sums of phase means; no claim these equal all wall time.",
+  "phase_mean_sum_s": 1.941728225101251,
+  "phases": {
+    "timing/rollout_s": {
+      "last100_mean_s": 0.04856442604213953,
+      "last100_median_s": 0.045928020030260086,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.02501092862241684
+    },
+    "timing/env_s": {
+      "last100_mean_s": 0.523448266685009,
+      "last100_median_s": 0.4881679564714432,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.26957854344302684
+    },
+    "timing/normalize_transfer_s": {
+      "last100_mean_s": 0.02175885733217001,
+      "last100_median_s": 0.02036084420979023,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.011205923182702563
+    },
+    "timing/targets_s": {
+      "last100_mean_s": 0.03342483514919877,
+      "last100_median_s": 0.02433715108782053,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.017213961623005113
+    },
+    "timing/critic_s": {
+      "last100_mean_s": 1.1159075003862382,
+      "last100_median_s": 1.133032739162445,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.5746980890325418
+    },
+    "timing/actor_targets_s": {
+      "last100_mean_s": 0.016607457641512155,
+      "last100_median_s": 0.018645264208316803,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.00855292590735563
+    },
+    "timing/update_s": {
+      "last100_mean_s": 0.17815556727349757,
+      "last100_median_s": 0.2159629985690117,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.0917510313598123
+    },
+    "timing/diagnostics_s": {
+      "last100_mean_s": 0.003861314591486007,
+      "last100_median_s": 0.004988495958968997,
+      "samples": 100,
+      "fraction_of_measured_phases": 0.0019885968291389797
+    }
+  }
+}

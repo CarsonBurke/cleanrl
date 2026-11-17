@@ -1,0 +1,10 @@
+{
+  "selection_rule": "Matched3M checkpoint, selected before any new physics. Current replay16 is healthy and nearPPO at4M; use matched actor/critic stage rather than select physical error.",
+  "checkpoints": [
+    {
+      "path": "runs/HalfCheetah-v4__q_sale_v11_td7_replay_u16__1__1794634376/checkpoint_3014272.pt",
+      "step": 3014272,
+      "sha256": "4d47d1345280688403bf159f439a8e017398c4d40a318c5cf0c648227ccd3ac1"
+    }
+  ]
+}

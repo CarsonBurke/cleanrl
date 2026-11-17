@@ -1,0 +1,21 @@
+{
+  "passed": 12,
+  "beta_mean_score_max_mc_z": 1.8368033088007356,
+  "checks": [
+    "Beta analytic mean score identity",
+    "baseline invariance",
+    "zero continuation covariance for identical streams",
+    "cross-stream jackknife variance identity",
+    "interaction-only cross-stream subtraction with raw negative retention",
+    "normalized pressure directional finite difference",
+    "normalization scale invariance",
+    "frozen dynamic-module compiled joint-feature/Q integration",
+    "independent per-owner raw/normalized Q and SE conversion",
+    "raw-tail reconstruction and unchanged old normalized output",
+    "unknown raw-tail rejection and explicit raw-tail idempotence",
+    "full objective-array packing preserves advantage-normalized and reward-normalized namespaces through every comparison loop"
+  ],
+  "compiled_reference_sha256": "c4a6b20a1b65d8b11cb8fbebd415c4a6644dab9681e5d0af84935cba2bc4e77e",
+  "compiled_model_module": "cleanrl.ppo_continuous_action_q_sale_raw_v10",
+  "compiled_model_module_sha256": "6fb6e60745798dce12d6fee49d911c632139014d925a9ebb2ac54c01d09018ab"
+}

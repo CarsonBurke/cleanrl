@@ -1,0 +1,13 @@
+{
+  "checkpoints": [
+    "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v9_fresh_gae__1__1794630623/checkpoint_1015424.pt",
+    "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v9_fresh_gae__1__1794630623/checkpoint_3014272.pt",
+    "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v9_fresh_gae__1__1794630623/checkpoint_7011968.pt"
+  ],
+  "steps": [
+    1015424,
+    3014272,
+    7011968
+  ],
+  "script_sha256": "5d5fa9273b7610553cba102a32e65d2ab588addbf7bec883d0711cadf838f969"
+}

@@ -1,0 +1,702 @@
+{
+  "checkpoint_sha256": "67aac8cf336ea9e43a78d10e737030759f3540c79c3007a72445d9cce68384bd",
+  "module_sha256": "56a8abda4cc58c7cb6083779fe91cc7a5d23e06e7d6ef35e036b1f479237ddb1",
+  "audit_sha256": "a024c8846781447563394121a8aa5f7ea5e43480badc8897336b018a5e713a63",
+  "reference_sha256": "afc87749d3f075581a65bd4ed84179c47a49818eba82836a424060f18c203543",
+  "seed": 1,
+  "runtime_precision": {
+    "float32_matmul_precision": "highest",
+    "allow_tf32": false,
+    "cudnn_deterministic": true
+  },
+  "coordinate_order": [
+    "logit(Beta mean), all action dimensions",
+    "log(Beta concentration), all action dimensions"
+  ],
+  "gradient_replicate_seed_protocol": {
+    "behavior": "seed+1000003+1009*r",
+    "post_actor": "seed+2000003+1009*r"
+  },
+  "states": 512,
+  "replicates": 128,
+  "state_occupancy_scope": "Deterministic spread of positions from checkpoint audit_batch: sampled current training rollout under saved behavior actor and its recorded normalization. These are not independent fresh evaluation states; source-episode bootstrap retains episode grouping.",
+  "actor_mode": "pathwise",
+  "pathwise_samples": 1,
+  "critic_reward_units": "raw",
+  "objective": "Ascent of frozen postfit unrestricted twin-mean E[Q(s,2*clamp(u)-1)], u~Beta; native clamp only, no Q clipping. All estimators use same draws. No PPO ratio clipping, advantage standardization, entropy or KL penalty.",
+  "fixed_state_baseline": {
+    "draws": 64,
+    "seed": 700002,
+    "values": {
+      "n": 512,
+      "mean": 669.6102260891348,
+      "rms": 726.6409580904026,
+      "min": -43.21527099609375,
+      "max": 846.1649780273438
+    },
+    "scope": "Independent state-only baseline, fixed across gradient replicates; estimator remains unbiased for any such baseline. Baseline integration error is conditional, not part of replicate MC uncertainty."
+  },
+  "gradient_estimators": {
+    "replicates": 128,
+    "path_gradient_mean_norm": 17.134373473640153,
+    "score_gradient_mean_norm": 16.052027794611025,
+    "mean_gradient_cosine": 0.9976810818999206,
+    "path_action_mc_variance_trace": 19.97522660707004,
+    "score_action_mc_variance_trace": 193.82466567755904,
+    "score_over_path_variance_trace_ratio": 9.703252408108183,
+    "paired_replicate_bootstrap_ratio_95": [
+      7.6654326283488805,
+      12.22438942720868
+    ],
+    "paired_mean_gradient_difference_norm": 1.5643111302977746,
+    "paired_mc_difference_trace_sem": 1.174968671794366,
+    "difference_norm_over_trace_sem": 1.3313641187631158,
+    "scope": "Only action-sampling variance at these fixed states and fixed model. Replicate bootstrap does not measure training-seed or state-population uncertainty; trace-standardization is not a calibrated multivariate test."
+  },
+  "score_without_baseline": {
+    "replicates": 128,
+    "path_gradient_mean_norm": 17.134373473640153,
+    "score_gradient_mean_norm": 199.02266215469632,
+    "mean_gradient_cosine": 0.39474330784539163,
+    "path_action_mc_variance_trace": 19.97522660707004,
+    "score_action_mc_variance_trace": 5310919.735367531,
+    "score_over_path_variance_trace_ratio": 265875.3184550998,
+    "paired_replicate_bootstrap_ratio_95": [
+      230036.9336750704,
+      307758.31905193545
+    ],
+    "paired_mean_gradient_difference_norm": 192.90245177232327,
+    "paired_mc_difference_trace_sem": 203.77244038686467,
+    "difference_norm_over_trace_sem": 0.9466562377429225,
+    "scope": "Only action-sampling variance at these fixed states and fixed model. Replicate bootstrap does not measure training-seed or state-population uncertainty; trace-standardization is not a calibrated multivariate test."
+  },
+  "mean_coordinate_estimators": {
+    "replicates": 128,
+    "path_gradient_mean_norm": 200.57219157039142,
+    "score_gradient_mean_norm": 205.85455163181604,
+    "mean_gradient_cosine": 0.9594467880963,
+    "path_action_mc_variance_trace": 35108.212100179575,
+    "score_action_mc_variance_trace": 307743.12725302053,
+    "score_over_path_variance_trace_ratio": 8.765559646697202,
+    "paired_replicate_bootstrap_ratio_95": [
+      6.622048068679538,
+      11.560390067181384
+    ],
+    "paired_mean_gradient_difference_norm": 58.10922484537803,
+    "paired_mc_difference_trace_sem": 45.65882377899101,
+    "difference_norm_over_trace_sem": 1.2726833509039237,
+    "scope": "Only action-sampling variance at these fixed states and fixed model. Replicate bootstrap does not measure training-seed or state-population uncertainty; trace-standardization is not a calibrated multivariate test."
+  },
+  "concentration_coordinate_estimators": {
+    "replicates": 128,
+    "path_gradient_mean_norm": 19.009430853705684,
+    "score_gradient_mean_norm": 26.426835165618858,
+    "mean_gradient_cosine": 0.7778659221173101,
+    "path_action_mc_variance_trace": 2797.931250913821,
+    "score_action_mc_variance_trace": 35091.02664228257,
+    "score_over_path_variance_trace_ratio": 12.541775867731431,
+    "paired_replicate_bootstrap_ratio_95": [
+      10.422210958732128,
+      14.992671121408783
+    ],
+    "paired_mean_gradient_difference_norm": 16.6793295948317,
+    "paired_mc_difference_trace_sem": 14.996149653543664,
+    "difference_norm_over_trace_sem": 1.1122408071521406,
+    "scope": "Only action-sampling variance at these fixed states and fixed model. Replicate bootstrap does not measure training-seed or state-population uncertainty; trace-standardization is not a calibrated multivariate test."
+  },
+  "routes": {
+    "sum_error": {
+      "n": 128,
+      "mean": 4.4645997174797e-06,
+      "rms": 4.503927656757753e-06,
+      "min": 3.0946152946853545e-06,
+      "max": 6.302591373241739e-06
+    },
+    "full_gradient_norm": {
+      "n": 128,
+      "mean": 17.543057925999165,
+      "rms": 17.70327440459139,
+      "min": 12.30296516418457,
+      "max": 25.543663024902344
+    },
+    "direct_gradient_norm": {
+      "n": 128,
+      "mean": 6.915184501558542,
+      "rms": 6.91864444768862,
+      "min": 6.3162336349487305,
+      "max": 7.569781303405762
+    },
+    "sale_gradient_norm": {
+      "n": 128,
+      "mean": 18.204444386065006,
+      "rms": 18.369254121090155,
+      "min": 12.022268295288086,
+      "max": 26.15457534790039
+    },
+    "semantics": "Direct holds sampled-action zsa numerically fixed while differentiating raw action. SALE holds raw action fixed while differentiating zsa. Forward values agree; derivative paths add."
+  },
+  "native_clamp_fraction": {
+    "n": 128,
+    "mean": 3.05175790344947e-05,
+    "rms": 0.00010765589965470883,
+    "min": 0.0,
+    "max": 0.0006510416860692203
+  },
+  "sample_q": {
+    "n": 65536,
+    "mean": 669.6196252118825,
+    "rms": 726.6543265672359,
+    "min": -44.94508361816406,
+    "max": 849.01318359375
+  },
+  "actual_saved_actor_movement_norm": 1.4674385786056519,
+  "conditional_head_direction_functional": {
+    "direction": "Unit normalized whole saved actor parameter movement; ascent directional derivative",
+    "mean": 2.0262348651885986,
+    "action_mc_sem": 0.01157078242176026,
+    "raw_head_variance": 72.78178775375275,
+    "conditional_head_se": 8.53122428223246,
+    "gaussian_same_sign_sensitivity": 0.5938686817490456,
+    "raw_projected_variance_nonpositive": false,
+    "mixed_feature_vs_autograd_projection_max_error": 6.531745198046224e-07,
+    "source_episode_interval": {
+      "source_episode_clusters": 24,
+      "episode_balanced_mean": 2.042023999281548,
+      "episode_bootstrap_95": [
+        1.582139868282444,
+        2.5538305587113355
+      ]
+    },
+    "limitation": "Sensitivity of expected actor-gradient projection to joint frozen head weights, conditional on finite MC draws and fixed features. Not an actor-parameter posterior, certified calibration or full uncertainty."
+  },
+  "limitations": [
+    "Fresh gradient replicates are not historical optimizer-step reconstruction: actual rsample draws, per-step minibatch sequence and intermediate actor parameters were not saved.",
+    "Actual actor movement is a whole optimizer burst. An initial-state gradient or one cloned Adam step cannot explain its complete trajectory.",
+    "Score comparator estimates the same raw expected-Q objective; actual q control uses PPO clipping and advantage normalization, so same-objective variance findings are not a variance ratio of actual training algorithms.",
+    "Q is model prediction. No independent environment-return calibration is provided by this script; a matched v12 physics bank is needed.",
+    "Head covariance excludes SALE/feature, bootstrap/model, optimization/nonstationarity, and prior misspecification error. Twins are jointly correlated, not an epistemic ensemble."
+  ],
+  "actor_activation_saturation": {
+    "behavior": {
+      "hidden1_abs_over_099_fraction": 0.20361328125,
+      "hidden2_abs_over_099_fraction": 0.475616455078125,
+      "alpha_within_001_of_floor1_fraction": 0.1663411557674408,
+      "beta_within_001_of_floor1_fraction": 0.1712239682674408,
+      "physical_mean_abs_over_095_fraction": 0.2200520932674408,
+      "hidden1_mean_tanh_slope": 0.3706890940666199,
+      "hidden2_mean_tanh_slope": 0.22065195441246033
+    },
+    "post_actor": {
+      "hidden1_abs_over_099_fraction": 0.203857421875,
+      "hidden2_abs_over_099_fraction": 0.4764404296875,
+      "alpha_within_001_of_floor1_fraction": 0.17578125,
+      "beta_within_001_of_floor1_fraction": 0.1516927182674408,
+      "physical_mean_abs_over_095_fraction": 0.2122395932674408,
+      "hidden1_mean_tanh_slope": 0.370109498500824,
+      "hidden2_mean_tanh_slope": 0.21481481194496155
+    }
+  },
+  "distribution_change": {
+    "behavior_to_post_beta_kl": {
+      "n": 512,
+      "mean": 8.052532755711582,
+      "rms": 11.804415057975751,
+      "min": 0.006745100021362305,
+      "max": 43.166343688964844
+    },
+    "post_to_behavior_beta_kl": {
+      "n": 512,
+      "mean": 6.745829086372396,
+      "rms": 9.256584846852924,
+      "min": 0.006712824106216431,
+      "max": 40.4293212890625
+    },
+    "behavior_physical_mean": {
+      "n": 3072,
+      "mean": 0.013645435955064992,
+      "rms": 0.731102817451197,
+      "min": -0.9744208455085754,
+      "max": 0.9788533449172974
+    },
+    "post_actor_physical_mean": {
+      "n": 3072,
+      "mean": 0.012435016028272608,
+      "rms": 0.738742786321788,
+      "min": -0.973864734172821,
+      "max": 0.977885365486145
+    },
+    "behavior_physical_std": {
+      "n": 3072,
+      "mean": 0.10167211439450814,
+      "rms": 0.12234052590653684,
+      "min": 0.0209242794662714,
+      "max": 0.5773341059684753
+    },
+    "post_actor_physical_std": {
+      "n": 3072,
+      "mean": 0.09534964624860247,
+      "rms": 0.10891486738063963,
+      "min": 0.02166004851460457,
+      "max": 0.5763791799545288
+    },
+    "behavior_concentration": {
+      "n": 3072,
+      "mean": 45.65474318348182,
+      "rms": 48.95989320055664,
+      "min": 2.0001680850982666,
+      "max": 104.51654052734375
+    },
+    "post_actor_concentration": {
+      "n": 3072,
+      "mean": 46.12085884048914,
+      "rms": 49.07357954892954,
+      "min": 2.010043144226074,
+      "max": 104.2369384765625
+    },
+    "physical_mean_delta": {
+      "n": 3072,
+      "mean": -0.0012104200741305249,
+      "rms": 0.21605091079790745,
+      "min": -1.52370023727417,
+      "max": 1.660902976989746
+    },
+    "physical_std_delta": {
+      "n": 3072,
+      "mean": -0.006322468152575311,
+      "rms": 0.0468222392584931,
+      "min": -0.4671332538127899,
+      "max": 0.36311155557632446
+    },
+    "log_concentration_delta": {
+      "n": 3072,
+      "mean": 0.041713871663281075,
+      "rms": 0.23889011995280762,
+      "min": -1.4229328632354736,
+      "max": 2.16239595413208
+    },
+    "variance_ratio": {
+      "n": 3072,
+      "mean": 1.13255818680409,
+      "rms": 1.4914874964909983,
+      "min": 0.02936147153377533,
+      "max": 14.770355224609375
+    },
+    "contraction_fraction": {
+      "source_episode_clusters": 24,
+      "episode_balanced_mean": 0.5444635258003313,
+      "episode_bootstrap_95": [
+        0.5091684049943981,
+        0.5861902799182594
+      ]
+    },
+    "positive_concentration_pressure_contraction_fraction": {
+      "source_episode_clusters": 24,
+      "episode_balanced_mean": 0.7857320248175027,
+      "episode_bootstrap_95": [
+        0.7148135686566293,
+        0.8465363240466642
+      ]
+    },
+    "mean_pressure": {
+      "n": 3072,
+      "mean": -0.02149483770004205,
+      "rms": 3.6187628607806843,
+      "min": -77.83099365234375,
+      "max": 49.60227966308594
+    },
+    "concentration_pressure": {
+      "n": 3072,
+      "mean": 0.06620771932189425,
+      "rms": 0.3429718732362673,
+      "min": -0.6781155467033386,
+      "max": 9.067829132080078
+    },
+    "first_order_coordinate_movement_projection": {
+      "source_episode_clusters": 24,
+      "episode_balanced_mean": 2.8570854663848877,
+      "episode_bootstrap_95": [
+        2.0295323967933654,
+        3.9475354313850404
+      ]
+    },
+    "semantics": "Positive log-concentration pressure contracts variance at fixed mean; actual variance also changes with mean. Coordinate projection uses finite saved output movement and is a local approximation."
+  },
+  "frozen_q_finite_policy_change": {
+    "change_per_state": {
+      "n": 512,
+      "mean": 2.1441187113523483,
+      "rms": 10.213724303164641,
+      "min": -10.450439453125,
+      "max": 189.66390991210938
+    },
+    "source_episode_interval": {
+      "source_episode_clusters": 24,
+      "episode_balanced_mean": 2.2742269039154053,
+      "episode_bootstrap_95": [
+        1.2551882416009903,
+        3.7271471738815305
+      ]
+    },
+    "conditional_action_mc_sem_of_state_average": 0.024543723091483116,
+    "initial_gradient_dot_actual_whole_burst_delta": 2.9733753204345703,
+    "post_actor_gradient_dot_actual_whole_burst_delta": 0.7923070788383484,
+    "finite_q_change_state_average": 2.1441187858581543,
+    "scope": "Independent before/after action draws under the SAME frozen postfit Q, at SAME sampled rollout states; model-predicted improvement, not observed environment improvement. Initial linearization differs from finite policy change when the burst is large."
+  },
+  "post_actor_saturation": {
+    "replicates": 64,
+    "gradient_estimators": {
+      "replicates": 64,
+      "path_gradient_mean_norm": 8.29215143047111,
+      "score_gradient_mean_norm": 9.332921903321123,
+      "mean_gradient_cosine": 0.9885904760755067,
+      "path_action_mc_variance_trace": 11.460771305717723,
+      "score_action_mc_variance_trace": 243.9132546174203,
+      "score_over_path_variance_trace_ratio": 21.282446714186957,
+      "paired_replicate_bootstrap_ratio_95": [
+        11.883869814585656,
+        37.24202743584432
+      ],
+      "paired_mean_gradient_difference_norm": 1.6879482602364222,
+      "paired_mc_difference_trace_sem": 1.9506260612239068,
+      "difference_norm_over_trace_sem": 0.8653366700008769,
+      "scope": "Only action-sampling variance at these fixed states and fixed model. Replicate bootstrap does not measure training-seed or state-population uncertainty; trace-standardization is not a calibrated multivariate test."
+    },
+    "initial_mean_gradient_norm": 17.134374618530273,
+    "post_actor_mean_gradient_norm": 8.29215145111084,
+    "post_over_initial_gradient_norm": 0.483948290348053,
+    "initial_vs_post_mean_gradient_cosine": 0.019875386729836464,
+    "post_mean_coordinate_pressure": {
+      "n": 3072,
+      "mean": 0.10055964685000163,
+      "rms": 2.455568603687694,
+      "min": -30.070411682128906,
+      "max": 70.40359497070312
+    },
+    "post_concentration_coordinate_pressure": {
+      "n": 3072,
+      "mean": 0.05383898509837426,
+      "rms": 0.22296947125991248,
+      "min": -1.3193638324737549,
+      "max": 8.310015678405762
+    },
+    "post_raw_route_gradient_norm": {
+      "n": 64,
+      "mean": 6.126531854271889,
+      "rms": 6.129602412517841,
+      "min": 5.674083232879639,
+      "max": 6.613587379455566
+    },
+    "post_sale_route_gradient_norm": {
+      "n": 64,
+      "mean": 8.601098909974098,
+      "rms": 8.67093499775665,
+      "min": 6.645318984985352,
+      "max": 11.846857070922852
+    },
+    "scope": "Fresh gradients at checkpoint post-actor parameters, using behavior-policy-trained fixed Q. This diagnoses local saturation/model geometry; it is not calibrated Q for the new policy.",
+    "next_step_counterfactual_adam": {
+      "clip_multiplier": {
+        "n": 64,
+        "mean": 0.05792099126847461,
+        "rms": 0.058783879771643704,
+        "min": 0.03975696116685867,
+        "max": 0.1108635887503624
+      },
+      "applied_gradient_norm": {
+        "n": 64,
+        "mean": 0.49999993527308106,
+        "rms": 0.49999993527308173,
+        "min": 0.49999988079071045,
+        "max": 0.5
+      },
+      "step_norm": {
+        "n": 64,
+        "mean": 0.003994167778728297,
+        "rms": 0.003994345652415521,
+        "min": 0.0038955884519964457,
+        "max": 0.004125185310840607
+      },
+      "opposed_gradient_energy_fraction": {
+        "n": 64,
+        "mean": 0.21411264687776566,
+        "rms": 0.2146693554928885,
+        "min": 0.17650970816612244,
+        "max": 0.2687927782535553
+      },
+      "scope": "Checkpoint post-burst Adam moments with fresh post-actor gradients; a hypothetical next step."
+    }
+  },
+  "path_gradient_counterfactual_adam": {
+    "raw_gradient_norm": {
+      "n": 128,
+      "mean": 17.543057911098003,
+      "rms": 17.703274394857807,
+      "min": 12.30296516418457,
+      "max": 25.543663024902344
+    },
+    "applied_gradient_norm": {
+      "n": 128,
+      "mean": 0.49999994901008904,
+      "rms": 0.4999999490100898,
+      "min": 0.49999988079071045,
+      "max": 0.5
+    },
+    "clip_multiplier": {
+      "n": 128,
+      "mean": 0.029009738253080286,
+      "rms": 0.029258687287446045,
+      "min": 0.019574325531721115,
+      "max": 0.040640607476234436
+    },
+    "opposed_gradient_energy_fraction": {
+      "n": 128,
+      "mean": 0.7173484568484128,
+      "rms": 0.7190644236864032,
+      "min": 0.5537645816802979,
+      "max": 0.8083696365356445
+    },
+    "step_norm": {
+      "n": 128,
+      "mean": 0.003153521052809083,
+      "rms": 0.003153877409146196,
+      "min": 0.003048997139558196,
+      "max": 0.0033169554080814123
+    },
+    "step_vs_actual_burst_cosine": {
+      "n": 128,
+      "mean": 0.02110855396676925,
+      "rms": 0.026250189662121264,
+      "min": -0.01550761703401804,
+      "max": 0.07445595413446426
+    },
+    "scope": "Saved pre-burst behavior actor and Adam moments, fresh specified same-objective gradients. Counterfactual next steps, not recorded historical updates; score steps do not include PPO clipping/normalization."
+  },
+  "score_gradient_counterfactual_adam": {
+    "raw_gradient_norm": {
+      "n": 128,
+      "mean": 19.81448121368885,
+      "rms": 21.21268506608922,
+      "min": 9.381719589233398,
+      "max": 58.044151306152344
+    },
+    "applied_gradient_norm": {
+      "n": 128,
+      "mean": 0.49999995017424226,
+      "rms": 0.49999995017424304,
+      "min": 0.49999988079071045,
+      "max": 0.5
+    },
+    "clip_multiplier": {
+      "n": 128,
+      "mean": 0.02793910382752074,
+      "rms": 0.029037957825478494,
+      "min": 0.008614132180809975,
+      "max": 0.05329512804746628
+    },
+    "opposed_gradient_energy_fraction": {
+      "n": 128,
+      "mean": 0.5601433621486649,
+      "rms": 0.5794172854758664,
+      "min": 0.18970975279808044,
+      "max": 0.8478186130523682
+    },
+    "step_norm": {
+      "n": 128,
+      "mean": 0.0033957904561248142,
+      "rms": 0.003401256051322862,
+      "min": 0.003016101662069559,
+      "max": 0.004010521806776524
+    },
+    "step_vs_actual_burst_cosine": {
+      "n": 128,
+      "mean": 0.015335697045884444,
+      "rms": 0.03760170553088552,
+      "min": -0.060382649302482605,
+      "max": 0.10341186821460724
+    },
+    "scope": "Saved pre-burst behavior actor and Adam moments, fresh specified same-objective gradients. Counterfactual next steps, not recorded historical updates; score steps do not include PPO clipping/normalization."
+  },
+  "per_actor_parameter_gradient_norm": {
+    "0.weight": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 16.469640038907528,
+        "rms": 16.622332603616677,
+        "min": 11.435406684875488,
+        "max": 24.143373489379883
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 18.308823503553867,
+        "rms": 19.65032404102188,
+        "min": 8.541067123413086,
+        "max": 55.15605545043945
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 5.527094338089228,
+        "rms": 5.530676439532168,
+        "min": 5.018956661224365,
+        "max": 6.180351734161377
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 16.690051890909672,
+        "rms": 16.846068057325464,
+        "min": 10.961012840270996,
+        "max": 24.266033172607422
+      }
+    },
+    "0.bias": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 3.0976709723472595,
+        "rms": 3.1310720859716823,
+        "min": 2.325641632080078,
+        "max": 4.690414905548096
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 3.6929128291085362,
+        "rms": 3.986858517231227,
+        "min": 1.6408852338790894,
+        "max": 10.39928150177002
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 2.9291407857090235,
+        "rms": 2.9305372236686282,
+        "min": 2.672483205795288,
+        "max": 3.1216983795166016
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 4.469512425363064,
+        "rms": 4.508481728141337,
+        "min": 2.945096254348755,
+        "max": 6.219663143157959
+      }
+    },
+    "2.weight": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 5.1163948606699705,
+        "rms": 5.162660906606002,
+        "min": 3.784618616104126,
+        "max": 7.299102783203125
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 6.42919808998704,
+        "rms": 6.802310228036513,
+        "min": 3.159759283065796,
+        "max": 14.6215238571167
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 2.806982098147273,
+        "rms": 2.80772276963121,
+        "min": 2.6197509765625,
+        "max": 2.9778573513031006
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 5.600576192140579,
+        "rms": 5.649578736927184,
+        "min": 3.880582332611084,
+        "max": 7.774350643157959
+      }
+    },
+    "2.bias": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 0.5377050081733614,
+        "rms": 0.5450630423071504,
+        "min": 0.38791683316230774,
+        "max": 0.8237107396125793
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 0.8314931215718389,
+        "rms": 0.8913259741682114,
+        "min": 0.36595797538757324,
+        "max": 1.988364815711975
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 0.7599841603077948,
+        "rms": 0.760312928335019,
+        "min": 0.7018959522247314,
+        "max": 0.8032551407814026
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 0.9828843460418284,
+        "rms": 0.9919162857352867,
+        "min": 0.6577468514442444,
+        "max": 1.3866760730743408
+      }
+    },
+    "4.weight": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 0.5856290068477392,
+        "rms": 0.5893302384579937,
+        "min": 0.47711068391799927,
+        "max": 0.8576202988624573
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 0.8859244235791266,
+        "rms": 0.931502730147194,
+        "min": 0.5030299425125122,
+        "max": 2.0119805335998535
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 0.46967444219626486,
+        "rms": 0.46971813411573554,
+        "min": 0.44588446617126465,
+        "max": 0.48373520374298096
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 0.6271464079618454,
+        "rms": 0.6321974583723636,
+        "min": 0.46895381808280945,
+        "max": 0.8901686668395996
+      }
+    },
+    "4.bias": {
+      "path_gradient": {
+        "n": 128,
+        "mean": 0.05273071353440173,
+        "rms": 0.05383150144070138,
+        "min": 0.03617129474878311,
+        "max": 0.0961121916770935
+      },
+      "score_gradient": {
+        "n": 128,
+        "mean": 0.10969779841252603,
+        "rms": 0.11896202651879241,
+        "min": 0.04545414447784424,
+        "max": 0.28008976578712463
+      },
+      "direct_gradient": {
+        "n": 128,
+        "mean": 0.09585326467640698,
+        "rms": 0.09587838696804049,
+        "min": 0.09028323739767075,
+        "max": 0.10057979077100754
+      },
+      "sale_gradient": {
+        "n": 128,
+        "mean": 0.10757372493389994,
+        "rms": 0.10849277081789588,
+        "min": 0.07796570658683777,
+        "max": 0.15139740705490112
+      }
+    }
+  }
+}

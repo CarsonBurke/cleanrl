@@ -1,0 +1,1289 @@
+{
+  "checkpoint": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v13_fresh_kl003__1__1794680302/checkpoint_3014272.pt",
+  "checkpoint_sha256": "d078db8fc9781112e5a0013fa27ad8c1ed107d90f7f3555744e37734a2bc832b",
+  "module_sha256": "512ae70cd917996b9e314a6e51453e49d7a17b77010c5488ec7ff01e714c19ff",
+  "audit_sha256": "52a2fbf78de2a9d0c2f5b1617f1da17c707cd8774c181bfc8f4b133ce3a2a2fb",
+  "seed": 1,
+  "runtime_precision": {
+    "float32_matmul_precision": "highest",
+    "allow_tf32": false
+  },
+  "core_reference_sha256": "afc87749d3f075581a65bd4ed84179c47a49818eba82836a424060f18c203543",
+  "path_reference_sha256": "a024c8846781447563394121a8aa5f7ea5e43480badc8897336b018a5e713a63",
+  "evaluation": {
+    "samples_per_state": 64,
+    "uniform_seed": 3000008,
+    "pairing": "Same inverse-Beta quantile uniforms across every candidate and reference; independent of gradient draws."
+  },
+  "kl_target": 0.03,
+  "kl_numerical_margin": 1e-06,
+  "states": 512,
+  "full_rollout_kl_states": 16384,
+  "source_episode_clusters": 24,
+  "state_scope": "Deterministic spread of current training-rollout states, not independent evaluation states. Policy inputs are stored historical coordinates; critic inputs are canonical fitting coordinates.",
+  "objective": "Frozen postfit unrestricted twin-mean expected Q under native Beta clamp; no PPO clipping or advantage standardization.",
+  "gradient": {
+    "replicates": 64,
+    "samples_per_state": 1,
+    "mean_norm": 0.560762834852323,
+    "action_mc_sem_trace": 0.10697748594978329
+  },
+  "cg": {
+    "status": "iteration_limit",
+    "iterations": 80,
+    "recursive_residual_history": [
+      0.560762834852323,
+      1.008094130006366,
+      0.6111707297104932,
+      0.8892086509322963,
+      0.4625693932811551,
+      0.5577683713810367,
+      0.526772220915297,
+      0.44918448656759336,
+      0.5506485196774497,
+      0.4713466699022664,
+      0.4308624796811686,
+      0.7569584167505844,
+      0.4175812427594371,
+      0.47670332141763544,
+      0.5581948423468196,
+      0.33227816917772607,
+      0.2401351261483871,
+      0.31766562754305333,
+      0.22456658928687845,
+      0.3981335769872022,
+      0.3693373502012141,
+      0.2745171061434425,
+      0.19846988446582725,
+      0.20676275863839494,
+      0.571463620193507,
+      0.20176609003974585,
+      0.2556442537727322,
+      0.20837478108251276,
+      0.2297114071444749,
+      0.39775940542640026,
+      0.2253870882684196,
+      0.20814925576827858,
+      0.15717766271225483,
+      0.18294694258549352,
+      0.3902112561157763,
+      0.3374562608333636,
+      0.1549445668964409,
+      0.4625311613627173,
+      0.22413554423350598,
+      0.16084663687327697,
+      0.11597006836253738,
+      0.21996342155595358,
+      0.12261590621181462,
+      0.21675092600154597,
+      0.23390144727550607,
+      0.1800066326871066,
+      0.15807002744530407,
+      0.15401811424763395,
+      0.09398638091463658,
+      0.1064078508461894,
+      0.19429790409102876,
+      0.11586147913359905,
+      0.13481585452190104,
+      0.19636068348592103,
+      0.08931645089164049,
+      0.16903506979902982,
+      0.08170499027437911,
+      0.10257172368715378,
+      0.11310856454955867,
+      0.13910440257742512,
+      0.22507577352723512,
+      0.09891540830223022,
+      0.15043227037474016,
+      0.08937160734771392,
+      0.1172524159665313,
+      0.12302896062066705,
+      0.10460301606579817,
+      0.08157828866440417,
+      0.18104684576677524,
+      0.11892032976356254,
+      0.078395328909612,
+      0.13385510146094257,
+      0.08582688415187088,
+      0.06645712187226312,
+      0.0638798748094218,
+      0.1228417287390869,
+      0.18535324501388994,
+      0.055796647675200255,
+      0.10600494575948098,
+      0.11459842609104007,
+      0.10267300255450847
+    ],
+    "true_relative_residual": 0.18309483355923536,
+    "damping": 0.001,
+    "tolerance": 1e-05
+  },
+  "damping_note": "Predeclared numerical diagnostic damping, not a trained algorithm or tuned hyperparameter. Full FVP uses FP32 actor/JVP/VJP with FP64 Fisher blocks and CG accumulation; true residual is reported. FP64 contracts validate algebra, not the full FP32 conditioning.",
+  "actual_controller": {
+    "lr_multiplier": 0.19542718914751023,
+    "nominal_learning_rate": 0.00018788501026694045,
+    "burst_number": 182,
+    "last_report": {
+      "accepted": 1,
+      "skipped": 0,
+      "trials": 1,
+      "rejected_trials": 0,
+      "accepted_updates": 320,
+      "attempted_updates": 320,
+      "measured_kl": 0.008924390411693803,
+      "constraint_kl": 0.008924390411693803,
+      "joint_kl": 0.008924390411693803,
+      "max_dimension_kl": 0.0026300988629967175,
+      "budget_utilization": 0.29747968038979344,
+      "accepted_learning_rate": 2.0026865968247876e-05,
+      "optimizer_learning_rate": 2.0026865968247876e-05,
+      "nominal_learning_rate": 0.00018788501026694045,
+      "next_lr_multiplier": 0.19542718914751023,
+      "estimated_q_gain": 0.034133628076233435,
+      "paired_action_mc_se": 0.0016744847449715406,
+      "validation_seed": 1882633,
+      "attempts": [
+        {
+          "trial": 0,
+          "learning_rate": 2.0026866826433855e-05,
+          "kl": 0.008924390411693803,
+          "estimated_q_gain": 0.034133628076233435,
+          "paired_action_mc_se": 0.0016744847449715406,
+          "kl_feasible": true,
+          "gain_accepted": true
+        }
+      ]
+    },
+    "kl_direction": "behavior_Beta||candidate_Beta",
+    "kl_scope": "joint",
+    "kl_reduction": "sum(state_mean_KL_by_dimension)",
+    "limit": 0.03,
+    "numerical_margin": 1e-06,
+    "objective_check": "reject only gain < -multiplier*paired_action_MC_SE at fixed rollout states",
+    "retry_policy": "restore actor/Adam/LR/gradient/metric tensors in place and reset CUDA+shuffle RNG; rerun"
+  },
+  "directions": {
+    "expected_q_gradient": {
+      "available": true,
+      "unscaled_direction_norm": 0.560762834852323,
+      "g_dot_unit_direction": 0.5607628345232243,
+      "g_dot_original_direction": 0.31445495676706736,
+      "fisher_unit_quadratic": 7.311380653481839,
+      "fisher_unit_quadratic_full_rollout": 6.3655670590041735,
+      "half_fisher_original_quadratic": 1.1495499443237467,
+      "linearized_gain_over_sqrt_fisher_quadratic": 0.20738604277614148,
+      "gradient_projection_action_mc_sem": 0.021662615965236665,
+      "projection_sem_scope": "Plug-in MC SEM holding this data-derived direction fixed; excludes proposal-direction selection uncertainty.",
+      "fisher_prediction_initial_scale": 0.09058909637056435,
+      "kl_only_backtracking": [
+        {
+          "scale": 0.09058909637056435,
+          "full_rollout_joint_kl": 0.025860949140229322
+        },
+        {
+          "scale": 0.1811781927411287,
+          "full_rollout_joint_kl": 0.10166445779738074,
+          "phase": "bracket_expansion"
+        },
+        {
+          "scale": 0.13588364455584653,
+          "full_rollout_joint_kl": 0.05773725429382398,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.11323637046320545,
+          "full_rollout_joint_kl": 0.04026051344840324,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.1019127334168849,
+          "full_rollout_joint_kl": 0.032672482448468654,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09625091489372462,
+          "full_rollout_joint_kl": 0.029169216181936537,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09908182415530475,
+          "full_rollout_joint_kl": 0.03089652939454015,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09766636952451468,
+          "full_rollout_joint_kl": 0.03002679126142138,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09695864220911965,
+          "full_rollout_joint_kl": 0.029596485864787473,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09731250586681717,
+          "full_rollout_joint_kl": 0.02981125026154307,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.09748943769566593,
+          "full_rollout_joint_kl": 0.029918920167390495,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.0975779036100903,
+          "full_rollout_joint_kl": 0.029972842314047038,
+          "phase": "bracket_refinement"
+        }
+      ],
+      "selected_feasible_scale": 0.0975779036100903,
+      "boundary_bracket_found": true,
+      "boundary_refinement_scope": "Diagnostic KL-only virtual parameter scaling; local feasible/infeasible bracket, not a claim of globally monotone KL or a training controller.",
+      "curve": [
+        {
+          "scale": 0.022647274092641088,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.012699749614413799,
+          "fisher_predicted_kl_subset": 0.001875,
+          "fisher_predicted_kl_full": 0.0016324465653349493,
+          "exact_full_rollout_joint_kl": 0.0016295343777884884,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.00011921164373583366,
+            6.871213433987778e-05,
+            0.00017639518289706022,
+            0.00079824750660129,
+            0.00019652598432655545,
+            0.0002704419258878715
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.011926541104912758,
+          "paired_action_mc_sem": 0.00050759082660079,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.005782888102901396,
+            "rms": 0.011034617299048356,
+            "min": 1.5223979971779045e-05,
+            "max": 0.0785314291715622
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.013252879492938519,
+            "bootstrap_95": [
+              0.004239612666424364,
+              0.022187842102721327
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.045294548185282175,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.025399499228827598,
+          "fisher_predicted_kl_subset": 0.0075,
+          "fisher_predicted_kl_full": 0.006529786261339797,
+          "exact_full_rollout_joint_kl": 0.006503491281561446,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0004758822768144437,
+            0.000272901902287902,
+            0.000701594744954646,
+            0.00317714857639098,
+            0.0007920173342527982,
+            0.0010839464468606762
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.021247785538434982,
+          "paired_action_mc_sem": 0.0010458746692165732,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.011647697555577707,
+            "rms": 0.022464957973347573,
+            "min": 3.0076787879806943e-05,
+            "max": 0.1652263104915619
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.023999400436878204,
+            "bootstrap_95": [
+              0.005882859695702791,
+              0.04191272510215638
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.09058909637056435,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.050798998457655196,
+          "fisher_predicted_kl_subset": 0.03,
+          "fisher_predicted_kl_full": 0.02611914504535919,
+          "exact_full_rollout_joint_kl": 0.025860949140229322,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.001894879821233415,
+            0.001075676060478562,
+            0.0027715296032702003,
+            0.012564517957696985,
+            0.003208957826403178,
+            0.004345387871146982
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.03146679326891899,
+          "paired_action_mc_sem": 0.0022309471387416124,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.02358764140538483,
+            "rms": 0.04696486901717243,
+            "min": 5.947912723058835e-05,
+            "max": 0.39340755343437195
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.037546295672655106,
+            "bootstrap_95": [
+              -0.0001554723876324715,
+              0.07439595200121402
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.0975779036100903,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.0547180618152282,
+          "fisher_predicted_kl_subset": 0.03480746269226074,
+          "fisher_predicted_kl_full": 0.030304705557336227,
+          "exact_full_rollout_joint_kl": 0.029972842314047038,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.002196858935004726,
+            0.001245150241826577,
+            0.003209028372196031,
+            0.014549792470473694,
+            0.003729601472374713,
+            0.005042410822171295
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.03196481987833977,
+          "paired_action_mc_sem": 0.0024363223928958178,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.025462989060315522,
+            "rms": 0.05107176596479078,
+            "min": 6.414843664970249e-05,
+            "max": 0.44092506170272827
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.038637515157461166,
+            "bootstrap_95": [
+              -0.0023072992567904293,
+              0.07806512638926504
+            ]
+          },
+          "selected_by_kl_backtracking_only": true
+        },
+        {
+          "scale": 0.1811781927411287,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.10159799691531039,
+          "fisher_predicted_kl_subset": 0.12,
+          "fisher_predicted_kl_full": 0.10447658018143675,
+          "exact_full_rollout_joint_kl": 0.10166445779738074,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.007497006233848309,
+            0.004169722319199679,
+            0.01076378154639596,
+            0.04883278319012983,
+            0.013057021398271217,
+            0.017344143109535748
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": 0.012826448306441307,
+          "paired_action_mc_sem": 0.005697586107999086,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.04910208358988655,
+            "rms": 0.11475037692808908,
+            "min": 0.00011740004265448079,
+            "max": 1.45672607421875
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.028858838602900505,
+            "bootstrap_95": [
+              -0.05452806949615478,
+              0.10747262556105851
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        }
+      ]
+    },
+    "saved_moment_adam": {
+      "available": true,
+      "unscaled_direction_norm": 0.0005124000638399234,
+      "g_dot_unit_direction": 0.1316506501371844,
+      "g_dot_original_direction": 6.74578015348607e-05,
+      "fisher_unit_quadratic": 2.5801597694918765,
+      "fisher_unit_quadratic_full_rollout": 2.4290152674605583,
+      "half_fisher_original_quadratic": 3.387154088415123e-07,
+      "linearized_gain_over_sqrt_fisher_quadratic": 0.08195957703400371,
+      "gradient_projection_action_mc_sem": 0.009637057510242356,
+      "projection_sem_scope": "Plug-in MC SEM holding this data-derived direction fixed; excludes proposal-direction selection uncertainty.",
+      "fisher_prediction_initial_scale": 0.15249384872649094,
+      "kl_only_backtracking": [
+        {
+          "scale": 0.15249384872649094,
+          "full_rollout_joint_kl": 0.027932625370928138
+        },
+        {
+          "scale": 0.3049876974529819,
+          "full_rollout_joint_kl": 0.11006683597621791,
+          "phase": "bracket_expansion"
+        },
+        {
+          "scale": 0.2287407730897364,
+          "full_rollout_joint_kl": 0.06240682815167977,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.19061731090811368,
+          "full_rollout_joint_kl": 0.04349628318876937,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.1715555798173023,
+          "full_rollout_joint_kl": 0.03529313750400745,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.16202471427189663,
+          "full_rollout_joint_kl": 0.03150718263269104,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.15725928149919377,
+          "full_rollout_joint_kl": 0.029693437823276613,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.1596419978855452,
+          "full_rollout_joint_kl": 0.03059369588699608,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.1584506396923695,
+          "full_rollout_joint_kl": 0.030141900900639992,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.15785496059578163,
+          "full_rollout_joint_kl": 0.0299172685621383,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.15815280014407557,
+          "full_rollout_joint_kl": 0.030029494243287644,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.1580038803699286,
+          "full_rollout_joint_kl": 0.02997335402418403,
+          "phase": "bracket_refinement"
+        }
+      ],
+      "selected_feasible_scale": 0.1580038803699286,
+      "boundary_bracket_found": true,
+      "boundary_refinement_scope": "Diagnostic KL-only virtual parameter scaling; local feasible/infeasible bracket, not a claim of globally monotone KL or a training controller.",
+      "curve": [
+        {
+          "scale": 0.038123462181622735,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.005018978581690996,
+          "fisher_predicted_kl_subset": 0.0018750000000000001,
+          "fisher_predicted_kl_full": 0.001765163413653825,
+          "exact_full_rollout_joint_kl": 0.0017610168897441293,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0001851744366356785,
+            0.00014469405822914656,
+            0.00013796775011164585,
+            9.967679836175018e-05,
+            0.0004699229178481858,
+            0.0007235809285577222
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.00580221600830555,
+          "paired_action_mc_sem": 0.00042298604967072606,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.004852418434502681,
+            "rms": 0.009477984985816725,
+            "min": 4.647946479963139e-05,
+            "max": 0.06268943846225739
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.005341678392142057,
+            "bootstrap_95": [
+              -0.006728428846690803,
+              0.017691866122186182
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.07624692436324547,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.010037957163381992,
+          "fisher_predicted_kl_subset": 0.007500000000000001,
+          "fisher_predicted_kl_full": 0.0070606536546153,
+          "exact_full_rollout_joint_kl": 0.007025570862683709,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0007417596248737033,
+            0.0005787863387582103,
+            0.000550456205980697,
+            0.00039634215434911085,
+            0.0018618800885900088,
+            0.0028963464501319787
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.009565470740199089,
+          "paired_action_mc_sem": 0.0008359906496480107,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.00961950896565611,
+            "rms": 0.01868643219073816,
+            "min": 9.365505684399977e-05,
+            "max": 0.1250125616788864
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.008398002944886684,
+            "bootstrap_95": [
+              -0.015648119943216444,
+              0.032796662300825064
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.15249384872649094,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.020075914326763984,
+          "fisher_predicted_kl_subset": 0.030000000000000002,
+          "fisher_predicted_kl_full": 0.0282426146184612,
+          "exact_full_rollout_joint_kl": 0.027932625370928138,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.002974595354790788,
+            0.0023136941633007746,
+            0.0021902369858779573,
+            0.0015667317266659117,
+            0.007297192877200088,
+            0.011590174263092617
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.011153463274240494,
+          "paired_action_mc_sem": 0.0016114026075229049,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.018847630245630853,
+            "rms": 0.03619884846700337,
+            "min": 0.00018949908553622663,
+            "max": 0.2446407973766327
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.007870766334235668,
+            "bootstrap_95": [
+              -0.03934583058580756,
+              0.05630194554105395
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.1580038803699286,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.02080131357489901,
+          "fisher_predicted_kl_subset": 0.03220713615417481,
+          "fisher_predicted_kl_full": 0.030320457812222253,
+          "exact_full_rollout_joint_kl": 0.02997335402418403,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0031939732043522575,
+            0.002483721898330787,
+            0.0023504633827458694,
+            0.0016805690437006024,
+            0.00782201606090337,
+            0.012442610434151145
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.0109760956838727,
+          "paired_action_mc_sem": 0.0016651556361466646,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.01949896250758343,
+            "rms": 0.037423463819838014,
+            "min": 0.00019659145618788898,
+            "max": 0.25286534428596497
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.0075079710222780704,
+            "bootstrap_95": [
+              -0.041501577198505404,
+              0.05775571102276441
+            ]
+          },
+          "selected_by_kl_backtracking_only": true
+        },
+        {
+          "scale": 0.3049876974529819,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.04015182865352797,
+          "fisher_predicted_kl_subset": 0.12000000000000001,
+          "fisher_predicted_kl_full": 0.1129704584738448,
+          "exact_full_rollout_joint_kl": 0.11006683597621791,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.011943050438363375,
+            0.009221110977173493,
+            0.008664779859648525,
+            0.006123133334198484,
+            0.027898889545895148,
+            0.04621587182093889
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": -0.006862991489470005,
+          "paired_action_mc_sem": 0.003032851032912731,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.03606847764478971,
+            "rms": 0.06815681217816201,
+            "min": 0.0003884808102156967,
+            "max": 0.43941551446914673
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": -0.01668204367160797,
+            "bootstrap_95": [
+              -0.10750688184052705,
+              0.07396426908671846
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        }
+      ]
+    },
+    "actual_accepted_burst": {
+      "available": true,
+      "unscaled_direction_norm": 0.12481356545302849,
+      "g_dot_unit_direction": 0.10773558776586147,
+      "g_dot_original_direction": 0.013446862835234845,
+      "fisher_unit_quadratic": 1.0548455484132218,
+      "fisher_unit_quadratic_full_rollout": 1.1472239727955331,
+      "half_fisher_original_quadratic": 0.008216416722561936,
+      "linearized_gain_over_sqrt_fisher_quadratic": 0.1048974058656733,
+      "gradient_projection_action_mc_sem": 0.0077122637054628015,
+      "projection_sem_scope": "Plug-in MC SEM holding this data-derived direction fixed; excludes proposal-direction selection uncertainty.",
+      "fisher_prediction_initial_scale": 0.2384960485581996,
+      "kl_only_backtracking": [
+        {
+          "scale": 0.2384960485581996,
+          "full_rollout_joint_kl": 0.03251707009032616
+        },
+        {
+          "scale": 0.1192480242790998,
+          "full_rollout_joint_kl": 0.00814689378596457
+        },
+        {
+          "scale": 0.1788720364186497,
+          "full_rollout_joint_kl": 0.01831281470384858,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.20868404248842465,
+          "full_rollout_joint_kl": 0.0249115410095838,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.22359004552331213,
+          "full_rollout_joint_kl": 0.028588650983909315,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.23104304704075587,
+          "full_rollout_joint_kl": 0.03052147224524723,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.22731654628203402,
+          "full_rollout_joint_kl": 0.029547217927994387,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.22917979666139493,
+          "full_rollout_joint_kl": 0.030032383448931114,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.22824817147171447,
+          "full_rollout_joint_kl": 0.029789302920615577,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.2287139840665547,
+          "full_rollout_joint_kl": 0.029910715309279957,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.2289468903639748,
+          "full_rollout_joint_kl": 0.02997151657381299,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 0.22906334351268487,
+          "full_rollout_joint_kl": 0.030001945685372407,
+          "phase": "bracket_refinement"
+        }
+      ],
+      "selected_feasible_scale": 0.2289468903639748,
+      "boundary_bracket_found": true,
+      "boundary_refinement_scope": "Diagnostic KL-only virtual parameter scaling; local feasible/infeasible bracket, not a claim of globally monotone KL or a training controller.",
+      "curve": [
+        {
+          "scale": 0.0596240121395499,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.006423627992813268,
+          "fisher_predicted_kl_subset": 0.0018749999999999997,
+          "fisher_predicted_kl_full": 0.0020392037035444556,
+          "exact_full_rollout_joint_kl": 0.0020382097523432606,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.00040715276965687906,
+            0.00015796097376498484,
+            0.0002050988937989101,
+            0.00032803902792416555,
+            0.0006061998919443946,
+            0.00033375819525392633
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.006474455818533897,
+          "paired_action_mc_sem": 0.00048531731590628624,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.005444471721375521,
+            "rms": 0.010219676987306034,
+            "min": 0.0001416977756889537,
+            "max": 0.06193066015839577
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.00880242045968771,
+            "bootstrap_95": [
+              0.00018822281672328244,
+              0.018680377956479786
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.1192480242790998,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.012847255985626535,
+          "fisher_predicted_kl_subset": 0.007499999999999999,
+          "fisher_predicted_kl_full": 0.008156814814177822,
+          "exact_full_rollout_joint_kl": 0.00814689378596457,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.001637665919903128,
+            0.00064141285127126,
+            0.0008187343920996124,
+            0.0013102905310417945,
+            0.002402851330786074,
+            0.0013359387608627006
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.010852842591702938,
+          "paired_action_mc_sem": 0.0009485294576734304,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.010795966635498644,
+            "rms": 0.020154397528298187,
+            "min": 0.0002780086942948401,
+            "max": 0.122852623462677
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.01547968853265047,
+            "bootstrap_95": [
+              -0.0016804761020466684,
+              0.03484750688076016
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.12481356545302849,
+          "candidate_source": "exact_saved_post_actor",
+          "linearized_gain": 0.013446862835234845,
+          "fisher_predicted_kl_subset": 0.008216416722561936,
+          "fisher_predicted_kl_full": 0.008935971952273549,
+          "exact_full_rollout_joint_kl": 0.008924390411693803,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0017949954851824064,
+            0.0007036669221527905,
+            0.0008967676848489444,
+            0.001435238845233746,
+            0.0026300988629967175,
+            0.0014636226112791986
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.011158411391079426,
+          "paired_action_mc_sem": 0.0009904262842610478,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.01129080671620386,
+            "rms": 0.021070357530273198,
+            "min": 0.000290915893856436,
+            "max": 0.1284664124250412
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.015999317169189453,
+            "bootstrap_95": [
+              -0.0019903840380720793,
+              0.03625566763803359
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.2289468903639748,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.024665727800529072,
+          "fisher_predicted_kl_subset": 0.02764575004577636,
+          "fisher_predicted_kl_full": 0.030066835136326114,
+          "exact_full_rollout_joint_kl": 0.02997151657381299,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.006092867954563163,
+            0.0024303017133401493,
+            0.0030060645979855605,
+            0.0048133063381652855,
+            0.008702202538332125,
+            0.0049267734314267075
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.01379190944135189,
+          "paired_action_mc_sem": 0.0017209467478096485,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.02039937030508554,
+            "rms": 0.03791911942082957,
+            "min": 0.0005205200868658721,
+            "max": 0.23558105528354645
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.02252463437616825,
+            "bootstrap_95": [
+              -0.010299583780579269,
+              0.05911673977971077
+            ]
+          },
+          "selected_by_kl_backtracking_only": true
+        },
+        {
+          "scale": 0.2384960485581996,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.02569451197125307,
+          "fisher_predicted_kl_subset": 0.029999999999999995,
+          "fisher_predicted_kl_full": 0.03262725925671129,
+          "exact_full_rollout_joint_kl": 0.03251707009032616,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.006616698791971519,
+            0.0026435569262059783,
+            0.0032608940378374084,
+            0.005221366504357315,
+            0.00942824750238738,
+            0.005346306327566554
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": 0.013739313930273056,
+          "paired_action_mc_sem": 0.0017826088005676866,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.0212189997380392,
+            "rms": 0.03943455881932232,
+            "min": 0.0005410786834545434,
+            "max": 0.2462555468082428
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.02280796878039837,
+            "bootstrap_95": [
+              -0.011275061569176615,
+              0.060876606777310334
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 0.4769920971163992,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.05138902394250614,
+          "fisher_predicted_kl_subset": 0.11999999999999998,
+          "fisher_predicted_kl_full": 0.13050903702684516,
+          "exact_full_rollout_joint_kl": 0.12915956566958836,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.02689487076429695,
+            0.011213047109170544,
+            0.012921465050774125,
+            0.02064912545154744,
+            0.036145962606435905,
+            0.02133509468736338
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": -0.0023317751474678516,
+          "paired_action_mc_sem": 0.00313144875690341,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.04075946775742523,
+            "rms": 0.07580278787061485,
+            "min": 0.001031680265441537,
+            "max": 0.57380610704422
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.013773545622825623,
+            "bootstrap_95": [
+              -0.053433855064213276,
+              0.0893292093649506
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        }
+      ]
+    },
+    "damped_fisher_cg": {
+      "available": true,
+      "unscaled_direction_norm": 13.428989835656607,
+      "g_dot_unit_direction": 0.12283811952326343,
+      "g_dot_original_direction": 1.6495918585090759,
+      "fisher_unit_quadratic": 0.008148096114689292,
+      "fisher_unit_quadratic_full_rollout": 0.010514803760779703,
+      "half_fisher_original_quadratic": 0.7347047334114001,
+      "linearized_gain_over_sqrt_fisher_quadratic": 1.3608338004073253,
+      "gradient_projection_action_mc_sem": 0.0016841154176702158,
+      "projection_sem_scope": "Plug-in MC SEM holding this data-derived direction fixed; excludes proposal-direction selection uncertainty.",
+      "fisher_prediction_initial_scale": 2.7136107656704356,
+      "kl_only_backtracking": [
+        {
+          "scale": 2.7136107656704356,
+          "full_rollout_joint_kl": 0.045070565256692424
+        },
+        {
+          "scale": 1.3568053828352178,
+          "full_rollout_joint_kl": 0.009793387487798646
+        },
+        {
+          "scale": 2.035208074252827,
+          "full_rollout_joint_kl": 0.02337770637019497,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.3744094199616312,
+          "full_rollout_joint_kl": 0.03306771746986578,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2048087471072293,
+          "full_rollout_joint_kl": 0.027952505506310565,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2896090835344305,
+          "full_rollout_joint_kl": 0.030440252518604043,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.24720891532083,
+          "full_rollout_joint_kl": 0.029179201638866864,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2684089994276304,
+          "full_rollout_joint_kl": 0.02980539679523015,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2790090414810305,
+          "full_rollout_joint_kl": 0.030121734976134948,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2737090204543304,
+          "full_rollout_joint_kl": 0.029963296229278524,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.27635903096768,
+          "full_rollout_joint_kl": 0.03004244705621187,
+          "phase": "bracket_refinement"
+        },
+        {
+          "scale": 2.2750340257110055,
+          "full_rollout_joint_kl": 0.030002850100131966,
+          "phase": "bracket_refinement"
+        }
+      ],
+      "selected_feasible_scale": 2.2737090204543304,
+      "boundary_bracket_found": true,
+      "boundary_refinement_scope": "Diagnostic KL-only virtual parameter scaling; local feasible/infeasible bracket, not a claim of globally monotone KL or a training controller.",
+      "curve": [
+        {
+          "scale": 0.6784026914176089,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.08333371089325983,
+          "fisher_predicted_kl_subset": 0.0018749999999999997,
+          "fisher_predicted_kl_full": 0.002419615180522908,
+          "exact_full_rollout_joint_kl": 0.002384601989003571,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.00029561372412584405,
+            0.00023112991852480242,
+            0.00016346884936309117,
+            0.0006885750651821035,
+            0.0006211163361327019,
+            0.00038469809567502795
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.0760977491736412,
+          "paired_action_mc_sem": 0.0007594836060889065,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.007643127200537947,
+            "rms": 0.015437546735112712,
+            "min": 5.30295874341391e-05,
+            "max": 0.1938779205083847
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.08772119879722595,
+            "bootstrap_95": [
+              0.06495333760976792,
+              0.11441187281161547
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 1.3568053828352178,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.16666742178651966,
+          "fisher_predicted_kl_subset": 0.007499999999999999,
+          "fisher_predicted_kl_full": 0.009678460722091633,
+          "exact_full_rollout_joint_kl": 0.009793387487798646,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0011833529460013258,
+            0.0009347307844573262,
+            0.0007397483247798394,
+            0.0028634080151892266,
+            0.0025153495749436106,
+            0.001556797842427318
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.14115381240844727,
+          "paired_action_mc_sem": 0.0014141695573925972,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.014742152266734365,
+            "rms": 0.028770443653710075,
+            "min": 0.00014314123836811632,
+            "max": 0.32779598236083984
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.164847269654274,
+            "bootstrap_95": [
+              0.12080517541617156,
+              0.21524191461503503
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 2.2737090204543304,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.27929814041569123,
+          "fisher_predicted_kl_subset": 0.021061820983886724,
+          "fisher_predicted_kl_full": 0.027179467617103076,
+          "exact_full_rollout_joint_kl": 0.029963296229278524,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.0034601097095502517,
+            0.002783462660412495,
+            0.002604205091387061,
+            0.008683357216769532,
+            0.007575992650498979,
+            0.004856168900660205
+          ],
+          "feasible": true,
+          "measured_frozen_q_gain": 0.20881770551204681,
+          "paired_action_mc_sem": 0.002214286709204316,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.023825304044578388,
+            "rms": 0.0446792930392425,
+            "min": 0.0002596888807602227,
+            "max": 0.4366953372955322
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.24974484741687775,
+            "bootstrap_95": [
+              0.17915470600128175,
+              0.3289434619247913
+            ]
+          },
+          "selected_by_kl_backtracking_only": true
+        },
+        {
+          "scale": 2.7136107656704356,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.33333484357303933,
+          "fisher_predicted_kl_subset": 0.029999999999999995,
+          "fisher_predicted_kl_full": 0.03871384288836653,
+          "exact_full_rollout_joint_kl": 0.045070565256692424,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.00509846408352363,
+            0.0041348950247486835,
+            0.004151511811195314,
+            0.012903626432798862,
+            0.011337870045432017,
+            0.007444197858993914
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": 0.2323731780052185,
+          "paired_action_mc_sem": 0.0025824939366430044,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.028141451129897632,
+            "rms": 0.05199950076785939,
+            "min": 0.0002956545213237405,
+            "max": 0.47145476937294006
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.28183266520500183,
+            "bootstrap_95": [
+              0.19947811216115952,
+              0.37745853662490836
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        },
+        {
+          "scale": 5.427221531340871,
+          "candidate_source": "virtual_direction_step",
+          "linearized_gain": 0.6666696871460787,
+          "fisher_predicted_kl_subset": 0.11999999999999998,
+          "fisher_predicted_kl_full": 0.15485537155346613,
+          "exact_full_rollout_joint_kl": 0.26230926587803227,
+          "exact_state_mean_kl_by_action_dimension": [
+            0.028376133223681682,
+            0.023195915736600414,
+            0.02875863338627297,
+            0.06835464653231677,
+            0.06583301810221995,
+            0.047790918896940454
+          ],
+          "feasible": false,
+          "measured_frozen_q_gain": 0.23956435918807983,
+          "paired_action_mc_sem": 0.00504078296944499,
+          "per_state_mc_sem": {
+            "n": 512,
+            "mean": 0.05644300962433135,
+            "rms": 0.10182518545518554,
+            "min": 0.0004038301412947476,
+            "max": 0.6732175946235657
+          },
+          "source_episode_gain": {
+            "source_episode_clusters": 24,
+            "episode_balanced_mean": 0.333782434463501,
+            "bootstrap_95": [
+              0.1972169727087021,
+              0.5050644144415855
+            ]
+          },
+          "selected_by_kl_backtracking_only": false
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Actual whole-burst displacement includes many optimizer steps and accepted LR retries. One-step directions are fresh counterfactual proposals, not historical step reconstruction.",
+    "Fisher and gradient are estimated on the selected rollout states; exact KL feasibility is checked on the entire stored rollout and is not a guarantee on unseen-state KL.",
+    "Finite frozen-Q improvement is model prediction, not independent environment return or uncertainty calibration.",
+    "Validation integration uniforms are independent of gradient samples and shared across proposals. Step selection uses KL only, avoiding validation-gain selection; reported MCSE is action integration uncertainty at fixed states.",
+    "Fisher damping and finite-CG residual affect direction. A local quadratic prediction never certifies nonlinear KL feasibility."
+  ],
+  "direction_cosines": {
+    "names": [
+      "expected_q_gradient",
+      "saved_moment_adam",
+      "actual_accepted_burst",
+      "damped_fisher_cg"
+    ],
+    "cosines": [
+      [
+        1.0,
+        0.23477064073085785,
+        0.19212327897548676,
+        0.2190554141998291
+      ],
+      [
+        0.23477064073085785,
+        1.0,
+        0.40670329332351685,
+        0.19187316298484802
+      ],
+      [
+        0.19212327897548676,
+        0.40670329332351685,
+        1.0,
+        0.1676667332649231
+      ],
+      [
+        0.2190554141998291,
+        0.19187316298484802,
+        0.1676667332649231,
+        1.000000238418579
+      ]
+    ]
+  },
+  "saved_moment_adam": {
+    "clip_multiplier": {
+      "n": 1,
+      "mean": 0.8916409611701965,
+      "rms": 0.8916409611701965,
+      "min": 0.8916409611701965,
+      "max": 0.8916409611701965
+    },
+    "raw_gradient_norm": {
+      "n": 1,
+      "mean": 0.5607628226280212,
+      "rms": 0.5607628226280212,
+      "min": 0.5607628226280212,
+      "max": 0.5607628226280212
+    },
+    "applied_gradient_norm": {
+      "n": 1,
+      "mean": 0.49999910593032837,
+      "rms": 0.49999910593032837,
+      "min": 0.49999910593032837,
+      "max": 0.49999910593032837
+    },
+    "opposed_gradient_energy_fraction": {
+      "n": 1,
+      "mean": 0.3666989505290985,
+      "rms": 0.3666989505290985,
+      "min": 0.3666989505290985,
+      "max": 0.3666989505290985
+    },
+    "recorded_prefit_learning_rate": 2.0026865968247876e-05,
+    "magnitude_scope": "Unscaled Adam magnitude uses recorded prefit LR, not necessarily accepted-burst retry LR. Unit direction is invariant to this scalar LR."
+  }
+}

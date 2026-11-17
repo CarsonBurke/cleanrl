@@ -1,0 +1,16 @@
+{
+  "selection_rule": "Before counterfactual physics: early 1M for learning progression; 3M is the highest completed integer-million checkpoint window before the plateau cull. 4M matched-step score is lower. No selection using physical probe errors.",
+  "training_job": 20263,
+  "checkpoints": [
+    {
+      "step": 1015424,
+      "path": "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+      "sha256": "acdb9f9299ea5149b3ed28367b7939e9978fa9467d18cf86673353ad9521c073"
+    },
+    {
+      "step": 3014272,
+      "path": "runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_3014272.pt",
+      "sha256": "f4eb642abcf149738ba7f2cf99cbc1e1decd7a477a94092a43da9781d11570db"
+    }
+  ]
+}

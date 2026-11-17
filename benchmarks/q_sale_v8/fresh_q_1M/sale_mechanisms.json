@@ -1,0 +1,985 @@
+{
+  "checkpoint": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v8_fresh_q__1__1794629321/checkpoint_1015424.pt",
+  "checkpoint_sha256": "acdb9f9299ea5149b3ed28367b7939e9978fa9467d18cf86673353ad9521c073",
+  "audit_sha256": "555cbe4df3cbbd435673093c56ba4eb376e35e41e254821eef9d1d7c5be1c247",
+  "module_sha256": "08c8bbac3775df0cac799fd360e6551773f1f3ed87fa58c75819b8288288ffe7",
+  "training_implementation_sha256": "08c8bbac3775df0cac799fd360e6551773f1f3ed87fa58c75819b8288288ffe7",
+  "training_implementation_identity_verified": true,
+  "module": "cleanrl.ppo_continuous_action_q_sale_graph_v8",
+  "seed": 1,
+  "scope": "Frozen checkpoint analysis; no training or live model updates.",
+  "counters": {
+    "global_step": 1015424,
+    "iteration": 61,
+    "critic_updates": 15616,
+    "sampled_examples": 3997696,
+    "target_version": 62,
+    "next_target_update": 4032000,
+    "buffer_size": 16384,
+    "buffer_ptr": 0
+  },
+  "target_bounds": {
+    "minimum": -0.9478276968002319,
+    "maximum": 1.1906455755233765,
+    "running_minimum": -0.9478276968002319,
+    "running_maximum": 1.1906455755233765
+  },
+  "head_uncertainty": {
+    "rows": 16384,
+    "unique_episode_clusters": 32,
+    "head_width_with_bias": 257,
+    "bread_inlier_fraction_per_head": [
+      1.0,
+      1.0
+    ],
+    "objective_weight_ess": 16384.0,
+    "gradient_to_cluster_noise_norm": 4.726187438653488,
+    "score_equilibrium_assumption": "Large gradient/noise ratio warns that a stationary-head M-estimator approximation is poor.",
+    "prior_precision": 1.0,
+    "prior_scale": "unit coefficient variance before precision",
+    "newton_correction_sign": "Negative inverse-bread times gradient score; a proposed parameter update, not the positive gradient.",
+    "scope": "Frozen-feature, frozen-target, frozen-sampling-distribution conditional approximation; not total epistemic uncertainty.",
+    "newton_correction_norm": 0.1386781641195496,
+    "newton_correction_relative_to_head_norm": 0.36955497808245147,
+    "newton_correction_to_parameter_se": {
+      "n": 514,
+      "mean": 0.08410202213759586,
+      "std": 0.06739629201328975,
+      "min": 0.0006510226429655699,
+      "q05": 0.004055782408305037,
+      "median": 0.07297500345794633,
+      "q95": 0.20669958874299377,
+      "max": 0.4063761544909291
+    },
+    "trace": 4.797478512518451,
+    "largest_eigenvalue": 0.6093285115938685,
+    "raw_min_eigenvalue": 7.90699693093123e-12,
+    "negative_eigenvalue_count": 0,
+    "negative_eigenvalue_absolute_sum": 0.0,
+    "participation_rank": 24.454609327008143,
+    "entropy_rank": 53.785396304787334,
+    "stable_rank": 7.8733859014233705,
+    "data_source": "resampled_training_history",
+    "source_rows_available": 65536,
+    "sampling_note": "Resampled histories use unit weights, since LAP sampling frequency is already present. No second probability weighting.",
+    "target_note": "Historical targets can mix frozen critic/encoder versions. This covariance is evaluated in the final checkpoint feature basis, not a claim that historical optimization used one stationary basis."
+  },
+  "fit_errors": {
+    "mse_per_head": [
+      0.000482840376207605,
+      0.0004928265698254108
+    ],
+    "bias_per_head": [
+      0.009592456743121147,
+      0.010542018339037895
+    ],
+    "mean_q_mse": 0.0004802715266123414,
+    "twin_disagreement": {
+      "n": 16384,
+      "mean": 0.00408830510059488,
+      "std": 0.0036787694043469493,
+      "min": 5.960464477539063e-08,
+      "q05": 0.00028732419013977056,
+      "median": 0.0031293630599975586,
+      "q95": 0.011192601919174188,
+      "max": 0.03946423530578613
+    }
+  },
+  "diagnostic_frozen_head_refit": {
+    "iterations": 12,
+    "total_coefficient_movement_norm": 0.13867820180408866,
+    "relative_coefficient_movement": 0.3695550779052266,
+    "final_iteration_movement_norm": 0.0,
+    "before_td_mse_per_head": [
+      0.00048284061201826767,
+      0.0004928263027626916
+    ],
+    "after_td_mse_per_head": [
+      0.0002984511070754498,
+      0.0002993931960443977
+    ],
+    "standard_huber_plus_ridge_before": 7.992663365885619,
+    "standard_huber_plus_ridge_after": 4.907156352985599,
+    "objective_note": "Continuous standard Huber has the same training gradient as the author's thresholded TD7 value away from the threshold. Raw TD7 loss values differ by an outlier-dependent constant.",
+    "scope": "Frozen-feature diagnostic Huber head refit around existing weights; no checkpoint or policy change and no performance claim."
+  },
+  "limitations": [
+    "Conditional head covariance excludes feature/SALE uncertainty, bootstrap-model bias, and prior mean misspecification.",
+    "M-estimator interpretation assumes near-stationary fitting and a fixed objective; score equilibrium and representation drift are reported to challenge those assumptions.",
+    "Twin cross-covariance is included. Agreement between twins is not treated as calibrated epistemic uncertainty.",
+    "Audit batch rows used for fitting are not independent held-out data."
+  ],
+  "action_derivatives": {
+    "states": 64,
+    "gradient_norm": {
+      "n": 64,
+      "mean": 0.023534122061391827,
+      "std": 0.013013693267833751,
+      "min": 0.005806564819067717,
+      "q05": 0.007457661209627986,
+      "median": 0.020259147509932518,
+      "q95": 0.049588555097579944,
+      "max": 0.05896686390042305
+    },
+    "sale_gradient_norm": {
+      "n": 64,
+      "mean": 0.015498734552238602,
+      "std": 0.006965011377707949,
+      "min": 0.004833389539271593,
+      "q05": 0.007839355245232582,
+      "median": 0.013496045488864183,
+      "q95": 0.031328420713543886,
+      "max": 0.03398448973894119
+    },
+    "direct_gradient_norm": {
+      "n": 64,
+      "mean": 0.016992662800475955,
+      "std": 0.006880010640787624,
+      "min": 0.005490896292030811,
+      "q05": 0.007529848767444491,
+      "median": 0.01579347439110279,
+      "q95": 0.028771768417209385,
+      "max": 0.03976172208786011
+    },
+    "sale_direct_cosine": {
+      "n": 64,
+      "mean": -0.0318076959811151,
+      "std": 0.5867590845006408,
+      "min": -0.9583474397659302,
+      "q05": -0.7978115767240525,
+      "median": -0.08128724247217178,
+      "q95": 0.8526516377925871,
+      "max": 0.9792280197143555
+    },
+    "routing_additivity_max_error": 1.6298145055770874e-08,
+    "gradient_fd_absolute_error": {
+      "n": 384,
+      "mean": 1.9860762629756817e-05,
+      "std": 1.623328445490498e-05,
+      "min": 1.7113052308559418e-08,
+      "q05": 1.227681059390307e-06,
+      "median": 1.6789184883236885e-05,
+      "q95": 4.9082603072747585e-05,
+      "max": 0.00010880082845687866
+    },
+    "curvature_fd_absolute_error": {
+      "n": 384,
+      "mean": 0.06575567968032676,
+      "std": 0.05382933429037161,
+      "min": 0.00017950357869267464,
+      "q05": 0.0022511050337925558,
+      "median": 0.05886056274175644,
+      "q95": 0.15524464175105074,
+      "max": 0.45788872241973877
+    },
+    "finite_difference_note": "FP32 second differences at 1e-3 can lose precision; raw values are exported, not silently treated as ground truth.",
+    "gradient_signal_to_conditional_se": {
+      "n": 384,
+      "mean": 0.43493730112914886,
+      "std": 0.3884781340839197,
+      "min": 0.0004384090619968909,
+      "q05": 0.03307142815087454,
+      "median": 0.32487545114093186,
+      "q95": 1.1636729403068535,
+      "max": 2.19115752406386
+    },
+    "curvature_signal_to_conditional_se": {
+      "n": 448,
+      "mean": 0.8122497984294343,
+      "std": 0.4713827872540467,
+      "min": 0.0025264832292512963,
+      "q05": 0.13701194785520865,
+      "median": 0.7660707384522072,
+      "q95": 1.6286358752246701,
+      "max": 2.7257845386236084
+    },
+    "negative_curvature_fraction": 0.9486607313156128,
+    "gradient_negative_projected_variance_count": 0,
+    "curvature_negative_projected_variance_count": 0,
+    "minimum_gradient_projected_variance_raw": 2.712263542701179e-05,
+    "minimum_curvature_projected_variance_raw": 3.910199011946318e-06,
+    "negative_variance_note": "SE display clamps roundoff negatives to zero; raw projected variances and covariance eigenvalues are exported. Material negative values invalidate an uncertainty interpretation.",
+    "derivative_method": "Compiled exact Linear/ELU/AvgL1 first/second tangents; scalar Hessian uses diagonal and polarization directions. No nested forward/reverse AD compiler dependency.",
+    "negative_curvature_interval_excludes_zero_fraction": 0.02455357275903225
+  },
+  "sale_representation": {
+    "encoder": {
+      "trace": 240.19975667404697,
+      "largest_eigenvalue": 69.6071702077281,
+      "raw_min_eigenvalue": 9.914849076131414e-09,
+      "negative_eigenvalue_count": 0,
+      "negative_eigenvalue_absolute_sum": 0.0,
+      "participation_rank": 7.176266617891632,
+      "entropy_rank": 11.859193476184357,
+      "stable_rank": 3.450790428015114,
+      "per_feature_std": {
+        "n": 256,
+        "mean": 0.9234714998165146,
+        "std": 0.2923707857760289,
+        "min": 0.4881601333618164,
+        "q05": 0.5995020568370819,
+        "median": 0.8457720875740051,
+        "q95": 1.5180343985557556,
+        "max": 2.3078806400299072
+      },
+      "row_mean_abs": {
+        "n": 4096,
+        "mean": 0.9999999939609552,
+        "std": 5.287216670609329e-08,
+        "min": 0.9999998211860657,
+        "q05": 0.9999998807907104,
+        "median": 1.0,
+        "q95": 1.0000001192092896,
+        "max": 1.000000238418579
+      },
+      "prediction_mse": 0.04260838031768799,
+      "persistence_mse": 1.208383321762085,
+      "mean_predictor_mse": 0.938308835029602,
+      "skill_vs_persistence": 0.9647393226623535,
+      "skill_vs_mean": 0.9545902609825134
+    },
+    "fixed_encoder": {
+      "trace": 238.7247007687876,
+      "largest_eigenvalue": 68.92367136692246,
+      "raw_min_eigenvalue": 6.845832619366315e-09,
+      "negative_eigenvalue_count": 0,
+      "negative_eigenvalue_absolute_sum": 0.0,
+      "participation_rank": 7.204704709327686,
+      "entropy_rank": 11.868524148167756,
+      "stable_rank": 3.4636097589449553,
+      "per_feature_std": {
+        "n": 256,
+        "mean": 0.9211921622045338,
+        "std": 0.2896953019794585,
+        "min": 0.4755232334136963,
+        "q05": 0.6098051518201828,
+        "median": 0.8473958075046539,
+        "q95": 1.4896285235881805,
+        "max": 2.300348997116089
+      },
+      "row_mean_abs": {
+        "n": 4096,
+        "mean": 0.9999999943684088,
+        "std": 5.3714269105012203e-08,
+        "min": 0.9999997615814209,
+        "q05": 0.9999998807907104,
+        "median": 1.0,
+        "q95": 1.0000001192092896,
+        "max": 1.000000238418579
+      },
+      "prediction_mse": 0.043362829834222794,
+      "persistence_mse": 1.197126030921936,
+      "mean_predictor_mse": 0.9325306415557861,
+      "skill_vs_persistence": 0.9637775421142578,
+      "skill_vs_mean": 0.9534998536109924
+    },
+    "fixed_encoder_target": {
+      "trace": 243.1793118240545,
+      "largest_eigenvalue": 74.11180406157388,
+      "raw_min_eigenvalue": 7.122194276711141e-09,
+      "negative_eigenvalue_count": 0,
+      "negative_eigenvalue_absolute_sum": 0.0,
+      "participation_rank": 6.830182549169387,
+      "entropy_rank": 11.485836547672573,
+      "stable_rank": 3.2812493893957195,
+      "per_feature_std": {
+        "n": 256,
+        "mean": 0.9287712326040491,
+        "std": 0.29547112798535025,
+        "min": 0.49407604336738586,
+        "q05": 0.6049161404371262,
+        "median": 0.8650114238262177,
+        "q95": 1.5234791338443756,
+        "max": 2.3790054321289062
+      },
+      "row_mean_abs": {
+        "n": 4096,
+        "mean": 0.9999999939172994,
+        "std": 5.3705447464628095e-08,
+        "min": 0.9999998211860657,
+        "q05": 0.9999998807907104,
+        "median": 1.0,
+        "q95": 1.0000001192092896,
+        "max": 1.000000238418579
+      },
+      "prediction_mse": 0.049863286316394806,
+      "persistence_mse": 1.2115345001220703,
+      "mean_predictor_mse": 0.9499835968017578,
+      "skill_vs_persistence": 0.9588428735733032,
+      "skill_vs_mean": 0.9475114345550537
+    },
+    "encoder_minus_fixed": {
+      "relative_l2": 0.06183458864688873,
+      "row_cosine": {
+        "n": 4096,
+        "mean": 0.9980869424762204,
+        "std": 0.0014631411539237625,
+        "min": 0.9898372888565063,
+        "q05": 0.9947776049375534,
+        "median": 0.9986628890037537,
+        "q95": 0.9993770867586136,
+        "max": 0.9995926022529602
+      }
+    },
+    "fixed_encoder_target_minus_fixed": {
+      "relative_l2": 0.07346227765083313,
+      "row_cosine": {
+        "n": 4096,
+        "mean": 0.9972958804137306,
+        "std": 0.0018516003511744538,
+        "min": 0.9882405400276184,
+        "q05": 0.9932837337255478,
+        "median": 0.997989296913147,
+        "q95": 0.9990174770355225,
+        "max": 0.9994121193885803
+      }
+    }
+  },
+  "actor_gradients": {
+    "rows": 1024,
+    "evaluation_weights": "behavior actor",
+    "label": "Saved frozen actor advantages; selected deterministic subset, not a reconstructed historical minibatch.",
+    "loss": 5.075708031654358e-07,
+    "preclip_gradient_norm": 1.562328577041626,
+    "clip_multiplier": 0.32003509998321533,
+    "parameters": {
+      "0.weight": {
+        "parameter_norm": 7.77609920501709,
+        "gradient_norm": 1.346437692642212,
+        "gradient_rms": 0.040819887071847916
+      },
+      "0.bias": {
+        "parameter_norm": 2.887298345565796,
+        "gradient_norm": 0.3448256850242615,
+        "gradient_rms": 0.043103210628032684
+      },
+      "2.weight": {
+        "parameter_norm": 19.14542579650879,
+        "gradient_norm": 0.600922703742981,
+        "gradient_rms": 0.009389417245984077
+      },
+      "2.bias": {
+        "parameter_norm": 2.79658579826355,
+        "gradient_norm": 0.1064467504620552,
+        "gradient_rms": 0.0133058438077569
+      },
+      "4.weight": {
+        "parameter_norm": 14.618701934814453,
+        "gradient_norm": 0.3651617765426636,
+        "gradient_rms": 0.013176641426980495
+      },
+      "4.bias": {
+        "parameter_norm": 1.4411100149154663,
+        "gradient_norm": 0.05735386162996292,
+        "gradient_rms": 0.0165566336363554
+      }
+    },
+    "actual_whole_burst_movement_norm": 0.5748896598815918,
+    "actual_movement_vs_initial_negative_gradient_cosine": 0.13953866064548492,
+    "actual_movement_note": "Actual total PPO-burst parameter movement; initial-subset gradient is not the sequence of historical gradients.",
+    "actual_update_covariance_snapshot": "Prefit critic/fixed encoder and previous fitting history, matching the critic used for actor labels.",
+    "prefit_head_covariance_metadata": {
+      "rows": 16384,
+      "unique_episode_clusters": 33,
+      "head_width_with_bias": 257,
+      "bread_inlier_fraction_per_head": [
+        1.0,
+        1.0
+      ],
+      "objective_weight_ess": 16384.0,
+      "gradient_to_cluster_noise_norm": 4.525892855333178,
+      "score_equilibrium_assumption": "Large gradient/noise ratio warns that a stationary-head M-estimator approximation is poor.",
+      "prior_precision": 1.0,
+      "prior_scale": "unit coefficient variance before precision",
+      "newton_correction_sign": "Negative inverse-bread times gradient score; a proposed parameter update, not the positive gradient.",
+      "scope": "Frozen-feature, frozen-target, frozen-sampling-distribution conditional approximation; not total epistemic uncertainty."
+    },
+    "actual_direction_raw_q_improvement": {
+      "mean": 0.0006018439701571117,
+      "conditional_head_se": 0.00012098571654964906,
+      "variance_raw": 1.4637543609032028e-08,
+      "scope": "Unnormalized return-objective projection along observed actor movement; NOT uncertainty in the normalized PPO gradient."
+    },
+    "normalized_initial_score_projection": {
+      "mean": 0.1272649799453686,
+      "conditional_head_se": 0.016559884192726016,
+      "variance_raw": 0.00027422976447649694,
+      "normalization_enabled": true,
+      "advantage_std": 0.004729474012339365,
+      "head_global_scale_direction_derivative": 2.690885086398774e-07,
+      "expected_eps_only_scale_direction_derivative": 2.690885086265869e-07,
+      "normalization_note": "Differentiates both minibatch centering and std(A)+eps, not a frozen normalizer.",
+      "rank_one_global_scale_variance": 7.240862548203337e-14,
+      "scope": "Local normalized Q-score gradient component along the fixed observed actor direction, including head derivatives of centering/std. It is not a distribution over Adam-updated actor parameters.",
+      "baseline_reconstruction_note": "Uses 32 NEW CUDA Beta baseline draws and this deterministic audit subset. Historical 8 baseline actions and actual PPO minibatch normalization were not recorded, so this is NOT the historical actor gradient.",
+      "actor_label_mode": "q"
+    },
+    "projection_warning": "Conditional projections exclude representation uncertainty, integration MC error and nonlinear policy movement. They do not certify improvement. In a GAE actor arm, the Q-score projection is a counterfactual objective, not its actual label source.",
+    "q_vs_gae_initial_gradient_cosine": -0.10417084395885468,
+    "gae_gradient_norm": 0.885794997215271,
+    "gae_reference_note": "A noisy, bootstrapped fresh-return gradient reference, not the true policy gradient."
+  },
+  "beta_mean_concentration_gradients": {
+    "states": 64,
+    "action_draws_per_state": 256,
+    "mean_parameter_gradient": {
+      "n": 384,
+      "mean": 0.0002747727202646827,
+      "std": 0.003181554928712885,
+      "min": -0.015287661594660457,
+      "q05": -0.004500485535344654,
+      "median": 0.000280743262373596,
+      "q95": 0.004689730647249489,
+      "max": 0.017297446684821492
+    },
+    "concentration_parameter_gradient": {
+      "n": 384,
+      "mean": 0.00015201419495539329,
+      "std": 0.00035911342558138506,
+      "min": -0.0011421341356771405,
+      "q05": -0.0003191924914327678,
+      "median": 0.00012555680410651063,
+      "q95": 0.0006592309424937572,
+      "max": 0.0021550641645634427
+    },
+    "mean_head_se": {
+      "n": 384,
+      "mean": 0.004976006935435993,
+      "std": 0.0025985567861351593,
+      "min": 0.0009891797124071064,
+      "q05": 0.0012754242703379671,
+      "median": 0.004403679234178753,
+      "q95": 0.010003744379302423,
+      "max": 0.014348796393809413
+    },
+    "concentration_head_se": {
+      "n": 384,
+      "mean": 0.00040981445037375494,
+      "std": 0.0001937115853762524,
+      "min": 9.782235055138734e-05,
+      "q05": 0.0001881846191544469,
+      "median": 0.0003736712046065682,
+      "q95": 0.0007540651565073796,
+      "max": 0.0017830080278753123
+    },
+    "integration_mc_se": {
+      "n": 768,
+      "mean": 0.0003466718841560851,
+      "std": 0.00029076279747609863,
+      "min": 2.5699849993662368e-05,
+      "q05": 8.018979393856744e-05,
+      "median": 0.0002622075004545489,
+      "q95": 0.000904879970078225,
+      "max": 0.0021539391296702876
+    },
+    "integration_mc_se_to_head_se": {
+      "n": 768,
+      "mean": 0.3401182118103237,
+      "std": 0.3572533944022302,
+      "min": 0.01740411579190474,
+      "q05": 0.04034573173900169,
+      "median": 0.2165986587872133,
+      "q95": 1.0671768066925482,
+      "max": 2.5543275314353373
+    },
+    "concentration_negative_interval_excludes_zero_fraction": 0.0,
+    "negative_projected_variance_count": 0,
+    "semantics": "Raw return-objective logit-of-Beta-mean and log-Beta-concentration score directions at fixed state; not a Gaussian Hessian identity or directly normalized actor-update uncertainty.",
+    "fresh_mc_normalized_objective": {
+      "action_advantage_std": 0.0044267771273056675,
+      "mean_parameter_gradient": {
+        "n": 384,
+        "mean": 0.06207046157015486,
+        "std": 0.7187052002315991,
+        "min": -3.4534440340177786,
+        "q05": -1.0166482837144786,
+        "median": 0.06341919191051511,
+        "q95": 1.059398275178382,
+        "max": 3.9074493955505516
+      },
+      "concentration_parameter_gradient": {
+        "n": 384,
+        "mean": 0.03433962162258198,
+        "std": 0.08112281328511879,
+        "min": -0.2580052084800139,
+        "q05": -0.07210477537171345,
+        "median": 0.028362964040452937,
+        "q95": 0.1489186002253046,
+        "max": 0.48682353648098436
+      },
+      "conditional_head_se": {
+        "n": 768,
+        "mean": 0.6063434238586155,
+        "std": 0.6602610235699353,
+        "min": 0.02209260232303486,
+        "q05": 0.04975597013132714,
+        "median": 0.23673680164548164,
+        "q95": 1.8767018555237691,
+        "max": 3.2377058430265753
+      },
+      "integration_mc_se_including_scale_estimation": {
+        "n": 768,
+        "mean": 0.07826435448378494,
+        "std": 0.06516826184184699,
+        "min": 0.006005627064210957,
+        "q05": 0.017951066845817598,
+        "median": 0.05948681336788142,
+        "q95": 0.20550156608080558,
+        "max": 0.4826297547696718
+      },
+      "integration_mc_se_method": "Approximate eight-block ratio-estimator SEM, 32 draws per block. This is not an exact SE of the pooled 256-draw ratio; denominator nonlinearity and near-zero-scale bias can matter.",
+      "maximum_global_scale_derivative_error": 2.382867210924726e-15,
+      "maximum_rank_one_scale_variance": 7.791291402395159e-11,
+      "scope": "Propagates head uncertainty through the fresh 256-draw expected-Q score objective AND its global action-advantage std. Historical MC8 baseline actions/minibatches are not reconstructed."
+    },
+    "policy_source": "saved behavior actor"
+  },
+  "cloned_one_step_adam_counterfactuals": {
+    "critic": {
+      "available": true,
+      "rows": 1024,
+      "loss": 0.0007303393795154989,
+      "preclip_gradient_norm": 0.1574726402759552,
+      "clip_multiplier": 1.0,
+      "virtual_adam_delta_norm": 0.04724528267979622,
+      "virtual_delta_vs_negative_gradient_cosine": 0.12025135010480881,
+      "momentum_to_current_gradient_component_norm_ratio": 0.13266843557357788,
+      "active_coordinates_momentum_opposes_current_gradient_fraction": 0.1596018671989441,
+      "gradient_energy_in_opposed_coordinates_fraction": 0.0004987351130694151,
+      "per_parameter": {
+        "q01.weight": {
+          "parameter_norm": 9.214797019958496,
+          "gradient_norm": 0.0009146307711489499,
+          "gradient_rms": 1.1919606549781747e-05,
+          "movement_norm": 0.00547143304720521,
+          "movement_vs_negative_gradient_cosine": 0.8061729073524475
+        },
+        "q01.bias": {
+          "parameter_norm": 2.446377754211426,
+          "gradient_norm": 0.00035911830491386354,
+          "gradient_rms": 2.244489405711647e-05,
+          "movement_norm": 0.0012177341850474477,
+          "movement_vs_negative_gradient_cosine": 0.8624661564826965
+        },
+        "q1.weight": {
+          "parameter_norm": 13.176993370056152,
+          "gradient_norm": 0.004058165941387415,
+          "gradient_rms": 9.152278835244942e-06,
+          "movement_norm": 0.026925232261419296,
+          "movement_vs_negative_gradient_cosine": 0.6723886728286743
+        },
+        "q1.bias": {
+          "parameter_norm": 0.49691179394721985,
+          "gradient_norm": 0.00016103619418572634,
+          "gradient_rms": 1.0064762136607897e-05,
+          "movement_norm": 0.0010323019232600927,
+          "movement_vs_negative_gradient_cosine": 0.7404482364654541
+        },
+        "q2.weight": {
+          "parameter_norm": 9.152506828308105,
+          "gradient_norm": 0.02244243398308754,
+          "gradient_rms": 8.76657577464357e-05,
+          "movement_norm": 0.018222298473119736,
+          "movement_vs_negative_gradient_cosine": 0.564497709274292
+        },
+        "q2.bias": {
+          "parameter_norm": 0.5576297640800476,
+          "gradient_norm": 0.0017842450179159641,
+          "gradient_rms": 0.00011151531361974776,
+          "movement_norm": 0.0011985013261437416,
+          "movement_vs_negative_gradient_cosine": 0.6470053195953369
+        },
+        "q3.weight": {
+          "parameter_norm": 0.27222010493278503,
+          "gradient_norm": 0.10953150689601898,
+          "gradient_rms": 0.006845719181001186,
+          "movement_norm": 0.001283750869333744,
+          "movement_vs_negative_gradient_cosine": 0.8377764225006104
+        },
+        "q3.bias": {
+          "parameter_norm": 0.041822679340839386,
+          "gradient_norm": 0.01553734578192234,
+          "gradient_rms": 0.01553734578192234,
+          "movement_norm": 9.538978338241577e-05,
+          "movement_vs_negative_gradient_cosine": 1.0
+        },
+        "q02.weight": {
+          "parameter_norm": 9.257777214050293,
+          "gradient_norm": 0.0009616261231712997,
+          "gradient_rms": 1.253205664397683e-05,
+          "movement_norm": 0.005183400120586157,
+          "movement_vs_negative_gradient_cosine": 0.7965811491012573
+        },
+        "q02.bias": {
+          "parameter_norm": 2.496511459350586,
+          "gradient_norm": 0.00039856965304352343,
+          "gradient_rms": 2.4910603315220214e-05,
+          "movement_norm": 0.0012233195593580604,
+          "movement_vs_negative_gradient_cosine": 0.8803398609161377
+        },
+        "q4.weight": {
+          "parameter_norm": 13.25821590423584,
+          "gradient_norm": 0.00428392831236124,
+          "gradient_rms": 9.661434887675568e-06,
+          "movement_norm": 0.026968494057655334,
+          "movement_vs_negative_gradient_cosine": 0.6376327276229858
+        },
+        "q4.bias": {
+          "parameter_norm": 0.5237611532211304,
+          "gradient_norm": 0.00017208661301992834,
+          "gradient_rms": 1.0755413313745521e-05,
+          "movement_norm": 0.0010797877330332994,
+          "movement_vs_negative_gradient_cosine": 0.7015137076377869
+        },
+        "q5.weight": {
+          "parameter_norm": 9.13491153717041,
+          "gradient_norm": 0.02519373781979084,
+          "gradient_rms": 9.841303835855797e-05,
+          "movement_norm": 0.01947040855884552,
+          "movement_vs_negative_gradient_cosine": 0.5457380414009094
+        },
+        "q5.bias": {
+          "parameter_norm": 0.5632968544960022,
+          "gradient_norm": 0.0020810402929782867,
+          "gradient_rms": 0.00013006501831114292,
+          "movement_norm": 0.001311308122240007,
+          "movement_vs_negative_gradient_cosine": 0.5996565222740173
+        },
+        "q6.weight": {
+          "parameter_norm": 0.25224995613098145,
+          "gradient_norm": 0.10536203533411026,
+          "gradient_rms": 0.006585127208381891,
+          "movement_norm": 0.0013642109697684646,
+          "movement_vs_negative_gradient_cosine": 0.8062308430671692
+        },
+        "q6.bias": {
+          "parameter_norm": 0.03079361841082573,
+          "gradient_norm": 0.0165858156979084,
+          "gradient_rms": 0.0165858156979084,
+          "movement_norm": 0.00010293908417224884,
+          "movement_vs_negative_gradient_cosine": 1.0
+        }
+      },
+      "fixed_encoder_parameter_gradients_present": false,
+      "scope": "Cloned one-step Adam counterfactual at post-burst checkpoint parameters and moments on a specified historical-data subset. NOT a historical optimizer-step reconstruction."
+    },
+    "encoder": {
+      "available": true,
+      "rows": 1024,
+      "loss": 0.04222088307142258,
+      "preclip_gradient_norm": 0.15089501440525055,
+      "clip_multiplier": 1.0,
+      "virtual_adam_delta_norm": 0.030271099880337715,
+      "virtual_delta_vs_negative_gradient_cosine": 0.2724956274032593,
+      "momentum_to_current_gradient_component_norm_ratio": 2.6340396404266357,
+      "active_coordinates_momentum_opposes_current_gradient_fraction": 0.3593571186065674,
+      "gradient_energy_in_opposed_coordinates_fraction": 0.27915167808532715,
+      "per_parameter": {
+        "zs1.weight": {
+          "parameter_norm": 10.095137596130371,
+          "gradient_norm": 0.08469658344984055,
+          "gradient_rms": 0.001283871242776513,
+          "movement_norm": 0.002837908687070012,
+          "movement_vs_negative_gradient_cosine": 0.1871381402015686
+        },
+        "zs1.bias": {
+          "parameter_norm": 3.590632438659668,
+          "gradient_norm": 0.010993259958922863,
+          "gradient_rms": 0.0006870787474326789,
+          "movement_norm": 0.00029030314180999994,
+          "movement_vs_negative_gradient_cosine": 0.36761805415153503
+        },
+        "zs2.weight": {
+          "parameter_norm": 16.602853775024414,
+          "gradient_norm": 0.05109863728284836,
+          "gradient_rms": 0.0001996040518861264,
+          "movement_norm": 0.011242950335144997,
+          "movement_vs_negative_gradient_cosine": 0.21239608526229858
+        },
+        "zs2.bias": {
+          "parameter_norm": 1.207513451576233,
+          "gradient_norm": 0.004605181980878115,
+          "gradient_rms": 0.00028782387380488217,
+          "movement_norm": 0.0005424933042377234,
+          "movement_vs_negative_gradient_cosine": 0.31847020983695984
+        },
+        "zs3.weight": {
+          "parameter_norm": 13.023053169250488,
+          "gradient_norm": 0.0418020561337471,
+          "gradient_rms": 0.0001632892817724496,
+          "movement_norm": 0.012025328353047371,
+          "movement_vs_negative_gradient_cosine": 0.28673720359802246
+        },
+        "zs3.bias": {
+          "parameter_norm": 0.8763719201087952,
+          "gradient_norm": 0.0036198608577251434,
+          "gradient_rms": 0.00022624130360782146,
+          "movement_norm": 0.00048734326264820993,
+          "movement_vs_negative_gradient_cosine": 0.4620445966720581
+        },
+        "zsa1.weight": {
+          "parameter_norm": 15.448710441589355,
+          "gradient_norm": 0.07528448104858398,
+          "gradient_rms": 0.0002906931913457811,
+          "movement_norm": 0.013423839583992958,
+          "movement_vs_negative_gradient_cosine": 0.36319753527641296
+        },
+        "zsa1.bias": {
+          "parameter_norm": 0.7580710649490356,
+          "gradient_norm": 0.003970025572925806,
+          "gradient_rms": 0.0002481265983078629,
+          "movement_norm": 0.000669731991365552,
+          "movement_vs_negative_gradient_cosine": 0.44783884286880493
+        },
+        "zsa2.weight": {
+          "parameter_norm": 13.446234703063965,
+          "gradient_norm": 0.06566181778907776,
+          "gradient_rms": 0.000256491475738585,
+          "movement_norm": 0.014242908917367458,
+          "movement_vs_negative_gradient_cosine": 0.3577675521373749
+        },
+        "zsa2.bias": {
+          "parameter_norm": 0.8162788152694702,
+          "gradient_norm": 0.004134383983910084,
+          "gradient_rms": 0.00025839899899438024,
+          "movement_norm": 0.0008009035955183208,
+          "movement_vs_negative_gradient_cosine": 0.615314245223999
+        },
+        "zsa3.weight": {
+          "parameter_norm": 11.851988792419434,
+          "gradient_norm": 0.03257523477077484,
+          "gradient_rms": 0.00012724701082333922,
+          "movement_norm": 0.01586490496993065,
+          "movement_vs_negative_gradient_cosine": 0.43377435207366943
+        },
+        "zsa3.bias": {
+          "parameter_norm": 0.805722713470459,
+          "gradient_norm": 0.00298667186871171,
+          "gradient_rms": 0.00018666699179448187,
+          "movement_norm": 0.0009011541260406375,
+          "movement_vs_negative_gradient_cosine": 0.6414070129394531
+        }
+      },
+      "fixed_encoder_parameter_gradients_present": false,
+      "scope": "Cloned one-step Adam counterfactual at post-burst checkpoint parameters and moments on a specified historical-data subset. NOT a historical optimizer-step reconstruction."
+    }
+  },
+  "representation_swap": {
+    "available": true,
+    "q_jump_same_current_critic": {
+      "n": 1024,
+      "mean": 0.0005105889867991209,
+      "std": 0.0075761475098424375,
+      "min": -0.03935617208480835,
+      "q05": -0.01195918619632721,
+      "median": 0.0009548366069793701,
+      "q95": 0.010690420866012572,
+      "max": 0.03442484140396118
+    },
+    "action_contrast_jump_same_current_critic": {
+      "n": 1024,
+      "mean": -0.00127285739290528,
+      "std": 0.0038991882100876695,
+      "min": -0.020603835582733154,
+      "q05": -0.00749656856060028,
+      "median": -0.0008069872856140137,
+      "q95": 0.0035501539707183775,
+      "max": 0.021751224994659424
+    },
+    "contrast_correlation": 0.9885945916175842,
+    "actor_refresh_kl": 0.0,
+    "actor_refresh_note": "State-only actor has no encoder input, so an encoder swap alone cannot change this policy.",
+    "scope": "Counterfactual swap of old/current fixed encoders while holding the current critic fixed; not the exact historical instantaneous jump at refresh."
+  },
+  "sampling_and_target_control": {
+    "final_active_priorities": {
+      "active_rows": 16384,
+      "ess": 16384.0,
+      "ess_fraction": 1.0,
+      "floor_fraction": 1.0,
+      "top_one_percent_probability_mass": 0.010009765625
+    },
+    "historical_target_range_clip_fraction": 0.0,
+    "historical_target_range_absolute_change": {
+      "n": 65536,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "q05": 0.0,
+      "median": 0.0,
+      "q95": 0.0,
+      "max": 0.0
+    },
+    "historical_draws": {
+      "draws": 65536,
+      "unique_transition_indices": 16072,
+      "unique_fraction": 0.2452392578125
+    },
+    "target_versions_in_history": [
+      61,
+      62
+    ],
+    "historical_counter_units": {
+      "global_step": 1015424,
+      "iteration": 61,
+      "critic_updates": 15616,
+      "sampled_examples": 3997696,
+      "target_version": 62,
+      "next_target_update": 4032000,
+      "buffer_size": 16384,
+      "buffer_ptr": 0
+    },
+    "loss_units_note": "Author min_priority=1 is in normalized Q/target units here; a priority floor fraction near one means LAP is effectively uniform and Huber mostly quadratic."
+  },
+  "huber_linear_fraction_per_head": [
+    0.0,
+    0.0
+  ],
+  "uniform_current_rollout_regenerated_td_evaluation": {
+    "mse_per_head": [
+      0.00017471835599280894,
+      0.00016893594875000417
+    ],
+    "bias_per_head": [
+      0.0012453397503122687,
+      0.0020866836421191692
+    ],
+    "mean_q_mse": 0.00016554159810766578,
+    "twin_disagreement": {
+      "n": 4096,
+      "mean": 0.0038262568996287882,
+      "std": 0.003240673921284461,
+      "min": 2.980232238769531e-07,
+      "q05": 0.00027279555797576904,
+      "median": 0.003027200698852539,
+      "q95": 0.010067909955978394,
+      "max": 0.02941030263900757
+    },
+    "rows": 4096,
+    "target_mc_groups": 32,
+    "next_policy_draws_per_group": 1,
+    "regenerated_target_mc_se": {
+      "n": 4096,
+      "mean": 0.0006430812476256875,
+      "std": 0.0003632689881281622,
+      "min": 0.0001063408562913537,
+      "q05": 0.00024376561123062856,
+      "median": 0.0005480122345034033,
+      "q95": 0.0013775451807305217,
+      "max": 0.00340297631919384
+    },
+    "regenerated_target_clip_fraction": 0.0,
+    "target_label": "Regenerated checkpoint expected-SARSA target with 32 MC groups, each using configured next_policy_samples draws before target clipping; not the exact historical fitting label or a ground-truth return."
+  },
+  "sampling_probability_at_draw": {
+    "n": 16384,
+    "mean": 6.103515625e-05,
+    "std": 0.0,
+    "min": 6.103515625e-05,
+    "q05": 6.103515625e-05,
+    "median": 6.103515625e-05,
+    "q95": 6.103515625e-05,
+    "max": 6.103515625e-05
+  },
+  "counterfactual_calibration": {
+    "available": false,
+    "reason": "Provide own-policy --counterfactuals NPZ to assess return calibration. Neural derivative uncertainty alone does not establish calibration."
+  },
+  "floating_point_resolution": {
+    "states": 64,
+    "q_fp32_vs_fp64_absolute_error": {
+      "n": 64,
+      "mean": 2.7471326236386262e-08,
+      "std": 1.6883692882744067e-08,
+      "min": 1.6998180640825922e-10,
+      "q05": 2.2573730329433775e-09,
+      "median": 2.424605050066475e-08,
+      "q95": 5.994077543203242e-08,
+      "max": 6.914555150672186e-08
+    },
+    "action_contrast_fp32_vs_fp64_absolute_error": {
+      "n": 64,
+      "mean": 3.9176018835213045e-08,
+      "std": 3.0271455671579836e-08,
+      "min": 1.6762444765561213e-09,
+      "q05": 2.6989868784355055e-09,
+      "median": 3.321326946803538e-08,
+      "q95": 8.559698254639869e-08,
+      "max": 1.5321312951677157e-07
+    },
+    "action_gradient_fp32_vs_fp64_absolute_error": {
+      "n": 384,
+      "mean": 3.1517854530354366e-09,
+      "std": 3.5297615403652063e-09,
+      "min": 4.250538289396477e-12,
+      "q05": 2.6788462352241377e-10,
+      "median": 2.2063945679176578e-09,
+      "q95": 8.43416158831725e-09,
+      "max": 3.4850569236022366e-08
+    },
+    "q_ulp": {
+      "n": 64,
+      "mean": 6.239861249923706e-08,
+      "std": 1.2598698268149684e-08,
+      "min": 5.960464477539063e-08,
+      "q05": 5.960464477539063e-08,
+      "median": 5.960464477539063e-08,
+      "q95": 5.960464477539063e-08,
+      "max": 1.1920928955078125e-07
+    },
+    "q_ulp_to_zero_action_contrast_rms": {
+      "n": 64,
+      "mean": 1.6679039340772306e-06,
+      "std": 3.367609881703023e-07,
+      "min": 1.59322166837228e-06,
+      "q05": 1.59322166837228e-06,
+      "median": 1.59322166837228e-06,
+      "q95": 1.59322166837228e-06,
+      "max": 3.18644333674456e-06
+    },
+    "fp64_curvature_fd_absolute_error_by_physical_step": {
+      "0.01": {
+        "n": 384,
+        "mean": 0.001939503262386016,
+        "std": 0.0035959013617838814,
+        "min": 5.692313258124151e-10,
+        "q05": 1.8802579968110918e-08,
+        "median": 0.00024452476947723137,
+        "q95": 0.008314593757274516,
+        "max": 0.03074168666068225
+      },
+      "0.001": {
+        "n": 384,
+        "mean": 0.0019913305286415953,
+        "std": 0.010327154235600733,
+        "min": 7.716253851153265e-13,
+        "q05": 9.094115755586829e-11,
+        "median": 2.2963521297166e-09,
+        "q95": 0.00839444826309496,
+        "max": 0.1406412798509812
+      },
+      "0.0001": {
+        "n": 384,
+        "mean": 0.004668955149235408,
+        "std": 0.04197334822935872,
+        "min": 2.2416815819781884e-11,
+        "q05": 1.8898894024168764e-09,
+        "median": 1.9290897083305142e-08,
+        "q95": 7.445550063180354e-08,
+        "max": 0.4331803105369121
+      }
+    },
+    "scope": "Diagnostic CUDA double copy of identical checkpoint weights. Numerical agreement does not establish correct Q values; finite scales can cross activation/norm kinks.",
+    "historical_point_q_ulp_to_actor_advantage_rms": {
+      "n": 16384,
+      "mean": 1.3114206828368502e-05,
+      "std": 1.4796274008001284e-06,
+      "min": 1.2942784451297484e-05,
+      "q05": 1.2942784451297484e-05,
+      "median": 1.2942784451297484e-05,
+      "q95": 1.2942784451297484e-05,
+      "max": 2.588556890259497e-05
+    }
+  },
+  "nonfinite_reporting_note": "Nonfinite/undefined scalar diagnostics are exported as null; raw arrays preserve values for inspection."
+}

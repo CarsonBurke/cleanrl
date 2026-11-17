@@ -1,0 +1,107 @@
+{
+  "reference_run": "runs/HalfCheetah-v4__q_sale_v21_fresh_fisher_kl003_pooled__1__1794686539",
+  "source": "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_pooled_fast_v22.py",
+  "source_sha256": "f255ad72cdc113eeec91fcb097e3bc2a2e8a5e887f69bbb3b6968c71ddb211dd",
+  "tests_sha256": "5b9133661a047721f36f6e8cb2bcc378a23c856e299a2a73fbbbc1009315306d",
+  "parents": {
+    "v21": "612ca81fefb40b21ae000b34ecc89c5244179b1c5b4b712ef27421fde4df2894",
+    "fast_v19": "7519243452c7e6303d242af7b636ccc50508aff639b8a82b48a2c6960e55ac19"
+  },
+  "normalization": {
+    "observations": "pooled across environments, exactly v21",
+    "reward_statistics": "per-env; diagnostic GAE only",
+    "critic_rewards": "raw"
+  },
+  "preserved": {
+    "critic_updates_per_rollout": 1024,
+    "critic_batch_size": 256,
+    "target_update_samples": 64000,
+    "actor_gradient_passes": 10,
+    "actor_cg_iterations": 80,
+    "joint_kl_limit": 0.03,
+    "precision": "highest FP32, TF32 disabled"
+  },
+  "review": "Independent AST comparisons confirm v21 learning code and v19 CriticTrainer; no blocking findings.",
+  "supervisor_exec_session": 63125,
+  "jobs": [
+    {
+      "id": 20406,
+      "name": "q_sale_v22_pooled_fast_contracts",
+      "state": "queued",
+      "eligibility": "protected_drain",
+      "maxParallelRuns": 2,
+      "priority": 5,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_fisher_pooled_fast_v22.py"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 1200000,
+      "readySequence": 18646,
+      "attemptCount": 0,
+      "createdAt": 1794689117221,
+      "updatedAt": 1794689117221,
+      "attempts": []
+    },
+    {
+      "id": 20407,
+      "name": "q_sale_v22_fresh_fisher_kl003_pooled_fast",
+      "state": "queued",
+      "eligibility": "waiting_for_dependencies: jobs [20406]",
+      "maxParallelRuns": 2,
+      "priority": 5,
+      "cwd": "/home/marvin/Documents/repositories/cleanrl",
+      "context": {
+        "repository": "/home/marvin/Documents/repositories/cleanrl",
+        "worktree": "/home/marvin/Documents/repositories/cleanrl",
+        "subdirectory": ""
+      },
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_pooled_fast_v22.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v22_fresh_fisher_kl003_pooled_fast",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--checkpoint-interval",
+        "1000000",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "maxAttempts": 1,
+      "retryDelayMs": 0,
+      "timeLimitMs": 2400000,
+      "attemptCount": 0,
+      "createdAt": 1794689124734,
+      "updatedAt": 1794689124734,
+      "dependencies": [
+        {
+          "parent": 20406,
+          "condition": "succeeded",
+          "parentState": "queued"
+        }
+      ],
+      "attempts": []
+    }
+  ]
+}

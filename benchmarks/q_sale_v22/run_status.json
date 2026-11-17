@@ -1,0 +1,3076 @@
+{
+  "updated_at_utc": "2026-11-14T21:19:47.127564+00:00",
+  "source": "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_pooled_fast_v22.py",
+  "expected_source_sha256": "f255ad72cdc113eeec91fcb097e3bc2a2e8a5e887f69bbb3b6968c71ddb211dd",
+  "actual_source_sha256": "f255ad72cdc113eeec91fcb097e3bc2a2e8a5e887f69bbb3b6968c71ddb211dd",
+  "source_matches_expected": true,
+  "reference": {
+    "path": "runs/HalfCheetah-v4__q_sale_v21_fresh_fisher_kl003_pooled__1__1794686539",
+    "max_return_step": 7995008,
+    "last20_return": {
+      "mean": 14366.694189453125,
+      "n": 20,
+      "episode_ci95": 66.84443225580593
+    },
+    "matched": {
+      "500000": {
+        "window_complete": true,
+        "return_window": [
+          5721.3103426187345,
+          103.44954110105338,
+          101
+        ]
+      },
+      "1000000": {
+        "window_complete": true,
+        "return_window": [
+          8178.379118966584,
+          46.381080010907155,
+          101
+        ]
+      },
+      "2000000": {
+        "window_complete": true,
+        "return_window": [
+          10727.286647683322,
+          209.40723723536482,
+          101
+        ]
+      },
+      "3000000": {
+        "window_complete": true,
+        "return_window": [
+          12143.16055751083,
+          172.8144754305333,
+          101
+        ]
+      },
+      "4000000": {
+        "window_complete": true,
+        "return_window": [
+          12999.909046739635,
+          289.2379829233227,
+          101
+        ]
+      },
+      "6000000": {
+        "window_complete": true,
+        "return_window": [
+          13872.412718517946,
+          101.00617757237545,
+          101
+        ]
+      },
+      "8000000": {
+        "window_complete": false,
+        "return_window": null
+      }
+    },
+    "checkpoints": []
+  },
+  "seed": 1,
+  "requested_training_steps": 8000000,
+  "matched_window_radius_steps": 50000,
+  "matched_window_total_span_steps": 100000,
+  "root_provided_autocull_session": 63125,
+  "root_session_accessible_from_worker": false,
+  "worker_autocull_session": 14501,
+  "jobs": [
+    {
+      "id": 20406,
+      "name": "q_sale_v22_pooled_fast_contracts",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 2,
+      "priority": 5,
+      "timeLimitMs": 1200000,
+      "args": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_q_sale_pathwise_fisher_pooled_fast_v22.py"
+      ],
+      "dependencies": null,
+      "createdAt": 1794689117221,
+      "finishedAt": 1794690497642,
+      "attempts": [
+        {
+          "id": 16313,
+          "state": "succeeded",
+          "createdAt": 1794690470171,
+          "finishedAt": 1794690497642,
+          "exitCode": 0,
+          "termSignal": null
+        }
+      ],
+      "runs": [],
+      "terminal_logs": {
+        "stdout_tail": ".................                                                        [100%]\n=============================== warnings summary ===============================\ntests/test_q_sale_pathwise_fisher_pooled_fast_v22.py: 14 warnings\n  /home/marvin/Documents/repositories/cleanrl/.venv/lib/python3.10/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n17 passed, 14 warnings in 20.60s\n",
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": 20407,
+      "name": "q_sale_v22_fresh_fisher_kl003_pooled_fast",
+      "state": "succeeded",
+      "stateReason": null,
+      "eligibility": null,
+      "maxParallelRuns": 2,
+      "priority": 5,
+      "timeLimitMs": 2400000,
+      "args": [
+        ".venv/bin/python",
+        "-u",
+        "cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_pooled_fast_v22.py",
+        "--env-id",
+        "HalfCheetah-v4",
+        "--num-envs",
+        "16",
+        "--exp-name",
+        "q_sale_v22_fresh_fisher_kl003_pooled_fast",
+        "--total-timesteps",
+        "8000000",
+        "--seed",
+        "1",
+        "--env-threads",
+        "2",
+        "--checkpoint-interval",
+        "1000000",
+        "--compile",
+        "--compile-mode",
+        "reduce-overhead"
+      ],
+      "dependencies": [
+        {
+          "parent": 20406,
+          "condition": "succeeded",
+          "parentState": "succeeded",
+          "resolution": "satisfied",
+          "parentOutcome": "succeeded",
+          "resolvedAt": 1794690497642
+        }
+      ],
+      "createdAt": 1794689124734,
+      "finishedAt": 1794691186917,
+      "attempts": [
+        {
+          "id": 16315,
+          "state": "succeeded",
+          "createdAt": 1794690497648,
+          "finishedAt": 1794691186917,
+          "exitCode": 0,
+          "termSignal": null
+        }
+      ],
+      "runs": [
+        {
+          "path": "runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501",
+          "max_return_step": 7995008,
+          "last20_return": {
+            "mean": 14623.65869140625,
+            "n": 20,
+            "episode_ci95": 125.647469990268
+          },
+          "matched": {
+            "500000": {
+              "window_complete": true,
+              "return_window": [
+                6340.599826926052,
+                143.33875255986237,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  1.8493948777516682,
+                  0.13871133317597337,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.49999985098838806,
+                  1.5082056042684194e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9992610712846121,
+                  0.0006109873162019517,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.060735988120237984,
+                  0.021345267706357317,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.017596273062129814,
+                  0.0031338024114025637,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.18957414974768957,
+                  0.0121424499248619,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.017197713100661833,
+                  0.0030293378809390335,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.029977832299967606,
+                  1.8329996639177965e-05,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.0009519947925582528,
+                  0.00023860483831505695,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  3.3404668172200522,
+                  0.32054174816044656,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  1727751.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  8864.067057291666,
+                  85.41767070265128,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  6340.599826926052,
+                  143.33875255986237,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  10639.70751953125,
+                  1719.4081691456167,
+                  6
+                ],
+                "critic/absolute_td": [
+                  2.0662238200505576,
+                  0.10862680041251598,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  3.275891261485716e-05,
+                  5.29286488553333e-07,
+                  6
+                ],
+                "critic/critic_loss": [
+                  3.883761246999105,
+                  0.22542495337316015,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  70.14466349283855,
+                  5.559997384621021,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  70.14466349283855,
+                  5.559997384621021,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.015176745597273111,
+                  0.0014160666225486141,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.2718403910597165,
+                  0.017310839871508835,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.2718403910597165,
+                  0.017310839871508835,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  5.543223657393052e-05,
+                  9.939630365851146e-07,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.616822878519694,
+                  0.014742405554202196,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.2667134602864583,
+                  0.01643779929342782,
+                  6
+                ],
+                "critic/q_mean": [
+                  265.3460998535156,
+                  21.31661711797406,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  0.0005950927734375,
+                  0.0008580169079387715,
+                  6
+                ],
+                "critic/target_mean": [
+                  265.0974934895833,
+                  21.309776322696727,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  249.9780069986979,
+                  9.351335374741582,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  241.8101018269857,
+                  8.466561608780234,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  236.3259251912435,
+                  8.630330501685176,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  3.3404668172200522,
+                  0.32054174816044656,
+                  6
+                ],
+                "losses/entropy": [
+                  -2.3166561921437583,
+                  0.26340615516151833,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.8671659529209137,
+                  0.04873867061762771,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.02966904764374097,
+                  0.0005254563087667165,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -272.6273473103841,
+                  21.56555331540902,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.029977832299967606,
+                  1.8329996639177965e-05,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.010379885944227377,
+                  0.0012181625420527118,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  4.889443516731262e-09,
+                  3.4469973253007955e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  15.589306195576986,
+                  0.9591972664393031,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.3128865559895833,
+                  0.01271648958736167,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.20708193878332773,
+                  0.008141308655661997,
+                  6
+                ],
+                "policy/std_min": [
+                  0.04295530542731285,
+                  0.0022406729682864085,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.07278194775183995,
+                  0.0038195449024802835,
+                  6
+                ],
+                "q/advantage_rms": [
+                  1.217650572458903,
+                  0.02265171963079403,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.3288427193959554,
+                  0.007833293781410322,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.47023197015126544,
+                  0.019061535916299346,
+                  6
+                ],
+                "q/value_rms": [
+                  260.93827565511066,
+                  21.270211700198917,
+                  6
+                ],
+                "replay/priority_ess": [
+                  15348.50732421875,
+                  70.11490036144086,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.9367985427379608,
+                  0.004279473899013724,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.0023008872910092273,
+                  0.0001807006151216847,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.92937167485555,
+                  0.2567795795187742,
+                  6
+                ],
+                "sale/latent_variance": [
+                  0.8219413260618845,
+                  0.01146412343021237,
+                  6
+                ],
+                "targets/maximum": [
+                  308.1273701985677,
+                  25.911372026715064,
+                  6
+                ],
+                "targets/minimum": [
+                  -26.551152229309082,
+                  2.0952827944765193,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.016300975965956848,
+                  0.004491509260136886,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.8105414013067881,
+                  0.1759097019625096,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.004290293397692342,
+                  0.0013468863249252547,
+                  6
+                ],
+                "timing/env_s": [
+                  0.46905964116255444,
+                  0.02522562948676429,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.02051149619122346,
+                  0.0004656359230737537,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04217128579815229,
+                  0.002956090174865042,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.03388425117979447,
+                  0.01263368483985882,
+                  6
+                ],
+                "timing/update_s": [
+                  0.17786985635757446,
+                  0.04667422969679825,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  7733248.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  30208.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  120.16666666666667,
+                  6.206666666666667,
+                  6
+                ]
+              }
+            },
+            "1000000": {
+              "window_complete": true,
+              "return_window": [
+                9235.431137840347,
+                42.14120918822549,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  3.3155075311660767,
+                  0.5611300542141029,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.49999991059303284,
+                  2.612288734853022e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9995197852452596,
+                  0.00017200589645951367,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.06055120130379995,
+                  0.012169087782705746,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.006096565901922683,
+                  0.0028081279081445154,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.18213963011900583,
+                  0.009796456733070835,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.005966041159505646,
+                  0.002739119071307364,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.029985593631863594,
+                  5.1605412777320615e-06,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.0012050980100563418,
+                  0.0001425059269422012,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  6.032459616661072,
+                  1.246933942626413,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  1759030.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  9549.9619140625,
+                  31.5061502233026,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  9235.431137840347,
+                  42.14120918822549,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  8869.990885416666,
+                  707.561270162969,
+                  6
+                ],
+                "critic/absolute_td": [
+                  3.9172467788060508,
+                  0.21264892252210327,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  3.520228468308536e-05,
+                  1.1078559829080712e-06,
+                  6
+                ],
+                "critic/critic_loss": [
+                  7.681305329004924,
+                  0.42737287030763743,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  139.18138885498047,
+                  5.938861004627157,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  139.18138885498047,
+                  5.938861004627157,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.010837601187328497,
+                  0.0006367003442161711,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.23078552881876627,
+                  0.015788555964004643,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.23078552881876627,
+                  0.015788555964004643,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  5.44765789527446e-05,
+                  2.6268072608760735e-06,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.7684189478556315,
+                  0.0036550043059602115,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.10279083251953125,
+                  0.0035581011764495595,
+                  6
+                ],
+                "critic/q_mean": [
+                  665.1966959635416,
+                  14.666005210418854,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  1.5894571940104168e-05,
+                  9.34185359584121e-06,
+                  6
+                ],
+                "critic/target_mean": [
+                  664.4368794759115,
+                  14.640083057623427,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  350.98590596516925,
+                  1.4710167525846416,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  334.4319712320964,
+                  1.3837462511089882,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  326.1833953857422,
+                  1.3498580731224967,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  6.032459616661072,
+                  1.246933942626413,
+                  6
+                ],
+                "losses/entropy": [
+                  -6.057614326477051,
+                  0.1048727314571173,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.9401474197705587,
+                  0.009006623769253897,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.03037196770310402,
+                  0.0007629822194561662,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -673.7805786132812,
+                  14.705880522466954,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.029985593631863594,
+                  5.1605412777320615e-06,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.012875297106802464,
+                  0.002024900116586063,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  8.476490620523691e-09,
+                  1.9882717612057127e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  35.676535288492836,
+                  0.8884589422719005,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.260955810546875,
+                  0.018256111899927405,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.11607250198721886,
+                  0.001950124263144497,
+                  6
+                ],
+                "policy/std_min": [
+                  0.022113330351809662,
+                  0.0005233725102506425,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.02322265536834796,
+                  0.0013136780144633376,
+                  6
+                ],
+                "q/advantage_rms": [
+                  1.8819973667462666,
+                  0.11217985597496098,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.4315501848856608,
+                  0.006945663350743552,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.5458196103572845,
+                  0.011472352611924185,
+                  6
+                ],
+                "q/value_rms": [
+                  665.5593566894531,
+                  15.01357816945724,
+                  6
+                ],
+                "replay/priority_ess": [
+                  14793.442708333334,
+                  59.38072348229249,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.9029200871785482,
+                  0.003624311735979766,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.001289855126136293,
+                  0.0003869511231587804,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.404023806254069,
+                  0.14632175700106548,
+                  6
+                ],
+                "sale/latent_variance": [
+                  1.063429594039917,
+                  0.008211348682989936,
+                  6
+                ],
+                "targets/maximum": [
+                  733.2181091308594,
+                  13.99032377056201,
+                  6
+                ],
+                "targets/minimum": [
+                  -38.458038330078125,
+                  0.0,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.017078192283709843,
+                  0.005019642458417332,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.9754164516925812,
+                  0.06859798877329924,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.003652826708275825,
+                  0.001104302260439053,
+                  6
+                ],
+                "timing/env_s": [
+                  0.5235938628514608,
+                  0.03062526963965114,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.024435908533632755,
+                  0.0036958009028104644,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04908390405277411,
+                  0.005861664330261322,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.0545926991229256,
+                  0.024012093991715056,
+                  6
+                ],
+                "timing/update_s": [
+                  0.16107801844676337,
+                  0.047978156501982415,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  15859712.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  61952.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  247.16666666666666,
+                  6.206666666666667,
+                  6
+                ]
+              }
+            },
+            "2000000": {
+              "window_complete": true,
+              "return_window": [
+                10620.125860535272,
+                31.952285853018754,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  2.82923952738444,
+                  0.17808086641264814,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.4999998559554418,
+                  1.7951237297350227e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9995143314202627,
+                  0.00023002868550375092,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.08204408300419648,
+                  0.015527630070935012,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.00757167589229842,
+                  0.0009629979735417616,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.12239284565051396,
+                  0.013022880024185897,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.007472351426258683,
+                  0.0009410028013997902,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.02998543033997218,
+                  6.901387080446928e-06,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.001565919800971945,
+                  0.0006498135739787681,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  3.478132685025533,
+                  0.41778792673788384,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  1820579.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  9761.384440104166,
+                  13.34457791143906,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  10620.125860535272,
+                  31.952285853018754,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  9816.662027994791,
+                  1671.2122958486057,
+                  6
+                ],
+                "critic/absolute_td": [
+                  3.7194464604059854,
+                  0.23177509815761801,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  3.062466233435165e-05,
+                  1.3344191274318647e-06,
+                  6
+                ],
+                "critic/critic_loss": [
+                  7.2749050458272295,
+                  0.46591243751875744,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  179.76280212402344,
+                  4.535555073209354,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  179.76280212402344,
+                  4.535555073209354,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.00710290662633876,
+                  0.0005015467938788656,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.1699062411983808,
+                  0.00849027291270145,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.1699062411983808,
+                  0.00849027291270145,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  5.5320884712273255e-05,
+                  2.9588881151305527e-06,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.7513961791992188,
+                  0.006009564442183688,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.11159006754557292,
+                  0.004488910849676544,
+                  6
+                ],
+                "critic/q_mean": [
+                  981.0625508626302,
+                  4.326663693732301,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  7.62939453125e-06,
+                  6.10478705832803e-06,
+                  6
+                ],
+                "critic/target_mean": [
+                  980.3076578776041,
+                  4.393342609173694,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  349.2499643961589,
+                  0.4598647149868311,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  336.76438903808594,
+                  0.3789970679726392,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  329.6411387125651,
+                  0.4323425688644643,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  3.478132685025533,
+                  0.41778792673788384,
+                  6
+                ],
+                "losses/entropy": [
+                  -8.014698028564453,
+                  0.014084633012877637,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.9637399017810822,
+                  0.008293941774627361,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.030626750861605007,
+                  0.0005627877150606327,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -986.491943359375,
+                  3.6222033057931142,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.02998543033997218,
+                  6.901387080446928e-06,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.010750139597803354,
+                  0.0016400424504260575,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  8.94518355683734e-09,
+                  1.5178978737489822e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  56.63678105672201,
+                  0.40027397788967484,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.2566630045572917,
+                  0.015061826174012315,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.08660925428072612,
+                  0.00023281644832094935,
+                  6
+                ],
+                "policy/std_min": [
+                  0.016146737150847912,
+                  7.827948803963022e-05,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.005197805197288592,
+                  0.0004604280629444455,
+                  6
+                ],
+                "q/advantage_rms": [
+                  1.707993745803833,
+                  0.0878708924681621,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.37898967663447064,
+                  0.006135912069705542,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.35518429676691693,
+                  0.01680743010987494,
+                  6
+                ],
+                "q/value_rms": [
+                  986.8445638020834,
+                  3.824025580994902,
+                  6
+                ],
+                "replay/priority_ess": [
+                  14820.402994791666,
+                  97.47294180018284,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.9045656124750773,
+                  0.005949276232921316,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.000995873037027195,
+                  0.00019638170276917914,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.61958106358846,
+                  0.18151869575805685,
+                  6
+                ],
+                "sale/latent_variance": [
+                  1.133303940296173,
+                  0.003541313954680381,
+                  6
+                ],
+                "targets/maximum": [
+                  1045.3924153645833,
+                  4.1197310611072755,
+                  6
+                ],
+                "targets/minimum": [
+                  -44.061763763427734,
+                  0.0,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.012908549358447393,
+                  0.004323978183147889,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.8658957183361053,
+                  0.17504483224452,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.002481573300125698,
+                  0.0008291786064182087,
+                  6
+                ],
+                "timing/env_s": [
+                  0.4841978996992111,
+                  0.026811753135011638,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.021091431379318237,
+                  0.0017103426919888424,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04363345851500829,
+                  0.0026884153028479056,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.04794698146482309,
+                  0.012067229767231322,
+                  6
+                ],
+                "timing/update_s": [
+                  0.12989596029122671,
+                  0.038632488419759664,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  31850496.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  124416.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  497.0,
+                  5.987898908075631,
+                  6
+                ]
+              }
+            },
+            "3000000": {
+              "window_complete": true,
+              "return_window": [
+                11294.668678208152,
+                347.98591954279067,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  3.566884199778239,
+                  0.632644060763614,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.49999993046124774,
+                  1.9470850626627604e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9977565209070841,
+                  0.0024868198592981126,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.06560375603536765,
+                  0.01687756743575683,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.005328419928749402,
+                  0.0019220252830865429,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.2070910632610321,
+                  0.04745429417615524,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.00528513085252295,
+                  0.001904296622902344,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.029932695751388867,
+                  7.460445514684371e-05,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.0022296177921816707,
+                  0.001041588387257664,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  7.59873886903127,
+                  1.762986641276289,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  1882128.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  10342.009765625,
+                  11.036811480313395,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  11294.668678208152,
+                  347.98591954279067,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  12290.2080078125,
+                  1152.5381708193406,
+                  6
+                ],
+                "critic/absolute_td": [
+                  5.652372439702352,
+                  0.558392462255215,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  3.4210324277713276e-05,
+                  1.7873071056436028e-06,
+                  6
+                ],
+                "critic/critic_loss": [
+                  11.183010419209799,
+                  1.119616359659745,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  172.73483022054037,
+                  10.452718989088634,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  172.73483022054037,
+                  10.452718989088634,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.0051790216627220316,
+                  0.00015915858129392888,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.13540449738502502,
+                  0.004415333718060234,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.13540449738502502,
+                  0.004415333718060234,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  5.237627738097217e-05,
+                  4.709520761990827e-07,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.816258430480957,
+                  0.0077839381033354875,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.0685284932454427,
+                  0.005431666372754765,
+                  6
+                ],
+                "critic/q_mean": [
+                  1088.3910624186199,
+                  37.73876042905345,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  2.1616617838541668e-05,
+                  3.805915727832978e-05,
+                  6
+                ],
+                "critic/target_mean": [
+                  1087.2068888346355,
+                  37.84074066759053,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  347.3694356282552,
+                  0.14244598765813482,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  331.02854919433594,
+                  0.11524601602829156,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  319.04429626464844,
+                  0.1681382481065042,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  7.59873886903127,
+                  1.762986641276289,
+                  6
+                ],
+                "losses/entropy": [
+                  -8.879985809326172,
+                  0.14137708836310695,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.9670942723751068,
+                  0.012153594199885194,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.030347561463713646,
+                  0.0008263374754673566,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -1091.0445861816406,
+                  42.36732360583115,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.029932695751388867,
+                  7.460445514684371e-05,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.011680652076999346,
+                  0.0008586706571531513,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  9.125869837589562e-09,
+                  1.1901283521075727e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  65.45953369140625,
+                  1.796906292256371,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.23917643229166666,
+                  0.02651103002392016,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.07741614679495494,
+                  0.002538824415000158,
+                  6
+                ],
+                "policy/std_min": [
+                  0.013884312318017086,
+                  0.00013454881435408765,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.007986346337323388,
+                  0.003082438249955205,
+                  6
+                ],
+                "q/advantage_rms": [
+                  2.842210054397583,
+                  0.2566630633588737,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.6107277770837148,
+                  0.03327582132861441,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.6134567509094874,
+                  0.06273534855577138,
+                  6
+                ],
+                "q/value_rms": [
+                  1104.014139811198,
+                  25.23684378048902,
+                  6
+                ],
+                "replay/priority_ess": [
+                  14443.101888020834,
+                  176.1038075534142,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.8815369804700216,
+                  0.010748523410242567,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.0005173551956734931,
+                  0.00011687861517312143,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.290941556294759,
+                  0.1164182023882543,
+                  6
+                ],
+                "sale/latent_variance": [
+                  1.0954537590344746,
+                  0.008828338513396324,
+                  6
+                ],
+                "targets/maximum": [
+                  1193.8997192382812,
+                  3.6106766886049098,
+                  6
+                ],
+                "targets/minimum": [
+                  -52.4876708984375,
+                  0.0,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.010117301096518835,
+                  0.000783049317647446,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.5178831020991007,
+                  0.006162838375532632,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.0026400213052208223,
+                  0.0009166510690978077,
+                  6
+                ],
+                "timing/env_s": [
+                  0.5113137364387512,
+                  0.03753427570393118,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.022051376290619373,
+                  0.0012127145482502349,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.043780988082289696,
+                  0.003062715550864849,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.03241613910843929,
+                  0.021481117014275405,
+                  6
+                ],
+                "timing/update_s": [
+                  0.10438123966256778,
+                  0.010725023784866823,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  47841280.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  186880.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  747.0,
+                  5.987898908075631,
+                  6
+                ]
+              }
+            },
+            "4000000": {
+              "window_complete": true,
+              "return_window": [
+                12947.100392558787,
+                115.10421312946565,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  4.316657821337382,
+                  1.2894217956498275,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.49999994536240894,
+                  1.7951237297350227e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9989075164000193,
+                  0.0010547667479422365,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.09020731349786122,
+                  0.03837677631187111,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.004279556257339816,
+                  0.002243585873100199,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.19181819756825766,
+                  0.028257724894119925,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.004242782248184085,
+                  0.00221679706358256,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.029967225156724453,
+                  3.164348386312619e-05,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.003159955881225566,
+                  0.0007818137769904982,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  10.167641003926596,
+                  3.5123987449189964,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  1943677.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  10999.271158854166,
+                  11.771446972049883,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  12947.100392558787,
+                  115.10421312946565,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  13337.189778645834,
+                  865.0291568448113,
+                  6
+                ],
+                "critic/absolute_td": [
+                  5.939076105753581,
+                  0.5913511849900146,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  3.23701412222969e-05,
+                  2.4188693811422436e-06,
+                  6
+                ],
+                "critic/critic_loss": [
+                  11.72544813156128,
+                  1.186173790092332,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  208.12684377034506,
+                  6.3957252415929045,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  208.12684377034506,
+                  6.3957252415929045,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.004126624863905211,
+                  0.0003010020810495469,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.1015926090379556,
+                  0.003937369962204819,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.1015926090379556,
+                  0.003937369962204819,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  5.0873489575072504e-05,
+                  1.988130894284388e-06,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.7679033279418945,
+                  0.007574026762054966,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.10294087727864583,
+                  0.004993700390021125,
+                  6
+                ],
+                "critic/q_mean": [
+                  1246.0671997070312,
+                  16.916940802790393,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  0.00010045369466145833,
+                  0.00010791265236416298,
+                  6
+                ],
+                "critic/target_mean": [
+                  1244.6742553710938,
+                  17.03186760620356,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  347.5687967936198,
+                  0.18889891232691713,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  335.71600850423175,
+                  0.23850461592537964,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  324.7219594319661,
+                  0.6511371358088653,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  10.167641003926596,
+                  3.5123987449189964,
+                  6
+                ],
+                "losses/entropy": [
+                  -9.769545396169027,
+                  0.04176211094377432,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.9728268086910248,
+                  0.006726280375106183,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.031191737080613773,
+                  0.0026188848845334687,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -1262.2328287760417,
+                  11.684325972594863,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.029967225156724453,
+                  3.164348386312619e-05,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.011932759545743465,
+                  0.001152583095458463,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  9.449649951420724e-09,
+                  1.1831300567935741e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  72.86095682779948,
+                  0.3632285003011434,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.20622762044270834,
+                  0.014084118528927285,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.0679590031504631,
+                  0.0004855102773594276,
+                  6
+                ],
+                "policy/std_min": [
+                  0.012967436574399471,
+                  0.00012975918921858827,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.007331195675457518,
+                  0.0018155412886032628,
+                  6
+                ],
+                "q/advantage_rms": [
+                  3.431661287943522,
+                  0.2501921869701432,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.6672957241535187,
+                  0.014103516097888914,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.8315710127353668,
+                  0.03639998704754737,
+                  6
+                ],
+                "q/value_rms": [
+                  1268.0007731119792,
+                  7.650804413476176,
+                  6
+                ],
+                "replay/priority_ess": [
+                  14039.2646484375,
+                  156.61036351247478,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.8568887114524841,
+                  0.009558738007353197,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.0004263309043987344,
+                  0.00013423520433979925,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.274399757385254,
+                  0.26185189567570044,
+                  6
+                ],
+                "sale/latent_variance": [
+                  1.0049790740013123,
+                  0.005855989416901761,
+                  6
+                ],
+                "targets/maximum": [
+                  1357.3647867838542,
+                  5.707768500316095,
+                  6
+                ],
+                "targets/minimum": [
+                  -52.4876708984375,
+                  0.0,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.009869423694908619,
+                  0.0006134887260768588,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.512936125199,
+                  0.006820072883779947,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.0018310346640646458,
+                  9.264628032544774e-05,
+                  6
+                ],
+                "timing/env_s": [
+                  0.47878047327200574,
+                  0.034241469239088294,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.019738681614398956,
+                  0.0005669564587215789,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.040829759712020554,
+                  0.002625480061511695,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.021488842864831287,
+                  0.003653951386679031,
+                  6
+                ],
+                "timing/update_s": [
+                  0.0988483615219593,
+                  0.005370025659431719,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  63832064.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  249344.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  997.0,
+                  5.987898908075631,
+                  6
+                ]
+              }
+            },
+            "6000000": {
+              "window_complete": true,
+              "return_window": [
+                14092.547169902537,
+                205.75686582313386,
+                101
+              ],
+              "metrics": {
+                "actor_trust/accepted": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/accepted_scale": [
+                  4.492494503657023,
+                  1.005857723427694,
+                  6
+                ],
+                "actor_trust/accepted_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/applied_gradient_norm": [
+                  0.49999993046124774,
+                  2.4628894384423985e-08,
+                  6
+                ],
+                "actor_trust/budget_utilization": [
+                  0.9984017014503479,
+                  0.001150026263655256,
+                  6
+                ],
+                "actor_trust/cg_converged": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_failed_curvature": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_iterations": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_replays": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/cg_true_relative_residual": [
+                  0.10456173184017341,
+                  0.041574170744195824,
+                  6
+                ],
+                "actor_trust/clipped_gradient_dot_direction": [
+                  0.003702255004706482,
+                  0.0013047975519961575,
+                  6
+                ],
+                "actor_trust/estimated_q_gain": [
+                  0.1711159385740757,
+                  0.028125310049958677,
+                  6
+                ],
+                "actor_trust/fisher_direction_quadratic": [
+                  0.0036677716804357865,
+                  0.0012925248104815044,
+                  6
+                ],
+                "actor_trust/fisher_probe_replays": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/fisher_states": [
+                  16384.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_action_queries": [
+                  163840.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_chunks": [
+                  80.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/gradient_passes": [
+                  10.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/joint_kl": [
+                  0.0299520514284571,
+                  3.4500770784318836e-05,
+                  6
+                ],
+                "actor_trust/kl_checks": [
+                  11.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/paired_action_mc_se": [
+                  0.003426586956872294,
+                  0.0008766019714659015,
+                  6
+                ],
+                "actor_trust/raw_gradient_norm": [
+                  8.60314424832662,
+                  2.864312498922728,
+                  6
+                ],
+                "actor_trust/skipped": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_q_queries": [
+                  262144.0,
+                  0.0,
+                  6
+                ],
+                "actor_trust/validation_seed": [
+                  2066775.5,
+                  1510.447499562078,
+                  6
+                ],
+                "charts/SPS": [
+                  11623.065755208334,
+                  10.971925889263435,
+                  6
+                ],
+                "charts/episodic_length": [
+                  1000.0,
+                  0.0,
+                  101
+                ],
+                "charts/episodic_return": [
+                  14092.547169902537,
+                  205.75686582313386,
+                  101
+                ],
+                "charts/interval_SPS": [
+                  12245.77197265625,
+                  2608.4601324900273,
+                  6
+                ],
+                "critic/absolute_td": [
+                  4.539254983266194,
+                  1.0193348192435996,
+                  6
+                ],
+                "critic/critic_head_delta_rms": [
+                  2.81853199339821e-05,
+                  2.0668383587192096e-06,
+                  6
+                ],
+                "critic/critic_loss": [
+                  8.78305435180664,
+                  2.056176182630723,
+                  6
+                ],
+                "critic/critic_post_norm": [
+                  295.81004333496094,
+                  10.638095462185982,
+                  6
+                ],
+                "critic/critic_pre_norm": [
+                  295.81004333496094,
+                  10.638095462185982,
+                  6
+                ],
+                "critic/encoder_loss": [
+                  0.0021543443629828594,
+                  0.0002888285056426261,
+                  6
+                ],
+                "critic/encoder_post_norm": [
+                  0.08302603537837665,
+                  0.0022804494937806847,
+                  6
+                ],
+                "critic/encoder_pre_norm": [
+                  0.08302603537837665,
+                  0.0022804494937806847,
+                  6
+                ],
+                "critic/encoder_readout_delta_rms": [
+                  4.672506656788755e-05,
+                  2.78647907893875e-06,
+                  6
+                ],
+                "critic/huber_linear_fraction": [
+                  0.5346657435099283,
+                  0.030411518853713747,
+                  6
+                ],
+                "critic/priority_floor_fraction": [
+                  0.3105920155843099,
+                  0.03213794264196008,
+                  6
+                ],
+                "critic/q_mean": [
+                  1394.2654622395833,
+                  9.62366610205986,
+                  6
+                ],
+                "critic/target_clip_fraction": [
+                  1.1444091796875e-05,
+                  1.9592467373548257e-05,
+                  6
+                ],
+                "critic/target_mean": [
+                  1392.931884765625,
+                  9.843200232885259,
+                  6
+                ],
+                "gae/reward_clip_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "gae/reward_scale_max": [
+                  366.1468149820964,
+                  0.7326932011088596,
+                  6
+                ],
+                "gae/reward_scale_mean": [
+                  354.45055135091144,
+                  0.09688866368484515,
+                  6
+                ],
+                "gae/reward_scale_min": [
+                  340.8614908854167,
+                  0.05795187462586056,
+                  6
+                ],
+                "grad/actor_postclip_norm": [
+                  0.5,
+                  0.0,
+                  6
+                ],
+                "grad/actor_preclip_norm": [
+                  8.60314424832662,
+                  2.864312498922728,
+                  6
+                ],
+                "losses/entropy": [
+                  -10.785635312398275,
+                  0.04887099367462546,
+                  6
+                ],
+                "losses/explained_variance": [
+                  0.9782389998435974,
+                  0.005792944598019193,
+                  6
+                ],
+                "losses/final_policy_sampled_kl": [
+                  0.029638081168135006,
+                  0.0016128054084718995,
+                  6
+                ],
+                "losses/policy_loss": [
+                  -1423.8274943033855,
+                  7.537011146153547,
+                  6
+                ],
+                "losses/post_update_kl": [
+                  0.0299520514284571,
+                  3.4500770784318836e-05,
+                  6
+                ],
+                "losses/post_update_max_dimension_kl": [
+                  0.010543665693451961,
+                  0.001221067667139431,
+                  6
+                ],
+                "losses/pre_gradient_approx_kl": [
+                  1.0332466141941646e-08,
+                  1.433604360154481e-10,
+                  6
+                ],
+                "policy/concentration_mean": [
+                  78.97540664672852,
+                  0.3600412656594035,
+                  6
+                ],
+                "policy/final_old_action_ratio_outside_band_fraction": [
+                  0.17859903971354166,
+                  0.008325657172146195,
+                  6
+                ],
+                "policy/pre_gradient_old_action_ratio_outside_band_fraction": [
+                  0.0,
+                  0.0,
+                  6
+                ],
+                "policy/std_mean": [
+                  0.06023455038666725,
+                  0.00045674313446272797,
+                  6
+                ],
+                "policy/std_min": [
+                  0.011200085127105316,
+                  0.00022775930619513333,
+                  6
+                ],
+                "q/advantage_label_mse": [
+                  0.005306732918446262,
+                  0.0013503245304394135,
+                  6
+                ],
+                "q/advantage_rms": [
+                  2.6655239860216775,
+                  0.35971396221133933,
+                  6
+                ],
+                "q/mc_baseline_se": [
+                  0.3307935545841853,
+                  0.035520273313766136,
+                  6
+                ],
+                "q/point_minus_mean": [
+                  0.32992371916770935,
+                  0.043823846284953116,
+                  6
+                ],
+                "q/value_rms": [
+                  1432.7408650716145,
+                  6.071990381571224,
+                  6
+                ],
+                "replay/priority_ess": [
+                  13922.41650390625,
+                  490.2899652846154,
+                  6
+                ],
+                "replay/priority_ess_fraction": [
+                  0.8497568666934967,
+                  0.029924924638953576,
+                  6
+                ],
+                "sale/fixed_encoder_lag": [
+                  0.0001879735973489005,
+                  7.492784840982366e-05,
+                  6
+                ],
+                "sale/latent_participation_rank": [
+                  5.379892667134603,
+                  0.10796058044824151,
+                  6
+                ],
+                "sale/latent_variance": [
+                  0.8599805931250254,
+                  0.0037364459037018787,
+                  6
+                ],
+                "targets/maximum": [
+                  1500.4091389973958,
+                  1.3303371472124421,
+                  6
+                ],
+                "targets/minimum": [
+                  -57.654911041259766,
+                  0.0,
+                  6
+                ],
+                "timing/actor_targets_s": [
+                  0.009780287897835175,
+                  0.00040248036496776004,
+                  6
+                ],
+                "timing/critic_s": [
+                  0.5106837153434753,
+                  0.004760216333509747,
+                  6
+                ],
+                "timing/diagnostics_s": [
+                  0.0025951412972062826,
+                  0.0011164284456984656,
+                  6
+                ],
+                "timing/env_s": [
+                  0.5144232511520386,
+                  0.07549349246075565,
+                  6
+                ],
+                "timing/normalize_transfer_s": [
+                  0.023198890189329784,
+                  0.003997398325000744,
+                  6
+                ],
+                "timing/rollout_s": [
+                  0.04649462675054868,
+                  0.007194577494754746,
+                  6
+                ],
+                "timing/targets_s": [
+                  0.02996828779578209,
+                  0.015057734301083061,
+                  6
+                ],
+                "timing/update_s": [
+                  0.10327561323841412,
+                  0.01544060209448872,
+                  6
+                ],
+                "timing/warmup_s": [
+                  0.5409346222877502,
+                  null,
+                  0
+                ],
+                "training/actor_updates": [
+                  1.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_graph_launches": [
+                  1024.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sample_passes": [
+                  16.0,
+                  0.0,
+                  6
+                ],
+                "training/critic_sampled_examples": [
+                  95813632.0,
+                  392422.94283964456,
+                  6
+                ],
+                "training/critic_updates": [
+                  374272.0,
+                  1532.9021204673616,
+                  6
+                ],
+                "training/target_version": [
+                  1496.6666666666667,
+                  6.334301680357337,
+                  6
+                ]
+              }
+            },
+            "8000000": {
+              "window_complete": false,
+              "return_window": null
+            }
+          },
+          "checkpoints": [
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint.pt",
+              "size_bytes": 144262187,
+              "mtime_ns": 1794691183222653740
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_1015424.pt",
+              "size_bytes": 144262187,
+              "mtime_ns": 1794690610352000667
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_2014848.pt",
+              "size_bytes": 144262187,
+              "mtime_ns": 1794690710213814978
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_3014272.pt",
+              "size_bytes": 144262251,
+              "mtime_ns": 1794690794952504641
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_4013696.pt",
+              "size_bytes": 144262059,
+              "mtime_ns": 1794690868537102689
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_5013120.pt",
+              "size_bytes": 144262315,
+              "mtime_ns": 1794690943356710090
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_6012544.pt",
+              "size_bytes": 144261995,
+              "mtime_ns": 1794691021591344580
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_7011968.pt",
+              "size_bytes": 144262187,
+              "mtime_ns": 1794691099208973512
+            },
+            {
+              "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v22_fresh_fisher_kl003_pooled_fast__1__1794690501/checkpoint_7995008.pt",
+              "size_bytes": 144262187,
+              "mtime_ns": 1794691183222653740
+            }
+          ],
+          "latest": {
+            "actor_trust/accepted": 1.0,
+            "actor_trust/accepted_scale": 6.346201419830322,
+            "actor_trust/accepted_updates": 1.0,
+            "actor_trust/applied_gradient_norm": 0.4999999701976776,
+            "actor_trust/budget_utilization": 0.9980747103691101,
+            "actor_trust/cg_converged": 0.0,
+            "actor_trust/cg_failed_curvature": 0.0,
+            "actor_trust/cg_iterations": 80.0,
+            "actor_trust/cg_replays": 80.0,
+            "actor_trust/cg_true_relative_residual": 0.06383740901947021,
+            "actor_trust/clipped_gradient_dot_direction": 0.001998255029320717,
+            "actor_trust/estimated_q_gain": 0.16015906631946564,
+            "actor_trust/fisher_direction_quadratic": 0.0020051277242600918,
+            "actor_trust/fisher_probe_replays": 1.0,
+            "actor_trust/fisher_states": 16384.0,
+            "actor_trust/gradient_action_queries": 163840.0,
+            "actor_trust/gradient_chunks": 80.0,
+            "actor_trust/gradient_passes": 10.0,
+            "actor_trust/joint_kl": 0.029942242428660393,
+            "actor_trust/kl_checks": 11.0,
+            "actor_trust/paired_action_mc_se": 0.003583471057936549,
+            "actor_trust/raw_gradient_norm": 11.593576431274414,
+            "actor_trust/skipped": 0.0,
+            "actor_trust/validation_q_queries": 262144.0,
+            "actor_trust/validation_seed": 2189369.0,
+            "charts/SPS": 11779.615234375,
+            "charts/episodic_length": 1000.0,
+            "charts/episodic_return": 14732.2529296875,
+            "charts/interval_SPS": 10261.4736328125,
+            "critic/absolute_td": 4.601593494415283,
+            "critic/critic_head_delta_rms": 2.7407675588619895e-05,
+            "critic/critic_loss": 8.890098571777344,
+            "critic/critic_post_norm": 312.84686279296875,
+            "critic/critic_pre_norm": 312.84686279296875,
+            "critic/encoder_loss": 0.001493368181400001,
+            "critic/encoder_post_norm": 0.07200568914413452,
+            "critic/encoder_pre_norm": 0.07200568914413452,
+            "critic/encoder_readout_delta_rms": 4.5167096686782315e-05,
+            "critic/huber_linear_fraction": 0.5024986267089844,
+            "critic/priority_floor_fraction": 0.3404579162597656,
+            "critic/q_mean": 1469.7001953125,
+            "critic/target_clip_fraction": 0.0,
+            "critic/target_mean": 1468.0364990234375,
+            "gae/reward_clip_fraction": 0.0,
+            "gae/reward_scale_max": 369.10247802734375,
+            "gae/reward_scale_mean": 359.7447204589844,
+            "gae/reward_scale_min": 347.1771545410156,
+            "grad/actor_postclip_norm": 0.5,
+            "grad/actor_preclip_norm": 11.593576431274414,
+            "losses/entropy": -11.223403930664062,
+            "losses/explained_variance": 0.9727590084075928,
+            "losses/final_policy_sampled_kl": 0.029245154932141304,
+            "losses/policy_loss": -1496.1722412109375,
+            "losses/post_update_kl": 0.029942242428660393,
+            "losses/post_update_max_dimension_kl": 0.011955398134887218,
+            "losses/pre_gradient_approx_kl": 1.0462827049195766e-08,
+            "policy/concentration_mean": 83.17119598388672,
+            "policy/final_old_action_ratio_outside_band_fraction": 0.17578125,
+            "policy/pre_gradient_old_action_ratio_outside_band_fraction": 0.0,
+            "policy/std_mean": 0.056816697120666504,
+            "policy/std_min": 0.01025795005261898,
+            "q/advantage_label_mse": 0.004386816639453173,
+            "q/advantage_rms": 4.712128639221191,
+            "q/mc_baseline_se": 0.30902087688446045,
+            "q/point_minus_mean": 0.31319648027420044,
+            "q/value_rms": 1505.1585693359375,
+            "replay/priority_ess": 14066.9482421875,
+            "replay/priority_ess_fraction": 0.8585783839225769,
+            "sale/fixed_encoder_lag": 0.0004453061555977911,
+            "sale/latent_participation_rank": 6.019616603851318,
+            "sale/latent_variance": 0.8288076519966125,
+            "targets/maximum": 1559.6075439453125,
+            "targets/minimum": -57.654911041259766,
+            "timing/actor_targets_s": 0.01209068764001131,
+            "timing/critic_s": 0.69478839635849,
+            "timing/diagnostics_s": 0.0021028800401836634,
+            "timing/env_s": 0.5241823196411133,
+            "timing/normalize_transfer_s": 0.029400721192359924,
+            "timing/rollout_s": 0.055124759674072266,
+            "timing/targets_s": 0.16107241809368134,
+            "timing/update_s": 0.09351100772619247,
+            "timing/warmup_s": 0.5409346222877502,
+            "training/actor_updates": 1.0,
+            "training/critic_graph_launches": 1024.0,
+            "training/critic_sample_passes": 16.0,
+            "training/critic_sampled_examples": 127664128.0,
+            "training/critic_updates": 498688.0,
+            "training/target_version": 1994.0
+          },
+          "curve_summaries": {
+            "losses/post_update_kl": {
+              "n": 487,
+              "min": 6.0355510533524094e-15,
+              "max": 0.02999892085790634,
+              "mean": 0.029880815420827597,
+              "nonfinite_count": 0
+            },
+            "actor_trust/accepted": {
+              "n": 486,
+              "min": 1.0,
+              "max": 1.0,
+              "mean": 1.0,
+              "nonfinite_count": 0
+            },
+            "actor_trust/skipped": {
+              "n": 486,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "nonfinite_count": 0
+            },
+            "actor_trust/cg_failed_curvature": {
+              "n": 486,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "nonfinite_count": 0
+            },
+            "actor_trust/cg_true_relative_residual": {
+              "n": 486,
+              "min": 8.145768333633896e-06,
+              "max": 0.7006033658981323,
+              "mean": 0.10033042404187908,
+              "nonfinite_count": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Only jobs20406/20407 are managed by this monitor.",
+    "Queue state and observed scalar progress are separate evidence.",
+    "Run association requires exact variant and a timestamp inside an actual job attempt.",
+    "Checkpoint ordering uses numeric training steps; existence and size are observed filesystem facts.",
+    "Return intervals describe episodes, not seed variability.",
+    "Per-run throughput is observed context, not an aggregate scaling comparison."
+  ],
+  "cleanup": {
+    "subscription_monitor_exit_code": 0,
+    "worker_autocull_session": 14501,
+    "worker_autocull_stopped": true,
+    "root_provided_autocull_session": 63125,
+    "root_session_accessible_from_worker": false,
+    "root_context_cleanup_required_if_still_running": true
+  }
+}

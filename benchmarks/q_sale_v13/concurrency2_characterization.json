@@ -1,0 +1,315 @@
+{
+  "status": "complete",
+  "method": "Sum of both logged completed-rollout step deltas divided by one shared monotonic wall-time interval. No sum of per-process SPS used.",
+  "requested_window_seconds": [
+    60,
+    120
+  ],
+  "gpu_snapshot_command": [
+    "nvidia-smi",
+    "--query-gpu=timestamp,index,name,memory.used,memory.total,utilization.gpu,utilization.memory",
+    "--format=csv,noheader,nounits"
+  ],
+  "warmup_gate": "20350 logged charts/SPS step >=1M; 20363 already warmed.",
+  "isolated_context": {
+    "v12_family_end_to_end_sps_range": [
+      15000,
+      17000
+    ],
+    "v13_fullactor_last_pre_pair": {
+      "step_approximately": 2211008,
+      "interval_sps": 13299.583984375,
+      "critic_s": 0.628598690032959,
+      "actor_update_s": 0.03151993453502655
+    },
+    "notes": [
+      "The paired jobs use different actor workloads and requested horizons; this is a mixed-workload characterization, not a matched scaling benchmark.",
+      "Global GPU memory/utilization snapshots include any unrelated background usage.",
+      "The50M horizon changes learning-rate annealing relative to8M."
+    ]
+  },
+  "t0": {
+    "wall_start_utc": "2026-11-14T18:41:27.408868+00:00",
+    "wall_end_utc": "2026-11-14T18:41:27.564438+00:00",
+    "monotonic_midpoint_seconds": 50825.1841243425,
+    "sampling_duration_seconds": 0.1555707869993057,
+    "jobs": [
+      {
+        "job_id": 20350,
+        "name": "q_sale_v12_fresh_pathwise_50M",
+        "state": "running",
+        "max_parallel_runs": 2,
+        "priority": 3,
+        "run_path": "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise_50M__1__1794681531",
+        "step": 1326720,
+        "return_step": 1343008,
+        "latest_metrics": {
+          "charts/SPS": 8687.353515625,
+          "charts/interval_SPS": 8842.193359375,
+          "timing/env_s": 0.3982521593570709,
+          "timing/rollout_s": 0.031569238752126694,
+          "timing/update_s": 0.10784333199262619,
+          "timing/critic_s": 1.2281674146652222,
+          "timing/actor_targets_s": 0.009173087775707245,
+          "timing/normalize_transfer_s": 0.0168464295566082,
+          "timing/targets_s": 0.04931465536355972,
+          "timing/diagnostics_s": 0.0011040960671380162
+        },
+        "latest_return": 6840.001953125
+      },
+      {
+        "job_id": 20363,
+        "name": "q_sale_v13_fresh_kl003_actor_fullbatch",
+        "state": "running",
+        "max_parallel_runs": 2,
+        "priority": 2,
+        "run_path": "runs/HalfCheetah-v4__q_sale_v13_fresh_kl003_actor_fullbatch__1__1794681338",
+        "step": 3669632,
+        "return_step": 3686000,
+        "latest_metrics": {
+          "charts/SPS": 10612.724609375,
+          "charts/interval_SPS": 8877.0654296875,
+          "timing/env_s": 0.4529789090156555,
+          "timing/rollout_s": 0.04017022252082825,
+          "timing/update_s": 0.07326371222734451,
+          "timing/critic_s": 1.2043501138687134,
+          "timing/actor_targets_s": 0.01863360032439232,
+          "timing/normalize_transfer_s": 0.0203127171844244,
+          "timing/targets_s": 0.018843552097678185,
+          "timing/diagnostics_s": 0.005101183895021677
+        },
+        "latest_return": 3430.3203125
+      }
+    ],
+    "global_gpu": [
+      {
+        "timestamp": "2026/11/14 11:41:27.556",
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mib": "8773",
+        "memory_total_mib": "32607",
+        "utilization_gpu_percent": "100",
+        "utilization_memory_percent": "1"
+      }
+    ]
+  },
+  "t1": {
+    "wall_start_utc": "2026-11-14T18:42:34.137112+00:00",
+    "wall_end_utc": "2026-11-14T18:42:34.385069+00:00",
+    "monotonic_midpoint_seconds": 50891.9585603135,
+    "sampling_duration_seconds": 0.2479571029980434,
+    "jobs": [
+      {
+        "job_id": 20350,
+        "name": "q_sale_v12_fresh_pathwise_50M",
+        "state": "running",
+        "max_parallel_runs": 2,
+        "priority": 3,
+        "run_path": "runs/HalfCheetah-v4__q_sale_v12_fresh_pathwise_50M__1__1794681531",
+        "step": 1965696,
+        "return_step": 1982000,
+        "latest_metrics": {
+          "charts/SPS": 8939.466796875,
+          "charts/interval_SPS": 8220.849609375,
+          "timing/env_s": 0.5536841750144958,
+          "timing/rollout_s": 0.03718986362218857,
+          "timing/update_s": 0.10543861985206604,
+          "timing/critic_s": 1.2013577222824097,
+          "timing/actor_targets_s": 0.009195583872497082,
+          "timing/normalize_transfer_s": 0.021894866600632668,
+          "timing/targets_s": 0.04921247810125351,
+          "timing/diagnostics_s": 0.0013021440245211124
+        },
+        "latest_return": 6196.759765625
+      },
+      {
+        "job_id": 20363,
+        "name": "q_sale_v13_fresh_kl003_actor_fullbatch",
+        "state": "running",
+        "max_parallel_runs": 2,
+        "priority": 2,
+        "run_path": "runs/HalfCheetah-v4__q_sale_v13_fresh_kl003_actor_fullbatch__1__1794681338",
+        "step": 4292224,
+        "return_step": 4308000,
+        "latest_metrics": {
+          "charts/SPS": 10394.6669921875,
+          "charts/interval_SPS": 8504.7099609375,
+          "timing/env_s": 0.5367383360862732,
+          "timing/rollout_s": 0.05273190885782242,
+          "timing/update_s": 0.07419607043266296,
+          "timing/critic_s": 1.1776889562606812,
+          "timing/actor_targets_s": 0.01861324906349182,
+          "timing/normalize_transfer_s": 0.024715851992368698,
+          "timing/targets_s": 0.01993020810186863,
+          "timing/diagnostics_s": 0.005095487926155329
+        },
+        "latest_return": 3903.9609375
+      }
+    ],
+    "global_gpu": [
+      {
+        "timestamp": "2026/11/14 11:42:34.370",
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 5090",
+        "memory_used_mib": "8773",
+        "memory_total_mib": "32607",
+        "utilization_gpu_percent": "97",
+        "utilization_memory_percent": "7"
+      }
+    ]
+  },
+  "elapsed_seconds": 66.77443597099773,
+  "per_job": [
+    {
+      "job_id": 20350,
+      "step_start": 1326720,
+      "step_end": 1965696,
+      "delta_steps": 638976,
+      "shared_wall_time_sps": 9569.17105638343,
+      "metrics_between_logged_endpoints": {
+        "charts/SPS": {
+          "mean": 8893.084385016025,
+          "samples": 39,
+          "min": 8693.4423828125,
+          "max": 9015.05078125
+        },
+        "charts/interval_SPS": {
+          "mean": 9736.046061197916,
+          "samples": 39,
+          "min": 6082.0712890625,
+          "max": 12521.7080078125
+        },
+        "timing/env_s": {
+          "mean": 0.5022581983835269,
+          "samples": 39,
+          "min": 0.35183387994766235,
+          "max": 1.197403073310852
+        },
+        "timing/rollout_s": {
+          "mean": 0.038901921218404405,
+          "samples": 39,
+          "min": 0.030307190492749214,
+          "max": 0.05602353438735008
+        },
+        "timing/update_s": {
+          "mean": 0.15298170844713846,
+          "samples": 39,
+          "min": 0.10447516292333603,
+          "max": 0.2264624983072281
+        },
+        "timing/critic_s": {
+          "mean": 0.93132066879517,
+          "samples": 39,
+          "min": 0.6272096633911133,
+          "max": 1.3229411840438843
+        },
+        "timing/actor_targets_s": {
+          "mean": 0.012764873006978096,
+          "samples": 39,
+          "min": 0.009163680486381054,
+          "max": 0.021090302616357803
+        },
+        "timing/normalize_transfer_s": {
+          "mean": 0.021153747701109983,
+          "samples": 39,
+          "min": 0.01687660813331604,
+          "max": 0.029466921463608742
+        },
+        "timing/targets_s": {
+          "mean": 0.0408512919377058,
+          "samples": 39,
+          "min": 0.01878063939511776,
+          "max": 0.06348671764135361
+        },
+        "timing/diagnostics_s": {
+          "mean": 0.002566590355947996,
+          "samples": 39,
+          "min": 0.0009810880292207003,
+          "max": 0.007342815864831209
+        }
+      }
+    },
+    {
+      "job_id": 20363,
+      "step_start": 3669632,
+      "step_end": 4292224,
+      "delta_steps": 622592,
+      "shared_wall_time_sps": 9323.807695963342,
+      "metrics_between_logged_endpoints": {
+        "charts/SPS": {
+          "mean": 10547.090794613487,
+          "samples": 38,
+          "min": 10394.6669921875,
+          "max": 10621.748046875
+        },
+        "charts/interval_SPS": {
+          "mean": 9718.70802708676,
+          "samples": 38,
+          "min": 4049.634033203125,
+          "max": 12330.328125
+        },
+        "timing/env_s": {
+          "mean": 0.5310978254205302,
+          "samples": 38,
+          "min": 0.37925198674201965,
+          "max": 1.2624115943908691
+        },
+        "timing/rollout_s": {
+          "mean": 0.04806109968768923,
+          "samples": 38,
+          "min": 0.03915739431977272,
+          "max": 0.07741222530603409
+        },
+        "timing/update_s": {
+          "mean": 0.061958128390343564,
+          "samples": 38,
+          "min": 0.031730495393276215,
+          "max": 0.07902368158102036
+        },
+        "timing/critic_s": {
+          "mean": 0.9645539898621408,
+          "samples": 38,
+          "min": 0.6282712817192078,
+          "max": 1.320263147354126
+        },
+        "timing/actor_targets_s": {
+          "mean": 0.01664821823176585,
+          "samples": 38,
+          "min": 0.009157568216323853,
+          "max": 0.021765856072306633
+        },
+        "timing/normalize_transfer_s": {
+          "mean": 0.022946623006933613,
+          "samples": 38,
+          "min": 0.018352102488279343,
+          "max": 0.04547678679227829
+        },
+        "timing/targets_s": {
+          "mean": 0.034300277744861024,
+          "samples": 38,
+          "min": 0.018886689096689224,
+          "max": 0.06609657406806946
+        },
+        "timing/diagnostics_s": {
+          "mean": 0.004490698056638633,
+          "samples": 38,
+          "min": 0.0017333439318463206,
+          "max": 0.009629599750041962
+        }
+      }
+    }
+  ],
+  "aggregate_delta_steps": 1261568,
+  "aggregate_sps": 18892.97875234677,
+  "relative_to_isolated_v12_range": [
+    1.111351691314516,
+    1.259531916823118
+  ],
+  "relative_to_last_pre_pair_v13_interval": 1.4205691527301278,
+  "limitations": [
+    "Logged progress is quantized by16384-step rollouts and may lag actual in-flight work by one rollout per job at each endpoint.",
+    "Snapshot reads are sequential; per-endpoint sampling duration is recorded.",
+    "Two global GPU utilization snapshots do not estimate utilization over the whole window.",
+    "One mixed-workload interval does not establish an optimum concurrency level."
+  ]
+}

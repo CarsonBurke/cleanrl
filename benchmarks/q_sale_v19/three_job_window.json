@@ -1,0 +1,19 @@
+{
+  "before": {
+    "time": 1794687424.0027149,
+    "scope": "Before temporary coordinated three-job diagnostic window; existing training jobs remain alive.",
+    "runs": {
+      "HalfCheetah-v4__q_sale_v20_fresh_ratio_clip02_pooled__1__1794686528": {
+        "step": 7306880,
+        "cumulative_SPS": 8180.46630859375
+      },
+      "HalfCheetah-v4__q_sale_v21_fresh_fisher_kl003_pooled__1__1794686539": {
+        "step": 7437952,
+        "cumulative_SPS": 8431.2822265625
+      }
+    },
+    "global_gpu": "8801, 74"
+  },
+  "temporary_limit": 3,
+  "restore_limit": 2
+}

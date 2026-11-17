@@ -1,0 +1,419 @@
+{
+  "seed": 1,
+  "checkpoint_sha256": "f4eb642abcf149738ba7f2cf99cbc1e1decd7a477a94092a43da9781d11570db",
+  "mechanism_audit_sha256": "555cbe4df3cbbd435673093c56ba4eb376e35e41e254821eef9d1d7c5be1c247",
+  "array_sha256": "2d55e466ef4315e977a109cb2e20d156c5019bdf3af778943121c8886944aa1b",
+  "control_implementation_sha256": "985d215c7f60180f1a36531588a3e804c5ad7d037a0338a5c79a05707ac9e46d",
+  "shared_control_implementation_sha256": "30438d8b70c9b530e24cf871c3d60a7f15f6c4b44a68e9951688823dbd922df0",
+  "bootstrap_draws": 20000,
+  "limitations": [
+    "Constant variance is fitted on other source episodes; this is a diagnostic, not a new critic.",
+    "Gaussian scores condition on estimated continuation variances and finite-horizon means.",
+    "Episode bootstrap preserves all directions and radii from the same source episode.",
+    "A good combined interval can be supplied mostly by continuation noise and need not validate critic uncertainty."
+  ],
+  "horizons": {
+    "32": {
+      "contrast": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 0.00018436700301692222,
+        "zero_contrast_prediction_mse": 0.0002107397267261338,
+        "mean_continuation_mc_variance": 9.093613685924271e-06,
+        "mc_fraction_of_observed_squared_error": 0.049323433896083936,
+        "mean_debiased_error_minus_predicted_variance": 0.0001504246189336144,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -1.8238016581578935e-05,
+          0.00047165736623792204
+        ],
+        "largest_source_episode_variance_fraction": 0.16971293989407898,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.018677121625259,
+            "normal90_combined_coverage": 0.875,
+            "t_mc_df90_sensitivity_coverage": 0.875,
+            "mean_head_variance": 2.484877039738358e-05,
+            "mean_combined_90_halfwidth": 0.008428892052488483
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -2.2287521208347547,
+            "normal90_combined_coverage": 0.9375,
+            "t_mc_df90_sensitivity_coverage": 0.9375,
+            "mean_head_variance": 0.00017527338933099793,
+            "mean_combined_90_halfwidth": 0.02221335956052382
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -1.5208036448932785,
+            "normal90_combined_coverage": 0.59375,
+            "t_mc_df90_sensitivity_coverage": 0.59375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.0036679878071818003
+          }
+        },
+        "mse_minus_zero_prediction": -2.6372723709211568e-05,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -7.662644877484149e-05,
+          5.426592778166916e-06
+        ]
+      },
+      "slope": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 7.477401010721263e-05,
+        "zero_contrast_prediction_mse": 8.267682903986851e-05,
+        "mean_continuation_mc_variance": 5.536569509338724e-06,
+        "mc_fraction_of_observed_squared_error": 0.07404403617513984,
+        "mean_debiased_error_minus_predicted_variance": 5.921392388159738e-05,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -8.257230628004128e-06,
+          0.00018949737434005297
+        ],
+        "largest_source_episode_variance_fraction": 0.17275901082437084,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.365250778630026,
+            "normal90_combined_coverage": 0.875,
+            "t_mc_df90_sensitivity_coverage": 0.875,
+            "mean_head_variance": 1.0023516716276519e-05,
+            "mean_combined_90_halfwidth": 0.005787382869294339
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -2.6239138506063266,
+            "normal90_combined_coverage": 0.9375,
+            "t_mc_df90_sensitivity_coverage": 0.9375,
+            "mean_head_variance": 6.923744059787391e-05,
+            "mean_combined_90_halfwidth": 0.014131552978408173
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -1.8673776148246297,
+            "normal90_combined_coverage": 0.59375,
+            "t_mc_df90_sensitivity_coverage": 0.59375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.0027231305360663496
+          }
+        },
+        "mse_minus_zero_prediction": -7.902818932655883e-06,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -2.4173589591964942e-05,
+          3.754291999384019e-06
+        ]
+      },
+      "curvature": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 0.00023243194068537677,
+        "zero_contrast_prediction_mse": 0.00019784341783224608,
+        "mean_continuation_mc_variance": 0.0001881713336464622,
+        "mc_fraction_of_observed_squared_error": 0.8095760552168415,
+        "mean_debiased_error_minus_predicted_variance": 4.295907536893383e-05,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -0.0001372311544923597,
+          0.0002909579029384454
+        ],
+        "largest_source_episode_variance_fraction": 0.33374736911677383,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.6823266982082754,
+            "normal90_combined_coverage": 0.921875,
+            "t_mc_df90_sensitivity_coverage": 0.921875,
+            "mean_head_variance": 1.3015316699807614e-06,
+            "mean_combined_90_halfwidth": 0.014507819462781792
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -3.378478108690805,
+            "normal90_combined_coverage": 0.96875,
+            "t_mc_df90_sensitivity_coverage": 0.96875,
+            "mean_head_variance": 4.798500008977796e-05,
+            "mean_combined_90_halfwidth": 0.01988547540067407
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -3.6872986126477367,
+            "normal90_combined_coverage": 0.90625,
+            "t_mc_df90_sensitivity_coverage": 0.90625,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.01433388289528106
+          }
+        },
+        "mse_minus_zero_prediction": 3.458852285313073e-05,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -3.0588271373984967e-06,
+          0.00010757494655752504
+        ]
+      }
+    },
+    "128": {
+      "contrast": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 7.709729919869792e-05,
+        "zero_contrast_prediction_mse": 8.516868996731093e-05,
+        "mean_continuation_mc_variance": 9.469233791380262e-05,
+        "mc_fraction_of_observed_squared_error": 1.2282186133363522,
+        "mean_debiased_error_minus_predicted_variance": -4.244380911248827e-05,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -9.676303936605501e-05,
+          -1.218586540992765e-07
+        ],
+        "largest_source_episode_variance_fraction": 0.16971293989407898,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.530879070508205,
+            "normal90_combined_coverage": 0.953125,
+            "t_mc_df90_sensitivity_coverage": 0.96875,
+            "mean_head_variance": 2.484877039738358e-05,
+            "mean_combined_90_halfwidth": 0.014985300734848434
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -3.4912696085220682,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.828125,
+            "mean_head_variance": 3.5484289230635813e-08,
+            "mean_combined_90_halfwidth": 0.01235292182174215
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -3.491285327566338,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.828125,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.012351671074741482
+          }
+        },
+        "mse_minus_zero_prediction": -8.071390768612998e-06,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -3.721600450273966e-05,
+          1.5706508172680197e-05
+        ]
+      },
+      "slope": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 3.8163248700496687e-05,
+        "zero_contrast_prediction_mse": 4.155866717971598e-05,
+        "mean_continuation_mc_variance": 6.046301764254382e-05,
+        "mc_fraction_of_observed_squared_error": 1.5843257505946264,
+        "mean_debiased_error_minus_predicted_variance": -3.2323285658323644e-05,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -8.115191822810872e-05,
+          6.5645345000724025e-06
+        ],
+        "largest_source_episode_variance_fraction": 0.17275901082437084,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.877452742153509,
+            "normal90_combined_coverage": 0.953125,
+            "t_mc_df90_sensitivity_coverage": 0.96875,
+            "mean_head_variance": 1.0023516716276519e-05,
+            "mean_combined_90_halfwidth": 0.010952496557898761
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -3.8378590588663264,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.828125,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.009332741584939313
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -3.8378590588663264,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.828125,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.009332741584939313
+          }
+        },
+        "mse_minus_zero_prediction": -3.3954184792192836e-06,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -1.6361264053154184e-05,
+          7.623773260257226e-06
+        ]
+      },
+      "curvature": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 0.001882223039090844,
+        "zero_contrast_prediction_mse": 0.0017922865159464435,
+        "mean_continuation_mc_variance": 0.0023930220858812854,
+        "mc_fraction_of_observed_squared_error": 1.271380721722102,
+        "mean_debiased_error_minus_predicted_variance": -0.000512100578460422,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -0.0015719570811577022,
+          0.00039512588396015065
+        ],
+        "largest_source_episode_variance_fraction": 0.33374736911677383,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -2.3223483345056906,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 1.3015316699807614e-06,
+            "mean_combined_90_halfwidth": 0.05416843649300049
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -2.3183032606482303,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.05411600125687506
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -2.3183032606482303,
+            "normal90_combined_coverage": 0.828125,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.05411600125687506
+          }
+        },
+        "mse_minus_zero_prediction": 8.993652314440058e-05,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          6.419415758774206e-06,
+          0.00024435581437248305
+        ]
+      }
+    },
+    "512": {
+      "contrast": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 7.923624754002327e-05,
+        "zero_contrast_prediction_mse": 6.726966590769797e-05,
+        "mean_continuation_mc_variance": 0.00016757181296219746,
+        "mc_fraction_of_observed_squared_error": 2.114837819364865,
+        "mean_debiased_error_minus_predicted_variance": -0.00011318433581955778,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -0.00024026575059232235,
+          -2.0033586352550355e-05
+        ],
+        "largest_source_episode_variance_fraction": 0.16971293989407898,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.433453267642735,
+            "normal90_combined_coverage": 0.96875,
+            "t_mc_df90_sensitivity_coverage": 0.96875,
+            "mean_head_variance": 2.484877039738358e-05,
+            "mean_combined_90_halfwidth": 0.01821344423509801
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -3.3640620440141182,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.015886637421980883
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -3.3640620440141182,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.015886637421980883
+          }
+        },
+        "mse_minus_zero_prediction": 1.1966581632325285e-05,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -9.501826365195235e-06,
+          4.020350475435104e-05
+        ]
+      },
+      "slope": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 4.2334771826360174e-05,
+        "zero_contrast_prediction_mse": 3.678700594859306e-05,
+        "mean_continuation_mc_variance": 0.00010885739313022674,
+        "mc_fraction_of_observed_squared_error": 2.5713471086301114,
+        "mean_debiased_error_minus_predicted_variance": -7.654613802014307e-05,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -0.00016458854393949023,
+          -1.0305843619752732e-05
+        ],
+        "largest_source_episode_variance_fraction": 0.17275901082437084,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -3.7800270427825255,
+            "normal90_combined_coverage": 0.96875,
+            "t_mc_df90_sensitivity_coverage": 0.96875,
+            "mean_head_variance": 1.0023516716276519e-05,
+            "mean_combined_90_halfwidth": 0.013498932007921504
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -3.710635913571945,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.012074977426411442
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -3.710635913571945,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.84375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.012074977426411442
+          }
+        },
+        "mse_minus_zero_prediction": 5.547765877767115e-06,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -6.369195530302658e-06,
+          1.9394244799203807e-05
+        ]
+      },
+      "curvature": {
+        "queries": 64,
+        "source_episodes": 16,
+        "mc_replicates": 128,
+        "point_prediction_mse": 0.004074527767037418,
+        "zero_contrast_prediction_mse": 0.003985792110216414,
+        "mean_continuation_mc_variance": 0.004474138900638696,
+        "mc_fraction_of_observed_squared_error": 1.098075447376773,
+        "mean_debiased_error_minus_predicted_variance": -0.00040091266527125937,
+        "episode_bootstrap95_debiased_error_minus_predicted_variance": [
+          -0.0020888628011026178,
+          0.001727645521931755
+        ],
+        "largest_source_episode_variance_fraction": 0.33374736911677383,
+        "largest_variance_source_episode": 11,
+        "interval_controls": {
+          "conditional_head": {
+            "gaussian_predictive_nll": -2.1225395305381696,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.859375,
+            "mean_head_variance": 1.3015316699807614e-06,
+            "mean_combined_90_halfwidth": 0.0711621921904382
+          },
+          "episode_crossfit_constant": {
+            "gaussian_predictive_nll": -2.119813732209519,
+            "normal90_combined_coverage": 0.859375,
+            "t_mc_df90_sensitivity_coverage": 0.859375,
+            "mean_head_variance": 4.359748472786436e-06,
+            "mean_combined_90_halfwidth": 0.07118427192224913
+          },
+          "mc_noise_only": {
+            "gaussian_predictive_nll": -2.119318976033986,
+            "normal90_combined_coverage": 0.84375,
+            "t_mc_df90_sensitivity_coverage": 0.859375,
+            "mean_head_variance": 0.0,
+            "mean_combined_90_halfwidth": 0.07111721762206118
+          }
+        },
+        "mse_minus_zero_prediction": 8.873565682100249e-05,
+        "episode_bootstrap95_mse_minus_zero_prediction": [
+          -4.841807713388092e-06,
+          0.00025163075130853397
+        ]
+      }
+    }
+  }
+}

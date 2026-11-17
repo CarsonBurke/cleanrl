@@ -1,0 +1,266 @@
+{
+  "checkpoint": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v9_fresh_gae__1__1794630623/checkpoint_7011968.pt",
+  "checkpoint_sha256": "4393af4cb3efb618aa88acae0f14e807f7212112d5851b61bcb1989d11756575",
+  "module": "cleanrl.ppo_continuous_action_q_sale_fast_v9",
+  "module_sha256": "5fb8b00a2c877583e72de68f9bfebc5f01bf56453f1941067e04ea0034c8cf18",
+  "script_sha256": "5d5fa9273b7610553cba102a32e65d2ab588addbf7bec883d0711cadf838f969",
+  "global_step": 7011968,
+  "component_order": [
+    "total",
+    "reward",
+    "value",
+    "current_baseline",
+    "future_bootstrap"
+  ],
+  "parameter_layout": [
+    {
+      "name": "0.weight",
+      "shape": [
+        64,
+        17
+      ],
+      "numel": 1088
+    },
+    {
+      "name": "0.bias",
+      "shape": [
+        64
+      ],
+      "numel": 64
+    },
+    {
+      "name": "2.weight",
+      "shape": [
+        64,
+        64
+      ],
+      "numel": 4096
+    },
+    {
+      "name": "2.bias",
+      "shape": [
+        64
+      ],
+      "numel": 64
+    },
+    {
+      "name": "4.weight",
+      "shape": [
+        12,
+        64
+      ],
+      "numel": 768
+    },
+    {
+      "name": "4.bias",
+      "shape": [
+        12
+      ],
+      "numel": 12
+    }
+  ],
+  "protocol": {
+    "actor_source": "saved prefit behavior actor",
+    "policy_ratio": "verified near one, clipping inactive",
+    "reward_component": "GAE(actual saved normalized rewards, zero values, zero next values)",
+    "value_component": "saved total GAE minus reward-only GAE",
+    "current_baseline_component": "negative saved Monte Carlo V_Q(s_t)",
+    "future_bootstrap_component": "value component plus saved V_Q(s_t)",
+    "normalization": "each actual shuffled minibatch: subtract each component mean, divide all by total advantage std + 1e-8",
+    "gradient_sign": "training loss descent gradient, before global norm clipping and Adam",
+    "aggregate_scope": "average of all initial minibatch objectives at the SAME behavior actor; not sequential PPO optimizer updates",
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "norm_adv": true,
+    "num_minibatches": 32,
+    "minibatch_size": 512,
+    "ent_coef": 0.0,
+    "max_grad_norm": 0.5
+  },
+  "interpretation_limits": [
+    "GAE has no independent Q(s,a)-minus-baseline actor term; Q enters through state-value baseline and bootstraps.",
+    "Signed projection shares sum to one, can be negative or above one, and are not percentages of causal return improvement or Adam updates.",
+    "A state baseline has zero expected score gradient before sample normalization, but a finite rollout and sample centering can give nonzero gradients.",
+    "Reward-only and value-only components cancel large terms; relative norms alone do not measure useful actor signal."
+  ],
+  "dependencies": {
+    "torch": "2.12.0+cu130",
+    "numpy": "1.24.4",
+    "shared_gae_sha256": "df6e71ec037af336b5f351485e4ef260afaf9ee31312c891b5158a0863e28279",
+    "graph_compile_sha256": "057d2ef3257d64d7c70d2f172d7a069f22f370465c4b4767b7eb7af3647207ab",
+    "runtime_sha256": "1f86953c69c7e089aaf91c79e4b42ae048a8868929f509fe2e3fa019530434ae"
+  },
+  "precision": {
+    "float32_matmul_precision": "highest",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cudnn_deterministic": true,
+    "gae_compile_mode": "default"
+  },
+  "behavior_reconstruction": {
+    "alpha": {
+      "maximum_absolute_error": 0.0,
+      "bitwise_equal": true,
+      "rtol": 1e-06,
+      "atol": 1e-06
+    },
+    "beta": {
+      "maximum_absolute_error": 0.0,
+      "bitwise_equal": true,
+      "rtol": 1e-06,
+      "atol": 1e-06
+    },
+    "old_logprobs": {
+      "maximum_absolute_error": 0.0,
+      "bitwise_equal": true,
+      "rtol": 1e-06,
+      "atol": 1e-05
+    }
+  },
+  "saved_value_consistency_max_error": 2.384185791015625e-07,
+  "advantage_standard_deviations": {
+    "total": 0.056883443146944046,
+    "reward": 0.09696583449840546,
+    "value": 0.10183867067098618,
+    "current_baseline": 0.16165560483932495,
+    "future_bootstrap": 0.10804885625839233
+  },
+  "scopes": {
+    "actual_first_minibatch": {
+      "norms": {
+        "total": 1.458065879331251,
+        "reward": 2.222887731570795,
+        "value": 2.6728853517271594,
+        "current_baseline": 4.318281960772721,
+        "future_bootstrap": 2.261623833895685
+      },
+      "signed_projection_shares": {
+        "total": 1.000000000000001,
+        "reward": -0.018140247199187876,
+        "value": 1.018140262578797,
+        "current_baseline": 1.0563618921764724,
+        "future_bootstrap": -0.03822104493470968
+      },
+      "cosine_matrix": [
+        [
+          0.999999999999999,
+          -0.011898790527346855,
+          0.5553981491500347,
+          0.35668009759434444,
+          -0.024641056862092243
+        ],
+        [
+          -0.011898790527346855,
+          0.9999999999999994,
+          -0.8381342650885291,
+          -0.8430712175255681,
+          0.6191934388260152
+        ],
+        [
+          0.5553981491500347,
+          -0.8381342650885291,
+          0.9999999999999996,
+          0.8957045941207984,
+          -0.5283899691286585
+        ],
+        [
+          0.35668009759434444,
+          -0.8430712175255681,
+          0.8957045941207984,
+          0.999999999999999,
+          -0.8507896421350383
+        ],
+        [
+          -0.024641056862092243,
+          0.6191934388260152,
+          -0.5283899691286585,
+          -0.8507896421350383,
+          0.999999999999999
+        ]
+      ],
+      "reward_plus_value_share": 1.0000000153796091,
+      "reward_plus_baseline_plus_future_share": 1.0000006000425747,
+      "reward_plus_value_gradient_relative_error": 8.896988940715362e-07,
+      "three_component_gradient_relative_error": 1.9828729632167277e-06,
+      "clip_factor_if_this_objective_were_stepped": 0.3429197981846534,
+      "rows": 512,
+      "maximum_behavior_ratio_error": 3.910064697265625e-05,
+      "component_loss_values": {
+        "total": 5.774199962615967e-07,
+        "reward": 2.868473529815674e-07,
+        "value": 3.725290298461914e-08,
+        "current_baseline": -3.6135315895080566e-06,
+        "future_bootstrap": 4.163011908531189e-06
+      },
+      "actual_clipped_ppo_gradient_relative_error": 4.809676852346456e-07
+    },
+    "all_initial_minibatch_objectives_mean": {
+      "norms": {
+        "total": 0.31579430996108515,
+        "reward": 0.5476319705586107,
+        "value": 0.5131426577613918,
+        "current_baseline": 0.7444554383856548,
+        "future_bootstrap": 0.534643742289218
+      },
+      "signed_projection_shares": {
+        "total": 1.0000000000000002,
+        "reward": 0.6834295068007119,
+        "value": 0.3165705126379498,
+        "current_baseline": 0.1449161991708241,
+        "future_bootstrap": 0.17165436417169425
+      },
+      "cosine_matrix": [
+        [
+          0.9999999999999993,
+          0.3941025380366778,
+          0.1948213914404566,
+          0.0614727339739391,
+          0.10138989236702832
+        ],
+        [
+          0.3941025380366778,
+          0.9999999999999997,
+          -0.8246763966847177,
+          -0.616625831443316,
+          0.06709852256515092
+        ],
+        [
+          0.1948213914404566,
+          -0.8246763966847177,
+          0.9999999999999991,
+          0.6959015507791873,
+          -0.009211770150481297
+        ],
+        [
+          0.0614727339739391,
+          -0.616625831443316,
+          0.6959015507791873,
+          0.999999999999999,
+          -0.724517210650069
+        ],
+        [
+          0.10138989236702832,
+          0.06709852256515092,
+          -0.009211770150481297,
+          -0.724517210650069,
+          0.9999999999999998
+        ]
+      ],
+      "reward_plus_value_share": 1.0000000194386618,
+      "reward_plus_baseline_plus_future_share": 1.0000000701432303,
+      "reward_plus_value_gradient_relative_error": 1.0349876524069849e-06,
+      "three_component_gradient_relative_error": 2.27095705232592e-06,
+      "clip_factor_if_this_objective_were_stepped": 1.0,
+      "rows": 16384,
+      "maximum_behavior_ratio_error": 0.0,
+      "component_loss_values": {
+        "total": -1.0477378964424133e-09,
+        "reward": 1.5832483768463135e-08,
+        "value": 8.847564458847046e-09,
+        "current_baseline": 3.059394657611847e-07,
+        "future_bootstrap": 2.230517566204071e-07
+      }
+    }
+  },
+  "elapsed_seconds": 0.09210465000069235
+}

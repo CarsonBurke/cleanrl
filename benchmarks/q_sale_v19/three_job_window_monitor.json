@@ -1,0 +1,367 @@
+{
+  "captured_at_utc": "2026-11-14T20:20:58.134615+00:00",
+  "sampling_limitation": "Requested10s sampling began after owner20387/20388 and our20390/20391 had terminated. No in-window GPU memory series was captured by this monitor.",
+  "before_artifact": "benchmarks/q_sale_v19/three_job_window.json",
+  "first_manual_observation_without_recorded_timestamp": {
+    "running_ids": [
+      20387,
+      20390,
+      20391
+    ],
+    "terminal_ids": [
+      20388
+    ]
+  },
+  "post_window_active_jobs": [
+    {
+      "id": 20392,
+      "name": "sepclip_pooled_norm_v2_both",
+      "state": "running",
+      "maxParallelRuns": 6,
+      "priority": 0
+    },
+    {
+      "id": 20397,
+      "name": "q_sale_v19_fresh_fisher_fast",
+      "state": "running",
+      "maxParallelRuns": 2,
+      "priority": 5
+    }
+  ],
+  "post_window_gpu_snapshot_csv": "2026/11/14 13:20:58.096, 0, 7027, 32607, 2\n",
+  "mlq_job_timeline": [
+    {
+      "id": 20387,
+      "name": "q_sale_v20_fresh_ratio_clip02_pooled",
+      "state": "succeeded",
+      "createdAt": 1794686190585,
+      "finishedAt": 1794687540572,
+      "maxParallelRuns": 3,
+      "attempts": [
+        {
+          "id": 16298,
+          "jobId": 20387,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794686525233,
+          "finishedAt": 1794687540572,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16298"
+        }
+      ]
+    },
+    {
+      "id": 20388,
+      "name": "q_sale_v21_fresh_fisher_kl003_pooled",
+      "state": "succeeded",
+      "createdAt": 1794686190643,
+      "finishedAt": 1794687520199,
+      "maxParallelRuns": 3,
+      "attempts": [
+        {
+          "id": 16299,
+          "jobId": 20388,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794686535739,
+          "finishedAt": 1794687520199,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16299"
+        }
+      ]
+    },
+    {
+      "id": 20390,
+      "name": "q_sale_v19_fusion_foreach_final",
+      "state": "succeeded",
+      "createdAt": 1794686576958,
+      "finishedAt": 1794687569111,
+      "maxParallelRuns": 3,
+      "attempts": [
+        {
+          "id": 16300,
+          "jobId": 20390,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687424408,
+          "finishedAt": 1794687569111,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16300"
+        }
+      ]
+    },
+    {
+      "id": 20391,
+      "name": "q_sale_v19_fusion_contracts",
+      "state": "succeeded",
+      "createdAt": 1794686720843,
+      "finishedAt": 1794687578576,
+      "maxParallelRuns": 3,
+      "attempts": [
+        {
+          "id": 16301,
+          "jobId": 20391,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687520205,
+          "finishedAt": 1794687578576,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16301"
+        }
+      ]
+    },
+    {
+      "id": 20394,
+      "name": "q_sale_v19_head_reduction_benchmark",
+      "state": "succeeded",
+      "createdAt": 1794687118677,
+      "finishedAt": 1794687595418,
+      "maxParallelRuns": 3,
+      "attempts": [
+        {
+          "id": 16302,
+          "jobId": 20394,
+          "number": 1,
+          "state": "succeeded",
+          "maxParallelRuns": 3,
+          "exitCode": 0,
+          "createdAt": 1794687540579,
+          "finishedAt": 1794687595418,
+          "logDir": "/home/marvin/.local/state/mlqueue/attempts/16302"
+        }
+      ]
+    },
+    {
+      "id": 20395,
+      "name": "q_sale_tf32x3_contracts",
+      "state": "held",
+      "createdAt": 1794687325298,
+      "finishedAt": null,
+      "maxParallelRuns": 3,
+      "attempts": []
+    }
+  ],
+  "own_limit_restorations": [
+    {
+      "id": 20390,
+      "state": "succeeded",
+      "action": "already terminal; no admission impact, not modified",
+      "maxParallelRuns": 3
+    },
+    {
+      "id": 20391,
+      "state": "succeeded",
+      "action": "already terminal; no admission impact, not modified",
+      "maxParallelRuns": 3
+    },
+    {
+      "id": 20394,
+      "state": "succeeded",
+      "action": "already terminal; no admission impact, not modified",
+      "maxParallelRuns": 3
+    },
+    {
+      "id": 20395,
+      "state": "held",
+      "action": "restore max2",
+      "returncode": 0,
+      "stdout": "{\n  \"id\": 20395,\n  \"name\": \"q_sale_tf32x3_contracts\",\n  \"state\": \"held\",\n  \"eligibility\": \"held\",\n  \"maxParallelRuns\": 2,\n  \"priority\": 4,\n  \"cwd\": \"/home/marvin/Documents/repositories/cleanrl\",\n  \"context\": {\n    \"repository\": \"/home/marvin/Documents/repositories/cleanrl\",\n    \"worktree\": \"/home/marvin/Documents/repositories/cleanrl\",\n    \"subdirectory\": \"\"\n  },\n  \"args\": [\n    \".venv/bin/python\",\n    \"-u\",\n    \"scripts/benchmark_q_sale_tf32x3_v19.py\",\n    \"--contracts-only\",\n    \"--output-dir\",\n    \"benchmarks/q_sale_v18/tf32x3_contracts\"\n  ],\n  \"maxAttempts\": 1,\n  \"retryDelayMs\": 0,\n  \"timeLimitMs\": 1200000,\n  \"readySequence\": 18635,\n  \"attemptCount\": 0,\n  \"createdAt\": 1794687325298,\n  \"updatedAt\": 1794687657931,\n  \"attempts\": []\n}\n",
+      "stderr": "mise WARN  Error listing bin paths for aqua:oxc-project/oxc/oxlint@1.62.0: aqua registry file: '' must be a safe relative path (no absolute paths or parent directories)\nmise WARN  Error listing bin paths for aqua:oxc-project/oxc/oxlint@1.62.0: aqua registry file: '' must be a safe relative path (no absolute paths or parent directories)\n"
+    }
+  ],
+  "parent_before_snapshot": {
+    "time": 1794687424.0027149,
+    "scope": "Before temporary coordinated three-job diagnostic window; existing training jobs remain alive.",
+    "runs": {
+      "HalfCheetah-v4__q_sale_v20_fresh_ratio_clip02_pooled__1__1794686528": {
+        "step": 7306880,
+        "cumulative_SPS": 8180.46630859375
+      },
+      "HalfCheetah-v4__q_sale_v21_fresh_fisher_kl003_pooled__1__1794686539": {
+        "step": 7437952,
+        "cumulative_SPS": 8431.2822265625
+      }
+    },
+    "global_gpu": "8801, 74"
+  },
+  "retrospective_attempt_intervals": [
+    {
+      "id": 20387,
+      "name": "q_sale_v20_fresh_ratio_clip02_pooled",
+      "attempt_id": 16298,
+      "attempt_start_ms": 1794686525233,
+      "attempt_end_ms": 1794687540572,
+      "ownership": "other owner/context; not modified"
+    },
+    {
+      "id": 20388,
+      "name": "q_sale_v21_fresh_fisher_kl003_pooled",
+      "attempt_id": 16299,
+      "attempt_start_ms": 1794686535739,
+      "attempt_end_ms": 1794687520199,
+      "ownership": "other owner/context; not modified"
+    },
+    {
+      "id": 20390,
+      "name": "q_sale_v19_fusion_foreach_final",
+      "attempt_id": 16300,
+      "attempt_start_ms": 1794687424408,
+      "attempt_end_ms": 1794687569111,
+      "ownership": "ours"
+    },
+    {
+      "id": 20391,
+      "name": "q_sale_v19_fusion_contracts",
+      "attempt_id": 16301,
+      "attempt_start_ms": 1794687520205,
+      "attempt_end_ms": 1794687578576,
+      "ownership": "ours"
+    },
+    {
+      "id": 20392,
+      "name": "sepclip_pooled_norm_v2_both",
+      "attempt_id": 16303,
+      "attempt_start_ms": 1794687569117,
+      "attempt_end_ms": null,
+      "ownership": "other owner/context; not modified"
+    },
+    {
+      "id": 20394,
+      "name": "q_sale_v19_head_reduction_benchmark",
+      "attempt_id": 16302,
+      "attempt_start_ms": 1794687540579,
+      "attempt_end_ms": 1794687595418,
+      "ownership": "ours"
+    },
+    {
+      "id": 20397,
+      "name": "q_sale_v19_fresh_fisher_fast",
+      "attempt_id": 16304,
+      "attempt_start_ms": 1794687595423,
+      "attempt_end_ms": null,
+      "ownership": "ours"
+    }
+  ],
+  "retrospective_admission_segments": [
+    {
+      "start_utc": "2026-11-14T20:17:04.002715+00:00",
+      "end_utc": "2026-11-14T20:17:04.408000+00:00",
+      "seconds": 0.40528515625,
+      "active_job_ids": [
+        20387,
+        20388
+      ],
+      "active_count": 2
+    },
+    {
+      "start_utc": "2026-11-14T20:17:04.408000+00:00",
+      "end_utc": "2026-11-14T20:18:40.199000+00:00",
+      "seconds": 95.791,
+      "active_job_ids": [
+        20387,
+        20388,
+        20390
+      ],
+      "active_count": 3
+    },
+    {
+      "start_utc": "2026-11-14T20:18:40.199000+00:00",
+      "end_utc": "2026-11-14T20:18:40.205000+00:00",
+      "seconds": 0.006,
+      "active_job_ids": [
+        20387,
+        20390
+      ],
+      "active_count": 2
+    },
+    {
+      "start_utc": "2026-11-14T20:18:40.205000+00:00",
+      "end_utc": "2026-11-14T20:19:00.572000+00:00",
+      "seconds": 20.367,
+      "active_job_ids": [
+        20387,
+        20390,
+        20391
+      ],
+      "active_count": 3
+    },
+    {
+      "start_utc": "2026-11-14T20:19:00.572000+00:00",
+      "end_utc": "2026-11-14T20:19:00.579000+00:00",
+      "seconds": 0.007,
+      "active_job_ids": [
+        20390,
+        20391
+      ],
+      "active_count": 2
+    },
+    {
+      "start_utc": "2026-11-14T20:19:00.579000+00:00",
+      "end_utc": "2026-11-14T20:19:29.111000+00:00",
+      "seconds": 28.532,
+      "active_job_ids": [
+        20390,
+        20391,
+        20394
+      ],
+      "active_count": 3
+    },
+    {
+      "start_utc": "2026-11-14T20:19:29.111000+00:00",
+      "end_utc": "2026-11-14T20:19:29.117000+00:00",
+      "seconds": 0.006,
+      "active_job_ids": [
+        20391,
+        20394
+      ],
+      "active_count": 2
+    },
+    {
+      "start_utc": "2026-11-14T20:19:29.117000+00:00",
+      "end_utc": "2026-11-14T20:19:38.576000+00:00",
+      "seconds": 9.459,
+      "active_job_ids": [
+        20391,
+        20392,
+        20394
+      ],
+      "active_count": 3
+    },
+    {
+      "start_utc": "2026-11-14T20:19:38.576000+00:00",
+      "end_utc": "2026-11-14T20:19:55.418000+00:00",
+      "seconds": 16.842,
+      "active_job_ids": [
+        20392,
+        20394
+      ],
+      "active_count": 2
+    },
+    {
+      "start_utc": "2026-11-14T20:19:55.418000+00:00",
+      "end_utc": "2026-11-14T20:19:55.423000+00:00",
+      "seconds": 0.005,
+      "active_job_ids": [
+        20392
+      ],
+      "active_count": 1
+    },
+    {
+      "start_utc": "2026-11-14T20:19:55.423000+00:00",
+      "end_utc": "2026-11-14T20:20:58.134615+00:00",
+      "seconds": 62.711614990234374,
+      "active_job_ids": [
+        20392,
+        20397
+      ],
+      "active_count": 2
+    }
+  ],
+  "retrospective_method": "MLQ attempt.createdAt/finishedAt overlap over inspected IDs20383\u201320397; admission lifecycle, not sampled GPU-kernel concurrency. In-window GPU samples are unavailable.",
+  "owner_jobs_terminal_epoch_ms": 1794687540572,
+  "monitor_restoration_delay_after_owner_terminal_seconds": 117.56261499023438
+}

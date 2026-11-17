@@ -1,0 +1,90 @@
+{
+  "q_contrast_v1_ppo_ref": {
+    "run": "runs/HalfCheetah-v4__q_contrast_v1_ppo_ref__1__1794622548",
+    "label": "PPO reference",
+    "last_step": 7995008,
+    "metrics": {
+      "charts/episodic_return": {
+        "last": 7603.6396484375,
+        "last_step": 7995008
+      },
+      "losses/entropy": {
+        "last": -4.653302192687988,
+        "last_step": 7995008
+      },
+      "losses/approx_kl": {
+        "last": 0.00020346514065749943,
+        "last_step": 7995008
+      }
+    }
+  },
+  "q_contrast_v2_fresh_q": {
+    "run": "runs/HalfCheetah-v4__q_contrast_v2_fresh_q__1__1794623028",
+    "label": "Fresh Q, fixed penalty",
+    "last_step": 6717008,
+    "metrics": {
+      "charts/episodic_return": {
+        "last": 317.8118896484375,
+        "last_step": 6717008
+      },
+      "losses/entropy": {
+        "last": 0.843959391117096,
+        "last_step": 6700672
+      },
+      "losses/approx_kl": {
+        "last": 0.00016284848970826715,
+        "last_step": 6700672
+      },
+      "uncertainty/supported_fraction": {
+        "last": 1.0,
+        "last_step": 6700672
+      }
+    }
+  },
+  "q_contrast_v2_fresh_uncertain": {
+    "run": "runs/HalfCheetah-v4__q_contrast_v2_fresh_uncertain__1__1794623229",
+    "label": "Fresh Q + uncertainty, fixed penalty",
+    "last_step": 2454000,
+    "metrics": {
+      "charts/episodic_return": {
+        "last": -27.05870819091797,
+        "last_step": 2454000
+      },
+      "losses/entropy": {
+        "last": 3.0892767906188965,
+        "last_step": 2440832
+      },
+      "losses/approx_kl": {
+        "last": 3.758318052859977e-05,
+        "last_step": 2440832
+      },
+      "uncertainty/supported_fraction": {
+        "last": 0.1021050363779068,
+        "last_step": 2440832
+      }
+    }
+  },
+  "q_contrast_v2_fresh_cv": {
+    "run": "runs/HalfCheetah-v4__q_contrast_v2_fresh_cv__1__1794623284",
+    "label": "Fresh Q + return correction",
+    "last_step": 7995008,
+    "metrics": {
+      "charts/episodic_return": {
+        "last": 3268.646484375,
+        "last_step": 7995008
+      },
+      "losses/entropy": {
+        "last": -0.2420261800289154,
+        "last_step": 7995008
+      },
+      "losses/approx_kl": {
+        "last": 8.884848284651525e-06,
+        "last_step": 7995008
+      },
+      "uncertainty/supported_fraction": {
+        "last": 0.001109935576096177,
+        "last_step": 7995008
+      }
+    }
+  }
+}

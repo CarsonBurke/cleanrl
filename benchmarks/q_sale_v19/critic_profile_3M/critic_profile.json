@@ -1,0 +1,111 @@
+{
+  "checkpoint": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__q_sale_v18_fresh_fisher_kl003__1__1794683678/checkpoint_3014272.pt",
+  "checkpoint_sha256": "70e8390aef22737ec492b11862a0429353a7d1d591584b18f1a15ba108e0e48d",
+  "source": "/home/marvin/Documents/repositories/cleanrl/cleanrl/ppo_continuous_action_q_sale_pathwise_fisher_v18.py",
+  "source_sha256": "1a034dc7e51bed687e8e7c39d1f2f893d1ae3f4356f59eac4ceaf19b9a424a99",
+  "profiler_sha256": "1eefb699bc8b891f286bf98290c628adaee6a31fbbdc976b56def5318d603841",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "torch": "2.12.0+cu130",
+  "seed": 1,
+  "sample_count_per_burst": 262144,
+  "updates_per_burst": 1024,
+  "data_rows": 16384,
+  "warmed_bursts": [
+    {
+      "wall_s": 0.8199495389999356,
+      "cpu_s": 0.6665039999999998,
+      "gpu_stream_s": 0.8176446533203126
+    },
+    {
+      "wall_s": 1.0894098080025287,
+      "cpu_s": 0.23217299999999952,
+      "gpu_stream_s": 1.089377197265625
+    },
+    {
+      "wall_s": 1.0570809220007504,
+      "cpu_s": 1.0268500000000014,
+      "gpu_stream_s": 1.054855712890625
+    },
+    {
+      "wall_s": 0.9515697079987149,
+      "cpu_s": 0.9249570000000009,
+      "gpu_stream_s": 0.9515358276367187
+    },
+    {
+      "wall_s": 1.201815093998448,
+      "cpu_s": 1.0724720000000012,
+      "gpu_stream_s": 1.1995662841796875
+    }
+  ],
+  "instrumented_burst": {
+    "wall_s": 1.2996494219987653,
+    "cpu_s": 1.2615990000000004,
+    "gpu_stream_s": 1.2996263427734376
+  },
+  "section_us": {
+    "lap_sample_normalize": {
+      "mean": 41.30599944619462,
+      "median": 40.89599847793579,
+      "samples": 64
+    },
+    "diagnostic_weight_snapshots": {
+      "mean": 6.339500047033653,
+      "median": 6.175999995321035,
+      "samples": 64
+    },
+    "encoder_forward": {
+      "mean": 66.25850009731948,
+      "median": 65.5359998345375,
+      "samples": 64
+    },
+    "encoder_backward_norm": {
+      "mean": 94.30100175086409,
+      "median": 94.2080020904541,
+      "samples": 64
+    },
+    "encoder_adam": {
+      "mean": 27.80450021964498,
+      "median": 27.615999802947044,
+      "samples": 64
+    },
+    "critic_target_forward_beta": {
+      "mean": 215.98400129005313,
+      "median": 214.03200179338455,
+      "samples": 64
+    },
+    "critic_backward_norm": {
+      "mean": 106.56149860005826,
+      "median": 106.46399855613708,
+      "samples": 64
+    },
+    "critic_adam": {
+      "mean": 28.110499843023717,
+      "median": 26.655999943614006,
+      "samples": 64
+    },
+    "priorities_ranges_metrics": {
+      "mean": 45.323500293307006,
+      "median": 45.05600035190582,
+      "samples": 64
+    },
+    "history_writes": {
+      "mean": 21.083499828819185,
+      "median": 20.51199972629547,
+      "samples": 64
+    }
+  },
+  "trace_kernel_cuda_us_by_heuristic_category": {
+    "other": 27887.458000000348,
+    "lap_scan": 82.33600000000115,
+    "indexing_history_priority_mix": 1263.6229999999837,
+    "lap_searchsorted": 99.77400000000534,
+    "matrix_kernels": 10700.667999999954,
+    "compiled_fused_other": 2496.0099999999866,
+    "adam": 1569.558000000005,
+    "beta_sampling": 112.69900000001007
+  },
+  "trace_kernel_count": 10593,
+  "restore_scope": "Saved postfit models/Adam/targets/bounds/counters/raw fresh data/priorities/end normalizers; actor reset to saved behavior. A new continuation workload, not historical replay.",
+  "unsaved_state": "buffer.max_priority reconstructed as current saved-priority max; it does not affect sampling or SGD while no new rows are added.",
+  "measurement_scope": "Full warmed burst wall/CPU/GPU stream timings are throughput evidence under current co-run conditions. Section replay timings synchronize each marked graph and include external-event overhead; kernel categories are name heuristics, not exact stage attribution."
+}

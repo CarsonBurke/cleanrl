@@ -1,0 +1,37 @@
+{
+  "passed": 5,
+  "checks": [
+    "matrix-free Beta Fisher symmetry/PSD",
+    "joint-action Fisher equals summed per-factor quadratics",
+    "FP64 Fisher quadratic versus exact joint-KL centered second difference",
+    "damped CG true residual",
+    "policy/critic coordinate separation"
+  ],
+  "cg": {
+    "status": "converged",
+    "iterations": 14,
+    "recursive_residual_history": [
+      68.92481999643029,
+      11.601803591138339,
+      3.1056548337693637,
+      0.8073695316819723,
+      0.23455992473242146,
+      0.08241304674434184,
+      0.0126494974850439,
+      0.0024828569576317103,
+      0.0015793330945822232,
+      0.00031101273246919825,
+      0.0001848178546759733,
+      3.8307100772045545e-05,
+      8.898718413493252e-06,
+      1.037138153616657e-06,
+      1.0305188230970932e-07
+    ],
+    "true_relative_residual": 1.4951345864225116e-09,
+    "damping": 0.1,
+    "tolerance": 1e-08
+  },
+  "core_reference_sha256": "afc87749d3f075581a65bd4ed84179c47a49818eba82836a424060f18c203543",
+  "path_reference_sha256": "a024c8846781447563394121a8aa5f7ea5e43480badc8897336b018a5e713a63",
+  "model_sha256": "512ae70cd917996b9e314a6e51453e49d7a17b77010c5488ec7ff01e714c19ff"
+}

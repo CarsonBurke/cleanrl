@@ -1,0 +1,13 @@
+{
+  "passed": 6,
+  "checks": [
+    "compiled full raw+SALE path gradient additivity",
+    "pathwise mixed head/action sensitivity vs actor-gradient projection",
+    "implicit Beta second-moment derivative vs analytic truth",
+    "same-objective Beta score moment derivative vs analytic truth",
+    "clipped saved-moment Adam algebra vs actual CUDA Adam",
+    "snapshot identity and mismatched-current-basis rejection"
+  ],
+  "model_sha256": "56a8abda4cc58c7cb6083779fe91cc7a5d23e06e7d6ef35e036b1f479237ddb1",
+  "reference_sha256": "afc87749d3f075581a65bd4ed84179c47a49818eba82836a424060f18c203543"
+}

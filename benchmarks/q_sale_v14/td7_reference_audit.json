@@ -1,0 +1,3916 @@
+{
+  "status": "complete_read_only_audit",
+  "protocol": "Source/AST inspection and read-only scripts/_runs scalar+event-text inspection; no Torch import, model load, model inference, environment physics, or ML jobs.",
+  "seed": 1,
+  "environment": "HalfCheetah-v4",
+  "records": [
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_freshresearch_anchored_actor_v14__1__1791416270",
+      "variant": "td7_freshresearch_anchored_actor_v14",
+      "args_from_event_text": {
+        "exp_name": "td7_freshresearch_anchored_actor_v14",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 0.015625,
+        "diagnostic_interval": 2,
+        "holdout_envs": 0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "actor_encoder_mode": "frozen",
+        "critic_freq": 1,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 3301,
+          "last_step": 3332000,
+          "last_value": -183.57208251953125,
+          "last20_mean": -430.9060218811035,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -321.8925646791364,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -349.12351430760754,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -261.1472562940994,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -315.05223415865754,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": -310.83678247432897,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": -284.6795598398341,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": -210.58580017089844,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": -190.4764562172465,
+              "count": 101,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 101,
+          "last_step": 3325568,
+          "last_value": -603.7123413085938,
+          "last20_mean": -602.9313598632813,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -598.2637329101562,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -602.48388671875,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -608.856689453125,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -599.1016031901041,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": -595.2438151041666,
+              "count": 3,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": -594.3488362630209,
+              "count": 3,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": -598.1542561848959,
+              "count": 3,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": -597.6905721028646,
+              "count": 3,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 256,
+        "critic_steps_if_every_critic_freq": 256.0,
+        "delayed_actor_steps_if_replay_mode": 128.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 4.0,
+        "critic_row_draws_per_new_main_transition": 4.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 2.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_freshresearch_cadence_v10__1__1791411953",
+      "variant": "td7_freshresearch_cadence_v10",
+      "args_from_event_text": {
+        "exp_name": "td7_freshresearch_cadence_v10",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 32,
+        "env_threads": 2,
+        "updates_per_step": 0.0625,
+        "diagnostic_interval": 32,
+        "holdout_envs": 0,
+        "warmup_rollouts": 32,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 64,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 2009,
+          "last_step": 2040000,
+          "last_value": 6411.14501953125,
+          "last20_mean": 6211.702392578125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -392.085291041006,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1336.9059976634412,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 3057.4578018188477,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 4247.189564015605,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 5132.657447437248,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 5215.329039923035,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 5746.711255970567,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 5944.4835366049965,
+              "count": 91,
+              "partial_window": true
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 61,
+          "last_step": 2014848,
+          "last_value": 6930.50830078125,
+          "last20_mean": 6093.36328125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -588.1554158528646,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1521.1198120117188,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 3555.8838704427085,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 4856.293619791667,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 5540.903971354167,
+              "count": 3,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 4945.1025390625,
+              "count": 3,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 5733.433268229167,
+              "count": 3,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 7057.135498046875,
+              "count": 2,
+              "partial_window": true
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 512,
+        "logical_optimizer_steps_per_main_rollout": 32,
+        "critic_steps_if_every_critic_freq": 32.0,
+        "delayed_actor_steps_if_replay_mode": 16.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 16.0,
+        "critic_row_draws_per_new_main_transition": 16.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 8.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_freshresearch_integral_lambda_v11__1__1791412160",
+      "variant": "td7_freshresearch_integral_lambda_v11",
+      "args_from_event_text": {
+        "exp_name": "td7_freshresearch_integral_lambda_v11",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 32,
+        "env_threads": 2,
+        "updates_per_step": 0.0625,
+        "warmup_rollouts": 32,
+        "warmup_sigma": 0.6,
+        "integration_samples": 8,
+        "bootstrap_mode": "lambda",
+        "diagnostic_interval": 128,
+        "trace_lambda": 0.95,
+        "eval_interval": 64,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 2619,
+          "last_step": 2650000,
+          "last_value": 8718.1591796875,
+          "last20_mean": 8832.19091796875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -433.0364307365795,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1936.1583396278986,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 4650.874355807163,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 5621.706296410891,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 6335.542354772587,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 6608.4345799814355,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 8075.958056157178,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 8019.632428159808,
+              "count": 101,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 80,
+          "last_step": 2637440,
+          "last_value": 9525.03515625,
+          "last20_mean": 9073.74560546875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -601.3427937825521,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 2749.7650146484375,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 5717.130696614583,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 5802.767415364583,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 6770.76025390625,
+              "count": 3,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 7456.120768229167,
+              "count": 3,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 8819.193033854166,
+              "count": 3,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 8929.589518229166,
+              "count": 3,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 512,
+        "logical_optimizer_steps_per_main_rollout": 32,
+        "critic_steps_if_every_critic_freq": 32.0,
+        "delayed_actor_steps_if_replay_mode": 16.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 16.0,
+        "critic_row_draws_per_new_main_transition": 16.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 8.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_freshresearch_largebatch_4pass_v13__1__1791412617",
+      "variant": "td7_freshresearch_largebatch_4pass_v13",
+      "args_from_event_text": {
+        "exp_name": "td7_freshresearch_largebatch_4pass_v13",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 0.015625,
+        "diagnostic_interval": 2,
+        "holdout_envs": 0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "critic_freq": 1,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 7964,
+          "last_step": 7995008,
+          "last_value": 10975.9912109375,
+          "last20_mean": 10760.240728759765,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -377.1655590510604,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -324.60804416165496,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -328.133700531308,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -317.6605062956857,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": -342.1139527877959,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": -306.85914596708693,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 4542.389085221998,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 6150.066252680108,
+              "count": 101,
+              "partial_window": false
+            },
+            "4000000": {
+              "mean": 8014.0290019724625,
+              "count": 101,
+              "partial_window": false
+            },
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 244,
+          "last_step": 7995008,
+          "last_value": 12499.578125,
+          "last20_mean": 10715.105419921874,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -536.9987182617188,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -594.7452799479166,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -594.6454874674479,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -592.3336385091146,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": -602.6341959635416,
+              "count": 3,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": -502.6819356282552,
+              "count": 3,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 4821.70068359375,
+              "count": 3,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 6172.986653645833,
+              "count": 3,
+              "partial_window": false
+            },
+            "4000000": {
+              "mean": 10196.455729166666,
+              "count": 3,
+              "partial_window": false
+            },
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 256,
+        "critic_steps_if_every_critic_freq": 256.0,
+        "delayed_actor_steps_if_replay_mode": 128.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 4.0,
+        "critic_row_draws_per_new_main_transition": 4.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 2.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_freshresearch_sparse_critic_v13__1__1791412443",
+      "variant": "td7_freshresearch_sparse_critic_v13",
+      "args_from_event_text": {
+        "exp_name": "td7_freshresearch_sparse_critic_v13",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 32,
+        "env_threads": 2,
+        "updates_per_step": 0.0625,
+        "diagnostic_interval": 32,
+        "holdout_envs": 0,
+        "warmup_rollouts": 32,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 64,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "critic_freq": 4,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 2287,
+          "last_step": 2318000,
+          "last_value": 7269.5673828125,
+          "last20_mean": 6752.640512084961,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -426.22423032250737,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 502.6691115539853,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 2852.8711843962715,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 4662.944899153002,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 4957.528769918007,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 4411.192991955446,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 5774.004183627591,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 5982.222863527808,
+              "count": 101,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 70,
+          "last_step": 2309760,
+          "last_value": 8161.0283203125,
+          "last20_mean": 6508.171726989746,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -598.5615437825521,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1412.3252360026042,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 3613.98828125,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 5346.432942708333,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 5835.147786458333,
+              "count": 3,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 4644.78466796875,
+              "count": 3,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 6687.129231770833,
+              "count": 3,
+              "partial_window": false
+            },
+            "2000000": {
+              "mean": 4522.324289957683,
+              "count": 3,
+              "partial_window": false
+            },
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 512,
+        "logical_optimizer_steps_per_main_rollout": 32,
+        "critic_steps_if_every_critic_freq": 8.0,
+        "delayed_actor_steps_if_replay_mode": 16.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 16.0,
+        "critic_row_draws_per_new_main_transition": 4.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 8.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_analytic_moments_v21__1__1791420346",
+      "variant": "td7_latentq_analytic_moments_v21",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_analytic_moments_v21",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 984,
+          "last_step": 1015008,
+          "last_value": -420.9714050292969,
+          "last20_mean": -434.1769454956055,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -516.2327244069317,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -496.5559837416847,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -462.85175467009594,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -494.3695660581683,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": -433.01600323301375,
+              "count": 66,
+              "partial_window": true
+            },
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 30,
+          "last_step": 999040,
+          "last_value": -482.6645202636719,
+          "last20_mean": -547.060400390625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -594.9968668619791,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -598.9421793619791,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -520.5959981282552,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -537.9034118652344,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_dual_v2__1__1790302318",
+      "variant": "td7_latentq_dual_v2",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_dual_v2",
+        "seed": 1,
+        "save_model": false,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 1000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 496,
+          "last_step": 495999,
+          "last_value": 14545.791015625,
+          "last20_mean": 15124.3875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 9517.990317382813,
+              "count": 100,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 13683.364130859374,
+              "count": 100,
+              "partial_window": false
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 100,
+          "last_step": 495000,
+          "last_value": 15869.421875,
+          "last20_mean": 15954.856640625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 9896.272135416666,
+              "count": 21,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 14997.993722098214,
+              "count": 21,
+              "partial_window": false
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_fresh_sale_v9__1__1791405636",
+      "variant": "td7_latentq_fresh_sale_v9",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_fresh_sale_v9",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 787,
+          "last_step": 818000,
+          "last_value": 7510.8095703125,
+          "last20_mean": 7834.5874694824215,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 1132.2638738084547,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 3237.244272024325,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 5628.180243469996,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 7797.090285259745,
+              "count": 69,
+              "partial_window": true
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 24,
+          "last_step": 802432,
+          "last_value": 6199.94091796875,
+          "last20_mean": 6511.456494140625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 2142.6602071126304,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 3656.57958984375,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 7667.72998046875,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 7710.273681640625,
+              "count": 2,
+              "partial_window": true
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_hermite_v1__1__1790302566",
+      "variant": "td7_latentq_hermite_v1",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_hermite_v1",
+        "seed": 1,
+        "save_model": false,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 1000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 139,
+          "last_step": 138999,
+          "last_value": 9331.8505859375,
+          "last20_mean": 8921.275244140625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 7946.920311402739,
+              "count": 89,
+              "partial_window": true
+            },
+            "300000": null,
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 28,
+          "last_step": 135000,
+          "last_value": 9326.0625,
+          "last20_mean": 7728.510278320313,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 8115.765109592014,
+              "count": 18,
+              "partial_window": true
+            },
+            "300000": null,
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_hermite_v1_order0__1__1790302215",
+      "variant": "td7_latentq_hermite_v1_order0",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_hermite_v1_order0",
+        "seed": 1,
+        "save_model": false,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 1000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 0,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 315,
+          "last_step": 314999,
+          "last_value": 12458.8046875,
+          "last20_mean": 12233.869482421875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 7827.874182128906,
+              "count": 100,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 11756.888694411058,
+              "count": 65,
+              "partial_window": true
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 63,
+          "last_step": 310000,
+          "last_value": 12007.84765625,
+          "last20_mean": 12140.0107421875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 8178.8823009672615,
+              "count": 21,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 12257.723257211539,
+              "count": 13,
+              "partial_window": true
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_integral_only_v16__1__1791416585",
+      "variant": "td7_latentq_integral_only_v16",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_integral_only_v16",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "integration_samples": 8,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 853,
+          "last_step": 884000,
+          "last_value": 10151.201171875,
+          "last20_mean": 8321.990143966676,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 1228.197519094637,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 5921.9764613161,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 7369.610475747892,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 9871.98850265352,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 26,
+          "last_step": 867968,
+          "last_value": 11512.78125,
+          "last20_mean": 8626.910278320312,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 3497.5747884114585,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 6633.410481770833,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 8053.633951822917,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 9334.03662109375,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_lambda_future_cv_v18__1__1791417983",
+      "variant": "td7_latentq_lambda_future_cv_v18",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_lambda_future_cv_v18",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "cv_strength": 1.0,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 591,
+          "last_step": 622000,
+          "last_value": 116.66726684570312,
+          "last20_mean": 34.0674861907959,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -335.5263122143132,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -331.9329469888517,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -120.18278979783011,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 18,
+          "last_step": 605824,
+          "last_value": 42.80356216430664,
+          "last20_mean": -316.8809904522366,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -405.26137288411456,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": -439.22276814778644,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": -2.4179325103759766,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_lambda_only_v17__1__1791417382",
+      "variant": "td7_latentq_lambda_only_v17",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_lambda_only_v17",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 574,
+          "last_step": 605008,
+          "last_value": 1223.63037109375,
+          "last20_mean": 1328.187353515625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -103.55727555964253,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 983.767082289894,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1059.3037769582013,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 17,
+          "last_step": 573056,
+          "last_value": 1477.1802978515625,
+          "last20_mean": 799.0095340504366,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 86.9873758951823,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1268.530517578125,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 743.0246785481771,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_lambda_refresh_cv_v20__1__1791419329",
+      "variant": "td7_latentq_lambda_refresh_cv_v20",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_lambda_refresh_cv_v20",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1017,
+          "last_step": 1048000,
+          "last_value": 1813.62060546875,
+          "last20_mean": 1448.7522277832031,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -267.1998833193637,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 786.30381215917,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1001.2373367937485,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 1572.3047790527344,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 1665.2886457346906,
+              "count": 99,
+              "partial_window": true
+            },
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 31,
+          "last_step": 1031808,
+          "last_value": 1819.4434814453125,
+          "last20_mean": 1510.6244537353516,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -116.24049123128255,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 572.4962259928385,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1153.290262858073,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 1768.1596272786458,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 1644.37255859375,
+              "count": 3,
+              "partial_window": true
+            },
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_lambda_snapshot_cv_v19__1__1791418443",
+      "variant": "td7_latentq_lambda_snapshot_cv_v19",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_lambda_snapshot_cv_v19",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 755,
+          "last_step": 786000,
+          "last_value": 1597.926025390625,
+          "last20_mean": 1400.1285583496094,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -186.59054277674986,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 878.1763613861386,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1197.7958259204827,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 23,
+          "last_step": 769664,
+          "last_value": 1765.4549560546875,
+          "last20_mean": 1272.6157905578614,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 47.299678802490234,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1285.0281778971355,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1467.914082845052,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_plain__1__1791401856",
+      "variant": "td7_latentq_onpolicy_v8_replay_plain",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_onpolicy_v8_replay_plain",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 3000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "actor_mode": "replay",
+        "actor_sale": false,
+        "target_kl": 0.03,
+        "cg_iters": 10,
+        "cg_damping": 0.1,
+        "entropy_budget": 0.5,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 607,
+          "last_step": 638000,
+          "last_value": 14561.2421875,
+          "last20_mean": 14457.8345703125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 4505.556306744566,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 11701.906259668936,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 13188.457596882736,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 18,
+          "last_step": 605824,
+          "last_value": 14475.408203125,
+          "last20_mean": 11202.90052625868,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 6986.513834635417,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 12196.749348958334,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 13892.326822916666,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale__1__1791395613",
+      "variant": "td7_latentq_onpolicy_v8_replay_sale",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_onpolicy_v8_replay_sale",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 3000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "actor_mode": "replay",
+        "actor_sale": true,
+        "target_kl": 0.03,
+        "cg_iters": 10,
+        "cg_damping": 0.1,
+        "entropy_budget": 0.5,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 787,
+          "last_step": 818000,
+          "last_value": 16336.708984375,
+          "last20_mean": 16208.214453125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 4071.555262461747,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 11990.513229521195,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 15400.14106977104,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 15829.738518314085,
+              "count": 69,
+              "partial_window": true
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 24,
+          "last_step": 802432,
+          "last_value": 17081.732421875,
+          "last20_mean": 15064.93779296875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 6696.3388671875,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 13157.963216145834,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 16310.453776041666,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 17074.4189453125,
+              "count": 2,
+              "partial_window": true
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale_ns64__1__1792610119",
+      "variant": "td7_latentq_onpolicy_v8_replay_sale_ns64",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_onpolicy_v8_replay_sale_ns64",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 2000000,
+        "num_envs": 16,
+        "num_steps": 64,
+        "env_threads": 2,
+        "actor_mode": "replay",
+        "actor_sale": true,
+        "target_kl": 0.03,
+        "cg_iters": 10,
+        "cg_damping": 0.1,
+        "entropy_budget": 0.5,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 25,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 5,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1968,
+          "last_step": 1999008,
+          "last_value": 13722.2763671875,
+          "last20_mean": 17442.955126953126,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 8031.270403418211,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 14578.576466777537,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 15952.724976794554,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 16830.353302908417,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 16849.48557394802,
+              "count": 101,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 16995.98217048267,
+              "count": 101,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 17111.58262347231,
+              "count": 101,
+              "partial_window": false
+            },
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 388,
+          "last_step": 1999488,
+          "last_value": 19242.8359375,
+          "last20_mean": 18726.59033203125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 9485.118994140625,
+              "count": 20,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 15396.114013671875,
+              "count": 20,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 17093.79384765625,
+              "count": 20,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 17590.752981085527,
+              "count": 19,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 17754.05581825658,
+              "count": 19,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 18010.548828125,
+              "count": 20,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 18528.693256578947,
+              "count": 19,
+              "partial_window": false
+            },
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 1024,
+        "logical_optimizer_steps_per_main_rollout": 1024,
+        "critic_steps_if_every_critic_freq": 1024.0,
+        "delayed_actor_steps_if_replay_mode": 512.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_tr__1__1791395587",
+      "variant": "td7_latentq_onpolicy_v8_tr",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_onpolicy_v8_tr",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "actor_mode": "trust_region",
+        "actor_sale": false,
+        "target_kl": 0.03,
+        "cg_iters": 10,
+        "cg_damping": 0.1,
+        "entropy_budget": 0.5,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1017,
+          "last_step": 1048000,
+          "last_value": 3261.52880859375,
+          "last20_mean": 3199.171600341797,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 7.0660882254343225,
+              "count": 101,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 468.05744647035505,
+              "count": 101,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1354.0695184386602,
+              "count": 101,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 2598.055655602181,
+              "count": 101,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 3007.7121164341165,
+              "count": 99,
+              "partial_window": true
+            },
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 31,
+          "last_step": 1031808,
+          "last_value": 3766.31689453125,
+          "last20_mean": 2601.2839416503907,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 18.29518723487854,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 769.7764485677084,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1645.8282470703125,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 3091.725830078125,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 3651.3291829427085,
+              "count": 3,
+              "partial_window": true
+            },
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_paired_lambda_center_v25__1__1791423956",
+      "variant": "td7_latentq_paired_lambda_center_v25",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_paired_lambda_center_v25",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "max_grad_norm": 0.5,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 705,
+          "last_step": 912128,
+          "last_value": -347.7198486328125,
+          "last20_mean": -201.42107276916505,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -96.72037231326104,
+              "count": 80,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 174.91415703594686,
+              "count": 80,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 20.31923289299011,
+              "count": 80,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -432.7582276750494,
+              "count": 81,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 21,
+          "last_step": 876160,
+          "last_value": -259.07244873046875,
+          "last20_mean": 32.25069745779037,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 175.6894760131836,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 44.22295061747233,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 355.2448516686757,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": -699.4325764973959,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_paired_lambda_coverage_v24__1__1791423004",
+      "variant": "td7_latentq_paired_lambda_coverage_v24",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_paired_lambda_coverage_v24",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "max_grad_norm": 0.5,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 607,
+          "last_step": 789552,
+          "last_value": 2824.577392578125,
+          "last20_mean": 2292.797644042969,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -79.33608530759811,
+              "count": 80,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1695.2719541549682,
+              "count": 80,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1250.4311058998107,
+              "count": 80,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 18,
+          "last_step": 753280,
+          "last_value": 2913.1396484375,
+          "last20_mean": 2330.7009455362954,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 225.1714121500651,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 2985.260498046875,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 2298.691650390625,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_paired_lambda_sale_v22__1__1791421627",
+      "variant": "td7_latentq_paired_lambda_sale_v22",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_paired_lambda_sale_v22",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "max_grad_norm": 0.5,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1,
+          "last_step": 32000,
+          "last_value": -296.9516906738281,
+          "last20_mean": -296.9516906738281,
+          "matched_pm50k": {
+            "100000": null,
+            "300000": null,
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 0,
+          "last_step": null,
+          "last_value": null,
+          "last20_mean": null,
+          "matched_pm50k": {
+            "100000": null,
+            "300000": null,
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_paired_lambda_sale_v23__1__1791421883",
+      "variant": "td7_latentq_paired_lambda_sale_v23",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_paired_lambda_sale_v23",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "max_grad_norm": 0.5,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 689,
+          "last_step": 892032,
+          "last_value": 631.7658081054688,
+          "last20_mean": 1628.7122589111327,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -165.49111166596413,
+              "count": 80,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1035.7504249572753,
+              "count": 80,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 2165.0452472686766,
+              "count": 80,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 2099.7522985670303,
+              "count": 81,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 21,
+          "last_step": 876160,
+          "last_value": -325.46563720703125,
+          "last20_mean": 2366.9553216934205,
+          "matched_pm50k": {
+            "100000": {
+              "mean": -232.91734186808267,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 1643.73046875,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 3851.5882975260415,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 3424.427490234375,
+              "count": 3,
+              "partial_window": false
+            },
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_paired_replay_coverage_v26__1__1791424911",
+      "variant": "td7_latentq_paired_replay_coverage_v26",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_paired_replay_coverage_v26",
+        "seed": 1,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "num_envs": 16,
+        "num_steps": 1024,
+        "env_threads": 2,
+        "updates_per_step": 1.0,
+        "warmup_rollouts": 1,
+        "warmup_sigma": 0.6,
+        "trace_lambda": 0.95,
+        "trace_horizon": 32,
+        "hermite_order": 2,
+        "eval_interval": 2,
+        "eval_eps": 10,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "max_grad_norm": 0.5,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 460,
+          "last_step": 605696,
+          "last_value": 11.52519416809082,
+          "last20_mean": 161.2602891921997,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 48.78744868040085,
+              "count": 80,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 3095.1108043670656,
+              "count": 80,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1008.4138449430466,
+              "count": 80,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 14,
+          "last_step": 589440,
+          "last_value": 93.95272064208984,
+          "last20_mean": 1817.6385416303362,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 176.46326192220053,
+              "count": 3,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 3734.814453125,
+              "count": 3,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 1072.2497253417969,
+              "count": 3,
+              "partial_window": false
+            },
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "main_rollout_rows": 16384,
+        "logical_optimizer_steps_per_main_rollout": 16384,
+        "critic_steps_if_every_critic_freq": 16384.0,
+        "delayed_actor_steps_if_replay_mode": 8192.0,
+        "qualification": "Nominal simple cadence, not exact counters. Trust-region actor is instead1step/rollout; paired branch rows/change-specific split samplers invalidate a per-total-physics interpretation.",
+        "encoder_row_draws_per_new_main_transition": 256.0,
+        "critic_row_draws_per_new_main_transition": 256.0,
+        "actor_row_draws_per_new_main_transition_if_delayed_adam": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic current policy mean, verify source for algorithm-specific exceptions"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_preaction_fresh_optimism_v27__1__1792812977",
+      "variant": "td7_latentq_preaction_fresh_optimism_v27",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_preaction_fresh_optimism_v27",
+        "seed": 1,
+        "save_model": false,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 2000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003,
+        "fresh_tail_weight": 0.01
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1708,
+          "last_step": 1707999,
+          "last_value": 18046.447265625,
+          "last20_mean": 18181.1224609375,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 10127.756159667968,
+              "count": 100,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 14141.391581344604,
+              "count": 100,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 16125.006982421875,
+              "count": 100,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 17003.9413520813,
+              "count": 100,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 17812.99775390625,
+              "count": 100,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 17633.337797851564,
+              "count": 100,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 18226.37991648707,
+              "count": 58,
+              "partial_window": true
+            },
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 342,
+          "last_step": 1705000,
+          "last_value": 19241.798828125,
+          "last20_mean": 19102.22431640625,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 11203.13757905506,
+              "count": 21,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 15519.930989583334,
+              "count": 21,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 17481.86681547619,
+              "count": 21,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 18636.47191220238,
+              "count": 21,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 18650.936011904763,
+              "count": 21,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 18750.32542782738,
+              "count": 21,
+              "partial_window": false
+            },
+            "1700000": {
+              "mean": 19156.2001953125,
+              "count": 12,
+              "partial_window": true
+            },
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_preaction_v5__1__1790306834",
+      "variant": "td7_latentq_preaction_v5",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_preaction_v5",
+        "seed": 1,
+        "save_model": false,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 313,
+          "last_step": 312999,
+          "last_value": 15901.9833984375,
+          "last20_mean": 15726.28662109375,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 10644.149516601563,
+              "count": 100,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 15244.829016307043,
+              "count": 63,
+              "partial_window": true
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 63,
+          "last_step": 310000,
+          "last_value": 16234.7763671875,
+          "last20_mean": 15771.2673828125,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 11066.571219308036,
+              "count": 21,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 16167.473557692309,
+              "count": 13,
+              "partial_window": true
+            },
+            "500000": null,
+            "800000": null,
+            "1000000": null,
+            "1200000": null,
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    },
+    {
+      "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_preaction_v5__1__1790309009",
+      "variant": "td7_latentq_preaction_v5",
+      "args_from_event_text": {
+        "exp_name": "td7_latentq_preaction_v5",
+        "seed": 1,
+        "save_model": true,
+        "compile": true,
+        "env_id": "HalfCheetah-v4",
+        "total_timesteps": 8000000,
+        "learning_starts": 25000,
+        "warmup_sigma": 0.6,
+        "hermite_order": 2,
+        "eval_freq": 5000,
+        "eval_eps": 10,
+        "buffer_size": 1000000,
+        "batch_size": 256,
+        "gamma": 0.99,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2,
+        "alpha_lr": 0.001,
+        "policy_freq": 2,
+        "lap_alpha": 0.4,
+        "min_priority": 1.0,
+        "max_eps_when_checkpointing": 20,
+        "steps_before_checkpointing": 750000,
+        "reset_weight": 0.9,
+        "zs_dim": 256,
+        "hidden_dim": 256,
+        "encoder_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "actor_lr": 0.0003
+      },
+      "returns": {
+        "charts/episodic_return": {
+          "count": 1389,
+          "last_step": 1388999,
+          "last_value": 18045.666015625,
+          "last20_mean": 18255.67646484375,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 10054.519942626954,
+              "count": 100,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 14434.083869628907,
+              "count": 100,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 16069.85018310547,
+              "count": 100,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 17157.524052734374,
+              "count": 100,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 17558.0452734375,
+              "count": 100,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 17474.365737342836,
+              "count": 100,
+              "partial_window": false
+            },
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        },
+        "eval/episodic_return": {
+          "count": 278,
+          "last_step": 1385000,
+          "last_value": 18857.2109375,
+          "last20_mean": 18859.17607421875,
+          "matched_pm50k": {
+            "100000": {
+              "mean": 10619.58921595982,
+              "count": 21,
+              "partial_window": false
+            },
+            "300000": {
+              "mean": 16256.215866815477,
+              "count": 21,
+              "partial_window": false
+            },
+            "500000": {
+              "mean": 17407.783110119046,
+              "count": 21,
+              "partial_window": false
+            },
+            "800000": {
+              "mean": 18059.97535342262,
+              "count": 21,
+              "partial_window": false
+            },
+            "1000000": {
+              "mean": 18485.102120535714,
+              "count": 21,
+              "partial_window": false
+            },
+            "1200000": {
+              "mean": 18592.73995535714,
+              "count": 21,
+              "partial_window": false
+            },
+            "1700000": null,
+            "2000000": null,
+            "4000000": null,
+            "8000000": null
+          }
+        }
+      },
+      "nominal_schedule_from_recorded_args": {
+        "critic_and_encoder_steps_per_training_transition": 1,
+        "delayed_actor_steps_per_training_transition": 0.5,
+        "qualification": "Delayed episode-burst/checkpoint assessment, initial warmup and final unflushed episodes can change exact finite-run counters.",
+        "critic_row_draws_per_training_transition": 256,
+        "actor_row_draws_per_training_transition": 128.0,
+        "coverage_warning": "Draw counts do not imply unique/equal row coverage. For replay they are compute/new-data ratios, not fresh-rollout passes; paired branch physics changes the denominator."
+      },
+      "eval_policy_definition": "deterministic selected checkpoint mean; selection uses minimum stochastic training episode return"
+    }
+  ],
+  "step_comparison": "Training environment-transition steps for charts/episodic_return and eval/episodic_return; separate evaluation physics is not charged to global_step. Paired branch variants charge branch physics. Matched windows are descriptive means over +/-50000 recorded training transitions, no extrapolation beyond recorded data.",
+  "source_limit": "Source hashes below identify the current checkout. Old TensorBoard hyperparameters do not record implementation hashes, so exact historical source identity cannot be established from these logs alone. Duplicate preaction_v5 run names are preserved separately.",
+  "interpretation": [
+    "The strong local representatives are preaction_v5, its replay-equivalent fresh-optimism diagnostic v27, and v8 replay-SALE (including num_steps64). They are not evidence that an arbitrary mean/std-only critic learns well on fresh data.",
+    "v27 fresh refers to unseen-episode optimism diagnostics; its training still uses a million-row LAP replay buffer. v8 onpolicy refers to rollout/actor cadence; its critic is also replay-based.",
+    "V5/V27 center queries have direct mean/std/pre-action inputs AND an action-supervised SALE route. The actor mean changes the direct latent mean, the pre-action center u=mean, and SALE zsa(mean).",
+    "V5/V27 use realized-noise Hermite/Stein gradient supervision plus two direct TD anchors. Their critic is not simply a scalar value fit to a policy distribution.",
+    "V5/V27 Gaussian entropy is actively autotuned toward target_sigma0.1. Unpenalized Beta actors and no derivative/point supervision are material differences.",
+    "No single-seed result isolates the causal benefit of mean/std inputs or establishes epistemic uncertainty calibration. Earlier censored v1/v2 runs do not establish final inferiority or superiority.",
+    "V5/V27 evaluation uses a checkpoint policy selected through stochastic-training minimum-episode-return assessment; v8/v9 evaluate the current policy mean. Training returns include stochastic exploration and are different quantities.",
+    "Fresh v9 and replay v8 replay-SALE share the same 16x1024 cadence and nominal256 sampled passes, but freshness also changes retained coverage and priority-reset dynamics. Their large return gap is evidence about that package, not a unique mechanism diagnosis.",
+    "For replay references,256 critic sampled rows per new environment transition is a compute/new-data ratio, NOT256 passes over the fresh rollout. At a full1M buffer, one16k rollout yields about4.2M critic row draws over the historical buffer; fresh v9 concentrates the same number on16k current rows, before LAP imbalance.",
+    "Training global_step excludes separate evaluation-environment interactions. For example,10x1000-step HalfCheetah eval episodes every5000 training steps add roughly2 evaluation physics steps per training step; those are absent from the plotted training-step axis. Paired-branch research variants explicitly count branch physics, a different budget convention."
+  ],
+  "successful_representatives": {
+    "v27_replay_reference": "runs/HalfCheetah-v4__td7_latentq_preaction_fresh_optimism_v27__1__1792812977",
+    "v5_long_replay_reference": "runs/HalfCheetah-v4__td7_latentq_preaction_v5__1__1790309009",
+    "v8_replay_sale_rollout_reference": "runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale__1__1791395613",
+    "v8_replay_sale_ns64_reference": "runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale_ns64__1__1792610119",
+    "paired_fresh_cadence_comparator": "runs/HalfCheetah-v4__td7_latentq_fresh_sale_v9__1__1791405636"
+  },
+  "source_manifest": {
+    "td7_latentq_action_context_v4.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_action_context_v4.py",
+      "sha256": "92aca7a613ef2e0b9342d3657c0367cb456f9edbc600a0bde26dc9c5c5c59409",
+      "header": "# TD7 LATENT-Q ACTION CONTEXT v4 \u2014 expose (sampled action, policy mean, policy std) to one critic.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_action_integral_fresh_v11.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_action_integral_fresh_v11.py",
+      "sha256": "a0922b8bab2297a403bcfb4477d25a6e600e8e6e8c72e9788f189d3068dec33a",
+      "header": "# TD7 ACTION-INTEGRAL FRESH v11 \u2014 physical-action Q with frozen on-policy lambda labels.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 32,
+        "updates_per_step": 0.0625,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "target_sigma": 0.1
+      }
+    },
+    "td7_latentq_action_integral_score_fresh_v12.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_action_integral_score_fresh_v12.py",
+      "sha256": "daa985758a9e89fb5947d946bea0c487dfdfee9613f2ef48cf0de609ed52c260",
+      "header": "# TD7 ACTION-INTEGRAL SCORE FRESH v12 \u2014 likelihood-gradient diagnostic control.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 32,
+        "updates_per_step": 0.0625,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "target_sigma": 0.1
+      }
+    },
+    "td7_latentq_action_integral_td_v16.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_action_integral_td_v16.py",
+      "sha256": "0c1bb3f484687d8f81a2208c86be911912c3b45b24d4355b25b8305de9ef3714",
+      "header": "# TD7 ACTION-INTEGRAL TD v16 \u2014 physical-Q integral only, on original fresh v9 cadence.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_analytic_moments_v21.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_analytic_moments_v21.py",
+      "sha256": "eaedb295f5a0c0f711796a0a325da9d5b17f974438793e02357bc100495d976c",
+      "header": "# TD7 LATENT-Q ANALYTIC CLIPPED-GAUSSIAN MOMENTS v21.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_critic_probe_v15.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_critic_probe_v15.py",
+      "sha256": "e43d1b0f4bd0bd8fcf5dd1f64f46248895e38912c89a16c56de715f7add79616",
+      "header": "# TD7 LATENT-Q CRITIC PROBE v15 \u2014 controlled fresh versus replay critic data.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_dual_smooth_v3.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_dual_smooth_v3.py",
+      "sha256": "62da890e0101e233e5ef44fc95a9c3e3ad28b7a353d60105535e6fe92ee46ff6",
+      "header": "# TD7 LATENT-Q DUAL SMOOTH v3 \u2014 dual-point latent critic (v2) with TD7's target smoothing, exact.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_dual_v2.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_dual_v2.py",
+      "sha256": "ca038246539676b8c1816fe34c8bc8dec28b2eff7b516344b387b04a44e24d9d",
+      "header": "# TD7 LATENT-Q DUAL v2 \u2014 latent-Q Hermite critic (v1) that also learns at the realized action.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1
+      }
+    },
+    "td7_latentq_final_latent_v6.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_final_latent_v6.py",
+      "sha256": "41abf16cf2953a37e5be9d320e5086bb3de889e6587b199d2a39a8bd3e91c5f3",
+      "header": "# TD7 LATENT-Q FINAL-LAYER v6 \u2014 condition the distribution critic on both actor and noise latents.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_hermite_v1.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_hermite_v1.py",
+      "sha256": "0411888546f190764db4bbde517e56ac3a345f9e661eb6f7ccae88a6a670eca0",
+      "header": "# TD7 LATENT-Q HERMITE v1 \u2014 a critic over the policy's pre-action latent, on the fast TD7 base",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1
+      }
+    },
+    "td7_latentq_hidden_preaction_v7.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_hidden_preaction_v7.py",
+      "sha256": "e2883a8386615858a872ddd624e84ac5e6640e7f391dc1b72224193b938072c2",
+      "header": "# TD7 LATENT-Q HIDDEN-PREACTION v7 \u2014 condition Q on the actor's final hidden vector and noise latent.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_paired_lambda_center_v25.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_paired_lambda_center_v25.py",
+      "sha256": "05a2d180bec4eab05f3ba962acd495fd55654667bff2a747ccfe55caaca4b39d",
+      "header": "# TD7 PAIRED-LAMBDA CENTER v25 \u2014 compatible center and point supervision.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_paired_lambda_coverage_v24.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_paired_lambda_coverage_v24.py",
+      "sha256": "72f8cf9df9c67e099265e9e3e01cdfdb42ffd8d9a68892632619dcf7f92953ed",
+      "header": "# TD7 PAIRED-LAMBDA COVERAGE v24 \u2014 genuine action contrasts, original latent critic.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_paired_lambda_sale_v22.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_paired_lambda_sale_v22.py",
+      "sha256": "b743409c11b5037166d476dbfe3f29e4571fb8a660f89c535e2166f34771fd5b",
+      "header": "# TD7 PAIRED-LAMBDA SALE v22 \u2014 genuine action contrasts, original latent critic.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_paired_lambda_sale_v23.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_paired_lambda_sale_v23.py",
+      "sha256": "e5c6a462b5448a5643bebb9113f637d4fd038904e55cb9731d2698a281f56dde",
+      "header": "# TD7 PAIRED-LAMBDA SALE v23 \u2014 genuine action contrasts, original latent critic.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_paired_replay_coverage_v26.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_paired_replay_coverage_v26.py",
+      "sha256": "96a4dadce958d274faa5b39cc557ff910db922d4ed5ba26fa4731744ef2de1e6",
+      "header": "# TD7 PAIRED REPLAY COVERAGE v26 \u2014 joint critic and action-SALE history.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_action_tangent_v6.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_action_tangent_v6.py",
+      "sha256": "8ddf4d6e76625c2a26ea09f82562563ae4700acfd49a0e262c60c9e712eb54d7",
+      "header": "# TD7 LATENT-Q PRE-ACTION ACTION-TANGENT v6 \u2014 integrate noise through the explicit pre-action input.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 1,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_anchored_actor_v14.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_anchored_actor_v14.py",
+      "sha256": "9d5a83e558f3f9778e03af1be04263c328ad704b552970869e6ac964ec1d4250",
+      "header": "# TD7 LATENT-Q ANCHORED-ACTOR v14 \u2014 isolate SALE-induced policy motion.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 0.015625,
+        "batch_size": 256,
+        "critic_freq": 1,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_fresh_cadence_v10.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_fresh_cadence_v10.py",
+      "sha256": "f92410e9412335e7b24c00af9f330cd1f55513eae4cdf4f5746209ab22c50654",
+      "header": "# TD7 LATENT-Q FRESH-CADENCE v10 \u2014 collect before exhausting the fitted local critic.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 32,
+        "updates_per_step": 0.0625,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_fresh_optimism_v27.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_fresh_optimism_v27.py",
+      "sha256": "86234477210c6b45d388722d0f16b5a188dd823b350bf48f26166df8fff9305e",
+      "header": "# TD7 LATENT-Q PRE-ACTION FRESH-OPTIMISM v27 \u2014 v5 unchanged, plus a fresh-data optimism probe.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_fresh_sale_v9.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_fresh_sale_v9.py",
+      "sha256": "2c0b9acdefcd57b488df579b41d244a4478ca4e4856beb168b4dddd6661bedc7",
+      "header": "# TD7 LATENT-Q FRESH-SALE v9 \u2014 v8 replay-SALE with no cross-rollout replay.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_kalman_v1.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_kalman_v1.py",
+      "sha256": "b119111698efbdf1cb6093369c82b839c86bea2b98853eddf229e579a13d94ea",
+      "header": "# TD7 LATENT-Q PRE-ACTION KALMAN v1 \u2014 preaction v5 with each state's pathwise actor gradient scaled",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_lambda_cv_v18.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_lambda_cv_v18.py",
+      "sha256": "7177d11744e9601d8383272ebc0604d14099139498b1ee785b74cc4b6465676d",
+      "header": "# TD7 LATENT-Q LAMBDA CV v18 \u2014 future-only frozen Hermite control variates.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_lambda_refresh_cv_v20.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_lambda_refresh_cv_v20.py",
+      "sha256": "65e746f7a864113d874b911bf4ca58583d3a5c317a3c1b399242d13089f096f0",
+      "header": "# TD7 LATENT-Q REFRESHED LAMBDA BOOTSTRAP v20.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_lambda_snapshot_cv_v19.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_lambda_snapshot_cv_v19.py",
+      "sha256": "a4f289193b1be747fbe6dfb2af8f7d4bb5660340cfe6130919214a487f1bff1a",
+      "header": "# TD7 LATENT-Q SNAPSHOT-CALIBRATED LAMBDA CV v19.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_lambda_v17.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_lambda_v17.py",
+      "sha256": "268ec3830d24c7bb9764d9d6d103e76a86f959ad0b96bc6710c8c79c45d3faa1",
+      "header": "# TD7 PRE-ACTION LATENT-Q LAMBDA v17 \u2014 frozen behavior-policy lambda targets.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_onpolicy_v8.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_onpolicy_v8.py",
+      "sha256": "ecadd6aa676dd1583ec8379f0af9c2a499e081b943d20cfbe20da0f73790889f",
+      "header": "# TD7 LATENT-Q PRE-ACTION ON-POLICY v8 \u2014 v5's critic, PPO's data cadence, one actor step per rollout.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 1024,
+        "updates_per_step": 1.0,
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_sparse_critic_v13.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_sparse_critic_v13.py",
+      "sha256": "398b6ba9bdff0ce7fefe9afd9fdb74884326d5ffa42457c37376ddf31ccf72ba",
+      "header": "# TD7 LATENT-Q SPARSE-CRITIC v13 \u2014 critic-only fitting cadence control.",
+      "default_schedule": {
+        "num_envs": 16,
+        "num_steps": 32,
+        "updates_per_step": 0.0625,
+        "batch_size": 256,
+        "critic_freq": 4,
+        "policy_freq": 2,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_u_tangent_v7.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_u_tangent_v7.py",
+      "sha256": "22422a27622e42d0531463e8d311212ecc6fe26d11f366d3fdd6144d0825ba66",
+      "header": "# TD7 LATENT-Q PRE-ACTION U-TANGENT v7 \u2014 isolate the explicit-action noise tangent.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 1,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    },
+    "td7_latentq_preaction_v5.py": {
+      "path": "/home/marvin/Documents/repositories/cleanrl/cleanrl/td7/latentq/td7_latentq_preaction_v5.py",
+      "sha256": "df0cb6c8da707403f64fdf8dd3b64bf0ba2659f4e66573e051ec90ae86514713",
+      "header": "# TD7 LATENT-Q PRE-ACTION v5 \u2014 add the unclipped Gaussian action latent to v3's distribution critic.",
+      "default_schedule": {
+        "batch_size": 256,
+        "policy_freq": 2,
+        "buffer_size": 1000000,
+        "target_update_rate": 250,
+        "hermite_order": 2,
+        "target_sigma": 0.1,
+        "target_smoothing_sigma": 0.2
+      }
+    }
+  },
+  "v5_v27_current_source_ast_identity": {
+    "Actor": true,
+    "Encoder": true,
+    "EnsembleLinear": true,
+    "PreActionLatentTwinCritic": true,
+    "HostPolicy": true,
+    "TD7Agent._encoder_loss_fn": true,
+    "TD7Agent._critic_loss_fn": true,
+    "TD7Agent._actor_loss_fn": true,
+    "TD7Agent._entropy_fn": true,
+    "TD7Agent._make_step": true,
+    "TD7Agent.hard_update": true,
+    "TD7Agent.train_and_reset": true,
+    "TD7Agent.maybe_train_and_checkpoint": true
+  },
+  "v5_v27_learning_geometry": {
+    "direct_inputs": "raw state plus mean[D], std[D], pre-action u[D]; first critic layer state_dim+3*action_dim",
+    "sale_input": "actual physical action[D] only, not concat(mean,std). Online zsa(zs(s),executed_action) predicts detached online zs(next_state) by MSE.",
+    "center_query": "(mean,std,u=mean), zsa(zs,mean)",
+    "hermite_tangents": "t_mean=std*eps; t_std=0.5*std*(eps^2-1); t_u=t_mean; t_zsa=J_action_zsa(mean)*t_mean. Center plus composite directional tangent regresses realized TD target.",
+    "behavior_query": "(stored behavior mean,stored behavior std,stored pre-action u), SALE at executed clipped action; direct TD label.",
+    "point_query": "(executed action,0,executed action), SALE at executed action; direct TD label.",
+    "critic_loss": "equal1/3 average of original TD7 twin-summed Huber losses for center+tangent, behavior, and point; LAP priority uses maximum error across twins and all three channels.",
+    "actor": "state+SALE-state embedding -> Gaussian tanh mean and bounded logstd[-5,0]. Ascend twin-mean center Q(mean,std,u=mean) through direct inputs AND zsa(mean), with entropy Lagrangian -alpha*sum(logstd).",
+    "noise_budget": "Learned alpha targets E_states[sum_dims log(std)] = D*log(0.1), equivalently geometric-mean std0.1 across states/dimensions, not arithmetic-mean std. This is entropy/exploration pressure, not calibrated critic uncertainty.",
+    "bootstrap": "target actor mean; target distribution std fixed0.2; pre-action target u=mean and SALE zsa(mean); twin-min clipped by running range; one-step raw reward target.",
+    "replay": "million-row LAP replay; minibatch256; approximately one critic+encoder optimizer step per completed training transition and actor/alpha every second training step; episode-burst checkpoint cadence.",
+    "hard_targets": "every250 critic optimizer steps=64000 sampled rows; old fixed encoder copied into target before online encoder installed."
+  },
+  "v14_non_equivalence": {
+    "sale_route": "SALE distribution v14 changes zsa input from physical action[D] to concat(policy physical mean,std)[2D], predicting mean next embedding. The successful reference keeps action-supervised zsa.",
+    "derivative_identification": "V14 lacks realized-noise Hermite/Stein tangents and sigma-zero realized-action anchor supervision; scalar distribution TD fit alone leaves different identifiability.",
+    "preaction": "Reference critic also conditions on realized unclipped u and trains a behavior query; V14 has no such query/input.",
+    "actor": "Reference uses a SALE-conditioned Gaussian actor and learned entropy Lagrangian; V14 state-only Beta actor plus joint-KL validation is a different actor/control package.",
+    "data_schedule": "Reference replay actors consume replay states with about128 sampled row draws per new environment transition; V14 uses fresh actor states and320x512/16384=10 actor row draws/newtransition. Reference critic256 sampled row draws/newtransition versus V14default16. These are compute/data ratios; replay row draws are NOT visits to the new fresh states.",
+    "value_target": "Reference uses a delayed target actor mean and fixed target smoothing std0.2; NEW SALE distribution v14 uses rollout-frozen behavior-actor distribution moments. Reference uses raw states; SALE PPO versions normalize observations.",
+    "evaluation": "Reference v5/v27 checkpoint-mean evaluation must not be compared directly with stochastic training returns in new PPO versions."
+  },
+  "version_families_v8_to_v27": {
+    "v8": "Replay critic/SALE. actor_mode trust_region takes1 fresh natural-gradient/KL-sized step per rollout, or replay takes delayed Adam on replay samples. actor_sale is a separate control.",
+    "v9": "Fresh-only current rollout; same three-query Hermite/preaction/point critic, SALE actor, alpha autotuner and delayed actor. Defaults16x1024, updates_per_step1 ->16384 critic steps/rollout,256 sampled row passes.",
+    "v10": "Fresh-only32x16 cadence; updates_per_step1/16 ->32 critic+encoder steps over512 rows=16 sampled passes,16 delayed actor steps=8 actor row passes.",
+    "v11": "Fresh physical-action Q, antithetic action integration and frozen behavior lambda-return targets; not the latent mu/std critic.",
+    "v12": "Fresh physical-action integral critic with likelihood-ratio/score actor variant; not the latent mu/std critic.",
+    "v13": "Fresh latent three-query critic. Default512-row cadence, critic every4 logical steps ->4 critic passes,16 encoder passes,8 actor passes. largebatch_4pass run overrides16384-row cadence, updates_per_step1/64, critic_freq1 ->4 critic/encoder and2 actor passes.",
+    "v14": "Fresh latent critic plus anchored actor/encoder treatment; distinct from NEW ppo_continuous_action_q_sale_distribution_kl_v14.",
+    "v15": "Controlled critic_data fresh versus replay, while actor and encoder use independent uniform latest-rollout draws.",
+    "v16": "Fresh physical-action Q integral on v9long cadence, not latent-distribution Q.",
+    "v17_to_v20": "Fresh latent three-query Hermite critic with frozen behavior lambda(.95)/32 targets and optional future-value control variates/snapshots/refresh corrections. Full16x1024 cadence, default256 sampled row passes.",
+    "v21": "Fresh physically grounded quadratic+hinge action-Q with analytically integrated clipped-Gaussian moments and LAP-compensated MSE; not original Hermite latent critic.",
+    "v22_v23": "Fresh main+antithetic branch physics, paired odd/even center derivative supervision plus direct channels; actor/encoder/critic clipping. v23 corrects warmup snapshot observations. Total branch physics counts toward8M.",
+    "v24": "Fresh paired variant includes valid branch transitions in direct critic and SALE fits; actor/alpha remain main-only.",
+    "v25": "Fresh paired variant removes positive-std behavior-query TD loss and fits compatible paired-center and sigma-zero point channels.",
+    "v26": "Mixed critic/SALE point and branch history(replay) plus fresh lambda targets; actor/alpha remain fresh main-only. Main updates_per_step1 does not mean1update per TOTAL physical transition because branches add counted interactions.",
+    "v27": "V5 algorithm plus diagnostic-only unseen-episode optimism probe. Despite name fresh_optimism, training remains full historical LAP replay."
+  },
+  "fast_action_q_baseline": {
+    "path": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_fast_sdnoise_v1__1__1790302633",
+    "charts/episodic_return": {
+      "300000": {
+        "mean_pm50k": 15200.7731640625,
+        "count": 100
+      },
+      "500000": {
+        "mean_pm50k": 16239.68380859375,
+        "count": 100
+      },
+      "800000": {
+        "mean_pm50k": 16796.785556640625,
+        "count": 100
+      }
+    },
+    "eval/episodic_return": {
+      "300000": {
+        "mean_pm50k": 15960.311244419643,
+        "count": 21
+      },
+      "500000": {
+        "mean_pm50k": 17069.905133928572,
+        "count": 21
+      },
+      "800000": {
+        "mean_pm50k": 17338.894345238095,
+        "count": 21
+      }
+    }
+  },
+  "key_source_locations": {
+    "v5_direct_critic_inputs": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:180",
+    "v5_three_critic_queries_and_tangents": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:392",
+    "v5_actor_sale_and_entropy_routes": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:455",
+    "v5_lap_and_training_step": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:466",
+    "v5_checkpoint_assessment": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:539",
+    "v5_eval_policy_mean": "cleanrl/td7/latentq/td7_latentq_preaction_v5.py:563",
+    "v8_actor_control_and_rollout_updates": "cleanrl/td7/latentq/td7_latentq_preaction_onpolicy_v8.py:595",
+    "v8_current_mean_evaluation": "cleanrl/td7/latentq/td7_latentq_preaction_onpolicy_v8.py:831",
+    "new_sale_v14_distribution_sale_route": "cleanrl/ppo_continuous_action_q_sale_distribution_kl_v14.py:153",
+    "new_sale_v14_distribution_td": "cleanrl/ppo_continuous_action_q_sale_distribution_kl_v14.py:478"
+  },
+  "summary_table_800k_pm50k": [
+    {
+      "variant": "td7_latentq_fresh_sale_v9",
+      "run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_fresh_sale_v9__1__1791405636",
+      "training_return_mean": 7797.090285259745,
+      "deterministic_eval_return_mean": 7710.273681640625,
+      "partial_windows": true
+    },
+    {
+      "variant": "td7_latentq_onpolicy_v8_replay_sale",
+      "run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale__1__1791395613",
+      "training_return_mean": 15829.738518314085,
+      "deterministic_eval_return_mean": 17074.4189453125,
+      "partial_windows": true
+    },
+    {
+      "variant": "td7_latentq_onpolicy_v8_replay_sale_ns64",
+      "run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_onpolicy_v8_replay_sale_ns64__1__1792610119",
+      "training_return_mean": 16830.353302908417,
+      "deterministic_eval_return_mean": 17590.752981085527,
+      "partial_windows": false
+    },
+    {
+      "variant": "td7_latentq_preaction_fresh_optimism_v27",
+      "run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_preaction_fresh_optimism_v27__1__1792812977",
+      "training_return_mean": 17003.9413520813,
+      "deterministic_eval_return_mean": 18636.47191220238,
+      "partial_windows": false
+    },
+    {
+      "variant": "td7_latentq_preaction_v5",
+      "run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__td7_latentq_preaction_v5__1__1790309009",
+      "training_return_mean": 17157.524052734374,
+      "deterministic_eval_return_mean": 18059.97535342262,
+      "partial_windows": false
+    }
+  ],
+  "new_sale_v14_current_source_sha256": "ce0293be28f415dbad09d7d9e796aa243297279bdd72b1fb68b8d593238688cd",
+  "independent_review": {
+    "mode": "read-only code and artifact review",
+    "result": "no material geometry/replay/evaluation mismatch after wording corrections",
+    "corrections": [
+      "behavior-frozen V14 bootstrap actor, not current/target actor",
+      "geometric-mean/std-log entropy target, not arithmetic-mean std",
+      "replay row draws are compute/new-data ratios rather than fresh passes"
+    ]
+  }
+}
