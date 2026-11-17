@@ -1,0 +1,28 @@
+{
+  "code_sha256": "c9313cd00f26bc8d0268235ce00ea9161d4ccaa6045ae257bdb0f5863894ca98",
+  "endpoint_sha256": "de611fee44d577a5a485d53d5f9a7f82a4ed10dd895b2322aba81facbd68856d",
+  "source_pointwise": {
+    "16": {
+      "different_rows": 0,
+      "max_abs": 0.0
+    },
+    "160": {
+      "different_rows": 0,
+      "max_abs": 0.0
+    },
+    "4096": {
+      "different_rows": 0,
+      "max_abs": 0.0
+    }
+  },
+  "batch16_graph_us_inactive": {
+    "packed": 222.1475719998125,
+    "paired": 215.60929699626286
+  },
+  "replay": {
+    "differing": 0,
+    "max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_source_pair__1__1793742626"
+}

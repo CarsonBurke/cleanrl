@@ -1,0 +1,64 @@
+[
+ {
+  "config": "default",
+  "args": [],
+  "peak_process_mib": 7860,
+  "final_sps": 55668.0,
+  "steady_sps": 56380.15353499063,
+  "wall_s": 81.28727056796197,
+  "phase_s_per_iteration": {
+   "rollout_s": 0.1428936341258346,
+   "env_s": 0.5253820223886458,
+   "normalize_transfer_s": 0.012534052774798675,
+   "statistics_s": 0.0034514979772330796,
+   "critic_s": 0.02820436396926153,
+   "update_s": 0.06985351919639306,
+   "refresh_s": 0.000853649830086859,
+   "meta_s": 0.3695056399361032,
+   "reset_s": 0.00011431921624624338
+  }
+ },
+ {
+  "config": "threads4",
+  "args": [
+   "--env-threads",
+   "4"
+  ],
+  "peak_process_mib": 7860,
+  "final_sps": 66071.0,
+  "steady_sps": 66964.62135439379,
+  "wall_s": 68.53108673298266,
+  "phase_s_per_iteration": {
+   "rollout_s": 0.14607796268384965,
+   "env_s": 0.33814340194717785,
+   "normalize_transfer_s": 0.013095844933976893,
+   "statistics_s": 0.0034082355435754432,
+   "critic_s": 0.028162750583447395,
+   "update_s": 0.06959727662997167,
+   "refresh_s": 0.0008188789590170271,
+   "meta_s": 0.3694866524368036,
+   "reset_s": 0.0006481326971447371
+  }
+ },
+ {
+  "config": "eval",
+  "args": [
+   "--num-students",
+   "1",
+   "--freeze-teacher"
+  ],
+  "peak_process_mib": 1208,
+  "final_sps": 58217.0,
+  "steady_sps": 70685.54058473477,
+  "wall_s": 22.175155582022853,
+  "phase_s_per_iteration": {
+   "rollout_s": 0.045551567964377954,
+   "env_s": 0.15132300531277892,
+   "normalize_transfer_s": 0.008174047293904864,
+   "statistics_s": 0.003117565397692264,
+   "critic_s": 0.003836092333019268,
+   "update_s": 0.013975500571923177,
+   "refresh_s": 0.00020251593676101813
+  }
+ }
+]

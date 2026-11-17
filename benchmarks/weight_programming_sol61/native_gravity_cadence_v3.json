@@ -1,0 +1,44 @@
+{
+  "protocol": "smooth Fourier low-COM-bounce kinematic initialization; not validated gait or benchmark score",
+  "code_sha256": "6844061963909500aa74d0c01a0fd5cd3f44cab6d944268bca9b6cc8b8ca25ba",
+  "base_sha256": "4f167003661f91b3e2ef3006c725233cbe3997e0d80defd0f3c603fe226f85b4",
+  "hypotheses": {
+    "joint_feasibility": "Nominal native joint ranges as a seed-selection hypothesis, not hard bounds on later dynamics optimization.",
+    "clearance": "Unloaded foot capsule gap>=2mm; loaded foot penetration no worse than native cycle maximum plus1mm.",
+    "root_translation": "Exactly solved from COMx/z; joint Jacobian Jfoot-JCOM.",
+    "mean_height": "Common COM mean shift free; weak1e-3/m regularization only removes numerical gauge."
+  },
+  "harmonics": 6,
+  "max_nfev": 32,
+  "audits": [
+    {
+      "decisions": 10,
+      "initial_evaluation_ms": 13.22206600161735,
+      "residuals": 3811,
+      "variables": 79,
+      "cost": 8003.817169287882
+    },
+    {
+      "decisions": 8,
+      "initial_evaluation_ms": 9.287684006267227,
+      "residuals": 3051,
+      "variables": 79,
+      "cost": 13943.276781131512
+    }
+  ],
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "positive_control": {
+    "native_inverse_force_max_error": 4.4292391976341605e-10,
+    "root_force_rms": [
+      4.512345526312783e-12,
+      5.721220474789137e-11,
+      1.8107397548061287e-11
+    ],
+    "com_height_peak_to_peak": 0.05463571180970028
+  },
+  "native_ms": 29.339642002014443
+}

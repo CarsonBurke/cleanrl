@@ -1,0 +1,85 @@
+{
+  "native_ms": 0.7272520015249029,
+  "trials": [
+    {
+      "phase": 0,
+      "tick": 0,
+      "errors": {
+        "physical": 6.252776074688882e-13,
+        "raw_discrete": 29.17576316194598,
+        "corrected": 2.2737367544323206e-13
+      },
+      "correction_error": 2.8421709430404007e-13
+    },
+    {
+      "phase": 0,
+      "tick": 1,
+      "errors": {
+        "physical": 1.1368683772161603e-12,
+        "raw_discrete": 6095.137792344541,
+        "corrected": 1.3642420526593924e-11
+      },
+      "correction_error": 9.094947017729282e-13
+    },
+    {
+      "phase": 2,
+      "tick": 0,
+      "errors": {
+        "physical": 1.7053025658242404e-13,
+        "raw_discrete": 19.639792427896275,
+        "corrected": 7.105427357601002e-13
+      },
+      "correction_error": 2.8421709430404007e-13
+    },
+    {
+      "phase": 2,
+      "tick": 1,
+      "errors": {
+        "physical": 2.0463630789890885e-12,
+        "raw_discrete": 4092.41928343324,
+        "corrected": 1.318767317570746e-11
+      },
+      "correction_error": 4.547473508864641e-13
+    },
+    {
+      "phase": 6,
+      "tick": 0,
+      "errors": {
+        "physical": 1.7053025658242404e-13,
+        "raw_discrete": 24.564392282304837,
+        "corrected": 3.765876499528531e-13
+      },
+      "correction_error": 2.2737367544323206e-13
+    },
+    {
+      "phase": 6,
+      "tick": 1,
+      "errors": {
+        "physical": 5.9117155615240335e-12,
+        "raw_discrete": 5990.769374762895,
+        "corrected": 2.7284841053187847e-12
+      },
+      "correction_error": 4.547473508864641e-13
+    },
+    {
+      "phase": 8,
+      "tick": 0,
+      "errors": {
+        "physical": 1.4210854715202004e-13,
+        "raw_discrete": 18.980477921300718,
+        "corrected": 9.379164112033322e-13
+      },
+      "correction_error": 2.2737367544323206e-13
+    },
+    {
+      "phase": 8,
+      "tick": 1,
+      "errors": {
+        "physical": 9.094947017729282e-13,
+        "raw_discrete": 1325.973929487329,
+        "corrected": 3.410605131648481e-12
+      },
+      "correction_error": 2.2737367544323206e-13
+    }
+  ]
+}

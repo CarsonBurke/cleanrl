@@ -1,0 +1,246 @@
+"""Native control with contact-local line search and per-horizon trust regions.
+
+Unlike v2, backtracking continues inside the measured contact locality radius,
+and a failed horizon does not freeze subsequent receding-horizon problems.
+
+Every accepted iterate is a forward simulation from the actual reset. Native
+contact derivatives propose torque changes; nonlinear line search decides.
+No pose, gait, rotation, source policy, or free-state continuity constraints.
+The terminal whole-body velocity target is a planning heuristic; reported
+returns always use the untouched HalfCheetah reward and episode horizon.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import gymnasium
+import mujoco
+from mujoco.rollout import rollout
+import numpy as np
+
+
+class Planner:
+    def __init__(self, model, horizon=40, iterations=10):
+        self.model, self.data = model, mujoco.MjData(model)
+        self.horizon, self.iterations = horizon, iterations
+        self.dt = model.opt.timestep * 5
+        self.scale = np.r_[np.ones(9) * 0.4, np.ones(9) * 12]
+        self.scale[0] = 1
+        self.regularization = 0.1
+        self.timing = {'derivatives': 0., 'backward': 0., 'forward': 0.}
+        self.ledger = []
+
+    def com_velocity(self, state):
+        self.data.qpos[:], self.data.qvel[:] = state[:9], state[9:]
+        mujoco.mj_kinematics(self.model, self.data)
+        mujoco.mj_comPos(self.model, self.data)
+        mujoco.mj_comVel(self.model, self.data)
+        mujoco.mj_subtreeVel(self.model, self.data)
+        return float(self.data.subtree_linvel[1, 0])
+
+    def terminal(self, state, x0):
+        velocity = self.com_velocity(state)
+        return -(state[0] - x0) / self.dt + 0.16 * (velocity - 25)**2
+
+    def objective(self, states, commands):
+        return self.terminal(states[-1], states[0, 0]) + .1 * np.square(commands).sum()
+
+    def open_loop(self, start, commands):
+        states, _ = rollout(self.model, self.data, start, np.repeat(commands, 5, axis=0))
+        return np.vstack((start, states[4::5]))
+
+    def linearize(self, states, commands):
+        before = time.perf_counter()
+        n, width, epsilon = len(commands), 24, 1e-6
+        points = np.concatenate((states[:-1] / self.scale, commands), axis=1)
+        # Perturb physical coordinates by 1e-6, including contact-sensitive q.
+        widths = np.r_[epsilon / self.scale, np.full(6, epsilon)]
+        perturbations = np.concatenate((np.eye(width), -np.eye(width))) * widths
+        batch = points[:, None, :] + perturbations[None]
+        batch[:, :, 18:] = np.clip(batch[:, :, 18:], -1, 1)
+        denominators = (batch[:, :width] - batch[:, width:]).diagonal(axis1=1, axis2=2)
+        initial = (batch[:, :, :18] * self.scale).reshape(-1, 18)
+        controls = np.repeat(batch[:, :, 18:].reshape(-1, 1, 6), 5, axis=1)
+        following, _ = rollout(self.model, self.data, initial, controls)
+        following = following[:, -1].reshape(n, 2 * width, 18) / self.scale
+        derivatives = ((following[:, :width] - following[:, width:]) / denominators[:, :, None]).transpose(0, 2, 1)
+        self.timing['derivatives'] += time.perf_counter() - before
+        return derivatives[:, :, :18], derivatives[:, :, 18:]
+
+    @staticmethod
+    def box_step(hessian, gradient, lower, upper):
+        # Six-variable convex box QP. Coordinate descent supplies a feasible
+        # active set, then its free coordinates get the exact Newton solution.
+        value = np.clip(-np.linalg.solve(hessian, gradient), lower, upper)
+        for _ in range(30):
+            previous = value.copy()
+            for i in range(6):
+                value[i] = np.clip(value[i] - (hessian[i] @ value + gradient[i]) / hessian[i, i], lower[i], upper[i])
+            if np.max(abs(value - previous)) < 1e-8:
+                break
+        residual = hessian @ value + gradient
+        free = ((value > lower + 1e-7) & (value < upper - 1e-7)) | ((value <= lower + 1e-7) & (residual < 0)) | ((value >= upper - 1e-7) & (residual > 0))
+        return value, free
+
+    def backward(self, states, commands, a, b):
+        before = time.perf_counter()
+        end, epsilon = states[-1], 1e-6
+        velocity = self.com_velocity(end)
+        derivative = np.empty(18)
+        for i in range(18):
+            delta = np.eye(18)[i] * self.scale * epsilon
+            derivative[i] = (self.com_velocity(end + delta) - self.com_velocity(end - delta)) / (2 * epsilon)
+        vx = 0.32 * (velocity - 25) * derivative
+        vx[0] -= self.scale[0] / self.dt
+        vxx = 0.32 * np.outer(derivative, derivative)
+        feedforward, gain = np.zeros_like(commands), np.zeros((len(commands), 6, 18))
+        for t in reversed(range(len(commands))):
+            qx, qu = a[t].T @ vx, .2 * commands[t] + b[t].T @ vx
+            qxx = a[t].T @ vxx @ a[t]
+            quu = .2 * np.eye(6) + b[t].T @ vxx @ b[t]
+            qux = b[t].T @ vxx @ a[t]
+            stable = quu + self.regularization * np.eye(6)
+            k, free = self.box_step(stable, qu, -1 - commands[t], 1 - commands[t])
+            feedback = np.zeros((6, 18))
+            if free.any():
+                feedback[free] = -np.linalg.solve(stable[np.ix_(free, free)], qux[free])
+            feedforward[t], gain[t] = k, feedback
+            vx = qx + feedback.T @ qu + qux.T @ k + feedback.T @ quu @ k
+            vxx = qxx + feedback.T @ qux + qux.T @ feedback + feedback.T @ quu @ feedback
+            vxx = .5 * (vxx + vxx.T)
+        self.timing['backward'] += time.perf_counter() - before
+        return feedforward, gain
+
+    def forward(self, start, states, commands, feedforward, gain, alpha):
+        before = time.perf_counter()
+        mujoco.mj_resetData(self.model, self.data)
+        self.data.qpos[:], self.data.qvel[:] = start[:9], start[9:]
+        path, tape = [start.copy()], []
+        for t, old_command in enumerate(commands):
+            error = (path[-1] - states[t]) / self.scale
+            command = np.clip(old_command + alpha * feedforward[t] + gain[t] @ error, -1, 1)
+            self.data.ctrl[:] = command
+            mujoco.mj_step(self.model, self.data, nstep=5)
+            path.append(np.r_[self.data.qpos, self.data.qvel])
+            tape.append(command)
+        self.timing['forward'] += time.perf_counter() - before
+        return np.asarray(path), np.asarray(tape)
+
+    def plan(self, start, commands):
+        # A shifted horizon is a new local optimization problem.
+        self.regularization = .1
+        states = self.open_loop(start, commands)
+        initial = value = self.objective(states, commands)
+        gain = np.zeros((len(commands), 6, 18))
+        for iteration in range(self.iterations):
+            a, b = self.linearize(states, commands)
+            try:
+                feedforward, proposed_gain = self.backward(states, commands, a, b)
+            except np.linalg.LinAlgError:
+                self.regularization *= 10
+                continue
+            accepted = False
+            for backtrack in range(24):
+                alpha = 0.5 ** backtrack
+                path, tape = self.forward(start, states, commands, feedforward, proposed_gain, alpha)
+                cost = self.objective(path, tape)
+                if np.isfinite(cost) and cost < value - 1e-9:
+                    states, commands, value, gain = path, tape, cost, proposed_gain
+                    self.regularization = max(.01, self.regularization / 2)
+                    accepted = True
+                    break
+            self.ledger.append(dict(iteration=iteration, cost=float(value), accepted=accepted,
+                                    regularization=self.regularization,
+                                    terminal_com_vx=self.com_velocity(states[-1])))
+            if not accepted:
+                self.regularization *= 10
+                if self.regularization > 1e6:
+                    break
+        return states, commands, gain, float(initial), float(value)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--horizon', type=int, default=40)
+    parser.add_argument('--iterations', type=int, default=10)
+    parser.add_argument('--replans', type=int, default=6)
+    parser.add_argument('--execute', type=int, default=8)
+    parser.add_argument('--seed', type=int, default=617024)
+    parser.add_argument('--start', choices=['reset', 'orbit', 'lift20'], default='reset')
+    parser.add_argument('--orbit', type=Path, default=Path('benchmarks/weight_programming_sol61/native_cycle_confirm_accepted_v1.json'))
+    args = parser.parse_args()
+    env = gymnasium.make('HalfCheetah-v4')
+    raw, _ = env.reset(seed=args.seed)
+    base = env.unwrapped
+    planner = Planner(base.model, args.horizon, args.iterations)
+    tape, trace, plans = np.zeros((args.horizon, 6)), [], []
+    if args.start != 'reset':
+        orbit = json.loads(args.orbit.read_text())['realized']
+        physical = np.asarray(orbit['physics'][0])
+        base.data.qpos[:], base.data.qvel[:] = physical[1:10], physical[10:19]
+        if args.start == 'lift20':
+            mujoco.mj_forward(base.model, base.data)
+            inertia = np.empty((base.model.nv, base.model.nv))
+            mujoco.mj_fullM(base.model, inertia, base.data.qM)
+            jacobians = []
+            for contact in base.data.contact:
+                if contact.geom1 != 0 and contact.geom2 != 0:
+                    continue
+                geom = contact.geom2 if contact.geom1 == 0 else contact.geom1
+                jac = np.zeros((3, base.model.nv))
+                mujoco.mj_jac(base.model, base.data, jac, None, contact.pos, int(base.model.geom_bodyid[geom]))
+                jacobians.append(jac[[0, 2]])
+            jac = np.concatenate(jacobians)
+            metric = np.linalg.inv(inertia[3:, 3:])
+            local = jac[:, 3:]
+            lift = -metric @ local.T @ np.linalg.pinv(local @ metric @ local.T) @ jac[:, 0]
+            increment = 20 - base.data.qvel[0]
+            base.data.qvel[0] += increment
+            base.data.qvel[3:] += increment * lift
+        mujoco.mj_forward(base.model, base.data)
+        original_tape = np.asarray(orbit['tape'])
+        tape = original_tape[np.arange(args.horizon) % len(original_tape)].copy()
+    before = time.perf_counter()
+    for replan in range(args.replans):
+        start = np.r_[base.data.qpos, base.data.qvel]
+        tick = time.perf_counter()
+        states, tape, gain, old_cost, cost = planner.plan(start, tape)
+        solve_ms = (time.perf_counter() - tick) * 1000
+        for t in range(args.execute):
+            current = np.r_[base.data.qpos, base.data.qvel]
+            command = np.clip(tape[t] + gain[t] @ ((current - states[t]) / planner.scale), -1, 1)
+            raw, reward, term, trunc, _ = env.step(command)
+            actual = np.r_[base.data.qpos, base.data.qvel]
+            trace.append(dict(step=len(trace), reward=float(reward), raw=raw.tolist(),
+                              com_vx=planner.com_velocity(actual), action=command.tolist(),
+                              forecast_rms=float(np.sqrt(np.square((actual - states[t + 1]) / planner.scale).mean()))))
+            if term or trunc:
+                raise RuntimeError('Unexpected diagnostic episode boundary')
+        plans.append(dict(index=replan, solve_ms=solve_ms, old_cost=old_cost, cost=cost,
+                          terminal_com_vx=planner.com_velocity(states[-1]),
+                          planned_states=states.tolist(), planned_tape=tape.tolist(), planned_gain=gain.tolist()))
+        print('replan',replan,'ms',round(solve_ms,1),'cost',round(old_cost,2),round(cost,2),
+              'actual_com_vx',round(trace[-1]['com_vx'],3),'planned_com_vx',round(plans[-1]['terminal_com_vx'],3),flush=True)
+        if args.start == 'reset':
+            tail = np.zeros((args.execute, 6))
+        else:
+            tail_phases = (replan + 1) * args.execute + np.arange(args.horizon - args.execute, args.horizon)
+            tail = original_tape[tail_phases % len(original_tape)]
+        tape = np.vstack((tape[args.execute:], tail))
+    report = dict(protocol=f'{args.start} acquisition diagnostic, not full-episode score', seed=args.seed,
+                  code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  arguments=vars(args) | {'output': str(args.output), 'orbit': str(args.orbit)},
+                  total_ms=(time.perf_counter()-before)*1000, timing=planner.timing,
+                  return_so_far=float(sum(row['reward'] for row in trace)), trace=trace, plans=plans, iterations=planner.ledger)
+    env.close()
+    args.output.write_text(json.dumps(report, indent=2)+'\n')
+    print('return_so_far',report['return_so_far'],'total_ms',report['total_ms'],flush=True)
+
+
+if __name__ == '__main__':
+    main()

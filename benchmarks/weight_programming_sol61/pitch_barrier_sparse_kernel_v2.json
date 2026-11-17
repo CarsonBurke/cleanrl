@@ -1,0 +1,42 @@
+{
+  "code_sha256": "0f8d1b141ae9ab03f4a4ec275c774a50aa72882068f9a5a0489c0ee1271a2e48",
+  "endpoint_sha256": "fc2b869b3ff3b7d338ad8c587c397161bca35deb752955f3297bee6ae75c5014",
+  "pointwise": {
+    "states": 3584,
+    "active_states": 701,
+    "differing": 297,
+    "max_abs": 1.7881393432617188e-07
+  },
+  "graph_latency": {
+    "source": {
+      "cuda_interval_us_per_forward": 78.22882843017578,
+      "wall_us_per_forward": 78.81937800266314,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay with input copy, batch 16, mostly inactive states"
+    },
+    "fused": {
+      "cuda_interval_us_per_forward": 133.46578979492188,
+      "wall_us_per_forward": 135.25385400862433,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay with input copy, batch 16, mostly inactive states"
+    },
+    "sparse": {
+      "cuda_interval_us_per_forward": 144.84754943847656,
+      "wall_us_per_forward": 148.40460500272457,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay with input copy, batch 16, mostly inactive states"
+    }
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 3,
+    "return_max_abs": 77.10117953303961
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_sparse_kernel_diagnostic__1__1793739306"
+}

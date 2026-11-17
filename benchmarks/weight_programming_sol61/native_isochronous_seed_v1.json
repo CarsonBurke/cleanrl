@@ -1,0 +1,20 @@
+{
+  "protocol": "P12 source-shape high-velocity periodic seed; not a feasible gait or return",
+  "source_a_sha256": "4f167003661f91b3e2ef3006c725233cbe3997e0d80defd0f3c603fe226f85b4",
+  "source_b_sha256": "78f527446e5f18d8c84266bc54ca23af802565c067a011763b05cd46ecbd2450",
+  "target_speed": 22.31043855945458,
+  "source_speed": 14.873625706303056,
+  "period_seconds": 0.6,
+  "original_non_x_position_seam": [
+    -1.3923739123483658e-09,
+    -5.602084046651967e-08,
+    2.9217482905297132e-08,
+    -7.588603895269941e-08,
+    5.100903477384122e-09,
+    -4.2145896569922847e-07,
+    1.0690977844673988e-07,
+    -6.341451216917982e-08
+  ],
+  "seed_sha256": "ac9635e86d77994778c4de3d87542e68ed63f5f1451640c81c20a7ef80256352",
+  "hypothesis": "Keep temporal period while allowing all poses and torques to change; avoid forcing high limb frequencies from cadence compression."
+}

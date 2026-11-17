@@ -1,0 +1,13 @@
+{
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_eval__1__1793733539",
+  "candidate_evaluations": 80,
+  "full_episodes": 3424,
+  "environment_steps": 3424000,
+  "artifact": "/home/marvin/Documents/repositories/cleanrl/benchmarks/weight_programming_sol61/weights/compiled_latent_c8.pt",
+  "artifact_file_bytes": 451093,
+  "artifact_repository_sources": 27,
+  "weight_state_sha256": "0f8dabe1178052ef6d10327b74d41384248574b94fc8776a64f417d675c5f32b",
+  "return_scalar_points": 80,
+  "last_candidate_index": 79,
+  "last_return": 9420.435546875
+}

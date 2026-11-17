@@ -1,0 +1,40 @@
+[
+ {
+  "script": "cleanrl/meta_target/ppo_continuous_action_meta_target_v18.py",
+  "shape": "8x8x256",
+  "samples_per_update": 2048,
+  "lifetime_updates": [
+   "3906",
+   "1953",
+   "977",
+   "488"
+  ],
+  "peak_process_mib": 3052,
+  "wall_s": 70.78229298599763,
+  "meta_steps": 4.0,
+  "meta_steps_per_s": 0.1868946651968382,
+  "steady_sps": 61241.64389169994,
+  "measured_steps": [
+   408064,
+   1718784
+  ],
+  "phase_s_per_iteration": {
+   "rollout_s": 0.032532815961167215,
+   "env_s": 0.13687344882637262,
+   "normalize_transfer_s": 0.0033990155352512375,
+   "statistics_s": 0.003640580779756419,
+   "critic_s": 0.005662897613365203,
+   "update_s": 0.014962355955503881,
+   "refresh_s": 0.0008423848041275051,
+   "meta_s": 0.0649456337094307
+  },
+  "diagnostics": {
+   "meta/window_kl": 0.07946516722440719,
+   "meta/clip_fraction_high": 0.1276123046875,
+   "meta/clip_fraction_low": 0.08770751953125,
+   "update/kl_old_new": 0.002578286613867271,
+   "update/kl_predicted": 0.0020000001064081696,
+   "update/kl_requested": 3.5009017629621954e-05
+  }
+ }
+]

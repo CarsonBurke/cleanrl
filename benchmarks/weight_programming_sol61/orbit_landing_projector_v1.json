@@ -1,0 +1,32 @@
+{
+  "code_sha256": "aa742b1a71cdaa7cfead25ffb50f14de664984eeb42a5fcefad43c302e6ab922",
+  "endpoint_sha256": "de611fee44d577a5a485d53d5f9a7f82a4ed10dd895b2322aba81facbd68856d",
+  "pointwise": {
+    "count": 3072,
+    "active": 3021,
+    "action_or_flag_differing": 0,
+    "diagnostic_rms_max_abs": 3.725290298461914e-09,
+    "state_diff": {
+      "phase": 0,
+      "cooldown": 0,
+      "stage": 0,
+      "tracking_age": 0,
+      "top_age": 0,
+      "top_max": 0,
+      "top_count": 0,
+      "extra_candidates": 0
+    }
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 0,
+    "max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "batch16_graph_us": {
+    "source": 73.48249200731516,
+    "landing": 223.2129430049099,
+    "commit": 131.79845399281476
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_landing_projector__1__1793742758"
+}

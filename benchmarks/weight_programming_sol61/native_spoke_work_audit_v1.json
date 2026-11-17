@@ -1,0 +1,22 @@
+{
+  "protocol": "Frozen-path work opportunity audit, no dynamics or policy evaluation",
+  "arms": {
+    "native_spoke_replay_v1": {
+      "actual_motor_work": -90.93296427921692,
+      "fixed_trace_held_work_upper": 4523.599654304218,
+      "fixed_trace_predecision_velocity_sign_work": 2763.1166809868173,
+      "decision_intervals_where_sampled_sign_does_negative_work": 32,
+      "maximum_work_reconstruction_error": 1.4210854715202004e-14,
+      "note": "Counterfactual work on a frozen path; changing commands changes dynamics. Not achievable controller results."
+    },
+    "native_spoke_replay_v2": {
+      "actual_motor_work": 839.4810136588295,
+      "fixed_trace_held_work_upper": 8255.328303009665,
+      "fixed_trace_predecision_velocity_sign_work": 5060.908659253096,
+      "decision_intervals_where_sampled_sign_does_negative_work": 175,
+      "maximum_work_reconstruction_error": 2.842170943040401e-14,
+      "note": "Counterfactual work on a frozen path; changing commands changes dynamics. Not achievable controller results."
+    }
+  },
+  "milliseconds": 32.65613400435541
+}

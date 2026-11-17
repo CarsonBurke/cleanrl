@@ -1,0 +1,145 @@
+{
+  "protocol": "One first complete-or-budget-limited actual seed1 HalfCheetah-v4 reset with the already-built v2 pure fixed C activation policy. Exploratory only, no heldout or GPU comparison.",
+  "status": "actual1000_decision_reset_completed",
+  "seed": 1,
+  "budget_ms": 250,
+  "source_npz_sha256": "68c764406ed02df3b1db09ec2541458f2f3debffc10c033d3c1ed324768a4c8b",
+  "source_cold_report_sha256": "07e391f6d24232674fd3f3c543f4f7aad198f96917f8681df8898b14f1d41acb",
+  "policy_code_sha256": "b3e4dbe988c1907fb29ca04e716a2940ee9a277cc98b8bf3894a5a3e898f6468",
+  "C_source_sha256": "ae5d46e4448f2a3123fce472d9a80adaff943d101b17bf35220c75452b7643bf",
+  "library_sha256": "e25f2d560d42e081e5fa323490064360b1ed8d7d234254477bfad72d39c51b1e",
+  "weights_sha256": "4fcc5de4f291ddcb5eb566027579941730a9e6c6af530d25c8a51bfb310a578e",
+  "algorithm_changes": [
+    {
+      "array": "constants",
+      "index": [
+        6
+      ],
+      "before": 0.7097030878067017,
+      "after": 0.7430134415626526
+    }
+  ],
+  "parity_reused": {
+    "states": 128,
+    "selection": "128 uniformly spaced indices of saved v1 public observations, independent of reward.",
+    "max_action_abs": 2.3245811462402344e-06,
+    "action_rms": 2.3440057361767686e-07,
+    "worst_saved_index": 72,
+    "worst_motor": 1,
+    "worst_reference": [
+      1.0,
+      -0.5712234973907471,
+      0.49655601382255554,
+      -1.0,
+      0.20796698331832886,
+      0.4512411653995514
+    ],
+    "worst_compiled": [
+      1.0,
+      -0.5712258219718933,
+      0.49655666947364807,
+      -1.0,
+      0.20796732604503632,
+      0.4512413740158081
+    ],
+    "bit_exact": false,
+    "ms": 88.25985599833075
+  },
+  "parity_scope": "Exactly the same C binary and weights as the saved128-state parity; no redundant validation or additional rollout.",
+  "architecture": {
+    "deployed_scalar_entries": 1651,
+    "nonzero_entries": 608,
+    "learned_parameters": 0
+  },
+  "action_path": "Only raw17, immutable generated C float arrays, sinf/cosf, arithmetic/dot/minmax and permanent ctypes buffers. No simulator/model/optimizer/clock inside actor.",
+  "preparation_imports_binding_and_environment_ms": 775.1075350097381,
+  "prior_build_tooling": {
+    "compiler": "cc (GCC) 16.2.1 20260810",
+    "command": [
+      "cc",
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "/home/marvin/Documents/repositories/cleanrl/analysis/weight_programming_sol61/programmed_rotary_stance_v2.c",
+      "-o",
+      "/home/marvin/Documents/repositories/cleanrl/.cache/weight_programming_sol61/programmed_rotary_stance_v2/9439c4e22c6c51f70e3d056e866479d73da8cdb79635a7d8b0b3c64e84b1a0e6/kernel.so",
+      "-lm"
+    ],
+    "cached": false,
+    "cache_key": "9439c4e22c6c51f70e3d056e866479d73da8cdb79635a7d8b0b3c64e84b1a0e6",
+    "compiler_ms": 783.2371479889844,
+    "tooling_ms": 799.9773289920995,
+    "source_sha256": "ae5d46e4448f2a3123fce472d9a80adaff943d101b17bf35220c75452b7643bf",
+    "library_sha256": "e25f2d560d42e081e5fa323490064360b1ed8d7d234254477bfad72d39c51b1e",
+    "weights_sha256": "4fcc5de4f291ddcb5eb566027579941730a9e6c6af530d25c8a51bfb310a578e",
+    "fast_math": false
+  },
+  "prior_cold_preflight_ms": 498.8042509939987,
+  "initial_raw17": [
+    0.09009273926518707,
+    -0.07116807745607326,
+    0.08972988942744878,
+    -0.03763370959790291,
+    -0.015334710205484867,
+    0.06554051876408837,
+    -0.01816017272616774,
+    0.009918737534611893,
+    0.0294132496655526,
+    0.002842224131579679,
+    0.0546712986612447,
+    -0.0736454087001667,
+    -0.016290994799305278,
+    -0.04821193126799783,
+    0.05988462126346276,
+    0.003972210748165899,
+    -0.029245675096508862
+  ],
+  "episode_wall_ms": 93.01730799779762,
+  "final": {
+    "decisions": 1000,
+    "final_raw17": [
+      -0.11685499174290073,
+      0.0858037423334264,
+      0.4659666839517693,
+      -0.2894363638779622,
+      0.23513594817627143,
+      0.3478069303594976,
+      0.46467395370707854,
+      0.45144583226138096,
+      0.004078707987487539,
+      -0.31224941738186834,
+      1.2597955053936198,
+      -3.385370572173006,
+      2.793279351893495,
+      1.2410208212250626,
+      -0.7574980809955422,
+      1.4669503452196495,
+      0.4512964544864313
+    ],
+    "first48_mean_reward": -0.12257152291870216,
+    "late120_mean_reward": -0.34054298598889904,
+    "first48_mean_run_reward": 0.2507235001252483,
+    "late120_mean_run_reward": 0.007649917013204129,
+    "total_turns": 0.02498284104562907,
+    "forward_displacement": 2.863265056359277,
+    "saturation_fraction": 0.4583333333333333,
+    "environment_terminated": false,
+    "environment_truncated": true
+  },
+  "episodic_return": -292.8113220265013,
+  "episode_run_reward": 57.26530112718554,
+  "episode_control_reward": -350.0766231536866,
+  "inference": {
+    "calls": 1000,
+    "median_us": 2.18,
+    "p95_us": 4.180499999999999,
+    "total_ms": 4.295387000000003,
+    "scope": "Actual episode CPU ctypes/C actor calls, including public observation FP32 copy; excludes native physics. No throughput sweep or matched GPU comparison."
+  },
+  "native_calculation_ms": 98.22960999736097,
+  "budget_scope": "250ms cap begins only after imports, binding, model construction and seed1 reset are ready, as explicitly authorized. Existing128-state parity is reused. Cold preparation and end-to-end times are separately reported.",
+  "invocation_through_calculation_ms": 873.3446350088343,
+  "artifact_sha256": "015a8b709adf1799d91aefeb984536ebcd2112ee7861bdce6ec7eb4422311dcf",
+  "invocation_end_to_end_through_artifact_ms": 898.8397530047223
+}

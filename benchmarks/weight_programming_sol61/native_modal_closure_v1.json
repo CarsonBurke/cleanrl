@@ -1,0 +1,894 @@
+{
+  "protocol": "Same-Jacobian trust-metric diagnostic; no forward or benchmark claim",
+  "source": "benchmarks/weight_programming_sol61/native_position_cycle_v4.npz",
+  "source_sha256": "25b800ca1650b2580acc5f9fd2b9ff6140599979be67fc5bca4140fa96e6c923",
+  "code_sha256": "65777b5546b7ea196978f20b983d0b851f678e10ad3bcd83f71ae67150796a7c",
+  "damping": 0.243,
+  "budget_ms": 250.0,
+  "arms": {
+    "coordinate": {
+      "normal_residual": 2.047611052205345e-14,
+      "column_norm_range": [
+        27.47185394025994,
+        2339.5942233412
+      ],
+      "residual_dot_Jdelta": -248.8200550546299,
+      "checks": [
+        {
+          "alpha": 1.0,
+          "actual_reduction": -1150146.9274173456,
+          "predicted_reduction": 148.31506844449848,
+          "normalized_force_rms": 79.94353322572617,
+          "root_force_rms": [
+            1462.526395100796,
+            21705.068316870846,
+            10369.651750680638
+          ],
+          "motor_force_rms": [
+            89.6512037310097,
+            36.935016183065116,
+            11.952269016824749,
+            176.86119323622307,
+            3848.648636581967,
+            2226.574221035478
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.03332806658634335,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.001373744462951229,
+            -0.0504172371721944
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "actual_reduction": -502049.99579041376,
+          "predicted_reduction": 99.2837808747821,
+          "normalized_force_rms": 52.824520779409546,
+          "root_force_rms": [
+            746.9363084379265,
+            13972.827699424439,
+            6936.1694334234735
+          ],
+          "motor_force_rms": [
+            90.12490282501054,
+            37.629113319079515,
+            12.665371693272585,
+            207.19286336696638,
+            2665.5061333884205,
+            1516.0106840104288
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7708333333333334,
+          "interior_held_groups": 11,
+          "mean_boundary_margin": 0.03447255517607728,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0018016339237031248,
+            -0.05056039469994658
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "actual_reduction": -10537.566984968027,
+          "predicted_reduction": 55.923452100524266,
+          "normalized_force_rms": 7.733394539241672,
+          "root_force_rms": [
+            125.35340084394093,
+            2001.821466678681,
+            1021.4732769236899
+          ],
+          "motor_force_rms": [
+            90.54357722032339,
+            38.68126800383462,
+            13.317334759438829,
+            149.0798435035213,
+            403.3890645696105,
+            224.79871864917186
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.0007236975825151148,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0020155183065103804,
+            -0.050631935960062865
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.125,
+          "actual_reduction": -778.964835145635,
+          "predicted_reduction": 29.532116466045434,
+          "normalized_force_rms": 2.3645157457015893,
+          "root_force_rms": [
+            73.63305750594238,
+            581.5801497306251,
+            306.0338055991133
+          ],
+          "motor_force_rms": [
+            90.80056976394296,
+            39.435792485155204,
+            13.707236527971373,
+            144.35301608519345,
+            128.58237176574033,
+            69.59436379343884
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.018872646899951828,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0021224454070407767,
+            -0.05066769721383926
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0625,
+          "actual_reduction": -112.60633824713994,
+          "predicted_reduction": 15.158655836968544,
+          "normalized_force_rms": 1.3743882501806615,
+          "root_force_rms": [
+            69.16336101214902,
+            311.7991124258306,
+            165.19836028980743
+          ],
+          "motor_force_rms": [
+            90.94151667041744,
+            39.87670193133358,
+            13.916854573015794,
+            144.5829570509099,
+            76.44696811388253,
+            41.41663515594983
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.028082836168990655,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0021759051840899574,
+            -0.05068557549661423
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.03125,
+          "actual_reduction": -20.78997244051547,
+          "predicted_reduction": 7.677477319470728,
+          "normalized_force_rms": 1.17424534961257,
+          "root_force_rms": [
+            69.08767089491768,
+            255.1417227572455,
+            133.74703031305268
+          ],
+          "motor_force_rms": [
+            91.01518654326108,
+            40.11386567640835,
+            14.02516767317223,
+            145.1180769396201,
+            65.31159039981407,
+            35.95100500302207
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03272162231950948,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.002202634129248482,
+            -0.05069451405196833
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.015625,
+          "actual_reduction": -3.5863444312979595,
+          "predicted_reduction": 3.8632760099819783,
+          "normalized_force_rms": 1.1328179156088711,
+          "root_force_rms": [
+            69.32451517011286,
+            243.20494603722898,
+            126.77679843633521
+          ],
+          "motor_force_rms": [
+            91.05283210755594,
+            40.23672266666807,
+            14.080180204033645,
+            145.48450424709745,
+            62.86415778025719,
+            34.88582867836313
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03504940935439893,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022159983659783,
+            -0.050698983183136245
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0078125,
+          "actual_reduction": -0.4648635368803866,
+          "predicted_reduction": 1.9377723425526425,
+          "normalized_force_rms": 1.1251377113046583,
+          "root_force_rms": [
+            69.47733455868821,
+            240.94982567887803,
+            125.38975248343532
+          ],
+          "motor_force_rms": [
+            91.0718590533619,
+            40.299232047543995,
+            14.107897984105865,
+            145.69285735274659,
+            62.36617635337391,
+            34.716294596669016
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03621539779152316,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.002222680425380069,
+            -0.05070121771209281
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.00390625,
+          "actual_reduction": -0.18521094725227272,
+          "predicted_reduction": 0.9704197556667347,
+          "normalized_force_rms": 1.1244470836379767,
+          "root_force_rms": [
+            69.56713944834067,
+            240.72207732570737,
+            125.21411705467186
+          ],
+          "motor_force_rms": [
+            91.08142375965556,
+            40.33075846441337,
+            14.121809444401382,
+            145.8036492106916,
+            62.2942453411218,
+            34.71900806688564
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.036798915296702095,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022260214403401063,
+            -0.050702334967414345
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.001953125,
+          "actual_reduction": -0.36232263442576595,
+          "predicted_reduction": 0.4855932739309707,
+          "normalized_force_rms": 1.1248845263935232,
+          "root_force_rms": [
+            69.61523723952706,
+            240.83165732178418,
+            125.25567923995716
+          ],
+          "motor_force_rms": [
+            91.08621894549947,
+            40.346589792047936,
+            14.128778278674467,
+            145.86073094959755,
+            62.302535612566814,
+            34.74206336649858
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03709080481557159,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.002227691944134705,
+            -0.05070289359278571
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0009765625,
+          "actual_reduction": -0.5301792011055682,
+          "predicted_reduction": 0.2428924859898862,
+          "normalized_force_rms": 1.1252989532569273,
+          "root_force_rms": [
+            69.64006800311465,
+            240.94226656992993,
+            125.30883582414214
+          ],
+          "motor_force_rms": [
+            91.08861974963449,
+            40.35452250907677,
+            14.13226596704477,
+            145.88969775755783,
+            62.317768450401395,
+            34.75901263381901
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03723678225989846,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022285271951107133,
+            -0.05070317290489927
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.00048828125,
+          "actual_reduction": -0.633971351069448,
+          "predicted_reduction": 0.1214702052510433,
+          "normalized_force_rms": 1.125555132926189,
+          "root_force_rms": [
+            69.6526768675177,
+            241.0115296798867,
+            125.34351451391385
+          ],
+          "motor_force_rms": [
+            91.08982095488182,
+            40.35849313382432,
+            14.134010628437197,
+            145.9042882384705,
+            62.32816134898209,
+            34.76884346955912
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03730977915212841,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022289448203685336,
+            -0.050703312560812855
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.000244140625,
+          "actual_reduction": -0.6908401372791104,
+          "predicted_reduction": 0.0607410931895467,
+          "normalized_force_rms": 1.1256954716785779,
+          "root_force_rms": [
+            69.65902943051321,
+            241.0496518954106,
+            125.36287994464489
+          ],
+          "motor_force_rms": [
+            91.09042175836778,
+            40.360479513110604,
+            14.134883163364577,
+            145.91161032415351,
+            62.334052586817,
+            34.774098111552576
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03734627964081394,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.00222915363293974,
+            -0.050703382388733856
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0001220703125,
+          "actual_reduction": -0.7205186710904741,
+          "predicted_reduction": 0.030372044235779615,
+          "normalized_force_rms": 1.1257687043531865,
+          "root_force_rms": [
+            69.66221771575228,
+            241.06958583450316,
+            125.3730693156039
+          ],
+          "motor_force_rms": [
+            91.09072221031279,
+            40.361472969534724,
+            14.1353194818702,
+            145.91527808797048,
+            62.33717199270537,
+            34.77681026489565
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03736453039570353,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022292580392109657,
+            -0.050703417302685475
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 6.103515625e-05,
+          "actual_reduction": 0.015186356380723964,
+          "predicted_reduction": 0.015186396528141372,
+          "normalized_force_rms": 1.1239519231481543,
+          "root_force_rms": [
+            69.65732116650705,
+            240.5510266796423,
+            125.07122236246298
+          ],
+          "motor_force_rms": [
+            91.09087244885926,
+            40.36196976445572,
+            14.135537653887683,
+            145.9132087746348,
+            62.23351806385366,
+            34.726863407545345
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.0373736559008504,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022293102423429356,
+            -0.05070343475965906
+          ],
+          "changed_loaded_contact_phases": [],
+          "changed_torque_mean_groups": []
+        }
+      ],
+      "directional_check": {
+        "step": 2.6117556703418583e-06,
+        "relative_error": 2.422703191871843e-06,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "status": "actual_native_descent",
+      "accepted_alpha": 6.103515625e-05,
+      "native_ms": 38.5505500016734
+    },
+    "temporal_fourier": {
+      "normal_residual": 9.043343197598237e-14,
+      "column_norm_range": [
+        4.040199065759549,
+        1346.0833664665774
+      ],
+      "residual_dot_Jdelta": -178.28008400249564,
+      "checks": [
+        {
+          "alpha": 1.0,
+          "actual_reduction": -84711.38157046858,
+          "predicted_reduction": 117.73683587845049,
+          "normalized_force_rms": 21.72284831224483,
+          "root_force_rms": [
+            326.8929737395862,
+            5678.751541311733,
+            2853.208576300468
+          ],
+          "motor_force_rms": [
+            90.79893666568138,
+            37.49282110266061,
+            12.506060233348373,
+            166.922886909816,
+            1126.429874059199,
+            636.4378603155741
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7708333333333334,
+          "interior_held_groups": 11,
+          "mean_boundary_margin": 0.01681177424813496,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0013080642586862923,
+            -0.049836595122214195
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "actual_reduction": -2766.675603238862,
+          "predicted_reduction": 74.00422997023654,
+          "normalized_force_rms": 4.078452195648329,
+          "root_force_rms": [
+            88.331055738311,
+            1029.0735644271442,
+            534.714774920101
+          ],
+          "motor_force_rms": [
+            90.40505604637569,
+            37.520032025994546,
+            13.114933914594124,
+            144.06877746499654,
+            222.10944576715855,
+            122.15452579151273
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.010284372563913458,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0017691898370595788,
+            -0.050270389189055284
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.25,
+          "actual_reduction": -278.06164955103657,
+          "predicted_reduction": 40.78606799287109,
+          "normalized_force_rms": 1.6757503501850142,
+          "root_force_rms": [
+            66.61006062314024,
+            391.02367908977374,
+            208.78189442892676
+          ],
+          "motor_force_rms": [
+            90.6051897008018,
+            38.51563020895924,
+            13.613756532508676,
+            143.66105271675815,
+            95.34170841149545,
+            51.309197682724424
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.02383339846458088,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.001999395304629878,
+            -0.050487012092770345
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.125,
+          "actual_reduction": -40.5048387347357,
+          "predicted_reduction": 21.339022248373748,
+          "normalized_force_rms": 1.2199914655663116,
+          "root_force_rms": [
+            66.4332167087231,
+            266.0492312568699,
+            140.95894560346235
+          ],
+          "motor_force_rms": [
+            90.81128689579235,
+            39.32405485532666,
+            13.862601219835094,
+            144.4975175755061,
+            69.4156716747171,
+            37.82672699964552
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.03060805698338709,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.002114408671150203,
+            -0.050595255003430734
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0625,
+          "actual_reduction": -4.202398067954476,
+          "predicted_reduction": 10.906008187171427,
+          "normalized_force_rms": 1.134327532121157,
+          "root_force_rms": [
+            67.80211792886891,
+            242.58138247816441,
+            127.03156179373896
+          ],
+          "motor_force_rms": [
+            90.94180132929856,
+            39.813512712251715,
+            13.996216282588373,
+            145.13422405910222,
+            63.76298689504467,
+            35.21848546382807
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.033995412359565824,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0021718930079931004,
+            -0.05064935932236911
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.03125,
+          "actual_reduction": 1.2226486691543244,
+          "predicted_reduction": 5.512128359331851,
+          "normalized_force_rms": 1.120963782460692,
+          "root_force_rms": [
+            68.69328703287245,
+            239.23076121350937,
+            124.70693208539835
+          ],
+          "motor_force_rms": [
+            91.01405432720229,
+            40.08043303211549,
+            14.065255121520122,
+            145.50757877161246,
+            62.53873686742901,
+            34.746614295652584
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.035689095372065216,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0022006295892351563,
+            -0.05067640719760412
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        }
+      ],
+      "directional_check": {
+        "step": 1e-05,
+        "relative_error": 2.0650916583808946e-06,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "status": "actual_native_descent",
+      "accepted_alpha": 0.03125,
+      "native_ms": 20.725977010442875
+    }
+  },
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "initial": {
+    "normalized_force_rms": 1.1239894546636078,
+    "root_force_rms": [
+      69.6589204578678,
+      240.5612605420008,
+      125.07647073348556
+    ],
+    "motor_force_rms": [
+      91.09102269575315,
+      40.36246660383214,
+      14.135755834409757,
+      145.91504438335693,
+      62.2351285037992,
+      34.728244951285056
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.8125,
+    "interior_held_groups": 9,
+    "mean_boundary_margin": 0.0373827814911194,
+    "boundary_groups": [],
+    "native_inverse_loaded_counts": {
+      "ffoot": 3,
+      "bfoot": 1
+    },
+    "minimum_foot_gaps": [
+      -0.0022293624454726713,
+      -0.05070345221663111
+    ]
+  },
+  "selected_arm": "temporal_fourier",
+  "status": "bounded_same_start_comparison_complete",
+  "final": {
+    "normalized_force_rms": 1.120963782460692,
+    "root_force_rms": [
+      68.69328703287245,
+      239.23076121350937,
+      124.70693208539835
+    ],
+    "motor_force_rms": [
+      91.01405432720229,
+      40.08043303211549,
+      14.065255121520122,
+      145.50757877161246,
+      62.53873686742901,
+      34.746614295652584
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.8125,
+    "interior_held_groups": 9,
+    "mean_boundary_margin": 0.035689095372065216,
+    "boundary_groups": [],
+    "native_inverse_loaded_counts": {
+      "ffoot": 4,
+      "bfoot": 1
+    },
+    "minimum_foot_gaps": [
+      -0.0022006295892351563,
+      -0.05067640719760412
+    ]
+  },
+  "artifact_sha256": "2f6b9e4d60775124b9baa57a5c29b124af1be2094c247f12d72d0b4787554c1a",
+  "native_ms": 90.19198900205083,
+  "post_run_source_note": "After this calculation, added pitch_winding=0 metadata and a safe artifact-save path when the wall budget expires before the first residual; accepted-step mathematics unchanged. code_sha256 above identifies the executed revision.",
+  "post_run_source_sha256": "dbac8d239f505c124de45e9e61163fd81aeefc4430ee02b7564cc986558df7fc"
+}

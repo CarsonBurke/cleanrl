@@ -1,0 +1,49 @@
+{
+  "code_sha256": "49b8dbd3eb3faf580c43e96abd6fdeb1146c0b7dc35e353f4fc0f29169a8e7f7",
+  "endpoint_sha256": "dfad60ec6d1899881d33b610099213e004131bc78c0bc7d0878662c7d4e8c1df",
+  "pointwise": {
+    "count": 3072,
+    "active": 3017,
+    "action_or_flag_differing": 0,
+    "diagnostic_rms_max_abs": 3.725290298461914e-09,
+    "state_diff": {
+      "phase": 0,
+      "cooldown": 0,
+      "stage": 0,
+      "tracking_age": 0,
+      "top_age": 0,
+      "top_max": 0,
+      "top_count": 0,
+      "extra_candidates": 0
+    }
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 0,
+    "max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "batch16_replay": {
+    "seed": 615680,
+    "episodes": 16,
+    "differing": 0,
+    "top_streak_differing": 0
+  },
+  "implementation_sha256": {
+    "orbit_landing_projector_v1.py": "e693bfcff8c83e9f3d42860cc52a764f31cf584ba7420072aa1b943a1d0d2530",
+    "orbit_landing_gate_v1.py": "0f1c3f992394f9537cdc11e372d0367e4282e57774765ccec3b78f69c0c09e3b",
+    "orbit_source_pair_v1.py": "c9313cd00f26bc8d0268235ce00ea9161d4ccaa6045ae257bdb0f5863894ca98"
+  },
+  "stack": {
+    "torch": "2.12.0+cu130",
+    "cuda": "13.0",
+    "triton": "3.7.0",
+    "device": "NVIDIA GeForce RTX 5090"
+  },
+  "batch16_graph_us": {
+    "source": 72.87904800614342,
+    "landing": 216.16532999905758,
+    "commit": 128.1733619980514
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_fast_replay__1__1793743153"
+}

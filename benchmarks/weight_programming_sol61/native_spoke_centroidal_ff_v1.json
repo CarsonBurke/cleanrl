@@ -1,0 +1,341 @@
+{
+  "protocol": "One same-state720-decision native centrifugal feedforward replay with frozen linear centroidal speed feature; no reset or benchmark claim",
+  "code_sha256": "c152f129ab35a7298d78f8c243a1fc5c2d558b8069ad1021f40916e62027a3b8",
+  "source_sha256": "f9a110529b8dacae51dece3a7a110c93ba4302cdf9b1c6d78f3256768acf2ac8",
+  "original_replay_sha256": "e120d1eca8fd4dd45c740a8d3c647496d6146efbf12f00488b97b83b87cb0e40",
+  "baseline_report_sha256": "a7aebd33d7bdbd5f3662b4a6026e8a113728c0232f7d7ffda208807d0366dbea",
+  "budget_ms": 250,
+  "source_neural_policy": false,
+  "qshape": [
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032
+  ],
+  "initial_state": [
+    0.10113404818082808,
+    0.34696221508111735,
+    1.2950299991657754,
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032,
+    23.50080289349001,
+    -0.8520432085192953,
+    20.943951023931955,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "baseline_v2_final": {
+    "decisions": 720,
+    "initial_pace": 17.485949031585946,
+    "late_pace": -0.21841686964035034,
+    "root_vx": -2.7506865348957117e-09,
+    "root_omega": 3.147956861307376e-09,
+    "total_body_turns": 10.802664991115725,
+    "shape_error_rms": 0.14466681766199108,
+    "maximum_shape_error": 0.6069542917558775,
+    "native_energy": [
+      139.17422634312288,
+      1.4988101731195986e-14
+    ],
+    "native_total_energy_change": -4760.95771669078,
+    "motor_work": 839.4810136588302,
+    "implicit_euler_damping_work": -3368.7389001436645,
+    "added_motor_work_over_clipped_base": 1259.3921064804638,
+    "saturation_fraction": 0.30439814814814814,
+    "first_decision_omega_below_half_operating": 73
+  },
+  "only_feature_change": "Omega_eff=root_omega+(c_joint/I0) dot observed_joint_qvel; six precomputed physical constants, no online geometry.",
+  "fp32_order": "New six-term feature uses serial fmaf. Existing v2 action order A*Omega_eff*Omega_eff+B, then D/gear*qdot, then clipping is preserved.",
+  "status": "720_uninterrupted_native_decisions_completed",
+  "frozen_centroidal_connection": [
+    1.7208456881689926e-15,
+    -4.440892098500626e-16,
+    5.152953588213075,
+    0.835770294306404,
+    0.5332465319975671,
+    0.07453779358741525,
+    0.6125891330828809,
+    0.3370328560810899,
+    0.06694286275860807
+  ],
+  "whole_body_centroidal_inertia": 5.152953588213075,
+  "joint_momentum_to_speed_weights": [
+    0.1621924787759781,
+    0.1034836694598198,
+    0.014465061947703362,
+    0.11888116598129272,
+    0.06540576368570328,
+    0.01299116387963295
+  ],
+  "policy_scalar_weights": 24,
+  "motor_A": [
+    -0.004730614367872477,
+    0.0020161012653261423,
+    -0.001347286393865943,
+    0.003876001574099064,
+    -0.00017493772611487657,
+    0.0003727560688275844
+  ],
+  "motor_B": [
+    1.609042763710022,
+    0.08207698166370392,
+    0.00203754473477602,
+    -1.2170846462249756,
+    0.09185300767421722,
+    0.41108500957489014
+  ],
+  "native_damping": [
+    6.0,
+    4.5,
+    3.0,
+    4.5,
+    3.0,
+    1.5
+  ],
+  "native_gears": [
+    120.0,
+    90.0,
+    60.0,
+    120.0,
+    60.0,
+    30.0
+  ],
+  "linearization": "H_exact=I0*Omega_eff only at the frozen shape, up to FP32 rounding; shape drift changes both inertia and connection.",
+  "action_path": "Nine public velocities, six FP32 FMA features, and six fixed FP32 motor expressions. No geometry or native model call.",
+  "final": {
+    "decisions": 720,
+    "initial_pace": 17.193848840997493,
+    "late_pace": -0.21841686964035034,
+    "total_body_turns": 10.802664990529939,
+    "root_vx": 2.1723994353627714e-09,
+    "root_omega": -2.6552981509278517e-08,
+    "exact_centroidal_H": -2.8219615726565358e-08,
+    "effective_omega": -5.630481414442556e-09,
+    "shape_error_rms": 0.14466681993641173,
+    "maximum_shape_error": 0.5391287318573342,
+    "motor_work": 744.0548409645477,
+    "implicit_euler_damping_work": -3086.109354753892,
+    "saturation_fraction": 0.3074074074074074,
+    "first_root_omega_below_half_initial": 56,
+    "first_effective_omega_below_half_initial": 56,
+    "first_exact_H_below_half_initial": 56,
+    "native_energy": [
+      139.17422585046168,
+      1.4182573323332293e-14
+    ],
+    "native_total_energy_change": -4760.957717183442
+  },
+  "feature_diagnostics": {
+    "exact_H_initial": 107.92320758012914,
+    "frozen_H_initial": 107.92320566912643,
+    "omega_eff_vs_H_over_I0_rms": 0.5985855687194375,
+    "omega_eff_vs_H_over_I0_max": 7.587422389238721,
+    "first48_omega_eff_vs_H_over_I0_rms": 1.984243696804353,
+    "root_vs_effective_omega_max": 1.6515604397662749,
+    "exact_inertia_min": 3.2945377201827415,
+    "exact_inertia_max": 5.570771434465969
+  },
+  "inference": {
+    "calls": 720,
+    "wall_us_median": 11.309999999999999,
+    "wall_us_p95": 24.250999999999962,
+    "scope": "Observed single-row CPU Python/NumPy/libm FP32 action calls during the one replay; excludes geometry diagnostics, environment stepping, logging, and file IO."
+  },
+  "first_twelve_features": [
+    {
+      "decision": 0,
+      "root_omega": 20.943951023931955,
+      "effective_omega": 20.943950653076172,
+      "exact_H_over_I0": 20.94395102393197,
+      "shape_error": 0.0,
+      "command": [
+        -0.46603691577911377,
+        0.9664379358291626,
+        -0.5889484286308289,
+        0.4831198453903198,
+        0.01511673629283905,
+        0.5745941400527954
+      ]
+    },
+    {
+      "decision": 1,
+      "root_omega": 20.943950871577375,
+      "effective_omega": 20.943950653076172,
+      "exact_H_over_I0": 20.943951072055416,
+      "shape_error": 1.9930002411180724e-08,
+      "command": [
+        -0.4660368859767914,
+        0.9664378762245178,
+        -0.5889484286308289,
+        0.4831198453903198,
+        0.015116740018129349,
+        0.5745941400527954
+      ]
+    },
+    {
+      "decision": 2,
+      "root_omega": 20.943950680603418,
+      "effective_omega": 20.943950653076172,
+      "exact_H_over_I0": 20.943951026748366,
+      "shape_error": 3.329196245889514e-08,
+      "command": [
+        -0.46603691577911377,
+        0.9664379358291626,
+        -0.5889484286308289,
+        0.4831198453903198,
+        0.015116732567548752,
+        0.5745941400527954
+      ]
+    },
+    {
+      "decision": 3,
+      "root_omega": 20.943950787226193,
+      "effective_omega": 20.943950653076172,
+      "exact_H_over_I0": 20.94395098259086,
+      "shape_error": 1.7614456738344036e-08,
+      "command": [
+        -0.46603694558143616,
+        0.9664379954338074,
+        -0.5889484286308289,
+        0.4831198453903198,
+        0.01511673629283905,
+        0.5745941400527954
+      ]
+    },
+    {
+      "decision": 4,
+      "root_omega": 22.10938732489837,
+      "effective_omega": 22.170217514038086,
+      "exact_H_over_I0": 21.431344899922852,
+      "shape_error": 0.0994785817029781,
+      "command": [
+        -0.7527452707290649,
+        1.0,
+        -0.8386949896812439,
+        0.6882798075675964,
+        0.011804550886154175,
+        0.5917739272117615
+      ]
+    },
+    {
+      "decision": 5,
+      "root_omega": 22.250416181878386,
+      "effective_omega": 22.071067810058594,
+      "exact_H_over_I0": 21.632569252739955,
+      "shape_error": 0.06762710852810595,
+      "command": [
+        -0.6588279604911804,
+        0.8969776034355164,
+        -0.5306810736656189,
+        0.6697425246238708,
+        0.018804024904966354,
+        0.5947914719581604
+      ]
+    },
+    {
+      "decision": 6,
+      "root_omega": 21.40615946149737,
+      "effective_omega": 21.54716682434082,
+      "exact_H_over_I0": 21.582395766858358,
+      "shape_error": 0.04418323712576107,
+      "command": [
+        -0.5554422736167908,
+        0.9823383688926697,
+        -0.4374937415122986,
+        0.6003909707069397,
+        0.010314046405255795,
+        0.5900474190711975
+      ]
+    },
+    {
+      "decision": 7,
+      "root_omega": 21.185984293889472,
+      "effective_omega": 21.404529571533203,
+      "exact_H_over_I0": 21.54374439372955,
+      "shape_error": 0.061588740044726926,
+      "command": [
+        -0.5283987522125244,
+        1.0,
+        -0.601971447467804,
+        0.5563000440597534,
+        -0.015299206599593163,
+        0.5826088786125183
+      ]
+    },
+    {
+      "decision": 8,
+      "root_omega": 21.60261321319263,
+      "effective_omega": 21.375171661376953,
+      "exact_H_over_I0": 21.54425139554589,
+      "shape_error": 0.0235173081728999,
+      "command": [
+        -0.5675568580627441,
+        1.0,
+        -0.7465790510177612,
+        0.520219087600708,
+        -0.006980596110224724,
+        0.5739550590515137
+      ]
+    },
+    {
+      "decision": 9,
+      "root_omega": 21.70670884727397,
+      "effective_omega": 20.191280364990234,
+      "exact_H_over_I0": 19.391755985109096,
+      "shape_error": 0.23778686695208226,
+      "command": [
+        -1.0,
+        1.0,
+        -1.0,
+        0.6109775304794312,
+        -0.04457905888557434,
+        0.5357637405395508
+      ]
+    },
+    {
+      "decision": 10,
+      "root_omega": 28.297838279093703,
+      "effective_omega": 28.185749053955078,
+      "exact_H_over_I0": 20.82596161490655,
+      "shape_error": 0.45934454948201275,
+      "command": [
+        -1.0,
+        1.0,
+        -0.6800647377967834,
+        1.0,
+        0.09667924046516418,
+        0.719736635684967
+      ]
+    },
+    {
+      "decision": 11,
+      "root_omega": 20.43795851999916,
+      "effective_omega": 21.45165252685547,
+      "exact_H_over_I0": 21.262380579765296,
+      "shape_error": 0.08970428485321438,
+      "command": [
+        0.1669880747795105,
+        0.2307235598564148,
+        -0.20273974537849426,
+        0.6194318532943726,
+        -0.034889105707407,
+        0.6410346627235413
+      ]
+    }
+  ],
+  "motor_work_protocol": "Exact held gear*u dotted with joint displacement at each native substep.",
+  "damping_work_protocol": "Native implicit Euler right-endpoint -D*qdot_after dotted with the same substep joint displacement.",
+  "native_ms": 85.29704999818932,
+  "artifact_sha256": "cfdeffefcd2b350cf73dc023f825156f2e117b11b2d3d549c727040dabcdfafd",
+  "wall_through_artifact_ms": 89.39248000388034
+}

@@ -1,0 +1,720 @@
+{
+  "protocol": "queued CUDA build, frozen-state numerical parity, and graph latency; no native return or heldout claims",
+  "code_sha256": "a647a5e6b96ae2378309bb32650c552fe8d1b05bd072f966f5dcd309f060bd2c",
+  "kernel_python_sha256": "a206b0fc9a64d9d18cf6a8adb38a991ef51a72b96496280c99443d46f73928a7",
+  "kernel_cuda_sha256": "e90dd04f4ec5b26b891d29f292a86a31cb817bdb92bb39905c57c1cab067c3f6",
+  "reference_program_sha256": "8caa36280aef998da361ac8c09b691551ce515a4402a65ed41de84dea40390e0",
+  "artifact_sha256": "b63b84589cc2c01130ef3b3ed9b756d8fb728612be0c37db75ce0c81df16802e",
+  "entries_sha256": "d26b344eb807a9882da45fde78fc889b0e6e500965922d928fba3c74221d25e3",
+  "source_sha256": "f91420102cc6c83fca877b1ccea0dc26d77b6046cc970cec0d61057b24429e4a",
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_native_hybrid_kernel_bench_v1__1__1793773926",
+  "thresholds": {
+    "action_max_abs": 1e-05,
+    "rms_metadata_max_abs": 1e-05,
+    "waiting_action_vs_source": "bit exact",
+    "flags": "exact",
+    "age_updates": "exact"
+  },
+  "batches": [
+    {
+      "batch": 8,
+      "original_entry_row_mapping": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_lengths": [
+        24,
+        12,
+        24,
+        12,
+        0,
+        12,
+        24,
+        12
+      ],
+      "normalization_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing_entry_rows": "original row4 remains waiting in entry cases",
+      "schedules": [
+        {
+          "cases": 278,
+          "state_rows": 2224,
+          "action_max_abs": 1.7881393432617188e-07,
+          "rms_metadata_max_abs": 1.1920928955078125e-07,
+          "exact_flag_mismatches": 0,
+          "reference_age_mismatches": 0,
+          "fused_age_mismatches": 0,
+          "waiting_reference_vs_source_max_abs": 0.0,
+          "waiting_fused_vs_source_max_abs": 0.0,
+          "nonfinite_outputs": 0,
+          "worst_action": {
+            "case": "hybrid49_opcode1_noise0.0001",
+            "family": "gait",
+            "row": 0,
+            "motor": 4,
+            "age_before": 73,
+            "max_abs": 1.7881393432617188e-07,
+            "expected": [
+              -0.9288724660873413,
+              -0.044236697256565094,
+              -0.8840128183364868,
+              0.809788167476654,
+              0.7681909203529358,
+              0.928287148475647
+            ],
+            "actual": [
+              -0.9288724660873413,
+              -0.04423666372895241,
+              -0.8840128183364868,
+              0.809788167476654,
+              0.7681910991668701,
+              0.928287148475647
+            ],
+            "raw": [
+              0.0014198962599039078,
+              0.28548839688301086,
+              -0.11762072890996933,
+              -0.3935873210430145,
+              -0.43663081526756287,
+              -0.1037333607673645,
+              -0.1254100352525711,
+              -0.14048509299755096,
+              11.798174858093262,
+              -0.2765796184539795,
+              0.11979437619447708,
+              -13.17972183227539,
+              -6.668778896331787,
+              -1.0676443576812744,
+              18.566993713378906,
+              20.252696990966797,
+              13.87420654296875
+            ]
+          },
+          "by_family": {
+            "bridge": {
+              "cases": 84,
+              "action_max_abs": 5.960464477539063e-08,
+              "rms_metadata_max_abs": 2.9802322387695312e-08,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "entry": {
+              "cases": 48,
+              "action_max_abs": 5.960464477539063e-08,
+              "rms_metadata_max_abs": 1.1920928955078125e-07,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "gait": {
+              "cases": 120,
+              "action_max_abs": 1.7881393432617188e-07,
+              "rms_metadata_max_abs": 2.9802322387695312e-08,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "terminal": {
+              "cases": 24,
+              "action_max_abs": 0.0,
+              "rms_metadata_max_abs": 0.0,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "waiting": {
+              "cases": 2,
+              "action_max_abs": 0.0,
+              "rms_metadata_max_abs": 1.1920928955078125e-07,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            }
+          },
+          "passed": true,
+          "feedback_order": "serial_fma",
+          "projection_order": "interleaved_fma"
+        }
+      ],
+      "passed": true,
+      "selected_feedback_order": "serial_fma",
+      "latency": {
+        "waiting": {
+          "source": {
+            "wall_us_median": 97.83504666605343,
+            "cuda_us_median": 93.78581364949544,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 114.35178120930989,
+                "wall_us_per_forward": 123.63974999364775,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 87.45920181274414,
+                "wall_us_per_forward": 89.69065000807556,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 93.78581364949544,
+                "wall_us_per_forward": 97.83504666605343,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference": {
+            "wall_us_median": 376.1657833335145,
+            "cuda_us_median": 372.8736114501953,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 374.8354085286458,
+                "wall_us_per_forward": 379.72135668193613,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 372.8736114501953,
+                "wall_us_per_forward": 376.1657833335145,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 355.47136942545575,
+                "wall_us_per_forward": 359.51599333202466,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "fused": {
+            "wall_us_median": 108.72969331103377,
+            "cuda_us_median": 98.45685323079427,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 124.70367431640625,
+                "wall_us_per_forward": 136.77100665518083,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 98.45685323079427,
+                "wall_us_per_forward": 108.72969331103377,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 85.48853556315105,
+                "wall_us_per_forward": 86.03655000721726,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference_over_fused_wall": 3.4596417213966486
+        },
+        "terminal": {
+          "source": {
+            "wall_us_median": 97.31149999424815,
+            "cuda_us_median": 93.70559692382812,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 89.60981369018555,
+                "wall_us_per_forward": 91.98773002329592,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 93.70559692382812,
+                "wall_us_per_forward": 97.31149999424815,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 135.70847829182944,
+                "wall_us_per_forward": 140.58007999362113,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference": {
+            "wall_us_median": 345.8870566585877,
+            "cuda_us_median": 338.0584462483724,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 325.7018788655599,
+                "wall_us_per_forward": 336.80495000832406,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 338.0584462483724,
+                "wall_us_per_forward": 345.8870566585877,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 351.5668233235677,
+                "wall_us_per_forward": 361.8675733256775,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "fused": {
+            "wall_us_median": 142.10814333637245,
+            "cuda_us_median": 130.20586649576822,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 103.60437393188477,
+                "wall_us_per_forward": 110.03311665263027,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 162.25332895914713,
+                "wall_us_per_forward": 171.70438664228035,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 130.20586649576822,
+                "wall_us_per_forward": 142.10814333637245,
+                "batch_size": 8,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 8,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference_over_fused_wall": 2.433970696808465
+        }
+      }
+    },
+    {
+      "batch": 16,
+      "original_entry_row_mapping": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "entry_lengths": [
+        24,
+        12,
+        24,
+        12,
+        0,
+        12,
+        24,
+        12,
+        24,
+        12,
+        24,
+        12,
+        0,
+        12,
+        24,
+        12
+      ],
+      "normalization_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing_entry_rows": "original row4 remains waiting in entry cases",
+      "schedules": [
+        {
+          "cases": 278,
+          "state_rows": 4448,
+          "action_max_abs": 1.7881393432617188e-07,
+          "rms_metadata_max_abs": 1.1920928955078125e-07,
+          "exact_flag_mismatches": 0,
+          "reference_age_mismatches": 0,
+          "fused_age_mismatches": 0,
+          "waiting_reference_vs_source_max_abs": 0.0,
+          "waiting_fused_vs_source_max_abs": 0.0,
+          "nonfinite_outputs": 0,
+          "worst_action": {
+            "case": "hybrid49_opcode1_noise0.0001",
+            "family": "gait",
+            "row": 0,
+            "motor": 4,
+            "age_before": 73,
+            "max_abs": 1.7881393432617188e-07,
+            "expected": [
+              -0.9288724660873413,
+              -0.044236697256565094,
+              -0.8840128183364868,
+              0.809788167476654,
+              0.7681909203529358,
+              0.928287148475647
+            ],
+            "actual": [
+              -0.9288724660873413,
+              -0.04423666372895241,
+              -0.8840128183364868,
+              0.809788167476654,
+              0.7681910991668701,
+              0.928287148475647
+            ],
+            "raw": [
+              0.0014198962599039078,
+              0.28548839688301086,
+              -0.11762072890996933,
+              -0.3935873210430145,
+              -0.43663081526756287,
+              -0.1037333607673645,
+              -0.1254100352525711,
+              -0.14048509299755096,
+              11.798174858093262,
+              -0.2765796184539795,
+              0.11979437619447708,
+              -13.17972183227539,
+              -6.668778896331787,
+              -1.0676443576812744,
+              18.566993713378906,
+              20.252696990966797,
+              13.87420654296875
+            ]
+          },
+          "by_family": {
+            "bridge": {
+              "cases": 84,
+              "action_max_abs": 5.960464477539063e-08,
+              "rms_metadata_max_abs": 2.9802322387695312e-08,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "entry": {
+              "cases": 48,
+              "action_max_abs": 5.960464477539063e-08,
+              "rms_metadata_max_abs": 1.1920928955078125e-07,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "gait": {
+              "cases": 120,
+              "action_max_abs": 1.7881393432617188e-07,
+              "rms_metadata_max_abs": 2.9802322387695312e-08,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "terminal": {
+              "cases": 24,
+              "action_max_abs": 0.0,
+              "rms_metadata_max_abs": 0.0,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            },
+            "waiting": {
+              "cases": 2,
+              "action_max_abs": 0.0,
+              "rms_metadata_max_abs": 1.1920928955078125e-07,
+              "exact_flag_mismatches": 0,
+              "age_mismatches": 0
+            }
+          },
+          "passed": true,
+          "feedback_order": "serial_fma",
+          "projection_order": "interleaved_fma"
+        }
+      ],
+      "passed": true,
+      "selected_feedback_order": "serial_fma",
+      "latency": {
+        "waiting": {
+          "source": {
+            "wall_us_median": 91.9616633230665,
+            "cuda_us_median": 89.09365336100261,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 99.83072280883789,
+                "wall_us_per_forward": 108.1466133473441,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 82.32309341430664,
+                "wall_us_per_forward": 89.74575335741974,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 89.09365336100261,
+                "wall_us_per_forward": 91.9616633230665,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference": {
+            "wall_us_median": 356.618066628774,
+            "cuda_us_median": 351.5061442057292,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 366.201171875,
+                "wall_us_per_forward": 369.48008671364124,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 351.5061442057292,
+                "wall_us_per_forward": 356.618066628774,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 301.7534891764323,
+                "wall_us_per_forward": 310.45863002267043,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "fused": {
+            "wall_us_median": 114.01409331786756,
+            "cuda_us_median": 111.36287689208984,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 111.36287689208984,
+                "wall_us_per_forward": 114.01409331786756,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 122.55456288655598,
+                "wall_us_per_forward": 133.21333666681312,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 102.73056030273438,
+                "wall_us_per_forward": 113.99375997522536,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference_over_fused_wall": 3.127841973312321
+        },
+        "terminal": {
+          "source": {
+            "wall_us_median": 100.696666680354,
+            "cuda_us_median": 97.36181259155273,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 98.8155746459961,
+                "wall_us_per_forward": 101.21027667385836,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 97.36181259155273,
+                "wall_us_per_forward": 100.696666680354,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 77.84608205159505,
+                "wall_us_per_forward": 78.67606997024268,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference": {
+            "wall_us_median": 331.55470999190584,
+            "cuda_us_median": 327.12725321451825,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 300.58751424153644,
+                "wall_us_per_forward": 302.00960332877,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 327.12725321451825,
+                "wall_us_per_forward": 331.55470999190584,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 362.0500183105469,
+                "wall_us_per_forward": 364.1109133604914,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "fused": {
+            "wall_us_median": 102.38763332987826,
+            "cuda_us_median": 95.59296290079753,
+            "repetitions": [
+              {
+                "cuda_interval_us_per_forward": 91.07264200846355,
+                "wall_us_per_forward": 102.38763332987826,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 95.59296290079753,
+                "wall_us_per_forward": 98.39398665159631,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              },
+              {
+                "cuda_interval_us_per_forward": 108.76480102539062,
+                "wall_us_per_forward": 111.14653665572405,
+                "batch_size": 16,
+                "warmup": 30,
+                "iterations": 300,
+                "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+              }
+            ],
+            "batch": 16,
+            "scope": "CUDA graph replay including input device copy and graph launch; unchanged frozen source network plus steering where applicable; excludes normalization, host/device transfer, environment, and ALL acquisition planning/build cost"
+          },
+          "reference_over_fused_wall": 3.238230040181554
+        }
+      }
+    }
+  ],
+  "status": "numerical_parity_and_latency_complete",
+  "build_or_cached_load_seconds": 1.078126695996616,
+  "seconds": 11.810637235990725,
+  "queue": {
+    "job_id": 17401,
+    "priority": -10,
+    "max_parallel_runs": 3,
+    "time_limit": "120s",
+    "state": "succeeded"
+  }
+}

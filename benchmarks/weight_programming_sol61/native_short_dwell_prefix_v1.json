@@ -1,0 +1,3057 @@
+{
+  "protocol": "restored stage0 phase11; actual FP32 0-to2 bridge, one actual stage2 cycle, native 2-to4 synthesis; not reset performance",
+  "seed": 1,
+  "diagnostic_direction_seed": 61,
+  "code_sha256": "7366ba4305f3ae0f3c3363a34224e272f1af65255c6ccc9b22fe14aa08fb78f2",
+  "entries_sha256": "9241a5c5dd3c85d8add12f7de04c33c34df6af8b24bb23f9b7d0a001720f0ac0",
+  "ladder_sha256": "ead53a14984fceefb1e0bf04a7ee08f189133966ad031757cebf065af0617a81",
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_native_short_dwell_prefix_v1__1__1793770977",
+  "source_phase": 11,
+  "first_target_phase": 5,
+  "second_source_phase": 5,
+  "restored_start": [
+    0.0,
+    -0.030805395088656526,
+    0.22158931121556896,
+    0.4737884971607629,
+    -0.10237437160688766,
+    0.03804405420338086,
+    -1.0095226889543358,
+    -0.6348435184082019,
+    -0.526973241616207,
+    9.287139538112168,
+    0.4916576621228004,
+    2.9581935372619874,
+    -9.617372127620728,
+    -3.3457118176929255,
+    -13.814431733974288,
+    4.874193482431189,
+    -5.245945344361578,
+    -4.841411449931757
+  ],
+  "first_bridge_reference_source": [
+    336.4724780301848,
+    -0.030805241715429844,
+    0.22159311469095827,
+    0.4737844725304429,
+    -0.1023737329079216,
+    0.038042523417768315,
+    -1.0095274219595096,
+    -0.6348512690223886,
+    -0.5269716732092425,
+    9.287398702969485,
+    0.4916137503692094,
+    2.9582282708195144,
+    -9.617436412496431,
+    -3.345692185109974,
+    -13.814409229220846,
+    4.873916397319472,
+    -5.246087322580787,
+    -4.841398218595801
+  ],
+  "second_bridge_actual_source": [
+    8.961897014168212,
+    -0.01719239124919059,
+    0.22578205484763944,
+    0.4882776513843097,
+    -0.11242567353604305,
+    0.029411335115275244,
+    -1.0035600179741155,
+    -0.631258779429023,
+    -0.5106556322041537,
+    9.852623662876292,
+    0.5736284329089233,
+    3.1892303025568474,
+    -9.706333413630844,
+    -3.820367471716293,
+    -14.071486397102404,
+    3.387163644379427,
+    -5.13529098971794,
+    -4.217009525477196
+  ],
+  "stage2_canonical_reference": [
+    -0.014569245278835297,
+    0.22487089037895203,
+    0.48939409852027893,
+    -0.11390849202871323,
+    0.030401561409235,
+    -1.003105878829956,
+    -0.6367853283882141,
+    -0.5109602212905884,
+    10.02051830291748,
+    0.5640361905097961,
+    3.1868436336517334,
+    -9.620454788208008,
+    -3.8278872966766357,
+    -14.066691398620605,
+    3.2033042907714844,
+    -5.308917045593262,
+    -4.237076759338379
+  ],
+  "second_source_canonical_rms": 0.018045230028267464,
+  "first_bridge_actual_maximum_tracking_rms": 0.001171848121545429,
+  "dwell_decisions": 12,
+  "dwell_target_rms": [
+    0.03976044942458123,
+    0.03795334726958129,
+    0.047602316001815415,
+    0.06376839370115633,
+    0.056363097074468044,
+    0.03839060867884936,
+    0.02665158150021416,
+    0.027527896816744286,
+    0.028994095616428937,
+    0.022930736048476084,
+    0.02138969935252637,
+    0.020026125803029076
+  ],
+  "attempts": [
+    {
+      "chunk": 0,
+      "second_bridge_decisions": 6,
+      "prefix_decisions": 24,
+      "target_phase": 11,
+      "solve_seconds": 2.5764161050028633,
+      "old_cost": 212.32491766568162,
+      "cost": 60.29046720831073,
+      "iterations": [
+        {
+          "iteration": 0,
+          "cost": 180.22071514763556,
+          "accepted": true,
+          "regularization": 0.05,
+          "terminal_com_vx": 10.462367424651124
+        },
+        {
+          "iteration": 1,
+          "cost": 158.12872908072364,
+          "accepted": true,
+          "regularization": 0.025,
+          "terminal_com_vx": 10.505221984571254
+        },
+        {
+          "iteration": 2,
+          "cost": 141.40290726128725,
+          "accepted": true,
+          "regularization": 0.0125,
+          "terminal_com_vx": 10.54572632570976
+        },
+        {
+          "iteration": 3,
+          "cost": 131.5009869388787,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.492326463657413
+        },
+        {
+          "iteration": 4,
+          "cost": 128.48467386481312,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.514208512971328
+        },
+        {
+          "iteration": 5,
+          "cost": 126.57171429745414,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.550751342649674
+        },
+        {
+          "iteration": 6,
+          "cost": 125.8592308941046,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.557216592917232
+        },
+        {
+          "iteration": 7,
+          "cost": 124.44665676477075,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.577122614108658
+        },
+        {
+          "iteration": 8,
+          "cost": 115.40279553646901,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.478448286305388
+        },
+        {
+          "iteration": 9,
+          "cost": 94.03916922785193,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.551642244312351
+        },
+        {
+          "iteration": 10,
+          "cost": 87.06349918189099,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.58959334794582
+        },
+        {
+          "iteration": 11,
+          "cost": 80.95244407799206,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.606075498327634
+        },
+        {
+          "iteration": 12,
+          "cost": 77.05932201564285,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.62747879606035
+        },
+        {
+          "iteration": 13,
+          "cost": 72.34633167287319,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.646447379022192
+        },
+        {
+          "iteration": 14,
+          "cost": 72.33631891618892,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.649623562677773
+        },
+        {
+          "iteration": 15,
+          "cost": 71.77429117944547,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.655245484023306
+        },
+        {
+          "iteration": 16,
+          "cost": 71.6710566909719,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.655182287099905
+        },
+        {
+          "iteration": 17,
+          "cost": 68.7430385203978,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.663723055034739
+        },
+        {
+          "iteration": 18,
+          "cost": 67.09273998943972,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.693266182981946
+        },
+        {
+          "iteration": 19,
+          "cost": 67.09273998943972,
+          "accepted": false,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.693266182981946
+        },
+        {
+          "iteration": 20,
+          "cost": 63.271054511090185,
+          "accepted": true,
+          "regularization": 0.05,
+          "terminal_com_vx": 10.715066191944032
+        },
+        {
+          "iteration": 21,
+          "cost": 63.17065515091967,
+          "accepted": true,
+          "regularization": 0.025,
+          "terminal_com_vx": 10.715533069347206
+        },
+        {
+          "iteration": 22,
+          "cost": 63.15979203175364,
+          "accepted": true,
+          "regularization": 0.0125,
+          "terminal_com_vx": 10.715687408279026
+        },
+        {
+          "iteration": 23,
+          "cost": 63.15979203175364,
+          "accepted": false,
+          "regularization": 0.0125,
+          "terminal_com_vx": 10.715687408279026
+        },
+        {
+          "iteration": 24,
+          "cost": 63.15979203175364,
+          "accepted": false,
+          "regularization": 0.125,
+          "terminal_com_vx": 10.715687408279026
+        },
+        {
+          "iteration": 25,
+          "cost": 61.87763994996992,
+          "accepted": true,
+          "regularization": 0.625,
+          "terminal_com_vx": 10.7189426673095
+        },
+        {
+          "iteration": 26,
+          "cost": 61.788899273620295,
+          "accepted": true,
+          "regularization": 0.3125,
+          "terminal_com_vx": 10.719990331365063
+        },
+        {
+          "iteration": 27,
+          "cost": 61.77415623296574,
+          "accepted": true,
+          "regularization": 0.15625,
+          "terminal_com_vx": 10.720606783328698
+        },
+        {
+          "iteration": 28,
+          "cost": 61.77415623296574,
+          "accepted": false,
+          "regularization": 0.15625,
+          "terminal_com_vx": 10.720606783328698
+        },
+        {
+          "iteration": 29,
+          "cost": 61.35831539973116,
+          "accepted": true,
+          "regularization": 0.78125,
+          "terminal_com_vx": 10.720429539099797
+        },
+        {
+          "iteration": 30,
+          "cost": 61.320896925797854,
+          "accepted": true,
+          "regularization": 0.390625,
+          "terminal_com_vx": 10.721005011686373
+        },
+        {
+          "iteration": 31,
+          "cost": 61.30946712507264,
+          "accepted": true,
+          "regularization": 0.1953125,
+          "terminal_com_vx": 10.721118317623315
+        },
+        {
+          "iteration": 32,
+          "cost": 61.237980476985605,
+          "accepted": true,
+          "regularization": 0.09765625,
+          "terminal_com_vx": 10.721761311276696
+        },
+        {
+          "iteration": 33,
+          "cost": 61.19708350803658,
+          "accepted": true,
+          "regularization": 0.048828125,
+          "terminal_com_vx": 10.722334153299547
+        },
+        {
+          "iteration": 34,
+          "cost": 61.19708350803658,
+          "accepted": false,
+          "regularization": 0.048828125,
+          "terminal_com_vx": 10.722334153299547
+        },
+        {
+          "iteration": 35,
+          "cost": 61.19708350803658,
+          "accepted": false,
+          "regularization": 0.48828125,
+          "terminal_com_vx": 10.722334153299547
+        },
+        {
+          "iteration": 36,
+          "cost": 60.428579230566356,
+          "accepted": true,
+          "regularization": 2.44140625,
+          "terminal_com_vx": 10.722443323994487
+        },
+        {
+          "iteration": 37,
+          "cost": 60.32564961581572,
+          "accepted": true,
+          "regularization": 1.220703125,
+          "terminal_com_vx": 10.722910302596693
+        },
+        {
+          "iteration": 38,
+          "cost": 60.293800189242255,
+          "accepted": true,
+          "regularization": 0.6103515625,
+          "terminal_com_vx": 10.723043313240147
+        },
+        {
+          "iteration": 39,
+          "cost": 60.29161157332893,
+          "accepted": true,
+          "regularization": 0.30517578125,
+          "terminal_com_vx": 10.723052134830425
+        },
+        {
+          "iteration": 40,
+          "cost": 60.29049243482614,
+          "accepted": true,
+          "regularization": 0.152587890625,
+          "terminal_com_vx": 10.723056421650913
+        },
+        {
+          "iteration": 41,
+          "cost": 60.290491445974375,
+          "accepted": true,
+          "regularization": 0.0762939453125,
+          "terminal_com_vx": 10.723056423382335
+        },
+        {
+          "iteration": 42,
+          "cost": 60.290491284161384,
+          "accepted": true,
+          "regularization": 0.03814697265625,
+          "terminal_com_vx": 10.723056424712786
+        },
+        {
+          "iteration": 43,
+          "cost": 60.290491122349565,
+          "accepted": true,
+          "regularization": 0.019073486328125,
+          "terminal_com_vx": 10.723056426043224
+        },
+        {
+          "iteration": 44,
+          "cost": 60.29049096053945,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305642737367
+        },
+        {
+          "iteration": 45,
+          "cost": 60.29049079873144,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.7230564287041
+        },
+        {
+          "iteration": 46,
+          "cost": 60.29049063693266,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056430034541
+        },
+        {
+          "iteration": 47,
+          "cost": 60.29049047513425,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056431364965
+        },
+        {
+          "iteration": 48,
+          "cost": 60.29049031333579,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305643269539
+        },
+        {
+          "iteration": 49,
+          "cost": 60.29049015153879,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056434025807
+        },
+        {
+          "iteration": 50,
+          "cost": 60.290489989750576,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056435356211
+        },
+        {
+          "iteration": 51,
+          "cost": 60.290489827963206,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056436686642
+        },
+        {
+          "iteration": 52,
+          "cost": 60.29048966618324,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056438017034
+        },
+        {
+          "iteration": 53,
+          "cost": 60.29048950439425,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056439347438
+        },
+        {
+          "iteration": 54,
+          "cost": 60.290489342620866,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056440677842
+        },
+        {
+          "iteration": 55,
+          "cost": 60.290489180852276,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056442008236
+        },
+        {
+          "iteration": 56,
+          "cost": 60.29048901907624,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056443338628
+        },
+        {
+          "iteration": 57,
+          "cost": 60.290488857308866,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056444669018
+        },
+        {
+          "iteration": 58,
+          "cost": 60.29048869554137,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056445999404
+        },
+        {
+          "iteration": 59,
+          "cost": 60.29048853377374,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056447329776
+        },
+        {
+          "iteration": 60,
+          "cost": 60.29048837201658,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056448660165
+        },
+        {
+          "iteration": 61,
+          "cost": 60.290488210260264,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056449990537
+        },
+        {
+          "iteration": 62,
+          "cost": 60.29048804850825,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056451320904
+        },
+        {
+          "iteration": 63,
+          "cost": 60.290487886755315,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056452651266
+        },
+        {
+          "iteration": 64,
+          "cost": 60.290487725011694,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056453981634
+        },
+        {
+          "iteration": 65,
+          "cost": 60.29048756326952,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056455311994
+        },
+        {
+          "iteration": 66,
+          "cost": 60.29048740152333,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056456642345
+        },
+        {
+          "iteration": 67,
+          "cost": 60.29048723978703,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056457972705
+        },
+        {
+          "iteration": 68,
+          "cost": 60.29048707805736,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056459303058
+        },
+        {
+          "iteration": 69,
+          "cost": 60.29048691631992,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056460633382
+        },
+        {
+          "iteration": 70,
+          "cost": 60.29048675459456,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305646196373
+        },
+        {
+          "iteration": 71,
+          "cost": 60.29048659287067,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056463294064
+        },
+        {
+          "iteration": 72,
+          "cost": 60.29048643114476,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056464624396
+        },
+        {
+          "iteration": 73,
+          "cost": 60.2904862694249,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056465954732
+        },
+        {
+          "iteration": 74,
+          "cost": 60.29048610771415,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056467285057
+        },
+        {
+          "iteration": 75,
+          "cost": 60.29048594599063,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056468615368
+        },
+        {
+          "iteration": 76,
+          "cost": 60.29048578428669,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056469945682
+        },
+        {
+          "iteration": 77,
+          "cost": 60.29048562258091,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056471275994
+        },
+        {
+          "iteration": 78,
+          "cost": 60.29048546087541,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056472606302
+        },
+        {
+          "iteration": 79,
+          "cost": 60.2904852991763,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056473936612
+        },
+        {
+          "iteration": 80,
+          "cost": 60.2904851374776,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056475266914
+        },
+        {
+          "iteration": 81,
+          "cost": 60.29048497578511,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056476597208
+        },
+        {
+          "iteration": 82,
+          "cost": 60.2904848140933,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056477927503
+        },
+        {
+          "iteration": 83,
+          "cost": 60.290484652408125,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.7230564792578
+        },
+        {
+          "iteration": 84,
+          "cost": 60.2904844907162,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056480588083
+        },
+        {
+          "iteration": 85,
+          "cost": 60.290484329038904,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056481918361
+        },
+        {
+          "iteration": 86,
+          "cost": 60.29048416735825,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056483248643
+        },
+        {
+          "iteration": 87,
+          "cost": 60.29048400568075,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056484578908
+        },
+        {
+          "iteration": 88,
+          "cost": 60.29048384401042,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056485909174
+        },
+        {
+          "iteration": 89,
+          "cost": 60.29048368234321,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056487239464
+        },
+        {
+          "iteration": 90,
+          "cost": 60.29048352067599,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305648856972
+        },
+        {
+          "iteration": 91,
+          "cost": 60.29048335900713,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305648989998
+        },
+        {
+          "iteration": 92,
+          "cost": 60.290483197345566,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056491230231
+        },
+        {
+          "iteration": 93,
+          "cost": 60.29048303569607,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056492560495
+        },
+        {
+          "iteration": 94,
+          "cost": 60.29048287403844,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056493890741
+        },
+        {
+          "iteration": 95,
+          "cost": 60.290482712385156,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056495220971
+        },
+        {
+          "iteration": 96,
+          "cost": 60.29048255074133,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056496551228
+        },
+        {
+          "iteration": 97,
+          "cost": 60.2904823890979,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056497881462
+        },
+        {
+          "iteration": 98,
+          "cost": 60.29048222745226,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056499211687
+        },
+        {
+          "iteration": 99,
+          "cost": 60.2904820658122,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305650054192
+        },
+        {
+          "iteration": 100,
+          "cost": 60.29048190418564,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305650187215
+        },
+        {
+          "iteration": 101,
+          "cost": 60.29048174254818,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056503202367
+        },
+        {
+          "iteration": 102,
+          "cost": 60.29048158092349,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056504532593
+        },
+        {
+          "iteration": 103,
+          "cost": 60.29048141929018,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056505862802
+        },
+        {
+          "iteration": 104,
+          "cost": 60.29048125766835,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056507193016
+        },
+        {
+          "iteration": 105,
+          "cost": 60.29048109604589,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056508523207
+        },
+        {
+          "iteration": 106,
+          "cost": 60.29048093442832,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056509853421
+        },
+        {
+          "iteration": 107,
+          "cost": 60.2904807728213,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056511183623
+        },
+        {
+          "iteration": 108,
+          "cost": 60.2904806112065,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056512513807
+        },
+        {
+          "iteration": 109,
+          "cost": 60.29048044960002,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056513844007
+        },
+        {
+          "iteration": 110,
+          "cost": 60.29048028799548,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056515174193
+        },
+        {
+          "iteration": 111,
+          "cost": 60.29048012639156,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056516504375
+        },
+        {
+          "iteration": 112,
+          "cost": 60.29047996479636,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056517834559
+        },
+        {
+          "iteration": 113,
+          "cost": 60.29047980319886,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056519164736
+        },
+        {
+          "iteration": 114,
+          "cost": 60.29047964160544,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056520494907
+        },
+        {
+          "iteration": 115,
+          "cost": 60.290479480020494,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305652182508
+        },
+        {
+          "iteration": 116,
+          "cost": 60.290479318428645,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056523155236
+        },
+        {
+          "iteration": 117,
+          "cost": 60.29047915684771,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.7230565244854
+        },
+        {
+          "iteration": 118,
+          "cost": 60.29047899527154,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305652581556
+        },
+        {
+          "iteration": 119,
+          "cost": 60.29047883369051,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056527145715
+        },
+        {
+          "iteration": 120,
+          "cost": 60.290478672120784,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056528475858
+        },
+        {
+          "iteration": 121,
+          "cost": 60.29047851055013,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056529806005
+        },
+        {
+          "iteration": 122,
+          "cost": 60.290478348978134,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056531136141
+        },
+        {
+          "iteration": 123,
+          "cost": 60.29047818741505,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056532466286
+        },
+        {
+          "iteration": 124,
+          "cost": 60.29047802585514,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056533796424
+        },
+        {
+          "iteration": 125,
+          "cost": 60.29047786430145,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305653512655
+        },
+        {
+          "iteration": 126,
+          "cost": 60.290477702745754,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056536456687
+        },
+        {
+          "iteration": 127,
+          "cost": 60.2904775411924,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056537786803
+        },
+        {
+          "iteration": 128,
+          "cost": 60.29047737964357,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056539116932
+        },
+        {
+          "iteration": 129,
+          "cost": 60.29047721809812,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056540447036
+        },
+        {
+          "iteration": 130,
+          "cost": 60.29047705655207,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056541777144
+        },
+        {
+          "iteration": 131,
+          "cost": 60.290476895014045,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056543107257
+        },
+        {
+          "iteration": 132,
+          "cost": 60.29047673347868,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056544437359
+        },
+        {
+          "iteration": 133,
+          "cost": 60.2904765719449,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056545767466
+        },
+        {
+          "iteration": 134,
+          "cost": 60.29047641041251,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056547097558
+        },
+        {
+          "iteration": 135,
+          "cost": 60.29047624889097,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056548427651
+        },
+        {
+          "iteration": 136,
+          "cost": 60.290476087360545,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056549757734
+        },
+        {
+          "iteration": 137,
+          "cost": 60.29047592584144,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305655108783
+        },
+        {
+          "iteration": 138,
+          "cost": 60.29047576432623,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056552417901
+        },
+        {
+          "iteration": 139,
+          "cost": 60.290475602809465,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305655374798
+        },
+        {
+          "iteration": 140,
+          "cost": 60.29047544129724,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056555078058
+        },
+        {
+          "iteration": 141,
+          "cost": 60.29047527979058,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056556408128
+        },
+        {
+          "iteration": 142,
+          "cost": 60.290475118286075,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056557738184
+        },
+        {
+          "iteration": 143,
+          "cost": 60.29047495678296,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305655906826
+        },
+        {
+          "iteration": 144,
+          "cost": 60.29047479528099,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305656039831
+        },
+        {
+          "iteration": 145,
+          "cost": 60.29047463378527,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056561728376
+        },
+        {
+          "iteration": 146,
+          "cost": 60.29047447229227,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056563058426
+        },
+        {
+          "iteration": 147,
+          "cost": 60.290474310804115,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056564388465
+        },
+        {
+          "iteration": 148,
+          "cost": 60.290474149316566,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.7230565657185
+        },
+        {
+          "iteration": 149,
+          "cost": 60.29047398783331,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305656704855
+        },
+        {
+          "iteration": 150,
+          "cost": 60.290473826350976,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056568378581
+        },
+        {
+          "iteration": 151,
+          "cost": 60.29047366487252,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056569708604
+        },
+        {
+          "iteration": 152,
+          "cost": 60.29047350340049,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056571038653
+        },
+        {
+          "iteration": 153,
+          "cost": 60.29047334193076,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305657236868
+        },
+        {
+          "iteration": 154,
+          "cost": 60.290473180463636,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056573698694
+        },
+        {
+          "iteration": 155,
+          "cost": 60.29047301899728,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056575028707
+        },
+        {
+          "iteration": 156,
+          "cost": 60.29047285753142,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056576358715
+        },
+        {
+          "iteration": 157,
+          "cost": 60.2904726960723,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056577688725
+        },
+        {
+          "iteration": 158,
+          "cost": 60.290472534615844,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056579018735
+        },
+        {
+          "iteration": 159,
+          "cost": 60.290472373166764,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056580348743
+        },
+        {
+          "iteration": 160,
+          "cost": 60.290472211715866,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056581678724
+        },
+        {
+          "iteration": 161,
+          "cost": 60.29047205026782,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056583008729
+        },
+        {
+          "iteration": 162,
+          "cost": 60.29047188882255,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056584338716
+        },
+        {
+          "iteration": 163,
+          "cost": 60.290471727385516,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056585668704
+        },
+        {
+          "iteration": 164,
+          "cost": 60.29047156594829,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305658699868
+        },
+        {
+          "iteration": 165,
+          "cost": 60.29047140451709,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056588328667
+        },
+        {
+          "iteration": 166,
+          "cost": 60.29047124308055,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056589658642
+        },
+        {
+          "iteration": 167,
+          "cost": 60.290471081658175,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056590988623
+        },
+        {
+          "iteration": 168,
+          "cost": 60.290470920231755,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056592318573
+        },
+        {
+          "iteration": 169,
+          "cost": 60.29047075880604,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056593648545
+        },
+        {
+          "iteration": 170,
+          "cost": 60.29047059739157,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056594978507
+        },
+        {
+          "iteration": 171,
+          "cost": 60.290470435974605,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056596308457
+        },
+        {
+          "iteration": 172,
+          "cost": 60.290470274564086,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056597638422
+        },
+        {
+          "iteration": 173,
+          "cost": 60.29047011314918,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305659896835
+        },
+        {
+          "iteration": 174,
+          "cost": 60.29046995174738,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056600298307
+        },
+        {
+          "iteration": 175,
+          "cost": 60.29046979034184,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056601628244
+        },
+        {
+          "iteration": 176,
+          "cost": 60.29046962894293,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056602958184
+        },
+        {
+          "iteration": 177,
+          "cost": 60.290469467548284,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056604288116
+        },
+        {
+          "iteration": 178,
+          "cost": 60.290469306151806,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056605618044
+        },
+        {
+          "iteration": 179,
+          "cost": 60.290469144762355,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056606947981
+        },
+        {
+          "iteration": 180,
+          "cost": 60.290468983376,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056608277902
+        },
+        {
+          "iteration": 181,
+          "cost": 60.29046882199147,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056609607807
+        },
+        {
+          "iteration": 182,
+          "cost": 60.29046866060908,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056610937723
+        },
+        {
+          "iteration": 183,
+          "cost": 60.29046849923156,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305661226764
+        },
+        {
+          "iteration": 184,
+          "cost": 60.29046833785338,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056613597548
+        },
+        {
+          "iteration": 185,
+          "cost": 60.290468176485575,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056614927447
+        },
+        {
+          "iteration": 186,
+          "cost": 60.29046801511122,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056616257354
+        },
+        {
+          "iteration": 187,
+          "cost": 60.290467853742236,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056617587234
+        },
+        {
+          "iteration": 188,
+          "cost": 60.2904676923834,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.72305661891713
+        },
+        {
+          "iteration": 189,
+          "cost": 60.290467531023246,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056620247014
+        },
+        {
+          "iteration": 190,
+          "cost": 60.290467369670296,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056621576907
+        },
+        {
+          "iteration": 191,
+          "cost": 60.29046720831073,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.723056622906787
+        }
+      ],
+      "branch_holds": [
+        {
+          "stage": 4,
+          "initial_phase": 11,
+          "final_phase": 11,
+          "decisions": 720,
+          "late_pace": -0.18080425090673483,
+          "expected_pace": 11.120312094688416,
+          "captured": false,
+          "final_rms": 2.1273211029602135,
+          "maximum_rms": 2.713215166440322,
+          "settlement_gate": {
+            "threshold": 0.0001,
+            "required_cycles": 2,
+            "cycle_decisions": 12,
+            "first_cycle_start": null,
+            "confirmed_after_decisions": null
+          },
+          "policy_dtype": "float32",
+          "motor_dtype": "float32",
+          "initial_normalized_noise": 0.0,
+          "prefix_decisions": 24,
+          "first_transverse_rms_over_001": null,
+          "maximum_prefix_transverse_rms": 0.0,
+          "maximum_first_bridge_tracking_rms": 0.001171848121545429,
+          "maximum_second_bridge_tracking_rms": 0.0,
+          "second_bridge_source_reference_rms": 0.0,
+          "second_bridge_actual_source": [
+            8.961897014168212,
+            -0.01719239124919059,
+            0.22578205484763944,
+            0.4882776513843097,
+            -0.11242567353604305,
+            0.029411335115275244,
+            -1.0035600179741155,
+            -0.631258779429023,
+            -0.5106556322041537,
+            9.852623662876292,
+            0.5736284329089233,
+            3.1892303025568474,
+            -9.706333413630844,
+            -3.820367471716293,
+            -14.071486397102404,
+            3.387163644379427,
+            -5.13529098971794,
+            -4.217009525477196
+          ],
+          "target_phase": 11
+        },
+        {
+          "stage": 4,
+          "initial_phase": 11,
+          "final_phase": 11,
+          "decisions": 720,
+          "late_pace": -0.1895455149009427,
+          "expected_pace": 11.120312094688416,
+          "captured": false,
+          "final_rms": 2.4053668480164148,
+          "maximum_rms": 2.6322132565384004,
+          "settlement_gate": {
+            "threshold": 0.0001,
+            "required_cycles": 2,
+            "cycle_decisions": 12,
+            "first_cycle_start": null,
+            "confirmed_after_decisions": null
+          },
+          "policy_dtype": "float32",
+          "motor_dtype": "float32",
+          "initial_normalized_noise": 0.0001,
+          "prefix_decisions": 24,
+          "first_transverse_rms_over_001": null,
+          "maximum_prefix_transverse_rms": 0.0010048108432099587,
+          "maximum_first_bridge_tracking_rms": 0.0018169276914024948,
+          "maximum_second_bridge_tracking_rms": 0.0010048108432099587,
+          "second_bridge_source_reference_rms": 3.72284500541967e-05,
+          "second_bridge_actual_source": [
+            8.961881210056658,
+            -0.017187843891647563,
+            0.2257942414529364,
+            0.48826729781223643,
+            -0.11240821412242794,
+            0.029398851959981154,
+            -1.0035608478257902,
+            -0.6312456326804587,
+            -0.5106562614361309,
+            9.852695914162704,
+            0.5736689927538123,
+            3.1893959580684887,
+            -9.706707979514386,
+            -3.8203202725623266,
+            -14.071708041126197,
+            3.386854298575604,
+            -5.134994933521693,
+            -4.216982497241799
+          ],
+          "target_phase": 11
+        }
+      ],
+      "robust_capture": false
+    },
+    {
+      "chunk": 1,
+      "second_bridge_decisions": 12,
+      "prefix_decisions": 30,
+      "target_phase": 5,
+      "solve_seconds": 2.680115682000178,
+      "old_cost": 202.87010428514796,
+      "cost": 15.619859668702825,
+      "iterations": [
+        {
+          "iteration": 0,
+          "cost": 102.53565114230969,
+          "accepted": true,
+          "regularization": 0.05,
+          "terminal_com_vx": 10.781595467516658
+        },
+        {
+          "iteration": 1,
+          "cost": 98.1514161678467,
+          "accepted": true,
+          "regularization": 0.025,
+          "terminal_com_vx": 10.733991376599613
+        },
+        {
+          "iteration": 2,
+          "cost": 87.28797665443712,
+          "accepted": true,
+          "regularization": 0.0125,
+          "terminal_com_vx": 10.777039147293058
+        },
+        {
+          "iteration": 3,
+          "cost": 81.56247450886424,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.794046613355613
+        },
+        {
+          "iteration": 4,
+          "cost": 67.28838422576143,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.810057182773507
+        },
+        {
+          "iteration": 5,
+          "cost": 47.447923880754956,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.776512635923456
+        },
+        {
+          "iteration": 6,
+          "cost": 46.75315770446424,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.792084793766946
+        },
+        {
+          "iteration": 7,
+          "cost": 37.14337019200544,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.872128956036244
+        },
+        {
+          "iteration": 8,
+          "cost": 35.812633356133,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.876895367962852
+        },
+        {
+          "iteration": 9,
+          "cost": 35.632385331612475,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.878789078803495
+        },
+        {
+          "iteration": 10,
+          "cost": 34.559031103164656,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.905613837307385
+        },
+        {
+          "iteration": 11,
+          "cost": 29.953505818582848,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.936726232798236
+        },
+        {
+          "iteration": 12,
+          "cost": 26.249638062319413,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.960988328232732
+        },
+        {
+          "iteration": 13,
+          "cost": 25.756081388745596,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 10.991954126884313
+        },
+        {
+          "iteration": 14,
+          "cost": 22.847210533609424,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.011435420447922
+        },
+        {
+          "iteration": 15,
+          "cost": 22.43181867760413,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.014420096124496
+        },
+        {
+          "iteration": 16,
+          "cost": 20.432919376955525,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.087359838350672
+        },
+        {
+          "iteration": 17,
+          "cost": 20.423749048520225,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.08742854451296
+        },
+        {
+          "iteration": 18,
+          "cost": 19.49726484748598,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.091949079251895
+        },
+        {
+          "iteration": 19,
+          "cost": 19.404278310735478,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.094302433772587
+        },
+        {
+          "iteration": 20,
+          "cost": 19.263088004192774,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.097117235010776
+        },
+        {
+          "iteration": 21,
+          "cost": 19.13101021378516,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.098636871112522
+        },
+        {
+          "iteration": 22,
+          "cost": 19.095351044371075,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.099025896012552
+        },
+        {
+          "iteration": 23,
+          "cost": 19.034030603914957,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.101575116138497
+        },
+        {
+          "iteration": 24,
+          "cost": 18.691261680993517,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.104919909121154
+        },
+        {
+          "iteration": 25,
+          "cost": 18.661544168060114,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.105308511684377
+        },
+        {
+          "iteration": 26,
+          "cost": 18.62980535370597,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.108121856023752
+        },
+        {
+          "iteration": 27,
+          "cost": 18.3135026001135,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.111450711949658
+        },
+        {
+          "iteration": 28,
+          "cost": 18.293742606470225,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.11182920212456
+        },
+        {
+          "iteration": 29,
+          "cost": 18.174127896952122,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.113388222539664
+        },
+        {
+          "iteration": 30,
+          "cost": 18.126489967329913,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.114870585718172
+        },
+        {
+          "iteration": 31,
+          "cost": 18.046161562025883,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.116377755717053
+        },
+        {
+          "iteration": 32,
+          "cost": 17.982769943271258,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.117164111784172
+        },
+        {
+          "iteration": 33,
+          "cost": 17.867994221499373,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.11871357378294
+        },
+        {
+          "iteration": 34,
+          "cost": 17.77910967170074,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.120244720570836
+        },
+        {
+          "iteration": 35,
+          "cost": 17.67026178713858,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.123213100052347
+        },
+        {
+          "iteration": 36,
+          "cost": 17.4756895007378,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.12461871896861
+        },
+        {
+          "iteration": 37,
+          "cost": 17.440626630891582,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.12479311968902
+        },
+        {
+          "iteration": 38,
+          "cost": 17.432825899254027,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.124821010094264
+        },
+        {
+          "iteration": 39,
+          "cost": 17.43087923568562,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.124828011565207
+        },
+        {
+          "iteration": 40,
+          "cost": 16.198316807249892,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.144895738119223
+        },
+        {
+          "iteration": 41,
+          "cost": 15.64868020734315,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142656366186124
+        },
+        {
+          "iteration": 42,
+          "cost": 15.634600985300096,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142737321515051
+        },
+        {
+          "iteration": 43,
+          "cost": 15.627555157159879,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142777850065318
+        },
+        {
+          "iteration": 44,
+          "cost": 15.624036444145931,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142798031373838
+        },
+        {
+          "iteration": 45,
+          "cost": 15.62228459974846,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808114408753
+        },
+        {
+          "iteration": 46,
+          "cost": 15.621398754678582,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142813174923146
+        },
+        {
+          "iteration": 47,
+          "cost": 15.621384769461969,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14281309050119
+        },
+        {
+          "iteration": 48,
+          "cost": 15.621370784294392,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142813006079486
+        },
+        {
+          "iteration": 49,
+          "cost": 15.62135679917464,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812921658052
+        },
+        {
+          "iteration": 50,
+          "cost": 15.62134281410397,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812837236887
+        },
+        {
+          "iteration": 51,
+          "cost": 15.621328829080554,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812752815972
+        },
+        {
+          "iteration": 52,
+          "cost": 15.621314844108502,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812668395338
+        },
+        {
+          "iteration": 53,
+          "cost": 15.621300859184151,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812583974958
+        },
+        {
+          "iteration": 54,
+          "cost": 15.62128687430973,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14281249955485
+        },
+        {
+          "iteration": 55,
+          "cost": 15.621284473892286,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812468760072
+        },
+        {
+          "iteration": 56,
+          "cost": 15.621270489074249,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812384340287
+        },
+        {
+          "iteration": 57,
+          "cost": 15.621256504309896,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812299920799
+        },
+        {
+          "iteration": 58,
+          "cost": 15.621254103930173,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14281226912623
+        },
+        {
+          "iteration": 59,
+          "cost": 15.621240119223822,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812184707052
+        },
+        {
+          "iteration": 60,
+          "cost": 15.621226134564628,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812100288138
+        },
+        {
+          "iteration": 61,
+          "cost": 15.621212149952724,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142812015869481
+        },
+        {
+          "iteration": 62,
+          "cost": 15.621209749624079,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811985075218
+        },
+        {
+          "iteration": 63,
+          "cost": 15.621195765072647,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811900656904
+        },
+        {
+          "iteration": 64,
+          "cost": 15.621181780570073,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811816238867
+        },
+        {
+          "iteration": 65,
+          "cost": 15.621179380279838,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811785444811
+        },
+        {
+          "iteration": 66,
+          "cost": 15.621165395833897,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811701027107
+        },
+        {
+          "iteration": 67,
+          "cost": 15.621151411441325,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811616609666
+        },
+        {
+          "iteration": 68,
+          "cost": 15.621149011182947,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811585815812
+        },
+        {
+          "iteration": 69,
+          "cost": 15.621135026849425,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811501398706
+        },
+        {
+          "iteration": 70,
+          "cost": 15.62112104256647,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811416981887
+        },
+        {
+          "iteration": 71,
+          "cost": 15.621107058327931,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811332565293
+        },
+        {
+          "iteration": 72,
+          "cost": 15.621104658119233,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811301771737
+        },
+        {
+          "iteration": 73,
+          "cost": 15.621090673942419,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811217355504
+        },
+        {
+          "iteration": 74,
+          "cost": 15.621076689815665,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811132939533
+        },
+        {
+          "iteration": 75,
+          "cost": 15.621074289640154,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811102146176
+        },
+        {
+          "iteration": 76,
+          "cost": 15.621060305573911,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142811017730551
+        },
+        {
+          "iteration": 77,
+          "cost": 15.621046321553056,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810933315173
+        },
+        {
+          "iteration": 78,
+          "cost": 15.621043921421101,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810902522049
+        },
+        {
+          "iteration": 79,
+          "cost": 15.621029937454866,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810818107002
+        },
+        {
+          "iteration": 80,
+          "cost": 15.621015953545403,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14281073369223
+        },
+        {
+          "iteration": 81,
+          "cost": 15.621001969683132,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810649277727
+        },
+        {
+          "iteration": 82,
+          "cost": 15.620999569596018,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810618484889
+        },
+        {
+          "iteration": 83,
+          "cost": 15.620985585792685,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810534070707
+        },
+        {
+          "iteration": 84,
+          "cost": 15.620971602038324,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810449656816
+        },
+        {
+          "iteration": 85,
+          "cost": 15.620969201988746,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810418864196
+        },
+        {
+          "iteration": 86,
+          "cost": 15.62095521829339,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810334450614
+        },
+        {
+          "iteration": 87,
+          "cost": 15.620941234643992,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810250037298
+        },
+        {
+          "iteration": 88,
+          "cost": 15.620938834633371,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810219244906
+        },
+        {
+          "iteration": 89,
+          "cost": 15.620924851046933,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810134831933
+        },
+        {
+          "iteration": 90,
+          "cost": 15.620910867506865,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142810050419213
+        },
+        {
+          "iteration": 91,
+          "cost": 15.62089688402104,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809966006784
+        },
+        {
+          "iteration": 92,
+          "cost": 15.620894484055498,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809935214661
+        },
+        {
+          "iteration": 93,
+          "cost": 15.620880500624622,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809850802555
+        },
+        {
+          "iteration": 94,
+          "cost": 15.620866517243646,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280976639072
+        },
+        {
+          "iteration": 95,
+          "cost": 15.620864117313827,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809735598808
+        },
+        {
+          "iteration": 96,
+          "cost": 15.620850133992288,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809651187296
+        },
+        {
+          "iteration": 97,
+          "cost": 15.620836150720859,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809566776066
+        },
+        {
+          "iteration": 98,
+          "cost": 15.620822167494968,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809482365086
+        },
+        {
+          "iteration": 99,
+          "cost": 15.620819767617654,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809451573482
+        },
+        {
+          "iteration": 100,
+          "cost": 15.62080578445146,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809367162831
+        },
+        {
+          "iteration": 101,
+          "cost": 15.620791801329464,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809282752442
+        },
+        {
+          "iteration": 102,
+          "cost": 15.620789401490093,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809251961049
+        },
+        {
+          "iteration": 103,
+          "cost": 15.62077541843605,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809167551029
+        },
+        {
+          "iteration": 104,
+          "cost": 15.620761435428271,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809083141252
+        },
+        {
+          "iteration": 105,
+          "cost": 15.620759035624586,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142809052350064
+        },
+        {
+          "iteration": 106,
+          "cost": 15.620745052675918,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808967940624
+        },
+        {
+          "iteration": 107,
+          "cost": 15.620731069775806,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808883531464
+        },
+        {
+          "iteration": 108,
+          "cost": 15.62071708692311,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808799122557
+        },
+        {
+          "iteration": 109,
+          "cost": 15.620714687165066,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808768331639
+        },
+        {
+          "iteration": 110,
+          "cost": 15.620700704376976,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808683923077
+        },
+        {
+          "iteration": 111,
+          "cost": 15.62068672162892,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808599514753
+        },
+        {
+          "iteration": 112,
+          "cost": 15.620684321913679,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808568724094
+        },
+        {
+          "iteration": 113,
+          "cost": 15.620670373702504,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808491715
+        },
+        {
+          "iteration": 114,
+          "cost": 15.62065642554485,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808414706195
+        },
+        {
+          "iteration": 115,
+          "cost": 15.620654025860423,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808383915712
+        },
+        {
+          "iteration": 116,
+          "cost": 15.620640077762008,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280830690723
+        },
+        {
+          "iteration": 117,
+          "cost": 15.620626129712278,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280822989899
+        },
+        {
+          "iteration": 118,
+          "cost": 15.620623730063265,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808199108728
+        },
+        {
+          "iteration": 119,
+          "cost": 15.620609782074348,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808122100833
+        },
+        {
+          "iteration": 120,
+          "cost": 15.62059583413504,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142808045093188
+        },
+        {
+          "iteration": 121,
+          "cost": 15.62058188623931,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807968085782
+        },
+        {
+          "iteration": 122,
+          "cost": 15.620579486638885,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807937295816
+        },
+        {
+          "iteration": 123,
+          "cost": 15.620565538806694,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807860288762
+        },
+        {
+          "iteration": 124,
+          "cost": 15.620551591026839,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807783281965
+        },
+        {
+          "iteration": 125,
+          "cost": 15.620549191459403,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807752492198
+        },
+        {
+          "iteration": 126,
+          "cost": 15.620535243735613,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807675485722
+        },
+        {
+          "iteration": 127,
+          "cost": 15.620521296064053,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807598479534
+        },
+        {
+          "iteration": 128,
+          "cost": 15.620518896532158,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807567689978
+        },
+        {
+          "iteration": 129,
+          "cost": 15.62050494892074,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807490684104
+        },
+        {
+          "iteration": 130,
+          "cost": 15.620491001356102,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807413678474
+        },
+        {
+          "iteration": 131,
+          "cost": 15.620488601858918,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807382889146
+        },
+        {
+          "iteration": 132,
+          "cost": 15.620474654354844,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807305883842
+        },
+        {
+          "iteration": 133,
+          "cost": 15.620460706901458,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807228878823
+        },
+        {
+          "iteration": 134,
+          "cost": 15.620446759498241,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807151874047
+        },
+        {
+          "iteration": 135,
+          "cost": 15.620444360046857,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807121085
+        },
+        {
+          "iteration": 136,
+          "cost": 15.620430412703719,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142807044080564
+        },
+        {
+          "iteration": 137,
+          "cost": 15.620416465404412,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806967076382
+        },
+        {
+          "iteration": 138,
+          "cost": 15.620414065991934,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806936287542
+        },
+        {
+          "iteration": 139,
+          "cost": 15.620400118755121,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806859283668
+        },
+        {
+          "iteration": 140,
+          "cost": 15.620386171567459,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280678228008
+        },
+        {
+          "iteration": 141,
+          "cost": 15.620383772192143,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806751491468
+        },
+        {
+          "iteration": 142,
+          "cost": 15.620369825064596,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.1428066744882
+        },
+        {
+          "iteration": 143,
+          "cost": 15.620355877989768,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806597485214
+        },
+        {
+          "iteration": 144,
+          "cost": 15.620353478642276,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806566696779
+        },
+        {
+          "iteration": 145,
+          "cost": 15.62033953162501,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806489694113
+        },
+        {
+          "iteration": 146,
+          "cost": 15.620325584655092,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806412691693
+        },
+        {
+          "iteration": 147,
+          "cost": 15.620323185350413,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806381903501
+        },
+        {
+          "iteration": 148,
+          "cost": 15.620309238441692,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806304901415
+        },
+        {
+          "iteration": 149,
+          "cost": 15.620295291584286,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806227899593
+        },
+        {
+          "iteration": 150,
+          "cost": 15.620281344772641,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806150898016
+        },
+        {
+          "iteration": 151,
+          "cost": 15.620278945511654,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806120110102
+        },
+        {
+          "iteration": 152,
+          "cost": 15.620264998760472,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142806043108862
+        },
+        {
+          "iteration": 153,
+          "cost": 15.620251052062034,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805966107886
+        },
+        {
+          "iteration": 154,
+          "cost": 15.62024865283593,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805935320178
+        },
+        {
+          "iteration": 155,
+          "cost": 15.620234706196124,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805858319532
+        },
+        {
+          "iteration": 156,
+          "cost": 15.62022075960118,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805781319135
+        },
+        {
+          "iteration": 157,
+          "cost": 15.620218360412874,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805750531645
+        },
+        {
+          "iteration": 158,
+          "cost": 15.620204413882055,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805673531589
+        },
+        {
+          "iteration": 159,
+          "cost": 15.620190467399981,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805596531803
+        },
+        {
+          "iteration": 160,
+          "cost": 15.62018806824547,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.1428055657445
+        },
+        {
+          "iteration": 161,
+          "cost": 15.620174121824496,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805488745045
+        },
+        {
+          "iteration": 162,
+          "cost": 15.620160175449506,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280541174583
+        },
+        {
+          "iteration": 163,
+          "cost": 15.62014622912728,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805334746884
+        },
+        {
+          "iteration": 164,
+          "cost": 15.620143830018058,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805303959888
+        },
+        {
+          "iteration": 165,
+          "cost": 15.62012988375644,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805226961274
+        },
+        {
+          "iteration": 166,
+          "cost": 15.620115937540941,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805149962909
+        },
+        {
+          "iteration": 167,
+          "cost": 15.620113538468358,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805119176124
+        },
+        {
+          "iteration": 168,
+          "cost": 15.620099592310332,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142805042178095
+        },
+        {
+          "iteration": 169,
+          "cost": 15.620085646205794,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804965180323
+        },
+        {
+          "iteration": 170,
+          "cost": 15.620083247173019,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804934393757
+        },
+        {
+          "iteration": 171,
+          "cost": 15.620069301129067,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804857396317
+        },
+        {
+          "iteration": 172,
+          "cost": 15.62005535513169,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804780399139
+        },
+        {
+          "iteration": 173,
+          "cost": 15.620052956130056,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804749612763
+        },
+        {
+          "iteration": 174,
+          "cost": 15.620039010190876,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804672615904
+        },
+        {
+          "iteration": 175,
+          "cost": 15.62002506430784,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804595619332
+        },
+        {
+          "iteration": 176,
+          "cost": 15.62001111846888,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804518622988
+        },
+        {
+          "iteration": 177,
+          "cost": 15.620008719512777,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280448783691
+        },
+        {
+          "iteration": 178,
+          "cost": 15.61999477373486,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280441084089
+        },
+        {
+          "iteration": 179,
+          "cost": 15.61998082800581,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804333845147
+        },
+        {
+          "iteration": 180,
+          "cost": 15.619978429087205,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804303059282
+        },
+        {
+          "iteration": 181,
+          "cost": 15.619964483420786,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.14280422606388
+        },
+        {
+          "iteration": 182,
+          "cost": 15.619950537798452,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804149068715
+        },
+        {
+          "iteration": 183,
+          "cost": 15.619948138917648,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804118283067
+        },
+        {
+          "iteration": 184,
+          "cost": 15.61993419335666,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142804041288242
+        },
+        {
+          "iteration": 185,
+          "cost": 15.619920247845593,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803964293671
+        },
+        {
+          "iteration": 186,
+          "cost": 15.619917849000831,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803933508242
+        },
+        {
+          "iteration": 187,
+          "cost": 15.619903903548712,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803856513996
+        },
+        {
+          "iteration": 188,
+          "cost": 15.619889958147366,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803779520026
+        },
+        {
+          "iteration": 189,
+          "cost": 15.619887559333117,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803748734794
+        },
+        {
+          "iteration": 190,
+          "cost": 15.619873613991961,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803671741143
+        },
+        {
+          "iteration": 191,
+          "cost": 15.619859668702825,
+          "accepted": true,
+          "regularization": 0.01,
+          "terminal_com_vx": 11.142803594747765
+        }
+      ],
+      "branch_holds": [
+        {
+          "stage": 4,
+          "initial_phase": 5,
+          "final_phase": 5,
+          "decisions": 720,
+          "late_pace": 11.051484843229533,
+          "expected_pace": 11.120312094688416,
+          "captured": true,
+          "final_rms": 4.86726691047438e-06,
+          "maximum_rms": 0.04286433974922618,
+          "settlement_gate": {
+            "threshold": 0.0001,
+            "required_cycles": 2,
+            "cycle_decisions": 12,
+            "first_cycle_start": 92,
+            "confirmed_after_decisions": 116
+          },
+          "policy_dtype": "float32",
+          "motor_dtype": "float32",
+          "initial_normalized_noise": 0.0,
+          "prefix_decisions": 30,
+          "first_transverse_rms_over_001": null,
+          "maximum_prefix_transverse_rms": 0.0,
+          "maximum_first_bridge_tracking_rms": 0.001171848121545429,
+          "maximum_second_bridge_tracking_rms": 0.0,
+          "second_bridge_source_reference_rms": 0.0,
+          "second_bridge_actual_source": [
+            8.961897014168212,
+            -0.01719239124919059,
+            0.22578205484763944,
+            0.4882776513843097,
+            -0.11242567353604305,
+            0.029411335115275244,
+            -1.0035600179741155,
+            -0.631258779429023,
+            -0.5106556322041537,
+            9.852623662876292,
+            0.5736284329089233,
+            3.1892303025568474,
+            -9.706333413630844,
+            -3.820367471716293,
+            -14.071486397102404,
+            3.387163644379427,
+            -5.13529098971794,
+            -4.217009525477196
+          ],
+          "target_phase": 5
+        },
+        {
+          "stage": 4,
+          "initial_phase": 5,
+          "final_phase": 5,
+          "decisions": 720,
+          "late_pace": 11.05148372342533,
+          "expected_pace": 11.120312094688416,
+          "captured": true,
+          "final_rms": 1.9371293944155473e-06,
+          "maximum_rms": 0.0434343820990603,
+          "settlement_gate": {
+            "threshold": 0.0001,
+            "required_cycles": 2,
+            "cycle_decisions": 12,
+            "first_cycle_start": 92,
+            "confirmed_after_decisions": 116
+          },
+          "policy_dtype": "float32",
+          "motor_dtype": "float32",
+          "initial_normalized_noise": 0.0001,
+          "prefix_decisions": 30,
+          "first_transverse_rms_over_001": null,
+          "maximum_prefix_transverse_rms": 0.006667462142372346,
+          "maximum_first_bridge_tracking_rms": 0.0018169276914024948,
+          "maximum_second_bridge_tracking_rms": 0.006667462142372346,
+          "second_bridge_source_reference_rms": 3.72284500541967e-05,
+          "second_bridge_actual_source": [
+            8.961881210056658,
+            -0.017187843891647563,
+            0.2257942414529364,
+            0.48826729781223643,
+            -0.11240821412242794,
+            0.029398851959981154,
+            -1.0035608478257902,
+            -0.6312456326804587,
+            -0.5106562614361309,
+            9.852695914162704,
+            0.5736689927538123,
+            3.1893959580684887,
+            -9.706707979514386,
+            -3.8203202725623266,
+            -14.071708041126197,
+            3.386854298575604,
+            -5.134994933521693,
+            -4.216982497241799
+          ],
+          "target_phase": 5
+        }
+      ],
+      "robust_capture": true
+    }
+  ],
+  "status": "robust_short_dwell_prefix",
+  "native_seconds": 5.675931831996422,
+  "actual_continuous_hold": {
+    "stage": 4,
+    "initial_phase": 5,
+    "final_phase": 5,
+    "decisions": 720,
+    "late_pace": 11.051484843229533,
+    "expected_pace": 11.120312094688416,
+    "captured": true,
+    "final_rms": 4.86726691047438e-06,
+    "maximum_rms": 0.04286433974922618,
+    "settlement_gate": {
+      "threshold": 0.0001,
+      "required_cycles": 2,
+      "cycle_decisions": 12,
+      "first_cycle_start": 92,
+      "confirmed_after_decisions": 116
+    }
+  },
+  "actual_second_bridge_maximum_tracking_rms": 0.0,
+  "prefix_decisions": 30,
+  "prefix_below_50_decisions": true,
+  "actual_continuous_decisions_including_validation_hold": 750,
+  "timing": {
+    "derivatives": 2.1666430381155806,
+    "backward": 0.8047714098938741,
+    "forward": 2.150086153720622
+  },
+  "artifact": "benchmarks/weight_programming_sol61/native_short_dwell_prefix_v1.npz",
+  "artifact_sha256": "1752baaaa0e6737c19aaae5622eab38c84c5a9ad50a356ff2f4b6427bec886a3",
+  "queue": {
+    "job_id": 17364,
+    "priority": -10,
+    "max_parallel_runs": 3,
+    "time_limit": "60s",
+    "state": "succeeded",
+    "command": ".venv/bin/python -u -m analysis.weight_programming_sol61.native_short_dwell_prefix_v1 benchmarks/weight_programming_sol61/native_short_dwell_prefix_v1.json"
+  }
+}

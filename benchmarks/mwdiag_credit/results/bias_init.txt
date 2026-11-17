@@ -1,0 +1,13 @@
+theta=init J=4.009 |truth|=6.627
+truth (rows: log step, log sigma, momentum; cols: age basis 0..1):
+[[ 1.741  1.716  0.613  0.106]
+ [ 4.831  3.749  0.252 -0.283]
+ [ 0.017 -0.074 -0.106 -0.025]]
+tbptt K= 1: cos(raw mean, truth)=-0.284 cos(unit mean, truth)=-0.458  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+tbptt K= 2: cos(raw mean, truth)=-0.272 cos(unit mean, truth)=-0.407  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+tbptt K= 4: cos(raw mean, truth)=-0.284 cos(unit mean, truth)=-0.421  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+tbptt K= 8: cos(raw mean, truth)=-0.334 cos(unit mean, truth)=-0.504  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+tbptt K=16: cos(raw mean, truth)=-0.365 cos(unit mean, truth)=-0.526  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+tbptt K=60: cos(raw mean, truth)=-0.833 cos(unit mean, truth)=-0.722  sign(log sigma row) [-1.0, -1.0, -1.0, -1.0] vs truth [1.0, 1.0, 1.0, -1.0]
+ES dims=12: n=1:+0.00 n=10:-0.58 n=30:+0.45 n=100:+0.72 n=300:+0.85 n=1000:+0.97 n=2000:+0.98 per-step SNR=0.528
+ES dims=126: n=1:+0.00 n=10:-0.66 n=30:-0.06 n=100:+0.53 n=300:+0.70 n=1000:+0.93 n=2000:+0.96 per-step SNR=0.430

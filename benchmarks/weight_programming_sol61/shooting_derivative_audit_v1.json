@@ -1,0 +1,50 @@
+{
+  "homotopy_sha256": "92d5ab0c54bf80c246c892176350b41ba061ada8dd1f953d740410facc4a65f9",
+  "initial_norm": 0.3361123892762521,
+  "largest_gradient_column": 0,
+  "analytic_column_norm": 7.455633542981204,
+  "direction_trials": [
+    {
+      "distance": 0.01,
+      "predicted_norm": 0.3296005070293489,
+      "actual_norm": 0.36577662051274856,
+      "change_norm": 0.04014075195750263,
+      "derivative_relative_error": 1.1224672285486408
+    },
+    {
+      "distance": 0.001,
+      "predicted_norm": 0.3354614304180728,
+      "actual_norm": 0.3389303620273804,
+      "change_norm": 0.004002450560986743,
+      "derivative_relative_error": 1.120041272308207
+    },
+    {
+      "distance": 0.0001,
+      "predicted_norm": 0.336047293390434,
+      "actual_norm": 0.33639258160112995,
+      "change_norm": 0.0004003336318564897,
+      "derivative_relative_error": 1.119800666361716
+    },
+    {
+      "distance": 1e-05,
+      "predicted_norm": 0.33610587968767025,
+      "actual_norm": 0.33614039231245396,
+      "change_norm": 4.0034511878251906e-05,
+      "derivative_relative_error": 1.1197751119982318
+    }
+  ],
+  "numerical_columns": {
+    "0.0002": {
+      "norm": 7.455633542981317,
+      "error": 7.969877767800671e-13
+    },
+    "2e-05": {
+      "norm": 65.16252116419507,
+      "error": 57.84893438716045
+    },
+    "2e-06": {
+      "norm": 1.651639645949894,
+      "error": 6.69154959205778
+    }
+  }
+}

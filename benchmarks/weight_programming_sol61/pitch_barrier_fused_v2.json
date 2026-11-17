@@ -1,0 +1,44 @@
+{
+  "code_sha256": "c0029880f9dcf2f6dff8f501ca10c0f1a65975c822fe937f47366d4088a56cbc",
+  "endpoint_sha256": "fc2b869b3ff3b7d338ad8c587c397161bca35deb752955f3297bee6ae75c5014",
+  "artifact_sha256": "b26a13789c2eed91b07cc0066fe1f5af49e440c039d70828ce969fe881bfe5c2",
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_fused_pitch_diagnostic__1__1793739183",
+  "pointwise": {
+    "states": 3584,
+    "active_states": 701,
+    "differing": 0,
+    "max_abs": 0.0
+  },
+  "replay": {
+    "used_seed": 750000,
+    "episodes": 160,
+    "differing": 0,
+    "return_max_abs": 0.0
+  },
+  "graph_latency": {
+    "source_c8_mean": {
+      "cuda_interval_us_per_forward": 77.627197265625,
+      "wall_us_per_forward": 78.1776229996467,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay including device-to-device input copy, batch 16"
+    },
+    "original": {
+      "cuda_interval_us_per_forward": 212.9945526123047,
+      "wall_us_per_forward": 213.20122000179254,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay including device-to-device input copy, batch 16"
+    },
+    "fused": {
+      "cuda_interval_us_per_forward": 108.6329574584961,
+      "wall_us_per_forward": 109.11166000005323,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "CUDA graph replay including device-to-device input copy, batch 16"
+    }
+  }
+}

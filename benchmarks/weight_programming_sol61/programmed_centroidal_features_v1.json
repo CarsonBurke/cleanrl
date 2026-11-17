@@ -1,0 +1,67 @@
+{
+  "protocol": "Algebraic fixed trigonometric weight compilation and batched geometry parity on recorded exploratory states plus fixed configuration variations; no actor replay or benchmark claim",
+  "code_sha256": "f790880eeaed398ee88fec185ce438335e0f029d07d9d914e276789e570866e9",
+  "states_sha256": "f9a110529b8dacae51dece3a7a110c93ba4302cdf9b1c6d78f3256768acf2ac8",
+  "budget_ms": 250.0,
+  "status": "exact_weight_compilation_validated",
+  "fitting": false,
+  "training": false,
+  "physical_inertia_excludes_armature": true,
+  "architecture": {
+    "relative_frequencies": 21,
+    "trig_features": 42,
+    "total_features": 43,
+    "outputs": 7,
+    "input_frequency_matrix_shape": [
+      21,
+      6
+    ],
+    "readout_shape": [
+      43,
+      7
+    ],
+    "stored_frequency_scalars": 126,
+    "stored_readout_scalars": 301,
+    "nonzero_readout_scalars": 177,
+    "world_pitch_frequencies": 0,
+    "derivative_uses_same_weights": true,
+    "runtime_dependencies": "NumPy and the NPZ only; no geometry, MuJoCo, environment, solver, or learned parameters in forward"
+  },
+  "validation": {
+    "recorded_states": 720,
+    "fixed_variations": 6,
+    "total_states": 726,
+    "FP64_connection_max_abs": 3.552713678800501e-14,
+    "FP64_H_max_abs": 2.8421709430404007e-13,
+    "FP64_inertia_gradient_max_abs": 1.7985612998927536e-14,
+    "FP32_connection_vs_full_precision_input_max_abs": 8.448734920563084e-07,
+    "FP32_connection_vs_same_quantized_input_max_abs": 8.815505836423654e-07,
+    "FP32_H_max_abs": 2.9237186197406118e-05,
+    "FP32_inertia_gradient_max_abs": 4.08891120962096e-07,
+    "minimum_compiled_inertia": 3.324860272365331
+  },
+  "cached_native_air_coefficient_check": {
+    "derived_A": [
+      -0.004730614556431136,
+      0.002016101373894699,
+      -0.0013472863513551848,
+      0.00387600152453201,
+      -0.00017493772421642908,
+      0.00037275606644786356
+    ],
+    "stored_native_FP32_A": [
+      -0.004730614367872477,
+      0.0020161012653261423,
+      -0.001347286393865943,
+      0.003876001574099064,
+      -0.00017493772611487657,
+      0.0003727560688275844
+    ],
+    "max_abs": 1.8855865913797176e-10,
+    "formula": "At fixed shape and constant whole-body angular speed in COM freefall, u_centrifugal=-0.5*dI/dq*Omega\u00b2/gear."
+  },
+  "sine_sign": "For delta=phi_l-phi_k, S=sum_b m_b*(a_bl,z*a_bk,x-a_bl,x*a_bk,z); canonical frequency reversal negates S only.",
+  "passed": true,
+  "native_ms": 119.69318299088627,
+  "artifact_sha256": "65fa4c2c3a949f273fc1705e81209e2e93f4b1bb79b729cfaf8021d1387526ec"
+}

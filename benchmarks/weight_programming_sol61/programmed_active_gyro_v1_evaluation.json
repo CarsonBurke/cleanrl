@@ -1,0 +1,46 @@
+{
+  "seed": 1,
+  "episodes": 1,
+  "source": "benchmarks/weight_programming_sol61/programmed_active_gyro_v1.json",
+  "source_result_sha256": "939d4966841df5d3de8864cce41b5f4847369c1be89d719bba28ce5f6ff59b2a",
+  "protocol": "One complete 1000-decision reset; singleton SEM zero by convention, not population uncertainty",
+  "source_neural_policy": false,
+  "timing_note": "seconds is episode execution; preparation and end-to-end timing remain in the source result",
+  "arms": {
+    "programmed_active_gyro_v1": {
+      "manifest": {
+        "actor_scalars": 6
+      },
+      "modes": {
+        "deterministic": {
+          "run": {
+            "mean": 204.85760258588638,
+            "sem": 0.0,
+            "median": 204.85760258588638,
+            "min": 204.85760258588638,
+            "n": 1
+          },
+          "ctrl": {
+            "mean": -199.16435596586285,
+            "sem": 0.0,
+            "median": -199.16435596586285,
+            "min": -199.16435596586285,
+            "n": 1
+          },
+          "seconds": 0.09282173799874727,
+          "returns": [
+            5.693246620023402
+          ],
+          "fails": 1,
+          "return": {
+            "mean": 5.693246620023402,
+            "sem": 0.0,
+            "median": 5.693246620023402,
+            "min": 5.693246620023402,
+            "n": 1
+          }
+        }
+      }
+    }
+  }
+}

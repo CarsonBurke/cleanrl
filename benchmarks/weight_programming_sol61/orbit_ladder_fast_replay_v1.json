@@ -1,0 +1,32 @@
+{
+  "code_sha256": "d6c4feeb9396d91640299a46d3557d1e4e5d5f8ba2ea2283fde2881e8712bf18",
+  "endpoint_sha256": "dfad60ec6d1899881d33b610099213e004131bc78c0bc7d0878662c7d4e8c1df",
+  "pointwise": {
+    "count": 3072,
+    "active": 3017,
+    "action_or_flag_differing": 0,
+    "diagnostic_rms_max_abs": 3.725290298461914e-09,
+    "state_diff": {
+      "phase": 0,
+      "cooldown": 0,
+      "stage": 0,
+      "tracking_age": 0,
+      "top_age": 0,
+      "top_max": 0,
+      "top_count": 0,
+      "extra_candidates": 0
+    }
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 0,
+    "max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "batch16_graph_us": {
+    "source": 71.38287000998389,
+    "landing": 213.84728299744893,
+    "commit": 125.04052399890497
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_fast_replay__1__1793743024"
+}

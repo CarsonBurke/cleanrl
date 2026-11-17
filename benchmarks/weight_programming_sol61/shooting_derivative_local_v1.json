@@ -1,0 +1,51 @@
+{
+  "homotopy_sha256": "92d5ab0c54bf80c246c892176350b41ba061ada8dd1f953d740410facc4a65f9",
+  "epsilon": 1e-06,
+  "initial_norm": 0.3361123892762521,
+  "largest_gradient_column": 5,
+  "analytic_column_norm": 5.6376740859997705,
+  "direction_trials": [
+    {
+      "distance": 0.001,
+      "predicted_norm": 0.33555074589432077,
+      "actual_norm": 0.33762827665556905,
+      "change_norm": 0.0022692666698965573,
+      "derivative_relative_error": 1.1794043308421323
+    },
+    {
+      "distance": 1e-05,
+      "predicted_norm": 0.33610677284243284,
+      "actual_norm": 0.33610677428662505,
+      "change_norm": 5.61500102882956e-06,
+      "derivative_relative_error": 0.002029972398815812
+    },
+    {
+      "distance": 1e-07,
+      "predicted_norm": 0.336112333111914,
+      "actual_norm": 0.3361123331105266,
+      "change_norm": 5.616572604799432e-08,
+      "derivative_relative_error": 0.00011101986971385734
+    },
+    {
+      "distance": 1e-08,
+      "predicted_norm": 0.3361123836598182,
+      "actual_norm": 0.3361123836618494,
+      "change_norm": 5.614405675732806e-09,
+      "derivative_relative_error": 0.0010906622106258326
+    }
+  ],
+  "numerical_columns": {
+    "0.0002": {
+      "norm": 4.215987773705569,
+      "error": 6.539267511614878
+    },
+    "2e-05": {
+      "norm": 5.637676038442964,
+      "error": 2.4547633191420527e-06
+    },
+    "2e-06": {
+      "norm": 5.637677221070718,
+      "error": 4.209199569941699e-06
+    }
+  }
+}

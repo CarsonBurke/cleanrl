@@ -1,0 +1,52 @@
+{
+  "protocol": "captured-state native acquisition hold, not full-reset return",
+  "bridge_sha256": "53e797d22c7c8a32b62f6f5a3311892d0f7ec127b8a77adb82c60d2fb728d714",
+  "entries_sha256": "9241a5c5dd3c85d8add12f7de04c33c34df6af8b24bb23f9b7d0a001720f0ac0",
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_native_bridge_hold_v1__1__1793768830",
+  "arms": {
+    "fixed": {
+      "return_per_step": [
+        0.6854679345484184
+      ],
+      "late_return_per_step": [
+        -0.04864258332685611
+      ],
+      "stage_at_checkpoints": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ]
+    },
+    "accelerate": {
+      "return_per_step": [
+        0.6854679345484184
+      ],
+      "late_return_per_step": [
+        -0.04864258332685611
+      ],
+      "stage_at_checkpoints": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ]
+    }
+  }
+}

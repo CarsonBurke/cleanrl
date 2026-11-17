@@ -1,0 +1,438 @@
+{
+  "protocol": "bounded native position-only closure with exact held-torque projection; not a validated gait",
+  "code_sha256": "317c0fb1fc4f04f1d2ede19c4ed1290810fc85e4aeecd9ae99aaabbbe15fd05d",
+  "native_inverse_source_sha256": "62744334671aac5d6d5dc5417db0e1fd7a6b3ca07b5ab45625081116cb825a21",
+  "input_artifact_sha256": "07ad6f9f7e215f7b4f8c5175cf0eac1ff737194c145e71631d76573507bb17c5",
+  "comparison_v1_normalized_force_rms": 42.52165905500915,
+  "free_q_unknowns": 359,
+  "eliminated_held_torques": 48,
+  "q_priors_or_bounds": false,
+  "mean_horizontal_speed": 22.31043855945458,
+  "budget_ms": 250.0,
+  "steps": [
+    {
+      "index": 0,
+      "jacobian_ms": 16.068792989244685,
+      "initial": {
+        "normalized_force_rms": 42.50539461767961,
+        "root_force_rms": [
+          1030.2638455319302,
+          13567.484220721426,
+          4831.237807830171
+        ],
+        "motor_force_rms": [
+          1843.8293135284114,
+          859.7222497078409,
+          1686.5266775101056,
+          1290.2302732275323,
+          612.470484379338,
+          377.2482516199506
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7291666666666666,
+        "interior_held_groups": 13,
+        "mean_boundary_margin": 0.02354982476999079,
+        "boundary_groups": []
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 203764.00739073244,
+          "normalized_force_rms": 33.6455385345791,
+          "root_force_rms": [
+            4280.936380085948,
+            10911.829417139104,
+            3247.815159013196
+          ],
+          "motor_force_rms": [
+            296.06182946809747,
+            223.4950923991966,
+            200.0582242364742,
+            2136.5560737571645,
+            424.89846994337205,
+            499.00965590852894
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.01754739112993553,
+          "boundary_groups": []
+        }
+      ],
+      "boundary_aware_derivative_check": {
+        "step": 1e-07,
+        "mean_boundary_margin": 0.02354982476999079,
+        "boundary_groups": [],
+        "relative_error": 6.708461021223635e-07,
+        "mean_active_set_crossings": 0
+      },
+      "linear_solve": {
+        "native_ms": 5.608271996607073,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 28.490091979875626,
+        "normal_residual_norm": 0.019972766765986718,
+        "condition_estimate": 8.089177112691027
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.3737085898540842,
+      "relative_lm_damping": 0.001,
+      "solve_and_backtracking_ms": 6.26139399537351
+    },
+    {
+      "index": 1,
+      "jacobian_ms": 15.404960999148898,
+      "initial": {
+        "normalized_force_rms": 33.6455385345791,
+        "root_force_rms": [
+          4280.936380085948,
+          10911.829417139104,
+          3247.815159013196
+        ],
+        "motor_force_rms": [
+          296.06182946809747,
+          223.4950923991966,
+          200.0582242364742,
+          2136.5560737571645,
+          424.89846994337205,
+          499.00965590852894
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7916666666666666,
+        "interior_held_groups": 10,
+        "mean_boundary_margin": 0.01754739112993553,
+        "boundary_groups": []
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 8120.478207682309,
+          "normalized_force_rms": 6.716678332364687,
+          "root_force_rms": [
+            688.1944846871077,
+            2050.281975204476,
+            761.1991009219606
+          ],
+          "motor_force_rms": [
+            160.7720167863877,
+            191.4659100491005,
+            92.81453213684631,
+            340.63784485023893,
+            96.68681861857354,
+            119.29053185383174
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.0103754060635608,
+          "boundary_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.54029100749176,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 21.0059266582272,
+        "normal_residual_norm": 0.011495016938551544,
+        "condition_estimate": 11.035882855603239
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.9607799883451902,
+      "relative_lm_damping": 0.0003,
+      "solve_and_backtracking_ms": 6.250694001209922
+    },
+    {
+      "index": 2,
+      "jacobian_ms": 14.824179990682751,
+      "initial": {
+        "normalized_force_rms": 6.716678332364687,
+        "root_force_rms": [
+          688.1944846871077,
+          2050.281975204476,
+          761.1991009219606
+        ],
+        "motor_force_rms": [
+          160.7720167863877,
+          191.4659100491005,
+          92.81453213684631,
+          340.63784485023893,
+          96.68681861857354,
+          119.29053185383174
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.0103754060635608,
+        "boundary_groups": []
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 2186749.7157987575,
+          "normalized_force_rms": 110.22073095482229,
+          "root_force_rms": [
+            6309.473475065545,
+            30702.185582364353,
+            13032.468976503395
+          ],
+          "motor_force_rms": [
+            207.78989695179808,
+            113.12518289019361,
+            31.764792923646745,
+            6488.865079793607,
+            5246.80040945406,
+            3097.297542790388
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.75,
+          "interior_held_groups": 12,
+          "mean_boundary_margin": 0.015633549219209453,
+          "boundary_groups": []
+        },
+        {
+          "alpha": 0.5,
+          "cost": 971788.2751578954,
+          "normalized_force_rms": 73.47668848605792,
+          "root_force_rms": [
+            4459.118899563606,
+            20626.424159765495,
+            8137.446304812017
+          ],
+          "motor_force_rms": [
+            139.81618095154673,
+            76.553963666133,
+            39.058219722811515,
+            5409.879484895721,
+            3597.5347879206624,
+            2185.5304791383637
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.022632201266478136,
+          "boundary_groups": []
+        },
+        {
+          "alpha": 0.25,
+          "cost": 8122.994154739982,
+          "normalized_force_rms": 6.7177187574437065,
+          "root_force_rms": [
+            659.294375229477,
+            2111.3459914592718,
+            611.9377885716156
+          ],
+          "motor_force_rms": [
+            147.6954773373003,
+            144.020643534966,
+            69.7060677325721,
+            556.4790875015591,
+            190.20183972538683,
+            165.3596326634289
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.0068373748599039885,
+          "boundary_groups": []
+        },
+        {
+          "alpha": 0.125,
+          "cost": 6318.1317782797805,
+          "normalized_force_rms": 5.924587082789343,
+          "root_force_rms": [
+            608.6283726368639,
+            1807.2337111347442,
+            669.2098553080918
+          ],
+          "motor_force_rms": [
+            153.97978540467952,
+            168.2480044935331,
+            80.98668149467487,
+            307.1952285843248,
+            89.14112929417115,
+            105.71959248759913
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.0015934735108822373,
+          "boundary_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.611082990071736,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 14.228955884816882,
+        "normal_residual_norm": 0.030102320961614564,
+        "condition_estimate": 14.475004851548775
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.9589851248964356,
+      "relative_lm_damping": 8.999999999999999e-05,
+      "solve_and_backtracking_ms": 8.202550001442432
+    },
+    {
+      "index": 3,
+      "jacobian_ms": 14.857489994028583,
+      "initial": {
+        "normalized_force_rms": 5.924587082789343,
+        "root_force_rms": [
+          608.6283726368639,
+          1807.2337111347442,
+          669.2098553080918
+        ],
+        "motor_force_rms": [
+          153.97978540467952,
+          168.2480044935331,
+          80.98668149467487,
+          307.1952285843248,
+          89.14112929417115,
+          105.71959248759913
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7291666666666666,
+        "interior_held_groups": 13,
+        "mean_boundary_margin": 0.0015934735108822373,
+        "boundary_groups": []
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 1605856.623313882,
+          "normalized_force_rms": 94.45329896344079,
+          "root_force_rms": [
+            932.5803146382001,
+            24115.045833882854,
+            12697.14883380964
+          ],
+          "motor_force_rms": [
+            170.42174352887818,
+            101.1692386298029,
+            35.3052721562505,
+            1128.8327832599566,
+            4991.023402918413,
+            2719.2812773804267
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.6666666666666666,
+          "interior_held_groups": 16,
+          "mean_boundary_margin": 0.03178422720258944,
+          "boundary_groups": []
+        },
+        {
+          "alpha": 0.5,
+          "cost": 1796659.1769992644,
+          "normalized_force_rms": 99.9071562612916,
+          "root_force_rms": [
+            506.3423593955672,
+            24422.767108014905,
+            13680.533020182967
+          ],
+          "motor_force_rms": [
+            155.14614769049558,
+            85.24034209964691,
+            31.314567918801792,
+            1765.554980403855,
+            5534.922060493076,
+            2966.6054051915494
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.00956121617648753,
+          "boundary_groups": []
+        },
+        {
+          "alpha": 0.25,
+          "cost": 5326.7747055478085,
+          "normalized_force_rms": 5.439962574191015,
+          "root_force_rms": [
+            467.45211117303967,
+            1544.783721250265,
+            653.5209901020941
+          ],
+          "motor_force_rms": [
+            142.0258507605665,
+            112.98977304864924,
+            56.42734741179215,
+            265.09671585292415,
+            198.96677922256458,
+            127.03490476533749
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.015402467126512165,
+          "boundary_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.604702004347928,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 13.316228730819306,
+        "normal_residual_norm": 0.0556333041185236,
+        "condition_estimate": 24.392730396212357
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.36396619777108574,
+      "relative_lm_damping": 8.999999999999999e-05,
+      "solve_and_backtracking_ms": 7.446135001373477
+    }
+  ],
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "initial_projected": {
+    "normalized_force_rms": 42.50539461767961,
+    "root_force_rms": [
+      1030.2638455319302,
+      13567.484220721426,
+      4831.237807830171
+    ],
+    "motor_force_rms": [
+      1843.8293135284114,
+      859.7222497078409,
+      1686.5266775101056,
+      1290.2302732275323,
+      612.470484379338,
+      377.2482516199506
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.7291666666666666,
+    "interior_held_groups": 13,
+    "mean_boundary_margin": 0.02354982476999079,
+    "boundary_groups": []
+  },
+  "skip_maximum_force_error": 0.0,
+  "status": "bounded_four_step_partial_cycle",
+  "final": {
+    "normalized_force_rms": 5.439962574191015,
+    "root_force_rms": [
+      467.45211117303967,
+      1544.783721250265,
+      653.5209901020941
+    ],
+    "motor_force_rms": [
+      142.0258507605665,
+      112.98977304864924,
+      56.42734741179215,
+      265.09671585292415,
+      198.96677922256458,
+      127.03490476533749
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.7083333333333334,
+    "interior_held_groups": 14,
+    "mean_boundary_margin": 0.015402467126512165,
+    "boundary_groups": []
+  },
+  "implicit_kinematic_residual_max": 2.7755575615628914e-17,
+  "artifact": "benchmarks/weight_programming_sol61/native_position_cycle_v2.npz",
+  "artifact_sha256": "4f74d71d48eb08ab1fa19535fd07699428f5a2f49b724b9f562eaeaf2c9cdd63",
+  "native_ms": 96.41223499784246,
+  "timing_label_correction_code_sha256": "24bb8d94001c792cfefeb39722da1a9ddae04694805cb2926b2d071236adf5ad"
+}

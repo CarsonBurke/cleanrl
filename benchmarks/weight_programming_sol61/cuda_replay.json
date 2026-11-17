@@ -1,0 +1,53 @@
+{
+  "artifact": "benchmarks/weight_programming_sol61/weights/compiled_latent_c8.pt",
+  "sha256": "7ff5ae91cf4d5efa90ac5957583a20e65d4648a08e4d493590e94df355141e05",
+  "code_sha256": "b77c30df65c5c2066005282ec185fb56817092bc492ca7937481f82838c6bff6",
+  "batch_size": 16,
+  "actors": {
+    "original": {
+      "capture_seconds": 0.2428164779994404,
+      "capture_allocated_bytes": 67112448,
+      "capture_reserved_bytes": 69206016,
+      "logit_max_abs_error": 0.0,
+      "replay": {
+        "cuda_interval_us_per_forward": 54.93500900268555,
+        "wall_us_per_forward": 55.12266499863472,
+        "batch_size": 16,
+        "warmup": 100,
+        "iterations": 1000,
+        "scope": "CUDA graph actor replay including device-to-device input copy and launch gaps; excludes host transfers, observation normalization, Beta sampling and environment"
+      },
+      "eager": {
+        "cuda_interval_us_per_forward": 178.7572784423828,
+        "wall_us_per_forward": 178.8081990016508,
+        "batch_size": 16,
+        "warmup": 100,
+        "iterations": 1000,
+        "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+      }
+    },
+    "compiled_concentration8": {
+      "capture_seconds": 0.062411004000750836,
+      "capture_allocated_bytes": 33558016,
+      "capture_reserved_bytes": 0,
+      "logit_max_abs_error": 0.0,
+      "replay": {
+        "cuda_interval_us_per_forward": 67.8148193359375,
+        "wall_us_per_forward": 68.04942799499258,
+        "batch_size": 16,
+        "warmup": 100,
+        "iterations": 1000,
+        "scope": "CUDA graph actor replay including device-to-device input copy and launch gaps; excludes host transfers, observation normalization, Beta sampling and environment"
+      },
+      "eager": {
+        "cuda_interval_us_per_forward": 177.1045379638672,
+        "wall_us_per_forward": 177.16659400321078,
+        "batch_size": 16,
+        "warmup": 100,
+        "iterations": 1000,
+        "scope": "Eager actor only, including launch gaps; excludes copies, normalization, Beta conversion/sampling, and environment. Single timing interval, not end-to-end speed."
+      }
+    }
+  },
+  "metadata_scope_correction": "Replay includes device-to-device input copy; original timing helper used an eager-only scope label."
+}

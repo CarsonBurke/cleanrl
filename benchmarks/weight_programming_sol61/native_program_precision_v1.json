@@ -1,0 +1,38 @@
+{
+  "protocol": "restored-state precision and perturbation diagnostic, not reset returns",
+  "native_ms": 183.18453099345788,
+  "records": [
+    {
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0,
+      "late_pace": 14.230484428561246,
+      "program_return": 1759.2097038056515,
+      "final_rms": 3.975984587678693e-06,
+      "maximum_gait_rms": 0.004216953857942063
+    },
+    {
+      "dtype": "float32",
+      "initial_normalized_noise": 0.0,
+      "late_pace": -0.2869177667579141,
+      "program_return": 943.0692836877206,
+      "final_rms": 2.3326940536499023,
+      "maximum_gait_rms": 2.7817604541778564
+    },
+    {
+      "dtype": "float32",
+      "initial_normalized_noise": 1e-05,
+      "late_pace": -0.27655183627162383,
+      "program_return": 731.2103317244805,
+      "final_rms": 2.5219924449920654,
+      "maximum_gait_rms": 2.7352209091186523
+    },
+    {
+      "dtype": "float32",
+      "initial_normalized_noise": 0.0001,
+      "late_pace": -0.3184454602060686,
+      "program_return": 909.4785682085636,
+      "final_rms": 2.281876802444458,
+      "maximum_gait_rms": 2.721668004989624
+    }
+  ]
+}

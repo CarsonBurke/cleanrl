@@ -1,0 +1,20 @@
+{
+  "protocol": "Array-exact reconstruction check; no dynamics or performance evaluation",
+  "code_sha256": "b692ac16167adccd8e7142437f3a53a1c07228d8016334c3b3e52d671c91af6b",
+  "existing_artifact_sha256": "ac9635e86d77994778c4de3d87542e68ed63f5f1451640c81c20a7ef80256352",
+  "maximum_array_errors": {
+    "q": 0.0,
+    "v": 0.0,
+    "u": 0.0
+  },
+  "original_non_x_position_seam": [
+    -1.3923739123483658e-09,
+    -5.602084046651967e-08,
+    2.9217482905297132e-08,
+    -7.588603895269941e-08,
+    5.100903477384122e-09,
+    -4.2145896569922847e-07,
+    1.0690977844673988e-07,
+    -6.341451216917982e-08
+  ]
+}

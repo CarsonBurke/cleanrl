@@ -1,0 +1,306 @@
+{
+  "program": {
+    "name": "ring_reverse_v5",
+    "units": [
+      {
+        "name": "bthigh_phase",
+        "up": {
+          "bthigh_ang": 1.0
+        },
+        "gate": {
+          "1": 1.0
+        },
+        "meaning": "F = q_bt (rad)"
+      },
+      {
+        "name": "fthigh_phase",
+        "up": {
+          "fthigh_ang": 1.0
+        },
+        "gate": {
+          "1": 1.0
+        },
+        "meaning": "F = q_ft (rad)"
+      },
+      {
+        "name": "pitch_brake",
+        "up": {
+          "rooty": 1.0,
+          "vrooty": 0.1
+        },
+        "gate": {
+          "1": 1.0
+        },
+        "meaning": "F = pitch + 0.1 pitch_rate (rad); + is nose-down"
+      }
+    ],
+    "drive": {
+      "bthigh": {
+        "fthigh_phase": -1.0,
+        "pitch_brake": 0.5
+      },
+      "fthigh": {
+        "bthigh_phase": 1.0,
+        "pitch_brake": -0.5
+      },
+      "bshin": {
+        "fthigh_phase": 1.0,
+        "pitch_brake": 0.5
+      },
+      "bfoot": {
+        "fthigh_phase": -1.0
+      },
+      "fshin": {
+        "bthigh_phase": 1.0,
+        "pitch_brake": 0.5
+      },
+      "ffoot": {
+        "bthigh_phase": 1.0
+      }
+    },
+    "sharp": {
+      "bthigh": 10.0,
+      "bshin": 10.0,
+      "bfoot": 10.0,
+      "fthigh": 10.0,
+      "fshin": 10.0,
+      "ffoot": 10.0
+    },
+    "bias": {
+      "bthigh": 20.0,
+      "bshin": 20.0,
+      "bfoot": 20.0,
+      "fthigh": 20.0,
+      "fshin": 20.0,
+      "ffoot": 20.0
+    },
+    "sigma": {
+      "rootz": 1.0,
+      "rooty": 0.1,
+      "bthigh_ang": 0.1,
+      "bshin_ang": 0.1,
+      "bfoot_ang": 0.1,
+      "fthigh_ang": 0.1,
+      "fshin_ang": 0.1,
+      "ffoot_ang": 0.1,
+      "vx": 1.0,
+      "vz": 1.0,
+      "vrooty": 1.0,
+      "bthigh_vel": 0.05,
+      "bshin_vel": 0.05,
+      "bfoot_vel": 0.05,
+      "fthigh_vel": 0.05,
+      "fshin_vel": 0.05,
+      "ffoot_vel": 0.05
+    },
+    "rationale": "v4 with the ring direction reversed.",
+    "physical_drive": true
+  },
+  "pathways": {
+    "inputs": {
+      "rootz": {
+        "mu": -20.0,
+        "sigma": 1.0
+      },
+      "rooty": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bthigh_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bshin_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bfoot_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "fthigh_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "fshin_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "ffoot_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "vx": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "vz": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "vrooty": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "bthigh_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "bshin_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "bfoot_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "fthigh_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "fshin_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "ffoot_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      }
+    },
+    "units": [
+      {
+        "unit": 0,
+        "name": "bthigh_phase",
+        "meaning": "F = q_bt (rad)",
+        "h_coordinate": 0,
+        "gate_physical": {
+          "1": 1.0
+        },
+        "up_physical": {
+          "bthigh_ang": 1.0
+        },
+        "gate_row": {
+          "rootz": 1.0
+        },
+        "up_row": {
+          "bthigh_ang": 1.0
+        }
+      },
+      {
+        "unit": 1,
+        "name": "fthigh_phase",
+        "meaning": "F = q_ft (rad)",
+        "h_coordinate": 1,
+        "gate_physical": {
+          "1": 1.0
+        },
+        "up_physical": {
+          "fthigh_ang": 1.0
+        },
+        "gate_row": {
+          "rootz": 1.0
+        },
+        "up_row": {
+          "fthigh_ang": 1.0
+        }
+      },
+      {
+        "unit": 2,
+        "name": "pitch_brake",
+        "meaning": "F = pitch + 0.1 pitch_rate (rad); + is nose-down",
+        "h_coordinate": 2,
+        "gate_physical": {
+          "1": 1.0
+        },
+        "up_physical": {
+          "rooty": 1.0,
+          "vrooty": 0.1
+        },
+        "gate_row": {
+          "rootz": 1.0
+        },
+        "up_row": {
+          "rooty": 0.7071067811865475,
+          "vrooty": 0.7071067811865475
+        }
+      }
+    ],
+    "joints": {
+      "bthigh": {
+        "drive": {
+          "fthigh_phase": -1.0,
+          "pitch_brake": 0.5
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      },
+      "bshin": {
+        "drive": {
+          "fthigh_phase": 1.0,
+          "pitch_brake": 0.5
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      },
+      "bfoot": {
+        "drive": {
+          "fthigh_phase": -1.0
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      },
+      "fthigh": {
+        "drive": {
+          "bthigh_phase": 1.0,
+          "pitch_brake": -0.5
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      },
+      "fshin": {
+        "drive": {
+          "bthigh_phase": 1.0,
+          "pitch_brake": 0.5
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      },
+      "ffoot": {
+        "drive": {
+          "bthigh_phase": 1.0
+        },
+        "sharp": 10.0,
+        "bias_z": 20.0,
+        "readout_gain": 1.25
+      }
+    }
+  },
+  "manifold": {
+    "max_unit_norm_error": 1.8278434543717026e-08,
+    "actor_nonzero": 303,
+    "actor_scalars": 13262
+  },
+  "forward_passes_used_before_build": 5,
+  "parent": "ring_gentle_v4",
+  "code": {
+    "git_head": "619441fc3bedbcf2ada9f473e895119713bf5b57",
+    "files": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "construct.py": "4ee03aef815d29ebd943a69d6d8586aa7d0c6036cac93db1e31bfa3c14fb3321",
+      "core.py": "844142f3174cf3cea3703cb2ae2b27a1fca99032971a5877250b6df496792622",
+      "diagnose.py": "743932ce94faf08293e2ab4479ec211cb00671bce1632402d3b3cfdda2bed994",
+      "edits.py": "5ef1138c11d4722df7e15eca138faeb2c5853700902f9dc80c5e96407cc5a47c",
+      "evaluate.py": "75c1207c2bbd428503096dc51efb7be932114dbb885e37d9e79a89c42f103761",
+      "failures.py": "6c8e36a6a785a94fc3be66c483f18d705bf30d066a2e8b718a55605dee187720",
+      "flip_counterfactual.py": "91c8de10d868fa30bcd6b3075d048fa0fef91e5c8576fce8b8ced1ccd54c37df",
+      "judge.py": "dd79f85c916dd7293576be189cca437fbd145fa7dc253f2a89f9ed9996e829e4",
+      "practice.py": "03a5c81a908dee604aa8458342881ccec1c55dc7fbcdb6b12742c97ddb0b8316"
+    }
+  },
+  "file_sha256": "6cc725b8c9d1568c7cfe5282ed94e800714032ec82bf0b315de9df9a7bf2786f"
+}

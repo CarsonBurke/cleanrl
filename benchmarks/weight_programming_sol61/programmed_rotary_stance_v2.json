@@ -1,0 +1,158 @@
+{
+  "protocol": "One actual seed1 HalfCheetah-v4 reset,1000 decisions if the250ms parity/evaluation cap permits; exploratory, no heldout or GPU comparison.",
+  "budget_ms": 250,
+  "seed": 1,
+  "status": "wall_budget_partial_episode",
+  "learned_parameters": 0,
+  "code_sha256": "b3e4dbe988c1907fb29ca04e716a2940ee9a277cc98b8bf3894a5a3e898f6468",
+  "source_v1_sha256": "7f2b47aa3d2a924db15f1debfd4bf956a61e1d686eeac292be3f2f495ce97788",
+  "algorithm_changes": [
+    {
+      "array": "constants",
+      "index": [
+        6
+      ],
+      "before": 0.7097030878067017,
+      "after": 0.7430134415626526
+    }
+  ],
+  "spoke_center_radii": [
+    1.0160057846604753,
+    0.9441265047285082
+  ],
+  "spoke_material_radii": [
+    1.0620057846604753,
+    0.9901265047285083
+  ],
+  "old_target_z": 0.7097030702960112,
+  "new_target_z": 0.7430134415626526,
+  "build": {
+    "compiler": "cc (GCC) 16.2.1 20260810",
+    "command": [
+      "cc",
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "/home/marvin/Documents/repositories/cleanrl/analysis/weight_programming_sol61/programmed_rotary_stance_v2.c",
+      "-o",
+      "/home/marvin/Documents/repositories/cleanrl/.cache/weight_programming_sol61/programmed_rotary_stance_v2/9439c4e22c6c51f70e3d056e866479d73da8cdb79635a7d8b0b3c64e84b1a0e6/kernel.so",
+      "-lm"
+    ],
+    "cached": false,
+    "cache_key": "9439c4e22c6c51f70e3d056e866479d73da8cdb79635a7d8b0b3c64e84b1a0e6",
+    "compiler_ms": 783.2371479889844,
+    "tooling_ms": 799.9773289920995,
+    "source_sha256": "ae5d46e4448f2a3123fce472d9a80adaff943d101b17bf35220c75452b7643bf",
+    "library_sha256": "e25f2d560d42e081e5fa323490064360b1ed8d7d234254477bfad72d39c51b1e",
+    "weights_sha256": "4fcc5de4f291ddcb5eb566027579941730a9e6c6af530d25c8a51bfb310a578e",
+    "fast_math": false
+  },
+  "preparation_and_build_ms": 854.2057320009917,
+  "fixed_graph": "Exactly the v1 head, including global COM-relative contact force/c_joint/I correction, allocation/eligibility and swing rules; sole algorithm change is material-radius target height.",
+  "runtime": "Immutable C99 float arrays and trig/dot/arithmetic/minmax only; private ctypes input/output buffers. No MuJoCo, geometry, optimizer, clock, learned neural asset, or online planning inside actor.",
+  "numerical_limits": "Serial C dot accumulation and libm sinf/cosf can differ from NumPy dot/vector trig; fast math disabled. fminf/fmaxf NaN behavior differs, so parity applies to finite observations.",
+  "prediction": "Compiling dispatch should permit completion cheaply; it does not imply the fixed contact reflex can launch or sustain the desired running/rotation.",
+  "parity": {
+    "states": 128,
+    "selection": "128 uniformly spaced indices of saved v1 public observations, independent of reward.",
+    "max_action_abs": 2.3245811462402344e-06,
+    "action_rms": 2.3440057361767686e-07,
+    "worst_saved_index": 72,
+    "worst_motor": 1,
+    "worst_reference": [
+      1.0,
+      -0.5712234973907471,
+      0.49655601382255554,
+      -1.0,
+      0.20796698331832886,
+      0.4512411653995514
+    ],
+    "worst_compiled": [
+      1.0,
+      -0.5712258219718933,
+      0.49655666947364807,
+      -1.0,
+      0.20796732604503632,
+      0.4512413740158081
+    ],
+    "bit_exact": false,
+    "ms": 88.25985599833075
+  },
+  "initial_raw17": [
+    0.09009273926518707,
+    -0.07116807745607326,
+    0.08972988942744878,
+    -0.03763370959790291,
+    -0.015334710205484867,
+    0.06554051876408837,
+    -0.01816017272616774,
+    0.009918737534611893,
+    0.0294132496655526,
+    0.002842224131579679,
+    0.0546712986612447,
+    -0.0736454087001667,
+    -0.016290994799305278,
+    -0.04821193126799783,
+    0.05988462126346276,
+    0.003972210748165899,
+    -0.029245675096508862
+  ],
+  "rollout_ms": 0.002421002136543393,
+  "final": {
+    "decisions": 0,
+    "final_raw17": [
+      0.09009273926518707,
+      -0.07116807745607326,
+      0.08972988942744878,
+      -0.03763370959790291,
+      -0.015334710205484867,
+      0.06554051876408837,
+      -0.01816017272616774,
+      0.009918737534611893,
+      0.0294132496655526,
+      0.002842224131579679,
+      0.0546712986612447,
+      -0.0736454087001667,
+      -0.016290994799305278,
+      -0.04821193126799783,
+      0.05988462126346276,
+      0.003972210748165899,
+      -0.029245675096508862
+    ],
+    "late_mean_reward": null,
+    "late_mean_run_reward": null,
+    "total_turns": 0.0,
+    "saturation_fraction": null
+  },
+  "partial_accumulated_reward": 0.0,
+  "inference": {
+    "calls": 0,
+    "median_us": null,
+    "p95_us": null,
+    "total_ms": 0.0,
+    "scope": "Observed single-row ctypes/C fixed actor including FP64\u2192FP32 input copy; excludes physics and offline compilation. No matched GPU speed claim."
+  },
+  "architecture": {
+    "deployed_scalar_entries": 1651,
+    "nonzero_entries": 608,
+    "trig_orientation_frequencies": 7,
+    "trig_relative_frequencies": 21,
+    "permanent_input_shape": [
+      17
+    ],
+    "permanent_output_shape": [
+      6
+    ]
+  },
+  "parity_and_evaluation_ms": 498.8042509939987,
+  "budget_scope": "250ms evaluation cap covers128 NumPy/C parity calls, environment construction/reset, and one native episode. NPZ preparation/C compilation and final artifact IO measured separately.",
+  "artifact_sha256": "68c764406ed02df3b1db09ec2541458f2f3debffc10c033d3c1ed324768a4c8b",
+  "evaluation_and_final_artifact_ms": 504.6458330034511,
+  "budget_violation": {
+    "description": "Cold environment construction/reset was nonpreemptible and overran the evaluation wall deadline before the first action. No native rollout decision executed.",
+    "measured_parity_plus_environment_ms": 498.8042509939987,
+    "declared_cap_ms": 250,
+    "handling": "No episodic_return; preserve this preflight result. A complete reset replay is still outstanding."
+  }
+}

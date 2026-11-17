@@ -1,0 +1,17 @@
+{
+  "protocol": "Bounded native next-position collocation; not a forward gait or benchmark",
+  "code_sha256": "c8e15e886e2442edb93042fa483186bd999fd64daf33a790b584cc04c9dec225",
+  "source": "benchmarks/weight_programming_sol61/native_modal_closure_v1.npz",
+  "source_sha256": "2f6b9e4d60775124b9baa57a5c29b124af1be2094c247f12d72d0b4787554c1a",
+  "budget_ms": 250.0,
+  "pitch_winding": 0,
+  "q_priors_or_bounds": false,
+  "steps": [],
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "artifact_sha256": "76680f06d688b1d23383669d56edb85fc3251d710c0c2e0700cf96cac7becd3c",
+  "native_ms": 5.091191997053102
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 1,
+  "episodes": 1,
+  "source": "benchmarks/weight_programming_sol61/programmed_rotary_stance_v2_warm_endpoint_v1.json",
+  "source_result_sha256": "44d8a96ae57ee0b7621803653ce7c9c93ca56c90e87e487a2b58540c09fa542d",
+  "protocol": "One complete 1000-decision reset; singleton SEM zero by convention, not population uncertainty",
+  "source_neural_policy": false,
+  "timing_note": "seconds is episode execution; preparation and end-to-end timing remain in the source result",
+  "arms": {
+    "programmed_rotary_stance_v2": {
+      "manifest": {
+        "actor_scalars": 1651
+      },
+      "modes": {
+        "deterministic": {
+          "run": {
+            "mean": 57.26530112718554,
+            "sem": 0.0,
+            "median": 57.26530112718554,
+            "min": 57.26530112718554,
+            "n": 1
+          },
+          "ctrl": {
+            "mean": -350.0766231536866,
+            "sem": 0.0,
+            "median": -350.0766231536866,
+            "min": -350.0766231536866,
+            "n": 1
+          },
+          "seconds": 0.09301730799779762,
+          "returns": [
+            -292.8113220265013
+          ],
+          "fails": 1,
+          "return": {
+            "mean": -292.8113220265013,
+            "sem": 0.0,
+            "median": -292.8113220265013,
+            "min": -292.8113220265013,
+            "n": 1
+          }
+        }
+      }
+    }
+  }
+}

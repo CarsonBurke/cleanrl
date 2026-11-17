@@ -1,0 +1,153 @@
+{
+  "protocol": "One actual HalfCheetah-v4 reset seed1, complete1000-decision horizon if the250ms budget permits; exploratory only.",
+  "budget_ms": 250,
+  "seed": 1,
+  "status": "wall_budget_partial_episode",
+  "learned_parameters": 0,
+  "code_sha256": "87588c2395e32a2d77cd685af7e4b41f7b5e2eb76fee7429d719ea625d5c85ba",
+  "source_sha256": "f9a110529b8dacae51dece3a7a110c93ba4302cdf9b1c6d78f3256768acf2ac8",
+  "centroidal_sha256": "65fa4c2c3a949f273fc1705e81209e2e93f4b1bb79b729cfaf8021d1387526ec",
+  "prediction": "The fixed wrench head may launch from reset; contact allocation and motor saturation can prevent sustained translation/spin. No performance success is assumed.",
+  "conventions": {
+    "height": "Lowest endpoint center z minus capsule radius, relative to native ground plane.",
+    "proximity_J": "Center Jz is the geometric gap derivative.",
+    "force_and_tangential_velocity_J": "World-bottom material point: Jx=centerJx-radius*foot angular incidence; Jz=centerJz.",
+    "wrench_lever": "World-bottom material point relative to trueCOM; positive+y torque=rz*Fx-rx*Fz.",
+    "actuator_torque": "Global six-joint COM-relative J: -sum(Jfoot-Jcom).T Fground+(c_joint/I)*actual_ground_torque; swing separately uses +(Jfoot-Jcom).T Fvirtual. Total Nm divided by physical gear.",
+    "ground_normal": "Fn_i=Fz*f_i*beta_i; fractions sum1, no availability renormalization and no second beta multiplication.",
+    "swing": "Eligibility=f_i>0; height target0 if eligible and2radius otherwise, swing weight1-beta_i*eligibility. x target=-rho*target_z-tau_target/max(Fz,m*g)."
+  },
+  "runtime": "Public raw17 plus fixedNPZ/NumPy trig, matrix multiplication, arithmetic, piecewise activations, and physical motor clips only; no model, optimizer, lookahead simulation, neural asset, or clock.",
+  "compiled_FP32_native_max_errors": {
+    "center_position": 7.621291286952214e-08,
+    "angular_jacobian": 6.926187889888524e-08,
+    "com_position": 2.844912438959568e-08,
+    "com_jacobian": 9.05340482790229e-09,
+    "momentum": 1.8020498998572165e-07,
+    "material_jacobian": 6.926187889888524e-08
+  },
+  "architecture": {
+    "orientation_frequencies": 7,
+    "joint_relative_frequencies": 21,
+    "deployed_scalar_entries": 1651,
+    "fixed_weight_nonzero_entries": 608,
+    "qshape": [
+      0.8045213711411303,
+      0.04103848977918634,
+      0.0010187723251052325,
+      -0.8113897414769279,
+      0.045926503733108595,
+      0.20554249922225032
+    ],
+    "spoke_radii": [
+      1.0160057846604753,
+      0.9441265047285082
+    ],
+    "target_z": 0.7097030878067017,
+    "target_H": 107.92321014404297,
+    "target_omega": 20.943951023931955,
+    "leg_mass": [
+      4.226359832635984,
+      3.523430962343097
+    ]
+  },
+  "initial_raw17": [
+    0.09009273926518707,
+    -0.07116807745607326,
+    0.08972988942744878,
+    -0.03763370959790291,
+    -0.015334710205484867,
+    0.06554051876408837,
+    -0.01816017272616774,
+    0.009918737534611893,
+    0.0294132496655526,
+    0.002842224131579679,
+    0.0546712986612447,
+    -0.0736454087001667,
+    -0.016290994799305278,
+    -0.04821193126799783,
+    0.05988462126346276,
+    0.003972210748165899,
+    -0.029245675096508862
+  ],
+  "rollout_ms": 122.8711380099412,
+  "final": {
+    "decisions": 399,
+    "final_raw17": [
+      -0.15214927282451127,
+      0.06959795914528807,
+      0.46213253250776354,
+      -0.18429173136850446,
+      0.193440793662076,
+      0.369019537338562,
+      0.48219721498178847,
+      0.5185032290247199,
+      0.12944439998768398,
+      -0.48728857859084723,
+      -0.41759572847899284,
+      0.4573741792801225,
+      1.6470156337551654,
+      0.9955534403338794,
+      1.3782222367369314,
+      -0.9629511348736151,
+      0.18017787636152227
+    ],
+    "late_mean_reward": -0.3169625976828416,
+    "late_mean_run_reward": 0.026453099335463897,
+    "total_turns": 0.02240361054456132,
+    "motor_saturation_fraction": 0.4699248120300752
+  },
+  "partial_accumulated_reward": -121.20532540094977,
+  "inference": {
+    "calls": 399,
+    "median_us": 73.259,
+    "p95_us": 642.8249999999996,
+    "scope": "CPU fixed NumPy policy only; no native model, environment step, artifact IO, or offline compilation.",
+    "timing_limit": "Observed CPU latency includes scheduling variation; the origin of the high p95 was not profiled."
+  },
+  "final_raw17": [
+    -0.15214927282451127,
+    0.06959795914528807,
+    0.46213253250776354,
+    -0.18429173136850446,
+    0.193440793662076,
+    0.369019537338562,
+    0.48219721498178847,
+    0.5185032290247199,
+    0.12944439998768398,
+    -0.48728857859084723,
+    -0.41759572847899284,
+    0.4573741792801225,
+    1.6470156337551654,
+    0.9955534403338794,
+    1.3782222367369314,
+    -0.9629511348736151,
+    0.18017787636152227
+  ],
+  "calculation_and_rollout_ms": 245.5310380028095,
+  "artifact_sha256": "7f2b47aa3d2a924db15f1debfd4bf956a61e1d686eeac292be3f2f495ce97788",
+  "wall_through_artifact_ms": 253.87169800524134,
+  "implementation_deviation": {
+    "description": "Target-z compilation omitted capsule radius from the radial material extent: actual spoke_radii are endpoint-center distances, while requested spoke radii include the capsule surface.",
+    "executed_center_radii": [
+      1.0160057846604753,
+      0.9441265047285082
+    ],
+    "intended_material_spoke_radii": [
+      1.0620057846604753,
+      0.9901265047285083
+    ],
+    "executed_target_z": 0.7097030878067017,
+    "intended_target_z": 0.7430134151235974,
+    "handling": "Executed source and policy NPZ preserved; no corrected rerun. Effect on rollout is unmeasured."
+  },
+  "budget_scope": "Calculation cap includes environment construction, offline compilation, initial NPZ save/load, native parity validation, and the one partial episode. Module imports before timer and final compressed artifact/JSON IO excluded; wall through final NPZ separately reported.",
+  "physical_approximations": [
+    "Ground wrench is a desired external force; motor clipping and actual contact solve need not realize it.",
+    "Global c_joint/I contact correction is derived for instantaneous constant shape; current joint velocities, shape accelerations, and mixed Coriolis terms are not compensated.",
+    "Air A/B retain the original nominal shape coefficients; they are not recomputed at current joint angles.",
+    "Swing Jacobian-transpose forcing uses per-leg total mass rather than the exact operational-space inertia.",
+    "The fixed bottom-material point models planar capsule tangential velocity and force at the selected endpoint; actual native contacts may occur elsewhere or on torso/other capsules.",
+    "Commands are held for the native five-step50ms decision, with no within-hold observation."
+  ]
+}

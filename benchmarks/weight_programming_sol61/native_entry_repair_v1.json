@@ -1,0 +1,268 @@
+{
+  "protocol": "One geometry-selected recorded source state, one frozen-tape warm start, bounded native physics repair and scratch full certificate; no reset/heldout evidence or neural inference",
+  "code_sha256": "af67185228370c1adc327cb3e522a76513b9b17a86c170bd453447ab2f67fc8e",
+  "baseline_sha256": "2baaea9e90e36556f1dc617932765b54009b7d0068aadfa42b534df2c8b11b3c",
+  "entries_sha256": "d26b344eb807a9882da45fde78fc889b0e6e500965922d928fba3c74221d25e3",
+  "hybrid_sha256": "b63b84589cc2c01130ef3b3ed9b756d8fb728612be0c37db75ce0c81df16802e",
+  "selection_rule": "row0,ticks80..500 inclusive; global minimum normalized RMS over ALL7 saved entry starts, no rewards inspected",
+  "budget_ms": 250.0,
+  "max_iterations": 8,
+  "verification_reserve_ms": 25.0,
+  "status": "repaired_certificate_failed",
+  "query": {
+    "baseline": "benchmarks/weight_programming_sol61/baseline_1_mean.npz",
+    "row": 0,
+    "tick": 389,
+    "entry_index": 0,
+    "entry_name": "entry_0",
+    "nearest_normalized_rms": 0.15387910824668685,
+    "all_entry_distances": [
+      0.15387910824668685,
+      0.2577881032777173,
+      0.2091302546389188,
+      0.1607603228718957,
+      0.1820802801456185,
+      0.2637994976326041,
+      0.29113498347372907
+    ],
+    "raw17": [
+      0.016698379069566727,
+      0.31002673506736755,
+      -0.23497521877288818,
+      -0.3154393434524536,
+      -0.43972015380859375,
+      -0.13719992339611053,
+      -0.03629601001739502,
+      -0.19858340919017792,
+      10.560142517089844,
+      -0.31237107515335083,
+      -0.459606409072876,
+      -11.179213523864746,
+      -3.6345670223236084,
+      -2.1048014163970947,
+      21.187517166137695,
+      18.541677474975586,
+      12.000718116760254
+    ]
+  },
+  "selection_and_construction_ms": 88.46321199962404,
+  "frozen_certificate": {
+    "pass": false,
+    "index": 0,
+    "name": "entry_0",
+    "late_pace": -0.131694178885414,
+    "min_last_cycle_pace": -0.43941310606148015,
+    "last_four_cycle_paces": [
+      -0.43941310606148015,
+      0.01591909804144796,
+      -0.07125136801644122,
+      -0.032031339505182554
+    ],
+    "max_late_gait_rms": 2.7186837787066254,
+    "final_gait_rms": 2.224934538314521,
+    "maximum_entry_tracking_rms": 1.6575565452991474,
+    "maximum_hybrid_reference_rms": 2.998334816651426,
+    "terminal_initial_rms": 2.3505386667976422,
+    "seconds": 0.0084193440125091,
+    "entry_length": 24,
+    "hybrid_length": 102,
+    "hold_steps": 96,
+    "native_control_decisions": 222,
+    "terminal_stage": 8,
+    "terminal_phase": 5,
+    "verification_margin": {
+      "each_last_four_cycle_pace_gt": 12.65,
+      "max_last48_gait_rms_lt": 0.02
+    },
+    "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+  },
+  "repair": {
+    "solve_ms": 139.10528999986127,
+    "old_cost": 22279.22583316009,
+    "cost": 5224.623744497253,
+    "terminal_normalized_rms": 0.784002879580761,
+    "completed_iterations": 6,
+    "stopped_at": "after_jacobian_before_backward",
+    "iterations": [
+      {
+        "iteration": 0,
+        "cost": 14503.046843511718,
+        "accepted": true,
+        "regularization": 0.05,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 14503.046843511718
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "cost": 11453.110419503875,
+        "accepted": true,
+        "regularization": 0.025,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 39566.47333250745
+          },
+          {
+            "alpha": 0.5,
+            "cost": 31714.587554173995
+          },
+          {
+            "alpha": 0.25,
+            "cost": 11453.110419503875
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "cost": 11229.645484879145,
+        "accepted": true,
+        "regularization": 0.0125,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 15617.74430084184
+          },
+          {
+            "alpha": 0.5,
+            "cost": 11229.645484879145
+          }
+        ]
+      },
+      {
+        "iteration": 3,
+        "cost": 10004.261874363558,
+        "accepted": true,
+        "regularization": 0.01,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 26877.293685946286
+          },
+          {
+            "alpha": 0.5,
+            "cost": 49188.103814085356
+          },
+          {
+            "alpha": 0.25,
+            "cost": 17341.5532871106
+          },
+          {
+            "alpha": 0.125,
+            "cost": 29879.86347925673
+          },
+          {
+            "alpha": 0.0625,
+            "cost": 17985.091636750145
+          },
+          {
+            "alpha": 0.03125,
+            "cost": 10004.261874363558
+          }
+        ]
+      },
+      {
+        "iteration": 4,
+        "cost": 6133.3426742217125,
+        "accepted": true,
+        "regularization": 0.01,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 6133.3426742217125
+          }
+        ]
+      },
+      {
+        "iteration": 5,
+        "cost": 5224.623744497253,
+        "accepted": true,
+        "regularization": 0.01,
+        "backtracks": [
+          {
+            "alpha": 1.0,
+            "cost": 7303.079443429563
+          },
+          {
+            "alpha": 0.5,
+            "cost": 9903.171662523147
+          },
+          {
+            "alpha": 0.25,
+            "cost": 8634.407539071626
+          },
+          {
+            "alpha": 0.125,
+            "cost": 21955.856161574386
+          },
+          {
+            "alpha": 0.0625,
+            "cost": 14982.12008258212
+          },
+          {
+            "alpha": 0.03125,
+            "cost": 9686.2441822901
+          },
+          {
+            "alpha": 0.015625,
+            "cost": 11115.729444634751
+          },
+          {
+            "alpha": 0.0078125,
+            "cost": 29600.301445292494
+          },
+          {
+            "alpha": 0.00390625,
+            "cost": 5224.623744497253
+          }
+        ]
+      }
+    ],
+    "timing": {
+      "derivatives": 0.09914905599725898,
+      "backward": 0.0242853839736199,
+      "forward": 0.014569387014489621
+    },
+    "qp_count": 144,
+    "qp_max_relative_residual": 3.4645992611128753e-15,
+    "qp_numerical_rejections": 0
+  },
+  "remaining_before_repaired_certificate_ms": 13.843052001902834,
+  "repaired_certificate": {
+    "pass": false,
+    "index": 0,
+    "name": "repaired_entry_v1",
+    "late_pace": -0.2968401933340811,
+    "min_last_cycle_pace": -0.4226227216885679,
+    "last_four_cycle_paces": [
+      -0.4226227216885679,
+      -0.3703115763902945,
+      -0.13057552120545704,
+      -0.26385095405200515
+    ],
+    "max_late_gait_rms": 2.6678565483733436,
+    "final_gait_rms": 2.319296932954614,
+    "maximum_entry_tracking_rms": 0.0,
+    "maximum_hybrid_reference_rms": 2.911460094311115,
+    "terminal_initial_rms": 2.3810897157499245,
+    "seconds": 0.008275361004052684,
+    "entry_length": 24,
+    "hybrid_length": 102,
+    "hold_steps": 96,
+    "native_control_decisions": 222,
+    "terminal_stage": 8,
+    "terminal_phase": 5,
+    "verification_margin": {
+      "each_last_four_cycle_pace_gt": 12.65,
+      "max_last48_gait_rms_lt": 0.02
+    },
+    "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+  },
+  "native_ms": 244.51616099395324,
+  "artifact": "benchmarks/weight_programming_sol61/native_entry_repair_v1.npz",
+  "artifact_sha256": "e1adc76cf57f6eb2cd4d785961205d344a6a03b1e660a7ef078e475a7f5eb286",
+  "total_including_artifact_ms": 245.47748900658917
+}

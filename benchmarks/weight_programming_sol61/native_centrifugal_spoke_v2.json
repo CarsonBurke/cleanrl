@@ -1,0 +1,414 @@
+{
+  "protocol": "At most four min-norm motor-feasibility corrections of one already-solved shape, followed by three-speed quadratic identity and analytic interval intersection; no radius re-optimization, speed grid, controller, or gait claim",
+  "code_sha256": "c6380274e0c6f3d0c695a69a2225a4a1cbab083da3a4a652a8f8c3b2a69de4e6",
+  "shape_sha256": "24fc8112916850b29c9b4349d3c74be30782becf3018f84c74263267ee104d15",
+  "shape_report_sha256": "ffc0fbda39de3a5d50c5d558174651d0b9c1274f5c78329d58500d09bf3e3a3c",
+  "budget_ms": 250.0,
+  "status": "no_validated_analytic_intersection",
+  "restoration": [
+    {
+      "iteration": 0,
+      "active_motors": [
+        1
+      ],
+      "delta_shape": [
+        -0.00014068155026877573,
+        -0.0003012860488291751,
+        -1.9526333518077538e-05,
+        1.5395939604008576e-05,
+        6.8195463851483575e-06,
+        1.2441900751477373e-06
+      ],
+      "before_u": [
+        -0.49241344008382576,
+        1.0013993696335564,
+        -0.7680124133686665,
+        -0.9859319821422754,
+        0.4841276496835549,
+        0.03150521860576047
+      ],
+      "after_u": [
+        -0.49332910578767486,
+        0.9999989499369066,
+        -0.7681970927739403,
+        -0.985321559743277,
+        0.4842346024483657,
+        0.031542060043052114
+      ],
+      "after_radii": [
+        1.0638570397796383,
+        1.030764569638029
+      ],
+      "active_linear_residual": 4.336808689942018e-19
+    }
+  ],
+  "earlier_feasible_reference": {
+    "protocol": "Three native air evaluations and analytic angular-speed interval intersections for one already-solved source-free fixed shape; no new optimization, speed grid, controller, or gait claim",
+    "code_sha256": "e081d25a75ba33ac9d1c2955c878a02a8c0d9c4f8d62723caaac166ef5a8f524",
+    "shape_sha256": "24fc8112916850b29c9b4349d3c74be30782becf3018f84c74263267ee104d15",
+    "budget_ms": 250.0,
+    "status": "analytic_compatibility_interval_found",
+    "shape": [
+      0.8045213711411303,
+      0.04103848977918634,
+      0.0010187723251052325,
+      -0.8113897414769279,
+      0.045926503733108595,
+      0.20554249922225032
+    ],
+    "A": [
+      -0.0047306145564311435,
+      0.0020161013738946997,
+      -0.0013472863513551885,
+      0.003876001524532015,
+      -0.00017493772421641992,
+      0.0003727560664478818
+    ],
+    "B": [
+      1.6090427422822606,
+      0.08207697955837268,
+      0.002037544650210465,
+      -1.2170846122153918,
+      0.09185300746621719,
+      0.4110849984445006
+    ],
+    "quadratic_identity": {
+      "reference_omega": 20.943951023931955,
+      "check_omega": 14.80960979386122,
+      "maximum_u_error": 1.5543122344752192e-15,
+      "maximum_root_force": 3.865352482534945e-12,
+      "native_evaluations": 3,
+      "passed": true
+    },
+    "per_motor": [
+      {
+        "joint": "bthigh",
+        "A": -0.0047306145564311435,
+        "B": 1.6090427422822606,
+        "omega_squared_lower": 128.74495163726314,
+        "omega_squared_upper": 551.5230021721675
+      },
+      {
+        "joint": "bshin",
+        "A": 0.0020161013738946997,
+        "B": 0.08207697955837268,
+        "omega_squared_lower": 0.0,
+        "omega_squared_upper": 455.2960641400615
+      },
+      {
+        "joint": "bfoot",
+        "A": -0.0013472863513551885,
+        "B": 0.002037544650210465,
+        "omega_squared_lower": 0.0,
+        "omega_squared_upper": 743.7450425013924
+      },
+      {
+        "joint": "fthigh",
+        "A": 0.003876001524532015,
+        "B": -1.2170846122153918,
+        "omega_squared_lower": 56.007359863358765,
+        "omega_squared_upper": 572.0030289418115
+      },
+      {
+        "joint": "fshin",
+        "A": -0.00017493772421641992,
+        "B": 0.09185300746621719,
+        "omega_squared_lower": 0.0,
+        "omega_squared_upper": 6241.3811106600315
+      },
+      {
+        "joint": "ffoot",
+        "A": 0.0003727560664478818,
+        "B": 0.4110849984445006,
+        "omega_squared_lower": 0.0,
+        "omega_squared_upper": 1579.8938087513075
+      }
+    ],
+    "air_motor_omega_interval": [
+      11.34658325828807,
+      21.33766772962925
+    ],
+    "limiting_lower_motor": "bthigh",
+    "limiting_upper_motor": "bshin",
+    "foot_material_radii": [
+      1.062005784660475,
+      0.990126504728508
+    ],
+    "opposite_slip_omega_interval": [
+      21.007831484258126,
+      22.532917210990213
+    ],
+    "ballistic_impulse_formula": "J_i(omega)=mass*(c_i*omega+pi*g/omega), for the two existing geometric event angles and support heights.",
+    "ballistic_event_order": [
+      "ffoot",
+      "bfoot"
+    ],
+    "ballistic_impulse_linear_coefficients": [
+      0.04694312933942914,
+      -0.04694312933942914
+    ],
+    "positive_impulse_omega_upper": 25.622613251243834,
+    "compatible_omega_interval": [
+      21.007831484258126,
+      21.33766772962925
+    ],
+    "compatible_interval_endpoints": [
+      {
+        "omega": 21.007831484258126,
+        "period": 0.2990877621941983,
+        "motor_u": [
+          -0.4787145720466728,
+          0.971840949877001,
+          -0.5925589715071672,
+          0.49350720131351866,
+          0.014647919432069181,
+          0.5755930544071391
+        ],
+        "foot_material_vx": [
+          0.0,
+          1.510027800020577
+        ],
+        "positive_ballistic_impulses": [
+          34.344783536966055,
+          6.731929722785148
+        ],
+        "event_order": [
+          "ffoot",
+          "bfoot"
+        ],
+        "event_intervals_seconds": [
+          0.17328716570477526,
+          0.12580059648942304
+        ]
+      },
+      {
+        "omega": 21.33766772962925,
+        "period": 0.2944644835037348,
+        "motor_u": [
+          -0.5447874462245217,
+          0.9999999999999999,
+          -0.6113766283914308,
+          0.5476436265049125,
+          0.012204550160861694,
+          0.5807993683825523
+        ],
+        "foot_material_vx": [
+          -0.35028800057482457,
+          1.183448191258492
+        ],
+        "positive_ballistic_impulses": [
+          34.24407262667396,
+          6.197679537728983
+        ],
+        "event_order": [
+          "ffoot",
+          "bfoot"
+        ],
+        "event_intervals_seconds": [
+          0.17060850424883273,
+          0.12385597925490208
+        ]
+      }
+    ],
+    "operating_omega_selected": false,
+    "constraints_not_certified": [
+      "Ground-force time profile and finite contact duration.",
+      "Zero net horizontal and centroidal angular impulse across a full period.",
+      "Restoration of the impact joint-velocity kicks to the constant air shape.",
+      "Motor work to replenish contact losses; the fixed shape itself delivers zero work."
+    ],
+    "native_ms": 14.819495991105214,
+    "artifact": "benchmarks/weight_programming_sol61/native_centrifugal_spoke_v2.npz",
+    "artifact_sha256": "85ff99591390aaff4adc3eb5ab536bf6318f64461e38a1861c7283d39af63c32",
+    "including_artifact_ms": 15.487839991692454
+  },
+  "restoration_initial": {
+    "shape": [
+      0.8018462150975437,
+      0.05022283969697778,
+      -0.07213891820816042,
+      -1.0302916757326686,
+      0.26939746378935225,
+      0.0034185446717066885
+    ],
+    "required_motor_u": [
+      -0.49241344008382576,
+      1.0013993696335564,
+      -0.7680124133686665,
+      -0.9859319821422754,
+      0.4841276496835549,
+      0.03150521860576047
+    ],
+    "radii": [
+      1.0638808880806416,
+      1.030777934392838
+    ]
+  },
+  "restoration_margin": 1e-06,
+  "restored_at_reference_omega": true,
+  "native_joint_ranges": [
+    [
+      -0.52,
+      1.05
+    ],
+    [
+      -0.785,
+      0.785
+    ],
+    [
+      -0.4,
+      0.785
+    ],
+    [
+      -1.0,
+      0.7
+    ],
+    [
+      -1.2,
+      0.87
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "native_joint_range_excess": [
+    0.0,
+    0.0,
+    0.0,
+    0.030276279793064464,
+    0.0,
+    0.0
+  ],
+  "shape": [
+    0.8017055335472749,
+    0.049921553648148605,
+    -0.0721584445416785,
+    -1.0302762797930645,
+    0.2694042833357374,
+    0.003419788861781836
+  ],
+  "A": [
+    -0.0047799944124045065,
+    0.002052109247375531,
+    -0.0014222763155014352,
+    0.0036101394431917897,
+    -0.00012441371965065022,
+    5.631490681907602e-05
+  ],
+  "B": [
+    1.60341106709455,
+    0.09984310729629721,
+    -0.144316889083357,
+    -2.5689059213909204,
+    0.5388085666714748,
+    0.006839577723563672
+  ],
+  "quadratic_identity": {
+    "reference_omega": 20.943951023931955,
+    "check_omega": 14.80960979386122,
+    "maximum_u_error": 6.661338147750939e-16,
+    "maximum_root_force": 1.5347723092418164e-12,
+    "native_evaluations": 3,
+    "passed": true
+  },
+  "per_motor": [
+    {
+      "joint": "bthigh",
+      "A": -0.0047799944124045065,
+      "B": 1.60341106709455,
+      "omega_squared_lower": 126.2367724800358,
+      "omega_squared_upper": 544.6473034232987
+    },
+    {
+      "joint": "bshin",
+      "A": 0.002052109247375531,
+      "B": 0.09984310729629721,
+      "omega_squared_lower": 0.0,
+      "omega_squared_upper": 438.6495961922715
+    },
+    {
+      "joint": "bfoot",
+      "A": -0.0014222763155014352,
+      "B": -0.144316889083357,
+      "omega_squared_lower": 0.0,
+      "omega_squared_upper": 601.6293047915692
+    },
+    {
+      "joint": "fthigh",
+      "A": 0.0036101394431917897,
+      "B": -2.5689059213909204,
+      "omega_squared_lower": 434.5831916131811,
+      "omega_squared_upper": 988.5784129810747
+    },
+    {
+      "joint": "fshin",
+      "A": -0.00012441371965065022,
+      "B": 0.5388085666714748,
+      "omega_squared_lower": 0.0,
+      "omega_squared_upper": 12368.479706196395
+    },
+    {
+      "joint": "ffoot",
+      "A": 5.631490681907602e-05,
+      "B": 0.006839577723563672,
+      "omega_squared_lower": 0.0,
+      "omega_squared_upper": 17635.83531208143
+    }
+  ],
+  "air_motor_omega_interval": [
+    20.846659003619287,
+    20.94396323985199
+  ],
+  "limiting_lower_motor": "fthigh",
+  "limiting_upper_motor": "bshin",
+  "foot_material_radii": [
+    1.0638570397796383,
+    1.030764569638029
+  ],
+  "opposite_slip_omega_interval": [
+    20.971275016496435,
+    21.644553195390955
+  ],
+  "ballistic_impulse_formula": "J_i(omega)=mass*(c_i*omega+pi*g/omega), for the two existing geometric event angles and support heights.",
+  "ballistic_event_order": [
+    "ffoot",
+    "bfoot"
+  ],
+  "ballistic_impulse_linear_coefficients": [
+    0.021508338705620945,
+    -0.021508338705620945
+  ],
+  "positive_impulse_omega_upper": 37.85349697027659,
+  "compatible_omega_interval": null,
+  "compatible_interval_endpoints": [],
+  "operating_omega_selected": false,
+  "constraints_not_certified": [
+    "Ground-force time profile and finite contact duration.",
+    "Zero net horizontal and centroidal angular impulse across a full period.",
+    "Restoration of the impact joint-velocity kicks to the constant air shape.",
+    "Motor work to replenish contact losses; the fixed shape itself delivers zero work."
+  ],
+  "native_inverse_calls": 20,
+  "native_ms": 12.69058499019593,
+  "artifact": "benchmarks/weight_programming_sol61/native_centrifugal_spoke_v2.npz",
+  "artifact_sha256": "f0225ffa8481e659e2b113bffe913031be95e180e031b612bc5dd99bbd1dbdbc",
+  "including_artifact_ms": 13.162201998056844,
+  "derived_forward_speed_compatibility": {
+    "speed_union_for_some_air_feasible_opposite_slip_omega": [
+      21.487997496256376,
+      22.2813827336025
+    ],
+    "intersection_with_target20_to30": [
+      21.487997496256376,
+      22.2813827336025
+    ],
+    "selected_speed": null,
+    "target22_31043856_gap_above_upper": 0.029055825852083217,
+    "note": "Analytic consequence only; air motor torques are translation-speed invariant in freefall. No new native queries, speed selection, or optimization."
+  },
+  "restored_reference_ballistic_impulses": [
+    26.90757429439331,
+    14.29442570560669
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "protocol": "restored terminal-state uninterrupted feedback-cycle audit; not reset return",
+  "input_sha256": "ff7eee7af6ef6fd1195800fbde1293a7987a2a30ffe992edb3056ff4584115af",
+  "native_ms": 204.38683099928312,
+  "results": [
+    {
+      "plan": 0,
+      "initial_pace": 13.419051035903877,
+      "late_pace": -1.0858196200718404,
+      "final_rms": 2.0251971238854694,
+      "mean_pace": 4.019835946447779
+    },
+    {
+      "plan": 1,
+      "initial_pace": 12.835097616469547,
+      "late_pace": -0.45155042224471026,
+      "final_rms": 1.857440842115799,
+      "mean_pace": 3.0014445722928937
+    },
+    {
+      "plan": 2,
+      "initial_pace": 12.939299915679408,
+      "late_pace": -0.8685748147592983,
+      "final_rms": 2.0929979984935185,
+      "mean_pace": 2.6157513487947046
+    },
+    {
+      "plan": 3,
+      "initial_pace": 13.573201294043168,
+      "late_pace": -0.3835849261185733,
+      "final_rms": 2.081170739071016,
+      "mean_pace": 3.1159592209345175
+    },
+    {
+      "plan": 4,
+      "initial_pace": 11.73441037997344,
+      "late_pace": -0.25611394116151237,
+      "final_rms": 1.894294376988196,
+      "mean_pace": 2.8408472288310036
+    },
+    {
+      "plan": 5,
+      "initial_pace": 11.317113451181811,
+      "late_pace": -0.5843526931084811,
+      "final_rms": 1.8723966148177447,
+      "mean_pace": 2.2856845041421425
+    },
+    {
+      "plan": 6,
+      "initial_pace": 11.779171591695807,
+      "late_pace": -0.7083966646704675,
+      "final_rms": 2.0306361066934873,
+      "mean_pace": 2.545632598712739
+    },
+    {
+      "plan": 7,
+      "initial_pace": 13.08635876958393,
+      "late_pace": -1.1919217274145497,
+      "final_rms": 2.0578722239944227,
+      "mean_pace": 3.306547043812376
+    },
+    {
+      "plan": 8,
+      "initial_pace": 11.035183472522116,
+      "late_pace": -0.7894739140195851,
+      "final_rms": 2.20496217020312,
+      "mean_pace": 1.7286775981452769
+    },
+    {
+      "plan": 9,
+      "initial_pace": 10.83459200002232,
+      "late_pace": -0.4064594881052422,
+      "final_rms": 2.014958064738272,
+      "mean_pace": 1.726178501449422
+    },
+    {
+      "plan": 10,
+      "initial_pace": 9.902862429680747,
+      "late_pace": -0.08247386491154048,
+      "final_rms": 1.8880512227678714,
+      "mean_pace": 1.7837409274503402
+    },
+    {
+      "plan": 11,
+      "initial_pace": 9.504843282706817,
+      "late_pace": -0.3130333297875356,
+      "final_rms": 2.0183873552720226,
+      "mean_pace": 1.7635584722742415
+    }
+  ]
+}

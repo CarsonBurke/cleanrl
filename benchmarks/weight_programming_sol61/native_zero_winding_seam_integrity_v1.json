@@ -1,0 +1,13 @@
+{
+  "protocol": "Native seam/symmetry integrity, not gait feasibility or reset performance",
+  "source": "benchmarks/weight_programming_sol61/native_stance_warp_closure_v3.npz",
+  "source_sha256": "2aaa26ddfc3920abf32ad4cf212cd999f159784f046a711b691ef448aaeb7970",
+  "code_sha256": "1cf6aeb29c56f6c9cde4ac44a312ee0764019a8d20b07cd5bf32295b9b3b747b",
+  "winding_cycle_code_sha256": "7499487e3c667b2cb34e11817c9ad70206c1acca3a69e1aca9a5ffe1e6539a56",
+  "pitch_winding": 0,
+  "cyclic_relabel_error_max": 2.220446049250313e-16,
+  "global_2pi_error_max": 5.578870698741412e-15,
+  "rejects_noninteger_winding": true,
+  "native_ms": 1.3876260054530576,
+  "passed": true
+}

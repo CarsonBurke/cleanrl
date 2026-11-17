@@ -1,0 +1,46 @@
+{
+  "seed": 1,
+  "episodes": 1,
+  "source": "benchmarks/weight_programming_sol61/programmed_decoder_policy_v1.json",
+  "source_result_sha256": "33d9b0b29293ee0c27843e752e719ed60169a5070a50a72298f0936e92a08701",
+  "protocol": "One complete 1000-decision reset; singleton SEM zero by convention, not population uncertainty",
+  "source_neural_policy": false,
+  "timing_note": "seconds is episode execution; preparation and end-to-end timing remain in the source result",
+  "arms": {
+    "programmed_decoder_policy_v1": {
+      "manifest": {
+        "actor_scalars": 1780
+      },
+      "modes": {
+        "deterministic": {
+          "run": {
+            "mean": 30.471446692023974,
+            "sem": 0.0,
+            "median": 30.471446692023974,
+            "min": 30.471446692023974,
+            "n": 1
+          },
+          "ctrl": {
+            "mean": -349.17830033302516,
+            "sem": 0.0,
+            "median": -349.17830033302516,
+            "min": -349.17830033302516,
+            "n": 1
+          },
+          "seconds": 0.15363666099437978,
+          "returns": [
+            -318.7068536409988
+          ],
+          "fails": 1,
+          "return": {
+            "mean": -318.7068536409988,
+            "sem": 0.0,
+            "median": -318.7068536409988,
+            "min": -318.7068536409988,
+            "n": 1
+          }
+        }
+      }
+    }
+  }
+}

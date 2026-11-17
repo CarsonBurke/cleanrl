@@ -1,0 +1,213 @@
+{
+  "protocol": "bounded native position-only force closure, not validated orbit or benchmark performance",
+  "code_sha256": "62744334671aac5d6d5dc5417db0e1fd7a6b3ca07b5ab45625081116cb825a21",
+  "seed_sha256": "7f6fe7cd710e63d5e1ad2de6a3cb165244752eda418349b33219ac556ce45065",
+  "pitch_winding": 0,
+  "unknowns": 407,
+  "force_residuals": 360,
+  "root_x_gauge": "first root-x coordinate fixed",
+  "q_priors_or_bounds": false,
+  "steps": [
+    {
+      "alpha": 1.0,
+      "cost": 1438595.4692258644,
+      "normalized_force_rms": 89.39908864890515,
+      "root_force_rms": [
+        9825.385885165024,
+        29930.467043328586,
+        5533.413909652083
+      ],
+      "motor_force_rms": [
+        275.4552441057427,
+        164.90360827829488,
+        79.51073027332026,
+        9237.470905957469,
+        2350.768084878141,
+        2195.1485367621817
+      ],
+      "maximum_motor_action": 0.9701388177938483,
+      "mean_horizontal_speed": 22.31043855945458
+    },
+    {
+      "alpha": 0.5,
+      "cost": 4100080.3203134714,
+      "normalized_force_rms": 150.9245639441821,
+      "root_force_rms": [
+        13169.048146347486,
+        49488.85918044171,
+        7607.433973809448
+      ],
+      "motor_force_rms": [
+        1114.217273624641,
+        465.8939978928831,
+        973.4748179106814,
+        17022.261069201755,
+        6019.973132755882,
+        4562.406106697138
+      ],
+      "maximum_motor_action": 0.9850694088969242,
+      "mean_horizontal_speed": 22.31043855945458
+    },
+    {
+      "alpha": 0.25,
+      "cost": 2295031.7549082744,
+      "normalized_force_rms": 112.91667908753374,
+      "root_force_rms": [
+        8750.716250699033,
+        36257.71206377047,
+        6021.114948010132
+      ],
+      "motor_force_rms": [
+        1594.7270641960852,
+        731.7279361375419,
+        1446.7665638428618,
+        12570.779072492922,
+        4938.258169182681,
+        3641.74672457435
+      ],
+      "maximum_motor_action": 0.992534704448462,
+      "mean_horizontal_speed": 22.31043855945458
+    },
+    {
+      "alpha": 0.125,
+      "cost": 325456.4679822796,
+      "normalized_force_rms": 42.52165905500915,
+      "root_force_rms": [
+        1030.2638455319302,
+        13567.484220721426,
+        4831.237807830171
+      ],
+      "motor_force_rms": [
+        1844.0400827895385,
+        860.5579555237944,
+        1687.0676905757907,
+        1316.5946765890394,
+        624.2257738465916,
+        380.6880237979021
+      ],
+      "maximum_motor_action": 0.996267352224231,
+      "mean_horizontal_speed": 22.31043855945458
+    }
+  ],
+  "budget_ms": 250.0,
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "positive_control": {
+    "noncyclic_maximum_force_error": 2.027888967859326e-09,
+    "reconstructed_velocity_max_error": 7.087663789206999e-13,
+    "source_position_recurrence": [
+      -1.3923739123483658e-09,
+      -5.602084046651967e-08,
+      2.9217482905297132e-08,
+      -7.588603895269941e-08,
+      5.100903477384122e-09,
+      -4.2145896569922847e-07,
+      1.0690977844673988e-07,
+      -6.341451216917982e-08
+    ],
+    "source_velocity_recurrence": [
+      -5.547488285628788e-06,
+      -1.3393146045537208e-06,
+      4.4454506314406395e-06,
+      -2.047481029165965e-06,
+      -2.0231434518791502e-06,
+      1.8501646055213428e-06,
+      3.7460604858097213e-06,
+      2.2284324927568377e-06,
+      -1.4003380641725016e-06
+    ],
+    "wrapped_source_normalized_force_rms": 7.380043923505901e-06
+  },
+  "initial": {
+    "normalized_force_rms": 47.22583252721347,
+    "root_force_rms": [
+      719.4111641138975,
+      15075.776255496672,
+      5522.9062517860575
+    ],
+    "motor_force_rms": [
+      2099.086546369325,
+      986.105563768574,
+      1929.8545012555599,
+      465.062842202326,
+      347.25940700746185,
+      127.71999401344543
+    ],
+    "maximum_motor_action": 1.0,
+    "mean_horizontal_speed": 22.31043855945458
+  },
+  "skip_maximum_force_error": 0.0,
+  "skip_checks": [
+    {
+      "phase": 7,
+      "mode": "next",
+      "maximum_force_error": 0.0
+    },
+    {
+      "phase": 7,
+      "mode": "previous",
+      "maximum_force_error": 0.0
+    },
+    {
+      "phase": 25,
+      "mode": "next",
+      "maximum_force_error": 0.0
+    },
+    {
+      "phase": 25,
+      "mode": "previous",
+      "maximum_force_error": 0.0
+    }
+  ],
+  "jacobian_ms": 14.60185699397698,
+  "directional_derivative_checks": [
+    {
+      "step": 1e-07,
+      "relative_error": 2.110048299418284e-06,
+      "maximum_error": 0.00021647260155788217
+    },
+    {
+      "step": 1e-08,
+      "relative_error": 2.0416963688710682e-05,
+      "maximum_error": 0.004262692645987443
+    }
+  ],
+  "linear_solve": {
+    "native_ms": 30.945708000217564,
+    "status": 0,
+    "optimality": 4.583417456465163,
+    "cost": 400.2286613548402,
+    "iterations": 8
+  },
+  "D2_conditioning": {
+    "nonzero_second_difference_condition": 162.4476387975885,
+    "maximum_second_difference_gain": 40000.0,
+    "scaled_jacobian_column_norm_min": 2.23606797749979,
+    "scaled_jacobian_column_norm_max": 4759.575968472099
+  },
+  "status": "actual_force_residual_descent_partial_cycle",
+  "final": {
+    "normalized_force_rms": 42.52165905500915,
+    "root_force_rms": [
+      1030.2638455319302,
+      13567.484220721426,
+      4831.237807830171
+    ],
+    "motor_force_rms": [
+      1844.0400827895385,
+      860.5579555237944,
+      1687.0676905757907,
+      1316.5946765890394,
+      624.2257738465916,
+      380.6880237979021
+    ],
+    "maximum_motor_action": 0.996267352224231,
+    "mean_horizontal_speed": 22.31043855945458
+  },
+  "artifact": "benchmarks/weight_programming_sol61/native_position_cycle_v1.npz",
+  "artifact_sha256": "07ad6f9f7e215f7b4f8c5175cf0eac1ff737194c145e71631d76573507bb17c5",
+  "native_ms": 57.093536990578286
+}

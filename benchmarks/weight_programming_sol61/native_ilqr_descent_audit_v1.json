@@ -1,0 +1,119 @@
+{
+  "input_sha256": "a13fb2cf3eeee35df88646f30bcffd3228d778f5a6fa0fbfb00e50b35237eea3",
+  "code_sha256": "76632f97a3f9208d0a6147c7007c91278333852d73089280c1cc371bc9f4bdc0",
+  "native_ms": 67.83299200469628,
+  "results": [
+    {
+      "plan": 0,
+      "cost": 60.62881185034171,
+      "projected_gradient_max": 1.7437109375,
+      "predicted_slope": -11056.27194162426,
+      "checks": [
+        {
+          "alpha": 1,
+          "cost": 100.27715314601643,
+          "actual_change": 39.64834129567472,
+          "predicted_change": -11056.27194162426
+        },
+        {
+          "alpha": 0.1,
+          "cost": 80.58947818947088,
+          "actual_change": 19.96066633912917,
+          "predicted_change": -1105.6271941624261
+        },
+        {
+          "alpha": 0.01,
+          "cost": 61.329123100399784,
+          "actual_change": 0.7003112500580713,
+          "predicted_change": -110.56271941624252
+        },
+        {
+          "alpha": 0.001,
+          "cost": 59.088833850915904,
+          "actual_change": -1.5399779994258083,
+          "predicted_change": -11.056271941624216
+        },
+        {
+          "alpha": 0.0001,
+          "cost": 60.46288908531663,
+          "actual_change": -0.16592276502507985,
+          "predicted_change": -1.1056271941623383
+        },
+        {
+          "alpha": 1e-05,
+          "cost": 60.57835784143223,
+          "actual_change": -0.05045400890948315,
+          "predicted_change": -0.11056271941626733
+        },
+        {
+          "alpha": 1e-06,
+          "cost": 60.617358247625155,
+          "actual_change": -0.011453602716557043,
+          "predicted_change": -0.011056271941707566
+        },
+        {
+          "alpha": 1e-07,
+          "cost": 60.62770217377042,
+          "actual_change": -0.001109676571289242,
+          "predicted_change": -0.0011056271942166882
+        }
+      ]
+    },
+    {
+      "plan": -1,
+      "cost": 67.13605389110985,
+      "projected_gradient_max": 1.9999078441652673,
+      "predicted_slope": -1584.0180764092067,
+      "checks": [
+        {
+          "alpha": 1,
+          "cost": 80.73631017029943,
+          "actual_change": 13.60025627918958,
+          "predicted_change": -1584.0180764092067
+        },
+        {
+          "alpha": 0.1,
+          "cost": 70.34827157851717,
+          "actual_change": 3.2122176874073176,
+          "predicted_change": -158.40180764092068
+        },
+        {
+          "alpha": 0.01,
+          "cost": 71.19686130296726,
+          "actual_change": 4.060807411857411,
+          "predicted_change": -15.840180764092068
+        },
+        {
+          "alpha": 0.001,
+          "cost": 67.99319162758928,
+          "actual_change": 0.8571377364794301,
+          "predicted_change": -1.584018076409213
+        },
+        {
+          "alpha": 0.0001,
+          "cost": 67.61973436945887,
+          "actual_change": 0.4836804783490152,
+          "predicted_change": -0.15840180764092182
+        },
+        {
+          "alpha": 1e-05,
+          "cost": 67.09198308103659,
+          "actual_change": -0.044070810073264965,
+          "predicted_change": -0.01584018076409108
+        },
+        {
+          "alpha": 1e-06,
+          "cost": 67.13341033514847,
+          "actual_change": -0.002643555961384436,
+          "predicted_change": -0.001584018076414912
+        },
+        {
+          "alpha": 1e-07,
+          "cost": 67.1358784629227,
+          "actual_change": -0.00017542818714844088,
+          "predicted_change": -0.00015840180764925367
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "protocol": "bounded deterministic native geometry validation on existing cycle states and one fixed perturbation; no benchmark or heldout evidence",
+  "code_sha256": "a93535eff863005497d8c1f07b86ec2106f51d1b04716ad8ff5c36eb14b5e8b8",
+  "source_sha256": "4f167003661f91b3e2ef3006c725233cbe3997e0d80defd0f3c603fe226f85b4",
+  "cycle_label": "native_12decision_positive_control",
+  "source_cycle_indices": [
+    0,
+    14,
+    29,
+    44,
+    59
+  ],
+  "states": 6,
+  "budget_ms": 250.0,
+  "status": "validated",
+  "errors": {
+    "body_com_position": 1.4210854715202004e-14,
+    "body_com_jacobian": 1.765254609153999e-14,
+    "total_com_position": 2.842170943040401e-14,
+    "total_com_jacobian": 2.220446049250313e-15,
+    "material_position": 1.4210854715202004e-14,
+    "material_jacobian": 1.3211653993039363e-14,
+    "mass_matrix": 7.327471962526033e-14,
+    "centroidal_angular_momentum": 7.505107646466058e-13,
+    "centroidal_connection_from_root_mass_rows": 3.932132397466148e-13,
+    "material_velocity": 3.255173908200959e-13,
+    "material_hessian_directional": 1.1664758131635367e-08,
+    "body_com_hessian_directional": 9.752334911850014e-09,
+    "total_com_hessian_directional": 3.2169746727594983e-09,
+    "material_velocity_configuration_derivative_directional": 3.3847155567201526e-07
+  },
+  "validated_assumptions": [
+    "Exactly9 scalar qpos/qvel coordinates; root world+x/world+z slides, followed by+y hinges.",
+    "Exact torso/two serial3-link-leg tree; no free/ball joints or additional articulated bodies.",
+    "Zero joint anchors; nonzero anchors raise rather than being approximated.",
+    "Identity fixed world/torso orientations; remaining fixed body orientations preserve+y.",
+    "Body origin and COM offsets lie in xz; arbitrary body-local material-point y is supported.",
+    "Actual model masses, inertial-frame rotations, principal inertias, qpos0, and scalar armatures are retained.",
+    "mass_matrix includes model.dof_armature by default; centroidal_connection is physical body momentum, excluding armature."
+  ],
+  "inertia_yy_body_frame": [
+    0.0,
+    0.8971176881117434,
+    0.01684433958158996,
+    0.018267419079497905,
+    0.0063524232635983275,
+    0.013739643347280341,
+    0.008222108619246861,
+    0.003529109456066946
+  ],
+  "mass_matrix_armature_diagonal": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "batched_algebra_ms": 0.7445330120390281,
+  "states_checked": 6,
+  "finite_difference_epsilon": 1e-06,
+  "configuration_shape": [
+    6,
+    9
+  ],
+  "material_points": 3,
+  "native_ms": 4.843714996241033,
+  "passed": true
+}

@@ -1,0 +1,235 @@
+{
+  "protocol": "Seven saved calibration start certificates under a bounded public-native-model verifier; not reset or heldout evidence",
+  "code_sha256": "254ff9aece9a2e90f96948df9c7ed24e4ffa677ac325e711f83ebdafbf23d49d",
+  "entries_sha256": "d26b344eb807a9882da45fde78fc889b0e6e500965922d928fba3c74221d25e3",
+  "hybrid_sha256": "b63b84589cc2c01130ef3b3ed9b756d8fb728612be0c37db75ce0c81df16802e",
+  "budget_ms": 250.0,
+  "certificates": [
+    {
+      "pass": true,
+      "index": 0,
+      "name": "entry_0",
+      "late_pace": 12.908461754602037,
+      "min_last_cycle_pace": 12.907023329994765,
+      "last_four_cycle_paces": [
+        12.907023329994765,
+        12.908516943276135,
+        12.909055467734772,
+        12.909251277402474
+      ],
+      "max_late_gait_rms": 0.00032474877522773284,
+      "final_gait_rms": 7.212437045354888e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09763409437380295,
+      "terminal_initial_rms": 0.021780512462612398,
+      "seconds": 0.008521373994881287,
+      "entry_length": 24,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 222,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 1,
+      "name": "entry_1",
+      "late_pace": 12.908461296249952,
+      "min_last_cycle_pace": 12.907019093330595,
+      "last_four_cycle_paces": [
+        12.907019093330595,
+        12.908511349627856,
+        12.909056952244478,
+        12.909257789796875
+      ],
+      "max_late_gait_rms": 0.00032589980665609694,
+      "final_gait_rms": 5.886577585841293e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09780925528366209,
+      "terminal_initial_rms": 0.021803201716050772,
+      "seconds": 0.009381561001646332,
+      "entry_length": 12,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 210,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 2,
+      "name": "entry_2",
+      "late_pace": 12.908455618493605,
+      "min_last_cycle_pace": 12.90701052845379,
+      "last_four_cycle_paces": [
+        12.90701052845379,
+        12.90850506887112,
+        12.909051614213963,
+        12.909255262435536
+      ],
+      "max_late_gait_rms": 0.00032678206954739087,
+      "final_gait_rms": 6.5039032939568996e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09831000208485124,
+      "terminal_initial_rms": 0.021867417305755147,
+      "seconds": 0.009720967005705461,
+      "entry_length": 24,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 222,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 3,
+      "name": "entry_3",
+      "late_pace": 12.908454823674234,
+      "min_last_cycle_pace": 12.907014749652395,
+      "last_four_cycle_paces": [
+        12.907014749652395,
+        12.908505872442289,
+        12.909048595180108,
+        12.909250077422156
+      ],
+      "max_late_gait_rms": 0.00032657949494939784,
+      "final_gait_rms": 7.170589430545266e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09830848392361936,
+      "terminal_initial_rms": 0.02186609018921664,
+      "seconds": 0.008835411004838534,
+      "entry_length": 12,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 210,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 4,
+      "name": "entry_5",
+      "late_pace": 12.908457285532398,
+      "min_last_cycle_pace": 12.907017700013105,
+      "last_four_cycle_paces": [
+        12.907017700013105,
+        12.908505653497436,
+        12.90905315492772,
+        12.909252633691333
+      ],
+      "max_late_gait_rms": 0.00032535535872181787,
+      "final_gait_rms": 7.178244377720111e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09798653650725704,
+      "terminal_initial_rms": 0.021825938873560487,
+      "seconds": 0.008634726007585414,
+      "entry_length": 12,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 210,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 5,
+      "name": "entry_6",
+      "late_pace": 12.908460697109781,
+      "min_last_cycle_pace": 12.907023415883339,
+      "last_four_cycle_paces": [
+        12.907023415883339,
+        12.90851149005627,
+        12.90905296099533,
+        12.909254921504184
+      ],
+      "max_late_gait_rms": 0.0003255170451670587,
+      "final_gait_rms": 6.94552084583143e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09769002960657044,
+      "terminal_initial_rms": 0.02178450938564393,
+      "seconds": 0.008508403989253566,
+      "entry_length": 24,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 222,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    },
+    {
+      "pass": true,
+      "index": 6,
+      "name": "entry_7",
+      "late_pace": 12.908456234885469,
+      "min_last_cycle_pace": 12.907013554748012,
+      "last_four_cycle_paces": [
+        12.907013554748012,
+        12.90850459018497,
+        12.909054682569462,
+        12.909252112039432
+      ],
+      "max_late_gait_rms": 0.0003263635467117254,
+      "final_gait_rms": 7.33270478840658e-06,
+      "maximum_entry_tracking_rms": 0.0,
+      "maximum_hybrid_reference_rms": 0.09821945497682748,
+      "terminal_initial_rms": 0.021860852246015427,
+      "seconds": 0.007985343007021584,
+      "entry_length": 12,
+      "hybrid_length": 102,
+      "hold_steps": 96,
+      "native_control_decisions": 210,
+      "terminal_stage": 8,
+      "terminal_phase": 5,
+      "verification_margin": {
+        "each_last_four_cycle_pace_gt": 12.65,
+        "max_last48_gait_rms_lt": 0.02
+      },
+      "note": "Scratch public-native-model certificate only; NumPy and CUDA arithmetic can yield different trajectories."
+    }
+  ],
+  "status": "all_calibration_starts_checked",
+  "construction_ms": 13.765064999461174,
+  "entry_names": [
+    "entry_0",
+    "entry_1",
+    "entry_2",
+    "entry_3",
+    "entry_5",
+    "entry_6",
+    "entry_7"
+  ],
+  "start_self_distance_max": 0.0,
+  "passed_count": 7,
+  "rejected_names": [],
+  "numerical_caution": "These starts came from successful CUDA reset entries; any rejected native certificates are reported without relaxing declared margins.",
+  "native_ms": 75.7640309893759
+}

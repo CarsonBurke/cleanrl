@@ -1,0 +1,7 @@
+{
+  "result_sha256": "53e797d22c7c8a32b62f6f5a3311892d0f7ec127b8a77adb82c60d2fb728d714",
+  "invalid_fields": [
+    "trials[*].iterations"
+  ],
+  "reason": "All per-trial iteration histories aliased one mutable list and show the final attempt history. Independently saved states, commands, costs, RMS, and fractions remain usable."
+}

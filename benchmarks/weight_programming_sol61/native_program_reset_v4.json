@@ -1,0 +1,54 @@
+{
+  "seed": 617088,
+  "episodes": 8,
+  "code_sha256": "67d459602f4ed30d6751df92940de45c9d8d7f016d8f031872021edab902e352",
+  "source_sha256": "f91420102cc6c83fca877b1ccea0dc26d77b6046cc970cec0d61057b24429e4a",
+  "program_artifact_sha256": "b63b84589cc2c01130ef3b3ed9b756d8fb728612be0c37db75ce0c81df16802e",
+  "terminal_stage": 8,
+  "terminal_phase": 5,
+  "lineage": "Frozen PPO launch plus public-observation native planning and programmed locomotion; no additional neural training",
+  "arms": {
+    "source_c8_mean": {
+      "manifest": {
+        "actor_scalars": 13263
+      },
+      "modes": {
+        "mean": {
+          "return": {
+            "mean": 9459.300180337195,
+            "sem": 66.31426250151426,
+            "median": 9488.824213834276,
+            "min": 9186.957450226946,
+            "n": 8
+          },
+          "run": {
+            "mean": 9820.649747300813,
+            "sem": 65.40713783892238,
+            "median": 9851.557169420441,
+            "min": 9542.169976047306,
+            "n": 8
+          },
+          "ctrl": {
+            "mean": -361.3495669636177,
+            "sem": 2.1387292377343248,
+            "median": -360.115877925884,
+            "min": -374.3886273652315,
+            "n": 8
+          },
+          "seconds": 5.829283436993137,
+          "returns": [
+            9552.378153145008,
+            9203.352884591694,
+            9595.93418520656,
+            9655.631531030798,
+            9404.42846651511,
+            9186.957450226946,
+            9650.448497457905,
+            9425.270274523546
+          ],
+          "fails": 0
+        }
+      }
+    }
+  }
+}

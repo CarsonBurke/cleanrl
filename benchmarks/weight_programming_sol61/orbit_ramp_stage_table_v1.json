@@ -1,0 +1,40 @@
+{
+  "endpoint_sha256": "60eef10db12c8a0065ab7fac6cd9d946ee49430eaff605a5a6ec43f9d6e7de52",
+  "code_sha256": "9d93fa976b9d99e4b8bffa1ba238e8daa80799bb6ae781b2221c8a56b1f5caad",
+  "pointwise": {
+    "count": 3072,
+    "active": 3026,
+    "differing": 0,
+    "max_abs": 0.0
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 0,
+    "max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "batch16_graph_us": {
+    "source": [
+      74.79790001525544,
+      75.51931202760898,
+      76.60497198230587
+    ],
+    "packed": [
+      205.07414400344715,
+      205.8006160077639,
+      204.2781299969647
+    ],
+    "table": [
+      199.71628600615077,
+      200.40095801232383,
+      200.46615798491985
+    ]
+  },
+  "batch16_median_graph_us": {
+    "source": 75.51931202760898,
+    "packed": 205.07414400344715,
+    "table": 200.40095801232383
+  },
+  "table_bytes": 460776,
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_stage_table__1__1793740986"
+}

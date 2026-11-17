@@ -1,0 +1,1201 @@
+{
+  "protocol": "One720-decision original restored-postcontact rotor replay with fixed touchdown alignment; not a reset return",
+  "budget_ms": 250,
+  "code_sha256": "409a0a1ac00d73c14f3e420c8d22944673d16a2c0c7fde139ad538027072ab52",
+  "sources": {
+    "programmed_rotary_stance_v2": {
+      "path": "benchmarks/weight_programming_sol61/programmed_rotary_stance_v2.npz",
+      "sha256": "68c764406ed02df3b1db09ec2541458f2f3debffc10c033d3c1ed324768a4c8b"
+    },
+    "native_spoke_replay_v2": {
+      "path": "benchmarks/weight_programming_sol61/native_spoke_replay_v2.npz",
+      "sha256": "f9a110529b8dacae51dece3a7a110c93ba4302cdf9b1c6d78f3256768acf2ac8"
+    },
+    "programmed_spoke_feedback_v1": {
+      "path": "benchmarks/weight_programming_sol61/programmed_spoke_feedback_v1.npz",
+      "sha256": "389f6cedc5ddce17c24a607cadf4df8d19b963d2c201086c6f298b7cab435e84"
+    }
+  },
+  "original_qshape": [
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032
+  ],
+  "initial_state": [
+    0.10113404818082808,
+    0.34696221508111735,
+    1.2950299991657754,
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032,
+    23.50080289349001,
+    -0.8520432085192953,
+    20.943951023931955,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "architecture": {
+    "scalar_entries": 1685,
+    "nonzero_entries": 642
+  },
+  "runtime": "Only fixed NPZ/C trig, dot/matrix arithmetic, analytic2x2 rank-dependent reciprocal and clamps; no physics query, optimizer, future rollout or clock",
+  "baseline": "Exact original FF(A*Omega^2+B) + native D*qdot/gear, physically clipped; alignment is the sole change",
+  "alignment_rank_protocol": "tol=2*eps32*lambda_max; full inverse iflambda_min>tol, rank1 W/trace(W)^2 otherwise, rank0zero",
+  "mechanism_hypothesis": "Prealign incoming material velocity to reduce impact loss. Avoiding contact can also remove necessary support impulse; no causal success assumed.",
+  "offline_reduced_mass": [
+    [
+      0.35732305169165623,
+      0.0849535394075573,
+      0.03315854128055441,
+      -0.11713602903839657,
+      -0.037292287798079506,
+      -0.008922030427301275
+    ],
+    [
+      0.08495353940755736,
+      0.21098395404011835,
+      0.013986655338981044,
+      -0.02950426136577783,
+      -0.017127205307722694,
+      -0.003760856752436119
+    ],
+    [
+      0.033158541280554406,
+      0.013986655338981042,
+      0.11568313043116718,
+      -0.012037130805107812,
+      -0.003873382457880819,
+      -0.0009058296386552892
+    ],
+    [
+      -0.11713602903839657,
+      -0.02950426136577783,
+      -0.012037130805107809,
+      0.36976200448457264,
+      0.09985453399994185,
+      0.026248270940439418
+    ],
+    [
+      -0.037292287798079506,
+      -0.0171272053077227,
+      -0.0038733824578808186,
+      0.09985453399994185,
+      0.17432776143352177,
+      0.0190089232132907
+    ],
+    [
+      -0.008922030427301273,
+      -0.003760856752436119,
+      -0.0009058296386552888,
+      0.026248270940439418,
+      0.0190089232132907,
+      0.10839774117339619
+    ]
+  ],
+  "build": {
+    "compiler": "cc (GCC) 16.2.1 20260810",
+    "command": [
+      "cc",
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "-ffp-contract=off",
+      "/home/marvin/Documents/repositories/cleanrl/analysis/weight_programming_sol61/programmed_touchdown_alignment_v1.c",
+      "-o",
+      "/home/marvin/Documents/repositories/cleanrl/.cache/weight_programming_sol61/programmed_touchdown_alignment_v1/74164c8b119c28d7de918660930500a3438e395d10fbad2893f9f3c8863ff94f/kernel.so",
+      "-lm"
+    ],
+    "cached": false,
+    "cache_key": "74164c8b119c28d7de918660930500a3438e395d10fbad2893f9f3c8863ff94f",
+    "compile_ms": 382.754225996905,
+    "offline_tooling_ms": 387.468491011532,
+    "C_source_sha256": "797955fe8069e1ef07f9e43f58a0fd234a5c6f501f4be34b57dbea825edcad8d",
+    "library_sha256": "a72bd700c9311246baaaf8c595cf8e2d2a4b92dc7810f6bf24504d41913c0dc0"
+  },
+  "preparation": {
+    "numpy_ctypes_import_ms": 152.3638449871214,
+    "physics_import_ms": 254.0536810120102,
+    "environment_and_weight_preparation_ms": 60.496566991787404,
+    "total_ms": 742.5200479920022
+  },
+  "parity": {
+    "states": 128,
+    "source": "saved programmed_spoke_feedback_v1 actual native trajectory",
+    "max_action_abs": 1.087784767150879e-06,
+    "rms": 5.523879309521362e-08,
+    "ms": 15.317241006414406
+  },
+  "diagnostic_columns": [
+    "rear_gap",
+    "rear_vx",
+    "rear_vz",
+    "rear_beta",
+    "rear_loaded",
+    "rear_incoming",
+    "rear_weight",
+    "rear_rank",
+    "rear_Fx",
+    "rear_Fz",
+    "front_gap",
+    "front_vx",
+    "front_vz",
+    "front_beta",
+    "front_loaded",
+    "front_incoming",
+    "front_weight",
+    "front_rank",
+    "front_Fx",
+    "front_Fz",
+    "Hy",
+    "COMz",
+    "COMvx",
+    "COMvz",
+    "requested_align_power",
+    "postclip_marginal_power",
+    "tau0",
+    "tau1",
+    "tau2",
+    "tau3",
+    "tau4",
+    "tau5",
+    "I_COM",
+    "max_requested_torque"
+  ],
+  "initial_native_energy": [
+    274.4519513418393,
+    4625.6799916920645
+  ],
+  "status": "720_uninterrupted_fixed_policy_decisions_completed",
+  "final": {
+    "decisions": 720,
+    "initial_pace": 18.45864424683269,
+    "late_pace": -0.21841686964035034,
+    "total_turns": 9.802664991030035,
+    "root_vx": -7.037657650046598e-10,
+    "COMvelocity": [
+      1.1419404937780515e-09,
+      0.0,
+      4.4468806719432206e-11
+    ],
+    "root_omega": -1.90576012682822e-08,
+    "Hy": -6.033928459608488e-08,
+    "shape_rms": 0.14466681559551575,
+    "native_energy": [
+      139.1742267954549,
+      1.3332564224876008e-15
+    ],
+    "energy_change": -4760.9577162384485,
+    "motor_work": 3078.348121360622,
+    "implicit_euler_damping_work": -5663.801647888381,
+    "actual_alignment_marginal_work": 1358.4693017379034,
+    "saturation_fraction": 0.31527777777777777
+  },
+  "activation": {
+    "rear_mean_weight": 0.2640640437602997,
+    "front_mean_weight": 0.2601977586746216,
+    "requested_align_power_mean": -2.512101888656616,
+    "postclip_marginal_power_mean": -3.364497661590576
+  },
+  "first_native_contact": {
+    "decision": 5,
+    "native_substep": 3,
+    "time": 0.28,
+    "contacts": [
+      {
+        "geoms": [
+          0,
+          8
+        ],
+        "names": [
+          "floor",
+          "ffoot"
+        ],
+        "distance": -0.020427690666610196,
+        "force": [
+          4072.5131632346743,
+          754.3334462531153,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "before_state": [
+      6.277311502986409,
+      0.27999419560071653,
+      7.3565145161131,
+      0.8139211180541345,
+      0.0039272115745123334,
+      -0.14046357570270473,
+      -0.6626883381314012,
+      -0.2370989789449373,
+      0.24592552137793602,
+      23.72265007399303,
+      -3.4746715226561182,
+      22.155191540529028,
+      -1.409025381893948,
+      -0.13109067583169198,
+      3.873694738419025,
+      1.0756932718148016,
+      -8.975121219977842,
+      1.3549218284879063
+    ],
+    "after_state": [
+      6.511732403922154,
+      0.26598277047454943,
+      7.568375695515021,
+      0.7537503914600314,
+      0.03157144021645515,
+      -0.10558391895445782,
+      -0.4456644599868784,
+      -0.4894475948067375,
+      0.27988230894499805,
+      23.442090093574503,
+      -1.4011425126167123,
+      21.186117940192204,
+      -6.01707265941031,
+      2.764422864194282,
+      3.4879656748246917,
+      21.702387814452276,
+      -25.234861586180017,
+      3.3956787567062
+    ],
+    "joint_velocity_kick": [
+      -4.608047277516362,
+      2.895513540025974,
+      -0.38572906359433334,
+      20.626694542637473,
+      -16.259740366202173,
+      2.040756928218294
+    ],
+    "root_constraint_force": [
+      -754.3334462531154,
+      4072.5131632346743,
+      190.81745383194578
+    ]
+  },
+  "first_contact_twenty_native_steps": [
+    {
+      "decision": 5,
+      "substep": 3,
+      "contacts": [
+        {
+          "geoms": [
+            0,
+            8
+          ],
+          "names": [
+            "floor",
+            "ffoot"
+          ],
+          "distance": -0.020427690666610196,
+          "force": [
+            4072.5131632346743,
+            754.3334462531153,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "joint_velocity": [
+        -6.01707265941031,
+        2.764422864194282,
+        3.4879656748246917,
+        21.702387814452276,
+        -25.234861586180017,
+        3.3956787567062
+      ]
+    },
+    {
+      "decision": 5,
+      "substep": 4,
+      "contacts": [],
+      "joint_velocity": [
+        -7.957703915357852,
+        3.2667292785977895,
+        2.4883358135832263,
+        19.126439675166445,
+        -16.06047889040041,
+        3.3948940503810907
+      ]
+    },
+    {
+      "decision": 6,
+      "substep": 0,
+      "contacts": [],
+      "joint_velocity": [
+        -8.275763158823546,
+        3.058645033321873,
+        2.426539290105596,
+        15.217603399529542,
+        -6.645675657135444,
+        3.1152519471973585
+      ]
+    },
+    {
+      "decision": 6,
+      "substep": 1,
+      "contacts": [],
+      "joint_velocity": [
+        -6.8737212149409626,
+        2.290337262501035,
+        2.1336219697978596,
+        10.010128094850218,
+        1.2478735220017452,
+        2.716590007272465
+      ]
+    },
+    {
+      "decision": 6,
+      "substep": 2,
+      "contacts": [],
+      "joint_velocity": [
+        -4.102887042821381,
+        1.1704346547152553,
+        1.8110742511506084,
+        4.037363163118973,
+        6.884150422066133,
+        2.1718987436522177
+      ]
+    },
+    {
+      "decision": 6,
+      "substep": 3,
+      "contacts": [],
+      "joint_velocity": [
+        -0.5500026788836889,
+        -0.141110471753219,
+        1.6202053932157254,
+        -1.784659027646236,
+        9.927217506920156,
+        1.509731999918853
+      ]
+    },
+    {
+      "decision": 6,
+      "substep": 4,
+      "contacts": [],
+      "joint_velocity": [
+        3.141180764068584,
+        -1.535056136152072,
+        1.6477632627859669,
+        -6.600351950375971,
+        10.5231258312786,
+        0.7956780701775084
+      ]
+    },
+    {
+      "decision": 7,
+      "substep": 0,
+      "contacts": [],
+      "joint_velocity": [
+        6.61024491561434,
+        -2.7334857124762313,
+        0.86707177785053,
+        -10.791834252131753,
+        13.408542955941456,
+        -0.5454235845071467
+      ]
+    },
+    {
+      "decision": 7,
+      "substep": 1,
+      "contacts": [],
+      "joint_velocity": [
+        8.918129711040969,
+        -3.6539304050710557,
+        0.5089096218927837,
+        -13.519378646506823,
+        14.058050919751896,
+        -1.6787123736523533
+      ]
+    },
+    {
+      "decision": 7,
+      "substep": 2,
+      "contacts": [],
+      "joint_velocity": [
+        9.745860125523405,
+        -4.091848831660941,
+        0.41853572066749056,
+        -14.723690763327411,
+        12.892749841174624,
+        -2.5845383541718565
+      ]
+    },
+    {
+      "decision": 7,
+      "substep": 3,
+      "contacts": [],
+      "joint_velocity": [
+        9.032317521195482,
+        -3.85312440156813,
+        0.4081638889355597,
+        -14.575998373774034,
+        10.40549667858172,
+        -3.272023725884897
+      ]
+    },
+    {
+      "decision": 7,
+      "substep": 4,
+      "contacts": [],
+      "joint_velocity": [
+        6.994813924604819,
+        -2.8641276138302874,
+        0.31929288611580137,
+        -13.318112994084593,
+        7.133909843062256,
+        -3.756707363454085
+      ]
+    },
+    {
+      "decision": 8,
+      "substep": 0,
+      "contacts": [],
+      "joint_velocity": [
+        3.8894461113982315,
+        -1.306573114779739,
+        3.500164369596469,
+        -11.57901124459081,
+        5.333604658327153,
+        -4.0060109270399025
+      ]
+    },
+    {
+      "decision": 8,
+      "substep": 1,
+      "contacts": [],
+      "joint_velocity": [
+        0.5279998846519911,
+        0.5234542640978743,
+        5.4129200434695015,
+        -9.06766283661908,
+        3.321831924254681,
+        -4.0466220126403245
+      ]
+    },
+    {
+      "decision": 8,
+      "substep": 2,
+      "contacts": [],
+      "joint_velocity": [
+        -2.539824629094735,
+        2.296902871652271,
+        6.099475992285981,
+        -6.026492785722015,
+        1.4602544155863457,
+        -3.8742900839952297
+      ]
+    },
+    {
+      "decision": 8,
+      "substep": 3,
+      "contacts": [
+        {
+          "geoms": [
+            0,
+            5
+          ],
+          "names": [
+            "floor",
+            "bfoot"
+          ],
+          "distance": -0.0032188180648276,
+          "force": [
+            1870.0798759244824,
+            319.77689289965656,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "joint_velocity": [
+        -12.996980045843372,
+        8.185558574256877,
+        -8.5511110837728,
+        -1.4645339714502255,
+        -0.46112127348344,
+        -3.6061357864608534
+      ]
+    },
+    {
+      "decision": 8,
+      "substep": 4,
+      "contacts": [],
+      "joint_velocity": [
+        -12.678827461201017,
+        8.206677854952991,
+        -5.729561592254468,
+        1.7085713909529234,
+        -0.8708050837160315,
+        -2.980991971725117
+      ]
+    },
+    {
+      "decision": 9,
+      "substep": 0,
+      "contacts": [],
+      "joint_velocity": [
+        -11.441453897375299,
+        7.403551160390765,
+        -6.665722247157569,
+        3.227775461460829,
+        -3.0702728013914937,
+        -2.465368566196682
+      ]
+    },
+    {
+      "decision": 9,
+      "substep": 1,
+      "contacts": [],
+      "joint_velocity": [
+        -9.323661471425917,
+        6.033791945345212,
+        -6.835231514162723,
+        4.209383361471121,
+        -4.2071581978526424,
+        -1.8181578756135317
+      ]
+    },
+    {
+      "decision": 9,
+      "substep": 2,
+      "contacts": [],
+      "joint_velocity": [
+        -6.686259214177591,
+        4.3308832660264756,
+        -6.314668819017517,
+        4.583725061888194,
+        -4.371114289255519,
+        -1.0840474458310865
+      ]
+    }
+  ],
+  "periodic_energy_work": [
+    {
+      "decision": 12,
+      "energy": [
+        307.02812388127035,
+        4276.422183777002
+      ],
+      "cumulative_work": 90.8335650994496,
+      "cumulative_damping_work": -349.575573774091,
+      "cumulative_align_work": 86.33644394086222
+    },
+    {
+      "decision": 24,
+      "energy": [
+        400.91795108345264,
+        2672.348559966336
+      ],
+      "cumulative_work": 294.90007022273915,
+      "cumulative_damping_work": -1154.666487072225,
+      "cumulative_align_work": 176.79304021279916
+    },
+    {
+      "decision": 36,
+      "energy": [
+        356.84010300150345,
+        2695.8610415318785
+      ],
+      "cumulative_work": 391.1120907665238,
+      "cumulative_damping_work": -1295.485013010963,
+      "cumulative_align_work": 176.7930405753722
+    },
+    {
+      "decision": 48,
+      "energy": [
+        264.320981766641,
+        1804.9443466779203
+      ],
+      "cumulative_work": 1085.4682945076252,
+      "cumulative_damping_work": -2531.016849280236,
+      "cumulative_align_work": 595.7031414966895
+    },
+    {
+      "decision": 60,
+      "energy": [
+        268.73202782924267,
+        1592.2715641636767
+      ],
+      "cumulative_work": 1772.6376377537686,
+      "cumulative_damping_work": -3483.407446601962,
+      "cumulative_align_work": 960.9464271971998
+    },
+    {
+      "decision": 72,
+      "energy": [
+        224.57379176221878,
+        1036.1163906093873
+      ],
+      "cumulative_work": 2081.15812581784,
+      "cumulative_damping_work": -4194.062843291814,
+      "cumulative_align_work": 1021.5601111010324
+    },
+    {
+      "decision": 84,
+      "energy": [
+        285.5424961703875,
+        583.5112264742206
+      ],
+      "cumulative_work": 2502.404133098695,
+      "cumulative_damping_work": -4850.491510975567,
+      "cumulative_align_work": 1144.127261440992
+    },
+    {
+      "decision": 96,
+      "energy": [
+        196.79617414415995,
+        383.0621869730345
+      ],
+      "cumulative_work": 2530.246296503711,
+      "cumulative_damping_work": -5007.035456698758,
+      "cumulative_align_work": 1173.4338001788958
+    },
+    {
+      "decision": 108,
+      "energy": [
+        203.59275736278553,
+        168.5016452756518
+      ],
+      "cumulative_work": 2851.4210542967135,
+      "cumulative_damping_work": -5340.418959664432,
+      "cumulative_align_work": 1261.2669188293976
+    },
+    {
+      "decision": 120,
+      "energy": [
+        126.55461278932808,
+        32.166077919557125
+      ],
+      "cumulative_work": 3035.1747802436494,
+      "cumulative_damping_work": -5634.88563033966,
+      "cumulative_align_work": 1351.2961030916085
+    },
+    {
+      "decision": 132,
+      "energy": [
+        136.08924499860956,
+        0.8155132658457176
+      ],
+      "cumulative_work": 3073.2892710348506,
+      "cumulative_damping_work": -5661.56933621171,
+      "cumulative_align_work": 1358.4743757790377
+    },
+    {
+      "decision": 144,
+      "energy": [
+        138.27614130109546,
+        0.04995804286590663
+      ],
+      "cumulative_work": 3077.2653983623904,
+      "cumulative_damping_work": -5663.592029509529,
+      "cumulative_align_work": 1358.4727978298015
+    },
+    {
+      "decision": 156,
+      "energy": [
+        139.10323087529167,
+        0.0059411500386357405
+      ],
+      "cumulative_work": 3078.2517427521807,
+      "cumulative_damping_work": -5663.7720988376705,
+      "cumulative_align_work": 1358.4695090046523
+    },
+    {
+      "decision": 168,
+      "energy": [
+        139.20843194732055,
+        0.0006297116583873814
+      ],
+      "cumulative_work": 3078.3789840674613,
+      "cumulative_damping_work": -5663.797328946247,
+      "cumulative_align_work": 1358.4693402378864
+    },
+    {
+      "decision": 180,
+      "energy": [
+        139.20302629844102,
+        9.27728606669695e-05
+      ],
+      "cumulative_work": 3078.3764458944265,
+      "cumulative_damping_work": -5663.80094960816,
+      "cumulative_align_work": 1358.4693086073012
+    },
+    {
+      "decision": 192,
+      "energy": [
+        139.18912405713712,
+        1.3859386842180289e-05
+      ],
+      "cumulative_work": 3078.3629503291054,
+      "cumulative_damping_work": -5663.801533128619,
+      "cumulative_align_work": 1358.4693025813299
+    },
+    {
+      "decision": 204,
+      "energy": [
+        139.18082941002822,
+        1.9589607337349213e-06
+      ],
+      "cumulative_work": 3078.3547142687626,
+      "cumulative_damping_work": -5663.801629158572,
+      "cumulative_align_work": 1358.469301853236
+    },
+    {
+      "decision": 216,
+      "energy": [
+        139.1769283851595,
+        2.682887246779368e-07
+      ],
+      "cumulative_work": 3078.3508217135773,
+      "cumulative_damping_work": -5663.801644827475,
+      "cumulative_align_work": 1358.4693017567813
+    },
+    {
+      "decision": 228,
+      "energy": [
+        139.17531990940856,
+        3.596040973828597e-08
+      ],
+      "cumulative_work": 3078.3492144086026,
+      "cumulative_damping_work": -5663.801647387582,
+      "cumulative_align_work": 1358.469301741132
+    },
+    {
+      "decision": 240,
+      "energy": [
+        139.17467069314068,
+        4.665816101824303e-09
+      ],
+      "cumulative_work": 3078.348565294911,
+      "cumulative_damping_work": -5663.8016478065665,
+      "cumulative_align_work": 1358.469301738441
+    },
+    {
+      "decision": 252,
+      "energy": [
+        139.17440799523797,
+        5.81350663847475e-10
+      ],
+      "cumulative_work": 3078.34830258782,
+      "cumulative_damping_work": -5663.801647875033,
+      "cumulative_align_work": 1358.4693017379966
+    },
+    {
+      "decision": 264,
+      "energy": [
+        139.17430089432935,
+        6.889642736658422e-11
+      ],
+      "cumulative_work": 3078.3481954731396,
+      "cumulative_damping_work": -5663.801647886201,
+      "cumulative_align_work": 1358.4693017379177
+    },
+    {
+      "decision": 276,
+      "energy": [
+        139.17425687362604,
+        7.440405661744073e-12
+      ],
+      "cumulative_work": 3078.3481514445843,
+      "cumulative_damping_work": -5663.801647888027,
+      "cumulative_align_work": 1358.4693017379052
+    },
+    {
+      "decision": 288,
+      "energy": [
+        139.1742390581942,
+        7.271697122587855e-13
+      ],
+      "cumulative_work": 3078.348133625434,
+      "cumulative_damping_work": -5663.8016478883255,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 300,
+      "energy": [
+        139.1742309318675,
+        5.80629740683428e-14
+      ],
+      "cumulative_work": 3078.3481254970475,
+      "cumulative_damping_work": -5663.801647888375,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 312,
+      "energy": [
+        139.17422800731174,
+        1.3899871353623037e-14
+      ],
+      "cumulative_work": 3078.3481225721603,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 324,
+      "energy": [
+        139.17422714466184,
+        7.81632849417427e-15
+      ],
+      "cumulative_work": 3078.348121709411,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 336,
+      "energy": [
+        139.17422682700487,
+        1.6780942256924787e-15
+      ],
+      "cumulative_work": 3078.348121392541,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 348,
+      "energy": [
+        139.1742268050995,
+        1.4631185144538013e-15
+      ],
+      "cumulative_work": 3078.348121370304,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 360,
+      "energy": [
+        139.17422679743953,
+        1.3362793192906768e-15
+      ],
+      "cumulative_work": 3078.3481213626014,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 372,
+      "energy": [
+        139.1742267956293,
+        1.3335647541844396e-15
+      ],
+      "cumulative_work": 3078.348121360794,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 384,
+      "energy": [
+        139.1742267954695,
+        1.3332683093553186e-15
+      ],
+      "cumulative_work": 3078.3481213606347,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 396,
+      "energy": [
+        139.1742267954555,
+        1.3332613823299502e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 408,
+      "energy": [
+        139.17422679545496,
+        1.333256818409281e-15
+      ],
+      "cumulative_work": 3078.3481213606206,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 420,
+      "energy": [
+        139.1742267954549,
+        1.3332563191133513e-15
+      ],
+      "cumulative_work": 3078.3481213606206,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 432,
+      "energy": [
+        139.17422679545496,
+        1.3332563017434542e-15
+      ],
+      "cumulative_work": 3078.34812136062,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 444,
+      "energy": [
+        139.17422679545496,
+        1.333256319193574e-15
+      ],
+      "cumulative_work": 3078.3481213606206,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 456,
+      "energy": [
+        139.17422679545496,
+        1.333256339749131e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 468,
+      "energy": [
+        139.17422679545493,
+        1.3332563119485197e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 480,
+      "energy": [
+        139.1742267954549,
+        1.3332563525027063e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 492,
+      "energy": [
+        139.17422679545456,
+        1.3332649619471953e-15
+      ],
+      "cumulative_work": 3078.34812136062,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 504,
+      "energy": [
+        139.17422679545464,
+        1.3332624830788395e-15
+      ],
+      "cumulative_work": 3078.3481213606206,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 516,
+      "energy": [
+        139.17422679545464,
+        1.333262458234483e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 528,
+      "energy": [
+        139.17422679545464,
+        1.3332625112348058e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 540,
+      "energy": [
+        139.17422679545464,
+        1.3332625017647986e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 552,
+      "energy": [
+        139.17422679545464,
+        1.3332624926329134e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 564,
+      "energy": [
+        139.17422679545464,
+        1.3332624650147973e-15
+      ],
+      "cumulative_work": 3078.3481213606215,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 576,
+      "energy": [
+        139.17422679545464,
+        1.3332624707747833e-15
+      ],
+      "cumulative_work": 3078.348121360622,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 588,
+      "energy": [
+        139.17422679545487,
+        1.3332566395034558e-15
+      ],
+      "cumulative_work": 3078.348121360622,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 600,
+      "energy": [
+        139.17422679545493,
+        1.3332562963097268e-15
+      ],
+      "cumulative_work": 3078.348121360622,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 612,
+      "energy": [
+        139.17422679545493,
+        1.3332563902450803e-15
+      ],
+      "cumulative_work": 3078.348121360622,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 624,
+      "energy": [
+        139.17422679545493,
+        1.3332562889114636e-15
+      ],
+      "cumulative_work": 3078.3481213606215,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 636,
+      "energy": [
+        139.1742267954546,
+        1.3332649632953374e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 648,
+      "energy": [
+        139.17422679545464,
+        1.3332625084517662e-15
+      ],
+      "cumulative_work": 3078.3481213606215,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 660,
+      "energy": [
+        139.17422679545462,
+        1.3332624605692961e-15
+      ],
+      "cumulative_work": 3078.3481213606215,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 672,
+      "energy": [
+        139.17422679545462,
+        1.3332625362610271e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 684,
+      "energy": [
+        139.1742267954549,
+        1.333256595020624e-15
+      ],
+      "cumulative_work": 3078.3481213606206,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 696,
+      "energy": [
+        139.17422679545493,
+        1.333256304685062e-15
+      ],
+      "cumulative_work": 3078.348121360621,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 708,
+      "energy": [
+        139.17422679545493,
+        1.3332564213914952e-15
+      ],
+      "cumulative_work": 3078.3481213606215,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    },
+    {
+      "decision": 720,
+      "energy": [
+        139.1742267954549,
+        1.3332564224876008e-15
+      ],
+      "cumulative_work": 3078.348121360622,
+      "cumulative_damping_work": -5663.801647888381,
+      "cumulative_align_work": 1358.4693017379034
+    }
+  ],
+  "inference": {
+    "median_us": 2.895,
+    "p95_us": 4.481499999999999,
+    "total_ms": 2.0727889999999944
+  },
+  "warm_native_ms": 68.3772710035555,
+  "artifact_sha256": "548e2787325798c82bd95260fe50004983525f32247e2d3699a5ff4ee618a9b0",
+  "warm_through_artifact_ms": 83.08687500539236
+}

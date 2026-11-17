@@ -1,0 +1,1265 @@
+{
+  "protocol": "Forward contact audit at candidate phase states; not uninterrupted trajectories or reset returns",
+  "code_sha256": "269d223a32677c27ce81ef5cd72a3ac97abda3821f4110891e37592eb7f4338b",
+  "inputs_sha256": {
+    "native_isochronous_seed_v1": "ac9635e86d77994778c4de3d87542e68ed63f5f1451640c81c20a7ef80256352",
+    "native_isochronous_closure_v2": "f60d27bb3ce583d9c9bbfbf3b291b115f8e2323320d038c077161f7a81847c85"
+  },
+  "arms": {
+    "source": {
+      "mean_horizontal_ground_force": -0.29323329375733825,
+      "horizontal_impulse": -0.17593997625440294,
+      "normal_impulse": 81.4926764664428,
+      "normal_weighted_slip_vx": -1.7948927956051777,
+      "normal_impulse_fraction_sliding_forward_gt_1ms": 0.4296597663784579,
+      "rows": [
+        {
+          "phase": 0,
+          "ground_root_x_force": 0.36980165284157507,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -8.948670332593195e-05,
+              "normal_force": 10.322857947376798,
+              "world_force": [
+                0.36980165284157496,
+                0.0,
+                10.322857947376798
+              ],
+              "material_velocity": [
+                -4.380636417812056,
+                0.0,
+                -7.98275710374399
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "ground_root_x_force": 363.0679838414545,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.056093687785232785,
+              "normal_force": 2408.6364805895237,
+              "world_force": [
+                363.06798384145446,
+                0.0,
+                2408.6364805895237
+              ],
+              "material_velocity": [
+                -5.361829676678045,
+                0.0,
+                -1.8356786016999187
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 3,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 4,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 5,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 6,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 7,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 8,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 9,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 10,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 11,
+          "ground_root_x_force": -405.6824699279518,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.03125086831255046,
+              "normal_force": 1769.3523642788346,
+              "world_force": [
+                -405.6824699279518,
+                0.0,
+                1769.3523642788346
+              ],
+              "material_velocity": [
+                3.206310117707293,
+                0.0,
+                -2.184072059742575
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 12,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 13,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 14,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 15,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 16,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 17,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 18,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 19,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 20,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 21,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 22,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 23,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 24,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 25,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 26,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 27,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 28,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 29,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 30,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 31,
+          "ground_root_x_force": 435.26018439018804,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.04572761214813535,
+              "normal_force": 2228.8958748946725,
+              "world_force": [
+                435.26018439018804,
+                0.0,
+                2228.8958748946725
+              ],
+              "material_velocity": [
+                -5.976687966498149,
+                0.0,
+                -1.9099827483347995
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 32,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 33,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 34,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 35,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 36,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 37,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 38,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 39,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 40,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 41,
+          "ground_root_x_force": -410.6094975819727,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.005511409964657918,
+              "normal_force": 1732.0600689338723,
+              "world_force": [
+                -410.6094975819727,
+                0.0,
+                1732.0600689338723
+              ],
+              "material_velocity": [
+                3.4532175499892723,
+                0.0,
+                -2.9624674338138197
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 42,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 43,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 44,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 45,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 46,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 47,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 48,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 49,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 50,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 51,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 52,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 53,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 54,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 55,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 56,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 57,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 58,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 59,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        }
+      ]
+    },
+    "native_isochronous_seed_v1": {
+      "mean_horizontal_ground_force": -46.31574806579638,
+      "horizontal_impulse": -27.789448839477828,
+      "normal_impulse": 100.30903850366118,
+      "normal_weighted_slip_vx": 5.86995882068956,
+      "normal_impulse_fraction_sliding_forward_gt_1ms": 1.0,
+      "rows": [
+        {
+          "phase": 0,
+          "ground_root_x_force": -0.31672824659774546,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -8.948670332593195e-05,
+              "normal_force": 10.325302850607965,
+              "world_force": [
+                -0.31672824659774546,
+                0.0,
+                10.325302850607965
+              ],
+              "material_velocity": [
+                3.0561399784580914,
+                0.0,
+                -7.982765845297885
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "ground_root_x_force": -519.2998255838897,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.056093687785232785,
+              "normal_force": 2797.2890844732265,
+              "world_force": [
+                -519.2998255838897,
+                0.0,
+                2797.2890844732265
+              ],
+              "material_velocity": [
+                2.074983176474379,
+                0.0,
+                -1.8356786016999187
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 3,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 4,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 5,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 6,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 7,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 8,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 9,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 10,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 11,
+          "ground_root_x_force": -942.5777998631253,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.03125086831255046,
+              "normal_force": 2356.444499657813,
+              "world_force": [
+                -942.5777998631253,
+                0.0,
+                2356.444499657813
+              ],
+              "material_velocity": [
+                10.643122970859347,
+                0.0,
+                -2.184072059742575
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 12,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 13,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 14,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 15,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 16,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 17,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 18,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 19,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 20,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 21,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 22,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 23,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 24,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 25,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 26,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 27,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 28,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 29,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 30,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 31,
+          "ground_root_x_force": -431.94933667945287,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.04572761214813535,
+              "normal_force": 2654.8419794476767,
+              "world_force": [
+                -431.9493366794529,
+                0.0,
+                2654.8419794476767
+              ],
+              "material_velocity": [
+                1.4601248866533971,
+                0.0,
+                -1.909982748334799
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 32,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 33,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 34,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 35,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 36,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 37,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 38,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 39,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 40,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 41,
+          "ground_root_x_force": -884.8011935747174,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.005511409964657918,
+              "normal_force": 2212.0029839367935,
+              "world_force": [
+                -884.8011935747174,
+                0.0,
+                2212.0029839367935
+              ],
+              "material_velocity": [
+                10.89003040314074,
+                0.0,
+                -2.962467433813819
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 42,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 43,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 44,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 45,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 46,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 47,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 48,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 49,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 50,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 51,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 52,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 53,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 54,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 55,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 56,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 57,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 58,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 59,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        }
+      ]
+    },
+    "native_isochronous_closure_v2": {
+      "mean_horizontal_ground_force": -41.401677214456306,
+      "horizontal_impulse": -24.841006328673785,
+      "normal_impulse": 75.55459246256329,
+      "normal_weighted_slip_vx": 6.1492084316426,
+      "normal_impulse_fraction_sliding_forward_gt_1ms": 1.0,
+      "rows": [
+        {
+          "phase": 0,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 1,
+          "ground_root_x_force": -897.6016857491339,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.04064940383131761,
+              "normal_force": 2696.3792744118896,
+              "world_force": [
+                -897.6016857491339,
+                0.0,
+                2696.3792744118896
+              ],
+              "material_velocity": [
+                4.208961848547221,
+                0.0,
+                -1.788578842160805
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 3,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 4,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 5,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 6,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 7,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 8,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 9,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 10,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 11,
+          "ground_root_x_force": -440.9212176187461,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.004038556863329268,
+              "normal_force": 1102.3030440468654,
+              "world_force": [
+                -440.9212176187461,
+                0.0,
+                1102.3030440468654
+              ],
+              "material_velocity": [
+                10.677386026843964,
+                0.0,
+                -1.2423750215862905
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 12,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 13,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 14,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 15,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 16,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 17,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 18,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 19,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 20,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 21,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 22,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 23,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 24,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 25,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 26,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 27,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 28,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 29,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 30,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 31,
+          "ground_root_x_force": -753.2405751567443,
+          "contacts": [
+            {
+              "geom": "ffoot",
+              "gap": -0.022978228515980456,
+              "normal_force": 2271.6961065387354,
+              "world_force": [
+                -753.2405751567443,
+                0.0,
+                2271.6961065387354
+              ],
+              "material_velocity": [
+                3.4827653944675245,
+                0.0,
+                -1.7085653168289503
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 32,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 33,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 34,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 35,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 36,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 37,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 38,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 39,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 40,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 41,
+          "ground_root_x_force": -392.3371543427538,
+          "contacts": [
+            {
+              "geom": "bfoot",
+              "gap": -0.0028368042382211217,
+              "normal_force": 1485.0808212588381,
+              "world_force": [
+                -392.3371543427538,
+                0.0,
+                1485.0808212588381
+              ],
+              "material_velocity": [
+                10.389762145918807,
+                0.0,
+                -3.5414799865947595
+              ],
+              "solimp": [
+                0.0,
+                0.8,
+                0.01,
+                0.5,
+                2.0
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 42,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 43,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 44,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 45,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 46,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 47,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 48,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 49,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 50,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 51,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 52,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 53,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 54,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 55,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 56,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 57,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 58,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        },
+        {
+          "phase": 59,
+          "ground_root_x_force": 0.0,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  "native_ms": 9.531561998301186,
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

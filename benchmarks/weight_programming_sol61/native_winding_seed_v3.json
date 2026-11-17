@@ -1,0 +1,229 @@
+{
+  "protocol": "One algebraically closed winding1 kinematic seed with independent forward advance; bounded public native audits, no optimization or gait/reset score",
+  "code_sha256": "9a6aaa22905c7c97087163a17b7e8bfa7a6685a9d39a5005ebc0520cd70964bb",
+  "witness_sha256": "f3396a39a08f522cfc59dba76d5c0313b47365bedd0f239b857ceede4cd7652f",
+  "cam_sha256": "29faa91e4aec44445a966b7ac3c4941d69a0e44aa49f5dc148b35f47cffb65f8",
+  "budget_ms": 250.0,
+  "pitch_winding": 1,
+  "status": "closed_winding_seed_audited_not_a_feasible_gait",
+  "source_segment": {
+    "start_post_action_index": 16,
+    "end_post_action_index": 34,
+    "endpoint_fraction": 0.3637661892925639,
+    "observed_period": 0.8681883094646281,
+    "observed_advance": 2.4398652162450407,
+    "observed_mean_vx": 2.8102949436736755,
+    "joint_value_seam": [
+      -0.5956402328387502,
+      -0.08328794364844672,
+      0.10105267821609129,
+      -0.9707444732046286,
+      -0.7839046910525189,
+      -0.18409791034521653
+    ],
+    "root_height_seam": 0.07577335991034999
+  },
+  "design": {
+    "decisions": 6,
+    "native_steps": 30,
+    "dt": 0.01,
+    "period": 0.3,
+    "mean_vx": 22.31043855945458,
+    "stride": 6.6931315678363745,
+    "mean_pitch_speed": 20.943951023931955,
+    "period_reason": "One0.3s somersault rather than8.68x compression of the source wheel advance;6 held decisions admit resolved6-harmonic shape and reduce omega/inertial demand relative to0.1s. Advance is independently22.31*T, not a fixed rolling radius.",
+    "interpretation": "Aerial somersault/contact push; rigid no-slip rolling V=R*omega is not imposed.",
+    "seam_repair": "Unique minimum-integrated-squared-curvature cubic boundary correction, then fixed resolved6-harmonic periodic Fourier projection; all subsequent q remain free to a winding-aware closure solver.",
+    "full_turn_rotational_energy_mean": 786.374561366608,
+    "harmonics": 6
+  },
+  "geometry": {
+    "body_contacts_allowed": true,
+    "upright_bounds": false,
+    "native_and_dense_samples": 286,
+    "geom_names": [
+      "torso",
+      "head",
+      "bthigh",
+      "bshin",
+      "bfoot",
+      "fthigh",
+      "fshin",
+      "ffoot"
+    ],
+    "source_min_gaps": [
+      0.09961666598085954,
+      0.0024813958527197116,
+      0.11627448942761535,
+      -0.013336373354069633,
+      -0.015431165600936117,
+      0.12912992849427196,
+      0.013581118898083153,
+      -0.03414601164417931
+    ],
+    "before_lift_min_gaps": [
+      0.22383173805101958,
+      0.12113397546782538,
+      0.21745246493284087,
+      0.2219495216706978,
+      0.040256397314821044,
+      0.21096670587346789,
+      -0.0002980715928757177,
+      -0.15867970605788312
+    ],
+    "global_root_height_lift": 0.12453369441370381,
+    "after_lift_min_gaps": [
+      0.34836543246472335,
+      0.24566766988152927,
+      0.34198615934654464,
+      0.3464832160844016,
+      0.16479009172852482,
+      0.33550040028717165,
+      0.12423562282082816,
+      -0.034146011644179255
+    ],
+    "minimum_clearance_vs_source": 5.551115123125783e-17,
+    "note": "This preserves each geom sampled worst source penetration, not continuous geometric feasibility or a contact-force schedule."
+  },
+  "motor_work": {
+    "continuous_viscous_work": 7300.914416732395,
+    "exact_held_motor_work_upper_bound": 2483.0053911018235,
+    "damping_over_held_work_bound": 2.9403538320521503,
+    "interpretation": "Shape-specific continuous energy screen; native finite-step inverse and one-step audits remain authority because numerical integration can alter the energy balance."
+  },
+  "implied_vertical_force": {
+    "minimum": -10238.72850647678,
+    "negative_phases": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      19,
+      20,
+      21,
+      23,
+      24,
+      27,
+      28
+    ],
+    "values": [
+      9160.501946336568,
+      7499.610610720247,
+      5771.991607845237,
+      3256.2199731817677,
+      7488.39307788034,
+      -9415.31523654766,
+      -12.518578564006956,
+      2975.3646087240136,
+      -86.81408262876619,
+      -1652.5143331602721,
+      -2261.1991221959024,
+      -2545.3856445747347,
+      -2142.9581508795777,
+      -416.42745704974357,
+      4062.5346005077413,
+      -3328.5623538473674,
+      -10238.72850647678,
+      3307.9201567195873,
+      568.4175480273987,
+      -2252.1454012205973,
+      -3823.349795692301,
+      -1641.0822005750797,
+      2276.041745975754,
+      -4900.290917235675,
+      -3403.6048405902166,
+      890.7284854686117,
+      1229.5676633454123,
+      -3620.421342079651,
+      -2087.5123966030824,
+      6991.726706640399
+    ],
+    "note": "M*(JCOM*corrected_qacc+HCOM[qdot,qdot]\u2212gravity)_z must be nonnegative with only unilateral flat-ground external support. Negative phases are a concrete native-acceleration incompatibility of this seed."
+  },
+  "position_seam_error": 0.0,
+  "velocity_seam_error": 7.105427357601002e-15,
+  "joint_and_height_seam_error": 0.0,
+  "inverse": {
+    "root_force_rms": [
+      8427.430031512571,
+      24280.304716096372,
+      8324.8706945895
+    ],
+    "motor_residual_rms": [
+      3087.075547581343,
+      4216.141219209784,
+      1302.4189182601247,
+      11781.143165484487,
+      5578.555674903449,
+      3700.4097780523052
+    ],
+    "maximum_unbounded_required_held_action": 186.52348078448154,
+    "held_saturated_fraction": 0.9444444444444444,
+    "vertical_balance_error": 1.8189894035458565e-11,
+    "ground_loaded_geoms_by_phase": [
+      [],
+      [],
+      [],
+      [],
+      [
+        "ffoot"
+      ],
+      [
+        "ffoot"
+      ],
+      [
+        "ffoot"
+      ],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "one_step": {
+    "protocol": "Independent scratch one-native-step replay from each phase, not a full-cycle rollout",
+    "max_q_error": 1.0587390866400033,
+    "max_v_error": 105.87390866400034,
+    "maximum_q_error_by_coordinate": [
+      0.15363634563953532,
+      0.06732431343873126,
+      0.1742140029580579,
+      0.5823866090844667,
+      0.8989976287758519,
+      0.5500650118593189,
+      0.4853110919394421,
+      0.838349663341909,
+      1.0587390866400033
+    ]
+  },
+  "credible_forward_seed": false,
+  "native_ms": 26.21199299755972,
+  "artifact": "benchmarks/weight_programming_sol61/native_winding_seed_v3.npz",
+  "artifact_sha256": "292abdc872c186db3f16bf3a1d6765cc53236253aa818cb0af0a023d983b26ba",
+  "including_artifact_ms": 27.28428499540314
+}

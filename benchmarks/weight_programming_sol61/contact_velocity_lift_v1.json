@@ -1,0 +1,3308 @@
+{
+  "protocol": "energized actual-touchdown native microprobe; not ordinary-reset return",
+  "code_sha256": "668c031b1baad88bb74b645835640921d4648cbdff86732f1267c0ccae01389f",
+  "orbit_sha256": "78f527446e5f18d8c84266bc54ca23af802565c067a011763b05cd46ecbd2450",
+  "native_ms": 13.953626999864355,
+  "records": [
+    {
+      "substep": 0,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 14.754676489826265,
+      "compatible": false,
+      "contact_velocity_change": [
+        0.0,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 21.25583591535396,
+      "initial_energy": 0.0,
+      "initial_com_vx": 14.725443613385059,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 14.743770458915666,
+          "torso_vx": 14.868677197844042,
+          "pitch": 0.2899407597137414,
+          "energy": 0.0,
+          "motor_work": 45.36343103123988,
+          "damping_loss": 44.44316929973182,
+          "residual_energy_loss": 0.9202617315080559,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 15.067274316556011,
+          "torso_vx": 14.783033279524789,
+          "pitch": 0.2577335700393602,
+          "energy": 0.0,
+          "motor_work": 85.82077110256381,
+          "damping_loss": 83.77736713978344,
+          "residual_energy_loss": 2.043403962780374,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 15.063044675693504,
+          "torso_vx": 14.802215924527252,
+          "pitch": 0.2234338255497597,
+          "energy": 0.0,
+          "motor_work": 125.99905193618287,
+          "damping_loss": 117.84509489663915,
+          "residual_energy_loss": 8.153957039543712,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 15.088622383020809,
+          "torso_vx": 14.8509781302744,
+          "pitch": 0.18969069271345018,
+          "energy": 0.0,
+          "motor_work": 163.9928855271612,
+          "damping_loss": 149.36844626237516,
+          "residual_energy_loss": 14.624439264786048,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 15.240425660865466,
+          "torso_vx": 15.446318078831649,
+          "pitch": 0.16770429400353154,
+          "energy": 0.0,
+          "motor_work": 188.37170416354402,
+          "damping_loss": 173.68179934184394,
+          "residual_energy_loss": 14.689904821700082,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 15.183450524734212,
+          "torso_vx": 15.518781779953374,
+          "pitch": 0.14705627138215735,
+          "energy": 0.0,
+          "motor_work": 202.4008652917947,
+          "damping_loss": 190.31282499768906,
+          "residual_energy_loss": 12.088040294105639,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 15.03653350414558,
+          "torso_vx": 15.522170156713853,
+          "pitch": 0.1223384429278419,
+          "energy": 0.0,
+          "motor_work": 218.7855837123515,
+          "damping_loss": 205.5567866777588,
+          "residual_energy_loss": 13.228797034592702,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 14.975329083111916,
+          "torso_vx": 15.68884419828042,
+          "pitch": 0.09398300795164186,
+          "energy": 0.0,
+          "motor_work": 239.3190463299994,
+          "damping_loss": 221.59698428135619,
+          "residual_energy_loss": 17.72206204864321,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 14.940300123886551,
+          "torso_vx": 15.87616099357995,
+          "pitch": 0.06237655462093003,
+          "energy": 0.0,
+          "motor_work": 259.93125614274413,
+          "damping_loss": 235.92547713482102,
+          "residual_energy_loss": 24.00577900792311,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 14.979063442602023,
+          "torso_vx": 16.06851550722225,
+          "pitch": 0.023491500568576545,
+          "energy": 0.0,
+          "motor_work": 284.1080932606591,
+          "damping_loss": 251.47997719344767,
+          "residual_energy_loss": 32.62811606721141,
+          "ground_impulse_xz": [
+            3.6306798384145953,
+            24.086364805895066
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 0,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        5.245323510173735,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 21.25583591535396,
+      "initial_energy": 0.0,
+      "initial_com_vx": 19.97076712355879,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 19.98872500224384,
+          "torso_vx": 20.114051893861753,
+          "pitch": 0.28994214636745463,
+          "energy": 0.0,
+          "motor_work": 45.37020575397912,
+          "damping_loss": 44.4495692421711,
+          "residual_energy_loss": 0.92063651180802,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 19.969518292269495,
+          "torso_vx": 20.124482760042827,
+          "pitch": 0.2588611483240924,
+          "energy": 0.0,
+          "motor_work": 94.30357890196646,
+          "damping_loss": 91.26626878765822,
+          "residual_energy_loss": 3.037310114308241,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 19.99933960442833,
+          "torso_vx": 19.928890509160574,
+          "pitch": 0.23176453611168985,
+          "energy": 0.0,
+          "motor_work": 142.05553999845242,
+          "damping_loss": 139.30175644668134,
+          "residual_energy_loss": 2.753783551771079,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 20.03984391409404,
+          "torso_vx": 19.7164806617231,
+          "pitch": 0.21001176982815006,
+          "energy": 0.0,
+          "motor_work": 186.48990335972707,
+          "damping_loss": 182.66797025411395,
+          "residual_energy_loss": 3.8219331056131125,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 20.136703818041138,
+          "torso_vx": 20.035768958003445,
+          "pitch": 0.20230405020222983,
+          "energy": 0.0,
+          "motor_work": 215.68064451220724,
+          "damping_loss": 216.67493935943307,
+          "residual_energy_loss": -0.9942948472258308,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 19.838642528811683,
+          "torso_vx": 19.869114729127173,
+          "pitch": 0.19130105741368303,
+          "energy": 0.0,
+          "motor_work": 225.61197171955772,
+          "damping_loss": 243.25763198329076,
+          "residual_energy_loss": -17.64566026373305,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 19.611009142662898,
+          "torso_vx": 20.07971251506222,
+          "pitch": 0.18203134501134915,
+          "energy": 0.0,
+          "motor_work": 234.74826328292653,
+          "damping_loss": 258.2264179464383,
+          "residual_energy_loss": -23.47815466351176,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 19.617540163041976,
+          "torso_vx": 20.400327374571347,
+          "pitch": 0.16770388053928884,
+          "energy": 0.0,
+          "motor_work": 248.66150956351166,
+          "damping_loss": 264.92637487293723,
+          "residual_energy_loss": -16.264865309425574,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 19.64585563213863,
+          "torso_vx": 20.64365554177962,
+          "pitch": 0.1467288606632532,
+          "energy": 0.0,
+          "motor_work": 267.21940634409964,
+          "damping_loss": 276.62409283164305,
+          "residual_energy_loss": -9.404686487543415,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 19.698040012436657,
+          "torso_vx": 20.791745675200698,
+          "pitch": 0.11802456692765945,
+          "energy": 0.0,
+          "motor_work": 289.58560725171856,
+          "damping_loss": 294.1725060434109,
+          "residual_energy_loss": -4.586898791692363,
+          "ground_impulse_xz": [
+            -2.5852190908016355,
+            26.81897213288619
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 0,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        -7.752073352415566e-16,
+        -3.0809362733789577e-16
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        11.455220373345743,
+        -4.48240370108147,
+        1.8840457939517226
+      ],
+      "max_joint_speed": 28.504495015002654,
+      "initial_energy": 0.0,
+      "initial_com_vx": 19.284384692015752,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 19.331558138009857,
+          "torso_vx": 20.00992358633542,
+          "pitch": 0.29737204805911677,
+          "energy": 0.0,
+          "motor_work": 54.423995555863584,
+          "damping_loss": 61.928484640371835,
+          "residual_energy_loss": -7.504489084508251,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 19.75561070280983,
+          "torso_vx": 19.798545081843372,
+          "pitch": 0.2896436446725204,
+          "energy": 0.0,
+          "motor_work": 101.69129627378197,
+          "damping_loss": 114.54698098436188,
+          "residual_energy_loss": -12.855684710579908,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 19.78059438268832,
+          "torso_vx": 19.589566065341394,
+          "pitch": 0.2852564933329584,
+          "energy": 0.0,
+          "motor_work": 147.8182640119075,
+          "damping_loss": 158.75326977355593,
+          "residual_energy_loss": -10.935005761648426,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 19.94381728265421,
+          "torso_vx": 20.17181145076189,
+          "pitch": 0.2956579911562399,
+          "energy": 0.0,
+          "motor_work": 179.36208767989288,
+          "damping_loss": 194.51776073652144,
+          "residual_energy_loss": -15.155673056628558,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 19.892042255738943,
+          "torso_vx": 19.936717352282482,
+          "pitch": 0.31219755015001127,
+          "energy": 0.0,
+          "motor_work": 205.12625196686415,
+          "damping_loss": 220.38118018815123,
+          "residual_energy_loss": -15.254928221287088,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 19.59215257342936,
+          "torso_vx": 19.817648297006443,
+          "pitch": 0.32495390777264777,
+          "energy": 0.0,
+          "motor_work": 215.58573321792346,
+          "damping_loss": 242.66266749597202,
+          "residual_energy_loss": -27.076934278048554,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 19.354669546605813,
+          "torso_vx": 20.07330907568125,
+          "pitch": 0.33847937582275833,
+          "energy": 0.0,
+          "motor_work": 225.68709371929822,
+          "damping_loss": 255.35233148312668,
+          "residual_energy_loss": -29.665237763828458,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 19.359370042524432,
+          "torso_vx": 20.422522869325103,
+          "pitch": 0.34634524655881616,
+          "energy": 0.0,
+          "motor_work": 240.48091214401188,
+          "damping_loss": 261.87339159571144,
+          "residual_energy_loss": -21.392479451699558,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 19.399738621964648,
+          "torso_vx": 20.68828172885316,
+          "pitch": 0.34683102377079905,
+          "energy": 0.0,
+          "motor_work": 259.8106252387935,
+          "damping_loss": 273.81711996047966,
+          "residual_energy_loss": -14.006494721686181,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 19.46741418355053,
+          "torso_vx": 20.844383838006323,
+          "pitch": 0.3386804645048174,
+          "energy": 0.0,
+          "motor_work": 282.90015002346144,
+          "damping_loss": 291.4982835645469,
+          "residual_energy_loss": -8.598133541085474,
+          "ground_impulse_xz": [
+            5.406513387010026,
+            14.52600901859696
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 0,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        10.245323510173735,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 21.25583591535396,
+      "initial_energy": 0.0,
+      "initial_com_vx": 24.970767123558787,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 24.988373303425576,
+          "torso_vx": 25.114100685746443,
+          "pitch": 0.2899434681674452,
+          "energy": 0.0,
+          "motor_work": 45.376663623285104,
+          "damping_loss": 44.45567119445727,
+          "residual_energy_loss": 0.9209924288278373,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 24.705768505004773,
+          "torso_vx": 25.210258127902637,
+          "pitch": 0.2594877694766047,
+          "energy": 0.0,
+          "motor_work": 101.97720350324826,
+          "damping_loss": 100.05479376888017,
+          "residual_energy_loss": 1.9224097343680882,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 24.779572965993474,
+          "torso_vx": 24.73786821799111,
+          "pitch": 0.2396797424460615,
+          "energy": 0.0,
+          "motor_work": 156.7265503812086,
+          "damping_loss": 164.38499932295383,
+          "residual_energy_loss": -7.658448941745235,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 24.83320791348986,
+          "torso_vx": 24.223704062293585,
+          "pitch": 0.22997709302770997,
+          "energy": 0.0,
+          "motor_work": 206.6505027709505,
+          "damping_loss": 221.0416340811929,
+          "residual_energy_loss": -14.3911313102424,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 24.503719759928195,
+          "torso_vx": 24.060247470955446,
+          "pitch": 0.23010511111559512,
+          "energy": 0.0,
+          "motor_work": 228.8677843266344,
+          "damping_loss": 268.6533359728409,
+          "residual_energy_loss": -39.78555164620653,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 24.075171817955837,
+          "torso_vx": 24.184305182679125,
+          "pitch": 0.23455474221788616,
+          "energy": 0.0,
+          "motor_work": 229.98159713805512,
+          "damping_loss": 292.24331543551256,
+          "residual_energy_loss": -62.261718297457435,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 24.06963027963544,
+          "torso_vx": 24.57741180045688,
+          "pitch": 0.23492475490676362,
+          "energy": 0.0,
+          "motor_work": 236.50166461209866,
+          "damping_loss": 296.37795825823343,
+          "residual_energy_loss": -59.87629364613477,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 24.078595853425668,
+          "torso_vx": 24.89241969033644,
+          "pitch": 0.230047626492404,
+          "energy": 0.0,
+          "motor_work": 248.97639321279547,
+          "damping_loss": 303.52046564304436,
+          "residual_energy_loss": -54.54407243024889,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 24.108366693470355,
+          "torso_vx": 25.132485308225114,
+          "pitch": 0.21877831250063864,
+          "energy": 0.0,
+          "motor_work": 266.315796810738,
+          "damping_loss": 316.3147738919325,
+          "residual_energy_loss": -49.99897708119448,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 24.158499441330832,
+          "torso_vx": 25.27845935625133,
+          "pitch": 0.19998353130262644,
+          "energy": 0.0,
+          "motor_work": 287.68275399013066,
+          "damping_loss": 335.00910289065024,
+          "residual_energy_loss": -47.32634890051958,
+          "ground_impulse_xz": [
+            -8.205156514334579,
+            29.635923285980166
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 0,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        1.1390902448665142e-15,
+        -6.380241119607817e-16
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        22.37468068034816,
+        -8.755165612131837,
+        3.679974863243123
+      ],
+      "max_joint_speed": 39.42395532200507,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.630104331412877,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 23.72274100831988,
+          "torso_vx": 24.884919666537,
+          "pitch": 0.30722827226740423,
+          "energy": 0.0,
+          "motor_work": 63.4488387969863,
+          "damping_loss": 88.36709841818394,
+          "residual_energy_loss": -24.91825962119764,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 24.0632614118758,
+          "torso_vx": 24.416413222508737,
+          "pitch": 0.32692338712626345,
+          "energy": 0.0,
+          "motor_work": 121.84742214707506,
+          "damping_loss": 163.77459950055734,
+          "residual_energy_loss": -41.92717735348228,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 24.12852713858701,
+          "torso_vx": 23.670226609846996,
+          "pitch": 0.3597158975484615,
+          "energy": 0.0,
+          "motor_work": 177.88979529540836,
+          "damping_loss": 230.13117999957163,
+          "residual_energy_loss": -52.241384704163266,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 24.179674139615642,
+          "torso_vx": 23.84822943576171,
+          "pitch": 0.41606462663858984,
+          "energy": 0.0,
+          "motor_work": 214.556396607981,
+          "damping_loss": 284.6089729801887,
+          "residual_energy_loss": -70.05257637220771,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 23.618648268467012,
+          "torso_vx": 23.39582963758254,
+          "pitch": 0.47498308177522053,
+          "energy": 0.0,
+          "motor_work": 232.63913698085673,
+          "damping_loss": 329.22611218204514,
+          "residual_energy_loss": -96.58697520118841,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 23.124483655502004,
+          "torso_vx": 23.893164284866785,
+          "pitch": 0.5368015444695282,
+          "energy": 0.0,
+          "motor_work": 233.83269354568202,
+          "damping_loss": 352.8539456067189,
+          "residual_energy_loss": -119.0212520610369,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 23.11000663095675,
+          "torso_vx": 24.44418909518148,
+          "pitch": 0.593380526614309,
+          "energy": 0.0,
+          "motor_work": 241.18802912980468,
+          "damping_loss": 357.06644585855963,
+          "residual_energy_loss": -115.87841672875496,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 23.15074275938899,
+          "torso_vx": 24.84506238312163,
+          "pitch": 0.6424957629868138,
+          "energy": 0.0,
+          "motor_work": 254.89356950092656,
+          "damping_loss": 366.3112095678317,
+          "residual_energy_loss": -111.41764006690516,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 23.236094981070142,
+          "torso_vx": 25.10438814103526,
+          "pitch": 0.6817723307984715,
+          "energy": 0.0,
+          "motor_work": 273.8583621712884,
+          "damping_loss": 383.0355231702851,
+          "residual_energy_loss": -109.17716099899673,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 23.34856011656807,
+          "torso_vx": 25.17358493905286,
+          "pitch": 0.7090839681610678,
+          "energy": 0.0,
+          "motor_work": 297.2937023912975,
+          "damping_loss": 406.5853922945518,
+          "residual_energy_loss": -109.29168990325434,
+          "ground_impulse_xz": [
+            3.412203204210138,
+            8.530508010525345
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 11,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 16.084980359046302,
+      "compatible": false,
+      "contact_velocity_change": [
+        0.0,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 15.000400300710409,
+      "initial_energy": 0.0,
+      "initial_com_vx": 15.017128910792428,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 14.911278035204292,
+          "torso_vx": 16.082774899783594,
+          "pitch": -0.033115032622799155,
+          "energy": 0.0,
+          "motor_work": 30.41305855531654,
+          "damping_loss": 28.995467314846387,
+          "residual_energy_loss": 1.417591240470152,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 14.90879449268202,
+          "torso_vx": 15.717442778336189,
+          "pitch": -0.04987185375356423,
+          "energy": 0.0,
+          "motor_work": 67.56975277447111,
+          "damping_loss": 64.58957632825746,
+          "residual_energy_loss": 2.9801764462136475,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 14.876525504248535,
+          "torso_vx": 15.215715757223286,
+          "pitch": -0.06494144632211737,
+          "energy": 0.0,
+          "motor_work": 107.74549581286064,
+          "damping_loss": 103.29754595804215,
+          "residual_energy_loss": 4.447949854818489,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 14.81251819062817,
+          "torso_vx": 14.661166907620473,
+          "pitch": -0.07482153885680712,
+          "energy": 0.0,
+          "motor_work": 147.66056773096784,
+          "damping_loss": 142.226537201538,
+          "residual_energy_loss": 5.434030529429833,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 14.74645708176913,
+          "torso_vx": 14.085612168835363,
+          "pitch": -0.07713294036751353,
+          "energy": 0.0,
+          "motor_work": 190.5298582882259,
+          "damping_loss": 178.97209238513486,
+          "residual_energy_loss": 11.557765903091052,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 14.666097902126118,
+          "torso_vx": 13.646123977326928,
+          "pitch": -0.06847649311045721,
+          "energy": 0.0,
+          "motor_work": 230.9344541756858,
+          "damping_loss": 213.6490636962894,
+          "residual_energy_loss": 17.285390479396398,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 14.592199710592686,
+          "torso_vx": 13.428183067756313,
+          "pitch": -0.04754536169314734,
+          "energy": 0.0,
+          "motor_work": 267.94503012391607,
+          "damping_loss": 248.15877177694352,
+          "residual_energy_loss": 19.786258346972545,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 14.550128664603047,
+          "torso_vx": 13.460621627332014,
+          "pitch": -0.015717018625906687,
+          "energy": 0.0,
+          "motor_work": 300.9275951677969,
+          "damping_loss": 283.570857290496,
+          "residual_energy_loss": 17.356737877300873,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 14.559205908012668,
+          "torso_vx": 13.702596402773903,
+          "pitch": 0.02328284656391661,
+          "energy": 0.0,
+          "motor_work": 329.2252978193175,
+          "damping_loss": 318.6251910339359,
+          "residual_energy_loss": 10.600106785381627,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 14.595381117982274,
+          "torso_vx": 13.95075136725242,
+          "pitch": 0.0734868982875651,
+          "energy": 0.0,
+          "motor_work": 366.40157556007745,
+          "damping_loss": 352.7724011427917,
+          "residual_energy_loss": 13.629174417285753,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 11,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        3.915019640953698,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 15.000400300710409,
+      "initial_energy": 0.0,
+      "initial_com_vx": 18.932148551746124,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 18.640911767372902,
+          "torso_vx": 20.073530413819682,
+          "pitch": -0.02953903748334371,
+          "energy": 0.0,
+          "motor_work": 33.59122929761935,
+          "damping_loss": 33.743680898244065,
+          "residual_energy_loss": -0.1524516006247154,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 18.62168170469296,
+          "torso_vx": 19.636447816350984,
+          "pitch": -0.04374792616215689,
+          "energy": 0.0,
+          "motor_work": 74.96190882152806,
+          "damping_loss": 78.80047383757994,
+          "residual_energy_loss": -3.838565016051888,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 18.563267050218492,
+          "torso_vx": 19.034767810294753,
+          "pitch": -0.05644638469995711,
+          "energy": 0.0,
+          "motor_work": 119.62718259500319,
+          "damping_loss": 126.70502660238546,
+          "residual_energy_loss": -7.077844007382268,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 18.46648839248853,
+          "torso_vx": 18.367389811529485,
+          "pitch": -0.0631533322400969,
+          "energy": 0.0,
+          "motor_work": 163.48901109339815,
+          "damping_loss": 173.66968655488006,
+          "residual_energy_loss": -10.180675461481911,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 18.365147932225955,
+          "torso_vx": 17.68751020311243,
+          "pitch": -0.06054728295826144,
+          "energy": 0.0,
+          "motor_work": 209.2763065507796,
+          "damping_loss": 216.1799854795753,
+          "residual_energy_loss": -6.903678928795699,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 18.253972709887947,
+          "torso_vx": 17.17542989597528,
+          "pitch": -0.04470778776227661,
+          "energy": 0.0,
+          "motor_work": 251.1571147662818,
+          "damping_loss": 254.25108581246968,
+          "residual_energy_loss": -3.0939710461878747,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 18.160089843689676,
+          "torso_vx": 16.92457026915431,
+          "pitch": -0.01443967798805329,
+          "energy": 0.0,
+          "motor_work": 288.21840220941976,
+          "damping_loss": 290.78143854856097,
+          "residual_energy_loss": -2.563036339141206,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 18.110645304266217,
+          "torso_vx": 16.956619366316872,
+          "pitch": 0.028249106135886194,
+          "energy": 0.0,
+          "motor_work": 320.03562507257845,
+          "damping_loss": 328.01386645663354,
+          "residual_energy_loss": -7.978241384055082,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 18.122372571853315,
+          "torso_vx": 17.21682529364146,
+          "pitch": 0.07878990677989922,
+          "energy": 0.0,
+          "motor_work": 346.21560124663375,
+          "damping_loss": 365.205388191833,
+          "residual_energy_loss": -18.989786945199228,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 18.173999546420294,
+          "torso_vx": 17.52369591385717,
+          "pitch": 0.14058850987003152,
+          "energy": 0.0,
+          "motor_work": 384.95185068692086,
+          "damping_loss": 402.2560434574101,
+          "residual_energy_loss": -17.304192770489237,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 11,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        -8.881784197001252e-16,
+        3.3306690738754696e-16
+      ],
+      "joint_velocity_change": [
+        2.04424395944387,
+        3.76352568401075,
+        4.86004882100238,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 17.65318225228754,
+      "initial_energy": 0.0,
+      "initial_com_vx": 18.57113846006735,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 18.498222710724292,
+          "torso_vx": 19.97710448714047,
+          "pitch": -0.03272129889923668,
+          "energy": 0.0,
+          "motor_work": 35.05485544875896,
+          "damping_loss": 40.76347646146867,
+          "residual_energy_loss": -5.708621012709713,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 18.479310635340983,
+          "torso_vx": 19.51715019220545,
+          "pitch": -0.0504538878106771,
+          "energy": 0.0,
+          "motor_work": 77.76130489999484,
+          "damping_loss": 88.3623167287021,
+          "residual_energy_loss": -10.601011828707257,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 18.41773825542778,
+          "torso_vx": 18.885523554391142,
+          "pitch": -0.06662680098432905,
+          "energy": 0.0,
+          "motor_work": 123.51970783110826,
+          "damping_loss": 138.6747836044522,
+          "residual_energy_loss": -15.155075773343924,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 18.314359527020464,
+          "torso_vx": 18.187411689082033,
+          "pitch": -0.07632831433619283,
+          "energy": 0.0,
+          "motor_work": 168.10897418816865,
+          "damping_loss": 187.4488134950171,
+          "residual_energy_loss": -19.33983930684846,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 18.205014701997243,
+          "torso_vx": 17.483263457151764,
+          "pitch": -0.07590146805910611,
+          "energy": 0.0,
+          "motor_work": 214.24881752254777,
+          "damping_loss": 230.94377576951533,
+          "residual_energy_loss": -16.69495824696756,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 18.087031110073152,
+          "torso_vx": 16.96073047943796,
+          "pitch": -0.06129543264891288,
+          "energy": 0.0,
+          "motor_work": 256.0700963963433,
+          "damping_loss": 269.36535628645527,
+          "residual_energy_loss": -13.295259890111993,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 17.98975321867404,
+          "torso_vx": 16.714069027724552,
+          "pitch": -0.03141914646205228,
+          "energy": 0.0,
+          "motor_work": 292.7233090719219,
+          "damping_loss": 306.0576216388882,
+          "residual_energy_loss": -13.334312566966275,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 17.940710541574997,
+          "torso_vx": 16.7601599527271,
+          "pitch": 0.01147011577518911,
+          "energy": 0.0,
+          "motor_work": 323.8854440781115,
+          "damping_loss": 343.61654903818993,
+          "residual_energy_loss": -19.731104960078426,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 17.955862706781307,
+          "torso_vx": 17.03803132915414,
+          "pitch": 0.062499974134062844,
+          "energy": 0.0,
+          "motor_work": 349.2750359876853,
+          "damping_loss": 381.3706257592976,
+          "residual_energy_loss": -32.095589771612254,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 18.01510318727968,
+          "torso_vx": 17.360324792275502,
+          "pitch": 0.12483402112990119,
+          "energy": 0.0,
+          "motor_work": 388.23655716879273,
+          "damping_loss": 419.2571428519767,
+          "residual_energy_loss": -31.02058568318398,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 11,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        8.915019640953698,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 15.000400300710409,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.932148551746124,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 23.572854266984436,
+          "torso_vx": 25.144963170662084,
+          "pitch": -0.019892116236915555,
+          "energy": 0.0,
+          "motor_work": 33.00279089289229,
+          "damping_loss": 37.02389488951235,
+          "residual_energy_loss": -4.021103996620056,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 23.528496027063575,
+          "torso_vx": 24.659535668312472,
+          "pitch": -0.02447055832025501,
+          "energy": 0.0,
+          "motor_work": 75.80082491589636,
+          "damping_loss": 88.46424960614198,
+          "residual_energy_loss": -12.66342469024562,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 23.437320614280182,
+          "torso_vx": 23.991255511142832,
+          "pitch": -0.02734200107859025,
+          "energy": 0.0,
+          "motor_work": 123.15049711051918,
+          "damping_loss": 142.86130924292738,
+          "residual_energy_loss": -19.710812132408194,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 23.30608628336956,
+          "torso_vx": 23.250335583571967,
+          "pitch": -0.023841600058325724,
+          "energy": 0.0,
+          "motor_work": 170.07132399804092,
+          "damping_loss": 196.37658297885474,
+          "residual_energy_loss": -26.305258980813818,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 23.17041696091902,
+          "torso_vx": 22.50522159996034,
+          "pitch": -0.010340293099299288,
+          "energy": 0.0,
+          "motor_work": 218.66607208060816,
+          "damping_loss": 244.41580835196532,
+          "residual_energy_loss": -25.749736271357165,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 23.030516160026888,
+          "torso_vx": 21.951875196753182,
+          "pitch": 0.017238000569059723,
+          "energy": 0.0,
+          "motor_work": 262.53793685601016,
+          "damping_loss": 286.4024190643752,
+          "residual_energy_loss": -23.86448220836502,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 22.918508856697983,
+          "torso_vx": 21.68641756246211,
+          "pitch": 0.05989813247291789,
+          "energy": 0.0,
+          "motor_work": 300.68383502226277,
+          "damping_loss": 325.5868970369053,
+          "residual_energy_loss": -24.903062014642558,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 22.84049901684038,
+          "torso_vx": 21.62616140048335,
+          "pitch": 0.11969224690292557,
+          "energy": 0.0,
+          "motor_work": 330.33656699958937,
+          "damping_loss": 365.475878864494,
+          "residual_energy_loss": -35.13931186490464,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 22.86592925509638,
+          "torso_vx": 21.949455878990978,
+          "pitch": 0.18581468159999165,
+          "energy": 0.0,
+          "motor_work": 354.2298332825968,
+          "damping_loss": 405.71418412472434,
+          "residual_energy_loss": -51.484350842127526,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 22.934672397380936,
+          "torso_vx": 22.334515299578605,
+          "pitch": 0.26115949678448547,
+          "energy": 0.0,
+          "motor_work": 393.9550490078813,
+          "damping_loss": 445.66327430374963,
+          "residual_energy_loss": -51.70822529586832,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 11,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        0.0,
+        4.440892098500626e-16
+      ],
+      "joint_velocity_change": [
+        4.655014973284674,
+        8.570047782446446,
+        11.066976584739567,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 23.860110016024727,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.11008063049432,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 23.106124884951306,
+          "torso_vx": 24.944675967956595,
+          "pitch": -0.0323361351045104,
+          "energy": 0.0,
+          "motor_work": 41.010187788367865,
+          "damping_loss": 60.07842848987193,
+          "residual_energy_loss": -19.068240701504067,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 23.05908054829266,
+          "torso_vx": 24.32700457173376,
+          "pitch": -0.05160417890678837,
+          "energy": 0.0,
+          "motor_work": 91.35810473446443,
+          "damping_loss": 127.2554764001645,
+          "residual_energy_loss": -35.897371665700064,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 22.94049035384135,
+          "torso_vx": 23.48288539067858,
+          "pitch": -0.06900353271747628,
+          "energy": 0.0,
+          "motor_work": 144.959936579227,
+          "damping_loss": 196.95346311189903,
+          "residual_energy_loss": -51.993526532672036,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 22.761573588335043,
+          "torso_vx": 22.563948521826642,
+          "pitch": -0.07740201004919847,
+          "energy": 0.0,
+          "motor_work": 195.91991525866342,
+          "damping_loss": 262.0164008029811,
+          "residual_energy_loss": -66.09648554431766,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 22.57288870298301,
+          "torso_vx": 21.686370997266682,
+          "pitch": -0.0713841974797673,
+          "energy": 0.0,
+          "motor_work": 246.09544788707376,
+          "damping_loss": 315.91641563947576,
+          "residual_energy_loss": -69.820967752402,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 22.272112996057697,
+          "torso_vx": 20.642595208126593,
+          "pitch": -0.027688967984496042,
+          "energy": 0.0,
+          "motor_work": 276.33081143799853,
+          "damping_loss": 357.49220019470806,
+          "residual_energy_loss": -81.16138875670953,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 22.21316073421347,
+          "torso_vx": 20.648812896899095,
+          "pitch": 0.030700768494761367,
+          "energy": 0.0,
+          "motor_work": 302.422814561314,
+          "damping_loss": 396.6153467669439,
+          "residual_energy_loss": -94.1925322056299,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 22.207904010434167,
+          "torso_vx": 20.926195721214143,
+          "pitch": 0.09869145869990012,
+          "energy": 0.0,
+          "motor_work": 324.9877949558959,
+          "damping_loss": 440.929233168068,
+          "residual_energy_loss": -115.9414382121721,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 22.262879477445313,
+          "torso_vx": 21.381193898529073,
+          "pitch": 0.16993473930692843,
+          "energy": 0.0,
+          "motor_work": 343.9448693247691,
+          "damping_loss": 485.68294985161,
+          "residual_energy_loss": -141.73808052684086,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 22.36326862679587,
+          "torso_vx": 21.82388941380702,
+          "pitch": 0.24718273029005974,
+          "energy": 0.0,
+          "motor_work": 385.08671586661916,
+          "damping_loss": 528.8771912851854,
+          "residual_energy_loss": -143.79047541856625,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 31,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 14.854788676693648,
+      "compatible": false,
+      "contact_velocity_change": [
+        0.0,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 22.521735116673707,
+      "initial_energy": 0.0,
+      "initial_com_vx": 14.703714702842017,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 15.074674094135654,
+          "torso_vx": 14.764768104606002,
+          "pitch": 0.2582923329065466,
+          "energy": 0.0,
+          "motor_work": 44.34587074765241,
+          "damping_loss": 39.342585477148084,
+          "residual_energy_loss": 5.003285270504328,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 15.078420283705931,
+          "torso_vx": 14.818719904668606,
+          "pitch": 0.22623592170964024,
+          "energy": 0.0,
+          "motor_work": 88.82946081469535,
+          "damping_loss": 72.92644156376736,
+          "residual_energy_loss": 15.903019250927997,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 15.118997111997437,
+          "torso_vx": 14.904233989855353,
+          "pitch": 0.1948650689680276,
+          "energy": 0.0,
+          "motor_work": 131.28875487703974,
+          "damping_loss": 104.45627991061785,
+          "residual_energy_loss": 26.832474966421884,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 15.275071432892016,
+          "torso_vx": 15.49716021179968,
+          "pitch": 0.17545163433029784,
+          "energy": 0.0,
+          "motor_work": 160.7212014289941,
+          "damping_loss": 129.5695480473236,
+          "residual_energy_loss": 31.151653381670513,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 15.219081849379402,
+          "torso_vx": 15.544422544699817,
+          "pitch": 0.15780132834596167,
+          "energy": 0.0,
+          "motor_work": 174.28024998374818,
+          "damping_loss": 147.36321523442786,
+          "residual_energy_loss": 26.917034749320322,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 15.05931232861516,
+          "torso_vx": 15.520405000356892,
+          "pitch": 0.13629669106654374,
+          "energy": 0.0,
+          "motor_work": 188.54668476600193,
+          "damping_loss": 162.90876560603593,
+          "residual_energy_loss": 25.637919159966003,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 14.994075216351115,
+          "torso_vx": 15.67180184853927,
+          "pitch": 0.11152246893989431,
+          "energy": 0.0,
+          "motor_work": 205.62370763573676,
+          "damping_loss": 178.0770519754359,
+          "residual_energy_loss": 27.54665566030087,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 14.951464030110678,
+          "torso_vx": 15.860212084493527,
+          "pitch": 0.08406059465456199,
+          "energy": 0.0,
+          "motor_work": 221.54471064027697,
+          "damping_loss": 190.52288033775613,
+          "residual_energy_loss": 31.02183030252084,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 14.9845037602237,
+          "torso_vx": 16.05730046632641,
+          "pitch": 0.049835517184516995,
+          "energy": 0.0,
+          "motor_work": 240.5112459516683,
+          "damping_loss": 203.66546540187406,
+          "residual_energy_loss": 36.84578054979423,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 15.012807203390583,
+          "torso_vx": 16.101373656745807,
+          "pitch": 0.014242572087746645,
+          "energy": 0.0,
+          "motor_work": 268.20565993671994,
+          "damping_loss": 222.73384269055094,
+          "residual_energy_loss": 45.471817246168996,
+          "ground_impulse_xz": [
+            -4.106094975817506,
+            17.320600689335294
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 31,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        5.145211323306352,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 22.521735116673707,
+      "initial_energy": 0.0,
+      "initial_com_vx": 19.848926026148366,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 19.883574008626113,
+          "torso_vx": 20.006691208747117,
+          "pitch": 0.25883921012302386,
+          "energy": 0.0,
+          "motor_work": 53.830480197766796,
+          "damping_loss": 46.43239041987902,
+          "residual_energy_loss": 7.398089777887776,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 19.92353186665312,
+          "torso_vx": 19.859440306978673,
+          "pitch": 0.23320945146524955,
+          "energy": 0.0,
+          "motor_work": 106.69936204016685,
+          "damping_loss": 93.33876507923796,
+          "residual_energy_loss": 13.360596960928888,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 19.98062264186044,
+          "torso_vx": 19.683280787085224,
+          "pitch": 0.21291295640533478,
+          "energy": 0.0,
+          "motor_work": 156.42822881206723,
+          "damping_loss": 136.4143520052471,
+          "residual_energy_loss": 20.01387680682012,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 20.093095328459164,
+          "torso_vx": 20.008677177623248,
+          "pitch": 0.2070680521858001,
+          "energy": 0.0,
+          "motor_work": 191.30245110921595,
+          "damping_loss": 171.1426991743127,
+          "residual_energy_loss": 20.159751934903255,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 19.78399355145606,
+          "torso_vx": 19.801907347615842,
+          "pitch": 0.19843266574605853,
+          "energy": 0.0,
+          "motor_work": 200.76585599447105,
+          "damping_loss": 198.62959411062212,
+          "residual_energy_loss": 2.136261883848931,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 19.546572563636726,
+          "torso_vx": 19.986396251396137,
+          "pitch": 0.19191084455592114,
+          "energy": 0.0,
+          "motor_work": 207.45649048466504,
+          "damping_loss": 213.37774965155384,
+          "residual_energy_loss": -5.921259166888802,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 19.551518466372457,
+          "torso_vx": 20.3018338075422,
+          "pitch": 0.18071116881624477,
+          "energy": 0.0,
+          "motor_work": 217.60001670594457,
+          "damping_loss": 218.69523613248572,
+          "residual_energy_loss": -1.0952194265411492,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 19.575200505001565,
+          "torso_vx": 20.547071294244954,
+          "pitch": 0.1633850925321974,
+          "energy": 0.0,
+          "motor_work": 231.6191300177171,
+          "damping_loss": 228.2412236248307,
+          "residual_energy_loss": 3.377906392886416,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 19.620124152929705,
+          "torso_vx": 20.705741168652516,
+          "pitch": 0.13891501637256287,
+          "energy": 0.0,
+          "motor_work": 248.96983916159544,
+          "damping_loss": 243.2816693330334,
+          "residual_energy_loss": 5.688169828562053,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 19.654558097584584,
+          "torso_vx": 20.705233506049684,
+          "pitch": 0.11291740688178946,
+          "energy": 0.0,
+          "motor_work": 277.9794368876434,
+          "damping_loss": 264.4701354416488,
+          "residual_energy_loss": 13.509301445994595,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 31,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        -3.3963641476773536e-15,
+        -2.8743261767124744e-16
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        4.95277556859887,
+        3.65001334517698,
+        4.690516706864168
+      ],
+      "max_joint_speed": 26.171748461850687,
+      "initial_energy": 0.0,
+      "initial_com_vx": 19.38361449872752,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 19.778337786648866,
+          "torso_vx": 19.837753646045787,
+          "pitch": 0.25978480042062496,
+          "energy": 0.0,
+          "motor_work": 53.1834335924906,
+          "damping_loss": 54.09735814030088,
+          "residual_energy_loss": -0.9139245478102751,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 19.811936053763443,
+          "torso_vx": 19.71522979108246,
+          "pitch": 0.23427012400999445,
+          "energy": 0.0,
+          "motor_work": 105.54187308050999,
+          "damping_loss": 100.21260177988762,
+          "residual_energy_loss": 5.329271300622366,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 19.929032514095237,
+          "torso_vx": 19.783921399296844,
+          "pitch": 0.21593467578312117,
+          "energy": 0.0,
+          "motor_work": 152.00928155825497,
+          "damping_loss": 140.4088292613393,
+          "residual_energy_loss": 11.600452296915677,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 19.988551140771285,
+          "torso_vx": 19.96131345150866,
+          "pitch": 0.2094030899199613,
+          "energy": 0.0,
+          "motor_work": 186.305642771821,
+          "damping_loss": 172.0837972765852,
+          "residual_energy_loss": 14.221845495235812,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 19.693412371749556,
+          "torso_vx": 19.737823650761598,
+          "pitch": 0.1995486852554577,
+          "energy": 0.0,
+          "motor_work": 195.9453104816032,
+          "damping_loss": 198.54261187827865,
+          "residual_energy_loss": -2.597301396675448,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 19.461964604860846,
+          "torso_vx": 19.88200671079397,
+          "pitch": 0.19173128097337103,
+          "energy": 0.0,
+          "motor_work": 202.93861757532986,
+          "damping_loss": 212.6461985769289,
+          "residual_energy_loss": -9.707581001599038,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 19.464362187144015,
+          "torso_vx": 20.186249150170326,
+          "pitch": 0.17942293877794738,
+          "energy": 0.0,
+          "motor_work": 213.3248792047485,
+          "damping_loss": 217.65453263492805,
+          "residual_energy_loss": -4.3296534301795475,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 19.486267903060366,
+          "torso_vx": 20.430189804848013,
+          "pitch": 0.16122626449136324,
+          "energy": 0.0,
+          "motor_work": 227.5392717674814,
+          "damping_loss": 226.89427041072835,
+          "residual_energy_loss": 0.6450013567530561,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 19.52940895536715,
+          "torso_vx": 20.592507705817862,
+          "pitch": 0.13616592401714395,
+          "energy": 0.0,
+          "motor_work": 245.04242962719815,
+          "damping_loss": 241.5193449560333,
+          "residual_energy_loss": 3.5230846711648383,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 19.560666241114987,
+          "torso_vx": 20.5978385686302,
+          "pitch": 0.10990163550690572,
+          "energy": 0.0,
+          "motor_work": 273.44426404803073,
+          "damping_loss": 262.05419733054555,
+          "residual_energy_loss": 11.390066717485183,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 31,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        10.145211323306352,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 22.521735116673707,
+      "initial_energy": 0.0,
+      "initial_com_vx": 24.848926026148366,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 24.61260961020254,
+          "torso_vx": 25.096230264139542,
+          "pitch": 0.259064984329669,
+          "energy": 0.0,
+          "motor_work": 62.72539999699933,
+          "damping_loss": 55.07449279321748,
+          "residual_energy_loss": 7.650907203781848,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 24.700741689797926,
+          "torso_vx": 24.68144505896007,
+          "pitch": 0.24035951369692307,
+          "energy": 0.0,
+          "motor_work": 123.60002385976199,
+          "damping_loss": 118.07981917005783,
+          "residual_energy_loss": 5.520204689704158,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 24.77378659861847,
+          "torso_vx": 24.191001165293535,
+          "pitch": 0.23178518323395067,
+          "energy": 0.0,
+          "motor_work": 179.95266287122058,
+          "damping_loss": 174.58538332778505,
+          "residual_energy_loss": 5.367279543435529,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 24.452567445455326,
+          "torso_vx": 24.01370342606277,
+          "pitch": 0.2339776662427096,
+          "energy": 0.0,
+          "motor_work": 206.57179353897735,
+          "damping_loss": 222.71181664799664,
+          "residual_energy_loss": -16.140023109019296,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 24.01344313017221,
+          "torso_vx": 24.10581570941174,
+          "pitch": 0.24105040008316905,
+          "energy": 0.0,
+          "motor_work": 206.96235246361013,
+          "damping_loss": 246.76758487045427,
+          "residual_energy_loss": -39.80523240684414,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 24.006299321348514,
+          "torso_vx": 24.488217546132205,
+          "pitch": 0.24423719575438352,
+          "energy": 0.0,
+          "motor_work": 210.93286831014785,
+          "damping_loss": 250.60993814567178,
+          "residual_energy_loss": -39.67706983552392,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 24.014037073288492,
+          "torso_vx": 24.80087009654304,
+          "pitch": 0.24250826790424015,
+          "energy": 0.0,
+          "motor_work": 219.71347773908028,
+          "damping_loss": 256.29050882961496,
+          "residual_energy_loss": -36.57703109053469,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 24.038884777063373,
+          "torso_vx": 25.04596680233738,
+          "pitch": 0.234899999400747,
+          "energy": 0.0,
+          "motor_work": 232.6163922726617,
+          "damping_loss": 266.88940317488493,
+          "residual_energy_loss": -34.273010902223234,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 24.082006706674644,
+          "torso_vx": 25.205540153520854,
+          "pitch": 0.22032626810167882,
+          "energy": 0.0,
+          "motor_work": 249.0977500732141,
+          "damping_loss": 283.111447126752,
+          "residual_energy_loss": -34.013697053537925,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 24.110403817050194,
+          "torso_vx": 25.217945747094003,
+          "pitch": 0.20424823151204546,
+          "energy": 0.0,
+          "motor_work": 277.87418201394536,
+          "damping_loss": 305.0356157158654,
+          "residual_energy_loss": -27.161433701920032,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 31,
+      "contact_geoms": [
+        "ffoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        -4.135361222397813e-15,
+        -2.767649782606801e-16
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        9.765770854297045,
+        7.19701376539631,
+        9.248654761969357
+      ],
+      "max_joint_speed": 29.718748882070017,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.931435279855474,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 24.378152714047996,
+          "torso_vx": 24.756103702573757,
+          "pitch": 0.26146901593684496,
+          "energy": 0.0,
+          "motor_work": 61.75799584219386,
+          "damping_loss": 71.80166144686964,
+          "residual_energy_loss": -10.043665604675788,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 24.452644273697913,
+          "torso_vx": 24.396265671022725,
+          "pitch": 0.2435519096349985,
+          "energy": 0.0,
+          "motor_work": 121.87563807803711,
+          "damping_loss": 133.00524369919341,
+          "residual_energy_loss": -11.129605621156301,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 24.644606896521353,
+          "torso_vx": 24.538064918740833,
+          "pitch": 0.24137625447938013,
+          "energy": 0.0,
+          "motor_work": 169.67151921773478,
+          "damping_loss": 184.33309251427283,
+          "residual_energy_loss": -14.661573296538052,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 24.24580901892374,
+          "torso_vx": 23.934646210840594,
+          "pitch": 0.24306342995929797,
+          "energy": 0.0,
+          "motor_work": 195.87012697834285,
+          "damping_loss": 226.76012010493932,
+          "residual_energy_loss": -30.889993126596465,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 23.822369409856435,
+          "torso_vx": 23.923828841328685,
+          "pitch": 0.2484891667728866,
+          "energy": 0.0,
+          "motor_work": 197.30381751795866,
+          "damping_loss": 248.6668409875468,
+          "residual_energy_loss": -51.36302346958814,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 23.810588536828128,
+          "torso_vx": 24.27130524012979,
+          "pitch": 0.2498549438349099,
+          "energy": 0.0,
+          "motor_work": 202.14272696315928,
+          "damping_loss": 251.3345581225266,
+          "residual_energy_loss": -49.191831159367325,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 23.817737347946178,
+          "torso_vx": 24.572193603476787,
+          "pitch": 0.24633340591024086,
+          "energy": 0.0,
+          "motor_work": 211.63741204200204,
+          "damping_loss": 256.53047233323036,
+          "residual_energy_loss": -44.89306029122832,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 23.843811393746634,
+          "torso_vx": 24.813799194857733,
+          "pitch": 0.23711153448324332,
+          "energy": 0.0,
+          "motor_work": 225.0985684787693,
+          "damping_loss": 266.9673415409364,
+          "residual_energy_loss": -41.868773062167094,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 23.888034506992327,
+          "torso_vx": 24.97438418253584,
+          "pitch": 0.22128033725020826,
+          "energy": 0.0,
+          "motor_work": 241.99797321076238,
+          "damping_loss": 282.907169602232,
+          "residual_energy_loss": -40.90919639146961,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 23.91326332284226,
+          "torso_vx": 24.993452099948147,
+          "pitch": 0.2045276424735113,
+          "energy": 0.0,
+          "motor_work": 269.6803601709979,
+          "damping_loss": 304.0451330537735,
+          "residual_energy_loss": -34.36477288277558,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 41,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 16.101373656745807,
+      "compatible": false,
+      "contact_velocity_change": [
+        0.0,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 14.397556738107339,
+      "initial_energy": 0.0,
+      "initial_com_vx": 15.012807203390581,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 14.865343526835732,
+          "torso_vx": 16.06013391410909,
+          "pitch": 0.0038122378415100886,
+          "energy": 0.0,
+          "motor_work": 27.087792329963772,
+          "damping_loss": 25.730526566773193,
+          "residual_energy_loss": 1.3572657631905791,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 14.872561100405013,
+          "torso_vx": 15.756341566114843,
+          "pitch": -0.008248228663041462,
+          "energy": 0.0,
+          "motor_work": 61.88646881287511,
+          "damping_loss": 57.21878663282414,
+          "residual_energy_loss": 4.667682180050967,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 14.859592226710568,
+          "torso_vx": 15.315811643724077,
+          "pitch": -0.02012202327020636,
+          "energy": 0.0,
+          "motor_work": 100.64586000929722,
+          "damping_loss": 92.72160981052775,
+          "residual_energy_loss": 7.924250198769471,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 14.81978557979756,
+          "torso_vx": 14.810476119994066,
+          "pitch": -0.028887919138237288,
+          "energy": 0.0,
+          "motor_work": 140.08236477940403,
+          "damping_loss": 129.62939685275592,
+          "residual_energy_loss": 10.452967926648114,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 14.785507782462709,
+          "torso_vx": 14.219013171401752,
+          "pitch": -0.03293608787509678,
+          "energy": 0.0,
+          "motor_work": 184.95441340015876,
+          "damping_loss": 165.37159324298443,
+          "residual_energy_loss": 19.582820157174325,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 14.725391659616992,
+          "torso_vx": 13.73379552999,
+          "pitch": -0.028212786286436364,
+          "energy": 0.0,
+          "motor_work": 228.7886585908932,
+          "damping_loss": 199.79833860848925,
+          "residual_energy_loss": 28.990319982403946,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 14.656605028520378,
+          "torso_vx": 13.453646441241368,
+          "pitch": -0.012497547047992129,
+          "energy": 0.0,
+          "motor_work": 270.5439595719775,
+          "damping_loss": 234.77895465821808,
+          "residual_energy_loss": 35.76500491375941,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 14.60605445639121,
+          "torso_vx": 13.428623008493172,
+          "pitch": 0.013777089477923582,
+          "energy": 0.0,
+          "motor_work": 309.31307764643,
+          "damping_loss": 271.3039579251892,
+          "residual_energy_loss": 38.00911972124078,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 14.59952261599121,
+          "torso_vx": 13.637211843147384,
+          "pitch": 0.04760547549920008,
+          "energy": 0.0,
+          "motor_work": 344.0719014387641,
+          "damping_loss": 308.1011966460303,
+          "residual_energy_loss": 35.970704792733784,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 14.621244630365634,
+          "torso_vx": 13.91176001543611,
+          "pitch": 0.09361490655467443,
+          "energy": 0.0,
+          "motor_work": 377.3080261600431,
+          "damping_loss": 343.27285684534115,
+          "residual_energy_loss": 34.03516931470193,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 41,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        3.898626343254193,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 14.397556738107339,
+      "initial_energy": 0.0,
+      "initial_com_vx": 18.911433546644773,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 18.611385493595602,
+          "torso_vx": 20.015314974238148,
+          "pitch": 0.007819210937924953,
+          "energy": 0.0,
+          "motor_work": 28.597209966633784,
+          "damping_loss": 28.605646685505782,
+          "residual_energy_loss": -0.008436718871998039,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 18.608091478276112,
+          "torso_vx": 19.67110852959526,
+          "pitch": -0.0011183966277601882,
+          "energy": 0.0,
+          "motor_work": 65.87468976269625,
+          "damping_loss": 65.85713751431034,
+          "residual_energy_loss": 0.017552248385911184,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 18.581264097827678,
+          "torso_vx": 19.169478826161527,
+          "pitch": -0.010328818309070302,
+          "energy": 0.0,
+          "motor_work": 107.57853115110807,
+          "damping_loss": 107.09593469952499,
+          "residual_energy_loss": 0.4825964515830776,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 18.523833379945767,
+          "torso_vx": 18.58911924334834,
+          "pitch": -0.016273955670867507,
+          "energy": 0.0,
+          "motor_work": 149.87882394809515,
+          "damping_loss": 149.2854944333845,
+          "residual_energy_loss": 0.5933295147106321,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 18.46844172070557,
+          "torso_vx": 17.919141611865506,
+          "pitch": -0.016590065729338327,
+          "energy": 0.0,
+          "motor_work": 197.0435206809609,
+          "damping_loss": 189.12872910129408,
+          "residual_energy_loss": 7.914791579666826,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 18.38763308520708,
+          "torso_vx": 17.3707859169361,
+          "pitch": -0.00670533476647066,
+          "energy": 0.0,
+          "motor_work": 242.3697943481618,
+          "damping_loss": 226.2104525635923,
+          "residual_energy_loss": 16.159341784569506,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 18.30328495131883,
+          "torso_vx": 17.051686014952054,
+          "pitch": 0.015685478627702865,
+          "energy": 0.0,
+          "motor_work": 284.7392186017405,
+          "damping_loss": 262.84769436500403,
+          "residual_energy_loss": 21.891524236736473,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 18.24472685254595,
+          "torso_vx": 17.011281052091782,
+          "pitch": 0.04982009710790591,
+          "energy": 0.0,
+          "motor_work": 323.2854360192872,
+          "damping_loss": 300.7060838064477,
+          "residual_energy_loss": 22.579352212839524,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 18.23733755272652,
+          "torso_vx": 17.22148421834411,
+          "pitch": 0.09213298292491784,
+          "energy": 0.0,
+          "motor_work": 357.0700973905733,
+          "damping_loss": 338.8769086648013,
+          "residual_energy_loss": 18.193188725772018,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 18.26856661284049,
+          "torso_vx": 17.538425543839487,
+          "pitch": 0.1468287930285216,
+          "energy": 0.0,
+          "motor_work": 391.85915372611737,
+          "damping_loss": 375.8012840152464,
+          "residual_energy_loss": 16.05786971087099,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 41,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 20.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        1.3322676295501878e-15,
+        2.220446049250313e-16
+      ],
+      "joint_velocity_change": [
+        1.502582080392255,
+        5.230309643730856,
+        3.256002202120678,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 15.900138818499594,
+      "initial_energy": 0.0,
+      "initial_com_vx": 18.553507706721078,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 18.43120734035136,
+          "torso_vx": 19.933609791015193,
+          "pitch": 0.0044943647779280525,
+          "energy": 0.0,
+          "motor_work": 29.82825455319111,
+          "damping_loss": 35.918699456471735,
+          "residual_energy_loss": -6.090444903280627,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 18.420882726529648,
+          "torso_vx": 19.550763081802124,
+          "pitch": -0.008090456368392965,
+          "energy": 0.0,
+          "motor_work": 68.92243538581792,
+          "damping_loss": 77.8108475164469,
+          "residual_energy_loss": -8.888412130628979,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 18.38231398370677,
+          "torso_vx": 18.99682692602839,
+          "pitch": -0.020793501905440007,
+          "energy": 0.0,
+          "motor_work": 112.67022182195149,
+          "damping_loss": 123.5293389923967,
+          "residual_energy_loss": -10.859117170445217,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 18.308986606909812,
+          "torso_vx": 18.358685641162413,
+          "pitch": -0.029492354699503343,
+          "energy": 0.0,
+          "motor_work": 156.830230306787,
+          "damping_loss": 169.6134866337406,
+          "residual_energy_loss": -12.783256326953591,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 18.235135432978144,
+          "torso_vx": 17.63552827652925,
+          "pitch": -0.03122080544264281,
+          "energy": 0.0,
+          "motor_work": 205.35140372481874,
+          "damping_loss": 212.21953043389,
+          "residual_energy_loss": -6.868126709071248,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 18.13722915841789,
+          "torso_vx": 17.054385558776655,
+          "pitch": -0.021079337710566567,
+          "energy": 0.0,
+          "motor_work": 251.36486312320804,
+          "damping_loss": 250.87032539986603,
+          "residual_energy_loss": 0.4945377233420061,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 18.04154441511312,
+          "torso_vx": 16.728135929681258,
+          "pitch": 0.003158350089944084,
+          "energy": 0.0,
+          "motor_work": 293.737853188464,
+          "damping_loss": 288.4070816808168,
+          "residual_energy_loss": 5.330771507647171,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 17.97917114656877,
+          "torso_vx": 16.701447879905373,
+          "pitch": 0.04031704768149277,
+          "energy": 0.0,
+          "motor_work": 331.7005573074048,
+          "damping_loss": 327.12011613051754,
+          "residual_energy_loss": 4.580441176887234,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 17.974644566318887,
+          "torso_vx": 16.936185210747894,
+          "pitch": 0.08626923836619244,
+          "energy": 0.0,
+          "motor_work": 364.44921666891196,
+          "damping_loss": 366.3748221962219,
+          "residual_energy_loss": -1.9256055273099264,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 18.01959077512423,
+          "torso_vx": 17.288572961243478,
+          "pitch": 0.14474543246316807,
+          "energy": 0.0,
+          "motor_work": 400.34009581735575,
+          "damping_loss": 404.82225762105116,
+          "residual_energy_loss": -4.482161803695419,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 41,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": false,
+      "contact_velocity_change": [
+        8.898626343254193,
+        0.0
+      ],
+      "joint_velocity_change": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 14.397556738107339,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.911433546644773,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 23.49206128263471,
+          "torso_vx": 25.068395420429695,
+          "pitch": 0.015715800221610298,
+          "energy": 0.0,
+          "motor_work": 28.21086556477479,
+          "damping_loss": 31.375507962761603,
+          "residual_energy_loss": -3.164642397986814,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 23.471643465984958,
+          "torso_vx": 24.687191633351105,
+          "pitch": 0.014130060253825037,
+          "energy": 0.0,
+          "motor_work": 66.81690990961665,
+          "damping_loss": 74.04641742341455,
+          "residual_energy_loss": -7.229507513797898,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 23.423759841682,
+          "torso_vx": 24.12787158646728,
+          "pitch": 0.011938227056042531,
+          "energy": 0.0,
+          "motor_work": 110.96599991211718,
+          "damping_loss": 120.77900247409366,
+          "residual_energy_loss": -9.813002561976475,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 23.34257071923635,
+          "torso_vx": 23.476176312547498,
+          "pitch": 0.01304518137749152,
+          "energy": 0.0,
+          "motor_work": 156.1289248811736,
+          "damping_loss": 168.51718151797104,
+          "residual_energy_loss": -12.38825663679745,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 23.260293023941117,
+          "torso_vx": 22.73334967085048,
+          "pitch": 0.02039577029439796,
+          "energy": 0.0,
+          "motor_work": 205.88438099257377,
+          "damping_loss": 213.1368215749851,
+          "residual_energy_loss": -7.252440582411339,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 23.15487545560171,
+          "torso_vx": 22.13023750841997,
+          "pitch": 0.038953328446441046,
+          "energy": 0.0,
+          "motor_work": 253.13385001908736,
+          "damping_loss": 253.6592061533378,
+          "residual_energy_loss": -0.525356134250444,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 23.05342552017196,
+          "torso_vx": 21.781104959187502,
+          "pitch": 0.07100279759158148,
+          "energy": 0.0,
+          "motor_work": 296.63165328472473,
+          "damping_loss": 292.6154426118361,
+          "residual_energy_loss": 4.016210672888633,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 22.987163743821885,
+          "torso_vx": 21.73130926092681,
+          "pitch": 0.11538721002491731,
+          "energy": 0.0,
+          "motor_work": 335.49985697468003,
+          "damping_loss": 332.2423375691981,
+          "residual_energy_loss": 3.2575194054819008,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 22.979675142231695,
+          "torso_vx": 21.944024480356337,
+          "pitch": 0.16799175797258575,
+          "energy": 0.0,
+          "motor_work": 368.81792185462876,
+          "damping_loss": 371.95065721536355,
+          "residual_energy_loss": -3.1327353607347845,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 23.017461783891015,
+          "torso_vx": 22.306485447890953,
+          "pitch": 0.23265631917899393,
+          "energy": 0.0,
+          "motor_work": 404.8283187221041,
+          "damping_loss": 410.3929564778392,
+          "residual_energy_loss": -5.564637755735134,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "substep": 41,
+      "contact_geoms": [
+        "bfoot"
+      ],
+      "target_root_vx": 25.0,
+      "compatible": true,
+      "contact_velocity_change": [
+        4.440892098500626e-15,
+        4.440892098500626e-16
+      ],
+      "joint_velocity_change": [
+        3.4296481135248964,
+        11.938197478097027,
+        7.431834810129583,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_joint_speed": 19.292665050238945,
+      "initial_energy": 0.0,
+      "initial_com_vx": 23.09446674150648,
+      "trace": [
+        {
+          "substeps": 1,
+          "com_vx": 23.025924302215685,
+          "torso_vx": 24.890887800817,
+          "pitch": 0.005122739938477849,
+          "energy": 0.0,
+          "motor_work": 33.470763503380994,
+          "damping_loss": 53.403121458382586,
+          "residual_energy_loss": -19.932357955001592,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 2,
+          "com_vx": 22.987459424343417,
+          "torso_vx": 24.36983738480267,
+          "pitch": -0.008657594668189031,
+          "energy": 0.0,
+          "motor_work": 78.81580497088393,
+          "damping_loss": 112.77150772211647,
+          "residual_energy_loss": -33.955702751232536,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 3,
+          "com_vx": 22.898169566630305,
+          "torso_vx": 23.620484328862148,
+          "pitch": -0.02263917611924743,
+          "energy": 0.0,
+          "motor_work": 129.9777744111363,
+          "damping_loss": 176.08639166627395,
+          "residual_energy_loss": -46.10861725513766,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 4,
+          "com_vx": 22.755751046067484,
+          "torso_vx": 22.766746986610503,
+          "pitch": -0.030644163311869747,
+          "energy": 0.0,
+          "motor_work": 180.9676677266102,
+          "damping_loss": 237.9581110990442,
+          "residual_energy_loss": -56.990443372434015,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 5,
+          "com_vx": 22.602518812380165,
+          "torso_vx": 21.856565073679743,
+          "pitch": -0.02763236059150289,
+          "energy": 0.0,
+          "motor_work": 234.25957295288643,
+          "damping_loss": 291.7117339627789,
+          "residual_energy_loss": -57.45216100989248,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 6,
+          "com_vx": 22.438086875740602,
+          "torso_vx": 21.17384720305905,
+          "pitch": -0.007812629004493445,
+          "energy": 0.0,
+          "motor_work": 282.54845454447286,
+          "damping_loss": 336.4339637525001,
+          "residual_energy_loss": -53.88550920802726,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 7,
+          "com_vx": 22.245383568800694,
+          "torso_vx": 20.590781078366838,
+          "pitch": 0.041504288996309036,
+          "energy": 0.0,
+          "motor_work": 319.12519283309655,
+          "damping_loss": 378.11750077108525,
+          "residual_energy_loss": -58.9923079379887,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 8,
+          "com_vx": 22.208496733245603,
+          "torso_vx": 20.748859830444953,
+          "pitch": 0.10354586754986203,
+          "energy": 0.0,
+          "motor_work": 350.37508668892184,
+          "damping_loss": 422.6020408444679,
+          "residual_energy_loss": -72.22695415554608,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 9,
+          "com_vx": 22.238968551636283,
+          "torso_vx": 21.149349235788897,
+          "pitch": 0.1718164845675835,
+          "energy": 0.0,
+          "motor_work": 376.75883729335385,
+          "damping_loss": 469.0413755817043,
+          "residual_energy_loss": -92.28253828835045,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "substeps": 10,
+          "com_vx": 22.337335509413936,
+          "torso_vx": 21.65743774888178,
+          "pitch": 0.2487209017000213,
+          "energy": 0.0,
+          "motor_work": 416.38724182650043,
+          "damping_loss": 514.8732431046101,
+          "residual_energy_loss": -98.48600127810965,
+          "ground_impulse_xz": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

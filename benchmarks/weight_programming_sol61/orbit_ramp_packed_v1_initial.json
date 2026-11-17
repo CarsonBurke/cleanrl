@@ -1,0 +1,43 @@
+{
+  "code_sha256": "9bc835d7ed034a7ae4fc8bd299926a2fca2836f5cdeae0409204ba98dc3d50d9",
+  "endpoint_sha256": "60eef10db12c8a0065ab7fac6cd9d946ee49430eaff605a5a6ec43f9d6e7de52",
+  "pointwise": {
+    "states": 3072,
+    "active": 3021,
+    "differing": 0,
+    "max_abs": 0.0
+  },
+  "replay": {
+    "episodes": 160,
+    "differing": 0,
+    "return_max_abs": 0.0,
+    "top_streak_differing": 0
+  },
+  "graph_latency": {
+    "source": {
+      "cuda_interval_us_per_forward": 151.461181640625,
+      "wall_us_per_forward": 154.84595399175305,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "Warmed batch-16 CUDA graph replay including device copy, inactive tracking"
+    },
+    "original": {
+      "cuda_interval_us_per_forward": 477.9224853515625,
+      "wall_us_per_forward": 480.3158630093094,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "Warmed batch-16 CUDA graph replay including device copy, inactive tracking"
+    },
+    "packed": {
+      "cuda_interval_us_per_forward": 409.7878723144531,
+      "wall_us_per_forward": 413.3827990008285,
+      "batch_size": 16,
+      "warmup": 100,
+      "iterations": 1000,
+      "scope": "Warmed batch-16 CUDA graph replay including device copy, inactive tracking"
+    }
+  },
+  "tensorboard_run": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__weight_programming_sol61_ramp_packed_diagnostic__1__1793739997"
+}

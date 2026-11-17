@@ -1,0 +1,301 @@
+{
+  "protocol": "One original-state720-decision pure fixed-weight current-shape centrifugal counterprobe; not a full-reset or benchmark score",
+  "code_sha256": "2166eec6586adf10dbfa74b2eca22c1c0ca0ef08a400ef5ec936807b9a0ff6ae",
+  "compiled_features_sha256": "65fa4c2c3a949f273fc1705e81209e2e93f4b1bb79b729cfaf8021d1387526ec",
+  "source_sha256": "f9a110529b8dacae51dece3a7a110c93ba4302cdf9b1c6d78f3256768acf2ac8",
+  "budget_ms": 250,
+  "status": "720_uninterrupted_native_decisions_completed",
+  "qshape": [
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032
+  ],
+  "initial_state": [
+    0.10113404818082808,
+    0.34696221508111735,
+    1.2950299991657754,
+    0.8045213711411303,
+    0.04103848977918634,
+    0.0010187723251052325,
+    -0.8113897414769279,
+    0.045926503733108595,
+    0.20554249922225032,
+    23.50080289349001,
+    -0.8520432085192953,
+    20.943951023931955,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "baseline_Dcomp_final": {
+    "decisions": 720,
+    "initial_pace": 17.485949031585946,
+    "late_pace": -0.21841686964035034,
+    "root_vx": -2.7506865348957117e-09,
+    "root_omega": 3.147956861307376e-09,
+    "total_body_turns": 10.802664991115725,
+    "shape_error_rms": 0.14466681766199108,
+    "maximum_shape_error": 0.6069542917558775,
+    "native_energy": [
+      139.17422634312288,
+      1.4988101731195986e-14
+    ],
+    "native_total_energy_change": -4760.95771669078,
+    "motor_work": 839.4810136588302,
+    "implicit_euler_damping_work": -3368.7389001436645,
+    "added_motor_work_over_clipped_base": 1259.3921064804638,
+    "saturation_fraction": 0.30439814814814814,
+    "first_decision_omega_below_half_operating": 73
+  },
+  "only_architecture_change": "Replace fixed A(qshape) by -0.5*compiled_dI/dq(current_joint_angles)/gear; root omega and original spring preload/damping compensation remain unchanged.",
+  "action_path": "Public raw17, fixed21-angle sin/cos layer, fixed linear inertia-gradient readout, products, and clipping. NumPy+NPZ only; no model, geometry, optimizer, lookup, or neural training.",
+  "nominal_coefficient_parity": {
+    "current_shape_A": [
+      -0.004730614367872477,
+      0.002016101498156786,
+      -0.001347286393865943,
+      0.003876001574099064,
+      -0.00017493785708211362,
+      0.00037275603972375393
+    ],
+    "original_A": [
+      -0.004730614367872477,
+      0.0020161012653261423,
+      -0.001347286393865943,
+      0.003876001574099064,
+      -0.00017493772611487657,
+      0.0003727560688275844
+    ],
+    "max_A_error": 2.3283064365386963e-10,
+    "max_B_error": 0.0
+  },
+  "architecture": {
+    "trig_frequencies": 21,
+    "trig_features": 42,
+    "frequency_entries": 126,
+    "inertia_readout_weights": 42,
+    "fixed_bias_damping_and_gear_weights": 18,
+    "learned_parameters": 0
+  },
+  "final": {
+    "decisions": 720,
+    "initial_pace": 17.4212865697038,
+    "late_pace": -0.21841686964035034,
+    "total_body_turns": 6.319470471607373,
+    "root_vx": -1.903104348734016e-09,
+    "root_omega": 3.17753797856031e-12,
+    "shape_error_rms": 0.12482799324563641,
+    "maximum_shape_error": 0.7465453390800979,
+    "motor_work": 885.3015075030019,
+    "implicit_euler_damping_work": -2868.187490242963,
+    "saturation_fraction": 0.31666666666666665,
+    "first_root_omega_below_half_initial": 36,
+    "native_energy": [
+      112.87374044071981,
+      2.1627958027828894e-15
+    ],
+    "native_total_energy_change": -4787.258202593183
+  },
+  "inference": {
+    "calls": 720,
+    "wall_us_median": 15.8155,
+    "wall_us_p95": 22.230050000000002,
+    "scope": "Single-row CPU Python/NumPy fixed-feature forward calls during the one replay; excludes environment, model diagnostics, logging, and IO."
+  },
+  "first_twelve_decisions": [
+    {
+      "decision": 0,
+      "root_omega": 20.943951023931955,
+      "root_vx": 23.50080289349001,
+      "shape_error": 0.0,
+      "command": [
+        -0.46603691577911377,
+        0.9664379954338074,
+        -0.5889484286308289,
+        0.4831199645996094,
+        0.015116684138774872,
+        0.5745940804481506
+      ],
+      "reward": 21.859781002769697
+    },
+    {
+      "decision": 1,
+      "root_omega": 20.943950892106347,
+      "root_vx": 21.077187656797783,
+      "shape_error": 2.048662209738515e-08,
+      "command": [
+        -0.4660368859767914,
+        0.9664379358291626,
+        -0.5889483690261841,
+        0.4831201136112213,
+        0.015116764232516289,
+        0.5745941400527954
+      ],
+      "reward": 19.85670572653315
+    },
+    {
+      "decision": 2,
+      "root_omega": 20.94395096281399,
+      "root_vx": 19.66936598674758,
+      "shape_error": 4.3958457163191226e-08,
+      "command": [
+        -0.46603691577911377,
+        0.9664379358291626,
+        -0.5889484286308289,
+        0.4831201136112213,
+        0.015116852708160877,
+        0.5745941996574402
+      ],
+      "reward": 19.883721547177693
+    },
+    {
+      "decision": 3,
+      "root_omega": 20.94395123994076,
+      "root_vx": 20.685159692901127,
+      "shape_error": 4.541992195508054e-08,
+      "command": [
+        -0.46603691577911377,
+        0.9664379358291626,
+        -0.5889483690261841,
+        0.4831200838088989,
+        0.015116865746676922,
+        0.5745941996574402
+      ],
+      "reward": 21.702773372786105
+    },
+    {
+      "decision": 4,
+      "root_omega": 22.10938724774092,
+      "root_vx": 22.795456741529968,
+      "shape_error": 0.09947854365783965,
+      "command": [
+        -0.695129930973053,
+        1.0,
+        -0.8785655498504639,
+        0.6594216227531433,
+        0.011607227846980095,
+        0.5861532092094421
+      ],
+      "reward": 23.729047463358476
+    },
+    {
+      "decision": 5,
+      "root_omega": 22.144691203851483,
+      "root_vx": 24.506716790984356,
+      "shape_error": 0.07192262339635135,
+      "command": [
+        -0.6922383904457092,
+        0.8358427286148071,
+        -0.6188862323760986,
+        0.6783068776130676,
+        0.03849860653281212,
+        0.5985024571418762
+      ],
+      "reward": 23.60166840597458
+    },
+    {
+      "decision": 6,
+      "root_omega": 21.463657792117534,
+      "root_vx": 22.974117634571677,
+      "shape_error": 0.04356186345302353,
+      "command": [
+        -0.7235181331634521,
+        0.7649603486061096,
+        -0.4867924451828003,
+        0.6299207806587219,
+        0.07742228358983994,
+        0.6108697056770325
+      ],
+      "reward": 21.054535291352245
+    },
+    {
+      "decision": 7,
+      "root_omega": 21.45342093068932,
+      "root_vx": 20.202643102759282,
+      "shape_error": 0.05637977022889703,
+      "command": [
+        -0.6829080581665039,
+        0.9237602353096008,
+        -0.5643218755722046,
+        0.6177668571472168,
+        0.09164518117904663,
+        0.6217638254165649
+      ],
+      "reward": 19.170351163254626
+    },
+    {
+      "decision": 8,
+      "root_omega": 21.53441887414696,
+      "root_vx": 19.25292126920521,
+      "shape_error": 0.02407320114701332,
+      "command": [
+        -0.5669331550598145,
+        1.0,
+        -0.6763054728507996,
+        0.5844752788543701,
+        0.0389169342815876,
+        0.6049505472183228
+      ],
+      "reward": 18.786318634342685
+    },
+    {
+      "decision": 9,
+      "root_omega": 22.17514857525506,
+      "root_vx": 18.01033077926162,
+      "shape_error": 0.3214274831024712,
+      "command": [
+        -1.0,
+        0.9580304622650146,
+        -0.9941118955612183,
+        0.8443818688392639,
+        0.0760788768529892,
+        0.5939739942550659
+      ],
+      "reward": 19.408087551317763
+    },
+    {
+      "decision": 10,
+      "root_omega": 26.520947483718388,
+      "root_vx": 21.73234323899888,
+      "shape_error": 0.48671311933362277,
+      "command": [
+        -1.0,
+        0.009407531470060349,
+        -0.6945301294326782,
+        1.0,
+        0.7058230638504028,
+        0.8472163081169128
+      ],
+      "reward": 23.112862980920752
+    },
+    {
+      "decision": 11,
+      "root_omega": 19.084320576368132,
+      "root_vx": 22.547575000029642,
+      "shape_error": 0.17875541951371632,
+      "command": [
+        0.46739357709884644,
+        -0.7049298882484436,
+        -0.09606778621673584,
+        0.44428515434265137,
+        0.682579755783081,
+        0.8423136472702026
+      ],
+      "reward": 19.40224533867824
+    }
+  ],
+  "unmodeled_terms": [
+    "Shape-velocity Coriolis and other velocity-product forces.",
+    "Changing state during each50ms motor hold and clipped damping compensation.",
+    "Finite contact impulses and soft joint-limit reactions outside the nominal spring law."
+  ],
+  "native_ms": 88.96617199934553,
+  "artifact_sha256": "4b2b67eaa4ed2dc190bd3574aa96958cc66d2ef6a69c129e48ee38355b3453f4",
+  "wall_through_artifact_ms": 92.89061299932655
+}

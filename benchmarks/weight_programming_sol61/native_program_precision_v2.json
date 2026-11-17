@@ -1,0 +1,60 @@
+{
+  "protocol": "restored-state precision and perturbation diagnostic, not reset returns",
+  "native_ms": 328.45669600646943,
+  "records": [
+    {
+      "variant": "full64",
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0,
+      "late_pace": 14.230484428561246,
+      "program_return": 1759.2097038056515,
+      "final_rms": 3.975984587678693e-06,
+      "maximum_gait_rms": 0.004216953857942063
+    },
+    {
+      "variant": "action32",
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0,
+      "late_pace": -0.30850221633513564,
+      "program_return": 881.7332790215714,
+      "final_rms": 2.4790297960083003,
+      "maximum_gait_rms": 2.758376795885775
+    },
+    {
+      "variant": "observation32",
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0,
+      "late_pace": -0.2308949299266653,
+      "program_return": 1076.6837130764206,
+      "final_rms": 2.541134149913544,
+      "maximum_gait_rms": 2.7285733446441798
+    },
+    {
+      "variant": "weights32",
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0,
+      "late_pace": -0.4245285353713581,
+      "program_return": 850.7604501376584,
+      "final_rms": 2.401302894731839,
+      "maximum_gait_rms": 2.72654651662834
+    },
+    {
+      "variant": "noise64_1e-5",
+      "dtype": "float64",
+      "initial_normalized_noise": 1e-05,
+      "late_pace": -0.2738482642709791,
+      "program_return": 764.9084831941811,
+      "final_rms": 2.521987014734656,
+      "maximum_gait_rms": 2.7030079432068415
+    },
+    {
+      "variant": "noise64_1e-4",
+      "dtype": "float64",
+      "initial_normalized_noise": 0.0001,
+      "late_pace": -0.44545203622513035,
+      "program_return": 761.1220509352083,
+      "final_rms": 2.4602696466733645,
+      "maximum_gait_rms": 2.712227838187874
+    }
+  ]
+}

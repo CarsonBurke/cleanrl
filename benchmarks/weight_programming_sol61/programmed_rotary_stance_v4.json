@@ -1,0 +1,382 @@
+{
+  "protocol": "One actual1000-decision seed1 reset after128 sequential recurrent NumPy/C parity calls;250ms after reported preparation. Exploratory only, no training/heldout/baseline rerun/GPU.",
+  "status": "wall_budget_partial_episode",
+  "seed": 1,
+  "budget_ms": 250,
+  "code_sha256": "2c5834216441b5a2542c7c7e7c10a1a31d592bb7751677ba2d2fcd30d4422f02",
+  "source_v2_sha256": "015a8b709adf1799d91aefeb984536ebcd2112ee7861bdce6ec7eb4422311dcf",
+  "air90_source_sha256": "389f6cedc5ddce17c24a607cadf4df8d19b963d2c201086c6f298b7cab435e84",
+  "build": {
+    "compiler": "cc (GCC) 16.2.1 20260810",
+    "command": [
+      "cc",
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "/home/marvin/Documents/repositories/cleanrl/analysis/weight_programming_sol61/programmed_rotary_stance_v4.c",
+      "-o",
+      "/home/marvin/Documents/repositories/cleanrl/.cache/weight_programming_sol61/programmed_rotary_stance_v4/ca213404f429b9b0ad51e1f9818ac6ece91b1907a61ac3143a14dd64134aecff/kernel.so",
+      "-lm"
+    ],
+    "cached": false,
+    "cache_key": "ca213404f429b9b0ad51e1f9818ac6ece91b1907a61ac3143a14dd64134aecff",
+    "compiler_ms": 2752.8371990047162,
+    "tooling_ms": 2790.918988001067,
+    "source_sha256": "2437edb54dee4ec6740827821485199d53ebeb4c3ceb5425daf2a41ce71f820e",
+    "library_sha256": "9774915fb456e1eea1bc1488b491827d03ec1e4a65b4f4899513b1fe8524a7f5",
+    "weights_sha256": "f02e90d418cb85104de940a5b661ecca8f552b8670ed0da99cf985153fe241cd",
+    "fast_math": false
+  },
+  "preparation_after_top_level_imports_ms": 5621.561523003038,
+  "architecture": {
+    "deployed_scalar_entries": 1744,
+    "nonzero_entries": 691,
+    "hidden_neurons": 3,
+    "permutation_nonzero_weights": 3,
+    "air_feedback_logical_scalars": 90,
+    "learned_parameters": 0
+  },
+  "recurrence": {
+    "P": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "readout": [
+      3.0,
+      0.0,
+      0.0
+    ],
+    "reset": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rule": "p=readout dot h; action uses p and the current observation; h_next=P h exactly once per forward.",
+    "derivation": "Desired0.3s rotation has0.15s half period; three50ms decisions give one pressure3 stance pulse and two pressure0 recovery actions, mean pressure1 per complete3-step cycle.",
+    "reset_protocol": "Both NumPy and C hidden buffers reset before128-sequence parity and again after parity before the first true episode action. No event resets, external clock or warmup forward.",
+    "instance_ownership": "Immutable C weights; input/output/hidden/diagnostic buffers belong to each Python actor instance, no global mutable hidden state."
+  },
+  "head": {
+    "stance": "Corrected v2 head: desired Fx,Fz,tau scaled by pressure before allocation; rho and torque/normal lever ratio preserved analytically. Beta and remaining swing/global COM-relative formulas unchanged.",
+    "air": "When pressure0, bypass FK/wrench/swing and apply exactly shared A*Omega^2+B+air_gain*[jointq-air_shape,jointv], motor clipped. No extra D compensation or v3 pump."
+  },
+  "runtime": "Explicitly recurrent pure frozen NPZ/C activation graph; raw17 and private3-neuron state only. No model, planner, optimizer, energy observer, external clock or environment query inside actor.",
+  "numerical_limits": "No fast math; C serial reductions/libm trig can differ from NumPy. Phase/hidden equality is required exact; action tolerance1e-4 is checked before episode.",
+  "prediction": "Periodic commanded unloading/recovery may avoid the quiet static v2 equilibrium; actual stance/flight and coherent acceleration are measured, not assumed.",
+  "initial_raw17": [
+    0.09009273926518707,
+    -0.07116807745607326,
+    0.08972988942744878,
+    -0.03763370959790291,
+    -0.015334710205484867,
+    0.06554051876408837,
+    -0.01816017272616774,
+    0.009918737534611893,
+    0.0294132496655526,
+    0.002842224131579679,
+    0.0546712986612447,
+    -0.0736454087001667,
+    -0.016290994799305278,
+    -0.04821193126799783,
+    0.05988462126346276,
+    0.003972210748165899,
+    -0.029245675096508862
+  ],
+  "parity": {
+    "sequential_forwards": 128,
+    "selection": "128 uniformly spaced recorded v2 observations; hidden advances across the entire sequence, no independent per-row reset.",
+    "max_action_abs": 2.384185791015625e-06,
+    "action_rms": 2.2552764278316317e-07,
+    "pressure_and_hidden_exact": true,
+    "bit_exact_actions": false,
+    "worst_saved_index": 306,
+    "worst_motor": 1,
+    "diagnostic_max_abs_by_name": {
+      "pressure": 0.0,
+      "hidden_before_0": 0.0,
+      "hidden_before_1": 0.0,
+      "hidden_before_2": 0.0,
+      "hidden_after_0": 0.0,
+      "hidden_after_1": 0.0,
+      "hidden_after_2": 0.0,
+      "rear_fraction": 1.7881393432617188e-07,
+      "front_fraction": 1.7881393432617188e-07,
+      "rear_beta": 1.3113021850585938e-06,
+      "front_beta": 1.2814998626708984e-06,
+      "desired_Fz": 0.0003662109375,
+      "desired_tau": 0.0,
+      "desired_Fx": 0.00018310546875,
+      "allocated_ground_tau": 0.0010986328125
+    },
+    "hidden_after128": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "ms": 53.911251001409255
+  },
+  "episode_hidden_initial": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "episode_wall_ms": 199.5748490007827,
+  "parity_plus_episode_within_250ms": false,
+  "first12_recurrent_steps": [
+    {
+      "decision": 0,
+      "pressure": 3.0,
+      "hidden_before": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 1,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "decision": 2,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden_after": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 3,
+      "pressure": 3.0,
+      "hidden_before": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 4,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "decision": 5,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden_after": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 6,
+      "pressure": 3.0,
+      "hidden_before": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 7,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "decision": 8,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden_after": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 9,
+      "pressure": 3.0,
+      "hidden_before": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "decision": 10,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "hidden_after": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "decision": 11,
+      "pressure": 0.0,
+      "hidden_before": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "hidden_after": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "recurrent_sequence": {
+    "pressure_exact_expected_pattern": true,
+    "pressure_mean": 1.0,
+    "stance_decisions": 65,
+    "air_decisions": 130,
+    "final_hidden": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "physical_diagnostics": {
+    "actual_motor_work": 3338.8819102592993,
+    "H_range": [
+      -6.469975526625803,
+      11.43463166664371
+    ],
+    "Vcom_x_range": [
+      -0.8230291009907051,
+      0.9816807182315092
+    ],
+    "useful_energy_initial": 88.31289720406704,
+    "useful_energy_final": 60.09391504843934,
+    "last_native_phase_contact_free_fraction": 0.4153846153846154,
+    "air_last_native_phase_contact_free_fraction": 0.5615384615384615,
+    "stance_last_native_phase_contact_free_fraction": 0.12307692307692308,
+    "contact_scope": "data.ncon outside actor after env.step: contacts used by the last native substep, not proof of contact absence throughout the50ms hold.",
+    "energy_scope": "Useful coherent energy feature from public observations and fixed compiled COM/H weights, not total native energy or integrated losses. Post-run batch FP64 arithmetic with the deployed FP32 constants."
+  },
+  "final": {
+    "decisions": 195,
+    "final_raw17": [
+      -0.1554495791503059,
+      0.015624662926915884,
+      0.474376155668959,
+      -0.054086201164384604,
+      -0.0672919924932021,
+      -0.6397499887567597,
+      0.18140318836538613,
+      0.23991535628397617,
+      0.6347140407380595,
+      -0.4728869563963468,
+      0.18031676857042409,
+      -0.7548951360097392,
+      0.8073404346515028,
+      -3.0020918031800683,
+      -2.413466626191393,
+      0.6726059380737615,
+      0.6577941373954534
+    ],
+    "first48_mean_reward": -0.5220408381062392,
+    "late120_mean_reward": 0.5032312940784596,
+    "late120_mean_run_reward": 0.8248091579703789,
+    "forward_displacement": 5.412208996660891,
+    "total_turns": 0.013813493656444284,
+    "saturation_fraction": 0.4581196581196581,
+    "environment_terminated": false,
+    "environment_truncated": false
+  },
+  "partial_accumulated_reward": 44.743432490972324,
+  "inference": {
+    "calls": 195,
+    "median_us": 2.15,
+    "p95_us": 11.63799999999997,
+    "total_ms": 0.8003350000000001,
+    "scope": "Observed single-row CPU recurrent ctypes/C actor including FP32 input copy and hidden update; physics excluded. No matched GPU speed claim."
+  },
+  "parity_and_native_calculation_ms": 330.08521900046617,
+  "all_calculation_within_250ms": false,
+  "budget_scope": "250ms after imports/build/binding/model construction and seed1 reset. Includes128 sequence parity calls, explicit hidden resets, one actual episode and diagnostic summaries; final artifact IO separate.",
+  "artifact_sha256": "ff250b3c6f19250e585f998b338cdd36589b2c7bbd7e4e3c756ba91cb4023094",
+  "main_through_artifact_ms": 6090.335503002279,
+  "timing_scope_note": "Main elapsed begins after top-level NumPy/ctypes imports; no whole-process end-to-end speed claim."
+}

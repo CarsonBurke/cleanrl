@@ -1,0 +1,3259 @@
+{
+  "protocol": "bounded native q-only projected force continuation; not a validated cycle or reset score",
+  "code_sha256": "fcb243f2b19a4474ce6ae5b02a7ab3dacf296a7ac725e8808c11d08e17d090d8",
+  "input_artifact_sha256": "4f74d71d48eb08ab1fa19535fd07699428f5a2f49b724b9f562eaeaf2c9cdd63",
+  "starting_v2_force_rms": 5.439962574191015,
+  "q_priors_or_bounds": false,
+  "mean_horizontal_speed": 22.31043855945458,
+  "contact_note": "Loaded counts are native inverse-constraint forces for each candidate q/v/a, not forward-policy rollout evidence.",
+  "budget_ms": 250.0,
+  "steps": [
+    {
+      "index": 0,
+      "jacobian_ms": 16.575121000641957,
+      "initial": {
+        "normalized_force_rms": 5.439962574191015,
+        "root_force_rms": [
+          467.45211117303967,
+          1544.783721250265,
+          653.5209901020941
+        ],
+        "motor_force_rms": [
+          142.0258507605665,
+          112.98977304864924,
+          56.42734741179215,
+          265.09671585292415,
+          198.96677922256458,
+          127.03490476533749
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.015402467126512165,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 7,
+          "bfoot": 1
+        },
+        "minimum_foot_gaps": [
+          -0.008913334649137433,
+          -0.05081165205012832
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 832.4493095486627,
+          "predicted_reduction": 5258.325860382329,
+          "actual_reduction": 4494.325395999146,
+          "normalized_force_rms": 2.1505158419275734,
+          "root_force_rms": [
+            217.87462344777677,
+            546.047377487375,
+            216.54916804818313
+          ],
+          "motor_force_rms": [
+            136.9449916920618,
+            80.52360021864747,
+            21.951617475900086,
+            195.86556303840337,
+            139.55060217967562,
+            52.33627471576161
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.6666666666666666,
+          "interior_held_groups": 16,
+          "mean_boundary_margin": 0.017275317160321157,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 5
+          },
+          "minimum_foot_gaps": [
+            0.001427556240538086,
+            -0.055228723218680414
+          ],
+          "changed_loaded_contact_phases": [
+            7,
+            10,
+            30
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.863865997525863,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 12.11517682926564,
+        "normal_residual_norm": 0.05022051290893099,
+        "condition_estimate": 18.7225859509622
+      },
+      "directional_check": {
+        "step": 3.2804670585925546e-07,
+        "relative_error": 6.6847921151144225e-06,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.8547065197804928,
+      "relative_lm_damping": 2.6999999999999996e-05,
+      "iteration_native_ms": 26.427089993376285
+    },
+    {
+      "index": 1,
+      "jacobian_ms": 15.58132299396675,
+      "initial": {
+        "normalized_force_rms": 2.1505158419275734,
+        "root_force_rms": [
+          217.87462344777677,
+          546.047377487375,
+          216.54916804818313
+        ],
+        "motor_force_rms": [
+          136.9449916920618,
+          80.52360021864747,
+          21.951617475900086,
+          195.86556303840337,
+          139.55060217967562,
+          52.33627471576161
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.6666666666666666,
+        "interior_held_groups": 16,
+        "mean_boundary_margin": 0.017275317160321157,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 5
+        },
+        "minimum_foot_gaps": [
+          0.001427556240538086,
+          -0.055228723218680414
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 27427.136628026197,
+          "predicted_reduction": 780.3172110380663,
+          "actual_reduction": -26594.687318477536,
+          "normalized_force_rms": 12.34394512572104,
+          "root_force_rms": [
+            1146.31438141637,
+            3950.357859084647,
+            531.8591880030164
+          ],
+          "motor_force_rms": [
+            111.10637634801829,
+            41.6385439259703,
+            253.7426420003625,
+            1450.6334065277276,
+            530.1424038690155,
+            392.54668252588436
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.016429767590529942,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 5
+          },
+          "minimum_foot_gaps": [
+            0.009515201222166605,
+            -0.056870465484485974
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "cost": 1339.9120878453505,
+          "predicted_reduction": 581.932140956648,
+          "actual_reduction": -507.4627782966878,
+          "normalized_force_rms": 2.7283614209970937,
+          "root_force_rms": [
+            237.15355434913118,
+            800.1830603808278,
+            171.02623702459533
+          ],
+          "motor_force_rms": [
+            121.55074153667911,
+            55.75394395803784,
+            103.51118549225397,
+            308.57722455844106,
+            131.84775010178305,
+            85.05396585843383
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.024824983376885656,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 6
+          },
+          "minimum_foot_gaps": [
+            0.006274526865433713,
+            -0.05605022983011597
+          ],
+          "changed_loaded_contact_phases": [
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "cost": 591.4169072512267,
+          "predicted_reduction": 338.9094543377277,
+          "actual_reduction": 241.03240229743597,
+          "normalized_force_rms": 1.8126360596460165,
+          "root_force_rms": [
+            174.48231951174353,
+            461.12288176639134,
+            172.03231320314254
+          ],
+          "motor_force_rms": [
+            123.38255606803136,
+            67.59257270474707,
+            44.42861769790975,
+            185.23058110201666,
+            112.17877157715336,
+            46.08713457691077
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.014985570585243746,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 6
+          },
+          "minimum_foot_gaps": [
+            0.003487644982448662,
+            -0.05563963530537955
+          ],
+          "changed_loaded_contact_phases": [
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              5,
+              4
+            ]
+          ]
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 6.193091991008259,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 10.325349931155097,
+        "normal_residual_norm": 0.056203355071070146,
+        "condition_estimate": 22.999453784219753
+      },
+      "directional_check": {
+        "step": 2.24333212540368e-07,
+        "relative_error": 1.2532269168143008e-05,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.7111999951976672,
+      "relative_lm_damping": 2.6999999999999996e-05,
+      "iteration_native_ms": 28.628250991459936
+    },
+    {
+      "index": 2,
+      "jacobian_ms": 15.877098994678818,
+      "initial": {
+        "normalized_force_rms": 1.8126360596460165,
+        "root_force_rms": [
+          174.48231951174353,
+          461.12288176639134,
+          172.03231320314254
+        ],
+        "motor_force_rms": [
+          123.38255606803136,
+          67.59257270474707,
+          44.42861769790975,
+          185.23058110201666,
+          112.17877157715336,
+          46.08713457691077
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7916666666666666,
+        "interior_held_groups": 10,
+        "mean_boundary_margin": 0.014985570585243746,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 6
+        },
+        "minimum_foot_gaps": [
+          0.003487644982448662,
+          -0.05563963530537955
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 275.6256844835047,
+          "predicted_reduction": 536.2690507546089,
+          "actual_reduction": 315.791222767722,
+          "normalized_force_rms": 1.237438403592735,
+          "root_force_rms": [
+            66.70327895297481,
+            264.81302061678673,
+            134.9963970839322
+          ],
+          "motor_force_rms": [
+            105.55804170798206,
+            42.28971645158681,
+            14.157937161284398,
+            166.43631729194195,
+            70.34397466187612,
+            38.118881036953915
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.041526345316868385,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0038161326873396434,
+            -0.05737218971204555
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            31
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ]
+          ]
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.662932991981506,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 10.58320836018601,
+        "normal_residual_norm": 0.04714052773112998,
+        "condition_estimate": 26.650918343665776
+      },
+      "directional_check": {
+        "step": 3.9752290187340264e-07,
+        "relative_error": 2.0821786132278492e-05,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.5888671410803171,
+      "relative_lm_damping": 2.6999999999999996e-05,
+      "iteration_native_ms": 25.374912002007477
+    },
+    {
+      "index": 3,
+      "jacobian_ms": 15.502452006330714,
+      "initial": {
+        "normalized_force_rms": 1.237438403592735,
+        "root_force_rms": [
+          66.70327895297481,
+          264.81302061678673,
+          134.9963970839322
+        ],
+        "motor_force_rms": [
+          105.55804170798206,
+          42.28971645158681,
+          14.157937161284398,
+          166.43631729194195,
+          70.34397466187612,
+          38.118881036953915
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.041526345316868385,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 4
+        },
+        "minimum_foot_gaps": [
+          0.0038161326873396434,
+          -0.05737218971204555
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 588599.0972093344,
+          "predicted_reduction": 231.16659566792958,
+          "actual_reduction": -588323.4715248508,
+          "normalized_force_rms": 57.18386996781786,
+          "root_force_rms": [
+            1855.9563413329915,
+            16439.89032403228,
+            7174.684544293075
+          ],
+          "motor_force_rms": [
+            94.75929911440292,
+            33.63584898167258,
+            275.2214542841389,
+            685.7085906665383,
+            2459.0673327328327,
+            1428.8175126863714
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.008742537196557487,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3
+          },
+          "minimum_foot_gaps": [
+            0.0015083030826040233,
+            -0.05616548295641914
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10,
+            11
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "cost": 1441755.3462116178,
+          "predicted_reduction": 170.47841180759406,
+          "actual_reduction": -1441479.7205271344,
+          "normalized_force_rms": 89.49721740589412,
+          "root_force_rms": [
+            1245.9970904803642,
+            23536.530261500302,
+            11856.419260237333
+          ],
+          "motor_force_rms": [
+            95.56683554684862,
+            37.40117796195693,
+            134.07135035151543,
+            468.20658963062783,
+            4541.442972531119,
+            2523.4769589761954
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.8125,
+          "interior_held_groups": 9,
+          "mean_boundary_margin": 0.009440462513461645,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3
+          },
+          "minimum_foot_gaps": [
+            0.0025177920764335726,
+            -0.05677014102067578
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10,
+            11
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "cost": 1761518.2024281295,
+          "predicted_reduction": 98.96298439720434,
+          "actual_reduction": -1761242.576743646,
+          "normalized_force_rms": 98.92528612903696,
+          "root_force_rms": [
+            879.3277669830388,
+            25135.02636468015,
+            13287.404401257938
+          ],
+          "motor_force_rms": [
+            100.28803922038409,
+            39.726734017251694,
+            64.79787401353998,
+            1050.9290172670123,
+            5272.161775600162,
+            2893.161591580978
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7916666666666666,
+          "interior_held_groups": 10,
+          "mean_boundary_margin": 0.06979720881561136,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003131257417145941,
+            -0.05707149169371911
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "cost": 16668.02204956255,
+          "predicted_reduction": 52.912436821954,
+          "actual_reduction": -16392.396365079047,
+          "normalized_force_rms": 9.622895743879267,
+          "root_force_rms": [
+            100.96100725408178,
+            2391.708430051973,
+            1298.3142799444613
+          ],
+          "motor_force_rms": [
+            102.86035524866762,
+            40.980756650282196,
+            33.38543177595577,
+            216.95504259175763,
+            527.4822179346385,
+            285.12407399201305
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.03160443567377802,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0034648205475469873,
+            -0.057221922304124026
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "cost": 539.5524576519825,
+          "predicted_reduction": 27.313954566814957,
+          "actual_reduction": -263.92677316847784,
+          "normalized_force_rms": 1.7313329124180958,
+          "root_force_rms": [
+            67.42307577168242,
+            397.3864130170249,
+            213.81594699863714
+          ],
+          "motor_force_rms": [
+            104.19147054275186,
+            41.62861462080602,
+            18.706742979595948,
+            166.35835693632373,
+            98.38223903854097,
+            51.91010275999296
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.04859512409507849,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.00363826455437867,
+            -0.05729707641081638
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            10
+          ],
+          "changed_torque_mean_groups": [
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.03125,
+          "cost": 264.2647551612107,
+          "predicted_reduction": 13.871411322366969,
+          "actual_reduction": 11.360929322293998,
+          "normalized_force_rms": 1.2116672516303282,
+          "root_force_rms": [
+            66.42353814471296,
+            258.85420255563935,
+            130.9507280350949
+          ],
+          "motor_force_rms": [
+            104.87021244796458,
+            41.95753884021109,
+            14.291140285431027,
+            165.1281027077515,
+            69.08324577110766,
+            37.149514331231046
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.040676306804382945,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3
+          },
+          "minimum_foot_gaps": [
+            0.0037266464314569814,
+            -0.05733463816241623
+          ],
+          "changed_loaded_contact_phases": [
+            10
+          ],
+          "changed_torque_mean_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.72662400372792,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 9.52608490456851,
+        "normal_residual_norm": 0.053618138637201745,
+        "condition_estimate": 25.94444026524627
+      },
+      "directional_check": {
+        "step": 3.0865414027568766e-07,
+        "relative_error": 0.00015533565536501146,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 0.8190175504330305,
+      "relative_lm_damping": 8.099999999999999e-06,
+      "iteration_native_ms": 32.63552401040215
+    },
+    {
+      "index": 4,
+      "jacobian_ms": 15.815777995157987,
+      "initial": {
+        "normalized_force_rms": 1.2116672516303282,
+        "root_force_rms": [
+          66.42353814471296,
+          258.85420255563935,
+          130.9507280350949
+        ],
+        "motor_force_rms": [
+          104.87021244796458,
+          41.95753884021109,
+          14.291140285431027,
+          165.1281027077515,
+          69.08324577110766,
+          37.149514331231046
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.040676306804382945,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.0037266464314569814,
+          -0.05733463816241623
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 585370.1837300148,
+          "predicted_reduction": 215.75549922380122,
+          "actual_reduction": -585105.9189748536,
+          "normalized_force_rms": 57.026805769548936,
+          "root_force_rms": [
+            1803.7404368016423,
+            16353.539617558257,
+            7176.096795413305
+          ],
+          "motor_force_rms": [
+            92.73303021903094,
+            37.64946321161526,
+            164.24605710972904,
+            656.3032648137375,
+            2463.58019341191,
+            1430.272540523385
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7708333333333334,
+          "interior_held_groups": 11,
+          "mean_boundary_margin": 0.0032005186975072597,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.002236399169654721,
+            -0.05518707702204709
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            6,
+            11
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "cost": 1407132.4688689923,
+          "predicted_reduction": 159.8647627889403,
+          "actual_reduction": -1406868.204113831,
+          "normalized_force_rms": 88.41607661974001,
+          "root_force_rms": [
+            1237.7209548901942,
+            23278.534692616086,
+            11711.061298518418
+          ],
+          "motor_force_rms": [
+            95.6373121792176,
+            37.680059509882945,
+            79.85531859100283,
+            462.2243569306422,
+            4475.35994409811,
+            2488.6173247911197
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7708333333333334,
+          "interior_held_groups": 11,
+          "mean_boundary_margin": 0.1384305860102839,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0004264566137218706,
+            -0.05626109780562219
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "cost": 2018389.4511877948,
+          "predicted_reduction": 92.92913468873009,
+          "actual_reduction": -2018125.1864326335,
+          "normalized_force_rms": 105.8927510683384,
+          "root_force_rms": [
+            968.1356791461224,
+            26972.395370896702,
+            14212.680717799753
+          ],
+          "motor_force_rms": [
+            100.05562416389564,
+            39.71174440599133,
+            38.62749445199099,
+            1086.0740629140944,
+            5622.287287507782,
+            3088.6169936859524
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.75,
+          "interior_held_groups": 12,
+          "mean_boundary_margin": 0.06952700565705217,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.001998209431118808,
+            -0.05679792808832479
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "cost": 65877.46056219547,
+          "predicted_reduction": 49.71375566793003,
+          "actual_reduction": -65613.19580703425,
+          "normalized_force_rms": 19.13075774798785,
+          "root_force_rms": [
+            161.80096426376969,
+            4788.4344555321795,
+            2581.7824461449254
+          ],
+          "motor_force_rms": [
+            102.43239404486486,
+            40.811664336801044,
+            18.05601433899333,
+            298.25302516491973,
+            1040.0730602745753,
+            565.767847801206
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.06893304618415252,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0028430160186474623,
+            -0.05706629815781453
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "cost": 2753.5454977073373,
+          "predicted_reduction": 25.66917491485626,
+          "actual_reduction": -2489.2807425461265,
+          "normalized_force_rms": 3.9111986637427396,
+          "root_force_rms": [
+            72.25879977546187,
+            952.9826071120585,
+            522.6460874722816
+          ],
+          "motor_force_rms": [
+            103.6404310904495,
+            41.379276276738565,
+            15.113785980237099,
+            174.28439317911085,
+            218.0156104880003,
+            116.1606155556521
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.026276507021052886,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0032800004434045543,
+            -0.057200471919022125
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.03125,
+          "cost": 507.707214223516,
+          "predicted_reduction": 13.03766172765094,
+          "actual_reduction": -243.44245906230532,
+          "normalized_force_rms": 1.6794629006248065,
+          "root_force_rms": [
+            66.58031295078513,
+            383.6511899412553,
+            206.7803524532278
+          ],
+          "motor_force_rms": [
+            104.25238829441679,
+            41.66712527606556,
+            14.143318091756122,
+            164.906823373516,
+            95.66467027644458,
+            50.41691017039338
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.05102835305885378,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003502118547325489,
+            -0.05726755598054539
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.015625,
+          "cost": 293.11266373739045,
+          "predicted_reduction": 6.569599431381174,
+          "actual_reduction": -28.847908576179748,
+          "normalized_force_rms": 1.2760892160934307,
+          "root_force_rms": [
+            66.1265971339191,
+            276.4922782355911,
+            142.5789731738549
+          ],
+          "motor_force_rms": [
+            104.56054899047813,
+            41.812017413339994,
+            14.133887717216913,
+            164.2724990388438,
+            72.93153950078246,
+            38.859191587218575
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.04804454802678182,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0036140816194430714,
+            -0.057301097306449805
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0078125,
+          "cost": 264.5690159997119,
+          "predicted_reduction": 3.2974918575795122,
+          "actual_reduction": -0.3042608385011931,
+          "normalized_force_rms": 1.2123645766291036,
+          "root_force_rms": [
+            66.20884081346416,
+            259.12623321569566,
+            131.391977847555
+          ],
+          "motor_force_rms": [
+            104.71519109537505,
+            41.88470019361556,
+            14.20271383048646,
+            164.55965682884445,
+            69.21223237143846,
+            37.10677647145178
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.045469920789935836,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003670288852154785,
+            -0.05731786779317678
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.00390625,
+          "cost": 262.61282056539335,
+          "predicted_reduction": 1.6519189642619876,
+          "actual_reduction": 1.6519345958173517,
+          "normalized_force_rms": 1.2078742129262405,
+          "root_force_rms": [
+            66.30759105130632,
+            257.8628656097757,
+            130.45022331827641
+          ],
+          "motor_force_rms": [
+            104.79265417051465,
+            41.92110012383892,
+            14.245006389884896,
+            164.8250346915221,
+            68.91026327803594,
+            37.0107784080313
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.043075792807239166,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3
+          },
+          "minimum_foot_gaps": [
+            0.003698448854013478,
+            -0.05732625299248269
+          ],
+          "changed_loaded_contact_phases": [],
+          "changed_torque_mean_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 5.636442991090007,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 9.867265972704601,
+        "normal_residual_norm": 0.04927508659012799,
+        "condition_estimate": 36.13015257779019
+      },
+      "directional_check": {
+        "step": 4.238513285307845e-07,
+        "relative_error": 1.5483114956996956e-05,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "accepted": true,
+      "actual_to_predicted_reduction": 1.0000094626647567,
+      "relative_lm_damping": 2.4299999999999996e-06,
+      "iteration_native_ms": 36.92209199653007
+    },
+    {
+      "index": 5,
+      "jacobian_ms": 15.850819007027894,
+      "initial": {
+        "normalized_force_rms": 1.2078742129262405,
+        "root_force_rms": [
+          66.30759105130632,
+          257.8628656097757,
+          130.45022331827641
+        ],
+        "motor_force_rms": [
+          104.79265417051465,
+          41.92110012383892,
+          14.245006389884896,
+          164.8250346915221,
+          68.91026327803594,
+          37.0107784080313
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.043075792807239166,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.003698448854013478,
+          -0.05732625299248269
+        ]
+      },
+      "checks": [
+        {
+          "alpha": 1.0,
+          "cost": 586527.1749765357,
+          "predicted_reduction": 214.0170008497461,
+          "actual_reduction": -586264.5621559704,
+          "normalized_force_rms": 57.0831350350101,
+          "root_force_rms": [
+            1800.0091014901382,
+            16363.675284223673,
+            7186.231510926687
+          ],
+          "motor_force_rms": [
+            92.59309038545253,
+            39.28412226982631,
+            119.04010082750337,
+            651.502482536007,
+            2468.2647506435496,
+            1432.6856267640756
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.75,
+          "interior_held_groups": 12,
+          "mean_boundary_margin": 0.0044234520796413435,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 3,
+            "bfoot": 1
+          },
+          "minimum_foot_gaps": [
+            -0.0023742058237312402,
+            -0.055178428706245466
+          ],
+          "changed_loaded_contact_phases": [
+            0,
+            6,
+            11
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "cost": 1404188.1111093347,
+          "predicted_reduction": 158.583345165855,
+          "actual_reduction": -1403925.4982887693,
+          "normalized_force_rms": 88.32352496203109,
+          "root_force_rms": [
+            1238.0291865280049,
+            23256.828822301377,
+            11698.5165088451
+          ],
+          "motor_force_rms": [
+            95.71949015975773,
+            37.800095282951254,
+            60.57161309147638,
+            460.68110665696474,
+            4469.706563975451,
+            2485.6255929227236
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.75,
+          "interior_held_groups": 12,
+          "mean_boundary_margin": 0.042495097890459244,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0003347857997577086,
+            -0.05625257881517126
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "cost": 2011195.2354268488,
+          "predicted_reduction": 92.185383768173,
+          "actual_reduction": -2010932.6226062833,
+          "normalized_force_rms": 105.70386399504274,
+          "root_force_rms": [
+            970.3465574787907,
+            26931.94708771049,
+            14186.03901707534
+          ],
+          "motor_force_rms": [
+            100.02055692701143,
+            39.753993172489494,
+            29.328195451898946,
+            1079.7463949132502,
+            5609.941361065694,
+            3082.162763978047
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.75,
+          "interior_held_groups": 12,
+          "mean_boundary_margin": 0.0939327873418373,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0019361584647074465,
+            -0.05678947544515962
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "cost": 78145.44980704055,
+          "predicted_reduction": 49.316119680397875,
+          "actual_reduction": -77882.83698647516,
+          "normalized_force_rms": 20.836059795865726,
+          "root_force_rms": [
+            174.02765734788244,
+            5218.712993823195,
+            2811.632038347381
+          ],
+          "motor_force_rms": [
+            102.38079452372376,
+            40.81336287831476,
+            14.435018796826965,
+            314.24401340520535,
+            1131.824691634123,
+            616.0391561473219
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7291666666666666,
+          "interior_held_groups": 13,
+          "mean_boundary_margin": 0.07056955795601572,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.002797369291921467,
+            -0.057057879110387275
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "cost": 3360.693166784662,
+          "predicted_reduction": 25.46391678927678,
+          "actual_reduction": -3098.080346219269,
+          "normalized_force_rms": 4.320939434110148,
+          "root_force_rms": [
+            73.66189507416098,
+            1056.4032553710279,
+            578.9237290691589
+          ],
+          "motor_force_rms": [
+            103.57617269150175,
+            41.361470695333644,
+            14.07781975492663,
+            176.55444305322035,
+            240.32966930546897,
+            128.2946142185015
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.01868117409896841,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003242948546765295,
+            -0.05719206977510555
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.03125,
+          "cost": 609.8989519671794,
+          "predicted_reduction": 12.93342263190785,
+          "actual_reduction": -347.28613140178606,
+          "normalized_force_rms": 1.8407410222322897,
+          "root_force_rms": [
+            66.84985084699689,
+            425.7019909892106,
+            230.98096110395338
+          ],
+          "motor_force_rms": [
+            104.18148699271579,
+            41.63987937965576,
+            13.98230143501177,
+            165.359914515865,
+            104.62394033655092,
+            55.111334270509786
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.051996938730636266,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003469461484456801,
+            -0.05725916231480925
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.015625,
+          "cost": 322.65774540540343,
+          "predicted_reduction": 6.51707737527129,
+          "actual_reduction": -60.04492484001008,
+          "normalized_force_rms": 1.3388588536623338,
+          "root_force_rms": [
+            66.1531667928266,
+            293.43742528663756,
+            153.12923045121073
+          ],
+          "motor_force_rms": [
+            104.48631347113088,
+            41.780142424028504,
+            14.076812611795114,
+            164.26970773982603,
+            76.52516333056207,
+            40.627729162396975
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.048901803070280137,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0035836462317227896,
+            -0.057292707886411734
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.0078125,
+          "cost": 273.9430072783761,
+          "predicted_reduction": 3.2711302024649864,
+          "actual_reduction": -11.330186712982766,
+          "normalized_force_rms": 1.2336553797519705,
+          "root_force_rms": [
+            66.14585648441307,
+            264.95730637296145,
+            135.2233664205208
+          ],
+          "motor_force_rms": [
+            104.63929191495993,
+            41.85053495876042,
+            14.15515764797727,
+            164.3725951612743,
+            70.47322544287165,
+            37.68054038019276
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.047354266609096696,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.003640970354424705,
+            -0.0573094804976404
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.00390625,
+          "cost": 264.5478849604034,
+          "predicted_reduction": 1.6387129799398286,
+          "actual_reduction": -1.9350643950100448,
+          "normalized_force_rms": 1.2123161600845882,
+          "root_force_rms": [
+            66.2090496999425,
+            259.1134284401017,
+            131.38283217411905
+          ],
+          "motor_force_rms": [
+            104.71592476982657,
+            41.88579602674492,
+            14.19880673182068,
+            164.5609673500441,
+            69.20931876283964,
+            37.10549499017798
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.0453092491389423,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.00366969031285809,
+            -0.05731786675961004
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        },
+        {
+          "alpha": 0.001953125,
+          "cost": 263.13172730733964,
+          "predicted_reduction": 0.8201434596467482,
+          "actual_reduction": -0.5189067419462958,
+          "normalized_force_rms": 1.2090669665015337,
+          "root_force_rms": [
+            66.25615604324395,
+            258.20814507480446,
+            130.73807613641907
+          ],
+          "motor_force_rms": [
+            104.75427736681182,
+            41.90344270465874,
+            14.221599887090699,
+            164.68835380703578,
+            69.00094844850861,
+            37.028965031002286
+          ],
+          "maximum_held_action": 1.0,
+          "saturated_held_fraction": 0.7083333333333334,
+          "interior_held_groups": 14,
+          "mean_boundary_margin": 0.04419131027345247,
+          "boundary_groups": [],
+          "native_inverse_loaded_counts": {
+            "ffoot": 4
+          },
+          "minimum_foot_gaps": [
+            0.0036840647613147204,
+            -0.05732205987968346
+          ],
+          "changed_loaded_contact_phases": [
+            0
+          ],
+          "changed_torque_mean_groups": []
+        }
+      ],
+      "linear_solve": {
+        "native_ms": 6.088491005357355,
+        "stop_code": 7,
+        "iterations": 200,
+        "residual_norm": 9.863708198104472,
+        "normal_residual_norm": 0.05024548433329054,
+        "condition_estimate": 26.462201428204466
+      },
+      "directional_check": {
+        "step": 5.317799398806598e-07,
+        "relative_error": 1.6085499321983764e-05,
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      "iteration_native_ms": 40.375725002377294
+    }
+  ],
+  "blas_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "initial": {
+    "normalized_force_rms": 5.439962574191015,
+    "root_force_rms": [
+      467.45211117303967,
+      1544.783721250265,
+      653.5209901020941
+    ],
+    "motor_force_rms": [
+      142.0258507605665,
+      112.98977304864924,
+      56.42734741179215,
+      265.09671585292415,
+      198.96677922256458,
+      127.03490476533749
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.7083333333333334,
+    "interior_held_groups": 14,
+    "mean_boundary_margin": 0.015402467126512165,
+    "boundary_groups": [],
+    "native_inverse_loaded_counts": {
+      "ffoot": 7,
+      "bfoot": 1
+    },
+    "minimum_foot_gaps": [
+      -0.008913334649137433,
+      -0.05081165205012832
+    ]
+  },
+  "status": "nonlinear_backtracking_no_descent",
+  "final": {
+    "normalized_force_rms": 1.2078742129262405,
+    "root_force_rms": [
+      66.30759105130632,
+      257.8628656097757,
+      130.45022331827641
+    ],
+    "motor_force_rms": [
+      104.79265417051465,
+      41.92110012383892,
+      14.245006389884896,
+      164.8250346915221,
+      68.91026327803594,
+      37.0107784080313
+    ],
+    "maximum_held_action": 1.0,
+    "saturated_held_fraction": 0.7083333333333334,
+    "interior_held_groups": 14,
+    "mean_boundary_margin": 0.043075792807239166,
+    "boundary_groups": [],
+    "native_inverse_loaded_counts": {
+      "ffoot": 3
+    },
+    "minimum_foot_gaps": [
+      0.003698448854013478,
+      -0.05732625299248269
+    ]
+  },
+  "native_inverse_contact_phase_data": [
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.11073642346217914,
+        3.65145847629339e-05
+      ]
+    },
+    {
+      "loaded": {
+        "ffoot": 2793.8547806531797
+      },
+      "foot_gaps": [
+        0.10017838923742915,
+        -0.05732625299248269
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.08310855944626099,
+        0.013402659807746048
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.061392185475603656,
+        0.1334235887539993
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.03685377507871285,
+        0.2632501928325555
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.016045404276958636,
+        0.3183963638617941
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.003698448854013478,
+        0.3040066689050296
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.011073734717005013,
+        0.25206618294094174
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.04623122879251566,
+        0.15914238154075577
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.11454577819317056,
+        0.06413269654157981
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.21352050639376224,
+        0.0012322978425209213
+      ]
+    },
+    {
+      "loaded": {
+        "ffoot": 524.0114344840133
+      },
+      "foot_gaps": [
+        0.30428478103440015,
+        -0.0012921330877290887
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.37524612190728074,
+        0.08942258387041922
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.42290986020785587,
+        0.2426660125951811
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.4233783072702823,
+        0.3293108985639316
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.3916521165462856,
+        0.34620873301458605
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.34262230377932534,
+        0.33791376531369166
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.2883096128000021,
+        0.2970859381290355
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.23767942965768574,
+        0.2332122329973173
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.19513892219475076,
+        0.1404224108288285
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.1662044352978061,
+        0.012842987739421913
+      ]
+    },
+    {
+      "loaded": {
+        "ffoot": 1744.9282536932765
+      },
+      "foot_gaps": [
+        0.15484823383536572,
+        -0.03903584307239437
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.15466611827141302,
+        0.017579871198787178
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.15962448446189897,
+        0.10954990969306659
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.1560344079109902,
+        0.194301124996548
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.14322287287297475,
+        0.22654193490981467
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.13021034414360605,
+        0.2187208294040296
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.1260096428453195,
+        0.17651785609996495
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.13821251871411155,
+        0.11314418903301375
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.16794869631613274,
+        0.04864588758549969
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.21084835976063937,
+        0.006762588318891427
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.23749144370528563,
+        0.0009723236309820138
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.24023980340542928,
+        0.02916786236480827
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.22299854212397302,
+        0.07242108146512259
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.19565225305555378,
+        0.118305737886148
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.16935895129967987,
+        0.15518677640205092
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.14647373391279334,
+        0.14952038043867238
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.12884116717485977,
+        0.13276334306036547
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.11718465110699579,
+        0.09461612842717103
+      ]
+    },
+    {
+      "loaded": {},
+      "foot_gaps": [
+        0.1114937085318158,
+        0.04354567568115755
+      ]
+    }
+  ],
+  "implicit_kinematic_residual_max": 2.7755575615628914e-17,
+  "phase_positions": [
+    [
+      107.02660967654376,
+      -0.042456506890706326,
+      0.1974544354691667,
+      -0.3959123919914306,
+      -0.6019280181289149,
+      -0.024207557305584243,
+      -0.11908595966896661,
+      0.051275786216061534,
+      -0.48953006621932754
+    ],
+    [
+      107.26577315552483,
+      -0.06382208952335039,
+      0.1840309436287945,
+      -0.4826751297903591,
+      -0.5922411255788746,
+      0.0490624482822693,
+      0.10909520074849144,
+      0.2885181837491186,
+      -0.328427539933203
+    ],
+    [
+      107.50769359422388,
+      -0.07520921146136397,
+      0.1536159705533846,
+      -0.5242192399573158,
+      -0.5435877586328579,
+      0.10656436010396919,
+      0.3693685194258749,
+      0.5228749527219907,
+      -0.2047740455490545
+    ],
+    [
+      107.74486133141808,
+      -0.08593352181306782,
+      0.13762103877739904,
+      -0.5373279601504286,
+      -0.4819229641496295,
+      0.14592782468436089,
+      0.49099611374721264,
+      0.8260198352226807,
+      -0.04796248871070692
+    ],
+    [
+      107.97847901241096,
+      -0.09208355750754085,
+      0.12890341803448438,
+      -0.5118038282378351,
+      -0.4114726408701072,
+      0.16579807968810162,
+      0.5056956713179555,
+      1.1539400295349054,
+      0.1289983261530397
+    ],
+    [
+      108.21092528468789,
+      -0.09085957939707384,
+      0.12856368604660273,
+      -0.4377261778305334,
+      -0.3432739757813845,
+      0.1689797259062464,
+      0.5421553364509052,
+      1.1516975507704643,
+      0.34224457494561633
+    ],
+    [
+      108.44531947704611,
+      -0.08247601604967979,
+      0.12360293436606518,
+      -0.3176096089044594,
+      -0.26108616810645535,
+      0.1858155122022631,
+      0.5180435343251026,
+      1.0835566569329254,
+      0.5210602071478373
+    ],
+    [
+      108.68149984864597,
+      -0.07049093266555806,
+      0.11080350832459274,
+      -0.15185623601115852,
+      -0.1753717342812526,
+      0.21725471291966475,
+      0.4535555621298147,
+      0.969635576301987,
+      0.5446684606054737
+    ],
+    [
+      108.91617122406186,
+      -0.0593615090784658,
+      0.08807612663643809,
+      0.04868672466542154,
+      -0.09235915113074371,
+      0.2602143136530322,
+      0.3583951381812163,
+      0.8056344202260866,
+      0.5314527726959934
+    ],
+    [
+      109.1461724237705,
+      -0.052563171001050804,
+      0.059475794210686495,
+      0.26892311187889795,
+      -0.00795639055245452,
+      0.3146346182075165,
+      0.2408995661626168,
+      0.5987297066029573,
+      0.4922155887587526
+    ],
+    [
+      109.3693459616592,
+      -0.05333993428182971,
+      0.03062520536407808,
+      0.4935809352697101,
+      0.08111983978241817,
+      0.3754151786283312,
+      0.10196363886746106,
+      0.36151979162347914,
+      0.42681109614472335
+    ],
+    [
+      109.58719571562504,
+      -0.06350157216552403,
+      0.023648621480195146,
+      0.7311480881196747,
+      0.08098930525645576,
+      0.3588261564342193,
+      -0.09565962111212761,
+      0.09549356475529872,
+      0.28761883986384085
+    ],
+    [
+      109.80189301177718,
+      -0.07940567280019242,
+      0.03004263499805051,
+      0.9558693375831454,
+      0.022172347465629696,
+      0.28085515646944187,
+      -0.32904218398844143,
+      -0.15679230681779255,
+      0.13963354847669962
+    ],
+    [
+      110.01530187454553,
+      -0.10104300493659006,
+      0.05274174557722607,
+      1.14062771520772,
+      -0.07361647170996255,
+      0.1604948709385971,
+      -0.6362243220091734,
+      -0.35875469422835965,
+      -0.006080415194608252
+    ],
+    [
+      110.22477895302525,
+      -0.1172799497796281,
+      0.11298028579604266,
+      1.1424480512192448,
+      -0.14885975467244805,
+      0.03772261936286253,
+      -1.0318935587265001,
+      -0.4967167727213119,
+      -0.13577828505103953
+    ],
+    [
+      110.45454964513264,
+      -0.11787383440254973,
+      0.13670280941159782,
+      1.1212392145180448,
+      -0.22056877259333849,
+      -0.08266066584957919,
+      -1.0359069023191765,
+      -0.6643365760985566,
+      -0.2700399667446499
+    ],
+    [
+      110.67752607966473,
+      -0.10629337330747064,
+      0.17132139400031465,
+      0.964253490019209,
+      -0.21756205291395933,
+      -0.1966263914945158,
+      -1.009350897845153,
+      -0.7368955976602127,
+      -0.3438368080492605
+    ],
+    [
+      110.89798703806139,
+      -0.08578935996000678,
+      0.1966177609236777,
+      0.7435109201800568,
+      -0.17991858551420242,
+      -0.2965695300657684,
+      -0.845317798556797,
+      -0.7377929189244268,
+      -0.3638681867128009
+    ],
+    [
+      111.11697869691164,
+      -0.06325340707668811,
+      0.20938088620924358,
+      0.49371514228791186,
+      -0.13783485377808308,
+      -0.3770695693384337,
+      -0.5826133051678424,
+      -0.6539414581948431,
+      -0.33021312138356507
+    ],
+    [
+      111.33661485238551,
+      -0.04546970429059517,
+      0.20983805941895736,
+      0.2380535554925369,
+      -0.10850322230109258,
+      -0.39700609284885285,
+      -0.28866364819441664,
+      -0.4748376905339937,
+      -0.24276055565882418
+    ],
+    [
+      111.55797610600192,
+      -0.038016317217368145,
+      0.20149960489424362,
+      -0.0076877710883795775,
+      -0.09251593574262529,
+      -0.4031024991526813,
+      -0.02790628978973316,
+      -0.20464826707555603,
+      -0.1064361332795313
+    ],
+    [
+      111.78017239751777,
+      -0.044630714390650215,
+      0.1904624533319753,
+      -0.21460159395076098,
+      -0.06458278008556426,
+      -0.4067329343414501,
+      0.13064452185726047,
+      0.10209474509610662,
+      0.07980940741964587
+    ],
+    [
+      112.00344903669097,
+      -0.05234371738865793,
+      0.16315164253405157,
+      -0.37697054279408,
+      -0.015116461835360695,
+      -0.4086397404606013,
+      0.2982512794479353,
+      0.35822682774030107,
+      0.2916924716948794
+    ],
+    [
+      112.22420523117505,
+      -0.0643235642246452,
+      0.1410150224385327,
+      -0.5062257843910545,
+      0.04637605804014061,
+      -0.41008158209994405,
+      0.388976519521161,
+      0.5848616679003995,
+      0.5094106074138444
+    ],
+    [
+      112.44907902795414,
+      -0.07194761438791415,
+      0.1265598047823738,
+      -0.5202519009942415,
+      0.07984826735721695,
+      -0.4343292530722398,
+      0.43332242668726306,
+      0.7532693769978792,
+      0.6843606163556858
+    ],
+    [
+      112.67550704536191,
+      -0.07371630057581931,
+      0.11890508225177973,
+      -0.46165221093411873,
+      0.10332201336252478,
+      -0.43408581385387657,
+      0.4483440396263965,
+      0.8508477515014238,
+      0.6628152416290434
+    ],
+    [
+      112.90508477597346,
+      -0.06971732862109684,
+      0.11183019318826014,
+      -0.3333019372959981,
+      0.12301714157062796,
+      -0.42970226795157496,
+      0.43533070271054247,
+      0.8587830286764198,
+      0.6192700704127798
+    ],
+    [
+      113.13683084874474,
+      -0.0630339720093463,
+      0.10153318422302547,
+      -0.15000306698560378,
+      0.1388442190389545,
+      -0.4212869770244376,
+      0.40317339331891966,
+      0.7843412958983164,
+      0.5580033486011052
+    ],
+    [
+      113.36873035120988,
+      -0.057147529816125905,
+      0.08501739695997533,
+      0.07061062223347961,
+      0.15103313984460234,
+      -0.41717873550190016,
+      0.3570393849062659,
+      0.6422750820946823,
+      0.48161563647619493
+    ],
+    [
+      113.5979570154762,
+      -0.05473493643511215,
+      0.06290632075505188,
+      0.3078487852615377,
+      0.15968258087566933,
+      -0.41596517509538,
+      0.2931649896030791,
+      0.45444968061981,
+      0.3926567513011207
+    ],
+    [
+      113.82194227972678,
+      -0.05708676187992875,
+      0.03963923822289177,
+      0.5380909105277969,
+      0.16513896778741866,
+      -0.41695825426321803,
+      0.19858758936467352,
+      0.2463136443726902,
+      0.2942244213288192
+    ],
+    [
+      114.03947893635153,
+      -0.06008879640382649,
+      0.03369965768497534,
+      0.6940563418331224,
+      0.10722737157743736,
+      -0.4155264275923391,
+      0.05581223026900353,
+      0.09345193859839883,
+      0.1645000771981024
+    ],
+    [
+      114.25175981479396,
+      -0.058681048049486546,
+      0.04475613684797505,
+      0.7531219492761694,
+      0.011304637602885886,
+      -0.4161284286700422,
+      -0.10257618114455716,
+      -0.005671324917567555,
+      0.02809581512073229
+    ],
+    [
+      114.4600016828537,
+      -0.054225005144695734,
+      0.07715150148576323,
+      0.7108848636539102,
+      -0.09914997968183939,
+      -0.41967252805349414,
+      -0.29041452304581583,
+      -0.055845868042299796,
+      -0.12387818353076581
+    ],
+    [
+      114.66532133418127,
+      -0.04735540609984566,
+      0.12548432752969083,
+      0.5862857483059691,
+      -0.2110518757738164,
+      -0.42154596425953966,
+      -0.4868650657269197,
+      -0.06588435224798991,
+      -0.28264839291947486
+    ],
+    [
+      114.86907785202582,
+      -0.04001963446821392,
+      0.1788804140343911,
+      0.4119634812287313,
+      -0.3173981329807788,
+      -0.41862611646311076,
+      -0.6641923479378086,
+      -0.04450841696464497,
+      -0.4394912875268421
+    ],
+    [
+      115.0750552738379,
+      -0.033706730461378766,
+      0.22102362620835506,
+      0.22304708152956432,
+      -0.4091501988772141,
+      -0.37217444926891047,
+      -0.7563988961379032,
+      -0.032666020524299344,
+      -0.4678213875239402
+    ],
+    [
+      115.28481902524769,
+      -0.029514744935070142,
+      0.24338587402447523,
+      0.03898071276522342,
+      -0.48016480531801414,
+      -0.2953865071766299,
+      -0.7399871824645881,
+      -0.024034455800420795,
+      -0.4769308498710122
+    ],
+    [
+      115.49996783885595,
+      -0.02857447787146493,
+      0.2434272838058193,
+      -0.12885067851579213,
+      -0.5318180109536798,
+      -0.2029765621715543,
+      -0.6132602110657337,
+      -0.015264039934336643,
+      -0.4839356382686052
+    ],
+    [
+      115.72185978634072,
+      -0.03239657321352928,
+      0.22523235894027518,
+      -0.27432596689115596,
+      -0.5704973851060918,
+      -0.10865008285409758,
+      -0.3955236487958566,
+      0.0050145700907536575,
+      -0.4887779062408099
+    ]
+  ],
+  "phase_velocities": [
+    [
+      22.892531398487392,
+      -1.0059933677177044,
+      -2.7777923471108497,
+      -12.158642510027462,
+      -3.143063302282312,
+      8.444252554851333,
+      27.643768912688998,
+      4.626121612530787,
+      -0.07521599785176303
+    ],
+    [
+      23.91634789810695,
+      -2.1365582632644062,
+      -1.3423491840372197,
+      -8.67627377989285,
+      0.9686892550040294,
+      7.327000558785354,
+      22.818116041745807,
+      23.724239753305703,
+      16.110252628612454
+    ],
+    [
+      24.192043869905433,
+      -1.1387121938013582,
+      -3.0414973075409883,
+      -4.154411016695669,
+      4.865336694601674,
+      5.750191182169989,
+      26.027331867738344,
+      23.43567689728721,
+      12.36534943841485
+    ],
+    [
+      23.716773719419848,
+      -1.0724310351703847,
+      -1.599493177598557,
+      -1.3108720193112822,
+      6.166479448322843,
+      3.936346458039169,
+      12.162759432133774,
+      30.314488250069004,
+      15.681155683834758
+    ],
+    [
+      23.361768099287872,
+      -0.6150035694473033,
+      -0.8717620742914656,
+      2.5524131912593506,
+      7.045032327952227,
+      1.9870255003740733,
+      1.4699557570742816,
+      32.792019431222464,
+      17.69608148637466
+    ],
+    [
+      23.244627227693115,
+      0.12239781104670111,
+      -0.03397319878816474,
+      7.407765040730169,
+      6.819866508872269,
+      0.318164621814479,
+      3.6459665132949737,
+      -0.22424787644410582,
+      21.324624879257662
+    ],
+    [
+      23.439419235822356,
+      0.8383563347394054,
+      -0.4960751680537556,
+      12.011656892607403,
+      8.218780767492916,
+      1.6835786296016702,
+      -2.411180212580255,
+      -6.814089383753896,
+      17.881563220222095
+    ],
+    [
+      23.61803715998576,
+      1.1985083384121729,
+      -1.279942604147244,
+      16.575337289330086,
+      8.571443382520274,
+      3.1439200717401636,
+      -6.448797219528796,
+      -11.392108063093831,
+      2.3608253457636397
+    ],
+    [
+      23.467137541588556,
+      1.1129423587092255,
+      -2.272738168815465,
+      20.054296067658004,
+      8.30125831505089,
+      4.2959600733367465,
+      -9.516042394859836,
+      -16.40011560759005,
+      -1.3215687909480245
+    ],
+    [
+      23.000119970863864,
+      0.6798338077414999,
+      -2.860033242575159,
+      22.02363872134764,
+      8.44027605782892,
+      5.4420304554484265,
+      -11.749557201859952,
+      -20.690471362312923,
+      -3.923718393724085
+    ],
+    [
+      22.31735378887123,
+      -0.07767632807789068,
+      -2.8850588846608414,
+      22.465782339081212,
+      8.907623033487269,
+      6.07805604208147,
+      -13.893592729515575,
+      -23.720991497947818,
+      -6.540449261402925
+    ],
+    [
+      21.78497539658366,
+      -1.016163788369432,
+      -0.6976583883882933,
+      23.75671528499646,
+      -0.01305345259624141,
+      -1.6589022194111902,
+      -19.762325997958868,
+      -26.602622686818044,
+      -13.919225628088249
+    ],
+    [
+      21.46972961521385,
+      -1.5904100634668392,
+      0.6394013517855364,
+      22.472124946347073,
+      -5.881695779082606,
+      -7.7970999964777405,
+      -23.33825628763138,
+      -25.22858715730912,
+      -14.798529138714123
+    ],
+    [
+      21.34088627683468,
+      -2.163733213639764,
+      2.269911057917556,
+      18.47583776245746,
+      -9.578881917559224,
+      -12.036028553084476,
+      -30.7182138020732,
+      -20.19623874105671,
+      -14.571396367130786
+    ],
+    [
+      20.947707847972197,
+      -1.6236944843038046,
+      6.023854021881659,
+      0.1820336011524759,
+      -7.52432829624855,
+      -12.277225157573456,
+      -39.56692367173267,
+      -13.796207849295227,
+      -12.969786985643127
+    ],
+    [
+      22.977069210739387,
+      -0.05938846229216199,
+      2.3722523615555158,
+      -2.1208836701199996,
+      -7.170901792089043,
+      -12.038328521244171,
+      -0.4013343592676355,
+      -16.761980337724463,
+      -13.426168169361038
+    ],
+    [
+      22.297643453208593,
+      1.1580461095079084,
+      3.461858458871683,
+      -15.698572449883574,
+      0.3006719679379155,
+      -11.39657256449366,
+      2.65560044740234,
+      -7.255902156165616,
+      -7.379684130461056
+    ],
+    [
+      22.046095839665725,
+      2.0504013347463865,
+      2.529636692336304,
+      -22.07425698391522,
+      3.7643467399756907,
+      -9.994313857125261,
+      16.403309928835608,
+      -0.0897321264214046,
+      -2.0031378663540433
+    ],
+    [
+      21.899165885025695,
+      2.2535952883318666,
+      1.276312528556589,
+      -24.979577789214495,
+      4.2083731736119345,
+      -8.05000392726653,
+      26.270449338895464,
+      8.38514607295837,
+      3.3655065329235843
+    ],
+    [
+      21.96361554738644,
+      1.7783702786092939,
+      0.04571732097137793,
+      -25.566158679537498,
+      2.93316314769905,
+      -1.9936523510419135,
+      29.394965697342574,
+      17.910376766084934,
+      8.745256572474089
+    ],
+    [
+      22.13612536164078,
+      0.7453387073227027,
+      -0.833845452471374,
+      -24.574132658091646,
+      1.5987286558467289,
+      -0.6096406303828461,
+      26.07573584046835,
+      27.018942345843765,
+      13.632442237929288
+    ],
+    [
+      22.219629151585707,
+      -0.661439717328207,
+      -1.103715156226831,
+      -20.69138228623814,
+      2.793315565706103,
+      -0.3630435188768766,
+      15.855081164699364,
+      30.674301217166267,
+      18.624554069917718
+    ],
+    [
+      22.327663917319285,
+      -0.7713002998007714,
+      -2.7310810797923746,
+      -16.2368948843319,
+      4.946631825020356,
+      -0.19068061191512276,
+      16.76067575906748,
+      25.613208264419445,
+      21.18830642752335
+    ],
+    [
+      22.07561944840819,
+      -1.1979846835987276,
+      -2.2136620095518866,
+      -12.92552415969745,
+      6.14925198755013,
+      -0.14418416393427447,
+      9.072524007322574,
+      22.663484016009843,
+      21.771813571896498
+    ],
+    [
+      22.487379677909303,
+      -0.7624050163268947,
+      -1.4455217656158896,
+      -1.4026116603186978,
+      3.347220931707634,
+      -2.4247670972295743,
+      4.434590716610204,
+      16.84077090974797,
+      17.49500089418414
+    ],
+    [
+      22.642801740776974,
+      -0.17686861879051552,
+      -0.7654722530594071,
+      5.859969006012272,
+      2.3473746005307827,
+      0.024343921836322835,
+      1.5021612939133455,
+      9.757837450354456,
+      -2.154537472664242
+    ],
+    [
+      22.95777306115525,
+      0.39989719547224717,
+      -0.7074889063519593,
+      12.835027363812062,
+      1.9695128208103179,
+      0.4383545902301611,
+      -1.3013336915854046,
+      0.793527717499598,
+      -4.354517121626356
+    ],
+    [
+      23.17460727712728,
+      0.668335661175054,
+      -1.0297008965234666,
+      18.329887031039434,
+      1.5827077468326538,
+      0.8415290927137331,
+      -3.215730939162281,
+      -7.444173277810339,
+      -6.126672181167458
+    ],
+    [
+      23.189950246514,
+      0.5886442193220389,
+      -1.6515787263050141,
+      22.06136892190834,
+      1.2188920805647845,
+      0.410824152253747,
+      -4.613400841265375,
+      -14.206621380363405,
+      -7.63877121249103
+    ],
+    [
+      22.922666426632077,
+      0.2412593381013753,
+      -2.2111076204923448,
+      23.723816302805808,
+      0.864944103106699,
+      0.12135604065201533,
+      -6.387439530318684,
+      -18.782540147487232,
+      -8.895888517507421
+    ],
+    [
+      22.398526425058662,
+      -0.2351825444816595,
+      -2.3267082532160117,
+      23.02421252662592,
+      0.5456386911749322,
+      -0.09930791678380291,
+      -9.457740023840556,
+      -20.81360362471198,
+      -9.84323299723015
+    ],
+    [
+      21.753665662474475,
+      -0.3002034523897745,
+      -0.5939580537916427,
+      15.596543130532547,
+      -5.791159620998129,
+      0.1431826670878933,
+      -14.277535909566998,
+      -15.286170577429136,
+      -12.972434413071682
+    ],
+    [
+      21.228087844242793,
+      0.14077483543399466,
+      1.1056479162999713,
+      5.9065607443047,
+      -9.592273397455148,
+      -0.060200107770308486,
+      -15.838841141356069,
+      -9.912326351596638,
+      -13.640426207737011
+    ],
+    [
+      20.82418680597442,
+      0.4456042904790812,
+      3.2395364637788178,
+      -4.223708562225914,
+      -11.045461728472528,
+      -0.35440993834519596,
+      -18.783834190125866,
+      -5.017454312473224,
+      -15.19739986514981
+    ],
+    [
+      20.53196513275708,
+      0.6869599044850072,
+      4.8332826043927595,
+      -12.45991153479411,
+      -11.1901896091977,
+      -0.187343620604552,
+      -19.645054268110385,
+      -1.0038484205690117,
+      -15.877020938870906
+    ],
+    [
+      20.37565178445533,
+      0.7335771631631745,
+      5.339608650470026,
+      -17.432226707723785,
+      -10.634625720696238,
+      0.2919847796428898,
+      -17.732728221088887,
+      2.1375935283344942,
+      -15.684289460736721
+    ],
+    [
+      20.597742181207934,
+      0.6312904006835152,
+      4.214321217396397,
+      -18.891639969916696,
+      -9.175206589643532,
+      4.64516671942003,
+      -9.220654820009466,
+      1.1842396440345626,
+      -2.8330099997098124
+    ],
+    [
+      20.97637514097812,
+      0.41919855263086236,
+      2.2362247816120173,
+      -18.40663687643409,
+      -7.101460644080004,
+      7.678794209228057,
+      1.6411713673315176,
+      0.8631564723878549,
+      -0.9109462347071995
+    ],
+    [
+      21.51488136082662,
+      0.0940267063605213,
+      0.004140978134406503,
+      -16.783139128101553,
+      -5.165320563566561,
+      9.24099450050756,
+      12.672697139885436,
+      0.8770415866084152,
+      -0.7004788397592998
+    ],
+    [
+      22.189194748476382,
+      -0.38220953420643533,
+      -1.8194924865544109,
+      -14.547528837536383,
+      -3.867937415241207,
+      9.432647931745672,
+      21.773656226987708,
+      2.02786100250903,
+      -0.4842267972204717
+    ]
+  ],
+  "artifact": "benchmarks/weight_programming_sol61/native_position_cycle_v3.npz",
+  "artifact_sha256": "c21bb45c0296f65b178d4a2ed2f277dd2a6906f1d61eb3502f75d37a8c99accd",
+  "native_ms": 196.887220008648,
+  "failed_direction_audit": {
+    "root_force_mean": [
+      32.19626288192306,
+      -4.282149958454133,
+      30.848163634030566
+    ],
+    "root_force_rms": [
+      66.30759105130632,
+      257.8628656097757,
+      130.45022331827641
+    ],
+    "mean_native_inverse_normal_force": 126.56986172076172,
+    "weight": 137.34000000000003,
+    "residual_dot_Jdelta": -420.31637981367396,
+    "Jdelta_norm_squared": 412.59875792785573,
+    "maximum_physical_delta_q": 0.18804771015326685,
+    "maximum_physical_delta_by_coordinate": [
+      0.008919792998008342,
+      0.010373698851616426,
+      0.011216178282727892,
+      0.11162549465774754,
+      0.08130599052060197,
+      0.1701987637794433,
+      0.08876459915227311,
+      0.13705178030424575,
+      0.18804771015326685
+    ],
+    "reproduced_alpha1_predicted_reduction": 214.0170008497461,
+    "saved_alpha1_predicted_reduction": 214.0170008497461,
+    "linear_normal_residual_norm": 0.05024548433329054,
+    "linear_iterations": 200,
+    "probes": [
+      {
+        "alpha": 0.001953125,
+        "predicted_reduction": 0.8201434596467482,
+        "actual_reduction": -0.5189067419462958,
+        "normalized_force_rms": 1.2090669665015337,
+        "root_force_rms": [
+          66.25615604324395,
+          258.20814507480446,
+          130.73807613641907
+        ],
+        "motor_force_rms": [
+          104.75427736681182,
+          41.90344270465874,
+          14.221599887090699,
+          164.68835380703578,
+          69.00094844850861,
+          37.028965031002286
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.04419131027345247,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 4
+        },
+        "minimum_foot_gaps": [
+          0.0036840647613147204,
+          -0.05732205987968346
+        ],
+        "changed_loaded_contact_phases": [
+          0
+        ],
+        "changed_torque_mean_groups": []
+      },
+      {
+        "alpha": 0.001,
+        "predicted_reduction": 0.42011008043471004,
+        "actual_reduction": -0.6035666505634936,
+        "normalized_force_rms": 1.2092614532477548,
+        "root_force_rms": [
+          66.28281135134604,
+          258.25101258684214,
+          130.73305967536706
+        ],
+        "motor_force_rms": [
+          104.77300221867634,
+          41.91205818432442,
+          14.232946767724377,
+          164.7585621020414,
+          69.00127658571165,
+          37.04208760515385
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.043646625999113176,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 4
+        },
+        "minimum_foot_gaps": [
+          0.0036910829938049255,
+          -0.0573241061196382
+        ],
+        "changed_loaded_contact_phases": [
+          0
+        ],
+        "changed_torque_mean_groups": []
+      },
+      {
+        "alpha": 0.0001,
+        "predicted_reduction": 0.04202957498757776,
+        "actual_reduction": 0.04202963917470015,
+        "normalized_force_rms": 1.2077775524726275,
+        "root_force_rms": [
+          66.30463570626364,
+          257.8376001244795,
+          130.43745924325086
+        ],
+        "motor_force_rms": [
+          104.7906886891252,
+          41.92019580333226,
+          14.243793356443433,
+          164.81732185069265,
+          68.90585653115501,
+          37.00724079453906
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.04313284614640445,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.003697712154238378,
+          -0.05732603830528411
+        ],
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      {
+        "alpha": 1e-05,
+        "predicted_reduction": 0.004203143168198844,
+        "actual_reduction": 0.004203143849792923,
+        "normalized_force_rms": 1.2078645468151714,
+        "root_force_rms": [
+          66.30729550857991,
+          257.86033907364987,
+          130.44894691494895
+        ],
+        "motor_force_rms": [
+          104.79245761949917,
+          41.92100969052173,
+          14.24488501610644,
+          164.82426339670025,
+          68.90982259814662,
+          37.010424645759635
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.04308149783848536,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.003698375182898353,
+          -0.05732623152376366
+        ],
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      {
+        "alpha": 1e-06,
+        "predicted_reduction": 0.000420316173514295,
+        "actual_reduction": 0.0004203162484373024,
+        "normalized_force_rms": 1.2078732463143291,
+        "root_force_rms": [
+          66.30756149671384,
+          257.86261295628395,
+          130.45009567798078
+        ],
+        "motor_force_rms": [
+          104.7926345153765,
+          41.921091080494826,
+          14.244994251804387,
+          164.824957561913,
+          68.91021920998121,
+          37.01074303179351
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.04307636330737363,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.003698441486890608,
+          -0.057326250845610854
+        ],
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      },
+      {
+        "alpha": 1e-07,
+        "predicted_reduction": 4.20316359183736e-05,
+        "actual_reduction": 4.203167969762944e-05,
+        "normalized_force_rms": 1.207874116264958,
+        "root_force_rms": [
+          66.30758809578269,
+          257.86284034440405,
+          130.45021055424166
+        ],
+        "motor_force_rms": [
+          104.7926522049853,
+          41.921099219501066,
+          14.245005176070626,
+          164.82502697856154,
+          68.91025887123459,
+          37.01077487040258
+        ],
+        "maximum_held_action": 1.0,
+        "saturated_held_fraction": 0.7083333333333334,
+        "interior_held_groups": 14,
+        "mean_boundary_margin": 0.04307584985726298,
+        "boundary_groups": [],
+        "native_inverse_loaded_counts": {
+          "ffoot": 3
+        },
+        "minimum_foot_gaps": [
+          0.0036984481173009953,
+          -0.0573262527777956
+        ],
+        "changed_loaded_contact_phases": [],
+        "changed_torque_mean_groups": []
+      }
+    ],
+    "proposal_reconstruction_predicted_reduction_error": 0.0,
+    "status": "failed_proposal_probed_without_updating_cycle",
+    "native_ms": 42.4195109953871
+  },
+  "direction_audit_code_sha256": "6da0f53974dfca11269bf1ac46959551b1bb20a03f651ccc78e4e8c57003ec7d"
+}

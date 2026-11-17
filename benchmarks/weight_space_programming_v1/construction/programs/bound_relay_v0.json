@@ -1,0 +1,237 @@
+{
+  "program": {
+    "name": "bound_relay_v0",
+    "units": [
+      {
+        "name": "relay_bthigh",
+        "up": {
+          "s:bthigh_vel": 0.25,
+          "bthigh_ang": -1.0,
+          "1": 0.1
+        },
+        "gate": {
+          "1": 1.0
+        },
+        "meaning": "hysteretic relay: sign(A sign(qd_bt) - (q_bt - c)), A=0.25, c=0.10 rad; switches at q=0.35 moving back, q=-0.15 moving forward, inside the +-0.5 equilibria"
+      }
+    ],
+    "drive": {
+      "bthigh": {
+        "relay_bthigh": 1.0
+      },
+      "bshin": {
+        "relay_bthigh": -1.0
+      },
+      "bfoot": {
+        "relay_bthigh": 1.0
+      },
+      "fthigh": {
+        "relay_bthigh": -1.0
+      },
+      "fshin": {
+        "relay_bthigh": -1.0
+      },
+      "ffoot": {
+        "relay_bthigh": -1.0
+      }
+    },
+    "sharp": {
+      "bthigh": 20.0,
+      "bshin": 20.0,
+      "bfoot": 20.0,
+      "fthigh": 20.0,
+      "fshin": 20.0,
+      "ffoot": 20.0
+    },
+    "bias": {},
+    "sigma": {
+      "rootz": 1.0,
+      "rooty": 0.1,
+      "bthigh_ang": 0.1,
+      "bshin_ang": 0.1,
+      "bfoot_ang": 0.1,
+      "fthigh_ang": 0.1,
+      "fshin_ang": 0.1,
+      "ffoot_ang": 0.1,
+      "vx": 1.0,
+      "vz": 1.0,
+      "vrooty": 1.0,
+      "bthigh_vel": 0.05,
+      "bshin_vel": 0.05,
+      "bfoot_vel": 0.05,
+      "fthigh_vel": 0.05,
+      "fshin_vel": 0.05,
+      "ffoot_vel": 0.05
+    },
+    "rationale": "0-forward: one self-oscillating relay on the back thigh drives a two-phase bound; every joint switches with it, signs from the XML geometry."
+  },
+  "pathways": {
+    "inputs": {
+      "rootz": {
+        "mu": -20.0,
+        "sigma": 1.0
+      },
+      "rooty": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bthigh_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bshin_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "bfoot_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "fthigh_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "fshin_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "ffoot_ang": {
+        "mu": 0.0,
+        "sigma": 0.1
+      },
+      "vx": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "vz": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "vrooty": {
+        "mu": 0.0,
+        "sigma": 1.0
+      },
+      "bthigh_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "bshin_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "bfoot_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "fthigh_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "fshin_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      },
+      "ffoot_vel": {
+        "mu": 0.0,
+        "sigma": 0.05
+      }
+    },
+    "units": [
+      {
+        "unit": 0,
+        "name": "relay_bthigh",
+        "meaning": "hysteretic relay: sign(A sign(qd_bt) - (q_bt - c)), A=0.25, c=0.10 rad; switches at q=0.35 moving back, q=-0.15 moving forward, inside the +-0.5 equilibria",
+        "h_coordinate": 0,
+        "gate_physical": {
+          "1": 1.0
+        },
+        "up_physical": {
+          "s:bthigh_vel": 0.25,
+          "bthigh_ang": -1.0,
+          "1": 0.1
+        },
+        "gate_row": {
+          "rootz": 1.0
+        },
+        "up_row": {
+          "rootz": 0.0965609099170535,
+          "bthigh_ang": -0.9656090991705351,
+          "bthigh_vel": 0.24140227479263376
+        }
+      }
+    ],
+    "joints": {
+      "bthigh": {
+        "drive": {
+          "relay_bthigh": 1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      },
+      "bshin": {
+        "drive": {
+          "relay_bthigh": -1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      },
+      "bfoot": {
+        "drive": {
+          "relay_bthigh": 1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      },
+      "fthigh": {
+        "drive": {
+          "relay_bthigh": -1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      },
+      "fshin": {
+        "drive": {
+          "relay_bthigh": -1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      },
+      "ffoot": {
+        "drive": {
+          "relay_bthigh": -1.0
+        },
+        "sharp": 20.0,
+        "bias_z": 0.0,
+        "readout_gain": 2.5
+      }
+    }
+  },
+  "manifold": {
+    "max_unit_norm_error": 2.6153173182663636e-08,
+    "actor_nonzero": 284,
+    "actor_scalars": 13262
+  },
+  "forward_passes_used_before_build": 0,
+  "parent": null,
+  "code": {
+    "git_head": "619441fc3bedbcf2ada9f473e895119713bf5b57",
+    "files": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "construct.py": "3518b26d291edabf229226325f016cba8e4866314c26de479cb522fde7de3f33",
+      "core.py": "cc940873c955cfcd6956a055cfc0cf2c92d6fc587ecb2407c05a9ff8347b4a53",
+      "diagnose.py": "743932ce94faf08293e2ab4479ec211cb00671bce1632402d3b3cfdda2bed994",
+      "edits.py": "5ef1138c11d4722df7e15eca138faeb2c5853700902f9dc80c5e96407cc5a47c",
+      "evaluate.py": "75c1207c2bbd428503096dc51efb7be932114dbb885e37d9e79a89c42f103761",
+      "failures.py": "6c8e36a6a785a94fc3be66c483f18d705bf30d066a2e8b718a55605dee187720",
+      "flip_counterfactual.py": "91c8de10d868fa30bcd6b3075d048fa0fef91e5c8576fce8b8ced1ccd54c37df",
+      "judge.py": "dd79f85c916dd7293576be189cca437fbd145fa7dc253f2a89f9ed9996e829e4",
+      "practice.py": "bfb8b37c4c9ce50e1aff6d62f1f109cd9febc2c495158d845d4e553bdaaf9335"
+    }
+  },
+  "file_sha256": "9ff07f6ef820c0f4c225f404f869040ef404ce01d40476b202033827ec9dbd61"
+}

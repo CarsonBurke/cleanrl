@@ -1,0 +1,162 @@
+[
+ {
+  "script": "cleanrl/meta_target/ppo_continuous_action_meta_target_v13.py",
+  "shape": "8x8x512",
+  "samples_per_update": 4096,
+  "lifetime_updates": [
+   "1953",
+   "977",
+   "488",
+   "244"
+  ],
+  "peak_process_mib": 4598,
+  "wall_s": 74.86574666498927,
+  "meta_steps": 4.0,
+  "meta_steps_per_s": 0.0967960889737133,
+  "steady_sps": 63436.28486981276,
+  "measured_steps": [
+   752128,
+   3373568
+  ],
+  "phase_s_per_iteration": {
+   "rollout_s": 0.06311845784075558,
+   "env_s": 0.2695274233818054,
+   "normalize_transfer_s": 0.006498570326948538,
+   "statistics_s": 0.0032752884057117627,
+   "critic_s": 0.008616213244386018,
+   "update_s": 0.028727580374106765,
+   "refresh_s": 0.0008625496011518408,
+   "meta_s": 0.12933982610702516,
+   "reset_s": 0.0001170396019006148
+  },
+  "diagnostics": {
+   "meta/window_kl": 0.0038354182150214912,
+   "meta/clip_fraction_high": 0.00517578125,
+   "meta/clip_fraction_low": 0.006256103515625,
+   "update/kl_cap_fraction": 0.0,
+   "update/kl_old_new": 0.00016442943342553917,
+   "update/kl_predicted": 0.0001400006225879884,
+   "update/kl_requested": 0.0001400006225879884
+  }
+ },
+ {
+  "script": "cleanrl/meta_target/ppo_continuous_action_meta_target_v13.py",
+  "shape": "4x16x256",
+  "samples_per_update": 4096,
+  "lifetime_updates": [
+   "1953",
+   "977",
+   "488",
+   "244"
+  ],
+  "peak_process_mib": 2818,
+  "wall_s": 49.611407199990936,
+  "meta_steps": 4.0,
+  "meta_steps_per_s": 0.16685399251292005,
+  "steady_sps": 54674.716266633644,
+  "measured_steps": [
+   408064,
+   1718784
+  ],
+  "phase_s_per_iteration": {
+   "rollout_s": 0.026138215349055825,
+   "env_s": 0.1314439268782735,
+   "normalize_transfer_s": 0.003103116643615067,
+   "statistics_s": 0.003013349589309655,
+   "critic_s": 0.007703133980976417,
+   "update_s": 0.022223709523677825,
+   "refresh_s": 0.000517836400467786,
+   "meta_s": 0.10169815123081208,
+   "reset_s": 3.744679852388799e-05
+  },
+  "diagnostics": {
+   "meta/window_kl": 0.0010492197528947146,
+   "meta/clip_fraction_high": 0.00076904296875,
+   "meta/clip_fraction_low": 0.00050048828125,
+   "update/kl_cap_fraction": 0.0,
+   "update/kl_old_new": 4.630957967795742e-05,
+   "update/kl_predicted": 3.996357196121928e-05,
+   "update/kl_requested": 3.996357196121928e-05
+  }
+ },
+ {
+  "script": "cleanrl/meta_target/ppo_continuous_action_meta_target_v13.py",
+  "shape": "16x4x512",
+  "samples_per_update": 2048,
+  "lifetime_updates": [
+   "3906",
+   "1953",
+   "977",
+   "488"
+  ],
+  "peak_process_mib": 4636,
+  "wall_s": 69.74887912999839,
+  "meta_steps": 4.0,
+  "meta_steps_per_s": 0.09917432423339491,
+  "steady_sps": 64994.88512959769,
+  "measured_steps": [
+   752128,
+   3373568
+  ],
+  "phase_s_per_iteration": {
+   "rollout_s": 0.08325875643640757,
+   "env_s": 0.2709163833409548,
+   "normalize_transfer_s": 0.006061564909759909,
+   "statistics_s": 0.0031621532049030065,
+   "critic_s": 0.005624033621279523,
+   "update_s": 0.02425338588654995,
+   "refresh_s": 0.0012274899912881666,
+   "meta_s": 0.1040694236755371,
+   "reset_s": 3.963799972552806e-05
+  },
+  "diagnostics": {
+   "meta/window_kl": 0.025906572863459588,
+   "meta/clip_fraction_high": 0.059539794921875,
+   "meta/clip_fraction_low": 0.050799560546875,
+   "update/kl_cap_fraction": 0.0,
+   "update/kl_old_new": 0.001277479963998,
+   "update/kl_predicted": 0.0010771138979322917,
+   "update/kl_requested": 0.0010771138979322917
+  }
+ },
+ {
+  "script": "cleanrl/meta_target/ppo_continuous_action_meta_target_v13.py",
+  "shape": "8x8x256",
+  "samples_per_update": 2048,
+  "lifetime_updates": [
+   "3906",
+   "1953",
+   "977",
+   "488"
+  ],
+  "peak_process_mib": 2836,
+  "wall_s": 50.50886081601493,
+  "meta_steps": 4.0,
+  "meta_steps_per_s": 0.18059804341541735,
+  "steady_sps": 59178.36686636396,
+  "measured_steps": [
+   408064,
+   1718784
+  ],
+  "phase_s_per_iteration": {
+   "rollout_s": 0.031091197044588625,
+   "env_s": 0.1338221523910761,
+   "normalize_transfer_s": 0.003229158293106593,
+   "statistics_s": 0.003046613195328973,
+   "critic_s": 0.004823121591471136,
+   "update_s": 0.01779594912659377,
+   "refresh_s": 0.0007267900029546582,
+   "meta_s": 0.07822337597608567,
+   "reset_s": 7.957359775900841e-05
+  },
+  "diagnostics": {
+   "meta/window_kl": 0.009830405376851559,
+   "meta/clip_fraction_high": 0.02222900390625,
+   "meta/clip_fraction_low": 0.0213134765625,
+   "update/kl_cap_fraction": 0.0,
+   "update/kl_old_new": 0.00043203122157708506,
+   "update/kl_predicted": 0.0002734794359318638,
+   "update/kl_requested": 0.0002734794359318638
+  }
+ }
+]
