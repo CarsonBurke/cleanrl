@@ -1,0 +1,78 @@
+{
+  "baseline": "runs/HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635",
+  "frozen": "runs/HalfCheetah-v4__sepclip_dct_glu_residual_v5_frozen__1__1794185327",
+  "tags": {
+    "charts/episodic_length": {
+      "samples": 7964,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "charts/episodic_return": {
+      "samples": 7964,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "charts/learning_rate": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "grad/actor_preclip_norm": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "grad/critic_preclip_norm": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/approx_kl": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/clipfrac": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/entropy": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/explained_variance": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/old_approx_kl": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/policy_loss": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    },
+    "losses/value_loss": {
+      "samples": 487,
+      "step_arrays_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_error": 0.0
+    }
+  }
+}

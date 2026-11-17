@@ -1,0 +1,116 @@
+{
+  "sepclip_dct_glu_residual_v5_frozen": {
+    "1000000": {
+      "losses/approx_kl": 0.023613804718479514,
+      "losses/clipfrac": 0.1789451614022255,
+      "grad/actor_preclip_norm": 0.029622518457472324,
+      "grad/actor_dct_squared_norm_fraction": 0.0,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.0,
+      "dct/actor_second/gate_slope_rms": 0.5671589002013206,
+      "dct/actor_second/gate_curvature_rms": 0.34110681898891926,
+      "dct/actor_second/energy_q11": 0.0
+    },
+    "2000000": {
+      "losses/approx_kl": 0.019247474847361445,
+      "losses/clipfrac": 0.1417049434967339,
+      "grad/actor_preclip_norm": 0.0291787771275267,
+      "grad/actor_dct_squared_norm_fraction": 0.0,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.0,
+      "dct/actor_second/gate_slope_rms": 0.5463942177593708,
+      "dct/actor_second/gate_curvature_rms": 0.33230853639543056,
+      "dct/actor_second/energy_q11": 0.0
+    },
+    "4000000": {
+      "losses/approx_kl": 0.017856660881079733,
+      "losses/clipfrac": 0.1300052646547556,
+      "grad/actor_preclip_norm": 0.04881317517720163,
+      "grad/actor_dct_squared_norm_fraction": 0.0,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.0,
+      "dct/actor_second/gate_slope_rms": 0.5343835465610027,
+      "dct/actor_second/gate_curvature_rms": 0.32724966667592525,
+      "dct/actor_second/energy_q11": 0.0
+    },
+    "6000000": {
+      "losses/approx_kl": 0.014471667353063822,
+      "losses/clipfrac": 0.11228904873132706,
+      "grad/actor_preclip_norm": 0.0567293087951839,
+      "grad/actor_dct_squared_norm_fraction": 0.0,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.0,
+      "dct/actor_second/gate_slope_rms": 0.5240018293261528,
+      "dct/actor_second/gate_curvature_rms": 0.3217112720012665,
+      "dct/actor_second/energy_q11": 0.0
+    },
+    "7995008": {
+      "losses/approx_kl": 0.003572240983885422,
+      "losses/clipfrac": 0.01674652145430855,
+      "grad/actor_preclip_norm": 0.04736112151294947,
+      "grad/actor_dct_squared_norm_fraction": 0.0,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.0,
+      "dct/actor_second/gate_slope_rms": 0.5231717377901077,
+      "dct/actor_second/gate_curvature_rms": 0.32225194945931435,
+      "dct/actor_second/energy_q11": 0.0
+    }
+  },
+  "sepclip_dct_glu_residual_v5_adaptive": {
+    "1000000": {
+      "losses/approx_kl": 0.026637928909622133,
+      "losses/clipfrac": 0.18690338265150785,
+      "grad/actor_preclip_norm": 0.036925712833181024,
+      "grad/actor_dct_squared_norm_fraction": 0.013171432830858976,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.2561156749725342,
+      "dct/actor_second/gate_slope_rms": 0.6928559727966785,
+      "dct/actor_second/gate_curvature_rms": 1.5690788850188255,
+      "dct/actor_second/energy_q11": 0.023796958616003394
+    },
+    "2000000": {
+      "losses/approx_kl": 0.024067186866886914,
+      "losses/clipfrac": 0.16354637406766415,
+      "grad/actor_preclip_norm": 0.042040839907713234,
+      "grad/actor_dct_squared_norm_fraction": 0.01716887572547421,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.2654603738337755,
+      "dct/actor_second/gate_slope_rms": 0.6790636107325554,
+      "dct/actor_second/gate_curvature_rms": 1.5039425119757652,
+      "dct/actor_second/energy_q11": 0.026068310951814055
+    },
+    "4000000": {
+      "losses/approx_kl": 0.025415098993107677,
+      "losses/clipfrac": 0.1656044041737914,
+      "grad/actor_preclip_norm": 0.06710882834158838,
+      "grad/actor_dct_squared_norm_fraction": 0.0195713575812988,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.28450638987123966,
+      "dct/actor_second/gate_slope_rms": 0.6763440556824207,
+      "dct/actor_second/gate_curvature_rms": 1.5698568671941757,
+      "dct/actor_second/energy_q11": 0.03095684084109962
+    },
+    "6000000": {
+      "losses/approx_kl": 0.016974296246189624,
+      "losses/clipfrac": 0.1166004198603332,
+      "grad/actor_preclip_norm": 0.05591463577002287,
+      "grad/actor_dct_squared_norm_fraction": 0.021388891153037548,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.2882506400346756,
+      "dct/actor_second/gate_slope_rms": 0.6724746190011501,
+      "dct/actor_second/gate_curvature_rms": 1.4910579174757004,
+      "dct/actor_second/energy_q11": 0.030408562859520316
+    },
+    "7995008": {
+      "losses/approx_kl": 0.003755907560844207,
+      "losses/clipfrac": 0.01678581256351208,
+      "grad/actor_preclip_norm": 0.0555427682120353,
+      "grad/actor_dct_squared_norm_fraction": 0.024746746756136417,
+      "grad/actor_clip_fraction": 0.0,
+      "dct/actor_second/correction_rms": 0.29201074317097664,
+      "dct/actor_second/gate_slope_rms": 0.6722385473549366,
+      "dct/actor_second/gate_curvature_rms": 1.470141127705574,
+      "dct/actor_second/energy_q11": 0.028195277089253068
+    }
+  }
+}

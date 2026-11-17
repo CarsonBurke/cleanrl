@@ -1,0 +1,673 @@
+{
+  "generated_at": "2026-11-09T00:55:37.498485+00:00",
+  "environment": "HalfCheetah-v4",
+  "seed": 1,
+  "matched_window_steps": 250000,
+  "qualifications": [
+    "One seed per arm; no across-training-seed uncertainty is estimated.",
+    "The endpoint uses each run's observed final metric step; unequal endpoints are not matched-step comparisons.",
+    "A requested checkpoint not reached by a run is null; histories are not extrapolated.",
+    "KL is the logged rollout-policy estimate measured before the last optimizer step, consistently across arms.",
+    "KL curves use trailing 250k-step sample means, with shorter windows at the start.",
+    "Observed metric endpoints do not establish queue or completion state."
+  ],
+  "missing_runs": [],
+  "runs": [
+    {
+      "variant": "sepclip_enn_dct_v1_control",
+      "label": "SepClip control",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "window_start": 750000,
+          "window_end": 1000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 2099.2062641766915,
+              "samples": 251,
+              "first_sample_step": 750000,
+              "last_sample_step": 1000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.023613804718479514,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "window_start": 1750000,
+          "window_end": 2000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 4398.155374595369,
+              "samples": 251,
+              "first_sample_step": 1750000,
+              "last_sample_step": 2000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.019247474847361445,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "window_start": 3750000,
+          "window_end": 4000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 6678.504996151563,
+              "samples": 251,
+              "first_sample_step": 3750000,
+              "last_sample_step": 4000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.017856660881079733,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "window_start": 5750000,
+          "window_end": 6000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 8096.961506148258,
+              "samples": 251,
+              "first_sample_step": 5750000,
+              "last_sample_step": 6000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.014471667353063822,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        }
+      },
+      "endpoint": {
+        "reached": true,
+        "requested_step": 7995008,
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "charts/episodic_return": {
+            "mean": 8751.979142511984,
+            "samples": 251,
+            "first_sample_step": 7745008,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "losses/approx_kl": {
+            "mean": 0.003572240983885422,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/correction_rms": null,
+          "grad/actor_dct_squared_norm_fraction": null
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8923.031103515625,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_enn_actor_quarter_v4",
+      "label": "ENN v4: actor quarter LR",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_enn_actor_quarter_v4__1__1794182164",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "window_start": 750000,
+          "window_end": 1000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 899.6839690569387,
+              "samples": 251,
+              "first_sample_step": 750000,
+              "last_sample_step": 1000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.020717979641631246,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "window_start": 1750000,
+          "window_end": 2000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 1812.2752442150952,
+              "samples": 251,
+              "first_sample_step": 1750000,
+              "last_sample_step": 2000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.03152055712416768,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "window_start": 3750000,
+          "window_end": 4000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 2812.145717520163,
+              "samples": 251,
+              "first_sample_step": 3750000,
+              "last_sample_step": 4000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.030819357954896986,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "window_start": 5750000,
+          "window_end": 6000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 3613.5037571120547,
+              "samples": 251,
+              "first_sample_step": 5750000,
+              "last_sample_step": 6000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.01592679653549567,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": null,
+            "grad/actor_dct_squared_norm_fraction": null
+          }
+        }
+      },
+      "endpoint": {
+        "reached": true,
+        "requested_step": 7995008,
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "charts/episodic_return": {
+            "mean": 3824.0886622273115,
+            "samples": 251,
+            "first_sample_step": 7745008,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "losses/approx_kl": {
+            "mean": 0.0006196494766754768,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/correction_rms": null,
+          "grad/actor_dct_squared_norm_fraction": null
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 3891.156833267212,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_dct_glu_residual_v5_frozen",
+      "label": "DCT-GLU v5: frozen zero",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_dct_glu_residual_v5_frozen__1__1794185327",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "window_start": 750000,
+          "window_end": 1000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 2099.2062641766915,
+              "samples": 251,
+              "first_sample_step": 750000,
+              "last_sample_step": 1000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.023613804718479514,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "window_start": 1750000,
+          "window_end": 2000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 4398.155374595369,
+              "samples": 251,
+              "first_sample_step": 1750000,
+              "last_sample_step": 2000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.019247474847361445,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "window_start": 3750000,
+          "window_end": 4000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 6678.504996151563,
+              "samples": 251,
+              "first_sample_step": 3750000,
+              "last_sample_step": 4000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.017856660881079733,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "window_start": 5750000,
+          "window_end": 6000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 8096.961506148258,
+              "samples": 251,
+              "first_sample_step": 5750000,
+              "last_sample_step": 6000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.014471667353063822,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.0,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            }
+          }
+        }
+      },
+      "endpoint": {
+        "reached": true,
+        "requested_step": 7995008,
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "charts/episodic_return": {
+            "mean": 8751.979142511984,
+            "samples": 251,
+            "first_sample_step": 7745008,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "losses/approx_kl": {
+            "mean": 0.003572240983885422,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/correction_rms": {
+            "mean": 0.0,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "grad/actor_dct_squared_norm_fraction": {
+            "mean": 0.0,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          }
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8923.031103515625,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_dct_glu_residual_v5_adaptive",
+      "label": "DCT-GLU v5: adaptive",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_dct_glu_residual_v5_adaptive__1__1794185525",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "window_start": 750000,
+          "window_end": 1000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 2064.8122517863117,
+              "samples": 251,
+              "first_sample_step": 750000,
+              "last_sample_step": 1000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.026637928909622133,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.2561156749725342,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.013171432830858976,
+              "samples": 16,
+              "first_sample_step": 753280,
+              "last_sample_step": 999040,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "window_start": 1750000,
+          "window_end": 2000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 4298.710353653744,
+              "samples": 251,
+              "first_sample_step": 1750000,
+              "last_sample_step": 2000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.024067186866886914,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.2654603738337755,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.01716887572547421,
+              "samples": 16,
+              "first_sample_step": 1752704,
+              "last_sample_step": 1998464,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "window_start": 3750000,
+          "window_end": 4000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 6255.254913816414,
+              "samples": 251,
+              "first_sample_step": 3750000,
+              "last_sample_step": 4000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.025415098993107677,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.28450638987123966,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.0195713575812988,
+              "samples": 16,
+              "first_sample_step": 3751552,
+              "last_sample_step": 3997312,
+              "nonfinite_samples": 0
+            }
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "window_start": 5750000,
+          "window_end": 6000000,
+          "metrics": {
+            "charts/episodic_return": {
+              "mean": 7795.793739106076,
+              "samples": 251,
+              "first_sample_step": 5750000,
+              "last_sample_step": 6000000,
+              "nonfinite_samples": 0
+            },
+            "losses/approx_kl": {
+              "mean": 0.016974296246189624,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "dct/actor_second/correction_rms": {
+              "mean": 0.2882506400346756,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            },
+            "grad/actor_dct_squared_norm_fraction": {
+              "mean": 0.021388891153037548,
+              "samples": 16,
+              "first_sample_step": 5750400,
+              "last_sample_step": 5996160,
+              "nonfinite_samples": 0
+            }
+          }
+        }
+      },
+      "endpoint": {
+        "reached": true,
+        "requested_step": 7995008,
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "charts/episodic_return": {
+            "mean": 8394.891283255649,
+            "samples": 251,
+            "first_sample_step": 7745008,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "losses/approx_kl": {
+            "mean": 0.003755907560844207,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/correction_rms": {
+            "mean": 0.29201074317097664,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "grad/actor_dct_squared_norm_fraction": {
+            "mean": 0.024746746756136417,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          }
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8446.058422851562,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "sepclip_enn_dct_v1_control": {
+    "run": "runs/HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635",
+    "interval": [
+      6000000,
+      8000000
+    ],
+    "episodes": 1996,
+    "mean": 8441.641055554332,
+    "median": 8665.87646484375,
+    "p10": 8148.044921875,
+    "p90": 9025.3330078125,
+    "below_1000_fraction": 0.009018036072144289,
+    "below_5000_fraction": 0.029559118236472944,
+    "mean_above_5000": 8634.96154526773,
+    "final20": 8923.031103515625
+  },
+  "sepclip_weight_inputs_v1_attached": {
+    "run": "runs/HalfCheetah-v4__sepclip_weight_inputs_v1_attached__1__1794282308",
+    "interval": [
+      6000000,
+      8000000
+    ],
+    "episodes": 1996,
+    "mean": 7744.595182766657,
+    "median": 7900.326416015625,
+    "p10": 7467.12744140625,
+    "p90": 8270.23095703125,
+    "below_1000_fraction": 0.004008016032064128,
+    "below_5000_fraction": 0.028056112224448898,
+    "mean_above_5000": 7889.523234385068,
+    "final20": 8131.301049804688
+  },
+  "sepclip_weight_inputs_v1_detached": {
+    "run": "runs/HalfCheetah-v4__sepclip_weight_inputs_v1_detached__1__1794282435",
+    "interval": [
+      6000000,
+      8000000
+    ],
+    "episodes": 1996,
+    "mean": 6994.662811187561,
+    "median": 7265.183837890625,
+    "p10": 6611.2265625,
+    "p90": 7530.676025390625,
+    "below_1000_fraction": 0.014028056112224449,
+    "below_5000_fraction": 0.042585170340681364,
+    "mean_above_5000": 7221.8911891679745,
+    "final20": 7102.904113769531
+  },
+  "sepclip_weight_inputs_fixed_code_v2": {
+    "run": "runs/HalfCheetah-v4__sepclip_weight_inputs_fixed_code_v2__1__1794283061",
+    "interval": [
+      6000000,
+      8000000
+    ],
+    "episodes": 1996,
+    "mean": 8184.74522642621,
+    "median": 8255.8974609375,
+    "p10": 7749.181396484375,
+    "p90": 8654.72314453125,
+    "below_1000_fraction": 0.001002004008016032,
+    "below_5000_fraction": 0.006012024048096192,
+    "mean_above_5000": 8218.375877380371,
+    "final20": 8535.614770507813
+  }
+}

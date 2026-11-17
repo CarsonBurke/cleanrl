@@ -1,0 +1,13 @@
+
+  5 runs across 1 env(s)
+
+  HalfCheetah-v4  (5 runs, last 20 eps)
+  ! run lengths differ (5.6M..8.0M): Mean / +-CI95 / Avg all are END-OF-RUN and NOT comparable here.
+   #  Variant                           Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M     @6M
+   1  sepclip_enn_dct_v1_control      8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4
+   2  sepclip_enn_free_bandwidth_v2   3939.3   593.0   2270.2    7995008   749.3  1567.8  2082.5  3133.6
+   3  sepclip_enn_actor_quarter_v4    3891.2   584.2   2594.0    7995008  1070.6  1849.7  3033.6  3673.0
+   4  sepclip_enn_dct_v1_enn          3874.7   524.4   2191.8    7995008   759.5  1251.3  2790.1  2809.8
+   5  sepclip_enn_author_init_v3      2769.1   715.7   1497.2    5642000   612.2  1181.9  2052.5      --
+    (-- = run never reached this step; ~ = run ended inside the averaging window; ! = fewer than 10 episodes in the window)
+

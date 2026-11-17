@@ -1,0 +1,10 @@
+
+  4 runs across 1 env(s)
+
+  HalfCheetah-v4  (4 runs, last 20 eps)
+   #  Variant                                 Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M     @6M
+   1  sepclip_enn_dct_v1_control            8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4
+   2  sepclip_weight_inputs_fixed_code_v2   8535.6   105.8   5826.6    7995008  2815.8  4654.8  6298.5  7823.4
+   3  sepclip_weight_inputs_v1_attached     8131.3   208.1   5693.3    7995008  2947.5  4708.2  6166.1  7372.0
+   4  sepclip_weight_inputs_v1_detached     7102.9   652.4   5432.5    7995008  2898.4  4655.7  6175.3  6822.6
+

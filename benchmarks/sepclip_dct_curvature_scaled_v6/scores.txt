@@ -1,0 +1,10 @@
+
+  3 runs across 1 env(s)
+
+  HalfCheetah-v4  (3 runs, last 20 eps)
+  ! run lengths differ (5.6M..8.0M): Mean / +-CI95 / Avg all are END-OF-RUN and NOT comparable here.
+   #  Variant                                  Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M   @5.5M
+   1  sepclip_dct_glu_residual_v5_frozen     8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  7799.8
+   2  sepclip_dct_glu_residual_v5_adaptive   8446.1   125.6   5821.6    7995008  2543.5  4399.0  6406.2  7603.4
+   3  sepclip_dct_curvature_scaled_v6        5176.4   119.4   3783.2    5562000  2408.8  3837.7  4921.7  5239.6
+

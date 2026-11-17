@@ -1,0 +1,5 @@
+mlqd 0.2.0 (pid 3930260)
+  socket:         /run/user/1000/mlqueue/mlqd.sock
+  database:       /home/marvin/.local/state/mlqueue/mlqueue.db
+  active leases:  1
+  queued jobs:    28

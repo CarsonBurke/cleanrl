@@ -1,0 +1,22 @@
+
+  ML queue states (independent of TensorBoard scores):
+  job 19377 [sepclip_learning_aware_v6_contracts]: succeeded
+  job 19378 [sepclip_learning_aware_v6_meta]: cancelled — cancelled by request
+  job 19379 [sepclip_learning_aware_v6_initial_context]: cancelled — cancelled by request
+  ! Jobs not reported as succeeded: 19378, 19379. Available scores may be partial.
+  Scores do not establish job completion or successful training.
+
+
+  6 runs across 1 env(s)
+
+  HalfCheetah-v4  (6 runs, last 20 eps)
+  ! run lengths differ (3.7M..8.0M): Mean / +-CI95 / Avg all are END-OF-RUN and NOT comparable here.
+   #  Variant                                       Mean   ±CI95  Avg all      Steps     @1M     @2M     @3M     @4M     @6M
+   1  sepclip_enn_dct_v1_control                  8923.0   113.2   6061.7    7995008  2456.9  4626.0  5934.4  6773.4  8309.4
+   2  sepclip_learning_aware_v4_meta              6562.1    60.2   4781.1    7966080  2556.6  4058.9  4491.7  5342.0  6242.0
+   3  sepclip_learning_aware_v6_meta              5706.1    41.4   3837.7    5504896  2357.4  3782.9  4546.9  5008.3      --
+   4  sepclip_learning_aware_v6_initial_context   5468.8    43.2   3978.5    6249728  2674.3  3918.4  4439.5  4883.8  5240.3
+   5  sepclip_learning_aware_v4_frozen            4832.8    21.7   3156.3    3756160  2553.9  3799.6  4386.8      --      --
+   6  sepclip_learning_aware_v4_initial_context   4735.7   110.1   3229.1    3659008  2710.0  3934.2  4519.6      --      --
+    (-- = run never reached this step; ~ = run ended inside the averaging window; ! = fewer than 10 episodes in the window)
+

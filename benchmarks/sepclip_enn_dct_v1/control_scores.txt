@@ -1,0 +1,7 @@
+
+  1 runs across 1 env(s)
+
+  HalfCheetah-v4  (1 runs, last 20 eps)
+   #  Variant                        Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M     @6M
+   1  sepclip_enn_dct_v1_control   8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4
+

@@ -1,0 +1,35 @@
+== sepclip_enn_dct_v1_control
+  charts/SPS                                           4.702e+04 6.172e+04  7.26e+04 7.622e+04 7.826e+04
+  losses/approx_kl                                       0.02361   0.01925   0.01786   0.01447  0.003795
+  losses/entropy                                           0.316    -1.871    -3.652    -3.983    -4.378
+  losses/explained_variance                               0.8019    0.9067    0.9131     0.956    0.9427
+  losses/value_loss                                     0.003938  0.002915   0.00242  0.003078  0.002312
+== sepclip_critic_dct_residual_v7
+  charts/SPS                                                9686 1.398e+04 1.825e+04 2.004e+04 2.146e+04
+  dct/critic_first/correction_rms                         0.1608    0.1621    0.1727    0.1781    0.1769
+  dct/critic_second/correction_rms                        0.1044     0.113    0.1267    0.1417    0.1437
+  dct/critic_second/gate_curvature_rms                    0.5323    0.6022    0.7548    0.8878    0.9134
+  dct/critic_second/gate_slope_rms                         0.652    0.6654    0.6759    0.6918    0.6812
+  grad/critic_clip_fraction                                    0         0         0         0         0
+  grad/critic_dct_squared_norm_fraction                0.0009507 0.0008649 0.0008617  0.001322  0.002407
+  losses/approx_kl                                       0.02251   0.01366   0.01772   0.01418   0.00467
+  losses/entropy                                          0.1578    -2.036     -3.78    -4.304    -4.256
+  losses/explained_variance                               0.8209    0.8024    0.9066    0.9277    0.9581
+  losses/value_loss                                     0.004974  0.001456  0.001958  0.002236  0.003961
+== sepclip_critic_enn_bounded_v8
+  charts/SPS                                           1.053e+04 1.552e+04 1.921e+04 2.171e+04 2.305e+04
+  dct/critic_first/even_energy_fraction                 0.004133  0.005288   0.00639  0.007465  0.007877
+  dct/critic_first/negative_slope_fraction               0.02004   0.01538   0.01274   0.01489   0.01569
+  dct/critic_second/bandwidth_mean                         2.106     2.123      2.14      2.15      2.15
+  dct/critic_second/bandwidth_min                          1.724     1.685     1.655     1.646     1.615
+  dct/critic_second/curvature_rms                         0.5376     0.604    0.6422    0.6357     0.614
+  dct/critic_second/even_energy_fraction                0.005296   0.00628  0.007039  0.007766  0.008108
+  dct/critic_second/negative_slope_fraction              0.02781   0.03768   0.05647   0.06974   0.08086
+  dct/critic_second/saturated_fraction                  0.001933  0.003935  0.004032  0.004191  0.004831
+  dct/critic_second/slope_rms                             0.5948    0.5816    0.5664    0.5571    0.5494
+  grad/critic_clip_fraction                                    0         0         0         0         0
+  grad/critic_dct_squared_norm_fraction                 0.002807  0.002931  0.003731  0.005853  0.007297
+  losses/approx_kl                                       0.02652    0.0208   0.01837   0.01487   0.00414
+  losses/entropy                                          0.1486     -2.09    -3.972    -4.528    -4.466
+  losses/explained_variance                               0.8483    0.8331    0.9139    0.9484    0.9478
+  losses/value_loss                                     0.004245  0.001977  0.001985  0.002512  0.003453

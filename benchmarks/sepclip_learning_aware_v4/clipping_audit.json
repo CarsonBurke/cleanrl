@@ -1,0 +1,261 @@
+{
+  "definition": "Initial zero Gaussian head, unit Normal latents, constant feedback independent of latent; exact raw expected gradient is zero.",
+  "quadrature_order_per_dimension": 16,
+  "quadrature_points": 65536,
+  "latent_dim": 4,
+  "code_width": 64,
+  "feature_squared_norm": 65,
+  "max_grad_norm": 0.5,
+  "candidate_credit_scale": 0.03580574370197165,
+  "cases": [
+    {
+      "constant_advantage": 0.0486,
+      "v4": {
+        "credit_scale": 1.0,
+        "weighted_clipping_fraction": 1.0000000000000002,
+        "preclip_gradient_rms": 1.3573241322543415,
+        "analytic_preclip_gradient_rms": 1.357324132254341,
+        "raw_ascent_row_coefficients": [
+          3.851289421529952e-20,
+          0.0,
+          0.0,
+          0.0,
+          1.094911641445217e-17,
+          1.388456407139249e-17,
+          1.1058862159352145e-17,
+          9.989969866508954e-18
+        ],
+        "clipped_ascent_row_coefficients": [
+          -1.5877570242981947e-19,
+          0.0,
+          0.0,
+          0.0,
+          -0.005154033571716398,
+          -0.005154033571716398,
+          -0.005154033571716397,
+          -0.005154033571716398
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          -1.5877570242981947e-19,
+          0.0,
+          0.0,
+          0.0,
+          -0.005154033571716398,
+          -0.005154033571716398,
+          -0.005154033571716397,
+          -0.005154033571716398
+        ],
+        "mean_log_scale_ascent_original_reward_units": -0.005154033571716397,
+        "expected_parameter_gradient_bias_original_reward_units": 0.08310629419712275,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      },
+      "score_normalized": {
+        "credit_scale": 0.03580574370197165,
+        "weighted_clipping_fraction": 1.2025019245910147e-09,
+        "preclip_gradient_rms": 0.04860000000000002,
+        "analytic_preclip_gradient_rms": 0.0486,
+        "raw_ascent_row_coefficients": [
+          1.3347383985991278e-21,
+          0.0,
+          0.0,
+          0.0,
+          3.390475052164568e-19,
+          3.256841682192785e-19,
+          4.87890977618477e-19,
+          4.1411029940393797e-19
+        ],
+        "clipped_ascent_row_coefficients": [
+          9.956203560025268e-21,
+          0.0,
+          0.0,
+          0.0,
+          -4.087544306822468e-12,
+          -4.0875444228060415e-12,
+          -4.087544217082914e-12,
+          -4.087544357528588e-12
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          2.7806163287363947e-19,
+          0.0,
+          0.0,
+          0.0,
+          -1.1415889978002013e-10,
+          -1.1415890301926504e-10,
+          -1.1415889727373078e-10,
+          -1.1415890119616498e-10
+        ],
+        "mean_log_scale_ascent_original_reward_units": -1.1415890031729525e-10,
+        "expected_parameter_gradient_bias_original_reward_units": 1.8407569572407106e-09,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      }
+    },
+    {
+      "constant_advantage": 0.125,
+      "v4": {
+        "credit_scale": 1.0,
+        "weighted_clipping_fraction": 1.0000000000000002,
+        "preclip_gradient_rms": 3.4910600109422365,
+        "analytic_preclip_gradient_rms": 3.491060010942235,
+        "raw_ascent_row_coefficients": [
+          4.102266273205745e-19,
+          0.0,
+          0.0,
+          0.0,
+          2.7675012608948407e-17,
+          2.0850563029611857e-17,
+          2.970713952610282e-17,
+          2.9105460575304645e-17
+        ],
+        "clipped_ascent_row_coefficients": [
+          -4.6351733288090175e-20,
+          0.0,
+          0.0,
+          0.0,
+          -0.005154039070066476,
+          -0.005154039070066478,
+          -0.005154039070066475,
+          -0.005154039070066477
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          -4.6351733288090175e-20,
+          0.0,
+          0.0,
+          0.0,
+          -0.005154039070066476,
+          -0.005154039070066478,
+          -0.005154039070066475,
+          -0.005154039070066477
+        ],
+        "mean_log_scale_ascent_original_reward_units": -0.005154039070066477,
+        "expected_parameter_gradient_bias_original_reward_units": 0.0831063828553538,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      },
+      "score_normalized": {
+        "credit_scale": 0.03580574370197165,
+        "weighted_clipping_fraction": 0.00031054059606686795,
+        "preclip_gradient_rms": 0.12500000000000006,
+        "analytic_preclip_gradient_rms": 0.125,
+        "raw_ascent_row_coefficients": [
+          4.10155658726667e-20,
+          0.0,
+          0.0,
+          0.0,
+          1.217538748868113e-18,
+          1.3021013981666732e-18,
+          1.1993986533120893e-18,
+          7.475784123275023e-19
+        ],
+        "clipped_ascent_row_coefficients": [
+          1.8050493460352078e-20,
+          0.0,
+          0.0,
+          0.0,
+          -1.0489547547334365e-06,
+          -1.0489547547337578e-06,
+          -1.0489547547334514e-06,
+          -1.0489547547338156e-06
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          5.041228471776757e-19,
+          0.0,
+          0.0,
+          0.0,
+          -2.9295711980300962e-05,
+          -2.929571198030993e-05,
+          -2.9295711980301376e-05,
+          -2.9295711980311547e-05
+        ],
+        "mean_log_scale_ascent_original_reward_units": -2.9295711980305953e-05,
+        "expected_parameter_gradient_bias_original_reward_units": 0.0004723791618102886,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      }
+    },
+    {
+      "constant_advantage": -0.0486,
+      "v4": {
+        "credit_scale": 1.0,
+        "weighted_clipping_fraction": 1.0000000000000002,
+        "preclip_gradient_rms": 1.3573241322543415,
+        "analytic_preclip_gradient_rms": 1.357324132254341,
+        "raw_ascent_row_coefficients": [
+          -3.851289421529952e-20,
+          0.0,
+          0.0,
+          0.0,
+          -1.094911641445217e-17,
+          -1.388456407139249e-17,
+          -1.1058862159352145e-17,
+          -9.989969866508954e-18
+        ],
+        "clipped_ascent_row_coefficients": [
+          1.5877570242981947e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.005154033571716398,
+          0.005154033571716398,
+          0.005154033571716397,
+          0.005154033571716398
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          1.5877570242981947e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.005154033571716398,
+          0.005154033571716398,
+          0.005154033571716397,
+          0.005154033571716398
+        ],
+        "mean_log_scale_ascent_original_reward_units": 0.005154033571716397,
+        "expected_parameter_gradient_bias_original_reward_units": 0.08310629419712275,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      },
+      "score_normalized": {
+        "credit_scale": 0.03580574370197165,
+        "weighted_clipping_fraction": 1.2025019245910147e-09,
+        "preclip_gradient_rms": 0.04860000000000002,
+        "analytic_preclip_gradient_rms": 0.0486,
+        "raw_ascent_row_coefficients": [
+          -1.3347383985991278e-21,
+          0.0,
+          0.0,
+          0.0,
+          -3.390475052164568e-19,
+          -3.256841682192785e-19,
+          -4.87890977618477e-19,
+          -4.1411029940393797e-19
+        ],
+        "clipped_ascent_row_coefficients": [
+          -9.956203560025268e-21,
+          0.0,
+          0.0,
+          0.0,
+          4.087544306822468e-12,
+          4.0875444228060415e-12,
+          4.087544217082914e-12,
+          4.087544357528588e-12
+        ],
+        "clipped_ascent_coefficients_original_reward_units": [
+          -2.7806163287363947e-19,
+          0.0,
+          0.0,
+          0.0,
+          1.1415889978002013e-10,
+          1.1415890301926504e-10,
+          1.1415889727373078e-10,
+          1.1415890119616498e-10
+        ],
+        "mean_log_scale_ascent_original_reward_units": 1.1415890031729525e-10,
+        "expected_parameter_gradient_bias_original_reward_units": 1.8407569572407106e-09,
+        "note": "Rows are location followed by log-scale; loss-gradient coefficients have the opposite sign."
+      }
+    }
+  ],
+  "limits": [
+    "Finite Gauss-Hermite quadrature exactly integrates the raw polynomial moments here; clipped moments are numerical approximations.",
+    "The normalized code is idealized as squared norm 64; LayerNorm epsilon makes the actual initial norm slightly smaller.",
+    "This is a null-credit audit before Adam, not a reconstruction of learned heads or proof that clipping caused the return deficit.",
+    "Original-reward-unit bias divides out the candidate scale, so improvement is not merely a change of reported units."
+  ]
+}

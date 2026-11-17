@@ -1,0 +1,209 @@
+{
+  "sepclip_learning_aware_v4_meta": {
+    "path": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_meta__1__1794285913",
+    "scalar_summary": {
+      "charts/episodic_return": {
+        "count": 3936,
+        "first_step": 32000.0,
+        "last_step": 7966080.0,
+        "mean": 4781.074125201548,
+        "std": 1840.308431758422,
+        "last": 6692.64404296875
+      },
+      "meta/improvement": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 27.558805878308355,
+        "std": 124.34465333895578,
+        "last": -18.919921875
+      },
+      "meta/actor_location_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 0.07156562479022814,
+        "std": 0.019951870112677926,
+        "last": 0.0880180224776268
+      },
+      "meta/actor_scale_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 1.843151035600779,
+        "std": 0.061484644565709345,
+        "last": 1.799483299255371
+      },
+      "meta/critic_location_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 0.100081266284141,
+        "std": 0.018525995782214512,
+        "last": 0.11712184548377991
+      },
+      "meta/critic_scale_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 1.88036374510551,
+        "std": 0.056357362853381464,
+        "last": 1.822856068611145
+      },
+      "meta/actor_preclip_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 1.9731443208984423,
+        "std": 2.461208801435549,
+        "last": 0.40126514434814453
+      },
+      "meta/critic_preclip_norm": {
+        "count": 245,
+        "first_step": 64384.0,
+        "last_step": 7966080.0,
+        "mean": 1.9587266587196108,
+        "std": 2.5657699466590573,
+        "last": 0.2978332042694092
+      }
+    }
+  },
+  "sepclip_learning_aware_v4_frozen": {
+    "path": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_frozen__1__1794286066",
+    "scalar_summary": {
+      "charts/episodic_return": {
+        "count": 1856,
+        "first_step": 32000.0,
+        "last_step": 3756160.0,
+        "mean": 3156.2921506143334,
+        "std": 1477.0735554664755,
+        "last": 4817.84375
+      },
+      "meta/improvement": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 43.734865172012995,
+        "std": 91.88743215179774,
+        "last": 51.462890625
+      },
+      "meta/actor_location_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0
+      },
+      "meta/actor_scale_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 2.0,
+        "std": 0.0,
+        "last": 2.0
+      },
+      "meta/critic_location_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0
+      },
+      "meta/critic_scale_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 2.0,
+        "std": 0.0,
+        "last": 2.0
+      },
+      "meta/actor_preclip_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 115,
+        "first_step": 64384.0,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0
+      }
+    }
+  },
+  "sepclip_learning_aware_v4_initial_context": {
+    "path": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_initial_context__1__1794286124",
+    "scalar_summary": {
+      "charts/episodic_return": {
+        "count": 1808,
+        "first_step": 32000.0,
+        "last_step": 3659008.0,
+        "mean": 3229.0650801091597,
+        "std": 1488.9913000446325,
+        "last": 4800.64501953125
+      },
+      "meta/improvement": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 44.01149834905352,
+        "std": 108.81589227009636,
+        "last": -35.900390625
+      },
+      "meta/actor_location_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 0.05559595077232059,
+        "std": 0.01360759801844104,
+        "last": 0.06827179342508316
+      },
+      "meta/actor_scale_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 1.906710951456002,
+        "std": 0.04751731162357724,
+        "last": 1.8527796268463135
+      },
+      "meta/critic_location_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 0.10542087963715728,
+        "std": 0.0330318853888565,
+        "last": 0.15451322495937347
+      },
+      "meta/critic_scale_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 1.9761309144752366,
+        "std": 0.005729638007689629,
+        "last": 1.9734737873077393
+      },
+      "meta/actor_preclip_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 2.090829589171335,
+        "std": 2.199214570404398,
+        "last": 0.7716320753097534
+      },
+      "meta/critic_preclip_norm": {
+        "count": 112,
+        "first_step": 64384.0,
+        "last_step": 3659008.0,
+        "mean": 2.231369555595198,
+        "std": 2.374446402049778,
+        "last": 0.7593115568161011
+      }
+    }
+  }
+}

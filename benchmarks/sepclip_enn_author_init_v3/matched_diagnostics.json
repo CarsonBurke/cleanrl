@@ -1,0 +1,109 @@
+{
+  "window_steps": 250000,
+  "runs": {
+    "HalfCheetah-v4__sepclip_enn_author_init_v3__1__1794176254": {
+      "1000000": {
+        "losses/approx_kl": 0.2965329922735691,
+        "losses/clipfrac": 0.5609584897756577,
+        "enn/actor_second/energy_q11": 0.10436580190435052,
+        "enn/actor_second/slope_bound_mean": 12.439078152179718,
+        "enn/actor_second/input_weight_norm_mean": 1.0578974187374115
+      },
+      "2000000": {
+        "losses/approx_kl": 0.3020238522440195,
+        "losses/clipfrac": 0.5165691450238228,
+        "enn/actor_second/energy_q11": 0.13366077840328217,
+        "enn/actor_second/slope_bound_mean": 13.30692172050476,
+        "enn/actor_second/input_weight_norm_mean": 1.0635693669319153
+      },
+      "4000000": {
+        "losses/approx_kl": 0.1680840076878667,
+        "losses/clipfrac": 0.41855507157742977,
+        "enn/actor_second/energy_q11": 0.12374544236809015,
+        "enn/actor_second/slope_bound_mean": 12.388136267662048,
+        "enn/actor_second/input_weight_norm_mean": 1.0790857076644897
+      },
+      "5500000": {
+        "losses/approx_kl": 0.10158171008030574,
+        "losses/clipfrac": 0.3400594154993693,
+        "enn/actor_second/energy_q11": 0.11274229089419047,
+        "enn/actor_second/slope_bound_mean": 11.55498587290446,
+        "enn/actor_second/input_weight_norm_mean": 1.0841371377309164
+      }
+    },
+    "HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635": {
+      "1000000": {
+        "losses/approx_kl": 0.023613804718479514,
+        "losses/clipfrac": 0.1789451614022255
+      },
+      "2000000": {
+        "losses/approx_kl": 0.019247474847361445,
+        "losses/clipfrac": 0.1417049434967339
+      },
+      "4000000": {
+        "losses/approx_kl": 0.017856660881079733,
+        "losses/clipfrac": 0.1300052646547556
+      },
+      "5500000": {
+        "losses/approx_kl": 0.13235765571395555,
+        "losses/clipfrac": 0.1464465354879697
+      }
+    },
+    "HalfCheetah-v4__sepclip_enn_dct_v1_enn__1__1794095742": {
+      "1000000": {
+        "losses/approx_kl": 0.21804286260157824,
+        "losses/clipfrac": 0.5117191355675459,
+        "enn/actor_second/energy_q11": 0.096074344124645,
+        "enn/actor_second/slope_bound_mean": 11.91762501001358
+      },
+      "2000000": {
+        "losses/approx_kl": 0.1923233512789011,
+        "losses/clipfrac": 0.44400940649211407,
+        "enn/actor_second/energy_q11": 0.10398020874708891,
+        "enn/actor_second/slope_bound_mean": 12.130504131317139
+      },
+      "4000000": {
+        "losses/approx_kl": 0.08931743586435914,
+        "losses/clipfrac": 0.32287560403347015,
+        "enn/actor_second/energy_q11": 0.10131788346916437,
+        "enn/actor_second/slope_bound_mean": 11.545270442962646
+      },
+      "5500000": {
+        "losses/approx_kl": 0.07081950282057127,
+        "losses/clipfrac": 0.2909619212150574,
+        "enn/actor_second/energy_q11": 0.10058103849490484,
+        "enn/actor_second/slope_bound_mean": 11.288862419128417
+      }
+    },
+    "HalfCheetah-v4__sepclip_enn_free_bandwidth_v2__1__1794175449": {
+      "1000000": {
+        "losses/approx_kl": 0.2204688247293234,
+        "losses/clipfrac": 0.5014835465699434,
+        "enn/actor_second/energy_q11": 0.10812714230269194,
+        "enn/actor_second/slope_bound_mean": 12.364080727100372,
+        "enn/actor_second/input_weight_norm_mean": 1.0671056434512138
+      },
+      "2000000": {
+        "losses/approx_kl": 0.17856574151664972,
+        "losses/clipfrac": 0.44005204178392887,
+        "enn/actor_second/energy_q11": 0.1308425022289157,
+        "enn/actor_second/slope_bound_mean": 12.953168034553528,
+        "enn/actor_second/input_weight_norm_mean": 1.0808566510677338
+      },
+      "4000000": {
+        "losses/approx_kl": 0.11680614855140448,
+        "losses/clipfrac": 0.35018463991582394,
+        "enn/actor_second/energy_q11": 0.12465769052505493,
+        "enn/actor_second/slope_bound_mean": 12.420977771282196,
+        "enn/actor_second/input_weight_norm_mean": 1.086035817861557
+      },
+      "5500000": {
+        "losses/approx_kl": 0.07525035714109739,
+        "losses/clipfrac": 0.27494100232919055,
+        "enn/actor_second/energy_q11": 0.11682341396808624,
+        "enn/actor_second/slope_bound_mean": 11.796448961893718,
+        "enn/actor_second/input_weight_norm_mean": 1.0895183563232422
+      }
+    }
+  }
+}

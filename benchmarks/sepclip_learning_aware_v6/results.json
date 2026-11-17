@@ -1,0 +1,540 @@
+{
+  "sepclip_learning_aware_v6_meta": {
+    "run": "runs/HalfCheetah-v4__sepclip_learning_aware_v6_meta__1__1794287341",
+    "assessment_last_step": 5504896,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2357.3865898450217,
+        "episode_ci95": 136.162509231264,
+        "episodes": 48
+      },
+      "2000000": {
+        "mean": 3782.856419881185,
+        "episode_ci95": 64.06545219478312,
+        "episodes": 48
+      },
+      "3000000": {
+        "mean": 4546.921127319336,
+        "episode_ci95": 34.66194775793886,
+        "episodes": 48
+      },
+      "4000000": {
+        "mean": 5008.256385803223,
+        "episode_ci95": 34.62767465466069,
+        "episodes": 64
+      }
+    },
+    "metrics": {
+      "meta/critic_scale_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 1.9874939142599615,
+        "std": 0.028637133610141946,
+        "last": 1.9511053562164307,
+        "maximum": 2.041015625
+      },
+      "meta/natural_actor_solver_info": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.0219951988825662,
+        "std": 0.026636585340452275,
+        "last": 0.007771467324346304,
+        "maximum": 0.17929327487945557,
+        "clip_fraction": 0.0
+      },
+      "meta/improvement": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 34.869572385528386,
+        "std": 105.50230211304184,
+        "last": 49.09619140625,
+        "maximum": 490.84228515625
+      },
+      "meta/actor_location_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.11957117723378204,
+        "std": 0.040216728618264454,
+        "last": 0.15943217277526855,
+        "maximum": 0.1836070865392685
+      },
+      "meta/actor_scale_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 1.9684340890342666,
+        "std": 0.01921864957361547,
+        "last": 1.96441650390625,
+        "maximum": 2.0245964527130127
+      },
+      "meta/natural_actor_lift_residual": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 9.348680617853911e-17,
+        "std": 1.150765298156062e-16,
+        "last": 6.455875350968934e-17,
+        "maximum": 7.873753050484367e-16
+      },
+      "meta/actor_preclip_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.020225127344880772,
+        "std": 0.023229564990629722,
+        "last": 0.020580150187015533,
+        "maximum": 0.15088434517383575,
+        "clip_fraction": 0.0
+      },
+      "meta/natural_critic_lift_residual": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 1.0315553514607992e-16,
+        "std": 1.4592341629326874e-16,
+        "last": 3.8163916471489756e-17,
+        "maximum": 1.0968062344988852e-15
+      },
+      "meta/natural_critic_solver_info": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      },
+      "meta/critic_location_norm": {
+        "count": 169,
+        "last_step": 5504896.0,
+        "mean": 0.12703696121985214,
+        "std": 0.03693892809537606,
+        "last": 0.12031502276659012,
+        "maximum": 0.18659374117851257
+      }
+    },
+    "checkpoint_exists": true,
+    "meta_history_exists": true
+  },
+  "sepclip_learning_aware_v6_initial_context": {
+    "run": "runs/HalfCheetah-v4__sepclip_learning_aware_v6_initial_context__1__1794287442",
+    "assessment_last_step": 6249728,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2674.2789408365884,
+        "episode_ci95": 30.25727746986719,
+        "episodes": 48
+      },
+      "2000000": {
+        "mean": 3918.416432698568,
+        "episode_ci95": 70.8637358829444,
+        "episodes": 48
+      },
+      "3000000": {
+        "mean": 4439.5336265563965,
+        "episode_ci95": 177.3233510753506,
+        "episodes": 48
+      },
+      "4000000": {
+        "mean": 4883.809925079346,
+        "episode_ci95": 102.78332553784746,
+        "episodes": 64
+      },
+      "6000000": {
+        "mean": 5240.286212921143,
+        "episode_ci95": 226.55592201172564,
+        "episodes": 48
+      }
+    },
+    "metrics": {
+      "meta/critic_scale_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 2.0265567718694606,
+        "std": 0.01925632724236432,
+        "last": 2.061753034591675,
+        "maximum": 2.06242299079895
+      },
+      "meta/natural_actor_solver_info": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.03187559267250132,
+        "std": 0.036062294261909426,
+        "last": 0.007477681152522564,
+        "maximum": 0.1774875521659851,
+        "clip_fraction": 0.0
+      },
+      "meta/improvement": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 29.46206010381381,
+        "std": 152.49462409226425,
+        "last": 44.939453125,
+        "maximum": 519.89990234375
+      },
+      "meta/actor_location_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.17344788068536823,
+        "std": 0.06497730169384781,
+        "last": 0.23302730917930603,
+        "maximum": 0.24091030657291412
+      },
+      "meta/actor_scale_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 1.945748797307412,
+        "std": 0.030364043697054206,
+        "last": 1.9539546966552734,
+        "maximum": 2.0243923664093018
+      },
+      "meta/natural_actor_lift_residual": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 1.7035325394952445e-16,
+        "std": 2.1128412198933738e-16,
+        "last": 5.381837904722726e-17,
+        "maximum": 1.4542573146137522e-15
+      },
+      "meta/actor_preclip_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.029852253141446756,
+        "std": 0.0327431993054695,
+        "last": 0.00966080091893673,
+        "maximum": 0.16979575157165527,
+        "clip_fraction": 0.0
+      },
+      "meta/natural_critic_lift_residual": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 1.9425966024990607e-16,
+        "std": 2.4469510877519203e-16,
+        "last": 4.487077959613096e-17,
+        "maximum": 1.3688847579808728e-15
+      },
+      "meta/natural_critic_solver_info": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      },
+      "meta/critic_location_norm": {
+        "count": 192,
+        "last_step": 6249728.0,
+        "mean": 0.16191643758308297,
+        "std": 0.06257463423419078,
+        "last": 0.22891375422477722,
+        "maximum": 0.24367059767246246
+      }
+    },
+    "checkpoint_exists": true,
+    "meta_history_exists": true
+  },
+  "sepclip_learning_aware_v4_meta": {
+    "run": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_meta__1__1794285913",
+    "assessment_last_step": 7966080,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2556.6397755940757,
+        "episode_ci95": 55.72414756388124,
+        "episodes": 48
+      },
+      "2000000": {
+        "mean": 4058.8978830973306,
+        "episode_ci95": 32.08337875384593,
+        "episodes": 48
+      },
+      "3000000": {
+        "mean": 4491.675839742024,
+        "episode_ci95": 278.3292180093338,
+        "episodes": 48
+      },
+      "4000000": {
+        "mean": 5341.977523803711,
+        "episode_ci95": 31.235025025679676,
+        "episodes": 64
+      },
+      "6000000": {
+        "mean": 6242.0124918619795,
+        "episode_ci95": 49.506750875575996,
+        "episodes": 48
+      }
+    },
+    "metrics": {
+      "meta/critic_scale_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 1.88036374510551,
+        "std": 0.056357362853381464,
+        "last": 1.822856068611145,
+        "maximum": 2.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 1.9587266587196108,
+        "std": 2.5657699466590573,
+        "last": 0.2978332042694092,
+        "maximum": 20.522550582885742,
+        "clip_fraction": 0.7673469387755102
+      },
+      "meta/improvement": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 27.558805878308355,
+        "std": 124.34465333895578,
+        "last": -18.919921875,
+        "maximum": 673.92236328125
+      },
+      "meta/actor_location_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 0.07156562479022814,
+        "std": 0.019951870112677926,
+        "last": 0.0880180224776268,
+        "maximum": 0.09430710226297379
+      },
+      "meta/actor_scale_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 1.843151035600779,
+        "std": 0.061484644565709345,
+        "last": 1.799483299255371,
+        "maximum": 2.0039191246032715
+      },
+      "meta/actor_preclip_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 1.9731443208984423,
+        "std": 2.461208801435549,
+        "last": 0.40126514434814453,
+        "maximum": 18.54444694519043,
+        "clip_fraction": 0.7591836734693878
+      },
+      "meta/critic_location_norm": {
+        "count": 245,
+        "last_step": 7966080.0,
+        "mean": 0.100081266284141,
+        "std": 0.018525995782214512,
+        "last": 0.11712184548377991,
+        "maximum": 0.11757289618253708
+      }
+    },
+    "checkpoint_exists": false,
+    "meta_history_exists": false
+  },
+  "sepclip_learning_aware_v4_frozen": {
+    "run": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_frozen__1__1794286066",
+    "assessment_last_step": 3756160,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2553.913787841797,
+        "episode_ci95": 66.98682545333615,
+        "episodes": 48
+      },
+      "2000000": {
+        "mean": 3799.584701538086,
+        "episode_ci95": 63.242680952132446,
+        "episodes": 48
+      },
+      "3000000": {
+        "mean": 4386.7833251953125,
+        "episode_ci95": 18.803478428767466,
+        "episodes": 48
+      }
+    },
+    "metrics": {
+      "meta/critic_scale_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 2.0,
+        "std": 0.0,
+        "last": 2.0,
+        "maximum": 2.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0,
+        "clip_fraction": 0.0
+      },
+      "meta/improvement": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 43.734865172012995,
+        "std": 91.88743215179774,
+        "last": 51.462890625,
+        "maximum": 281.37353515625
+      },
+      "meta/actor_location_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      },
+      "meta/actor_scale_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 2.0,
+        "std": 0.0,
+        "last": 2.0,
+        "maximum": 2.0
+      },
+      "meta/actor_preclip_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0,
+        "clip_fraction": 0.0
+      },
+      "meta/critic_location_norm": {
+        "count": 115,
+        "last_step": 3756160.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "last": 0.0,
+        "maximum": 0.0
+      }
+    },
+    "checkpoint_exists": false,
+    "meta_history_exists": false
+  },
+  "sepclip_learning_aware_v4_initial_context": {
+    "run": "runs/HalfCheetah-v4__sepclip_learning_aware_v4_initial_context__1__1794286124",
+    "assessment_last_step": 3659008,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2710.0181318918862,
+        "episode_ci95": 113.07409504281593,
+        "episodes": 48
+      },
+      "2000000": {
+        "mean": 3934.2456563313804,
+        "episode_ci95": 72.91697639263623,
+        "episodes": 48
+      },
+      "3000000": {
+        "mean": 4519.59521484375,
+        "episode_ci95": 19.04870441797682,
+        "episodes": 48
+      }
+    },
+    "metrics": {
+      "meta/critic_scale_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 1.9761309144752366,
+        "std": 0.005729638007689629,
+        "last": 1.9734737873077393,
+        "maximum": 2.0
+      },
+      "meta/critic_preclip_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 2.231369555595198,
+        "std": 2.374446402049778,
+        "last": 0.7593115568161011,
+        "maximum": 14.334037780761719,
+        "clip_fraction": 0.7857142857142857
+      },
+      "meta/improvement": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 44.01149834905352,
+        "std": 108.81589227009636,
+        "last": -35.900390625,
+        "maximum": 347.418701171875
+      },
+      "meta/actor_location_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 0.05559595077232059,
+        "std": 0.01360759801844104,
+        "last": 0.06827179342508316,
+        "maximum": 0.06916894763708115
+      },
+      "meta/actor_scale_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 1.906710951456002,
+        "std": 0.04751731162357724,
+        "last": 1.8527796268463135,
+        "maximum": 2.0042216777801514
+      },
+      "meta/actor_preclip_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 2.090829589171335,
+        "std": 2.199214570404398,
+        "last": 0.7716320753097534,
+        "maximum": 14.649158477783203,
+        "clip_fraction": 0.8303571428571429
+      },
+      "meta/critic_location_norm": {
+        "count": 112,
+        "last_step": 3659008.0,
+        "mean": 0.10542087963715728,
+        "std": 0.0330318853888565,
+        "last": 0.15451322495937347,
+        "maximum": 0.15451322495937347
+      }
+    },
+    "checkpoint_exists": false,
+    "meta_history_exists": false
+  },
+  "sepclip_enn_dct_v1_control": {
+    "run": "runs/HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635",
+    "assessment_last_step": 7995008,
+    "matched_returns": {
+      "1000000": {
+        "mean": 2456.92491588026,
+        "episode_ci95": 37.31520859598959,
+        "episodes": 101
+      },
+      "2000000": {
+        "mean": 4625.95250558381,
+        "episode_ci95": 102.3406676493963,
+        "episodes": 101
+      },
+      "3000000": {
+        "mean": 5934.377518757735,
+        "episode_ci95": 90.28285730570296,
+        "episodes": 101
+      },
+      "4000000": {
+        "mean": 6773.366275598507,
+        "episode_ci95": 169.20982696906344,
+        "episodes": 101
+      },
+      "6000000": {
+        "mean": 8309.432484239635,
+        "episode_ci95": 129.46094839111691,
+        "episodes": 101
+      }
+    },
+    "metrics": {},
+    "checkpoint_exists": false,
+    "meta_history_exists": false
+  }
+}

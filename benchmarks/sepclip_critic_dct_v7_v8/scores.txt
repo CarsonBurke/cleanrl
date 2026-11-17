@@ -1,0 +1,9 @@
+
+  HalfCheetah-v4  (4 runs, last 20 eps)
+   #  Variant                                  Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M     @6M  explained_variance@6M  approx_kl@6M  entropy@6M
+   1  sepclip_enn_dct_v1_control             8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4                0.9245!       0.0136!     -4.127!
+   2  sepclip_dct_glu_residual_v5_adaptive   8446.1   125.6   5821.6    7995008  2543.5  4399.0  6406.2  7881.1                0.8984!      0.01507!     -3.833!
+   3  sepclip_critic_dct_residual_v7         8151.1   321.4   5651.4    7995008  2860.1  4810.8  6130.2  7274.2                0.9612!      0.01622!     -4.216!
+   4  sepclip_critic_enn_bounded_v8          7904.8   299.7   5855.0    7995008  2848.1  4940.7  6528.4  7518.0                 0.921!       0.0132!     -4.646!
+    (-- = run never reached this step; ~ = run ended inside the averaging window; ! = fewer than 10 episodes in the window)
+

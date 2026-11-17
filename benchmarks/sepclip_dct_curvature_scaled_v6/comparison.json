@@ -1,0 +1,778 @@
+{
+  "generated_at": "2026-11-09T01:15:02.713139+00:00",
+  "environment": "HalfCheetah-v4",
+  "seed": 1,
+  "return_half_window_steps": 50000,
+  "diagnostic_trailing_window_steps": 250000,
+  "qualifications": [
+    "One seed per arm; no across-training-seed uncertainty is estimated.",
+    "The endpoint uses each run's observed final metric step; unequal endpoints are not matched-step comparisons.",
+    "Matched returns use target \u00b150k steps, as in score_runs; incomplete right windows are flagged.",
+    "Diagnostic means use a separate preceding 250k-step window; return and diagnostic windows differ.",
+    "A requested checkpoint not reached by a run is null; histories are not extrapolated.",
+    "Curvature and q11 energy are physical quantities, not raw optimizer-coordinate gradient shares.",
+    "Curvature is sampled on each run's own rollout states, not a shared fixed observation batch.",
+    "KL is the logged rollout-policy estimate measured before the last optimizer step, consistently across arms.",
+    "KL curves use trailing 250k-step sample means, with shorter windows at the start.",
+    "Observed metric endpoints do not establish queue or completion state."
+  ],
+  "missing_runs": [],
+  "runs": [
+    {
+      "variant": "sepclip_enn_dct_v1_control",
+      "label": "SepClip control",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_enn_dct_v1_control__1__1794095635",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "return_window": {
+            "window_start": 950000,
+            "window_end": 1050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 2456.92491588026,
+              "samples": 101,
+              "first_sample_step": 950000,
+              "last_sample_step": 1050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 750000,
+            "window_end": 1000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.023613804718479514,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": null,
+              "dct/actor_second/energy_q11": null
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "return_window": {
+            "window_start": 1950000,
+            "window_end": 2050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 4625.95250558381,
+              "samples": 101,
+              "first_sample_step": 1950000,
+              "last_sample_step": 2050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 1750000,
+            "window_end": 2000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.019247474847361445,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": null,
+              "dct/actor_second/energy_q11": null
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "return_window": {
+            "window_start": 3950000,
+            "window_end": 4050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 6773.366275598507,
+              "samples": 101,
+              "first_sample_step": 3950000,
+              "last_sample_step": 4050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 3750000,
+            "window_end": 4000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.017856660881079733,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": null,
+              "dct/actor_second/energy_q11": null
+            }
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "return_window": {
+            "window_start": 5950000,
+            "window_end": 6050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 8309.432484239635,
+              "samples": 101,
+              "first_sample_step": 5950000,
+              "last_sample_step": 6050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 5750000,
+            "window_end": 6000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.014471667353063822,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": null,
+              "dct/actor_second/energy_q11": null
+            }
+          }
+        }
+      },
+      "endpoint_diagnostics_trailing_250k": {
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "losses/approx_kl": {
+            "mean": 0.003572240983885422,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/gate_curvature_rms": null,
+          "dct/actor_second/energy_q11": null
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8923.031103515625,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_dct_glu_residual_v5_frozen",
+      "label": "DCT-GLU v5: frozen zero",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_dct_glu_residual_v5_frozen__1__1794185327",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "return_window": {
+            "window_start": 950000,
+            "window_end": 1050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 2456.92491588026,
+              "samples": 101,
+              "first_sample_step": 950000,
+              "last_sample_step": 1050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 750000,
+            "window_end": 1000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.023613804718479514,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.34110681898891926,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.0,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "return_window": {
+            "window_start": 1950000,
+            "window_end": 2050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 4625.95250558381,
+              "samples": 101,
+              "first_sample_step": 1950000,
+              "last_sample_step": 2050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 1750000,
+            "window_end": 2000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.019247474847361445,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.33230853639543056,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.0,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "return_window": {
+            "window_start": 3950000,
+            "window_end": 4050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 6773.366275598507,
+              "samples": 101,
+              "first_sample_step": 3950000,
+              "last_sample_step": 4050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 3750000,
+            "window_end": 4000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.017856660881079733,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.32724966667592525,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.0,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "return_window": {
+            "window_start": 5950000,
+            "window_end": 6050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 8309.432484239635,
+              "samples": 101,
+              "first_sample_step": 5950000,
+              "last_sample_step": 6050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 5750000,
+            "window_end": 6000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.014471667353063822,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.3217112720012665,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.0,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        }
+      },
+      "endpoint_diagnostics_trailing_250k": {
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "losses/approx_kl": {
+            "mean": 0.003572240983885422,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/gate_curvature_rms": {
+            "mean": 0.32225194945931435,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/energy_q11": {
+            "mean": 0.0,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          }
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8923.031103515625,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_dct_glu_residual_v5_adaptive",
+      "label": "DCT-GLU v5: adaptive",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_dct_glu_residual_v5_adaptive__1__1794185525",
+      "observed_step": 7995008,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "return_window": {
+            "window_start": 950000,
+            "window_end": 1050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 2543.5250151983582,
+              "samples": 101,
+              "first_sample_step": 950000,
+              "last_sample_step": 1050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 750000,
+            "window_end": 1000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.026637928909622133,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 1.5690788850188255,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.023796958616003394,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "return_window": {
+            "window_start": 1950000,
+            "window_end": 2050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 4398.997287863552,
+              "samples": 101,
+              "first_sample_step": 1950000,
+              "last_sample_step": 2050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 1750000,
+            "window_end": 2000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.024067186866886914,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 1.5039425119757652,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.026068310951814055,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "return_window": {
+            "window_start": 3950000,
+            "window_end": 4050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 6406.199978818988,
+              "samples": 101,
+              "first_sample_step": 3950000,
+              "last_sample_step": 4050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 3750000,
+            "window_end": 4000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.025415098993107677,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 1.5698568671941757,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.03095684084109962,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "6000000": {
+          "reached": true,
+          "requested_step": 6000000,
+          "return_window": {
+            "window_start": 5950000,
+            "window_end": 6050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 7881.059019183168,
+              "samples": 101,
+              "first_sample_step": 5950000,
+              "last_sample_step": 6050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 5750000,
+            "window_end": 6000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.016974296246189624,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 1.4910579174757004,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 0.030408562859520316,
+                "samples": 16,
+                "first_sample_step": 5750400,
+                "last_sample_step": 5996160,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        }
+      },
+      "endpoint_diagnostics_trailing_250k": {
+        "window_start": 7745008,
+        "window_end": 7995008,
+        "metrics": {
+          "losses/approx_kl": {
+            "mean": 0.003755907560844207,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/gate_curvature_rms": {
+            "mean": 1.470141127705574,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/energy_q11": {
+            "mean": 0.028195277089253068,
+            "samples": 16,
+            "first_sample_step": 7749248,
+            "last_sample_step": 7995008,
+            "nonfinite_samples": 0
+          }
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 8446.058422851562,
+        "first_sample_step": 7976000,
+        "last_sample_step": 7995008
+      }
+    },
+    {
+      "variant": "sepclip_dct_curvature_scaled_v6",
+      "label": "DCT-GLU v6: curvature coordinates",
+      "run_dir": "/home/marvin/Documents/repositories/cleanrl/runs/HalfCheetah-v4__sepclip_dct_curvature_scaled_v6__1__1794186678",
+      "observed_step": 5562000,
+      "checkpoints": {
+        "1000000": {
+          "reached": true,
+          "requested_step": 1000000,
+          "return_window": {
+            "window_start": 950000,
+            "window_end": 1050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 2408.800324392791,
+              "samples": 101,
+              "first_sample_step": 950000,
+              "last_sample_step": 1050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 750000,
+            "window_end": 1000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.01903682225383818,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.35384430922567844,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 2.6456935420249295e-08,
+                "samples": 16,
+                "first_sample_step": 753280,
+                "last_sample_step": 999040,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "2000000": {
+          "reached": true,
+          "requested_step": 2000000,
+          "return_window": {
+            "window_start": 1950000,
+            "window_end": 2050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 3837.6505646658416,
+              "samples": 101,
+              "first_sample_step": 1950000,
+              "last_sample_step": 2050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 1750000,
+            "window_end": 2000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.015978397917933762,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.3450327292084694,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 2.678537658340474e-08,
+                "samples": 16,
+                "first_sample_step": 1752704,
+                "last_sample_step": 1998464,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "4000000": {
+          "reached": true,
+          "requested_step": 4000000,
+          "return_window": {
+            "window_start": 3950000,
+            "window_end": 4050000,
+            "fully_observed": true,
+            "episodic_return": {
+              "mean": 4921.690811610458,
+              "samples": 101,
+              "first_sample_step": 3950000,
+              "last_sample_step": 4050000,
+              "nonfinite_samples": 0
+            }
+          },
+          "diagnostics_trailing_250k": {
+            "window_start": 3750000,
+            "window_end": 4000000,
+            "metrics": {
+              "losses/approx_kl": {
+                "mean": 0.015097264607902616,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/gate_curvature_rms": {
+                "mean": 0.32846727035939693,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              },
+              "dct/actor_second/energy_q11": {
+                "mean": 3.7325316837311107e-08,
+                "samples": 16,
+                "first_sample_step": 3751552,
+                "last_sample_step": 3997312,
+                "nonfinite_samples": 0
+              }
+            }
+          }
+        },
+        "6000000": {
+          "reached": false,
+          "requested_step": 6000000,
+          "observed_step": 5562000,
+          "return_window": null,
+          "diagnostics_trailing_250k": null
+        }
+      },
+      "endpoint_diagnostics_trailing_250k": {
+        "window_start": 5312000,
+        "window_end": 5562000,
+        "metrics": {
+          "losses/approx_kl": {
+            "mean": 0.015180959242085616,
+            "samples": 15,
+            "first_sample_step": 5324416,
+            "last_sample_step": 5553792,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/gate_curvature_rms": {
+            "mean": 0.3258486847082774,
+            "samples": 15,
+            "first_sample_step": 5324416,
+            "last_sample_step": 5553792,
+            "nonfinite_samples": 0
+          },
+          "dct/actor_second/energy_q11": {
+            "mean": 3.934964164879299e-08,
+            "samples": 15,
+            "first_sample_step": 5324416,
+            "last_sample_step": 5553792,
+            "nonfinite_samples": 0
+          }
+        }
+      },
+      "last_20_episodes": {
+        "count": 20,
+        "mean": 5176.37958984375,
+        "first_sample_step": 5543008,
+        "last_sample_step": 5562000
+      }
+    }
+  ]
+}

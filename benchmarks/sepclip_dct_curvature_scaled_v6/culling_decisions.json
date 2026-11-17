@@ -1,0 +1,13 @@
+[
+  {
+    "t": 1794186876.6210692,
+    "action": "cancel",
+    "job": 18687,
+    "exp": "sepclip_dct_curvature_scaled_v6",
+    "verdict": "behind",
+    "reason": "2 consecutive checkpoints < 0.80x ref: @3M 4053/5132=0.80, @4M 4630/6246=0.75  [ref sepclip_enn_dct_v1_control @8.0M]",
+    "force": false,
+    "step": 5556000,
+    "mlq": "job 18687 [sepclip_dct_curvature_scaled_v6] cancel requested"
+  }
+]

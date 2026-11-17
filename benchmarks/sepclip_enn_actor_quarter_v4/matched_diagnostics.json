@@ -1,0 +1,66 @@
+{
+  "sepclip_enn_actor_quarter_v4": {
+    "1000000": {
+      "losses/approx_kl": 0.020717979641631246,
+      "losses/clipfrac": 0.11020202841609716,
+      "enn/actor_second/slope_bound_mean": 5.059305965900421,
+      "enn/actor_second/energy_q11": 0.011444820847827941
+    },
+    "2000000": {
+      "losses/approx_kl": 0.03152055712416768,
+      "losses/clipfrac": 0.1635753670707345,
+      "enn/actor_second/slope_bound_mean": 6.4808361530303955,
+      "enn/actor_second/energy_q11": 0.02957577269989997
+    },
+    "4000000": {
+      "losses/approx_kl": 0.030819357954896986,
+      "losses/clipfrac": 0.1464725537225604,
+      "enn/actor_second/slope_bound_mean": 7.168126344680786,
+      "enn/actor_second/energy_q11": 0.04440512461587787
+    },
+    "7995008": {
+      "losses/approx_kl": 0.0006196494766754768,
+      "losses/clipfrac": 0.0007499694844739224,
+      "enn/actor_second/slope_bound_mean": 7.00750344991684,
+      "enn/actor_second/energy_q11": 0.04574396158568561
+    }
+  },
+  "sepclip_enn_author_init_v3": {
+    "1000000": {
+      "losses/approx_kl": 0.2965329922735691,
+      "losses/clipfrac": 0.5609584897756577,
+      "enn/actor_second/slope_bound_mean": 12.439078152179718,
+      "enn/actor_second/energy_q11": 0.10436580190435052
+    },
+    "2000000": {
+      "losses/approx_kl": 0.3020238522440195,
+      "losses/clipfrac": 0.5165691450238228,
+      "enn/actor_second/slope_bound_mean": 13.30692172050476,
+      "enn/actor_second/energy_q11": 0.13366077840328217
+    },
+    "4000000": {
+      "losses/approx_kl": 0.1680840076878667,
+      "losses/clipfrac": 0.41855507157742977,
+      "enn/actor_second/slope_bound_mean": 12.388136267662048,
+      "enn/actor_second/energy_q11": 0.12374544236809015
+    }
+  },
+  "sepclip_enn_dct_v1_control": {
+    "1000000": {
+      "losses/approx_kl": 0.023613804718479514,
+      "losses/clipfrac": 0.1789451614022255
+    },
+    "2000000": {
+      "losses/approx_kl": 0.019247474847361445,
+      "losses/clipfrac": 0.1417049434967339
+    },
+    "4000000": {
+      "losses/approx_kl": 0.017856660881079733,
+      "losses/clipfrac": 0.1300052646547556
+    },
+    "7995008": {
+      "losses/approx_kl": 0.003572240983885422,
+      "losses/clipfrac": 0.01674652145430855
+    }
+  }
+}

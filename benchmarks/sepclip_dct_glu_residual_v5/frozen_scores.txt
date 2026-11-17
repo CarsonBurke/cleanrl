@@ -1,0 +1,9 @@
+
+  3 runs across 1 env(s)
+
+  HalfCheetah-v4  (3 runs, last 20 eps)
+   #  Variant                                Mean   ±CI95  Avg all      Steps     @1M     @2M     @4M     @6M
+   1  sepclip_dct_glu_residual_v5_frozen   8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4
+   2  sepclip_enn_dct_v1_control           8923.0   113.2   6061.7    7995008  2456.9  4626.0  6773.4  8309.4
+   3  sepclip_enn_actor_quarter_v4         3891.2   584.2   2594.0    7995008  1070.6  1849.7  3033.6  3673.0
+

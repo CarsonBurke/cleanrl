@@ -1,0 +1,195 @@
+{
+ "expert_center_return": 11056.025902850624,
+ "arms": {
+  "masked": {
+   "velocity_forward_r2": 0.46584288486767056,
+   "velocity_rest_median_r2": 0.47084184024118203,
+   "rounds": [
+    {
+     "round": 0,
+     "heldout_bc_r2": 0.8404186964035034,
+     "return_mean": -97.03503552326094,
+     "return_se": 28.6381158235995,
+     "episodes": 64,
+     "transitions": 24576
+    },
+    {
+     "round": 1,
+     "heldout_bc_r2": 0.8378061056137085,
+     "return_mean": 775.1603279394293,
+     "return_se": 112.57640570132749,
+     "episodes": 64,
+     "transitions": 57344
+    },
+    {
+     "round": 2,
+     "heldout_bc_r2": 0.8292505145072937,
+     "return_mean": 1419.5953208160677,
+     "return_se": 185.464565848159,
+     "episodes": 64,
+     "transitions": 90112
+    },
+    {
+     "round": 3,
+     "heldout_bc_r2": 0.8264492750167847,
+     "return_mean": 1630.9405371057578,
+     "return_se": 175.25385667226737,
+     "episodes": 64,
+     "transitions": 122880
+    }
+   ]
+  },
+  "full_obs": {
+   "velocity_forward_r2": 0.9999986150360409,
+   "velocity_rest_median_r2": 0.9999931967179978,
+   "rounds": [
+    {
+     "round": 0,
+     "heldout_bc_r2": 0.9700848460197449,
+     "return_mean": 10981.035688279422,
+     "return_se": 15.291201672632052,
+     "episodes": 64,
+     "transitions": 24576
+    },
+    {
+     "round": 1,
+     "heldout_bc_r2": 0.9732433557510376,
+     "return_mean": 10904.070627156943,
+     "return_se": 103.1715526696509,
+     "episodes": 64,
+     "transitions": 57344
+    },
+    {
+     "round": 2,
+     "heldout_bc_r2": 0.9743849635124207,
+     "return_mean": 11022.583438606103,
+     "return_se": 14.500409813565962,
+     "episodes": 64,
+     "transitions": 90112
+    },
+    {
+     "round": 3,
+     "heldout_bc_r2": 0.974535346031189,
+     "return_mean": 10993.070274846054,
+     "return_se": 43.00782515860965,
+     "episodes": 64,
+     "transitions": 122880
+    }
+   ]
+  },
+  "differences": {
+   "velocity_forward_r2": 0.5057972451938857,
+   "velocity_rest_median_r2": 0.8831288211537278,
+   "rounds": [
+    {
+     "round": 0,
+     "heldout_bc_r2": 0.9419312477111816,
+     "return_mean": 10635.207002089974,
+     "return_se": 94.33892310410799,
+     "episodes": 64,
+     "transitions": 24576
+    },
+    {
+     "round": 1,
+     "heldout_bc_r2": 0.9450168609619141,
+     "return_mean": 10782.359289066668,
+     "return_se": 85.06876272345507,
+     "episodes": 64,
+     "transitions": 57344
+    },
+    {
+     "round": 2,
+     "heldout_bc_r2": 0.9449655413627625,
+     "return_mean": 10966.970973634778,
+     "return_se": 20.77577368346105,
+     "episodes": 64,
+     "transitions": 90112
+    },
+    {
+     "round": 3,
+     "heldout_bc_r2": 0.9454960227012634,
+     "return_mean": 10895.207952498611,
+     "return_se": 35.309460322193374,
+     "episodes": 64,
+     "transitions": 122880
+    }
+   ]
+  },
+  "z_cat": {
+   "velocity_forward_r2": 0.6639921667056055,
+   "velocity_rest_median_r2": 0.9299727692546221,
+   "rounds": [
+    {
+     "round": 0,
+     "heldout_bc_r2": 0.9267303347587585,
+     "return_mean": 10196.327290908368,
+     "return_se": 180.669500916747,
+     "episodes": 64,
+     "transitions": 24576
+    },
+    {
+     "round": 1,
+     "heldout_bc_r2": 0.9366950392723083,
+     "return_mean": 10820.863700048001,
+     "return_se": 24.457053398310617,
+     "episodes": 64,
+     "transitions": 57344
+    },
+    {
+     "round": 2,
+     "heldout_bc_r2": 0.9396526217460632,
+     "return_mean": 10910.526385096284,
+     "return_se": 16.53241720151368,
+     "episodes": 64,
+     "transitions": 90112
+    },
+    {
+     "round": 3,
+     "heldout_bc_r2": 0.940954864025116,
+     "return_mean": 10916.104181074401,
+     "return_se": 19.398207214457386,
+     "episodes": 64,
+     "transitions": 122880
+    }
+   ]
+  },
+  "late": {
+   "velocity_forward_r2": 0.6639921667056055,
+   "velocity_rest_median_r2": 0.9299727692546221,
+   "rounds": [
+    {
+     "round": 0,
+     "heldout_bc_r2": 0.9174370169639587,
+     "return_mean": 9599.561740161938,
+     "return_se": 216.13290018977665,
+     "episodes": 64,
+     "transitions": 24576
+    },
+    {
+     "round": 1,
+     "heldout_bc_r2": 0.9252661466598511,
+     "return_mean": 10117.596581473674,
+     "return_se": 235.13633917819786,
+     "episodes": 64,
+     "transitions": 57344
+    },
+    {
+     "round": 2,
+     "heldout_bc_r2": 0.9303460121154785,
+     "return_mean": 9984.289235975886,
+     "return_se": 277.4616940604885,
+     "episodes": 64,
+     "transitions": 90112
+    },
+    {
+     "round": 3,
+     "heldout_bc_r2": 0.9320636987686157,
+     "return_mean": 10738.918675521882,
+     "return_se": 27.414132821213073,
+     "episodes": 64,
+     "transitions": 122880
+    }
+   ]
+  }
+ }
+}
