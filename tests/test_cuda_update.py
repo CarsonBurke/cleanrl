@@ -52,6 +52,48 @@ def test_capture_preserves_initial_state_and_matches_adam_updates(initialized):
             torch.testing.assert_close(a, b, rtol=1e-6, atol=1e-7)
 
 
+@pytest.mark.cuda
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA required")
+def test_clip_groups_are_bit_identical_to_eager_per_group_clipping_with_float_lr():
+    """The SepClip update: separate actor/critic budgets, eager fused Adam with a float lr."""
+    torch.manual_seed(2)
+    reference = torch.nn.ModuleDict({"actor": torch.nn.Linear(6, 4), "critic": torch.nn.Linear(6, 1)}).cuda()
+    candidate = copy.deepcopy(reference)
+    reference_optimizer = torch.optim.Adam(reference.parameters(), lr=0.01, eps=1e-5, fused=True)
+    candidate_optimizer = torch.optim.Adam(candidate.parameters(), lr=0.01, eps=1e-5, fused=True)
+    x = torch.randn(64, 6, device="cuda")
+
+    def loss_for(model):
+        def fn(inputs):
+            loss = 30.0 * model["actor"](inputs).square().mean() + 50.0 * model["critic"](inputs).square().mean()
+            return loss, loss.detach()
+        return fn
+
+    groups = lambda model: (tuple(model["actor"].parameters()), tuple(model["critic"].parameters()))
+    graph = CudaGraphUpdate(loss_for(candidate), candidate_optimizer, (x,), modules=(candidate,),
+                            max_grad_norm=0.5, clip_groups=groups(candidate), compile_loss=False)
+    for index in range(4):
+        rate = 0.01 * (1.0 - index / 7.0)  # float lr annealing, as the trainers do
+        reference_optimizer.param_groups[0]["lr"] = rate
+        graph.set_learning_rate(rate)
+        reference_optimizer.zero_grad(set_to_none=True)
+        loss_for(reference)(x + index)[0].backward()
+        norms = [torch.nn.utils.clip_grad_norm_(group, 0.5, foreach=True) for group in groups(reference)]
+        assert all(norm > 0.5 for norm in norms)  # both budgets actually clip
+        reference_optimizer.step()
+        graph(x + index)
+        assert torch.equal(graph.grad_norms, torch.stack(norms))
+        for want, got in zip(reference.parameters(), candidate.parameters()):
+            assert torch.equal(got, want)
+
+
+def test_clip_groups_require_a_budget():
+    parameter = torch.nn.Parameter(torch.zeros(1))
+    optimizer = torch.optim.Adam([parameter], fused=True)
+    with pytest.raises(ValueError, match="clip_groups requires max_grad_norm"):
+        CudaGraphUpdate(lambda x: x, optimizer, (torch.zeros(1),), clip_groups=([parameter],))
+
+
 def test_requires_cuda_inputs_before_initializing_cuda():
     parameter = torch.nn.Parameter(torch.zeros(1))
     optimizer = torch.optim.Adam([parameter], fused=True)

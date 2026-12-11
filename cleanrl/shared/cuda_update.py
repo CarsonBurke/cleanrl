@@ -1,10 +1,9 @@
 """Capture a complete Adam update without applying capture warmup to training.
 
-This is experimental infrastructure for isolated fixed-shape CUDA learners.
-Integration with live compiled peer learners/Inductor CUDA graph trees is
-unsupported: the regression diagnostic reproduces an illegal memory access.
-Do not use this helper in production training; use the original compiled update.
-The raw loss must
+For isolated fixed-shape CUDA learners. Keep Inductor CUDA graph trees off
+for every compiled peer sharing these parameters, including inference.
+Mixing capture mechanisms can cause an illegal memory access. See
+RolloutUpdate for the tested SepClip integration. The raw loss must
 return ``(scalar_loss, metrics)`` and perform device-only work. Compilation,
 forward, backward, optional gradient clipping, optimizer and tensor-only
 post-step constraints are captured together. Input shape, parameter membership
@@ -34,12 +33,14 @@ class CudaGraphUpdate:
     """
 
     def __init__(self, loss_fn, optimizer, example_inputs, *, modules=(),
-                 max_grad_norm=None, post_step=None, compile_loss=True, warmup=3):
+                 max_grad_norm=None, clip_groups=None, post_step=None, compile_loss=True, warmup=3):
         configure_compile_cache()
         if type(optimizer) not in (torch.optim.Adam, torch.optim.AdamW):
             raise TypeError("CudaGraphUpdate supports torch Adam and AdamW")
         if warmup < 1:
             raise ValueError("warmup must be positive")
+        if clip_groups is not None and max_grad_norm is None:
+            raise ValueError("clip_groups requires max_grad_norm")
         if not isinstance(example_inputs, (tuple, list)):
             raise ValueError("example_inputs must be a tuple or list of positional inputs")
         example_inputs = tuple(example_inputs)
@@ -52,6 +53,13 @@ class CudaGraphUpdate:
         if any(x.requires_grad for x in leaves):
             raise ValueError("rollout inputs must not require gradients")
         parameters = [p for group in optimizer.param_groups for p in group["params"]]
+        if clip_groups is None:
+            clip_groups = (tuple(parameters),)
+        else:
+            clip_groups = tuple(tuple(group) for group in clip_groups)
+            clipped = [id(p) for group in clip_groups for p in group]
+            if not all(clip_groups) or sorted(clipped) != sorted(map(id, parameters)):
+                raise ValueError("clip_groups must partition the optimizer parameters exactly once")
         if any(p.device != self.device for p in parameters):
             raise ValueError("all optimized parameters must share the input device")
         if any(p.dtype not in (torch.float32, torch.float16, torch.bfloat16) for p in parameters):
@@ -71,6 +79,9 @@ class CudaGraphUpdate:
                 state = optimizer.state.get(p, {})
                 if "step" in state:
                     state["step"] = state["step"].to(self.device)
+        # Each group is clipped to its own max_grad_norm budget, in order; the
+        # pre-clip norms land in ``self.grad_norms`` (one per group) each replay.
+        self.grad_norms = torch.zeros(len(clip_groups), device=self.device)
         tensors = parameters + [b for module in modules for b in module.buffers()]
         # Deduplicate tied parameters/buffers without retaining duplicate copies.
         tensors = list({id(t): t for t in tensors}.values())
@@ -92,7 +103,8 @@ class CudaGraphUpdate:
                 raise ValueError("loss_fn must return (scalar_loss, metrics)")
             result[0].backward()
             if max_grad_norm is not None:
-                torch.nn.utils.clip_grad_norm_(parameters, max_grad_norm, foreach=True)
+                for slot, group in enumerate(clip_groups):
+                    self.grad_norms[slot] = torch.nn.utils.clip_grad_norm_(group, max_grad_norm, foreach=True)
             optimizer.step()
             if post_step is not None:
                 with torch.no_grad():
@@ -139,19 +151,19 @@ class CudaGraphUpdate:
                 torch.cuda.current_stream(self.device).synchronize()
         self._caller_stream = torch.cuda.current_stream(self.device).cuda_stream
 
-    def _check_stream(self):
+    def check_stream(self):
         if torch.cuda.current_stream(self.device).cuda_stream != self._caller_stream:
             raise RuntimeError("use the constructor's caller CUDA stream for this update graph")
 
     def set_learning_rate(self, value, group=None):
         """Update graph-visible learning rate; no graph recapture is needed."""
-        self._check_stream()
+        self.check_stream()
         rates = self._rates if group is None else (self._rates[group],)
         for rate in rates:
             rate.fill_(value)
 
     def __call__(self, *inputs):
-        self._check_stream()
+        self.check_stream()
         leaves, spec = tree_flatten(inputs)
         if spec != self._input_spec:
             raise ValueError("input structure differs from captured example")
