@@ -524,3 +524,35 @@ def test_native_canonical_batched_normalization_exact_parity(env_id, enabled):
     finally:
         reference.close()
         candidate.close()
+
+
+def test_borrowed_rollout_matches_gym_across_staggered_resets():
+    from cleanrl.shared.mujoco_env import make_rollout_step
+
+    kwargs = dict(env_id="HalfCheetah-v4", num_envs=16, backend="native",
+                  num_threads=2, max_episode_steps=37)
+    reference = make_mujoco_vector_env(**kwargs)
+    candidate = make_mujoco_vector_env(**kwargs)
+    try:
+        step = make_rollout_step(candidate)
+        reference.reset(seed=1)
+        candidate.reset(seed=1)
+        rng = np.random.default_rng(1)
+        for t in range(256):
+            if t in (7, 19, 28):
+                for env in (reference, candidate):
+                    env.reset_at(t % 16)
+            actions = rng.normal(size=(16, 6)).astype(np.float32)
+            if t == 99:
+                actions = actions.astype(np.float64)
+            expected, actual = reference.step(actions), step(actions)
+            for a, b in zip(expected[:4], actual[:4]):
+                assert_tree_equal(a, b)
+            if np.any(expected[3]):
+                assert_tree_equal(expected[4], actual[4])
+            assert_tree_equal(reference._episode_returns, candidate._episode_returns)
+            assert_tree_equal(reference._episode_lengths, candidate._episode_lengths)
+            assert [w._elapsed_steps for w in reference._limits] == [w._elapsed_steps for w in candidate._limits]
+    finally:
+        reference.close()
+        candidate.close()

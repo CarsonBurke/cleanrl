@@ -633,6 +633,53 @@ void cleanrl_host_forward(const cleanrl_host_graph *graph, const float *x, float
     }
 }
 
+/* The SepClip control uses np.sum(x*x, axis=1) over contiguous 64-wide
+ * rows. Match its eight accumulators and pairwise finish, including separate
+ * multiply/add roundings (-ffp-contract=off). justnorm uses a different tree. */
+static inline float sepclip_norm(const float *x)
+{
+    float s[8];
+    for (int k = 0; k < 8; ++k) s[k] = x[k] * x[k];
+    for (int j = 8; j < 64; j += 8)
+        for (int k = 0; k < 8; ++k) s[k] += x[j+k] * x[j+k];
+    const float lo = (s[0] + s[1]) + (s[2] + s[3]);
+    const float hi = (s[4] + s[5]) + (s[6] + s[7]);
+    const float norm = sqrtf(lo + hi);
+    return norm < 1e-12f ? 1e-12f : norm;
+}
+
+/* Each graph owns separate output storage. Reuse the first two outputs
+ * for the residual streams and one scratch matrix for the scaled inputs. */
+void cleanrl_sepclip_forward(const float *x, const cleanrl_host_graph *first,
+                             const cleanrl_host_graph *second, const cleanrl_host_graph *head,
+                             float *restrict scaled, const float *gain, int rows, int cols)
+{
+    float *hidden = first->bufs[first->out_slot];
+    float *branch = second->bufs[second->out_slot];
+    float *output = head->bufs[head->out_slot];
+    cleanrl_host_forward(first, x, hidden);
+    for (int i = 0; i < rows; ++i) {
+        float *h = hidden + 64*i;
+        const float norm = sepclip_norm(h);
+        for (int j = 0; j < 64; ++j) {
+            h[j] /= norm;
+            scaled[64*i+j] = 8.0f * h[j];
+        }
+    }
+    cleanrl_host_forward(second, scaled, branch);
+    for (int i = 0; i < rows; ++i) {
+        float *h = hidden + 64*i;
+        const float *b = branch + 64*i;
+        const float norm = sepclip_norm(b);
+        for (int j = 0; j < 64; ++j) h[j] += b[j] / norm;
+        const float combined = sepclip_norm(h);
+        for (int j = 0; j < 64; ++j) scaled[64*i+j] = 8.0f * (h[j] / combined);
+    }
+    cleanrl_host_forward(head, scaled, output);
+    for (int i = 0; i < rows; ++i)
+        for (int j = 0; j < cols; ++j) output[i*cols+j] *= gain[j];
+}
+
 /* Population SiTU-GLU actor: every row (env) owns its own weight set.
  *
  * The sepclip two-stage actor of meta_writer (cleanrl/shared/host_population_actor.py

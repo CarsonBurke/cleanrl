@@ -31,6 +31,7 @@
 #include <mujoco/mujoco.h>
 #include <pthread.h>
 #include <stdatomic.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -47,7 +48,7 @@ _Static_assert(sizeof(mjtNum) == sizeof(double), "native batch buffers require d
 typedef struct {
   const mjModel **models;
   mjData **data;
-  const double *actions;
+  double *actions;
   double *before;
   double *positions;
   double *velocities;
@@ -280,7 +281,7 @@ void cleanrl_pool_destroy(void *handle) {
 /* `models`/`data` are copied; all double buffers are borrowed and must outlive
  * the pool (mujoco_env.py allocates them once). */
 void *cleanrl_pool_create(int count, const mjModel **models, mjData **data,
-                          const double *actions, int frame_skip, int threads, int spin,
+                          double *actions, int frame_skip, int threads, int spin,
                           double *before, double *positions, double *velocities,
                           double *observations, int observation_offset, int clip_velocity) {
   if (count <= 0 || threads <= 0 || frame_skip <= 0) {
@@ -339,4 +340,39 @@ void *cleanrl_pool_create(int count, const mjModel **models, mjData **data,
     }
   }
   return pool;
+}
+
+/* SepClip's common case needs neither Gym's info columns nor snapshots.
+ * Return 0 BEFORE stepping on a boundary, so Python can take the full path
+ * including final observations, episode statistics and seeded reset. */
+int cleanrl_hc_rollout_step(void *handle, const float *actions, double *rewards,
+                            float *returns, int *lengths, const int64_t *horizons,
+                            double dt, double forward_weight, double cost_weight) {
+  pool_t *pool = handle;
+  const batch_t *batch = &pool->batch;
+  const int n = batch->count;
+  for (int i = 0; i < n; ++i) {
+    if (lengths[i] + 1 >= horizons[i]) return 0;
+  }
+  for (int i = 0; i < n; ++i) {
+    float cost = 0;
+    for (int k = 0; k < 6; ++k) {
+      float raw = actions[6*i+k];
+      float u = raw < -1 ? -1 : raw > 1 ? 1 : raw;
+      batch->actions[6*i+k] = u;
+      /* NumPy sums six float32 squares sequentially, without contraction. */
+      volatile float square = u*u;
+      cost += square;
+    }
+    rewards[i] = cost_weight * (double)cost;
+  }
+  cleanrl_pool_step(pool);
+  for (int i = 0; i < n; ++i) {
+    const double velocity = (batch->positions[9*i] - batch->before[i])/dt;
+    volatile double forward = forward_weight * velocity;
+    rewards[i] = forward - rewards[i];
+    returns[i] += (float)rewards[i];
+    ++lengths[i];
+  }
+  return 1;
 }

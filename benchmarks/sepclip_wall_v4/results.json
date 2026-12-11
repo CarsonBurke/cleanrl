@@ -1,0 +1,198 @@
+{
+  "sfast_solo_fast": {
+    "run": "HalfCheetah-v4__sfast_solo_fast__1__1797015422",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "e8150b8db7b572c26d58c1bd2df7bb47b90f6f486f64f93ec3d648fe79f90aca",
+    "last20": 8222.822320556641,
+    "logged_sps": 78312,
+    "median_phase_ms": {
+      "timing/warmup_s": 172.84829914569855,
+      "timing/rollout_s": 41.06000065803528,
+      "timing/env_s": 124.08796697854996,
+      "timing/normalize_transfer_s": 6.949670147150755,
+      "timing/gae_s": 2.0423629321157932,
+      "timing/update_s": 26.019804179668427
+    }
+  },
+  "hc_wall_v4_exact": {
+    "run": "HalfCheetah-v4__hc_wall_v4_exact__1__1797021220",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "fcf0db6baa6bc228d3010d6733bdf3e0007d70813d1be39645984c4c5098961f",
+    "last20": 6672.499255371094,
+    "logged_sps": 63143,
+    "median_phase_ms": {
+      "timing/warmup_s": 106.25051707029343,
+      "timing/rollout_s": 25.00840276479721,
+      "timing/env_s": 52.78032273054123,
+      "timing/normalize_transfer_s": 7.596099283546209,
+      "timing/gae_s": 2.2194450721144676,
+      "timing/update_s": 110.06079614162445
+    }
+  },
+  "hc_wall_v4_fused": {
+    "run": "HalfCheetah-v4__hc_wall_v4_fused__1__1797021220",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "e8150b8db7b572c26d58c1bd2df7bb47b90f6f486f64f93ec3d648fe79f90aca",
+    "last20": 8222.822320556641,
+    "logged_sps": 122670,
+    "median_phase_ms": {
+      "timing/warmup_s": 98.46289455890656,
+      "timing/rollout_s": 24.899045005440712,
+      "timing/env_s": 49.87652227282524,
+      "timing/normalize_transfer_s": 7.5356499291956425,
+      "timing/gae_s": 2.030052011832595,
+      "timing/update_s": 25.514908134937286
+    }
+  },
+  "hc_wall_v4_solo_control": {
+    "run": "HalfCheetah-v4__hc_wall_v4_solo_control__1__1797021355",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "fcf0db6baa6bc228d3010d6733bdf3e0007d70813d1be39645984c4c5098961f",
+    "last20": 6672.499255371094,
+    "logged_sps": 57099,
+    "median_phase_ms": {
+      "timing/warmup_s": 178.2911866903305,
+      "timing/rollout_s": 41.10776260495186,
+      "timing/env_s": 128.88765335083008,
+      "timing/normalize_transfer_s": 7.154801860451698,
+      "timing/gae_s": 2.2654079366475344,
+      "timing/update_s": 99.22441840171814
+    }
+  },
+  "hc_wall_v4_solo_exact": {
+    "run": "HalfCheetah-v4__hc_wall_v4_solo_exact__1__1797021630",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "fcf0db6baa6bc228d3010d6733bdf3e0007d70813d1be39645984c4c5098961f",
+    "last20": 6672.499255371094,
+    "logged_sps": 91109,
+    "median_phase_ms": {
+      "timing/warmup_s": 92.24487841129303,
+      "timing/rollout_s": 22.348834201693535,
+      "timing/env_s": 43.18809509277344,
+      "timing/normalize_transfer_s": 6.6731171682477,
+      "timing/gae_s": 2.070358023047447,
+      "timing/update_s": 99.02635216712952
+    }
+  },
+  "hc_wall_v4_solo_fused": {
+    "run": "HalfCheetah-v4__hc_wall_v4_solo_fused__1__1797021499",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "e8150b8db7b572c26d58c1bd2df7bb47b90f6f486f64f93ec3d648fe79f90aca",
+    "last20": 8222.822320556641,
+    "logged_sps": 151458,
+    "median_phase_ms": {
+      "timing/warmup_s": 94.74937617778778,
+      "timing/rollout_s": 22.628827020525932,
+      "timing/env_s": 42.91117191314697,
+      "timing/normalize_transfer_s": 6.733390968292952,
+      "timing/gae_s": 2.0798868499696255,
+      "timing/update_s": 25.683831423521042
+    }
+  },
+  "hc_wall_v4_solo_ablation": {
+    "run": "HalfCheetah-v4__hc_wall_v4_solo_ablation__1__1797021556",
+    "learning_tags": [
+      "charts/episodic_length",
+      "charts/episodic_return",
+      "charts/learning_rate",
+      "grad/actor_preclip_norm",
+      "grad/critic_preclip_norm",
+      "losses/approx_kl",
+      "losses/clipfrac",
+      "losses/entropy",
+      "losses/explained_variance",
+      "losses/old_approx_kl",
+      "losses/policy_loss",
+      "losses/value_loss"
+    ],
+    "learning_digest": "e8150b8db7b572c26d58c1bd2df7bb47b90f6f486f64f93ec3d648fe79f90aca",
+    "last20": 8222.822320556641,
+    "logged_sps": 114207,
+    "median_phase_ms": {
+      "timing/warmup_s": 115.44977128505707,
+      "timing/rollout_s": 41.60429909825325,
+      "timing/env_s": 58.646880090236664,
+      "timing/normalize_transfer_s": 7.16519495472312,
+      "timing/gae_s": 2.061096951365471,
+      "timing/update_s": 26.161832734942436
+    }
+  }
+}

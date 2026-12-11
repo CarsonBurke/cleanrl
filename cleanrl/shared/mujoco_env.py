@@ -615,3 +615,44 @@ def make_mujoco_vector_env(env_id, num_envs, *, backend="native", num_threads=No
         env_fns, env_id=env_id, num_threads=threads, copy=copy,
         batch_legacy_normalization=batch_legacy_normalization,
     )
+
+
+def make_rollout_step(env):
+    """Bind a synchronous PPO step with borrowed outputs and boundary-only infos.
+
+    Fallback to the complete Gym step for other tasks, wrapper configurations,
+    array layouts and NumPy versions with different scalar promotion rules.
+    The caller consumes every result before the next step or reset.
+    """
+    if (not isinstance(env, NativeMujocoVectorEnv) or env._env_id != "HalfCheetah-v4"
+            or env._has_postprocessors or env._controls.shape != (env.num_envs, 6)
+            or env._positions.shape != (env.num_envs, 9)
+            or env._horizons.dtype != np.int64
+            or np.asarray(np.float32(1) * env._cost_weight).dtype != np.float64
+            or not np.all(env.single_action_space.low == -1)
+            or not np.all(env.single_action_space.high == 1)):
+        return env.step
+
+    advance = env._native.cleanrl_hc_rollout_step
+    advance.argtypes = [ctypes.c_void_p] * 6 + [ctypes.c_double] * 3
+    advance.restype = ctypes.c_int
+    rewards = np.empty(env.num_envs, dtype=np.float64)
+    terms = np.zeros(env.num_envs, dtype=bool)
+    truncs = np.zeros_like(terms)
+    args = (rewards.ctypes.data, env._episode_returns.ctypes.data, env._episode_lengths.ctypes.data,
+            env._horizons.ctypes.data, env._dt, env._forward_weight, env._cost_weight)
+    result = env._raw_observations, rewards, terms, truncs, {}
+
+    def step(actions):
+        if (not env._ready or not env._pool or env._runner_busy or env._submitted is not None):
+            raise RuntimeError("Expected a reset, open and idle native environment")
+        if (not isinstance(actions, np.ndarray) or actions.shape != env._controls.shape
+                or actions.dtype != np.float32 or not actions.flags.c_contiguous or not actions.flags.aligned):
+            return env.step(actions)
+        if not advance(env._pool, actions.ctypes.data, *args):
+            return env.step(actions)
+        for limit, elapsed in zip(env._limits, env._episode_lengths.tolist()):
+            limit._elapsed_steps = elapsed
+        return result
+
+    return step
