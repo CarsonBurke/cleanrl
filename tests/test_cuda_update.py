@@ -282,8 +282,9 @@ def _run_compiled_peer_subprocess():
 @pytest.mark.parametrize("interleave_compiled_reference", [
     False,
     pytest.param(True, marks=pytest.mark.xfail(
+        condition=torch.version.cuda is not None,
         strict=True, raises=_CompiledPeerIllegalAccess,
-        reason="manual update replay with a live compiled peer has a known CUDA illegal access; unsupported",
+        reason="manual update replay with a live compiled peer has a known NVIDIA CUDA illegal access",
     )),
 ])
 def test_manual_update_capture_after_compiled_inference_on_same_parameters(interleave_compiled_reference):
