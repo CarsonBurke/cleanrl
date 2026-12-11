@@ -41,9 +41,12 @@ cleanrl/ppo_continuous_action_<your_method_name>.py
 
 ### Shared standards
 
-Start from the newest `ppo_continuous_action_*` version — it already wires every
-item below, and this list is all you should need to write a run. Throughput
-rationale and measurements are in `docs/mujoco-throughput.md`; each module's
+For new SepClip experiments start with the [editable v5 base](docs/sepclip-base.md).
+`.venv/bin/python scripts/sepclip.py new my_method_v1 --hypothesis "…"` creates a
+versioned trainer whose captured update differentiates the local `ppo_loss`.
+The faster v4 fused kernels hardcode their own loss and network. Keep them for
+unchanged baselines. For other methods start from the closest current trainer.
+Throughput rationale and measurements are in `docs/mujoco-throughput.md`; each module's
 contract is pinned by its `tests/test_<module>.py`.
 
 Required in every new continuous-control version:
@@ -74,6 +77,12 @@ Do NOT retrofit frozen versioned files.
 First use or activate venv at `.venv/bin/python`
 
 #### Machine-wide ML queue (required)
+
+For a single wall-time run, `.venv/bin/python scripts/sepclip.py submit my_method_v1`
+uses mlq with limit 1 and eight physics threads. For standard concurrent runs
+append `--profile sweep` (limit 6, two threads). Keep the culling supervisor
+above running. Compare timed jobs with
+`.venv/bin/python scripts/sepclip.py compare --jobs REF_ID NEW_ID`.
 
 ```bash
 # Replace these two values, then submit from the repo root.
