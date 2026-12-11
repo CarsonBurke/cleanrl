@@ -28,6 +28,11 @@ Contracts
   tensor in ``state_tensors`` and the CUDA RNG state are restored before
   capture. Pass every other tensor the steps mutate in ``state_tensors``.
 - Replays must be issued from the caller's current stream.
+- Issue long replay loops through ``ReplayWindow``. On this ROCm 7.2 / Linux
+  7.3.7 stack, queueing ~100+ replays of a few-hundred-kernel graph without a
+  host wait segfaults in ROCr's ``AsyncEventsLoop`` (larger graphs fail
+  sooner; ``ROC_AQL_QUEUE_SIZE`` only moves the threshold). Two in flight is
+  crash-free over 20k replays and as fast as an unbounded burst.
 """
 
 import torch
@@ -91,3 +96,21 @@ def capture_steps(step_fns, *, optimizers, state_tensors=(), warmup=3):
         stream.synchronize()
         caller.wait_stream(stream)
     return graphs
+
+
+class ReplayWindow:
+    """Replay graphs with at most ``depth`` launches in flight (see module notes)."""
+
+    def __init__(self, depth=2):
+        if depth < 1:
+            raise ValueError("depth must be positive")
+        self.events = [torch.cuda.Event() for _ in range(depth)]
+        self.count = 0
+
+    def replay(self, graph):
+        event = self.events[self.count % len(self.events)]
+        if self.count >= len(self.events):
+            event.synchronize()
+        graph.replay()
+        event.record()
+        self.count += 1
