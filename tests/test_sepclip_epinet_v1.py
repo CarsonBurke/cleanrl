@@ -72,3 +72,45 @@ def test_lagged_gate_and_unchanged_critic_targets(rng, actor_mix):
     torch.testing.assert_close(critic, expected)
     assert metrics["epinet/solve_info"] == 0
     assert model.weights.isfinite().all() and model.weights.abs().sum() > 0
+
+
+def test_cost_weighted_gate_distinguishes_cheap_and_costly_decisions(rng):
+    from cleanrl import ppo_continuous_action_sepclip_epinet_moments_v4 as moments
+
+    short = torch.ones((2, 1), device="cuda")
+    long = torch.zeros_like(short)
+    gap = torch.tensor([0., 3.], device="cuda")
+    gain, cost = moments.bootstrap_moments(short, long, gap)
+    weight = moments.risk_weight(gain.mean(), cost.mean())
+    shadow = epi.bootstrap_mix(short, long, gap).mean()
+    torch.testing.assert_close(weight, torch.full_like(weight, 2 / 11))
+    assert moments.risk_change(weight, gain, cost) < moments.risk_change(shadow, gain, cost)
+
+
+def test_moment_gate_uses_previous_fit_and_preserves_critic(rng):
+    from cleanrl import ppo_continuous_action_sepclip_epinet_moments_v4 as moments
+
+    batch, values, finals, tail = trajectory(rng)
+    args = moments.Args()
+    model = moments.Epinet(17, "cuda", rng)
+    rows = batch.rewards.numel()
+    obs = torch.randn(rows, 17, device="cuda", generator=rng)
+    hidden = torch.randn(rows, 64, device="cuda", generator=rng)
+    features, prior, u, gate = model(obs, hidden)
+    torch.testing.assert_close(u, prior)
+    assert not gate.any()
+    values[..., 1:] = u.view(*batch.rewards.shape, -1)
+    inputs = (batch.rewards, values[..., 0], batch.terminations, batch.truncations,
+              finals[..., 0], tail[..., 0], args.gamma)
+    short, expected = compute_gae(*inputs, args.gae_lambda)
+    long, _ = compute_gae(*inputs, args.long_lambda)
+    for _ in range(2):
+        weight = moments.risk_weight(gate[:, 0], gate[:, 1]).reshape_as(short)
+        actor, critic, metrics = moments.epistemic_advantages(
+            model, compute_gae, args, batch, values, tail, finals, features, prior, gate, rng,
+        )
+        torch.testing.assert_close(actor, short + weight * (long - short))
+        torch.testing.assert_close(critic, expected)
+        assert metrics["epinet/solve_info"] == 0
+        features, prior, u, gate = model(obs, hidden)
+        assert gate.isfinite().all() and gate.abs().sum() > 0

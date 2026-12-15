@@ -8,6 +8,14 @@ import numpy as np
 PHASES = ("env", "rollout", "belief", "update")
 UPDATE_TAGS = ("time/critic_s", "time/refit_s", "time/actor_s")
 TAGS = ["charts/SPS", *(f"time/{phase}_s" for phase in PHASES)]
+RLSVI_TAGS = ["charts/SPS", "time/env_s", "time/rollout_s", "time/data_s", "time/posterior_s", "time/update_s"]
+SOLVER_TAGS = ("solver/retries", "solver/failures", "solver/refinements", "solver/max_residual")
+
+
+def timing_tags(run):
+    if "time/data_s" in run.tags:
+        return [tag for tag in RLSVI_TAGS if tag != "time/posterior_s" or tag in run.tags]
+    return TAGS
 
 
 def read_run(root, env, name):
@@ -15,15 +23,17 @@ def read_run(root, env, name):
     matches = [d for d in matches if d.name == name or d.name.startswith(f"{env}__{name}__1__")]
     if not matches:
         raise SystemExit(f"No log for {name} in {root}")
-    run = RunScalars(max(matches, key=run_timestamp), tags={*TAGS, *UPDATE_TAGS, RETURN_TAG})
+    tags = {*TAGS, *UPDATE_TAGS, *RLSVI_TAGS, *SOLVER_TAGS, "time/actors_s", RETURN_TAG,
+            "solver/cg_iterations", "solver/cg_fallbacks", "charts/exploit_return", "charts/thompson_return"}
+    run = RunScalars(max(matches, key=run_timestamp), tags=tags)
     # A live event file can end partway through logging a rollout.
     steps = run.series(TAGS[0])[0]
-    end = min(run.max_step(tag) for tag in TAGS)
+    end = min(run.max_step(tag) for tag in timing_tags(run))
     return run, steps[steps <= end]
 
 
 def summarize(run, steps):
-    if any(not np.array_equal(run.series(tag)[0][:len(steps)], steps) for tag in TAGS):
+    if any(not np.array_equal(run.series(tag)[0][:len(steps)], steps) for tag in timing_tags(run)):
         raise SystemExit(f"Unmatched rollout boundaries in {run.run_dir.name}")
 
     def values(tag):
@@ -35,13 +45,31 @@ def summarize(run, steps):
     if not np.all(rates > 0):
         raise SystemExit(f"Invalid SPS in {run.run_dir.name}")
     elapsed = (np.diff(steps) / rates).sum()
-    phases = np.array([values(tag).sum() for tag in TAGS[1:]])
+    phases = np.array([values(tag).sum() for tag in timing_tags(run)[1:]])
+    if "time/posterior_s" in run.tags:
+        # Combine data staging and posterior to match the GPTD belief column.
+        phases = np.array([phases[0], phases[1], phases[2] + phases[3], phases[4]])
     episodes, returns = run.series(RETURN_TAG)
     recent = returns[(episodes > steps[0]) & (episodes <= steps[-1])][-20:]
     score = f"{recent.mean():.1f}" if recent.size else "--"
     sps = (steps[-1] - steps[0]) / elapsed
     fractions = " ".join(f"{fraction:8.1%}" for fraction in phases / phases.sum())
     print(f"{sps:7.0f} {elapsed:8.1f} {phases[-1]/(len(steps)-1):8.3f} {fractions} {score:>9}  {run.run_dir.name}")
+    if "time/actors_s" in run.tags:
+        detail = ("time/critic_s", "time/posterior_s", "time/actors_s")
+        print("        Seconds per rollout  " + "  ".join(
+            f"{tag[5:-2]} {values(tag).mean():.3f}" for tag in detail if tag in run.tags))
+    solver = (*SOLVER_TAGS, "solver/cg_iterations", "solver/cg_fallbacks")
+    if any(tag in run.tags for tag in solver):
+        print("        Solver  " + "  ".join(
+            f"{tag[7:]} {values(tag).max() if tag.endswith('residual') else values(tag).sum():.4g}"
+            for tag in solver if np.array_equal(run.series(tag)[0][:len(steps)], steps)))
+    if "charts/thompson_return" in run.tags:
+        for policy in ("exploit", "thompson"):
+            t, x = run.series(f"charts/{policy}_return")
+            selected = x[(t > max(steps[0], steps[-1] - 100_000)) & (t <= steps[-1])]
+            if selected.size:
+                print(f"        {policy} return over last 100k steps {selected.mean():.1f} ({selected.size} episodes)")
     if all(np.array_equal(run.series(tag)[0][:len(steps)], steps) for tag in UPDATE_TAGS):
         critic, refit, actor = (values(tag).mean() for tag in UPDATE_TAGS)
         print(f"        Update seconds per rollout   critic {critic:.3f}   refit {refit:.3f}   actor {actor:.3f}")

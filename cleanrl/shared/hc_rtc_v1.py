@@ -101,7 +101,9 @@ def _kernel(source: str, name: str, device: int):
     _check(load(ct.byref(module), code), load)
     _check(get(ct.byref(function), module, name.encode()), get)
 
-    def run(n: int, *tensors: torch.Tensor) -> None:
+    def run(n: int, *tensors: torch.Tensor, block_size: int = 64) -> None:
+        if not 1 <= block_size <= 1024:
+            raise ValueError("Invalid block size")
         if not 0 < n < 2**31:
             raise ValueError("Kernel batch size must be a positive int32")
         if torch.cuda.current_device() != device or any(
@@ -116,7 +118,7 @@ def _kernel(source: str, name: str, device: int):
         params = (ct.c_void_p * len(args))(*(ct.addressof(arg) for arg in args))
         stream = ct.c_void_p(torch.cuda.current_stream().cuda_stream)
         _check(
-            launch(function, (n + 63) // 64, 1, 1, 64, 1, 1, 0, stream, params, None),
+            launch(function, (n + block_size - 1) // block_size, 1, 1, block_size, 1, 1, 0, stream, params, None),
             launch,
         )
 

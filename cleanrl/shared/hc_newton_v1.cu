@@ -230,7 +230,12 @@ DEVICE void transition(const Parameters &p, const Real *state, const Real *actio
     for (int tick = 0; tick < 5; ++tick) {
         Real M[9][9], force[9], x[7], z[7], cx[16], cz[16];
         dynamics(p.m, q, v, u, M, force, x, z, cx, cz);
+#ifdef HC_LDS
+        __shared__ Row pool[HC_LDS][6 + 16 * 3];
+        Row *rows = pool[threadIdx.x];
+#else
         Row rows[6 + 16 * 3];
+#endif
         const int n = constraints(p, q, v, x, z, cx, cz, rows);
         newton(p, M, force, rows, n, a);
 #pragma unroll

@@ -162,7 +162,8 @@ def test_actor_losses_reach_only_their_own_networks_and_compile_matches_eager():
     codes = torch.randn(K, args.code_dim, device="cuda")
     weights = 10.0 * torch.randn(K, agent.features.cells, agent.features.block, device="cuda")
     loss, exploit_q, _, _ = rl.actor_loss(agent, obs, obs, cell, sample, codes, weights)
-    exploit_grads = torch.autograd.grad(-exploit_q, list(agent.thompson.parameters()), allow_unused=True)
+    exploit_grads = torch.autograd.grad(-exploit_q, list(agent.thompson.parameters()), allow_unused=True,
+                                        retain_graph=True)
     assert all(g is None or g.abs().sum() == 0 for g in exploit_grads)
     grads = torch.autograd.grad(loss, list(agent.critic.parameters()) + list(agent.encoder.parameters()),
                                 allow_unused=True)

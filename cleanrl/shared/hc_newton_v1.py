@@ -123,6 +123,7 @@ class HalfCheetahVector(_Engine):
     Reset noise has Gym's distribution with independent GPU counter streams.
     """
 
+    local_rows = 0
     prefix = "#define HC_VECTOR\n"
     kernel = "hc_vector"
 
@@ -131,6 +132,9 @@ class HalfCheetahVector(_Engine):
     ):
         if not 0 < num_envs < 2**31:
             raise ValueError("Expected a positive int32 environment count")
+        self._block_size = self.local_rows or 64
+        if self.local_rows:
+            self.prefix += f"#define HC_LDS {self.local_rows}\n"
         super().__init__(model, dtype)
         self.num_envs = num_envs
         self.state = torch.empty((num_envs, 27), device="cuda", dtype=dtype)
@@ -167,5 +171,6 @@ class HalfCheetahVector(_Engine):
             self.ages,
             self.rng,
             *outputs,
+            block_size=self._block_size,
         )
         return outputs
