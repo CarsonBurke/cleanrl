@@ -1,0 +1,27 @@
+{"label": "direct", "n": 16, "regret": 0.6869032118055556, "mse": 0.9194788049768516}
+{"label": "direct", "n": 24, "regret": 0.41775173611111116, "mse": 0.7847493489583333}
+{"label": "direct", "n": 32, "regret": 0.009874131944444444, "mse": 0.11751302083333333}
+{"label": "direct", "n": 48, "regret": 0.0, "mse": 0.028645833333333332}
+{"label": "direct", "n": 64, "regret": 0.0, "mse": 0.00390625}
+{"label": "direct_area", "cumulative": 19.49408637152778}
+{"label": "value", "n": 16, "regret": 0.46218532986111105, "mse": 0.8270585234419288}
+{"label": "value", "n": 24, "regret": 0.15288628472222224, "mse": 0.5253955078125}
+{"label": "value", "n": 32, "regret": 0.0, "mse": 0.26041666666666663}
+{"label": "value", "n": 48, "regret": 0.0, "mse": 0.07942708333333333}
+{"label": "value", "n": 64, "regret": 0.0, "mse": 0.026041666666666664}
+{"label": "value_area", "cumulative": 14.756293402777779}
+{"label": "direct_variance", "n": 16, "regret": 0.6869032118055556, "mse": 0.9194788049768516}
+{"label": "direct_variance", "n": 24, "regret": 0.41775173611111116, "mse": 0.7847493489583333}
+{"label": "direct_variance", "n": 32, "regret": 0.009874131944444444, "mse": 0.060221354166666664}
+{"label": "direct_variance", "n": 48, "regret": 0.0, "mse": 0.0}
+{"label": "direct_variance", "n": 64, "regret": 0.0, "mse": 0.0}
+{"label": "direct_variance_area", "cumulative": 19.49462890625}
+{"label": "value_variance", "n": 16, "regret": 0.46430121527777773, "mse": 0.8312340967202851}
+{"label": "value_variance", "n": 24, "regret": 0.15109592013888887, "mse": 0.5216044560185185}
+{"label": "value_variance", "n": 32, "regret": 0.0, "mse": 0.06901041666666666}
+{"label": "value_variance", "n": 48, "regret": 0.0, "mse": 0.0}
+{"label": "value_variance", "n": 64, "regret": 0.0, "mse": 0.0}
+{"label": "value_variance_area", "cumulative": 14.760308159722221}
+{"label": "value_minus_direct", "mean": -4.73779296875, "paired_se": 0.2842427841552554, "wins": 47, "losses": 1}
+{"label": "value_variance_minus_direct_variance", "mean": -4.734320746527779, "paired_se": 0.2953399095632746, "wins": 47, "losses": 1}
+{"label": "value_variance_minus_value", "mean": 0.00401475694444442, "paired_se": 0.06927166992764322, "wins": 19, "losses": 14}
