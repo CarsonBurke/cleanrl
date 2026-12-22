@@ -1,6 +1,6 @@
 # Intentional AC on SepClip: port report, 2026-11-01
 
-Sources: Sharifnassab et al., ICML 2026, arXiv 2604.19033v1 (`reading-list/markdown/2026-sharifnassab-intentional-updates-streaming-rl/paper.md`, read in full); official code `Intentional_RL` at e86e26fd. Port: `cleanrl/ppo_continuous_action_sepclip_stream_intentional_v1.py`. It has no learning run yet.
+Sources: Sharifnassab et al., ICML 2026, arXiv 2604.19033v1 (`reading-list/markdown/2026-sharifnassab-intentional-updates-streaming-rl/paper.md`, read in full); official code `Intentional_RL` at e86e26fd. Port: `cleanrl/stream_intentional/ppo_continuous_action_sepclip_stream_intentional_v1.py`. It has no learning run yet.
 
 Labels: **[paper]** a claim the paper makes. **[code]** what the official code does. **[derived]** my algebra. **[hypothesis]** untested. Numbers read from a figure are approximate.
 

@@ -17,7 +17,7 @@ from torch.distributions import Beta, kl_divergence
 from torch.utils._python_dispatch import TorchDispatchMode
 
 from cleanrl import ppo_continuous_action_sepclip_stream_ac_v1 as s0
-from cleanrl import ppo_continuous_action_sepclip_stream_intentional_v2 as trial
+from cleanrl.stream_intentional import ppo_continuous_action_sepclip_stream_intentional_v2 as trial
 from cleanrl.shared.runtime import configure_runtime
 
 pytestmark = pytest.mark.cuda
@@ -987,7 +987,7 @@ def test_report_synthetic_cost_and_first_step_fidelity(capsys):
 
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
 
-from cleanrl import ppo_continuous_action_sepclip_stream_intentional_v1 as frozen_v1
+from cleanrl.stream_intentional import ppo_continuous_action_sepclip_stream_intentional_v1 as frozen_v1
 
 V1_STEPS = 2048
 

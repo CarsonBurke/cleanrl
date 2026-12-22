@@ -21,7 +21,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from cleanrl import ppo_continuous_action_sepclip_stream_intentional_v2 as trial
+from cleanrl.stream_intentional import ppo_continuous_action_sepclip_stream_intentional_v2 as trial
 from cleanrl.shared.rollout_graph import graph_compile
 from cleanrl.shared.runtime import configure_runtime
 

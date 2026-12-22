@@ -1,6 +1,6 @@
 # Intentional AC port: independent red-team review, 2026-11-01
 
-Under review: `cleanrl/ppo_continuous_action_sepclip_stream_intentional_v1.py` ("port"), `tests/test_sepclip_stream_intentional_v1.py`, `docs/intentional-ac-port-report-20261101.md` ("report"). Source: `Intentional_RL` at e86e26fd; paper: arXiv 2604.19033v1.
+Under review: `cleanrl/stream_intentional/ppo_continuous_action_sepclip_stream_intentional_v1.py` ("port"), `tests/test_sepclip_stream_intentional_v1.py`, `docs/intentional-ac-port-report-20261101.md` ("report"). Source: `Intentional_RL` at e86e26fd; paper: arXiv 2604.19033v1.
 
 ## Verdict
 
@@ -11,7 +11,7 @@ The strongest evidence is a differential probe (job 16366) against the source's 
 ```fish
 mlq submit --name sepclip_stream_intentional_v1 --max-parallel-runs 2 --time-limit 15m --cwd "$PWD" \
   --env OMP_NUM_THREADS=1 --env MKL_NUM_THREADS=1 -- \
-  .venv/bin/python -u cleanrl/ppo_continuous_action_sepclip_stream_intentional_v1.py \
+  .venv/bin/python -u cleanrl/stream_intentional/ppo_continuous_action_sepclip_stream_intentional_v1.py \
   --env-id HalfCheetah-v4 --exp-name sepclip_stream_intentional_v1 --total-timesteps 8000000 \
   --wall-limit-s 870 --seed 1 --env-threads 2 --compile --compile-mode reduce-overhead
 ```

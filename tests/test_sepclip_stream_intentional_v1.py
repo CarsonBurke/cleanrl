@@ -17,7 +17,7 @@ from torch.distributions import Beta, kl_divergence
 from torch.utils._python_dispatch import TorchDispatchMode
 
 from cleanrl import ppo_continuous_action_sepclip_stream_ac_v1 as s0
-from cleanrl import ppo_continuous_action_sepclip_stream_intentional_v1 as trial
+from cleanrl.stream_intentional import ppo_continuous_action_sepclip_stream_intentional_v1 as trial
 from cleanrl.shared.runtime import configure_runtime
 
 pytestmark = pytest.mark.cuda
