@@ -64,7 +64,9 @@ class Lifetimes:
         for e, limit in enumerate(lengths):
             obs,_ = env.reset(seed=seeds[e].tolist())
             p.boundary()
-            if erase:
+            if erase and hasattr(p, "erase"):
+                p.erase()
+            elif erase:
                 p.w.copy_(p.initial)
                 if hasattr(p, "incoming"):
                     p.incoming.zero_()
@@ -207,25 +209,32 @@ def main(args, *, population=partial(SelfPopulation, birth_rule=True), version=4
                 calls = int(ages[:,2*CANDIDATES:-2].sum())+5*MONITORS
                 alpha = train.pop.stats[2*CANDIDATES:-2,1].sum().item()/calls
                 log.add_scalar(f"{name}/alpha_mean",alpha,steps)
+            if hasattr(train.pop, "lifetime_metrics"):
+                for key,value in train.pop.lifetime_metrics(slice(2*CANDIDATES,-2),calls).items():
+                    log.add_scalar(f"{name}/{key}",value,steps)
             log.add_scalar("charts/SPS",(steps-base_steps)/(time.perf_counter()-start),steps)
             log.add_scalar("evolution/generation",gen,steps)
             if gen%5==0 or gen==args.generations:
                 torch.save(dict(center=center,generation=gen,args=vars(args),version=version),folder/f"center_{gen}.pt")
-                if version in (53, 54):
+                if version >= 53:
                     _save_state(folder,args,version,gen,steps,params,opt,rng,schedule,train.pop,tasks)
                 print(gen,name,steps,monitors.mean(1).round(1),flush=True)
                 log.flush()
             if gen%args.eval_every==0 or gen==args.generations:
                 for label,env in zip(bodies,checks):
                     for erase in (False,True):
-                        values,_ = test.run(env,center.expand(16,-1),held,[1000]*5,erase=erase)
+                        values,eval_ages = test.run(env,center.expand(16,-1),held,[1000]*5,erase=erase)
                         key = "erase" if erase else "live"
                         log.add_scalar(f"eval/{label}/{key}_final",values[-1].mean(),steps)
                         for i, value in enumerate(values.mean(1),1):
                             log.add_scalar(f"eval/{label}/{key}_episode_{i}",value,steps)
                         np.save(folder/f"{label}_{key}_{gen}.npy",values)
+                        if not erase and hasattr(test.pop, "lifetime_metrics"):
+                            calls = int(eval_ages.sum())+5*16
+                            for tag,value in test.pop.lifetime_metrics(slice(None),calls).items():
+                                log.add_scalar(f"eval/{label}/{tag}",value,steps)
                         print("eval",gen,label,key,values.mean(1).round(1),flush=True)
-                        if version == 54:
+                        if version >= 54:
                             short, _ = test.run(env,center.expand(16,-1),held,[148]*5,erase=erase)
                             log.add_scalar(f"eval148/{label}/{key}_final",short[-1].mean(),steps)
                             np.save(folder/f"{label}_{key}_148_{gen}.npy",short)
