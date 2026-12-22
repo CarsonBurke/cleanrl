@@ -1,0 +1,48 @@
+[
+ {
+  "name": "v3A_H40_N2048_T0.3_S0.6_I3",
+  "H": 40,
+  "N": 2048,
+  "temp": 0.3,
+  "sigma": 0.6,
+  "iters": 3,
+  "term_steps": 10.0,
+  "exec_return": 19321.590454529418,
+  "penetration_fallbacks": 310,
+  "seconds": 756.199948310852,
+  "gym_return": 19321.59045452944,
+  "mean_vx": 19.592036490545862,
+  "max_step_vx": 38.048648984547526,
+  "open_loop_half_dt_return": -302.84070938337965,
+  "windowed40_return_h": 19321.590454529418,
+  "windowed40_return_half_h": 16930.196941886716,
+  "windowed40_min_ratio": 0.48991506739587853,
+  "net_rotations": 72.56971095472211,
+  "frac_inverted": 0.443,
+  "pitch_by_100": [
+   1.61,
+   34.66,
+   80.47,
+   141.1,
+   211.31,
+   271.86,
+   304.93,
+   369.68,
+   440.76,
+   455.97
+  ],
+  "contact_frac": {
+   "torso": 0.01,
+   "head": 0.037,
+   "bthigh": 0.008,
+   "bshin": 0.026,
+   "bfoot": 0.072,
+   "fthigh": 0.0,
+   "fshin": 0.001,
+   "ffoot": 0.061
+  },
+  "min_contact_dist": -0.06744585916572561,
+  "max_joint_speed": 49.33338618957732,
+  "max_energy_over_actuator_work": 0.16307811867309632
+ }
+]

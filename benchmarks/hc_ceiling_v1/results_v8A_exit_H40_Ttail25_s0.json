@@ -1,0 +1,53 @@
+{
+ "name": "v8A_exit_H40_Ttail25_s0",
+ "tb_dir": "runs/HalfCheetah-v4__hc_ceiling_v8A_exit_H40_Ttail25_s0__1__1795940050",
+ "winner": "pass1",
+ "pass1_return": 7738.535090074342,
+ "pass2_return": 4999.475837052758,
+ "H": 40,
+ "H_tail": 25,
+ "threads": 8,
+ "total_seconds": 297.58,
+ "gym_return": 7738.535090074342,
+ "mean_vx": 8.055892505894805,
+ "max_step_vx": 18.015934597544856,
+ "vx_by_100": [
+  2.53,
+  4.13,
+  5.56,
+  6.79,
+  6.2,
+  10.22,
+  11.0,
+  11.13,
+  10.87,
+  12.14
+ ],
+ "windowed40_h2": 6534.959544957873,
+ "windowed40_h2_ratio": 0.8445,
+ "windowed40_h2_min_ratio": 0.47131952815651035,
+ "windowed40_h4": 6278.179321651445,
+ "windowed40_h4_ratio": 0.8113,
+ "windowed40_h4_min_ratio": 0.6506118347401828,
+ "net_rotations": 63.1010003228927,
+ "frac_inverted": 0.423,
+ "min_contact_dist": -0.08087894609734816,
+ "max_joint_speed": 30.971009132140274,
+ "max_energy_over_actuator_work": 0.050190385520627705,
+ "work_J": {
+  "P_act": 79544.7,
+  "P_pass": -101363.2,
+  "P_contact": -26859.1,
+  "P_limit": -5170.6
+ },
+ "contact_frac": {
+  "torso": 0.013,
+  "head": 0.066,
+  "bthigh": 0.007,
+  "bshin": 0.037,
+  "bfoot": 0.115,
+  "fthigh": 0.0,
+  "fshin": 0.0,
+  "ffoot": 0.124
+ }
+}

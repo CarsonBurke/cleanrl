@@ -1,0 +1,53 @@
+{
+ "name": "v5C_H120_P96_s1",
+ "tb_dir": "runs/HalfCheetah-v4__hc_ceiling_v5C_H120_P96_s1__1__1795938086",
+ "best_stage": "stage1_policy",
+ "stage1_gym_return": 4168.844152489766,
+ "H1": 20,
+ "popsize": 96,
+ "K_fine": 48,
+ "threads": 8,
+ "total_seconds": 271.44,
+ "gym_return": 4168.844152489766,
+ "mean_vx": 4.67036637315792,
+ "max_step_vx": 6.737024515998087,
+ "vx_by_100": [
+  3.11,
+  4.81,
+  4.87,
+  4.9,
+  5.06,
+  4.75,
+  4.96,
+  4.81,
+  5.12,
+  4.31
+ ],
+ "windowed40_h2": 3942.5516538499533,
+ "windowed40_h2_ratio": 0.9457,
+ "windowed40_h2_min_ratio": 0.8008819267012987,
+ "windowed40_h4": 3837.3860190897094,
+ "windowed40_h4_ratio": 0.9205,
+ "windowed40_h4_min_ratio": 0.6768646420731134,
+ "net_rotations": 0.010199783304163,
+ "frac_inverted": 0.0,
+ "min_contact_dist": -0.05931857054724853,
+ "max_joint_speed": 23.680237732552353,
+ "max_energy_over_actuator_work": 0.055515386826274916,
+ "work_J": {
+  "P_act": 101308.8,
+  "P_pass": -129028.4,
+  "P_contact": -26628.1,
+  "P_limit": -204.0
+ },
+ "contact_frac": {
+  "torso": 0.0,
+  "head": 0.0,
+  "bthigh": 0.0,
+  "bshin": 0.0,
+  "bfoot": 0.416,
+  "fthigh": 0.0,
+  "fshin": 0.001,
+  "ffoot": 0.419
+ }
+}
