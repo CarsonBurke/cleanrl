@@ -19,7 +19,7 @@ import torch.nn.functional as F
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from cleanrl import ppo_continuous_action_sepclip_rtu_rtrl_v4 as rtu_trial
-from cleanrl import ppo_continuous_action_sepclip_stream_intentional_v2 as expert_trial
+from cleanrl.stream_intentional import ppo_continuous_action_sepclip_stream_intentional_v2 as expert_trial
 from cleanrl.shared.mujoco_env import make_mujoco_vector_env
 from cleanrl.shared.runtime import configure_runtime
 
