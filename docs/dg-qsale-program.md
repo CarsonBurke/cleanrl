@@ -411,3 +411,95 @@ Plan:
 - Move to the NVIDIA desktop (RTX 5090): the working tree was rsynced to ~/Documents/repositories/cleanrl-qsd on nvidia-desktop. That box's own cleanrl checkout has a different HEAD and other WIP, so I left it untouched. The copy shares its .venv and runs/ by symlink, and the qsd_fast tfevents were copied over. Per the user, the AMD runs are not rerun, and slow configs (utd4 ~1.5k SPS) are not launched until they're optimized. v11 is code-only until then.
 - Handoff: lead agent qsd-lead (cagents agent 05187d34, Claude Opus, auto mode) started on nvidia-desktop in cleanrl-qsd, with docs/HANDOFF-qsd-nvidia.md. Priority: speed, then v11_rlsvi.
 - Check (AMD): utd4 (1725) last-100 is 17.03k at 3.37M (3M 16.64k), already above 1712's 8M final (16.85k). New best. r4 (1729) lost its early lead: 14.81k vs 14.98k at 1.25M, and it is slower, so I cancelled it. ns256 (1728) was cancelled externally at 0.34M ("by request"; autocull had marked it keep). Its 2M/4M predictions are untested.
+
+## NVIDIA desktop (RTX 5090), lead session 2026-12-17
+- Profile of v7 utd4 on the 5090 (job 43576, 180k steps, shared box), per 8192-step iteration: env_s 7–9 s, critic_s ~1.4 s, update_s 1.6–2.0 s (~780 SPS).
+  - env: the C rollout runs 16 pure-spin-barrier threads but mlq grants 4 CPUs. RNG is per env, so the thread count is result-neutral; fix by matching threads to the granted CPUs.
+  - critic: `_ens_update_priorities_kernel` is a single CTA at 373 µs/call, ~40% of per-update kernel time.
+  - actor: the fp64 lgamma KL reductions are inductor kernels at ~25 ms/call, ~22 calls/iter (~0.6 s).
+  - v7 tests on sm_120: the Triton kernels pass. Two pure-torch comparisons fail by TF32 tolerance only (1e-4).
+- Red-team of v11 (independent subagent):
+  - Units: α_t = a_t·kf_B has consistent units (Q per nat). But it double-counts the critic's own curvature, so π_m sits at ~½ the Thompson argmax.
+  - Index shift: predicted index_shift_over_std is 0.3–0.7, so §15's [1,4] gate is unreachable. Note that v7's 0.59σ implies the per-state ∇_aQ spread is ~10–20× the mean slope.
+  - Exploration tax: ≈ (1–4k)·s² return if all envs act on draws.
+  - Adopted:
+    - 4 z=0 control envs + 12 vertex envs (3/vertex);
+    - LAP priority = mean_m w_im·max|td_m·| (max-over-8 with bootstrap weights pins rows with an untrained pair);
+    - c_cal over pair means;
+    - refresh cached a'_m after the index update;
+    - log group returns, common vs differential index shift, std_m/std_0, per-pair MC calibration.
+  - Red-team prediction vs utd4 at 2M: −0.6k to +0.2k.
+- speed_v1 (`cleanrl/ppo_continuous_action_qsd_fast_ens_speed_v1.py`): default math = v7 (13 parity tests pass, job 43646). At utd4 on an idle 5090 with --cpus 8: env/critic/update = 0.044/0.205/0.171 s per 8192 steps, ~19k interval SPS vs v7's ~1.6k (job 43626). That is 11.5×, and an 8M run takes ~7 min.
+  - Changes:
+    - rollout threads = granted CPUs;
+    - row-parallel LAP priority kernel (bitwise);
+    - row-parallel fp64 Triton Beta-KL (1e-12);
+    - fused fp32 readout;
+    - graph-captured target refresh;
+    - sm_120 kernel retune.
+  - Opt-in math cuts measured but not defaulted: actor_gradient_passes 4 (−5.5%), cg_iterations 60 (−7%, direction cos 0.935).
+- qsd_rlsvi_v1 (v11_rlsvi, `cleanrl/ppo_continuous_action_qsd_rlsvi_v1.py` + `shared/fast_fused_rollout_indexed_v3`) launched as job 43664 (utd4, seed 1, 8M). 15 tests pass (43663).
+  - Builder found a compiled-backward NaN hazard: `amin` over twin pairs inside torch.compile gives a 0/0 gradient when recompute differs. Fixed with elementwise `torch.minimum`. Any compiled backward through amin/amax is suspect.
+  - Pre-registered (lead + red-team), measured against 1725/speed_v1 utd4:
+    - control-group return at 2M −0.6k…+0.2k;
+    - index_shift_over_std 0.3–0.7 (diff 0.3–0.7, common 0.03–0.1);
+    - std_ratio 0.7–0.9;
+    - kf_B within +20% of utd4.
+  - Falsifier/kill: vertex-mean return below control by >1k persistently past 1M with no control lift; td_rms > 15; q_mean > 1.15·ret/10; index_shift_over_std > 6; kf_B > 1.2× utd4 with no positive vertex−control.
+  - The headline charts/episodic_return mixes 12 draw envs, so judge on episodic_return_control. Autocull protects qsd_rlsvi.
+- RESULT qsd_rlsvi_v1 (43664, 8M): FALSIFIED.
+  - Control-group return 13.71k @1.5–2M and 14.58k @7.5–8M vs speed_v1 utd4 15.24k / 16.30k, i.e. −1.5k at 2M, below the −0.6k floor.
+  - Exploration prediction wrong: index_shift_over_std 0.004–0.019 (predicted 0.3–0.7), KL ~1e-3, std_ratio 1.000. Vertex returns equal control. The arm tested only the critic changes.
+  - The critic broke: td_rms 8.5→15→20→46 (base 7→5→6→10), gain_err 2.18 vs 0.28, kf_A negative from ~3M, q_mean −270, voi_bonus ≈ 0.
+  - Kill switch td_rms > 15 tripped at ~2M; not acted on because the whole run took 15 min.
+  - Hypothesis: the unweighted td_ms counts rows that bootstrap weight w≈0 deliberately leaves unfit; prior_scale ∝ sqrt(td_ms) then grows → feedback. The §15.6 choice to "keep td_ms unweighted to avoid feedback" is likely backwards.
+  - v2 ablations queued: no-boot / weighted td_ms / prior 0, plus an index-head optimization fix.
+- speed_v1 utd4 (43660) final last-20 16.54k (7.5–8M mean 16.30k) vs AMD 1725 at 2M 16.58k / 3M 16.64k; 5090 2M 15.30k, 3M 15.94k.
+  - Diagnostics match through 2M (td_rms lower on the 5090); after 3M kf_B is 7.5 vs 4.0 and eps is smaller.
+  - Seed noise vs numerics unresolved: TF32 is on by default on NVIDIA (AMD gfx1201 effectively fp32). A/B job 43665: --torch-deterministic (TF32 off).
+- TF32 A/B (43665, --torch-deterministic): 2M 14.93k, 8M 16.74k, vs TF32-on 15.30k / 16.54k. TF32 is not the cause of the 5090-vs-AMD 2M gap (16.58k). Engine check 43672 runs v7 itself on the 5090 to 3M.
+- rlsvi_v2 (16 tests, 43673):
+  - Changes:
+    - one-hot vertices;
+    - control envs interleaved {0,4,8,12};
+    - headline = control return;
+    - index head trained on a linearized deterministic tilt objective (96 Adam steps), which now moves 0.05–0.10σ.
+  - α = max(a_t·max(kf_B,1), α_floor), with α_floor set so the optimum KL ≤ --index-kl-max 0.1. The floor binds every iteration, so the cap, not hindsight α, sets the exploration size (a picked constant; revisit).
+  - Arms (8M, seed 1): 43674 default, 43675 --no-boot-weights, 43676 --td-ms-mode weighted, 43677 --prior-coef 0.
+  - Predictions:
+    - if prior feedback is the cause, tdw and prior0 keep td_rms_weighted ≤ ~10 and recover control return to within 0.5k of speed_v1; noboot also recovers.
+    - if per-pair targets themselves are the cause, all four arms stay ≥1k down.
+- Engine check (43672, v7 itself on the 5090, utd4): 1M 13.66k, 2M 14.45k, 3M 15.00k, 8M 15.43k, below speed_v1 (15.30k / 15.94k / 16.54k). The AMD gap (16.58k @2M) is hardware/seed, not speed_v1. speed_v1 stands as the 5090 reference.
+- rlsvi_v2 arms (partial, 3–6M):
+  - default (43674) control return tracks speed_v1 (5.5–6M 16.08k vs 16.38k; last-20 16.44k @6.3M);
+  - noboot (43675) similar to 4M;
+  - tdw (43676) behind (14.17k @2.5–3M);
+  - prior0 (43677) hung with no output; cancelled.
+  - td_rms still climbs without bootstrap weights (noboot 11→25→30), so bootstrap weighting is NOT the main driver; weighted td_ms only slows it. The v1 hypothesis is partly falsified.
+  - BUT the arms do not test exploration: the index shift collapses to 0.000 after ~1M while its logged target stays ~0.13σ (a bug). Builder is debugging → v3.
+  - kf_A stays healthy in v2 (unlike v1), so the critic blow-up in v1 had a second factor.
+- FINAL rlsvi_v2 arms (control-group return 7.5–8M / last-20), vs speed_v1 utd4 16.30k / 16.54k:
+  - default 16.11k / 16.21k;
+  - noboot 15.79k / 15.66k;
+  - tdw 14.82k / 14.39k.
+  - The prior-feedback hypothesis is FALSIFIED: weighted td_ms is the worst arm (kf_B 41 vs 12, kf_A 4.3), and dropping bootstrap weights doesn't help either (kf_B 104 by 8M).
+  - Default pair-RLSVI critic + boot ≈ base within noise (−0.2k) despite td_rms 53 (vs 10). The pair-RLSVI critic is roughly neutral on its own; any gain must come from exploration, which the stuck index head (shift 0.000 after 1M) never delivered.
+  - Note: td_rms in pair mode is not comparable to the base (it includes the pair's prior structure and per-pair targets).
+- v2 index-head collapse ROOT CAUSE (builder, instrumented job 43678): all ReLU units of the index head die.
+  - Mechanism: Adam's sign-sized steps on x.weight times off-centre trunk features (|mean joint| ~0.7 over 512 dims) push pre-activations to −12…−15 < −|u|, an absorbing state with zero gradient.
+  - Fix (v3): a non-affine LayerNorm before the even nonlinearity (NormIndexHead; still exactly 0 at z=0 and odd in z; C rollout v4 mirrors it). Real run: active units ~0.5, shift 0.08–0.14σ vs target 0.18σ, linearized gain positive.
+  - Residual risk: slow unit death (16% by 1.6M).
+- The prior0 "hang" was mlq host-memory throttling (newest job at the 2 GiB default charge; a v2/v3 run needs ~3.5 GiB). Always submit these with --memory 6G.
+- TD decomposition (v3 diagnostics): stale cached targets under an old prior scale are <1% of TD (falsified); the prior-shaped residual is ~13% and growing. Most TD growth (4.5→16.5 by 1.6M) is elsewhere, most likely the per-pair self-bootstrap targets themselves.
+- v3 arms launched: 43690 default (index_kl_max 0.1), 43691 --index-kl-max 0.3, 43692 --prior-coef 0. This is the first real exploration test.
+  - Predictions vs speed_v1 (7.5–8M 16.30k): default −0.3k…+0.3k; kl03 −0.8k…+0.2k (more tax); prior0 ≈ default (prior adds little in-distribution).
+  - Positive signal for the mechanism requires vertex_mean ≥ control and control ≥ speed_v1 at 4–8M.
+- FINAL rlsvi_v3 arms. Control return 7.5–8M (vertex-mean) [last-20], vs speed_v1 16.30k [16.54k]:
+  - default 15.94k (15.77k) [16.01k];
+  - kl03 16.41k (16.33k) [16.07k];
+  - prior0 15.55k (15.53k) [14.97k].
+  - Exploration still tiny: achieved index shift 0.02–0.07σ against a target of 0.10–0.30σ (~30% tracking); active units ~0.4.
+  - voi_bonus ≈ 0 (±0.05, sign-random) in every arm and window; the §15 gate (voi_bonus > 0) FAILS.
+  - Critic quality is worse than base in every v11 variant: gain_err_rms_centered 1.6–2.3 vs 0.28; td_rms 25–37 vs 10; Q under-predicts MC return by 25–35 on all groups.
+  - Verdict: v11_rlsvi (v1–v3) is FALSIFIED as a score improvement on HalfCheetah seed 1. Best arm (kl03) is +0.1k on the window and −0.5k on last-20, i.e. noise. Per the plan, v12_eb_dir is NOT built (gated on v11 benefit).
+  - Interpretation: π_0's own action noise (1σ) dwarfs the posterior-driven displacement (≤0.07σ). With a KL/curvature-calibrated tilt, posterior draws can't move far enough to explore without paying the (1–4k)·s² tax, and the measured VoI of the moves made is zero.
