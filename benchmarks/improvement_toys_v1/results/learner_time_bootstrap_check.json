@@ -1,0 +1,158 @@
+{
+ "easy/alpha0.1/N200": {
+  "score_norm": 0.4904754746437567,
+  "E_J_final": 0.9292864200319553,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 0.9999999999999999,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 15.491804590167972
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.9956716749163167,
+    "norm_ratio": 1.1135563874094798,
+    "lifetimes_for_snr1": 0.4406286473901295
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.9658627735356775,
+    "norm_ratio": 0.9043045833276815,
+    "lifetimes_for_snr1": 0.3981192062124393
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.997743682728383,
+    "norm_ratio": 1.0745576471313918,
+    "lifetimes_for_snr1": 5.622951594055319
+   }
+  }
+ },
+ "easy/alpha1.0/N50": {
+  "score_norm": 0.24582910943422784,
+  "E_J_final": 0.8648505324237242,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 1.0000000000000004,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 25.75335311053604
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.997081898404304,
+    "norm_ratio": 1.0458091520989967,
+    "lifetimes_for_snr1": 3.0304173052837844
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.9447094647525333,
+    "norm_ratio": 1.584480223812295,
+    "lifetimes_for_snr1": 3.6747924878100062
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.9994033314992701,
+    "norm_ratio": 1.013079420607321,
+    "lifetimes_for_snr1": 16.477123268231065
+   }
+  }
+ },
+ "easy/alpha1.0/N200": {
+  "score_norm": 0.24609279965899525,
+  "E_J_final": 0.9330794862340746,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 1.0,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 29.680141977601533
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.9933722384716189,
+    "norm_ratio": 1.0571575025342432,
+    "lifetimes_for_snr1": 2.8145702466435485
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.9221357072700701,
+    "norm_ratio": 1.877561778894043,
+    "lifetimes_for_snr1": 3.555262191188906
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.9987511748431162,
+    "norm_ratio": 1.0128502172338105,
+    "lifetimes_for_snr1": 18.04488042100592
+   }
+  }
+ },
+ "hard/alpha0.1/N200": {
+  "score_norm": 0.05231388200060921,
+  "E_J_final": 0.14303111467262258,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 0.9999999999999999,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 104.70434742692223
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.9690589980394858,
+    "norm_ratio": 1.0547807420147832,
+    "lifetimes_for_snr1": 2.3834988676654585
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.9230164922108842,
+    "norm_ratio": 0.7428939296785763,
+    "lifetimes_for_snr1": 1.9647786945428516
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.99363792673305,
+    "norm_ratio": 1.0933183868900955,
+    "lifetimes_for_snr1": 45.02879523654161
+   }
+  }
+ },
+ "hard/alpha1.0/N50": {
+  "score_norm": 0.07346882177643678,
+  "E_J_final": 0.19242064758965216,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 1.0000000000000002,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 177.32798440234566
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.9666588498725053,
+    "norm_ratio": 1.1011277417451708,
+    "lifetimes_for_snr1": 16.687519739142196
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.9034977792911516,
+    "norm_ratio": 1.2200726064804794,
+    "lifetimes_for_snr1": 12.855952317536435
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.9856904899263608,
+    "norm_ratio": 1.081433165739863,
+    "lifetimes_for_snr1": 112.43781372397324
+   }
+  }
+ },
+ "hard/alpha1.0/N200": {
+  "score_norm": 0.11720662727529513,
+  "E_J_final": 0.26742319877227505,
+  "estimators": {
+   "exact_zeroth_order": {
+    "cos_to_exact": 0.9999999999999999,
+    "norm_ratio": 1.0,
+    "lifetimes_for_snr1": 242.33936320005546
+   },
+   "learner_time_advantage_H1": {
+    "cos_to_exact": 0.9525668064551773,
+    "norm_ratio": 1.0372596587329896,
+    "lifetimes_for_snr1": 18.605718346137756
+   },
+   "realized_H1": {
+    "cos_to_exact": 0.7225684979320215,
+    "norm_ratio": 1.2389907388864811,
+    "lifetimes_for_snr1": 11.837586834117536
+   },
+   "exact_with_W_baseline": {
+    "cos_to_exact": 0.9906602818182224,
+    "norm_ratio": 1.0348338997173063,
+    "lifetimes_for_snr1": 155.93850438277545
+   }
+  }
+ }
+}

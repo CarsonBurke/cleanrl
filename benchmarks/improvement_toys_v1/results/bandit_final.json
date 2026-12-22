@@ -1,0 +1,312 @@
+{
+ "args": {
+  "arms": 10,
+  "noise": 3.0,
+  "budgets": [
+   30,
+   100,
+   300,
+   1000
+  ],
+  "trials": 20000,
+  "out": "benchmarks/improvement_toys_v1/results/bandit_final.json"
+ },
+ "results": {
+  "30": {
+   "uniform": {
+    "simple_regret": 0.769980251789093,
+    "p_correct": 0.2942499816417694,
+    "practice_reward_per_pull": 0.0018465075409039855,
+    "E_mu_commit": 0.7724534869194031,
+    "E_phi_N": 0.770964503288269,
+    "E_mu_commit_point": 0.7724534869194031,
+    "E_phi_point_N": 3.083858013153076
+   },
+   "greedy": {
+    "simple_regret": 0.7108132839202881,
+    "p_correct": 0.29884999990463257,
+    "practice_reward_per_pull": 0.5876325964927673,
+    "E_mu_commit": 0.8316205143928528,
+    "E_phi_N": 0.8309615254402161,
+    "E_mu_commit_point": 0.8306400179862976,
+    "E_phi_point_N": 1.272134780883789
+   },
+   "thompson": {
+    "simple_regret": 0.6850826144218445,
+    "p_correct": 0.32600000500679016,
+    "practice_reward_per_pull": 0.2137855440378189,
+    "E_mu_commit": 0.8573511242866516,
+    "E_phi_N": 0.8590394258499146,
+    "E_mu_commit_point": 0.7411496043205261,
+    "E_phi_point_N": 2.5147037506103516
+   },
+   "top_two_thompson": {
+    "simple_regret": 0.6846824288368225,
+    "p_correct": 0.32760000228881836,
+    "practice_reward_per_pull": 0.18514834344387054,
+    "E_mu_commit": 0.8577512502670288,
+    "E_phi_N": 0.860042929649353,
+    "E_mu_commit_point": 0.7498992681503296,
+    "E_phi_point_N": 2.5970449447631836
+   },
+   "knowledge_gradient": {
+    "simple_regret": 0.5768973231315613,
+    "p_correct": 0.3731499910354614,
+    "practice_reward_per_pull": 0.322280615568161,
+    "E_mu_commit": 0.9655364751815796,
+    "E_phi_N": 0.9562885761260986,
+    "E_mu_commit_point": 0.9467836618423462,
+    "E_phi_point_N": 2.2077839374542236
+   },
+   "pg_reward": {
+    "simple_regret": 0.7031926512718201,
+    "p_correct": 0.3188000023365021,
+    "practice_reward_per_pull": 0.3022943139076233,
+    "E_mu_commit": 0.8392412066459656,
+    "E_phi_N": 0.8363005518913269,
+    "E_mu_commit_point": 0.6575095653533936,
+    "E_phi_point_N": 2.5816476345062256
+   },
+   "pg_realized_improvement": {
+    "simple_regret": 0.7761850953102112,
+    "p_correct": 0.29614999890327454,
+    "practice_reward_per_pull": 0.005598974414169788,
+    "E_mu_commit": 0.7662487030029297,
+    "E_phi_N": 0.7631319165229797,
+    "E_mu_commit_point": 0.6755073070526123,
+    "E_phi_point_N": 3.293931245803833
+   },
+   "pg_point_improvement": {
+    "simple_regret": 0.7599375247955322,
+    "p_correct": 0.29670000076293945,
+    "practice_reward_per_pull": 0.08043286204338074,
+    "E_mu_commit": 0.7824962139129639,
+    "E_phi_N": 0.780578076839447,
+    "E_mu_commit_point": 0.6499190330505371,
+    "E_phi_point_N": 3.068387985229492
+   }
+  },
+  "100": {
+   "uniform": {
+    "simple_regret": 0.4202151298522949,
+    "p_correct": 0.44609999656677246,
+    "practice_reward_per_pull": -0.003750719828531146,
+    "E_mu_commit": 1.113706111907959,
+    "E_phi_N": 1.1118555068969727,
+    "E_mu_commit_point": 1.113706111907959,
+    "E_phi_point_N": 2.112525463104248
+   },
+   "greedy": {
+    "simple_regret": 0.5280119180679321,
+    "p_correct": 0.35819998383522034,
+    "practice_reward_per_pull": 0.8344832062721252,
+    "E_mu_commit": 1.0059093236923218,
+    "E_phi_N": 1.0041667222976685,
+    "E_mu_commit_point": 1.0052787065505981,
+    "E_phi_point_N": 1.1300822496414185
+   },
+   "thompson": {
+    "simple_regret": 0.2987736761569977,
+    "p_correct": 0.524899959564209,
+    "practice_reward_per_pull": 0.5500748157501221,
+    "E_mu_commit": 1.2351475954055786,
+    "E_phi_N": 1.2412431240081787,
+    "E_mu_commit_point": 1.1789556741714478,
+    "E_phi_point_N": 1.6567147970199585
+   },
+   "top_two_thompson": {
+    "simple_regret": 0.2970746159553528,
+    "p_correct": 0.526699960231781,
+    "practice_reward_per_pull": 0.4552994966506958,
+    "E_mu_commit": 1.236846685409546,
+    "E_phi_N": 1.2401118278503418,
+    "E_mu_commit_point": 1.2081053256988525,
+    "E_phi_point_N": 1.7034294605255127
+   },
+   "knowledge_gradient": {
+    "simple_regret": 0.26187440752983093,
+    "p_correct": 0.5546999573707581,
+    "practice_reward_per_pull": 0.37755125761032104,
+    "E_mu_commit": 1.2720468044281006,
+    "E_phi_N": 1.2780871391296387,
+    "E_mu_commit_point": 1.2659599781036377,
+    "E_phi_point_N": 1.8817225694656372
+   },
+   "pg_reward": {
+    "simple_regret": 0.3942961096763611,
+    "p_correct": 0.4597499966621399,
+    "practice_reward_per_pull": 0.5507808327674866,
+    "E_mu_commit": 1.1396251916885376,
+    "E_phi_N": 1.1393474340438843,
+    "E_mu_commit_point": 0.9355770349502563,
+    "E_phi_point_N": 2.000760793685913
+   },
+   "pg_realized_improvement": {
+    "simple_regret": 0.424136221408844,
+    "p_correct": 0.44404998421669006,
+    "practice_reward_per_pull": 0.008922848850488663,
+    "E_mu_commit": 1.1097850799560547,
+    "E_phi_N": 1.1111575365066528,
+    "E_mu_commit_point": 1.08707594871521,
+    "E_phi_point_N": 2.150719165802002
+   },
+   "pg_point_improvement": {
+    "simple_regret": 0.42899784445762634,
+    "p_correct": 0.4453499913215637,
+    "practice_reward_per_pull": 0.08145216852426529,
+    "E_mu_commit": 1.1049233675003052,
+    "E_phi_N": 1.1032997369766235,
+    "E_mu_commit_point": 1.038429856300354,
+    "E_phi_point_N": 2.167860507965088
+   }
+  },
+  "300": {
+   "uniform": {
+    "simple_regret": 0.1915999799966812,
+    "p_correct": 0.6098999977111816,
+    "practice_reward_per_pull": 0.0022866560611873865,
+    "E_mu_commit": 1.3521876335144043,
+    "E_phi_N": 1.3539782762527466,
+    "E_mu_commit_point": 1.3521876335144043,
+    "E_phi_point_N": 1.76017165184021
+   },
+   "greedy": {
+    "simple_regret": 0.47767797112464905,
+    "p_correct": 0.38199999928474426,
+    "practice_reward_per_pull": 0.9825707674026489,
+    "E_mu_commit": 1.0661096572875977,
+    "E_phi_N": 1.0678390264511108,
+    "E_mu_commit_point": 1.0660282373428345,
+    "E_phi_point_N": 1.1053757667541504
+   },
+   "thompson": {
+    "simple_regret": 0.10472697764635086,
+    "p_correct": 0.7067999839782715,
+    "practice_reward_per_pull": 0.9371560215950012,
+    "E_mu_commit": 1.4390606880187988,
+    "E_phi_N": 1.4391486644744873,
+    "E_mu_commit_point": 1.425789475440979,
+    "E_phi_point_N": 1.5431162118911743
+   },
+   "top_two_thompson": {
+    "simple_regret": 0.10003222525119781,
+    "p_correct": 0.7142499685287476,
+    "practice_reward_per_pull": 0.8071357011795044,
+    "E_mu_commit": 1.4437553882598877,
+    "E_phi_N": 1.4388576745986938,
+    "E_mu_commit_point": 1.4409418106079102,
+    "E_phi_point_N": 1.560275912284851
+   },
+   "knowledge_gradient": {
+    "simple_regret": 0.12427521497011185,
+    "p_correct": 0.6828500032424927,
+    "practice_reward_per_pull": 0.19970302283763885,
+    "E_mu_commit": 1.4195125102996826,
+    "E_phi_N": 1.4192607402801514,
+    "E_mu_commit_point": 1.4182660579681396,
+    "E_phi_point_N": 1.7592440843582153
+   },
+   "pg_reward": {
+    "simple_regret": 0.21959835290908813,
+    "p_correct": 0.5936499834060669,
+    "practice_reward_per_pull": 0.8440210819244385,
+    "E_mu_commit": 1.3241891860961914,
+    "E_phi_N": 1.322234034538269,
+    "E_mu_commit_point": 1.165661096572876,
+    "E_phi_point_N": 1.7498462200164795
+   },
+   "pg_realized_improvement": {
+    "simple_regret": 0.18937179446220398,
+    "p_correct": 0.6114499568939209,
+    "practice_reward_per_pull": 0.016310639679431915,
+    "E_mu_commit": 1.354415774345398,
+    "E_phi_N": 1.3493696451187134,
+    "E_mu_commit_point": 1.351204752922058,
+    "E_phi_point_N": 1.7476956844329834
+   },
+   "pg_point_improvement": {
+    "simple_regret": 0.20271703600883484,
+    "p_correct": 0.601099967956543,
+    "practice_reward_per_pull": 0.08458422869443893,
+    "E_mu_commit": 1.3410706520080566,
+    "E_phi_N": 1.3375651836395264,
+    "E_mu_commit_point": 1.3259785175323486,
+    "E_phi_point_N": 1.7646071910858154
+   }
+  },
+  "1000": {
+   "uniform": {
+    "simple_regret": 0.06501013040542603,
+    "p_correct": 0.7637499570846558,
+    "practice_reward_per_pull": -0.00244341348297894,
+    "E_mu_commit": 1.4671376943588257,
+    "E_phi_N": 1.4703620672225952,
+    "E_mu_commit_point": 1.4671376943588257,
+    "E_phi_point_N": 1.6026946306228638
+   },
+   "greedy": {
+    "simple_regret": 0.45254167914390564,
+    "p_correct": 0.3929999768733978,
+    "practice_reward_per_pull": 1.0442262887954712,
+    "E_mu_commit": 1.079606056213379,
+    "E_phi_N": 1.0781991481781006,
+    "E_mu_commit_point": 1.079606056213379,
+    "E_phi_point_N": 1.0883677005767822
+   },
+   "thompson": {
+    "simple_regret": 0.030840037390589714,
+    "p_correct": 0.8376500010490417,
+    "practice_reward_per_pull": 1.233782410621643,
+    "E_mu_commit": 1.501307725906372,
+    "E_phi_N": 1.5020474195480347,
+    "E_mu_commit_point": 1.498585820198059,
+    "E_phi_point_N": 1.5252270698547363
+   },
+   "top_two_thompson": {
+    "simple_regret": 0.024757757782936096,
+    "p_correct": 0.8524999618530273,
+    "practice_reward_per_pull": 1.1379653215408325,
+    "E_mu_commit": 1.507390022277832,
+    "E_phi_N": 1.507331132888794,
+    "E_mu_commit_point": 1.5070927143096924,
+    "E_phi_point_N": 1.5336748361587524
+   },
+   "knowledge_gradient": {
+    "simple_regret": 0.07637335360050201,
+    "p_correct": 0.7530999779701233,
+    "practice_reward_per_pull": 0.0031000361777842045,
+    "E_mu_commit": 1.4557744264602661,
+    "E_phi_N": 1.4571549892425537,
+    "E_mu_commit_point": 1.4552406072616577,
+    "E_phi_point_N": 1.6490445137023926
+   },
+   "pg_reward": {
+    "simple_regret": 0.13007359206676483,
+    "p_correct": 0.6809499859809875,
+    "practice_reward_per_pull": 1.0884170532226562,
+    "E_mu_commit": 1.4020742177963257,
+    "E_phi_N": 1.4022828340530396,
+    "E_mu_commit_point": 1.3004755973815918,
+    "E_phi_point_N": 1.6188548803329468
+   },
+   "pg_realized_improvement": {
+    "simple_regret": 0.06436260789632797,
+    "p_correct": 0.76624995470047,
+    "practice_reward_per_pull": 0.013453611172735691,
+    "E_mu_commit": 1.467785120010376,
+    "E_phi_N": 1.4702271223068237,
+    "E_mu_commit_point": 1.4676952362060547,
+    "E_phi_point_N": 1.5975760221481323
+   },
+   "pg_point_improvement": {
+    "simple_regret": 0.07177338749170303,
+    "p_correct": 0.7511999607086182,
+    "practice_reward_per_pull": 0.0786837711930275,
+    "E_mu_commit": 1.460374355316162,
+    "E_phi_N": 1.4614354372024536,
+    "E_mu_commit_point": 1.4585964679718018,
+    "E_phi_point_N": 1.6023935079574585
+   }
+  }
+ }
+}
