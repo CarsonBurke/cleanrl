@@ -20,13 +20,17 @@ spec.loader.exec_module(T)
 episodes = int(sys.argv[3]) if len(sys.argv) > 3 else 5
 
 saved = torch.load(sys.argv[2], map_location="cpu", weights_only=False)
-k = saved["fixed_encoder"]["zs1.weight"].shape[1]
-encoder, actor = T.Encoder(k, 6), T.Actor(k, 6, 1 + k, state_dependent=True)
-encoder.load_state_dict(saved["fixed_encoder"])
-actor.load_state_dict(saved["actor"])
-policy = T.HostPolicy(encoder, actor)
-policy.refresh()
-want = np.eye(1 + k, dtype=np.float32)[:1]
+if hasattr(T, "load_checkpoint_policy"):
+    policy_fn = T.load_checkpoint_policy(saved)
+else:
+    k = saved["fixed_encoder"]["zs1.weight"].shape[1]
+    encoder, actor = T.Encoder(k, 6), T.Actor(k, 6, 1 + k, state_dependent=True)
+    encoder.load_state_dict(saved["fixed_encoder"])
+    actor.load_state_dict(saved["actor"])
+    policy = T.HostPolicy(encoder, actor)
+    policy.refresh()
+    want = np.eye(1 + k, dtype=np.float32)[:1]
+    policy_fn = lambda obs: policy(T.sense(obs), want)[0]
 
 print("divide  pay_mean  pay_min  pay_max  turns  peak_joint_speed  deepest_contact_cm  energy_gain/motor_work")
 for divide in (1, 2, 4, 8):
@@ -41,7 +45,7 @@ for divide in (1, 2, 4, 8):
         start, x_start, pay, work, peak = d.energy.sum(), d.qpos[2], 0.0, 0.0, 0.0
         for _ in range(1000):
             obs = np.concatenate([d.qpos[1:], d.qvel])[None]
-            a = policy(T.sense(obs), want)[0][0]
+            a = policy_fn(obs)[0]
             x = d.qpos[0]
             d.ctrl[:] = a
             for _ in range(5 * divide):
