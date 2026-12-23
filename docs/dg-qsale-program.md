@@ -503,3 +503,26 @@ Plan:
   - Critic quality is worse than base in every v11 variant: gain_err_rms_centered 1.6–2.3 vs 0.28; td_rms 25–37 vs 10; Q under-predicts MC return by 25–35 on all groups.
   - Verdict: v11_rlsvi (v1–v3) is FALSIFIED as a score improvement on HalfCheetah seed 1. Best arm (kl03) is +0.1k on the window and −0.5k on last-20, i.e. noise. Per the plan, v12_eb_dir is NOT built (gated on v11 benefit).
   - Interpretation: π_0's own action noise (1σ) dwarfs the posterior-driven displacement (≤0.07σ). With a KL/curvature-calibrated tilt, posterior draws can't move far enough to explore without paying the (1–4k)·s² tax, and the measured VoI of the moves made is zero.
+
+## Weight-std / belief program on qsd_fast_ens_speed_v1 (HalfCheetah, seed 1, 8M steps)
+
+Returns are means over the 150k steps before each mark. Four runs of the unchanged algorithm (43660, 45069, 45070, 45072) share a seed and
+end at 15.9k-17.0k, so a single run needs more than about 17k at 8M to count as a gain.
+
+| version | change | outcome |
+|---|---|---|
+| belief_critic v1-v3 | Kalman/Laplace belief is the critic's optimizer | v3 1.5k behind at 1M, cancelled |
+| belief_eigen v4, v5 | critic Adam in the Kronecker eigenbasis | v4 crashed at 1.77M; v5 level with control to 2.5M |
+| retrace_v7 (45113) | Retrace(0.9) critic targets | level at 1M; ratios cut the trace weight to 0.2-0.4; cancelled 1.5M |
+| peng_v8 (45115) | Q^pi(lambda) without the cut (not Peng's) | diverged at 0.12M |
+| peng_v9 (45120) | Peng's Q(0.9) | 8.0k vs 8.9k at 0.25M; cancelled |
+| actor_states_v10 (45146) | actor step on 4 rollouts' states, fewer draws per state | 13.5k @1M, 14.9k @2M, 15.8k @4M, 16.1k @8M: no gain |
+
+Simulator tests (`benchmarks/critic_truth_v1`), policy steps replayed in MuJoCo from saved states:
+- State values are accurate (within ~4% after 0.5M). The control's full actor step is predicted to gain 5.6 in discounted return on its
+  training states and really changes it by -2.6 +- 1.6 (21 checkpoints; median -0.1). v10: 4.5 predicted, 1.6 +- 1.6 real (12 checkpoints).
+- Much of the predicted gain is fitted to the training batch. From 2M on, fresh states of the same old policy keep 21% of it (control) and 37%
+  (v10). v10's median fresh gain is 0.0086 per state against 0.0035, but the score did not move.
+- From 2M on, 0 of 192 random head-layer perturbations (KL 0.1) beat the current policy by more than 2 standard errors; 109 were worse.
+  The late policy looks locally optimal in the directions tested.
+- An actor-direction probe (45069) found no direction split by past gradient agreement, but it scored gains on the training states.
