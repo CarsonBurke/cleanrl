@@ -1,0 +1,30 @@
+{
+ "31": {
+  "path": "/home/marvin/Documents/repositories/cleanrl/benchmarks/learner_forks_v1/checkpoints/ck500000.pt",
+  "tag": 500000,
+  "global_step": 507520,
+  "eval_J": 1433.8209185125552
+ },
+ "62": {
+  "path": "/home/marvin/Documents/repositories/cleanrl/benchmarks/learner_forks_v1/checkpoints/ck1000000.pt",
+  "tag": 1000000,
+  "global_step": 1015424,
+  "eval_J": 3430.1257307180063
+ },
+ "123": {
+  "path": "/home/marvin/Documents/repositories/cleanrl/benchmarks/learner_forks_v1/checkpoints/ck2000000.pt",
+  "tag": 2000000,
+  "global_step": 2014848,
+  "eval_J": 4881.113931206653
+ },
+ "245": {
+  "path": "/home/marvin/Documents/repositories/cleanrl/benchmarks/learner_forks_v1/checkpoints/ck4000000.pt",
+  "tag": 4000000,
+  "global_step": 4013696,
+  "eval_J": 5910.586211077638
+ },
+ "final": {
+  "global_step": 4292224,
+  "eval_J": 6035.033909463191
+ }
+}
