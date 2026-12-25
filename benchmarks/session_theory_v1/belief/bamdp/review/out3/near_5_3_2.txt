@@ -1,0 +1,1 @@
+mode 5 K 3 N 2 e 0: worst ratio 3.0624, largest share of the bound 0.06805, violations 0; same world N=4: rule 3.4852e-09 best 1.0033e-09 ratio 3.4739

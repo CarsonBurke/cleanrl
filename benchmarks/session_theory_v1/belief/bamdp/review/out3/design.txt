@@ -1,0 +1,5 @@
+d 4 T 10: greedy list normal 8, uneven sizes 8, rare features 8; bound 37; T d^2 = 160
+d 8 T 10: greedy list normal 15, uneven sizes 15, rare features 12; bound 84; T d^2 = 640
+d 8 T 100: greedy list normal 16, uneven sizes 16, rare features 14; bound 115; T d^2 = 6400
+d 16 T 100: greedy list normal 32, uneven sizes 32, rare features 28; bound 248; T d^2 = 25600
+d 16 T 1000: greedy list normal 32, uneven sizes 32, rare features 27; bound 306; T d^2 = 256000

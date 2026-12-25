@@ -1,0 +1,16 @@
+K 2 N 2 agents 4 priors 3445
+  add 0 factor 1: library 4 exact for these priors
+  add 0 factor 1.1: library 4 exact for these priors
+  add 0 factor 1.25: library 4 exact for these priors
+  add 0 factor 1.5: library 4 exact for these priors
+  add 0 factor 2: library 2 exact for these priors
+  add 0 factor 2.5: library 2 exact for these priors
+  add 0 factor 3: library 2 exact for these priors
+  add 1 factor 1: library 1 exact for these priors
+  add 1 factor 1.1: library 1 exact for these priors
+  add 1 factor 1.25: library 1 exact for these priors
+  add 1 factor 1.5: library 1 exact for these priors
+  add 1 factor 2: library 1 exact for these priors
+  add 1 factor 2.5: library 1 exact for these priors
+  add 1 factor 3: library 1 exact for these priors
+  one agent, additive 1: worst factor 1.0000 without lots, 0.5000 with lots (on these priors)

@@ -1,0 +1,6 @@
+mode 3 K 2 N 2 e 0.001: worst ratio 2.8769, largest share of the bound 0.48459, violations 0; same world N=4: rule 0.10579 best 0.021685 ratio 4.1187
+mode 3 K 2 N 3 e 0.001: worst ratio 3.6044, largest share of the bound 0.45783, violations 0; same world N=4: rule 0.13222 best 0.028262 ratio 4.0982
+mode 3 K 2 N 2 e 0.01: worst ratio 2.7325, largest share of the bound 0.49137, violations 0; same world N=4: rule 0.86577 best 0.24104 ratio 3.0806
+mode 3 K 2 N 3 e 0.01: worst ratio 3.0833, largest share of the bound 0.49996, violations 0; same world N=4: rule 0.68515 best 0.16426 ratio 3.3543
+mode 3 K 2 N 2 e 0.1: worst ratio 2.0000, largest share of the bound 0.49999, violations 0; same world N=4: rule 0.79998 best 0 ratio 2.0000
+mode 3 K 2 N 3 e 0.1: worst ratio 2.2091, largest share of the bound 0.49948, violations 0; same world N=4: rule 1.1404 best 0.088683 ratio 2.3336

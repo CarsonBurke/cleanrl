@@ -1,0 +1,39 @@
+alpha 0.25 flat earner: share 0.2
+  tau/N 0.05 hi/final 1.0 | present test: share 0.164 first 0.000 last 0.291 pay/alone 0.83 | test with pay already made: share 0.190 first 0.000 last 0.588 pay/alone 0.80
+  tau/N 0.05 hi/final 2.0 | present test: share 0.090 first 0.000 last 0.220 pay/alone 0.91 | test with pay already made: share 0.105 first 0.000 last 0.440 pay/alone 0.89
+  tau/N 0.05 hi/final -1.0 | present test: share 0.021 first 0.001 last 0.153 pay/alone 0.98 | test with pay already made: share 0.033 first 0.001 last 0.357 pay/alone 0.97
+  tau/N 0.20 hi/final 1.0 | present test: share 0.115 first 0.000 last 0.384 pay/alone 0.86 | test with pay already made: share 0.161 first 0.000 last 0.858 pay/alone 0.80
+  tau/N 0.20 hi/final 2.0 | present test: share 0.062 first 0.000 last 0.331 pay/alone 0.92 | test with pay already made: share 0.089 first 0.000 last 0.821 pay/alone 0.89
+  tau/N 0.20 hi/final -1.0 | present test: share 0.036 first 0.001 last 0.315 pay/alone 0.96 | test with pay already made: share 0.064 first 0.001 last 0.874 pay/alone 0.92
+  tau/N 0.50 hi/final 1.0 | present test: share 0.083 first 0.000 last 0.445 pay/alone 0.88 | test with pay already made: share 0.132 first 0.000 last 0.938 pay/alone 0.80
+  tau/N 0.50 hi/final 2.0 | present test: share 0.044 first 0.001 last 0.407 pay/alone 0.93 | test with pay already made: share 0.073 first 0.001 last 0.948 pay/alone 0.89
+  tau/N 0.50 hi/final -1.0 | present test: share 0.043 first 0.001 last 0.414 pay/alone 0.94 | test with pay already made: share 0.076 first 0.001 last 0.964 pay/alone 0.89
+  tau/N 1.00 hi/final 1.0 | present test: share 0.069 first 0.001 last 0.470 pay/alone 0.88 | test with pay already made: share 0.117 first 0.001 last 0.996 pay/alone 0.81
+  tau/N 1.00 hi/final 2.0 | present test: share 0.037 first 0.001 last 0.438 pay/alone 0.94 | test with pay already made: share 0.065 first 0.001 last 0.957 pay/alone 0.89
+  tau/N 1.00 hi/final -1.0 | present test: share 0.046 first 0.001 last 0.451 pay/alone 0.92 | test with pay already made: share 0.080 first 0.001 last 0.935 pay/alone 0.87
+alpha 0.5 flat earner: share 0.3333333333333333
+  tau/N 0.05 hi/final 1.0 | present test: share 0.275 first 0.000 last 0.397 pay/alone 0.71 | test with pay already made: share 0.317 first 0.000 last 0.628 pay/alone 0.67
+  tau/N 0.05 hi/final 2.0 | present test: share 0.164 first 0.000 last 0.291 pay/alone 0.83 | test with pay already made: share 0.190 first 0.000 last 0.588 pay/alone 0.80
+  tau/N 0.05 hi/final -1.0 | present test: share 0.040 first 0.000 last 0.174 pay/alone 0.96 | test with pay already made: share 0.061 first 0.000 last 0.404 pay/alone 0.94
+  tau/N 0.20 hi/final 1.0 | present test: share 0.198 first 0.000 last 0.448 pay/alone 0.76 | test with pay already made: share 0.270 first 0.000 last 0.927 pay/alone 0.67
+  tau/N 0.20 hi/final 2.0 | present test: share 0.115 first 0.000 last 0.384 pay/alone 0.86 | test with pay already made: share 0.161 first 0.000 last 0.858 pay/alone 0.80
+  tau/N 0.20 hi/final -1.0 | present test: share 0.067 first 0.001 last 0.339 pay/alone 0.92 | test with pay already made: share 0.115 first 0.001 last 0.886 pay/alone 0.86
+  tau/N 0.50 hi/final 1.0 | present test: share 0.146 first 0.000 last 0.482 pay/alone 0.78 | test with pay already made: share 0.222 first 0.000 last 0.963 pay/alone 0.68
+  tau/N 0.50 hi/final 2.0 | present test: share 0.083 first 0.000 last 0.445 pay/alone 0.88 | test with pay already made: share 0.132 first 0.000 last 0.938 pay/alone 0.80
+  tau/N 0.50 hi/final -1.0 | present test: share 0.080 first 0.001 last 0.428 pay/alone 0.88 | test with pay already made: share 0.135 first 0.001 last 0.946 pay/alone 0.80
+  tau/N 1.00 hi/final 1.0 | present test: share 0.124 first 0.000 last 0.499 pay/alone 0.79 | test with pay already made: share 0.198 first 0.000 last 0.972 pay/alone 0.68
+  tau/N 1.00 hi/final 2.0 | present test: share 0.069 first 0.001 last 0.470 pay/alone 0.88 | test with pay already made: share 0.117 first 0.001 last 0.996 pay/alone 0.81
+  tau/N 1.00 hi/final -1.0 | present test: share 0.085 first 0.001 last 0.469 pay/alone 0.86 | test with pay already made: share 0.141 first 0.001 last 0.946 pay/alone 0.77
+alpha 1.0 flat earner: share 0.5
+  tau/N 0.05 hi/final 1.0 | present test: share 0.419 first 0.000 last 0.533 pay/alone 0.56 | test with pay already made: share 0.475 first 0.000 last 0.822 pay/alone 0.50
+  tau/N 0.05 hi/final 2.0 | present test: share 0.275 first 0.000 last 0.397 pay/alone 0.71 | test with pay already made: share 0.317 first 0.000 last 0.628 pay/alone 0.67
+  tau/N 0.05 hi/final -1.0 | present test: share 0.075 first 0.000 last 0.207 pay/alone 0.92 | test with pay already made: share 0.110 first 0.000 last 0.530 pay/alone 0.88
+  tau/N 0.20 hi/final 1.0 | present test: share 0.314 first 0.000 last 0.547 pay/alone 0.61 | test with pay already made: share 0.406 first 0.000 last 0.968 pay/alone 0.50
+  tau/N 0.20 hi/final 2.0 | present test: share 0.198 first 0.000 last 0.448 pay/alone 0.76 | test with pay already made: share 0.270 first 0.000 last 0.927 pay/alone 0.67
+  tau/N 0.20 hi/final -1.0 | present test: share 0.121 first 0.000 last 0.386 pay/alone 0.85 | test with pay already made: share 0.194 first 0.000 last 0.916 pay/alone 0.76
+  tau/N 0.50 hi/final 1.0 | present test: share 0.240 first 0.000 last 0.544 pay/alone 0.65 | test with pay already made: share 0.340 first 0.000 last 0.984 pay/alone 0.52
+  tau/N 0.50 hi/final 2.0 | present test: share 0.146 first 0.000 last 0.482 pay/alone 0.78 | test with pay already made: share 0.222 first 0.000 last 0.963 pay/alone 0.68
+  tau/N 0.50 hi/final -1.0 | present test: share 0.141 first 0.000 last 0.480 pay/alone 0.79 | test with pay already made: share 0.223 first 0.000 last 0.969 pay/alone 0.67
+  tau/N 1.00 hi/final 1.0 | present test: share 0.207 first 0.000 last 0.554 pay/alone 0.67 | test with pay already made: share 0.306 first 0.000 last 0.971 pay/alone 0.53
+  tau/N 1.00 hi/final 2.0 | present test: share 0.124 first 0.000 last 0.499 pay/alone 0.79 | test with pay already made: share 0.198 first 0.000 last 0.972 pay/alone 0.68
+  tau/N 1.00 hi/final -1.0 | present test: share 0.149 first 0.000 last 0.513 pay/alone 0.76 | test with pay already made: share 0.232 first 0.000 last 0.961 pay/alone 0.63

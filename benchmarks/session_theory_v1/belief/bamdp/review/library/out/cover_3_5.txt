@@ -1,0 +1,16 @@
+K 3 N 5 agents 243 priors 63015
+  add 0 factor 1: library 164 exact for these priors
+  add 0 factor 1.1: library 26 exact for these priors
+  add 0 factor 1.25: library 13 exact for these priors
+  add 0 factor 1.5: library 9 exact for these priors
+  add 0 factor 2: library 6 exact for these priors
+  add 0 factor 2.5: library 3 exact for these priors
+  add 0 factor 3: library 3 exact for these priors
+  add 2 factor 1: library 3 exact for these priors
+  add 2 factor 1.1: library 3 exact for these priors
+  add 2 factor 1.25: library 3 exact for these priors
+  add 2 factor 1.5: library 2 exact for these priors
+  add 2 factor 2: library 2 exact for these priors
+  add 2 factor 2.5: library 2 exact for these priors
+  add 2 factor 3: library 1 exact for these priors
+  one agent, additive 2: worst factor 3.0000 without lots, 1.3333 with lots (on these priors)

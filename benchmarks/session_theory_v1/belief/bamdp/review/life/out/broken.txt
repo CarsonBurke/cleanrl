@@ -1,0 +1,24 @@
+3 wants .9 .85 0 ell 0.1
+  N=    1000 loss        15 (1) main        289 broken        644 (4) phases    89 beta 5.3  N c = 900
+  N=   10000 loss        39 (2) main        908 broken       4378 (36) phases   125 beta 6.0  N c = 9000  growth exponents loss 0.41 main 0.50 broken 0.83
+  N=  100000 loss        65 (3) main       2806 broken      26257 (196) phases   155 beta 6.5  N c = 90000  growth exponents loss 0.22 main 0.49 broken 0.78
+  N= 1000000 loss        94 (4) main       9012 broken     148733 (1618) phases   183 beta 7.0  N c = 900000  growth exponents loss 0.16 main 0.51 broken 0.75
+  N=10000000 loss       109 (4) main      29614 broken     817155 (9209) phases   209 beta 7.5  N c = 9000000  growth exponents loss 0.06 main 0.52 broken 0.74
+3 wants .9 .85 0 ell 0.7
+  N=    1000 loss        17 (1) main        336 broken        383 (4) phases    19 beta 5.3  N c = 900
+  N=   10000 loss        52 (3) main       1092 broken       2134 (23) phases    26 beta 6.0  N c = 9000  growth exponents loss 0.50 main 0.51 broken 0.75
+  N=  100000 loss        91 (4) main       3318 broken      10710 (106) phases    30 beta 6.5  N c = 90000  growth exponents loss 0.24 main 0.48 broken 0.70
+  N= 1000000 loss       119 (8) main      10571 broken      53379 (664) phases    33 beta 7.0  N c = 900000  growth exponents loss 0.12 main 0.50 broken 0.70
+  N=10000000 loss       134 (8) main      34815 broken     275192 (2627) phases    37 beta 7.5  N c = 9000000  growth exponents loss 0.05 main 0.52 broken 0.71
+16 wants, .9, 14 x .8, 0 ell 0.1
+  N=    1000 loss        94 (0) main       1445 broken        885 (0) phases   382 beta 9.8  N c = 900
+  N=   10000 loss       681 (5) main       5127 broken       8106 (14) phases   694 beta 11.5  N c = 9000  growth exponents loss 0.86 main 0.55 broken 0.96
+  N=  100000 loss      1730 (14) main      12426 broken      45149 (149) phases   860 beta 13.0  N c = 90000  growth exponents loss 0.40 main 0.38 broken 0.75
+  N= 1000000 loss      2506 (15) main      27835 broken     233416 (1074) phases   939 beta 14.3  N c = 900000  growth exponents loss 0.16 main 0.35 broken 0.71
+  N=10000000 loss      3140 (16) main      73170 broken    1260574 (6224) phases   995 beta 15.6  N c = 9000000  growth exponents loss 0.10 main 0.42 broken 0.73
+16 wants, .9, 14 x .8, 0 ell 0.7
+  N=    1000 loss        94 (0) main       1668 broken        835 (2) phases    93 beta 9.8  N c = 900
+  N=   10000 loss       762 (6) main       6167 broken       7151 (15) phases   141 beta 11.5  N c = 9000  growth exponents loss 0.91 main 0.57 broken 0.93
+  N=  100000 loss      2532 (35) main      16173 broken      32096 (290) phases   171 beta 13.0  N c = 90000  growth exponents loss 0.52 main 0.42 broken 0.65
+  N= 1000000 loss      3086 (25) main      33842 broken     103524 (473) phases   178 beta 14.3  N c = 900000  growth exponents loss 0.09 main 0.32 broken 0.51
+  N=10000000 loss      4428 (56) main      88481 broken     472528 (2772) phases   189 beta 15.6  N c = 9000000  growth exponents loss 0.16 main 0.42 broken 0.66

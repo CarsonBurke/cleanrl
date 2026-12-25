@@ -1,0 +1,16 @@
+N=1000 pay noise 0.1 growth noise/episode 0.001: jumps/(N c) 0.09 | luck instead: sd of its sum 0.006 N, lost once per phase 0.010 N, phases 51
+N=1000 pay noise 0.1 growth noise/episode 0.003: jumps/(N c) 0.27 | luck instead: sd of its sum 0.020 N, lost once per phase 0.030 N, phases 51
+N=1000 pay noise 0.1 growth noise/episode 0.01: jumps/(N c) 0.92 | luck instead: sd of its sum 0.067 N, lost once per phase 0.101 N, phases 50
+N=1000 pay noise 0.1 growth noise/episode 0.03: jumps/(N c) 2.86 | luck instead: sd of its sum 0.203 N, lost once per phase 0.301 N, phases 51
+N=1000 pay noise 0.3 growth noise/episode 0.001: jumps/(N c) 0.25 | luck instead: sd of its sum 0.010 N, lost once per phase 0.025 N, phases 51
+N=1000 pay noise 0.3 growth noise/episode 0.003: jumps/(N c) 0.74 | luck instead: sd of its sum 0.030 N, lost once per phase 0.075 N, phases 51
+N=1000 pay noise 0.3 growth noise/episode 0.01: jumps/(N c) 2.55 | luck instead: sd of its sum 0.108 N, lost once per phase 0.250 N, phases 50
+N=1000 pay noise 0.3 growth noise/episode 0.03: jumps/(N c) 7.92 | luck instead: sd of its sum 0.349 N, lost once per phase 0.754 N, phases 51
+N=10000 pay noise 0.1 growth noise/episode 0.001: jumps/(N c) 0.27 | luck instead: sd of its sum 0.007 N, lost once per phase 0.014 N, phases 74
+N=10000 pay noise 0.1 growth noise/episode 0.003: jumps/(N c) 0.84 | luck instead: sd of its sum 0.023 N, lost once per phase 0.041 N, phases 74
+N=10000 pay noise 0.1 growth noise/episode 0.01: jumps/(N c) 3.00 | luck instead: sd of its sum 0.081 N, lost once per phase 0.140 N, phases 75
+N=10000 pay noise 0.1 growth noise/episode 0.03: jumps/(N c) 8.02 | luck instead: sd of its sum 0.236 N, lost once per phase 0.403 N, phases 77
+N=10000 pay noise 0.3 growth noise/episode 0.001: jumps/(N c) 0.79 | luck instead: sd of its sum 0.013 N, lost once per phase 0.036 N, phases 74
+N=10000 pay noise 0.3 growth noise/episode 0.003: jumps/(N c) 2.45 | luck instead: sd of its sum 0.042 N, lost once per phase 0.107 N, phases 74
+N=10000 pay noise 0.3 growth noise/episode 0.01: jumps/(N c) 8.79 | luck instead: sd of its sum 0.163 N, lost once per phase 0.366 N, phases 75
+N=10000 pay noise 0.3 growth noise/episode 0.03: jumps/(N c) 23.40 | luck instead: sd of its sum 0.470 N, lost once per phase 1.061 N, phases 76

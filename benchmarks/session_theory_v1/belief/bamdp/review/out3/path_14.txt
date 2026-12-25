@@ -1,0 +1,10 @@
+T 1 N 1 worst ratio to N episodes 1.000, to N*T episodes 1.000, factor 4, instances 28
+T 1 N 2 worst ratio to N episodes 1.286, to N*T episodes 1.286, factor 8, instances 25
+T 1 N 4 worst ratio to N episodes 1.375, to N*T episodes 1.375, factor 12, instances 25
+T 1 N 8 worst ratio to N episodes 1.969, to N*T episodes 1.969, factor 16, instances 24
+T 1 N 16 worst ratio to N episodes 2.316, to N*T episodes 2.316, factor 20, instances 29
+T 2 N 1 worst ratio to N episodes 2.000, to N*T episodes 1.932, factor 8, instances 20
+T 2 N 2 worst ratio to N episodes 2.181, to N*T episodes 2.033, factor 16, instances 18
+T 2 N 4 worst ratio to N episodes 2.573, to N*T episodes 2.323, factor 24, instances 31
+T 2 N 8 worst ratio to N episodes 3.999, to N*T episodes 3.761, factor 32, instances 29
+T 2 N 16 worst ratio to N episodes 3.499, to N*T episodes 3.092, factor 40, instances 21

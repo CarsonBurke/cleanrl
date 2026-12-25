@@ -1,0 +1,36 @@
+K m M F | rule worst of draws | lower old | lower new | theorem | rule/new  theorem/new
+10 10 200 1 | 379 | 290 | 299 | 625 | 1.27 2.09
+10 10 200 3 | 1139 | 670 | 679 | 1429 | 1.68 2.10
+10 0 1 1 | 10 | 1 | 10 | 27 | 1.00 2.70
+10 0 5 1 | 14 | 5 | 14 | 35 | 1.00 2.50
+40 0 3 1 | 42 | 3 | 42 | 91 | 1.00 2.17
+10 200 200 10 | 4019 | 2000 | 2009 | 8043 | 2.00 4.00
+10 100 100 5 | 2019 | 1000 | 1009 | 3033 | 2.00 3.01
+10 20 200 1 | 389 | 380 | 389 | 825 | 1.00 2.12
+10 22 200 1 | 407 | 398 | 407 | 865 | 1.00 2.13
+20 10 200 1 | 409 | 390 | 409 | 845 | 1.00 2.07
+10 199 200 1 | 2000 | 1991 | 2000 | 4405 | 1.00 2.20
+5 40 200 2 | 729 | 520 | 524 | 1217 | 1.39 2.32
+100 2 200 1 | 497 | 398 | 497 | 1005 | 1.00 2.02
+noise: K 10, m 10, M 200, F 1; each reading is wrong with chance e; mean loss of 200 lives. single = first positive reading, window = more than half of the last n
+  e 0 n 1 mean 379 max 379
+  e 0 n 5 mean 375 max 375
+  e 0 n 15 mean 364 max 365
+  e 0 n 45 mean 600 max 605
+  e 0.001 n 1 mean 437 max 1141
+  e 0.001 n 5 mean 375 max 377
+  e 0.001 n 15 mean 364 max 366
+  e 0.001 n 45 mean 600 max 605
+  e 0.01 n 1 mean 2149 max 3419
+  e 0.01 n 5 mean 374 max 377
+  e 0.01 n 15 mean 365 max 371
+  e 0.01 n 45 mean 600 max 605
+  e 0.05 n 1 mean 2110 max 2355
+  e 0.05 n 5 mean 427 max 1504
+  e 0.05 n 15 mean 366 max 380
+  e 0.05 n 45 mean 600 max 605
+  e 0.25 n 1 mean 2006 max 2067
+  e 0.25 n 5 mean 2149 max 2367
+  e 0.25 n 15 mean 578 max 3409
+  e 0.25 n 45 mean 601 max 642
+equal practice loses at most 2009
