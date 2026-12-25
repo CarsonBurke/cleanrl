@@ -1,0 +1,146 @@
+{
+ "own_mean": {
+  "reward_per_step": 0.5163573622703552,
+  "gain_over_own_mean": 0.0,
+  "se": 0.0,
+  "loss_in_tau": 1.4343245029449463,
+  "skills_tried": 1.4595000743865967,
+  "last_quarter": 0.5227750539779663
+ },
+ "thompson": {
+  "reward_per_step": 0.38961347937583923,
+  "gain_over_own_mean": -0.12674389779567719,
+  "se": 0.023774021276579627,
+  "loss_in_tau": 1.7457287311553955,
+  "skills_tried": 18.839000701904297,
+  "last_quarter": 0.9161937236785889
+ },
+ "oracle_C1.0": {
+  "reward_per_step": 1.4959619045257568,
+  "gain_over_own_mean": 0.9796044230461121,
+  "se": 0.029934904337674238,
+  "loss_in_tau": 0.5773946642875671,
+  "skills_tried": 7.364500522613525,
+  "last_quarter": 1.6160321235656738
+ },
+ "own_life_C1.0": {
+  "reward_per_step": 1.3153502941131592,
+  "gain_over_own_mean": 0.7989928126335144,
+  "se": 0.027773232743982613,
+  "loss_in_tau": 0.7880542278289795,
+  "skills_tried": 9.943000793457031,
+  "last_quarter": 1.4563969373703003
+ },
+ "fixed_x1_C1.0": {
+  "reward_per_step": 1.2389872074127197,
+  "gain_over_own_mean": 0.7226299047470093,
+  "se": 0.025494242730088587,
+  "loss_in_tau": 0.8332388997077942,
+  "skills_tried": 13.809000968933105,
+  "last_quarter": 1.3710994720458984
+ },
+ "fixed_x4_C1.0": {
+  "reward_per_step": 1.4060745239257812,
+  "gain_over_own_mean": 0.889717161655426,
+  "se": 0.03394361334054894,
+  "loss_in_tau": 0.9831377267837524,
+  "skills_tried": 27.7710018157959,
+  "last_quarter": 1.9502657651901245
+ },
+ "oracle_C1.5": {
+  "reward_per_step": 1.6192198991775513,
+  "gain_over_own_mean": 1.1028625965118408,
+  "se": 0.032318631136231374,
+  "loss_in_tau": 0.512099027633667,
+  "skills_tried": 11.684000968933105,
+  "last_quarter": 1.8309522867202759
+ },
+ "own_life_C1.5": {
+  "reward_per_step": 1.4269834756851196,
+  "gain_over_own_mean": 0.9106261134147644,
+  "se": 0.03117544560504619,
+  "loss_in_tau": 0.7539728879928589,
+  "skills_tried": 15.41300106048584,
+  "last_quarter": 1.6952732801437378
+ },
+ "fixed_x1_C1.5": {
+  "reward_per_step": 1.2976016998291016,
+  "gain_over_own_mean": 0.7812442779541016,
+  "se": 0.027215482443083996,
+  "loss_in_tau": 0.8331415057182312,
+  "skills_tried": 16.435501098632812,
+  "last_quarter": 1.4852855205535889
+ },
+ "fixed_x4_C1.5": {
+  "reward_per_step": 1.3007290363311768,
+  "gain_over_own_mean": 0.7843716144561768,
+  "se": 0.034820462707212105,
+  "loss_in_tau": 1.1296958923339844,
+  "skills_tried": 30.536001205444336,
+  "last_quarter": 2.0232224464416504
+ },
+ "oracle_C2.0": {
+  "reward_per_step": 1.6425381898880005,
+  "gain_over_own_mean": 1.1261807680130005,
+  "se": 0.033486068303038685,
+  "loss_in_tau": 0.5119898319244385,
+  "skills_tried": 17.118000030517578,
+  "last_quarter": 1.9944249391555786
+ },
+ "own_life_C2.0": {
+  "reward_per_step": 1.4552059173583984,
+  "gain_over_own_mean": 0.9388484954833984,
+  "se": 0.032653542545644024,
+  "loss_in_tau": 0.7766968607902527,
+  "skills_tried": 21.240501403808594,
+  "last_quarter": 1.910524845123291
+ },
+ "fixed_x1_C2.0": {
+  "reward_per_step": 1.346003532409668,
+  "gain_over_own_mean": 0.8296460509300232,
+  "se": 0.028865228078367673,
+  "loss_in_tau": 0.8563234806060791,
+  "skills_tried": 18.766000747680664,
+  "last_quarter": 1.5965627431869507
+ },
+ "fixed_x4_C2.0": {
+  "reward_per_step": 1.1992837190628052,
+  "gain_over_own_mean": 0.6829264163970947,
+  "se": 0.033297114528284814,
+  "loss_in_tau": 1.2326775789260864,
+  "skills_tried": 31.656002044677734,
+  "last_quarter": 2.033536911010742
+ },
+ "oracle_C3.0": {
+  "reward_per_step": 1.444094181060791,
+  "gain_over_own_mean": 0.927736759185791,
+  "se": 0.0329169625429457,
+  "loss_in_tau": 0.7281523942947388,
+  "skills_tried": 26.38650131225586,
+  "last_quarter": 2.085977077484131
+ },
+ "own_life_C3.0": {
+  "reward_per_step": 1.294205904006958,
+  "gain_over_own_mean": 0.7778485417366028,
+  "se": 0.03107587742023704,
+  "loss_in_tau": 0.9618977308273315,
+  "skills_tried": 29.929500579833984,
+  "last_quarter": 2.04927659034729
+ },
+ "fixed_x1_C3.0": {
+  "reward_per_step": 1.3690705299377441,
+  "gain_over_own_mean": 0.8527131080627441,
+  "se": 0.03193364375113203,
+  "loss_in_tau": 0.980405867099762,
+  "skills_tried": 22.838001251220703,
+  "last_quarter": 1.7602564096450806
+ },
+ "fixed_x4_C3.0": {
+  "reward_per_step": 1.071897268295288,
+  "gain_over_own_mean": 0.5555399060249329,
+  "se": 0.03206399429340045,
+  "loss_in_tau": 1.3841700553894043,
+  "skills_tried": 31.986501693725586,
+  "last_quarter": 2.0029642581939697
+ }
+}

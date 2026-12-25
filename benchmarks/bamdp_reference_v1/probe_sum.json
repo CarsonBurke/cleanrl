@@ -1,0 +1,178 @@
+{
+ "50_told_greedy": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "50_told_opt_0.5": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "50_told_opt_1.0": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "50_told_opt_2.0": {
+  "reward": -0.5855885744094849,
+  "minus_plan": -0.5855885744094849,
+  "se": 0.02456556875364684,
+  "short_of_best": 0.789364755153656,
+  "probes": 0.0,
+  "minus_plan_rich": -0.5855885744094849
+ },
+ "50_told_opt_3.0": {
+  "reward": -1.1653307676315308,
+  "minus_plan": -1.1653307676315308,
+  "se": 0.030917612706916196,
+  "short_of_best": 1.3691070079803467,
+  "probes": 0.0,
+  "minus_plan_rich": -1.1653307676315308
+ },
+ "50_told_thompson": {
+  "reward": -0.29441961646080017,
+  "minus_plan": -0.29441961646080017,
+  "se": 0.010592670217383825,
+  "short_of_best": 0.4981958866119385,
+  "probes": 0.0,
+  "minus_plan_rich": -0.29441961646080017
+ },
+ "50_told_ids": {
+  "reward": 0.1257336586713791,
+  "minus_plan": 0.1257336586713791,
+  "se": 0.01314764387131376,
+  "short_of_best": 0.07804258167743683,
+  "probes": 7.7260003089904785,
+  "minus_plan_rich": 0.1257336586713791
+ },
+ "50_told_plan": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "50_told_aim": {
+  "reward": 0.12697377800941467,
+  "minus_plan": 0.12697377800941467,
+  "se": 0.013200306812528172,
+  "short_of_best": 0.07680246233940125,
+  "probes": 4.919000148773193,
+  "minus_plan_rich": 0.12697377800941467
+ },
+ "50_told_opt2_diag": {
+  "reward": -0.7979286909103394,
+  "minus_plan": -0.7979286909103394,
+  "se": 0.0277716920267492,
+  "short_of_best": 1.0017050504684448,
+  "probes": 0.0,
+  "minus_plan_rich": -0.7979286909103394
+ },
+ "50_told_plan_diag": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "500_told_greedy": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "500_told_opt_0.5": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "500_told_opt_1.0": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "500_told_opt_2.0": {
+  "reward": 0.04466038569808006,
+  "minus_plan": 0.04466038569808006,
+  "se": 0.016558186734720617,
+  "short_of_best": 0.15911585092544556,
+  "probes": 0.0,
+  "minus_plan_rich": 0.04466038569808006
+ },
+ "500_told_opt_3.0": {
+  "reward": -0.11410919576883316,
+  "minus_plan": -0.11410919576883316,
+  "se": 0.018328260253453275,
+  "short_of_best": 0.3178854286670685,
+  "probes": 0.0,
+  "minus_plan_rich": -0.11410919576883316
+ },
+ "500_told_thompson": {
+  "reward": 0.007448211777955294,
+  "minus_plan": 0.007448211777955294,
+  "se": 0.014216645733630613,
+  "short_of_best": 0.1963280290365219,
+  "probes": 0.0,
+  "minus_plan_rich": 0.007448211777955294
+ },
+ "500_told_ids": {
+  "reward": 0.19494912028312683,
+  "minus_plan": 0.19494912028312683,
+  "se": 0.015237185641514817,
+  "short_of_best": 0.00882711447775364,
+  "probes": 9.405000686645508,
+  "minus_plan_rich": 0.19494912028312683
+ },
+ "500_told_plan": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ },
+ "500_told_aim": {
+  "reward": 0.19477221369743347,
+  "minus_plan": 0.19477221369743347,
+  "se": 0.015212398220141962,
+  "short_of_best": 0.009004024788737297,
+  "probes": 6.563000202178955,
+  "minus_plan_rich": 0.19477221369743347
+ },
+ "500_told_opt2_diag": {
+  "reward": -0.020079080015420914,
+  "minus_plan": -0.020079080015420914,
+  "se": 0.017312653039756667,
+  "short_of_best": 0.22385533154010773,
+  "probes": 0.0,
+  "minus_plan_rich": -0.020079080015420914
+ },
+ "500_told_plan_diag": {
+  "reward": 0.0,
+  "minus_plan": 0.0,
+  "se": 0.0,
+  "short_of_best": 0.20377624034881592,
+  "probes": 0.0,
+  "minus_plan_rich": 0.0
+ }
+}
