@@ -1,0 +1,98 @@
+{
+ "read": "mean",
+ "train_seconds": 49.085397243499756,
+ "one_unknown": [
+  {
+   "prior_mean": -3.0,
+   "exact": 0.0,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -1.5528967380523682,
+   "thompson_se": 0.011317732413828318,
+   "thompson_tried": 0.09848999977111816
+  },
+  {
+   "prior_mean": -2.0,
+   "exact": 0.0,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -3.5648868083953857,
+   "thompson_se": 0.015964777626350957,
+   "thompson_tried": 0.35488998889923096
+  },
+  {
+   "prior_mean": -1.5,
+   "exact": 1.3890165127388185,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -3.554536819458008,
+   "thompson_se": 0.020853329465530906,
+   "thompson_tried": 0.5511800050735474
+  },
+  {
+   "prior_mean": -1.0,
+   "exact": 5.368406166654987,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -1.3170514106750488,
+   "thompson_se": 0.031000719207734572,
+   "thompson_tried": 0.7451199889183044
+  },
+  {
+   "prior_mean": -0.5,
+   "exact": 11.311867314488255,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": 3.9214274883270264,
+   "thompson_se": 0.04518480302884532,
+   "thompson_tried": 0.8870849609375
+  },
+  {
+   "prior_mean": 0.0,
+   "exact": 19.62200625319046,
+   "learned": 0.0,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": 12.745994567871094,
+   "thompson_se": 0.061489446883282756,
+   "thompson_tried": 0.9636249542236328
+  }
+ ],
+ "all_unknown": {
+  "learned": [
+   44.631248474121094,
+   0.0835116763973125
+  ],
+  "certain": [
+   45.756309509277344,
+   0.08107272421554011
+  ],
+  "thompson": [
+   40.65531539916992,
+   0.08377357913466736
+  ]
+ }
+}

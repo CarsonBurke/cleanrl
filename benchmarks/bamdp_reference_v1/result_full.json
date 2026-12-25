@@ -1,0 +1,104 @@
+{
+ "read": "full",
+ "train_seconds": 70.8549075126648,
+ "one_unknown": [
+  {
+   "prior_mean": -3.0,
+   "exact": 0.0,
+   "learned": -2.700000047683716,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -1.5528967380523682,
+   "thompson_se": 0.011317732413828318,
+   "thompson_tried": 0.09848999977111816,
+   "knows_the_answer": 0.4511486311003762
+  },
+  {
+   "prior_mean": -2.0,
+   "exact": 0.0,
+   "learned": -2.0999999046325684,
+   "learned_se": 0.0,
+   "learned_tried": 0.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -3.5648868083953857,
+   "thompson_se": 0.015964777626350957,
+   "thompson_tried": 0.35488998889923096,
+   "knows_the_answer": 2.2720270106438294
+  },
+  {
+   "prior_mean": -1.5,
+   "exact": 1.3890165127388185,
+   "learned": 0.6481003761291504,
+   "learned_se": 0.029851329224244043,
+   "learned_tried": 1.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -3.554536819458008,
+   "thompson_se": 0.020853329465530906,
+   "thompson_tried": 0.5511800050735474,
+   "knows_the_answer": 4.482975078167155
+  },
+  {
+   "prior_mean": -1.0,
+   "exact": 5.368406166654987,
+   "learned": 4.556641578674316,
+   "learned_se": 0.04164159694795948,
+   "learned_tried": 1.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": -1.3170514106750488,
+   "thompson_se": 0.031000719207734572,
+   "thompson_tried": 0.7451199889183044,
+   "knows_the_answer": 8.162219811652676
+  },
+  {
+   "prior_mean": -0.5,
+   "exact": 11.311867314488255,
+   "learned": 10.45935344696045,
+   "learned_se": 0.05478827587180179,
+   "learned_tried": 1.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": 3.9214274883270264,
+   "thompson_se": 0.04518480302884532,
+   "thompson_tried": 0.8870849609375,
+   "knows_the_answer": 13.780355999893214
+  },
+  {
+   "prior_mean": 0.0,
+   "exact": 19.62200625319046,
+   "learned": 18.48061752319336,
+   "learned_se": 0.06719412677028458,
+   "learned_tried": 1.0,
+   "certain": 0.0,
+   "certain_se": 0.0,
+   "certain_tried": 0.0,
+   "thompson": 12.745994567871094,
+   "thompson_se": 0.061489446883282756,
+   "thompson_tried": 0.9636249542236328,
+   "knows_the_answer": 21.694207700341103
+  }
+ ],
+ "all_unknown": {
+  "learned": [
+   47.455928802490234,
+   0.08246867160598878
+  ],
+  "certain": [
+   45.756309509277344,
+   0.08107272421554011
+  ],
+  "thompson": [
+   40.65531539916992,
+   0.08377357913466736
+  ]
+ }
+}
