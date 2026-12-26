@@ -24,7 +24,7 @@ import Mathlib.Analysis.Convex.Integral
 
 * All limits of `one_state` stay: one state of the memory, one episode, a mean by the law `ν` of the worlds, and `u` is only said to be there. Nothing here says that the squared error summed over a life is small, nor how `G` is learned or `u` found.
 * Chance is Gaussian, of one known width `v > 0` in every coordinate. With no chance in some coordinate (a place that is the sum of its speeds, say) this isn't shown: an error there would be endless in widths.
-* The keys `φ` are known and bounded, and the worlds a table apart but for `ζ`. That is where "of any shape" ends for `body_state`; `body_tells` and `path_nats` don't ask for it.
+* The keys `φ` are known and bounded, and the worlds a table apart but for `ζ`. So in `body_state` the mean next place is bounded over all places: `next = place + speed` isn't covered unless the known part is taken off first. That is where "of any shape" ends for `body_state`; `body_tells` and `path_nats` don't ask for it.
 * `G` is one table for the whole episode: a forecast that learns within the episode isn't covered. An error within `b` widths is asked for at all places, not only at those that are met; bounded tables and keys give one (`far`).
 * `|T φ - G φ|` can be many widths where the chance is small; `b` and so `owes` are large then.
 * The start is known. A start by chance is met by taking the state after it is seen.

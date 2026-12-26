@@ -8,8 +8,8 @@ A memory is worth having only if something is given for the news, the news is ke
 
 An agent has an old and a new way to act and write at each of its decisions, and `gain S` is what it earns more than the old one if it goes the new way at just the decisions in `S`. Nothing else is asked of the agent, its memory or the world.
 
-* `apart_gain`: a coin for EACH decision, new with chance `t i`. If the news costs `c` at the decision `a`, and pays `g` only if all the rest is new too, then the mean gain is at most `t a * ((g + c) * ∏ others t - c)`.
-* `apart_trap`: so with one chance `t` for all of `n + 1` decisions the gain is below zero as long as `t ^ n < c / (g + c)`. The old way is a trap for every small variation of this kind, and the trap grows to all `t < 1` as `n` does (`trap_grows`).
+* `apart_gain`: a coin for EACH decision, new with chance `t i`. If the news costs `c` at the decision `a`, and pays `g` only if all the rest is new too, and no change without the news gains anything (`rest`; if one alone pays more than `c` there is no trap), then the mean gain is at most `t a * ((g + c) * ∏ others t - c)`.
+* `apart_trap`: so with one chance `t` for all of `n + 1` decisions the gain is below zero as long as `t ^ n < c / (g + c)`. So no small variation of this kind pays, and that grows to all `t < 1` as `n` does (`trap_grows`). It is of the gain and not of its slope: near the old way the slope points back too (by hand), but further out in this range it can lead on (`leaves` in the reading).
 * `held_gain`: ONE coin, held from the cost to the use. The mean gain is `t * g`, for every `t`, whatever is lost in between. No trap.
 * `key_exact`: the bound of `apart_gain` is met, by a key that is bought, kept and used.
 

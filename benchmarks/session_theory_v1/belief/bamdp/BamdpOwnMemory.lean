@@ -7,7 +7,7 @@ import BamdpOwnForecast
 
 * `any_state`: at any law of world and state there is a measurable rule BY THE STATE that loses no more than `lam` times the squared error of its own forecast along the path it lives, and `owes`.
 * `whoever`: so does whoever takes the least of `loss - lam * own error`, up to its slack.
-* `any_memory`: over a life, for ANY writes, `N` episodes lose no more than `lam` times what the forecasts are wrong by along that same life, and `N * owes`.
+* `any_memory`: over a life, for ANY writes, there are ways by the state with which `N` episodes lose no more than `lam` times what the forecasts are wrong by along that same life, and `N * owes`.
 * `by_equation`: if one way of writing keeps that error within `E` whatever the acts, then whoever goes by the one equation on those states is within a log of it.
 * `root`: at the best price and with no misfit that is `M √(N E (1 + 2 K H (2 + H b²)) / 2)`: `K` keys, `H` acts, `b` the most a forecast is off by in widths of the chance.
 

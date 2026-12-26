@@ -12,7 +12,7 @@ The body is real: `H` acts an episode, each next place is `f w (place, act)` and
 **In short.** Whoever goes by the one equation on these states, with four cheap writes to choose from, loses in `N` episodes no more than a log times `√(N · d k log N)`, up to factors of `H`, `k`, `D² d k / v`, all written out. No hypothesis on the life is left.
 
 * **`strays`**: whatever ways are gone, by whatever rules of the state, the errors sum in the mean to at most `E = 2 c (lam S / v + ζ² N H + (2 c - 1) d k log (1 + N H / (lam k)))`, `c = κ (1 + H / lam)`, in widths of the chance.
-* **`whole`**: so whoever goes by the one equation loses no more than `3 (1 + 2 (1 + log N)) (l E + N owes) + ∑ 2 z`, for every price `l > 0`. The price, the bound `b` and `D` aren't in the agent. The writes on offer may be any set with the cheap one, `keep`, and each of these as from a blank memory; all writes there are is one such set, `menu` is one of four.
+* **`whole`**: so whoever goes by the one equation loses no more than `3 (1 + 2 (1 + log N)) (l E + N owes) + ∑ 2 z`, for every price `l > 0`. The price, the bound `b` and `D` aren't in the agent. The writes on offer may be any set with the cheap one, `keep`, and each of these as from a blank memory; all writes there are is one such set, `menu` is one of four. With all of them one real number can hold the whole record, and the count of numbers then says nothing; it means something for a small set such as `menu`.
 * **`rate`**: no misfit, `lam = H`, `κ = 2`, the price at its best: `3 (1 + 2 (1 + log N)) · 2 M √(N (H S / v + 7 d k log (1 + N / k)) (1 + 4 k H (1 + 2 H D² d k / v))) + ∑ 2 z`. For long lives that is about `3 (1 + 2 (1 + log N)) · 15 M H D d k √k √(N log (1 + N / k) / v)`, as read off by hand.
 * **`agent`**: the same with the four writes of `menu`, with the solution of the equation and the agent shown to exist.
 * `rest`: the step behind it, from any state a life can be in.
@@ -27,12 +27,14 @@ The body is real: `H` acts an episode, each next place is `f w (place, act)` and
 **Limits.**
 * The critic in the one equation reads the true law of world and state. This is what going by that equation is worth, and not an agent one can run. Neither the critic nor the prior `π` enters the bound.
 * It is a root of `N` beside an agent that knows the world. It is not near-Bayes: nothing says that the Bayes optimum loses as much.
-* It says something only once `N M` is more than the bound, and the constants are large. `d k` comes in twice, once as what is to be learnt and once in `b`, which is the crude bound of all tables in the box. `D²/v` is the price of that. None of this is claimed to be needed.
+* It says something only once `N M` is more than the bound, and the constants are so large that no life one would run gets there: `rate` first beats `N M` at about `N = 10⁸` for `H = d = k = 1`, and `10¹⁸` for `H = 100`, `d = 6`, `k = 20` (`D² = v`). `d k` comes in twice, once as what is to be learnt and once in `b`, which is the crude bound of all tables in the box. `D²/v` is the price of that. None of this is claimed to be needed.
 * `lam = H` and `κ = 2` are choices. `H`, `φ`, `lam` and `κ` are known to the memory; `S`, `v`, `M`, `N` aren't.
 * The features are given and the same in all worlds. The start `x₀` is fixed. An episode has `H` acts, always.
 * The best way of a world must be there and measurable (`best`, `top`); so it is with finitely many ways.
 * Numbers are kept exactly. How often the fit is solved is counted in `BamdpCheapForecast.few_solved` for that rule and one unbroken life; it isn't counted here, where the agent may also wipe its memory.
-* The mean is over the chance, for each world. No bound for nearly all lives.
+* The mean is over the chance AND the prior `π` in `whole`, `rate` and `agent`; only `strays` holds in each world. A world of prior weight `p` has only the bound over `p`, and one the prior rules out may lose the same for ever (`each_world_fails` in the reading). No bound for nearly all lives.
+* The fit must hold at EVERY place with `|φ| ≤ 1`, so the mean next place is within `√S + ζ √v` of nought everywhere. `next = place + speed` is not such a body, whatever the features (`no_steps` in the reading). To take off a known part of the moves first should mend that; not done.
+* `whole`, `rate` and `agent` ask for countably many ways and a standard Borel space of worlds.
 
 **Not new in kind.** Ridge forecasts and `d k log`: Vovk 2001, Azoury and Warmuth 2001. Solving when the determinant has grown: Abbasi-Yadkori, Pál and Szepesvári 2011. Root-`N` loss for linear moves known up to a table, in episodes: Kakade, Krishnamurthy, Lowrey, Ohnishi and Sun 2020, with a computable rule for the ways but an oracle for planning. Trading loss against what is learnt: Russo and Van Roy 2014, Foster, Kakade, Qian and Rakhlin 2021. What is ours is that it goes through for a life by the one equation on a state of this size.
 -/

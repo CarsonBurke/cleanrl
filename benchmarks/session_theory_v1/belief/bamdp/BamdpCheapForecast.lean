@@ -9,13 +9,13 @@ What comes next is `W φ + misfit + noise`: `φ` known features (`k` of them, `|
 
 * **`account`**: on every path, for any features, noise, misfit and any times of solving. The errors of the steps whose fit is not too old (`Fresh`) are paid by the prior, the misfit, and noise terms. Each noise term is a noise times what was known before it, or its square times how new the feature was. All else here reads this off.
 * **`cheap_forecast`**: `E ∑ |error|² ≤ 2 c (lam S + ζ² T + (2 c - 1) L v d K)` with `c = κ (1 + H / lam)`. No cap and no step left out. `lam = H` and `κ = 2` make `c = 4`, and the prior's part `8 H S`. `L = 1` is noise that is fair given all the past; for `L > 1` see below.
-* **`cheap_forecast_capped`**: any `lam > 0`, errors capped at `B²` a step: `c` becomes `κ`, and `H B² K / log κ` is added, one episode at the cap for each solving.
+* **`cheap_forecast_capped`**: `L = 1`, any `lam > 0`, errors capped at `B²` a step: `c` becomes `κ`, and `H B² K / log κ` is added, one episode at the cap for each solving.
 * `few_solved`: on every path the solvings number at most `K / log κ`. `few_stale`: the steps with too old a fit, at most `H` times that.
 * `tame_given`: sub-Gaussian noise of width `v` is such noise. No more than mean zero and variance `v` is used.
 
 **Noise that goes together within a chunk of `L` steps.**
 * If the features and the misfit of a chunk are settled when it begins, and mean zero and variance hold given that beginning, `v` counts `L` times and nothing else changes (`cheap_forecast` with `L ∣ H`).
-* `chunk_fooled`: if a feature inside a chunk may answer to what the chunk has shown, no allowance helps. Nothing is there to learn, the noise is `±1`, and the fit learns the noise as a law: the error grows by a quarter a chunk, for ever, for every `lam`, and so for every one weight put on all rows, `1 / L` too. That its signs, taken as independent fair coins, have mean zero given the chunk's beginning is by hand.
+* `chunk_fooled`: if a feature inside a chunk may answer to what the chunk has shown, no allowance helps. Nothing is there to learn, the noise is `±1`, and the fit learns the noise as a law: the error of a fit solved anew at each chunk grows by a quarter a chunk, for ever, for every `lam` (for the rule with `κ`: by hand), and so for every one weight put on all rows, `1 / L` too. That its signs, taken as independent fair coins, have mean zero given the chunk's beginning is by hand.
 
 **Why no second log.** The usual way bounds how far the fit is off by a width that holds at all times, about `v d K`, and pays it again for each doubling of what is known, `K` times. Here nothing is bounded at a given time. The least squares left over by the fit only grow, and end no larger than those of the true `W`. An old fit is a player that does not move for a while, and it loses to that sum at least `1 / (2 c)` of its squared errors, less the noise it could have fitted since it was solved. That noise costs `v` times how new each feature is, and newness sums to `K`.
 
