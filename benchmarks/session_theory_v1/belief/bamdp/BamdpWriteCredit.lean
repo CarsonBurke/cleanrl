@@ -73,7 +73,7 @@ theorem sees (p0 : 0 < p) (p1 : p < 1) {v : Bool × Bool → ℝ} (hv : Exact p 
   have s : ∀ k m, v (k, m) = if m = k then 1 else 0 := fun k m => by
     have h := hv (k, m)
     cases k <;> cases m <;> simp [Fintype.sum_prod_type, mass, pay, bit, later] at h ⊢ <;>
-      first | linarith | (rcases h with h | h <;> linarith)
+      first | (rcases h with h | h <;> linarith) | nlinarith
   simp only [after, Fintype.sum_bool, s, bit]; norm_num
 
 /-- Exact critics of the memory are there to be had. -/
