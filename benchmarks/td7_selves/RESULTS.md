@@ -315,3 +315,24 @@ to speed. Coarse lives are read only up to where no episode pays above 26k.
 
 Limits. These layouts were not run. The estimate keeps the number of steps of each kind, takes the course of a stretch to depend only on its age and on whether it began at the reset or in the other kind, and takes learning as unchanged, though practice that begins from running gives other data than practice from rest. Even the
 best of the three would leave the fine life about 1.6M behind its control: most of the shortfall is the amount of practice, not its layout.
+
+### Can the roll pay more than running when physics is solved finely? Once, unconfirmed (`roll_fork.py`, `roll_read.py`)
+**A diagnostic.** Three arms from one restored v11_fine at 500k, 100k steps each, two updates per step, physics /8. back: the pay self goes on, pay only. graft: the pay self starts with the actor of +pitch, pay only. bare: half of life and of the batches on bare +pitch. Readings and predictions were
+fixed in the script's header. Jobs 47105 (start), 47106 to 47108, 47169 and 47170; 47171 was stopped at 50k steps.
+
+**The replay is rebuilt.** Only weights had been saved. The 26k random steps are repeated exactly; after them the saved policies lived the recorded schedule again, and for the 74k steps up to 100k the 100k policy stood in. Then 10k steps of v11's own learning. The start passed its checks: pay self 11,662, +pitch 10,416 with 125 turns.
+
+| arm, /8, mean of 80k, 90k, 100k | pay per episode | turns | life pay over 100k, practice included |
+|---|---|---|---|
+| back, pay self (two runs) | 12,336 and 12,329 | 0 and 7 | 1.181M and 1.176M |
+| graft, pay self (two runs) | 12,325 and 12,166 | 23 and 0 | 1.175M and 1.175M |
+| bare, ray at 30 degrees from pay to +pitch (one run) | **13,775** | 134 | 1.141M |
+| bare, +pitch | 12,931 | 144 | same life |
+| bare, pay self | 11,713 | 5 | same life |
+
+- **bare: a rolling self was 11.7% above the pay self that only went on running**, past the 5% fixed beforehand. It is one run and the best of seven selves, and the lead (1,439) is just under twice the noise between runs in `practice_price` (729). A second run meant to test that one self was stopped at 50k, when
+  it was still behind (11,443 against 11,982), as the first had been at 50k (11,758 against 12,254). So this is a sign, not a finding. +pitch itself was 4.8% above, under the limit.
+- **graft: this learner does not hold the roll.** In both runs the pay self ran again within 10k steps. In run 1 some of its episodes rolled again at 100k. No verdict on the roll's worth.
+- **The pay self of bare did not take up the roll** and ended 5% below back's.
+- **Life pay: practice still cost more than it brought**, 0.04M or 3% over the 100k steps. In the last 40k the life with practice earned slightly more than back, 0.493M against 0.480M.
+- No simulator breaks, in life or in evaluation. Wrong in the predictions: life pay of graft and bare, both higher than expected.

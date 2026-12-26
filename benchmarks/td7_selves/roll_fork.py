@@ -18,7 +18,9 @@ A contrast under twice its noise gets a second run of both its arms, no other do
           Behind, but +pitch still rising (last three above 50k-70k by more than the noise): a slope. Then the answer is "not within 100k steps", the slope is given, and no win is extrapolated from it.
   life    the arm with the most life pay over the 100k is said to be so whatever the readings above: it is the main measure.
 PREDICTION. Start passes 0.75. back: 11.8-12.5k, does not turn (0.9), life pay 1.14-1.21M. graft: still turns at 100k 0.5; more than 5% above back 0.15; life pay 0.95-1.15M. bare: +pitch 10.5-13k, some self turning and more than 5% above back 0.25, +pitch behind but rising 0.45;
-its pay self takes up the roll 0.35; life pay 0.9-1.08M, the least of the three (0.7)."""
+its pay self takes up the roll 0.35; life pay 0.9-1.08M, the least of the three (0.7).
+ADDED AFTER RUN 1, BEFORE RUN 2. Run 1: graft - back is -11, +pitch in bare - back +595 with noise 308, so all three arms get a second run by the rule above. The best self of bare was the ray at 30 degrees, +1439. It was picked from seven, so run 2 tests that self and no other:
+it counts as ahead if the mean of both runs is more than 5% above back's and run 2 alone is above its own back by more than 5% too, still turning. Meanwhile the noise in pay_fork at /8 turned out to be 729, not 281 (two runs per arm, learned in standard physics). Both are reported, and the sd between the runs here. (Run 2 of bare was then stopped at 50k on request: no second runs. That test was not made.)"""
 import sys, os, glob, json, time, math, importlib.util, numpy as np, torch
 from torch.utils.tensorboard import SummaryWriter
 sys.path.insert(0, "."); NAME = "td7_practice_value_v11_fine"; s = importlib.util.spec_from_file_location(NAME, f"cleanrl/td7/selves/{NAME}.py"); T = importlib.util.module_from_spec(s); sys.modules[NAME] = T; s.loader.exec_module(T)

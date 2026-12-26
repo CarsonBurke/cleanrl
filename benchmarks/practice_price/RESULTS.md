@@ -143,7 +143,7 @@ Simulator breaks were watched in lived steps (none) and not in the noiseless run
 
 # What turns a movement that is there into pay?
 
-A labelled diagnostic, not a method. Scripts: `pay_fork.py` (learner), `pay_measure.py`, `pay_read.py`. Data in `/var/tmp/infogain/pay/`.
+A labelled diagnostic, not a method. Scripts: `pay_fork.py` (learner), `pay_measure.py`, `pay_read.py`; looked at afterwards: `pay_course.py`, `pay_critic.py`. Data in `/var/tmp/infogain/pay/`.
 
 ## Written before running
 
@@ -179,3 +179,71 @@ control. "Ahead" is by more than twice the noise, the sd between two runs of an 
 All three are reported for every arm. How soon: the first checkpoint from which the used self is ahead and stays so. These selves learn at the coarse step; the finer step tests what they learned, not what a learner could reach there. For that see the `_fine` runs.
 
 **Guess.** back: the pay self does not take over the roll (chance 0.8). graft: falls back to running or stays under it for 60k (0.7). rays: the only arm with a used self that rolls and is ahead at the standard step by 60k (0.5); at the finer step not ahead (0.7). Life pay: control best by far.
+
+## Results (starts 46983, 46984; arms 47000 to 47003, 47079, 47080; measured in 46997, 47004, 47081; critic 47118)
+
+**If half of life and half of the batches stay with the movement, it becomes pay by itself 40k to 60k steps after b1's end, in all six runs, and the pay self takes the roll over. The gain is at the standard step only.** One past, seed 1, two runs per arm.
+
+The relived b1 qualifies: +pitch turns 115 ranges and pays 3,797, its pay self 10,449. The control starts from 10,627.
+
+Second runs were made of every arm, because bare, rays and on needed a noise estimate of their own. With all of them the noise is 1,076 (standard) and 729 (step / 8), so "ahead" means more than 2,152 and 1,458. The control's pay self has 12,741 and 7,565 on the mean of 50k and 60k.
+
+| arm | standard, against control (each run) | step / 8, against control | pitch of the used self | reading |
+|---|---|---|---|---|
+| on | **+4,523** (4,347, 4,698) | -79 | 230, 240 | counts for the benchmark, depends on the integrator |
+| bare | **+3,185** (4,958, 1,412) | -775 | 237, 215 | the same, but run 2 alone would not be ahead |
+| rays | **+2,791** (3,183, 2,399) | -320 | 209, 202 | the same |
+| back | -748 | -620 | 0, 1 | neither: not turned into pay, no verdict |
+| graft | -426 | +391 | 0, 0 | neither: not turned into pay, no verdict |
+
+- **Pays in both:** no arm. **Pays at the standard step only:** on, bare, rays. **Pays only through broken or above-26k episodes:** no arm. No lived or measured episode broke, and the highest measured one paid 20,350.
+- The differences between on, bare and rays are at most 1.6 times the noise. They are not ranked.
+- Not ahead at / 8 is not the same as shown equal: the noise there is 729 on about 7,600.
+
+**How soon** (steps after b1's end; add 140k for the age of the life)
+
+| arm | the best rolling self has reached the control's pay self | the pay self rolls | used self ahead and stays so | score of the used self at 60k (control 12,734, 12,990) |
+|---|---|---|---|---|
+| on | 40k, 40k | 40k, 40k | 50k, 50k | 19,025, 18,452 |
+| bare | 40k, 50k | 50k, 60k | 40k, not by 60k | 18,454, 14,560 |
+| rays | 50k, 50k | 40k, 40k | 60k, 60k | 17,185, 16,784 |
+
+All were still rising at 60k.
+
+**Life pay, practice included.** The control earned 0.71M and 0.72M in the 60k. back 0.66M twice; graft 0.66M, 0.65M; on 0.59M, 0.62M; bare 0.62M, 0.55M; rays 0.62M, 0.59M. With the 40k before (b1 0.20M, control 0.40M) on, bare and rays are 0.29M to 0.36M behind at 200k, and none has repaid it.
+In the last 10k they earned more than the control per episode: on 2,699 and 3,808, bare 3,760 and 168, rays 2,634 and 646. At those rates on needs another 80k to 120k steps to break even; for bare run 2 the rate says nothing useful.
+
+### Looked at afterwards
+
+- **What turns the movement into pay is more turning, and more turning comes from more practice.** The pay of the +pitch self in on, bare and rays, by ranges turned per episode (`pay_course.py`):
+
+| ranges turned | 100-130 | 130-160 | 160-190 | 190-220 | 220-270 |
+|---|---|---|---|---|---|
+| pay, standard step | 3,877 | 6,589 | 9,654 | 13,248 | 16,319 |
+| pay at step / 8 | 2,881 | 3,947 | 5,479 | 6,738 | 6,646 |
+| ranges turned at step / 8 | 109 | 120 | 130 | 144 | 148 |
+
+  The rows differ in training time as well as in turning, so this is a course, not a proof of cause. At / 8 the same selves turn less and their pay levels off below the control's 7,565.
+- **The pay critic was right to refuse the roll at first** (`pay_critic.py`; 16 states, discount .99, two runs of bare). At b1's end, going on from the middle of a roll, the pay self's running brings 847 and rolling on 396. That explains back, and why graft fell back to running within 10k: the copied movement was still worth half.
+  The two are level at 40k in bare run 1 and at 60k in run 2, and each time the pay self begins to roll within the next 10k or at that point. The critic sees the action only one step ahead, where it finds almost no difference between the two, so the policy can only go over once rolling pays from where it stands.
+- **back keeps the movement but does not improve it enough.** Its +pitch turned 88 to 125 ranges throughout and paid 5,362 and 4,670 at 60k.
+
+### Guesses
+
+back does not take over (0.8): right. graft falls back or stays under (0.7): right. rays the only arm that rolls and is ahead (0.5): wrong, on and bare do too. Not ahead at the finer step (0.7): right. Life pay, control best by far: right.
+
+### The shortest recipe these numbers support
+
+1. **On what:** one want that moves, not all 34. Spread evenly, practice did no better than none (second part).
+2. **When:** from the start of practice. Whether 100k is the best age was not tested.
+3. **How:** b1's setting without a change of phase: half of life on the bare want; half of the batches on pay, a quarter bare, a quarter on the rays. It is the arm with the largest gain and the closest pair of runs, though not provably better than bare or rays.
+4. **Give up or go on:** within 10k steps of life the want should be moving (+pitch passed 60 ranges by then, -pitch did not move after 18k own steps).
+5. **How long:** until the pay self rolls. That took 80k to 100k steps from the start of concentration, so at age 180k to 200k.
+6. **When to turn to pay:** not before the movement pays as much as the pay self (back), and not by copying the actor (graft). Afterwards practice has probably done its work, but stopping it then was not tested.
+
+**What it does not give.**
+- *Which* want to choose. +pitch was known here from earlier runs. Trying wants one after the other for 10k each would cost up to 340k steps, more than the recipe saves.
+- A repaid debt: 0.3M is open at 200k.
+- A gain that survives a finer step.
+- Evidence that it beats the learners that exist. v8 adopted the roll at about 230k with one update per step. v11, with two updates and its own choice of want, had it paying as much as running at 150k and scored 21,655 at 200k; on scored 19,025 and 18,452 there. Those are single lives, and such milestones differ by a factor of about 1.7 between runs.
+- The spread between pasts, which is unknown. Copies of one past already differ: bare's two runs are 3,546 apart.

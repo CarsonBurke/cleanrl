@@ -179,3 +179,83 @@ If a share p of those pass, 18 p candidates are expected to pass by chance. Surv
 Guess: something about getting off the back passes (0.7), p is a few per cent, and nothing is settled by these ten sets.
 
 ## Results of the fourth and fifth test
+
+**In short.** More updates per lived step don't replace living. 2 brings nothing, 4 brings nothing in the first 15 to 20k steps and then a clear gain, above all in pay. The pay self isn't pulled down for long. For the event one simple thing fits all ten sets: *the body has once got from its back to its feet, forwards*. But ten sets like these are too easy to fit, so it is a candidate and not yet a finding.
+
+### Updates per lived step (`rate.py`, `read_rate.py`)
+
+Forward pitch, median over the 32 starts, by thousand lived steps. The quarters over the starts lie mostly 2 to 8 ranges apart, at most 25.
+
+| updates per step | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | mean | its pay per episode, 25 to 40k | pay self, mean | its overclaim |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 60 | 87 | 79 | 82 | 99 | 107 | 112 | 113 | 92 | 3,510 | 9,480 | 47 |
+| 1 (b1_1) | | 73 | | 97 | | 100 | | 107 | 94 | 3,500 | 9,910 | 16 |
+| 1 (b1_2) | | 71 | | 89 | | 99 | | 98 | 89 | 2,420 | 9,580 | 31 |
+| 2 | 0 | 0 | 38 | 67 | 85 | 93 | 103 | 102 | 61 | 3,350 | 9,780 | 34 |
+| 2 again | 18 | 54 | 72 | 94 | 93 | 106 | 113 | 116 | 83 | 3,730 | 9,340 | 78 |
+| 4 | 49 | 82 | 93 | 118 | 131 | 132 | 153 | 176 | 117 | **8,290** | 9,430 | 82 |
+| 4 again | 58 | 28 | 84 | 80 | 108 | 124 | 132 | 160 | 97 | **5,490** | 9,940 | 32 |
+
+- *4 updates*: ahead by the rule for two runs, both outside the three runs at 1. By the first mark (25 ranges on the mean) neither run is: +24 and +4. The gain comes late: from 25k on 148 and 131 against 98 to 107, and still rising where 1 update levels off. In pay both pass the mark of 1,500: +4,800 and +2,000.
+- *2 updates*: behind in forward pitch in both runs (61, 83 against 89 to 94), all of it in the first 15k; from 25k on level (96, 107). In pay not told apart. In the first run the want at first ran forwards instead of turning (0 ranges, 6,400 pay), a detour of 10k steps. That 2 should be worse than both 1 and 4 I take for chance at the start, not for an effect; two runs can't show it.
+- *Speed*: above 60 ranges for good from 5 to 10k steps at 1 update, 15 to 20k at 2, 10 to 15k at 4. More updates don't start the want any sooner.
+- *At equal updates* the arm that has lived less is always behind, by 32 to 71 ranges. 40k updates give 113 after 40k steps, 67 and 94 after 20k, 82 and 28 after 10k. What drives the want is its living.
+- *Pay self*: on average not pulled down, -150 to +450, and overclaim 0.7 to 1.75 times that at 1 update. No arm meets either mark. There are single deep falls, 5,300 at 10k (4 updates) and 5,700 at 5k (2 again), and in both the overclaim is about seven times the usual (362 and 294). So overclaim does pull it down, but for one checkpoint, and fresh living mends it.
+- In one of two runs at 4 updates the pay self has taken up the roll at 40k: 152 ranges, 12,200 pay. In no run at 1 or 2.
+- *Lived pay* over the 40k steps, practice included: 198k at 1; 200k and 213k at 2; 237k and 223k at 4.
+
+**Guess**: that neither is told apart was right for 2 in pay and wrong for 4. The loss of the pay self did not come.
+
+**For v12.** Not 2. Either 1, or 4. As the gain only comes with the want's own data, 4 from the moment it moves should do as well; that switch was not run. 4 costs 2 to 2.3 times the computing time (5.5 and 6.5 against 2.8 minutes for 40k steps). Four rather than one updates is worth something once there is own data to learn from, which is what the frozen arms said as well. Whether the lead lasts beyond 40k isn't known.
+Not measured: pay at the finer physics step. What is gained here is pay of a roll at the standard step, which the pay test in `practice_price` found to depend on the integrator.
+
+### What the event is (`event.py`)
+
+Ten of the 18 candidates tell the sets apart. They are really two things:
+
+| candidate | least of the seven that moved | most of the three that didn't |
+|---|---|---|
+| furthest forwards in 50 steps from the back, rad | 3.1 | 1.0 |
+| steps on the back that reach the feet within 100, forwards (also: either way) | 66 | 0 |
+| forward steps in the rarest of 16 phases | 8 | 0 |
+| fastest forward step, and best 10 steps, in the weakest phase | 0.09; 0.62 | 0.00; 0.00 |
+| critic: largest one-step error, largest one-step rise of the claim | 30; 29 | 25; 21 |
+| critic: 99.9% of what came above the claim | -16.0 | -17.5 |
+
+Those that fail: a furthest turn or swing, the largest forward change in any window, the fastest step, the largest change to come, the most that came above the claim. So **size does not do it**. "Two full turns" was wrong as well: episode 97 also gets from the back to the feet, without a full turn from where it began. That is why the data without episodes 95 and 99 worked.
+
+**By chance.** Of arbitrary readings 4 to 21% tell the ten sets apart, so 1 to 4 of 18 were to be expected. That is far above the 1% set beforehand: **no finding by this table**. That ten pass is less than it seems, since six of them say the same thing.
+
+**Two further readings, thought of after the table.** Backward pitch in the same life did not move in 160k updates with the largest share of the wants.
+- From the back to the feet backwards: 0 times. Right.
+- Critic: its largest error and rise for backward pitch are above the line already at 50k (31 to 63; 48 to 76). They would have said "can be learnt", wrongly. **These two are out.** That a claim jumps doesn't tell.
+- Rarest phase, backwards: 5 steps at 100k, just over the middle of the gap (4). As a bare count it is too weak; the speed and the best 10 steps in the weakest phase are right (0.01, -0.53).
+
+What is left is one thing in several forms: **recorded steps that lead all the way round in the want's direction, without a gap**. It makes sense for a learner that joins pieces lived by different selves, and it isn't bound to pitch: any angle can be cut into phases, and a joint with stops can never close the ring. But the sense was made afterwards.
+
+**The cheap test, not run.** `/var/tmp/infogain/own_p2/fork.pt` is a second relived life, not used for this question and its forward pitch not looked at. In its 100k steps the body never got from the back to the feet, either way; the weakest phase has no forward step. What came above the critic's claim (99.9%) is over the line there, and so are the critic's jumps.
+So the two kinds of candidate say opposite things. *Forecast*: up to 100k further updates on it (`second.py`, about 4 minutes, plus measuring) leave forward pitch under 3 ranges at every point (chance 0.75). If it passes 10, the ring is not needed and this candidate is dead.
+If it stays still, that is one more set in favour, not proof; the next would be this life without episodes 95, 97 and 99, which has to stay still too.
+
+**For the memory in v12**: until then a gap in the ring may be logged, but nothing should hang on it. If it holds, it is a condition for concentrating updates, not a sign that living the want would be wasted: that the want's own practice closes the ring sooner than others' was not tested.
+
+**Limits.** One fork, one life, seed 1; two runs at 2 and 4 updates, three at 1, of which two have only every other checkpoint. Marks were set for one run each and a second rule added after the first runs were read. The ten sets come from one life and share most of their rows; the labels rest on one run each except the fork's.
+
+### The ring: an untested candidate, stopped here
+
+The idea: a critic learns only from recorded steps, so it can see turning that goes on for ever only if those steps close into a loop; with a gap, the value ends at the gap, whatever the number of updates. **No test of it was run.** The planned ones (100k without episodes 95, 97, 99; 75k with 97 alone, and without its bridging steps; another life cut at its first back-to-feet) and `second.py` were dropped, because they go deep into one skill of one body.
+
+`ring.py` puts it without angle bins: walks along recorded steps, with a jump to any recorded state near the one reached, in the state code of the learner at 75k. *Gap* is the widest jump on the best loop that gains something each round, in median lengths of one lived step. The job (47168) was cancelled after six of ten sets:
+
+| set | gap forwards | gap backwards | best pay per step on a loop, jumps up to 1 |
+|---|---|---|---|
+| 100k | 0.16 | 0.91 | 11.2 |
+| half, quarter, none | 0.16 | 0.91 to 0.92 | 11.3 |
+| 75kturns | 0.20 | 0.97 | 10.1 |
+| noturns | 0.24 | 0.97 | 11.2 |
+
+- All six are sets from which forward pitch was learnt. **None of the three that stayed still was reached**, so this doesn't say whether the gap tells them apart.
+- In the 100k data no coordinate but pitch can go on for ever, even with jumps of 16 steps' length: loops along a joint gain nothing. So the measure does not forecast that other wants move.
+- Backwards the ring closes too if jumps of one step's length are allowed, and backward pitch was not learnt. A limit would have to lie between 0.24 and 0.91; set now, it would be fitted to what is known.
+- Loops that pay are there in all six sets; whether they follow the pay self's pay was not looked at.
+- Noted while planning: the body gets back to its feet in episode 97 within about 45 steps; in the plain TD7 life `td7_encoder_tape_v1` (seed 1, steps kept) it first does so in episode 83. In the old 75kturns and 75kother arms forward pitch had a share of about 9% of the wants, not the 15% of the fork.
