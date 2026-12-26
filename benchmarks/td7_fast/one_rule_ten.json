@@ -1,0 +1,4 @@
+[{"rule": "one_rule_v3", "name": "one_201", "stream": 201, "tie_seed": 201}, {"rule": "one_rule_v3", "name": "one_202", "stream": 202, "tie_seed": 202},
+ {"rule": "one_rule_v3", "name": "one_203", "stream": 203, "tie_seed": 203}, {"rule": "one_rule_v3", "name": "one_204", "stream": 204, "tie_seed": 204},
+ {"rule": "value_v11", "name": "v11_205", "stream": 205}, {"rule": "value_v11", "name": "v11_206", "stream": 206}, {"rule": "value_v11", "name": "v11_207", "stream": 207},
+ {"rule": "control_v2", "name": "control_208", "stream": 208}, {"rule": "control_v2", "name": "control_209", "stream": 209}, {"rule": "control_v2", "name": "control_210", "stream": 210}]

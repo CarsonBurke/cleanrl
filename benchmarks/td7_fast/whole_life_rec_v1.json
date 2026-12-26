@@ -1,0 +1,4 @@
+[{"rule": "control_v2", "name": "control_301", "stream": 301}, {"rule": "control_v2", "name": "control_302", "stream": 302}, {"rule": "control_v2", "name": "control_303", "stream": 303},
+ {"rule": "held_acts", "name": "acts_304", "stream": 304}, {"rule": "held_acts", "name": "acts_305", "stream": 305}, {"rule": "held_acts", "name": "acts_306", "stream": 306},
+ {"rule": "held_practice", "name": "practice_307", "stream": 307}, {"rule": "held_practice", "name": "practice_308", "stream": 308},
+ {"rule": "held_practice", "name": "practice_309", "stream": 309}, {"rule": "held_practice", "name": "practice_310", "stream": 310}]

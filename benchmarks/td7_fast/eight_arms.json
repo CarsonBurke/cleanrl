@@ -1,0 +1,8 @@
+[{"rule": "control_v2", "name": "control"},
+ {"rule": "value_v11", "name": "v11"},
+ {"rule": "control_v2", "name": "control_fine", "physics_divide": 8},
+ {"rule": "value_v11", "name": "v11_fine", "physics_divide": 8},
+ {"rule": "value_v11", "name": "uniform", "plan": false},
+ {"rule": "value_v11", "name": "uniform_fine", "plan": false, "physics_divide": 8},
+ {"rule": "value_v11", "name": "v11_stay", "become": false},
+ {"rule": "control_v2", "name": "control_one_update", "updates_per_step": 1}]
