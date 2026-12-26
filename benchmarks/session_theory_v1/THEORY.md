@@ -1794,3 +1794,22 @@ renewed every 10 to 20 episodes, avoids most of the cost. Estimating the noise a
 Limits. At HalfCheetah's size the bound says nothing: it is 182 times the total pay at `d = 64`. The networks form a countable set, and the
 description length of real network weights would be enormous. `κ` is tuned with quantities the agent cannot see. In 20 small numerical settings the loss
 stayed below the bound, but the bound was too loose there for that to test anything. The proof has not had an independent review.
+
+## Moves unknown, any memory, and what must be tried together (`BamdpMovesBelief`, `BamdpOwnWhole`, `BamdpAstraWrite`, `BamdpHeldVariation`)
+
+No independent review yet; one is under way.
+
+**What to remember.** Next place = `A phi + normal noise`, `A` (`d` by `k`) unknown, features known. `d k + k (k + 1) / 2` whole numbers are enough for SOME agent to lose at most `e` times what the best agent with the whole record loses, and a term
+falling as `1 / N` (`moves_enough`). The table of features is shared by all `d` directions. Moves may be off by about `√(v / (N H d log N))` an act (`rough_enough`). This says that a small good memory exists. It doesn't say that an agent
+should be made to hold these sums, nor how to find the agent.
+
+**An end-to-end bound, and why it isn't the principle.** `BamdpOwnForecast`, `BamdpOwnMemory`, `BamdpOwnMoves`, `BamdpCheapForecast` and `BamdpOwnWhole` give a `√N` bound, beside an agent that knows the world, from pricing the forecast's own error.
+The constants are large and the critic reads the true law of world and state. As a worst case it stands. As a guide for an agent it is **withdrawn**: a price on forecast error is a bonus for news, useful or not. By hand: it buys a useless fact that
+the Bayes agent leaves; and two priors with the same forecasts and the same doubts can ask for opposite first acts, since what differs is which fact a LATER observation makes useful.
+
+**Forgetting for any memory** (`erasure`). For any controller, state space and random write, what an erasure costs is the rise in the least loss of handing over to that controller. No belief, list of plans or threshold comes in. `ratio` then sums a one-step bound over a
+life; that bound, along the rival's life, is assumed. By hand: near-Bayes is the same as there being a lower bound on loss that holds at every step and starts near the agent's own loss, so this restates the aim and doesn't make it easier.
+
+**Can such a memory come from return alone?** News that is bought, kept and used pays only if all of it is there. With a coin for each of `n + 1` decisions, the new way with chance `t`, the mean gain is below zero whenever `t ^ n < c / (g + c)`
+(`apart_trap`), `c` the cost and `g` the gain of the whole. With ONE coin held throughout it is `t g`, for every `t` (`held_gain`). So no bonus is needed for the direction, if whole ways of acting and writing vary and are held until the news pays. Not shown:
+how a good way is found, how likely one is to be drawn (`t` may be tiny), or how many lives it takes to see `t g` in the noise.
