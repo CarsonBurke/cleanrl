@@ -1830,3 +1830,12 @@ that is also shown the key gives the write its whole worth (`sees`). So credit h
 
 **What a critic must be shown** (`BamdpCriticSees`; no independent review yet). The credit an exact critic gives a decision, less the credit the return gives it, is the mean of how the critic's forecast would change if it were also shown what was known and decided then (`gap`, `gap_size`). If that would change nothing, the credit is right (`right`):
 the critic needn't know the world, only what of the past still bears on the return. Along a chain of critics graded by one another the errors add up, one for each hand-over (`steps`); the return makes none.
+
+**Credit when a change shows in behaviour** (`BamdpAstraCredit`; no independent review yet). One life, no resets, no model of the world. A private fair sign `Z` picks one of two ways of acting, writing and reading. `d t` is the mean of `Z` given all that could be seen from outside up to act `t`; both ways are run on the one record that was
+lived, and the world's part cancels, since its answer to an act doesn't hang on `Z` but through the acts. With `e t` the change of `d` at act `t` and `b t` any baseline fixed before it, `2 ∑ (d r - e b)` is right in the mean for what one way earns more than the other (`unbiased`). The squares of the `e t` sum in the mean to at most 1 over
+the whole life (`budget`), so baselines that differ by at most `ε` give estimates that differ by at most `4 ε²` in mean square, however long the wait (`stability`). A write gets its credit when it first changes an act.
+
+* In Lean: finite path laws, with `d` GIVEN as the mean of `Z` for what is seen. By hand: that `d` comes from the likelihoods of the agent's own acts, and that the world's part cancels.
+* It bounds what a wrong baseline costs, not the noise of the pay itself. By hand: if the first act already tells the two ways apart, no estimate that is right in the mean near zero has a variance below `4 L` for `L` fair pays of size 1 that follow.
+* It needs the record and both ways' states in learning, more than the agent acts on. This agrees with `BamdpWriteCredit` and `BamdpCriticSees`, found apart.
+* It grades a change and doesn't propose one. One life must bring like chances again: by hand, after an irreversible fork the difference can't be learned from any record.
