@@ -1814,3 +1814,11 @@ life; that bound, along the rival's life, is assumed. By hand: near-Bayes is the
 (`apart_trap`), `c` the cost and `g` the gain of the whole. With ONE coin held throughout it is `t g`, for every `t` (`held_gain`). So no bonus is needed for the direction, if whole ways of acting and writing vary and are held until the news pays. The coin and `t` are means of the proof, not knobs: what varies can be the
 memory itself, and then the agent's own writes decide how long it lasts. Not shown: that this comes out well,
 how a good way is found, how likely one is to be drawn (`t` may be tiny), or how many lives it takes to see `t g` in the noise.
+
+**How strict the one-step bound is** (`BamdpAstraMenu`; no independent review yet). `menu_ratio`: if at every history and act of a rival the agent's loss of taking over, `D`, is at most `rho` times what the act costs one who knows the world, and `D` after it, then the agent loses at most `rho` times what the
+best agent loses. The word menu is of the proof: each state of any memory is a way to go on. An act that is free to one who knows the world allows no slack at all.
+
+* By hand: with the agent's TRUE losses the test can fail for every finite `rho` though the agent is as near to the best as one likes (a free sensor on `[0, 1]`, finitely many ways to go on, `n + 1` of them within `1 + 4 / n²`). So failing the test says nothing against an agent.
+* Quoting the last choice at `rho` times its loss mends that example and leaves the agent as it is (`lower_quotes`, `last_decision`). This is the lower bound on loss spoken of above, in one case. It asks for a bound on the error first, so it certifies and doesn't find.
+* By hand: a natural family where few ways to go on are enough. News that comes with a chance `p` and else tells nothing, at a cost of at least `lambda p`, gives `d / lambda`, `d` the cost of trying until it comes, however many worlds there are.
+* `merge_price`: to forget which of several signals came costs nothing exactly when one way to go on is best after all of them. How uncertain the agent is about them doesn't enter.
