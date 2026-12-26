@@ -482,7 +482,7 @@ lemma lost_sum (σ : List (I × O) → I) (ω : Ω) (t : ℕ) : ∑ i, lost ℓ 
   | succ t ih => rw [Finset.sum_range_succ, ← ih, hist]; simp [lost, Finset.sum_add_distrib, paid]
 
 /-- Before episode `N` some member has been practised less often than `σ` practises it in `N` episodes. -/
-lemma behind {H : List (I × O)} {N : ℕ} (hN : H.length < N) (σ : List (I × O) → I) (ω : Ω) : ∃ i, tries i H < tries i (hist y σ ω N) := by
+lemma fewer_tries {H : List (I × O)} {N : ℕ} (hN : H.length < N) (σ : List (I × O) → I) (ω : Ω) : ∃ i, tries i H < tries i (hist y σ ω N) := by
   obtain ⟨i, -, hi⟩ : ∃ i ∈ Finset.univ, tries i H < tries i (hist y σ ω N) :=
     Finset.exists_lt_of_sum_lt (by rw [sum_tries, sum_tries, hist_length]; exact hN)
   exact ⟨i, hi⟩
@@ -530,7 +530,7 @@ theorem shares (hR : Rule ℓ ended b w R) (hw : ∀ i, w i ≠ 0) (hw1 : ∑ i,
       have hs : hist y R ω (t + 1) = (j, o) :: H := rfl
       have hbud : lost ℓ j H + b j ≤ D * w j + run ℓ ended (fun k => y j k ω) (tries j H) := by
         by_cases hh : ∀ e ∈ H.head?, ended e.2
-        · obtain ⟨i, hi⟩ := behind (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
+        · obtain ⟨i, hi⟩ := fewer_tries (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
           have h3 := hR.least H hh i
           have h4 : lost ℓ i H + b i ≤ D * w i := (add_le_add (lost_mono i (fits_hist t) (fits_hist N) hi.le) le_rfl).trans (hD i (by omega))
           have h5 : (lost ℓ j H + b j) / w j ≤ D := h3.trans (ENNReal.div_le_of_le_mul h4)
@@ -804,7 +804,7 @@ theorem signals (hR : TwoPiles ℓ shown R) {b m : ℝ≥0∞} (hb : ∀ i k, �
           refine ⟨⟨a, h1, fun i => ?_⟩, by simp only [h4]; exact h3⟩
           by_cases h5 : i = j
           · subst h5
-            obtain ⟨i, hi⟩ := behind (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
+            obtain ⟨i, hi⟩ := fewer_tries (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
             have h6 : seen shown i H := by by_contra h; exact hop ⟨i, hi, h⟩
             have h7 : part ℓ shown true j H ≤ L := by
               refine (hR.within H true ha i (by simpa using h6)).trans ?_
@@ -828,7 +828,7 @@ theorem signals (hR : TwoPiles ℓ shown R) {b m : ℝ≥0∞} (hb : ∀ i k, �
             · rw [ite_eq_left h6, ite_eq_left (hmono i h6)]
             · rw [ite_eq_right h6]; exact zero_le
           · refine (hsum false ha).trans (add_le_add ?_ le_rfl)
-            obtain ⟨i, hi⟩ := behind (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
+            obtain ⟨i, hi⟩ := fewer_tries (H := H) (N := N) (by rw [hH, hist_length]; omega) σ ω (y := y)
             have h6 : seen shown i H := by by_contra h; exact hop ⟨i, hi, h⟩
             exact (hR.between H false ha ⟨i, by simpa using h6⟩).trans hT
   rw [← lost_sum]

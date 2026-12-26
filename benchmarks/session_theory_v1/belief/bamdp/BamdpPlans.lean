@@ -13,9 +13,10 @@ import BamdpOneLife
 So one number decides, `r`, a largest value over all records. Lives that were run can show that it is large. They cannot show that it is small, unless something like added gains is assumed.
 
 **All plans at once, without `one_want`.** If the pay of an episode is linear in features of the learner's state and the want, the best plan of all is found by a recursion, one maximum over the menu for each state and number of episodes left (`best`).
-* `plans`, `plans_rate`: one memory, claims summed episode by episode (`hope`). The loss to the best plan of all is that of `LifeList.life_rate`: `2 β √(N e^ℓ (v + X) room)` and `room / ℓ` broken promises. No number of plans or changes is in it. `plans_saved`: without noise, with saved weights, for any learner, with nothing else assumed.
-* `exact_plans`, `surprises`, `surprises_few`, `surprises_rate`: without noise, any finite class of worlds. Believe the world with the best plan among those that fit, until a pay comes that it did not foretell. The loss to the best plan of all is at most `p` for each episode up to the last surprise, and there are at most `d` surprises. If each comes within `M` episodes: `p d M`.
-* The state must be known, but the record of what was practised is a state, and it is always known. So all that is not known sits in the pay, as a function of the record. `gain_features`: if gains add up, `d = K + K²` for plans with any number of changes. `features_needed`: if an order of `S` wants counts only as a whole, `d ≥ K ^ S`.
+* `plans`, `plans_rate`: one memory, claims summed episode by episode (`hope`). The loss to the best plan of all is that of `LifeList.life_rate`: `2 β √(N e^ℓ (v + X) room)` and `room / ℓ` broken promises. No number of plans or changes is in it. `plans_saved`: without noise, with saved weights, for any learner, with nothing else assumed; one rule for all worlds, and the bound holds for each of its lives. `plans` and `plans_rate` ask for `Delays` (an episode lost costs no more than `c`), which fails for a learner that can be spoilt and has no saved weights.
+* `exact_plans`, `surprises`, `surprises_few`, `surprises_rate`: without noise, any finite class of worlds. Believe the world with the best plan among those that fit, until a pay comes that it did not foretell. The loss to the best plan of all is at most `p` for each episode up to the last surprise, and there are at most `d` surprises. `exact_plans` by itself says nothing if the last surprise comes late in life. Only if each comes within `M` episodes is it `p d M`, and that is assumed, not shown. `surprises_late`: what a surprise costs is at most `p`, and beyond that no more than the length of its phase times `c` nor `p` for each episode that is left. So a last one near the end costs little.
+* **The rule itself can lose nearly all** (`tests_skipped`). Two worlds, no noise, nothing undone. Preparing for `n` episodes pays in one and never in the other. The rule believes the better world and prepares `n` times, whatever the ties, though one preparation and one use would have told, for a loss of 2. No sharper account of broken promises can remove this. A rule that follows the most hopeful plan does not count what an early test is worth.
+* The state must be known, but the record of what was practised is a state, and it is always known. So all that is not known sits in the pay, as a function of the record. `gain_features`: if gains add up, `d = K + K²` for plans with any number of changes. `features_needed`: if an order of `S` wants counts only as a whole, `d ≥ K ^ S`, for pay that is exactly linear; features that come near are not excluded.
   So `d` grows with what the order of practice can matter for, not with the number of changes a plan makes.
 * The recursion is as long as the number of states. For added gains the states are the counts, about `N ^ K` of them, and saved weights make the state a set. For many wants the exact maximum is out of reach unless the state is small.
 
@@ -29,8 +30,8 @@ So one number decides, `r`, a largest value over all records. Lives that were ru
 * They do not make one want enough: in `prepares_all` nothing is ever lowered, so there is nothing to put back. They do not find an order without signs (`undone`).
 * `blocks`: plans of `H` episodes, each from the same saved state, are wants that stay as they are, so there are no broken promises. The price is the comparison: with the best block from that state again and again, not with the best plan of the life. In `prepares_all` that is a share `H / N` of it (by hand).
 
-**What is left between this and the Bayes optimum, in plain words.** `bayes_plans` is `OneLife.bayes` without `one_want`: whatever a Bayes-optimal agent does in a world is a plan, and the comparison is with the best of all plans. What carries the claim now is that pay is linear in few known features of what was practised, and that broken promises are few and short. The first is an assumption about the learner, the second about how
-long it can hide what it can do. It is not a small one: in `prepares`-like worlds with noise 0.1 the sum of broken promises was 8 to 14 times what the best plan makes in the whole life, for 2 wants and `N` from 10 to 80 (job 46992, 6 lives each), though the rule itself made 51 to 76% of the best plan and 3 to 4 times the best want. The learning term alone, for the features of all plans with added gains, is less than the life only from about `N = 2 · 10⁴` for 2 wants, `3 · 10⁵` for 4, `10⁷` for 10
+**What is left between this and the Bayes optimum, in plain words.** `bayes_plans` is `OneLife.bayes` without `one_want`. That the rule is near the best plan is a hypothesis of it, to be had from `plans`. With noise `Q` and `got` must be the means of what is paid at the choices made, not the pays drawn: a pay drawn may be above every plan's mean, and a noise that belongs to the world would be known to `best`. In that sense: whatever a Bayes-optimal agent does in a world is a plan, and the comparison is with the best of all plans. What carries the claim now is that pay is linear in few known features of what was practised, and that broken promises are few and short. The first is an assumption about the learner, the second about how
+long it can hide what it can do. It is not a small one: in `prepares`-like worlds with noise 0.1 the sum of broken promises was 1.6 to 2.4 times what the best plan makes in the whole life, for 2 wants and `N` from 10 to 80, if an episode is charged the most it can pay there (at most 1, jobs 47061 and 47086, 6 lives each; 8 to 14 times in job 46992, which charged up to `N`), though the rule itself made 51 to 76% of the best plan and 3 to 4 times the best want. The learning term alone, for the features of all plans with added gains, is less than the life only from about `N = 2 · 10⁴` for 2 wants, `3 · 10⁵` for 4, `10⁷` for 10
 and `2 · 10⁹` for 34 (job 47022). For a life of a thousand episodes and 34 wants the theorem with noise says nothing. The one without noise is not empty, but no learner is without noise.
 
 **HalfCheetah as a test** (recorded lives, seed 1, one run each; returns of the pay policy; nothing new was trained). Practising pay throughout: its evaluations are on average 2 to 3% below its own best so far, so `Rises` is nearly true. Its last level is 1.42 to 1.47 times its mean over 350,000 steps, a logarithm factor of about 1.4.
@@ -534,13 +535,20 @@ theorem plans_rate [Nonempty k] {Λ D : ℝ} (hv : 0 < v) (hP : P0.PosDef) (hℓ
   have := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * β)
   linarith
 
-/-- **The rule exists**, for any learner and whatever noise `u` comes. -/
-theorem lives_exists [Nonempty A] (hv : 0 < v) (hP : P0.PosDef) (L : Learner Z A) (f : Z → A → k → ℝ) (θ S0 : k → ℝ) (u : ℕ → ℝ) (N : ℕ) (z0 : Z) :
-    ∃ w : ℕ → A, let φ := fun t => f (way L z0 w t) (w t); Lives L v ℓ β P0 f N (way L z0 w) w φ (center v P0 S0 φ fun t => φ t ⬝ᵥ θ + u t) := by
+/-- One function `c` of the claims, the episodes left and the state makes all choices. -/
+def Follows (c : (Z → A → ℝ) → ℕ → Z → A) (v ℓ β : ℝ) (P0 : Matrix k k ℝ) (f : Z → A → k → ℝ) (N : ℕ) (z : ℕ → Z) (w : ℕ → A) (φ : ℕ → k → ℝ) (S : ℕ → k → ℝ) : Prop :=
+  ∀ t, w t = c (fun z a => hope β (cov v P0 φ (fresh v ℓ P0 φ t)) (S (fresh v ℓ P0 φ t)) (f z a)) (N - t) (z t)
+
+lemma follows_lives {c : (Z → A → ℝ) → ℕ → Z → A} (hc : ∀ Q n z, First L Q n z (c Q n z)) {z : ℕ → Z} {w : ℕ → A} {φ S : ℕ → k → ℝ} (move : ∀ t, z (t + 1) = L.mv (z t) (w t)) (feat : ∀ t, φ t = f (z t) (w t)) (h : Follows c v ℓ β P0 f N z w φ S) : Lives L v ℓ β P0 f N z w φ S :=
+  ⟨move, feat, fun t => by have := hc (fun z a => hope β (cov v P0 φ (fresh v ℓ P0 φ t)) (S (fresh v ℓ P0 φ t)) (f z a)) (N - t) (z t); rw [← h t] at this; exact this⟩
+
+/-- **The rule exists**, for any learner and whatever noise `u` comes, however `c` breaks ties. -/
+theorem lives_exists [Nonempty A] (hv : 0 < v) (hP : P0.PosDef) (L : Learner Z A) {c : (Z → A → ℝ) → ℕ → Z → A} (hc : ∀ Q n z, First L Q n z (c Q n z)) (f : Z → A → k → ℝ) (θ S0 : k → ℝ) (u : ℕ → ℝ) (N : ℕ) (z0 : Z) :
+    ∃ w : ℕ → A, let φ := fun t => f (way L z0 w t) (w t); let S := center v P0 S0 φ fun t => φ t ⬝ᵥ θ + u t; Follows c v ℓ β P0 f N (way L z0 w) w φ S ∧ Lives L v ℓ β P0 f N (way L z0 w) w φ S := by
   let Φ : (ℕ → A) → ℕ → k → ℝ := fun w t => f (way L z0 w t) (w t)
   let Y : (ℕ → A) → ℕ → ℝ := fun w t => Φ w t ⬝ᵥ θ + u t
   let Q : (ℕ → A) → ℕ → Z → A → ℝ := fun w t z a => hope β (cov v P0 (Φ w) (fresh v ℓ P0 (Φ w) t)) (center v P0 S0 (Φ w) (Y w) (fresh v ℓ P0 (Φ w) t)) (f z a)
-  obtain ⟨w, hw⟩ := exists_seq (fun w t => (first_exists L (Q w t) (N - t) (way L z0 w t)).choose) fun w w' t h => by
+  obtain ⟨w, hw⟩ := exists_seq (fun w t => c (Q w t) (N - t) (way L z0 w t)) fun w w' t h => by
     have h0 : ∀ u < t, Φ w u = Φ w' u := fun u hu => by simp only [Φ]; rw [way_congr fun j hj => h j (by omega), h u hu]
     have h1 : ∀ u < t, Y w u = Y w' u := fun u hu => by simp only [Y, h0 u hu]
     have hf := fresh_le (ℓ := ℓ) (φ := Φ w') hv hP t
@@ -548,24 +556,34 @@ theorem lives_exists [Nonempty A] (hv : 0 < v) (hP : P0.PosDef) (L : Learner Z A
       simp only [Q]
       rw [fresh_congr hv hP h0, cov_congr fun u hu => h0 u (lt_of_lt_of_le hu hf), center_congr (fun u hu => h0 u (lt_of_lt_of_le hu hf)) fun u hu => h1 u (lt_of_lt_of_le hu hf)]
     simp only [e, way_congr h]
-  refine ⟨w, fun _ => rfl, fun _ => rfl, fun t => ?_⟩
-  have := (first_exists L (Q w t) (N - t) (way L z0 w t)).choose_spec
-  rw [← hw t] at this; exact this
+  exact ⟨w, hw, follows_lives hc (fun _ => rfl) (fun _ => rfl) hw⟩
 
-/-- **Nothing assumed but the features.** No noise. Any learner whatever: what practice does to the state is any map `mv`, spoiling included. Pay is linear in the features and in `[0, p]`. With saved weights the rule loses to every plan `h` of the learner, with any number of changes of wants, at most
+/-- **Nothing assumed but the features.** No noise. Any learner whatever: what practice does to the state is any map `mv`, spoiling included. Pay is linear in the features and in `[0, p]`. One rule `c` for all worlds, fixed before `θ`; `C` bounds the energy of `θ`. In each world it has a life, and with saved weights each of its lives loses to every plan `h` of the learner, with any number of changes of wants, at most
 the widths on its own path and its broken promises, each of them at most `p` per episode of the phase. `one_want` of `OneLife.bayes` is not needed. -/
-theorem plans_saved [Fintype A] [Nonempty A] {p : ℝ} (hv : 0 < v) (hP : P0.PosDef) (hℓ : 0 < ℓ) (mv : Z → A → Z) (z0 : Z) (f : Z → A → k → ℝ) (h0 : ∀ z a, 0 ≤ f z a ⬝ᵥ θ) (hp : ∀ z a, f z a ⬝ᵥ θ ≤ p) (hX : ∀ z a, f z a ⬝ᵥ P0 *ᵥ f z a ≤ X) (S0 : k → ℝ) (N : ℕ) :
-    ∃ w : ℕ → Z × A, let L := saves mv z0; let φ := fun t => f (w t).1 (w t).2; let S := center v P0 S0 φ fun t => φ t ⬝ᵥ θ; let β := √(Belief.energy P0 S0 θ)
-      let lost :=  2 * β * √(N * (Real.exp ℓ * ((v + X) * (Real.log P0.det - Real.log (cov v P0 φ N).det)))) +
-        ∑ t ∈ range N, dash L v ℓ β P0 θ (fun _ e => f e.1 e.2) N (way L ∅ w) φ S p t
-      (∀ t, w t ∈ L.menu (way L ∅ w t)) ∧ best L (fun _ e => f e.1 e.2 ⬝ᵥ θ) N ∅ ≤ ∑ t ∈ range N, φ t ⬝ᵥ θ + lost ∧ ∀ h : ℕ → A, ∑ t ∈ range N, f (way (plain mv) z0 h t) (h t) ⬝ᵥ θ ≤ ∑ t ∈ range N, φ t ⬝ᵥ θ + lost := by
+theorem plans_saved [Fintype A] [Nonempty A] {p C : ℝ} (hv : 0 < v) (hP : P0.PosDef) (hℓ : 0 < ℓ) (mv : Z → A → Z) (z0 : Z) (f : Z → A → k → ℝ) (hX : ∀ z a, f z a ⬝ᵥ P0 *ᵥ f z a ≤ X) (S0 : k → ℝ) (N : ℕ) :
+    let L := saves mv z0; let F := fun (_ : Finset Z) (e : Z × A) => f e.1 e.2
+    ∃ c, (∀ Q n z, First L Q n z (c Q n z)) ∧ ∀ θ, Belief.energy P0 S0 θ ≤ C → (∀ z a, 0 ≤ f z a ⬝ᵥ θ ∧ f z a ⬝ᵥ θ ≤ p) →
+      let rule := fun w : ℕ → Z × A => let φ := fun t => f (w t).1 (w t).2; Follows c v ℓ √C P0 F N (way L ∅ w) w φ (center v P0 S0 φ fun t => φ t ⬝ᵥ θ)
+      (∃ w, rule w) ∧ ∀ w, rule w → let φ := fun t => f (w t).1 (w t).2
+        let lost := 2 * √C * √(N * (Real.exp ℓ * ((v + X) * (Real.log P0.det - Real.log (cov v P0 φ N).det)))) + ∑ t ∈ range N, dash L v ℓ √C P0 θ F N (way L ∅ w) φ (center v P0 S0 φ fun t => φ t ⬝ᵥ θ) p t
+        (∀ t, w t ∈ L.menu (way L ∅ w t)) ∧ best L (fun _ e => f e.1 e.2 ⬝ᵥ θ) N ∅ ≤ ∑ t ∈ range N, φ t ⬝ᵥ θ + lost ∧ ∀ h : ℕ → A, ∑ t ∈ range N, f (way (plain mv) z0 h t) (h t) ⬝ᵥ θ ≤ ∑ t ∈ range N, φ t ⬝ᵥ θ + lost := by
+  intro L F
   have : Nonempty (Z × A) := ⟨(z0, Classical.arbitrary A)⟩
-  obtain ⟨w, hw⟩ := lives_exists (ℓ := ℓ) (β := √(Belief.energy P0 S0 θ)) hv hP (saves mv z0) (fun _ e => f e.1 e.2) θ S0 (fun _ => 0) N ∅
-  simp only [add_zero] at hw
+  choose c hc using first_exists L
+  refine ⟨c, hc, fun θ hC hθ => ?_⟩
+  have h0 := fun z a => (hθ z a).1
+  have hp := fun z a => (hθ z a).2
+  intro rule
+  refine ⟨?_, fun w hw => ?_⟩
+  · obtain ⟨w, hw, -⟩ := lives_exists (ℓ := ℓ) (β := √C) hv hP L hc F θ S0 (fun _ => 0) N ∅
+    simp only [add_zero] at hw
+    exact ⟨w, hw⟩
+  intro φ lost
+  have life : Lives L v ℓ √C P0 F N (way L ∅ w) w φ (center v P0 S0 φ fun t => φ t ⬝ᵥ θ) := follows_lives hc (fun _ => rfl) (fun _ => rfl) hw
   have p0 : 0 ≤ p := (h0 z0 (Classical.arbitrary A)).trans (hp _ _)
-  have h1 := plans hv hP hℓ (Real.sqrt_nonneg _) p0 hw (sure_exact hv hP _ N) (fun t => hX _ _) (saves_delay (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ) h0 hp)
+  have h1 := plans hv hP hℓ (Real.sqrt_nonneg _) p0 life (fun s hs y => (sure_exact hv hP φ N s hs y).trans (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hC) (Real.sqrt_nonneg _))) (fun t => hX _ _) (saves_delay (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ) h0 hp)
   rw [add_assoc] at h1
-  refine ⟨w, fun t => (hw.pick t).1, h1, fun h => ?_⟩
+  refine ⟨fun t => (life.pick t).1, h1, fun h => ?_⟩
   have h2 := saves_more (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ) N z0 ∅ (by simp)
   have h3 := plan_le (L := plain mv) (q := fun z a => f z a ⬝ᵥ θ) z0 (w := h) (N := N) fun t _ => mem_univ _
   exact (h3.trans h2).trans h1
@@ -1042,9 +1060,12 @@ theorem surprises_rate {k : Type*} [Fintype k] {f : Z → A → k → ℝ} {θ :
   have h1 : (τ N : ℝ) ≤ Fintype.card k * M := by exact_mod_cast (key N le_rfl).trans (Nat.mul_le_mul_right M (surprises_few hq h N))
   linarith [surprises h delay, mul_le_mul_of_nonneg_left h1 hc]
 
-/-- **The rule exists**, for every finite class of worlds and every learner. -/
-theorem believes_exists [Finite Ω] [Nonempty A] (L : Learner Z A) (q : Ω → Z → A → ℝ) (o : Ω) (N : ℕ) (z0 : Z) : ∃ w b τ, Believes L q o N (way L z0 w) w b τ := by
-  have : Nonempty Ω := ⟨o⟩
+/-- **The rule exists**, for every finite class of worlds and every learner, and it is one rule for all of them: what is believed is a function `g` of the worlds that still fit, the episodes left and the state, and what is done a function `c` of the world believed. -/
+theorem believes_exists [Finite Ω] [Nonempty Ω] [Nonempty A] (L : Learner Z A) (q : Ω → Z → A → ℝ) (N : ℕ) (z0 : Z) :
+    ∃ (g : Set Ω → ℕ → Z → Ω) (c : (Z → A → ℝ) → ℕ → Z → A), ∀ o, ∃ w b τ, let z := way L z0 w
+      Believes L q o N z w b τ ∧ (∀ s, b s = g {ω | ∀ j < s, q ω (z j) (w j) = q o (z j) (w j)} (N - s) (z s)) ∧ ∀ t, w t = c (q (b (τ t))) (N - t) (z t) := by
+  choose c hc using first_exists L
+  refine ⟨fun E n z => Classical.epsilon fun ω => ω ∈ E ∧ ∀ ω' ∈ E, best L (q ω') n z ≤ best L (q ω) n z, c, fun o => ?_⟩
   let C : (ℕ → A) → ℕ → Set Ω := fun w s => {ω | ∀ j < s, q ω (way L z0 w j) (w j) = q o (way L z0 w j) (w j)}
   let B : (ℕ → A) → ℕ → Ω := fun w s => Classical.epsilon fun ω => ω ∈ C w s ∧ ∀ ω' ∈ C w s, best L (q ω') (N - s) (way L z0 w s) ≤ best L (q ω) (N - s) (way L z0 w s)
   have hB : ∀ w s, B w s ∈ C w s ∧ ∀ ω' ∈ C w s, best L (q ω') (N - s) (way L z0 w s) ≤ best L (q (B w s)) (N - s) (way L z0 w s) := fun w s => by
@@ -1068,21 +1089,26 @@ theorem believes_exists [Finite Ω] [Nonempty A] (L : Learner Z A) (q : Ω → Z
       intro h
       have h1 := ih fun u hu => h u (by omega)
       rw [hT, hT, h1, cB w w' _ fun u hu => h u (by have := Tle w' t; omega), h t (by omega), way_congr fun u hu => h u (by omega)]
-  obtain ⟨w, hw⟩ := LifeList.exists_seq (fun w t => (first_exists L (q (B w (T w t))) (N - t) (way L z0 w t)).choose) fun w w' t h => by
+  obtain ⟨w, hw⟩ := LifeList.exists_seq (fun w t => c (q (B w (T w t))) (N - t) (way L z0 w t)) fun w w' t h => by
     simp only [cT w w' t h, cB w w' (T w' t) fun u hu => h u (by have := Tle w' t; omega), way_congr h]
-  refine ⟨w, B w, T w, fun _ => rfl, rfl, hT w, fun t => ?_, fun s => (hB w s).1, fun s ω hω => (hB w s).2 ω hω⟩
-  have := (first_exists L (q (B w (T w t))) (N - t) (way L z0 w t)).choose_spec
+  refine ⟨w, B w, T w, ⟨fun _ => rfl, rfl, hT w, fun t => ?_, fun s => (hB w s).1, fun s ω hω => (hB w s).2 ω hω⟩, fun _ => rfl, hw⟩
+  have := hc (q (B w (T w t))) (N - t) (way L z0 w t)
   rw [← hw t] at this; exact this
 
-/-- **All of it at once, for any learner.** No noise, saved weights, any finite class of worlds with pay in `[0, p]` that is linear in `d` features. The rule loses to every plan, of any number of changes of wants, that was told the world, at most `p` for each episode up to the last surprise, and there are at most `d` surprises. -/
-theorem exact_plans [Finite Ω] [Fintype A] [Nonempty A] {k : Type*} [Fintype k] {p : ℝ} (mv : Z → A → Z) (z0 : Z) (f : Z → A → k → ℝ) (θ : Ω → k → ℝ) (o : Ω) (h0 : ∀ z a, 0 ≤ f z a ⬝ᵥ θ o) (hp : ∀ z a, f z a ⬝ᵥ θ o ≤ p) (N : ℕ) :
-    ∃ (w : ℕ → Z × A) (b : ℕ → Ω) (τ : ℕ → ℕ), Believes (saves mv z0) (fun ω (_ : Finset Z) (e : Z × A) => f e.1 e.2 ⬝ᵥ θ ω) o N (way (saves mv z0) ∅ w) w b τ ∧ ((range N).filter fun t => τ (t + 1) = t + 1).card ≤ Fintype.card k ∧
-      best (saves mv z0) (fun _ (e : Z × A) => f e.1 e.2 ⬝ᵥ θ o) N ∅ ≤ ∑ t ∈ range N, f (w t).1 (w t).2 ⬝ᵥ θ o + p * τ N ∧
+/-- **All of it at once, for any learner.** No noise, saved weights, any finite class of worlds with pay in `[0, p]` that is linear in `d` features. One rule, `g` and `c`, fixed before the world. It loses to every plan, of any number of changes of wants, that was told the world, at most `p` for each episode up to the last surprise, and there are at most `d` surprises. -/
+theorem exact_plans [Finite Ω] [Nonempty Ω] [Fintype A] [Nonempty A] {k : Type*} [Fintype k] {p : ℝ} (mv : Z → A → Z) (z0 : Z) (f : Z → A → k → ℝ) (θ : Ω → k → ℝ) (hθ : ∀ o z a, 0 ≤ f z a ⬝ᵥ θ o ∧ f z a ⬝ᵥ θ o ≤ p) (N : ℕ) :
+    let L := saves mv z0; let q := fun ω (_ : Finset Z) (e : Z × A) => f e.1 e.2 ⬝ᵥ θ ω
+    ∃ (g : Set Ω → ℕ → Finset Z → Ω) (c : (Finset Z → Z × A → ℝ) → ℕ → Finset Z → Z × A), ∀ o, ∃ (w : ℕ → Z × A) (b : ℕ → Ω) (τ : ℕ → ℕ), let z := way L ∅ w
+      (Believes L q o N z w b τ ∧ (∀ s, b s = g {ω | ∀ j < s, q ω (z j) (w j) = q o (z j) (w j)} (N - s) (z s)) ∧ ∀ t, w t = c (q (b (τ t))) (N - t) (z t)) ∧
+      ((range N).filter fun t => τ (t + 1) = t + 1).card ≤ Fintype.card k ∧ best L (q o) N ∅ ≤ ∑ t ∈ range N, f (w t).1 (w t).2 ⬝ᵥ θ o + p * τ N ∧
       ∀ h : ℕ → A, ∑ t ∈ range N, f (way (plain mv) z0 h t) (h t) ⬝ᵥ θ o ≤ ∑ t ∈ range N, f (w t).1 (w t).2 ⬝ᵥ θ o + p * τ N := by
+  intro L q
   have : Nonempty (Z × A) := ⟨(z0, Classical.arbitrary A)⟩
-  obtain ⟨w, b, τ, hw⟩ := believes_exists (saves mv z0) (fun ω (_ : Finset Z) (e : Z × A) => f e.1 e.2 ⬝ᵥ θ ω) o N ∅
-  have h1 := surprises (q := fun ω (_ : Finset Z) (e : Z × A) => f e.1 e.2 ⬝ᵥ θ ω) hw (saves_delay (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ o) h0 hp)
-  refine ⟨w, b, τ, hw, surprises_few (f := fun (_ : Finset Z) (e : Z × A) => f e.1 e.2) (fun _ _ _ => rfl) hw N, h1, fun h => ?_⟩
+  obtain ⟨g, c, all⟩ := believes_exists L q N ∅
+  refine ⟨g, c, fun o => ?_⟩
+  obtain ⟨w, b, τ, hw⟩ := all o
+  have h1 := surprises (q := q) hw.1 (saves_delay (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ o) (fun z a => (hθ o z a).1) fun z a => (hθ o z a).2)
+  refine ⟨w, b, τ, hw, surprises_few (f := fun (_ : Finset Z) (e : Z × A) => f e.1 e.2) (fun _ _ _ => rfl) hw.1 N, h1, fun h => ?_⟩
   have h2 := saves_more (mv := mv) (z0 := z0) (g := fun z a => f z a ⬝ᵥ θ o) N z0 ∅ (by simp)
   have h3 := plan_le (L := plain mv) (q := fun z a => f z a ⬝ᵥ θ o) z0 (w := h) (N := N) fun t _ => mem_univ _
   exact (h3.trans h2).trans h1
@@ -1163,6 +1189,253 @@ theorem bayes_plans {Ω Z A : Type*} [MeasurableSpace Ω] {μ : MeasureTheory.Me
     rw [add_zero]; exact hh.trans (plan_le z0 hm)
 end Worth
 
+/-! ### A late surprise costs little, but the rule may leave out an early test -/
+
+section Late
+variable {Ω Z A : Type*} {L : Learner Z A} {q : Ω → Z → A → ℝ} {o : Ω} {N : ℕ} {c p : ℝ} {z : ℕ → Z} {w : ℕ → A} {b : ℕ → Ω} {τ : ℕ → ℕ}
+
+lemma best_le {q : Z → A → ℝ} (hp : ∀ z a, q z a ≤ p) : ∀ n z, best L q n z ≤ n * p
+  | 0, _ => by simp [best]
+  | n + 1, z => sup'_le _ _ fun a _ => by push_cast; linarith [hp z a, best_le hp n (L.mv z a)]
+
+lemma best_nonneg {q : Z → A → ℝ} (h0 : ∀ z a, 0 ≤ q z a) : ∀ n z, 0 ≤ best L q n z
+  | 0, _ => le_rfl
+  | n + 1, z => by obtain ⟨a, ha⟩ := L.ne z; exact (add_nonneg (h0 z a) (best_nonneg h0 n _)).trans (best_ge n ha)
+
+/-- **A late surprise costs little.** `p`: the largest pay in any world of the class. A surprise in episode `t` costs one episode, and beyond that no more than the phase was long, nor more than `p` for each episode that is left. With `surprises` the last surprise alone would cost `p t`. -/
+theorem surprises_late (h : Believes L q o N z w b τ) (h0 : ∀ z a, 0 ≤ q o z a) (hp : ∀ ω z a, q ω z a ≤ p) (hc : 0 ≤ c) (delay : Delays L (q o) c) :
+    best L (q o) N (z 0) ≤ ∑ t ∈ range N, q o (z t) (w t) + ∑ t ∈ range N, if τ (t + 1) = t + 1 then p + min (((t : ℝ) + 1 - τ t) * c) ((N - (t + 1) : ℕ) * p) else 0 := by
+  have p0 : 0 ≤ p := (h0 (z 0) (w 0)).trans (hp _ _ _)
+  have hτ : ∀ t, τ (t + 1) = τ t ∨ τ (t + 1) = t + 1 := fun t => by rw [h.renew]; split_ifs <;> simp
+  have old : ∀ t, ¬ τ (t + 1) = t + 1 → q (b (τ t)) (z t) (w t) = q o (z t) (w t) := fun t ht => by
+    by_contra e; exact ht (by rw [h.renew, ite_eq_right e])
+  have h1 := account (L := L) (q := q o) (Q := fun s => q (b s)) (err := fun t => if τ (t + 1) = t + 1 then p else 0) h.move h.start hτ h.pick (fun t _ => ?_) (fun t => by split_ifs <;> linarith) (fun t _ _ => h.most t o fun _ _ => rfl) hc delay
+  · refine h1.trans ?_
+    rw [add_assoc, ← sum_add_distrib]
+    refine add_le_add le_rfl (sum_le_sum fun t _ => ?_)
+    unfold dashed LifeList.broken
+    split_ifs with e
+    · refine add_le_add le_rfl (min_le_min (by push_cast; exact le_rfl) ?_)
+      linarith [best_le (L := L) (hp (b (τ t))) (N - (t + 1)) (z (t + 1)), best_nonneg (L := L) h0 (N - (t + 1)) (z (t + 1))]
+    · rw [add_zero]
+  · by_cases e : τ (t + 1) = t + 1
+    · rw [ite_eq_left e]; linarith [hp (b (τ t)) (z t) (w t), h0 (z t) (w t)]
+    · rw [ite_eq_right e, add_zero, old t e]
+end Late
+
+/-! ### A test that is left out -/
+section Skipped
+
+/-- What may be done: prepare, use what was prepared, or earn. -/
+inductive Three | prepare | use | earn
+  deriving DecidableEq
+
+open Three
+
+/-- Use after `x` preparations, if it works: `η` from the first on, 1 from the `n`-th on. -/
+noncomputable def works (n : ℕ) (η : ℝ) (x : ℕ) : ℝ := if n ≤ x then 1 else if 1 ≤ x then η else 0
+
+/-- Two worlds: preparing works, or it does not. Earning pays `s` in both. -/
+noncomputable def pays (n : ℕ) (η s : ℝ) (o : Bool) (x : ℕ) : Three → ℝ
+  | prepare => 0
+  | use => if o then works n η x else 0
+  | earn => s
+
+/-- The state counts the preparations. Nothing is ever undone. -/
+def preps : Learner ℕ Three := ⟨fun _ => {prepare, use, earn}, fun _ => ⟨prepare, by simp⟩, fun x a => match a with | prepare => x + 1 | _ => x⟩
+
+variable {n m : ℕ} {η s : ℝ}
+
+lemma in_menu (x : ℕ) (a : Three) : a ∈ preps.menu x := by cases a <;> simp [preps]
+
+lemma works_le (h0 : 0 ≤ η) (h1 : η ≤ s) (h2 : s ≤ 1) (x : ℕ) : 0 ≤ works n η x ∧ works n η x ≤ 1 ∧ (x < n → works n η x ≤ s) := by
+  unfold works; split_ifs with a b
+  · exact ⟨zero_le_one, le_rfl, fun h => absurd a (by omega)⟩
+  · exact ⟨h0, h1.trans h2, fun _ => h1⟩
+  · exact ⟨le_rfl, zero_le_one, fun _ => h0.trans h1⟩
+
+/-- Where it works, no plan makes more than 1 for each episode after the preparations that are missing, or `s` for each. -/
+lemma best_works (h0 : 0 ≤ η) (h1 : η ≤ s) (h2 : s ≤ 1) : ∀ r x, best preps (pays n η s true) r x ≤ max ((r : ℝ) - (n - x : ℕ)) (r * s)
+  | 0, x => by simp [best]
+  | r + 1, x => sup'_le _ _ fun a _ => by
+    have h3 := works_le (n := n) h0 h1 h2 x
+    have s0 := h0.trans h1
+    have ih := fun y => best_works h0 h1 h2 r y
+    cases a with
+    | prepare =>
+      have h4 := ih (x + 1)
+      simp only [pays, preps, zero_add] at h4 ⊢
+      refine h4.trans (max_le_max ?_ ?_)
+      · have : ((n - x : ℕ) : ℝ) ≤ (n - (x + 1) : ℕ) + 1 := by exact_mod_cast (by omega : n - x ≤ n - (x + 1) + 1)
+        push_cast; linarith
+      · push_cast; linarith
+    | use =>
+      have h4 := ih x
+      simp only [pays, preps, ite_true] at h4 ⊢
+      rcases lt_or_ge x n with hx | hx
+      · have := h3.2.2 hx
+        rcases le_max_iff.1 h4 with h | h
+        · refine le_max_of_le_left ?_; push_cast; linarith
+        · refine le_max_of_le_right ?_; push_cast; linarith
+      · refine le_max_of_le_left ?_
+        have e : ((n - x : ℕ) : ℝ) = 0 := by exact_mod_cast (by omega : n - x = 0)
+        rw [e, sub_zero] at h4 ⊢
+        have : (r : ℝ) * s ≤ r := mul_le_of_le_one_right (Nat.cast_nonneg _) h2
+        rw [max_eq_left this] at h4
+        push_cast; linarith
+    | earn =>
+      have h4 := ih x
+      simp only [pays, preps] at h4 ⊢
+      rcases le_max_iff.1 h4 with h | h
+      · refine le_max_of_le_left ?_; push_cast; linarith
+      · refine le_max_of_le_right ?_; push_cast; linarith
+
+/-- Preparing until it is done and then using makes all of that. -/
+lemma best_prep (n : ℕ) (m : ℕ) : ∀ x ≤ n, (m : ℝ) ≤ best preps (pays n η s true) (n - x + m) x := by
+  have full : ∀ m : ℕ, (m : ℝ) ≤ best preps (pays n η s true) m n := fun m => by
+    induction m with
+    | zero => simp [best]
+    | succ m ih =>
+      refine le_trans ?_ (best_ge (L := preps) (q := pays n η s true) m (in_menu n use))
+      rw [show preps.mv n use = n from rfl]; simp only [pays, works, le_refl, ite_true]; push_cast; linarith
+  suffices h : ∀ j x, x + j = n → (m : ℝ) ≤ best preps (pays n η s true) (j + m) x by
+    exact fun x hx => h (n - x) x (by omega)
+  intro j
+  induction j with
+  | zero => intro x hx; rw [show x = n by omega, zero_add]; exact full m
+  | succ j ih =>
+    intro x hx
+    rw [show j + 1 + m = (j + m) + 1 by omega]
+    refine (ih (x + 1) (by omega)).trans (le_trans ?_ (best_ge (L := preps) (q := pays n η s true) (j + m) (in_menu x prepare)))
+    simp [pays, preps]
+
+/-- Where it does not work, earning is all there is. -/
+lemma best_fails (hs : 0 ≤ s) : ∀ r x, best preps (pays n η s false) r x = r * s
+  | 0, x => by simp [best]
+  | r + 1, x => by
+    refine le_antisymm (sup'_le _ _ fun a _ => ?_) (le_trans ?_ (best_ge (L := preps) (q := pays n η s false) r (in_menu x earn)))
+    · rw [best_fails hs r]; cases a <;> simp only [pays, Bool.false_eq_true, ite_false] <;> push_cast <;> linarith
+    · rw [best_fails hs r]; simp only [pays]; push_cast; linarith
+
+/-- **The best world is believed and the test left out.** Two worlds, no noise, nothing undone, `n + m` episodes. Where preparing does not work, every life of the rule of `surprises`, however ties are broken, prepares `n` times before it finds out, and makes at most `m s`; the best plan makes `(n + m) s`. With `n` large against `m` that is as small a share as one likes.
+Yet one preparation and one use tell the worlds apart, if `η > 0`: the two plans `h` begin alike, are told apart by the second pay, and lose at most 2 in either world. So here the loss is not in the bound but in the rule, and an agent that weighs both worlds makes nearly all. -/
+theorem tests_skipped (hn : 1 ≤ n) (hm : 1 ≤ m) (h0 : 0 < η) (h1 : η ≤ s) (h2 : s < 1) (hs : (n + m) * s < m) :
+    (∀ z w b τ, Believes preps (pays n η s) false (n + m) z w b τ → z 0 = 0 → ∑ t ∈ range (n + m), pays n η s false (z t) (w t) ≤ m * s) ∧
+    best preps (pays n η s false) (n + m) 0 = (n + m : ℕ) * s ∧
+    ∃ h : Bool → ℕ → Three, h true 0 = h false 0 ∧ h true 1 = h false 1 ∧ pays n η s true (way preps 0 (h true) 1) (h true 1) ≠ pays n η s false (way preps 0 (h false) 1) (h false 1) ∧
+      ∀ o, best preps (pays n η s o) (n + m) 0 ≤ ∑ t ∈ range (n + m), pays n η s o (way preps 0 (h o) t) (h o t) + 2 := by
+  have s0 : 0 < s := h0.trans_le h1
+  have hsN : ∀ r : ℕ, r ≤ n + m → (r : ℝ) * s < m := fun r hr => lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by exact_mod_cast hr) s0.le) hs
+  refine ⟨fun z w b τ h hz => ?_, by rw [best_fails s0.le], ?_⟩
+  · -- as long as it only prepares, it believes that this works, and goes on
+    have key : ∀ t ≤ n, z t = t ∧ (∀ j < t, w j = prepare) ∧ τ t = 0 := fun t => by
+      have hb : b 0 = true := by
+        by_contra e
+        have h3 := h.most 0 true fun j hj => absurd hj (Nat.not_lt_zero _)
+        rw [Bool.eq_false_iff.2 e, Nat.sub_zero, hz, best_fails s0.le] at h3
+        have h4 := best_prep (η := η) (s := s) n m 0 (Nat.zero_le _)
+        rw [Nat.sub_zero] at h4
+        linarith [hsN (n + m) le_rfl]
+      induction t with
+      | zero => exact fun _ => ⟨by simpa using hz, fun j hj => absurd hj (Nat.not_lt_zero _), h.start⟩
+      | succ t ih =>
+        intro ht
+        obtain ⟨a1, a2, a3⟩ := ih (by omega)
+        have hw : w t = prepare := by
+          have h3 := (h.pick t).2 (by omega)
+          rw [a3, hb, a1] at h3
+          have h4 := best_prep (η := η) (s := s) n m t (by omega)
+          rw [show n - t + m = n + m - t by omega, h3] at h4
+          have h5 := fun y => best_works (n := n) (η := η) h0.le h1 h2.le (n + m - t - 1) y
+          have h6 : ((n + m - t - 1 : ℕ) : ℝ) - (n - t : ℕ) = m - 1 := by
+            have : n + m - t - 1 + 1 = (n - t) + m := by omega
+            have := congrArg (Nat.cast (R := ℝ)) this
+            push_cast at this ⊢; linarith
+          have h7 := hsN (n + m - t - 1) (by omega)
+          have h8 := hsN (n + m - t - 1 + 1) (by omega)
+          push_cast at h8
+          have h9 := (works_le (n := n) h0.le h1 h2.le t).2.2 (by omega)
+          have h10 := h5 t
+          rw [h6] at h10
+          cases hw : w t with
+          | prepare => rfl
+          | use =>
+            exfalso
+            rw [hw] at h4; simp only [pays, preps, ite_true] at h4 h10
+            rcases le_max_iff.1 h10 with h | h <;> linarith
+          | earn =>
+            exfalso
+            rw [hw] at h4; simp only [pays, preps] at h4 h10
+            rcases le_max_iff.1 h10 with h | h <;> linarith
+        refine ⟨by rw [h.move, a1, hw]; rfl, fun j hj => ?_, by rw [h.renew, a3, hw]; simp [pays]⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.1 hj with h' | rfl
+        exacts [a2 j h', hw]
+    obtain ⟨-, a2, -⟩ := key n le_rfl
+    rw [sum_range_add, sum_eq_zero fun t ht => by rw [a2 t (mem_range.1 ht)]; rfl, zero_add]
+    refine (sum_le_card_nsmul _ _ s fun t _ => ?_).trans_eq (by rw [card_range, nsmul_eq_mul])
+    cases w (n + t) <;> simp [pays, s0.le]
+  · let h : Bool → ℕ → Three := fun o t => if t = 0 then prepare else if t = 1 then use else if o then (if t ≤ n then prepare else use) else earn
+    refine ⟨h, rfl, rfl, ?_, fun o => ?_⟩
+    · have hw : 0 < works n η 1 := by unfold works; split_ifs <;> first | exact zero_lt_one | exact h0 | omega
+      simp only [h, way, preps, pays]; simpa using hw.ne'
+    · cases o with
+      | false =>
+        rw [best_fails s0.le]
+        have : ∀ t : ℕ, (t : ℝ) * s - 2 * s ≤ ∑ i ∈ range t, pays n η s false (way preps 0 (h false) i) (h false i) ∧ 0 ≤ ∑ i ∈ range t, pays n η s false (way preps 0 (h false) i) (h false i) := fun t => by
+          induction t with
+          | zero => simp; linarith
+          | succ t ih =>
+            rw [sum_range_succ]; push_cast
+            rcases Nat.lt_or_ge t 2 with ht | ht
+            · have : pays n η s false (way preps 0 (h false) t) (h false t) = 0 := by
+                rcases (by omega : t = 0 ∨ t = 1) with rfl | rfl <;> simp [h, pays]
+              rw [this, add_zero]
+              have : (t : ℝ) + 1 ≤ 2 := by exact_mod_cast ht
+              exact ⟨by nlinarith [ih.2], ih.2⟩
+            · have : pays n η s false (way preps 0 (h false) t) (h false t) = s := by
+                simp [h, pays, show t ≠ 0 by omega, show t ≠ 1 by omega]
+              rw [this]; exact ⟨by linarith [ih.1], by linarith [ih.2]⟩
+        linarith [(this (n + m)).1]
+      | true =>
+        have b1 := best_works (n := n) (η := η) h0.le h1 h2.le (n + m) 0
+        rw [Nat.sub_zero, max_eq_left (by push_cast; linarith)] at b1
+        have st : ∀ t, 1 ≤ t → way preps 0 (h true) t = if t ≤ n + 1 then max 1 (t - 1) else n := fun t => by
+          induction t with
+          | zero => intro h; omega
+          | succ t ih =>
+            intro _
+            rcases Nat.eq_zero_or_pos t with rfl | ht
+            · simp [way, h, preps]
+            · rw [way, ih ht]
+              rcases (by omega : t = 1 ∨ 2 ≤ t) with rfl | h2
+              · simp only [h, preps]; simp; intro; omega
+              · by_cases hn' : t ≤ n
+                · simp only [h, preps, show t ≠ 0 by omega, show t ≠ 1 by omega, hn', show t ≤ n + 1 by omega, show t + 1 ≤ n + 1 by omega, ite_true, ite_false]; omega
+                · simp only [h, preps, show t ≠ 0 by omega, show t ≠ 1 by omega, hn', show ¬ t + 1 ≤ n + 1 by omega, ite_true, ite_false]
+                  split_ifs <;> omega
+        have b2 : ∀ t : ℕ, (t : ℝ) - (n + 1) ≤ ∑ i ∈ range t, pays n η s true (way preps 0 (h true) i) (h true i) ∧ 0 ≤ ∑ i ∈ range t, pays n η s true (way preps 0 (h true) i) (h true i) := fun t => by
+          induction t with
+          | zero => rw [range_zero, sum_empty, Nat.cast_zero]; exact ⟨by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)], le_rfl⟩
+          | succ t ih =>
+            rw [sum_range_succ]; push_cast
+            have g0 : 0 ≤ pays n η s true (way preps 0 (h true) t) (h true t) := by
+              cases h true t <;> simp [pays, s0.le, (works_le (n := n) h0.le h1 h2.le _).1]
+            refine ⟨?_, by linarith [ih.2]⟩
+            rcases Nat.lt_or_ge t (n + 1) with ht | ht
+            · have : (t : ℝ) + 1 ≤ n + 1 := by exact_mod_cast ht
+              linarith [ih.2]
+            · have e : pays n η s true (way preps 0 (h true) t) (h true t) = 1 := by
+                rw [st t (by omega)]
+                rcases (by omega : t = 1 ∨ 2 ≤ t) with rfl | h2
+                · omega
+                · have : h true t = use := by simp only [h, show t ≠ 0 by omega, show t ≠ 1 by omega, show ¬ t ≤ n by omega, ite_true, ite_false]
+                  rw [this]; simp only [pays, ite_true, works]
+                  rw [ite_eq_left]; split_ifs <;> omega
+              rw [e]; linarith [ih.1]
+        have := (b2 (n + m)).1
+        push_cast at this b1 ⊢; linarith
+end Skipped
+
 end Plans
 end Bamdp
 
@@ -1201,3 +1474,5 @@ end Bamdp
 #print axioms Bamdp.Plans.spoilt
 #print axioms Bamdp.Plans.blocks
 #print axioms Bamdp.Plans.bayes_plans
+#print axioms Bamdp.Plans.surprises_late
+#print axioms Bamdp.Plans.tests_skipped

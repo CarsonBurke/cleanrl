@@ -1,26 +1,25 @@
 import BamdpBeliefOnlyRate
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Follow one campaign for a whole block of episodes
 
-`BamdpBeliefOnly` draws a time scale before every episode. Here a drawn length is kept: draw `h`, follow the best plan for `h` episodes for `h` episodes, then draw again. The chance of `h` is its share `v h` divided by
-the least expected loss over `h` episodes.
+Draw a length, follow the best plan for that many episodes to its end, then draw again. The chance of a length is its share divided by the least expected loss over that many episodes.
 
-`blocks_ratio`: over `N` episodes this loses at most `(∑ v h)⁻¹` times the least loss over `M` episodes, where the sum is over the lengths from `N` to `M`. Nothing else enters. For `M ≤ 2 N` this is at most
-  `2 (∑ v h)⁻¹` times what any agent loses over `N` episodes (`blocks_any`).
-`blocks_grid`: lengths `2 ^ k` with shares `s k`: the factor is `2 / s ⌈log₂ N⌉`. So `2 K` for `K` equal shares that reach `N`, `2 (k + 1)(k + 2)` for the first shares and about `2 k (log₂ k)²` for those of `better`: a
-  third of the factors for a new draw every episode.
-`blocks_free`: no grid. Any length `h` may be drawn, with share `1 / (1 + log₂ h) - 1 / (1 + log₂ (h + 1))`. The factor is `2 (1 + log₂ N)(2 + log₂ N)`.
-`doubling_ratio`: no draw. Best plans for 1, 2, 4, 8, ... episodes one after the other, each from the belief held by then: factor `⌊log₂ N⌋ + 1`.
+* `blocks_scale_free`: the shares are the scale-free law, density `1 / x`, up to twice a bound `L` on the life. For every prior and every life of `N ≤ L` episodes the rule loses at most `2 (1 + log₂ L)` times what any agent loses.
+  There is no grid and no share to choose. `scale_free_best`: no other law gives a smaller bound here.
+* `blocks_free`: no bound on the life. Then `1 / x` has no finite total and the law `P (length ≥ x) = 1 / (1 + log₂ x)` takes its place, with factor `2 (1 + log₂ N)(2 + log₂ N)`.
+* `doubling_any`: no draw and no bound. Plan for as many episodes as have been lived, plus one: blocks of 1, 2, 4, ... episodes, each from the belief held by then. The factor is `⌊log₂ N⌋ + 1`.
+* `blocks_ratio`: any shares `v`, and plans within a factor `C` of the best of a set of plans: `C (∑ v h)⁻¹` times the least loss of the set over `M` episodes, the sum being over the lengths from `N` to `M`. A grid `2 ^ k` is one
+  choice of `v`. The proof does not need it.
 
 Proof. The least loss over `M` episodes does not rise on average, whatever is played, since what is learned can be ignored (`least_fall`). A block of `N` episodes or more is the last one, so the lengths from `N` to `M` are paid for
-once, and by the draw they are the fixed part `∑ v h` of all that is spent. The life ending in mid block does no harm: a block counts in full, which is only more. The draw `blocks_ratio` allows for plans within a factor `C` of the best
-from any set of plans, at the price of the factor `C`.
+once, and by the draw they are the fixed part `∑ v h` of all that is spent. The life ending in mid block does no harm: a block counts in full, which is only more.
 
 What it does not say.
-* The rule remembers how far it is in its block, and `doubling` which block it is in. So these are not rules that read only the belief, and `belief_only_unbounded` does not apply. `anytime` has factor 4, but plans from the prior alone.
-* The plans for `h` episodes are Bayes-optimal plans, unless a smaller set is chosen. Then the comparison is with that set only.
+* The plans are best plans for `h` episodes, not campaigns at a discount, and they still have to be computed.
+* The rule remembers what is left of its block, and doubling remembers the number of blocks, so neither depends on the belief alone.
+* An agent that knows `N` needs none of this: the best plan for the episodes that are left is the optimum.
 * A factor of this size says little when never learning is within it too.
 -/
 
@@ -141,7 +140,7 @@ lemma bill_le {B : ℝ≥0∞} (hc : ∀ σ θ, G.cost σ θ ≤ B) (ν : Measur
   rw [lintegral_const, measure_univ, mul_one]
 
 /-- The total weight of the draw is a positive number, so the chances add up to 1. -/
-lemma total_ok {B C : ℝ≥0∞} (hB : B ≠ ∞) (hC : C ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {v : ℕ → ℝ≥0∞} (hv : ∑' h, v h = 1) (ν : Measure Θ) [IsProbabilityMeasure ν]
+lemma total_ok {B C : ℝ≥0∞} (hB : B ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {v : ℕ → ℝ≥0∞} (hv : ∑' h, v h = 1) (ν : Measure Θ) [IsProbabilityMeasure ν]
     (hg : ∀ h, g ν h ∈ 𝒢 ∧ blockPrice G g ν h ≤ C * low G 𝒢 (h + 1) ν) (z : ¬ ∃ i, blockPrice G g ν i = 0) :
     (∑' i, v i * (blockPrice G g ν i)⁻¹) ≠ 0 ∧ (∑' i, v i * (blockPrice G g ν i)⁻¹) ≠ ∞ ∧ low G 𝒢 1 ν ≠ 0 := by
   have pt : ∀ h, blockPrice G g ν h ≠ ∞ := fun h => ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hB) (bill_le hc ν _ _)
@@ -154,12 +153,12 @@ lemma total_ok {B C : ℝ≥0∞} (hB : B ≠ ∞) (hC : C ≠ ∞) (hc : ∀ σ
     calc _ ≤ ∑' i, v i * (low G 𝒢 1 ν)⁻¹ := ENNReal.tsum_le_tsum fun i => mul_le_mul_right (ENNReal.inv_le_inv.2 ((low_mono (by omega) ν).trans (iInf₂_le _ (hg i).1))) _
       _ = _ := by rw [ENNReal.tsum_mul_right, hv, one_mul]
 
-theorem chance_sum {B C : ℝ≥0∞} (hB : B ≠ ∞) (hC : C ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {v : ℕ → ℝ≥0∞} (hv : ∑' h, v h = 1) (ν : Measure Θ) [IsProbabilityMeasure ν]
+theorem chance_sum {B C : ℝ≥0∞} (hB : B ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {v : ℕ → ℝ≥0∞} (hv : ∑' h, v h = 1) (ν : Measure Θ) [IsProbabilityMeasure ν]
     (hg : ∀ h, g ν h ∈ 𝒢 ∧ blockPrice G g ν h ≤ C * low G 𝒢 (h + 1) ν) : ∑' h, chance G g v ν h = 1 := by
   by_cases z : ∃ i, blockPrice G g ν i = 0
   · simp only [chance, dif_pos z, tsum_ite_eq]
   · simp only [chance, dif_neg z]
-    obtain ⟨h1, h2, -⟩ := total_ok hB hC hc hv ν hg z
+    obtain ⟨h1, h2, -⟩ := total_ok hB hc hv ν hg z
     rw [ENNReal.tsum_mul_right, ENNReal.mul_inv_cancel h1 h2]
 
 /-- **Blocks.** The factor is one over the share of the lengths from `N` to `M`. -/
@@ -191,8 +190,8 @@ theorem blocks_ratio {B C : ℝ≥0∞} (hB : B ≠ ∞) (hC : C ≠ ∞) (hc : 
       rw [Classical.choose_spec z, zero_add]; split_ifs
       · exact zero_le
       · exact le_rfl
-    obtain ⟨z1, z2, l1⟩ := total_ok hB hC hc hv ν (hg ν) z
-    have hsum := chance_sum hB hC hc hv ν (hg ν)
+    obtain ⟨z1, z2, l1⟩ := total_ok hB hc hv ν (hg ν) z
+    have hsum := chance_sum hB hc hv ν (hg ν)
     set Z := ∑' i, v i * (blockPrice G g ν i)⁻¹ with hZ
     have p0 : ∀ h, blockPrice G g ν h ≠ 0 := fun h h' => z ⟨h, h'⟩
     have pt : ∀ h, blockPrice G g ν h ≠ ∞ := fun h => ne_top_of_le_ne_top (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hB) (bill_le hc ν _ _)
@@ -270,43 +269,77 @@ theorem blocks_any (G : World Θ J Y Pl) {B : ℝ≥0∞} (hB : B ≠ ∞) (hc :
       (_ : ∀ h ∈ A, N ≤ h + 1 ∧ h + 1 ≤ 2 * N) (_ : ∑ h ∈ A, v h ≠ 0),
       ∫⁻ θ, run G (fun _ => chance G g v) g μ N 0 0 f [] θ ∂μ ≤ 2 * (∑ h ∈ A, v h)⁻¹ * ∫⁻ θ, G.loss w s N [] θ ∂μ := by
   obtain ⟨g, hg⟩ := exists_best G
-  refine ⟨g, fun ν _ => chance_sum hB ENNReal.one_ne_top hc hv ν (hg ν), fun μ _ I _ w hw s f N A hA hW => ?_⟩
+  refine ⟨g, fun ν _ => chance_sum hB hc hv ν (hg ν), fun μ _ I _ w hw s f N A hA hW => ?_⟩
   refine (blocks_ratio hB ENNReal.one_ne_top hc hv hg N (N + N) A (fun h hh => ⟨(hA h hh).1, by have := (hA h hh).2; omega⟩) hW μ f).trans ?_
   rw [one_mul, mul_comm (2 : ℝ≥0∞), mul_assoc]
   exact mul_le_mul_right (low_twice N μ hw s).2 _
 
-/-- Lengths `2 ^ k` with shares `s k`: the factor is `2 / s ⌈log₂ N⌉`. -/
-theorem blocks_grid (G : World Θ J Y Pl) {B : ℝ≥0∞} (hB : B ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {s : ℕ → ℝ≥0∞} (hs : ∑' k, s k = 1) :
-    ∃ (d : Measure Θ → ℕ → ℝ≥0∞) (g : Measure Θ → ℕ → Hist J Y → Pl), (∀ (ν : Measure Θ) [IsProbabilityMeasure ν], ∑' h, d ν h = 1) ∧
-    ∀ (μ : Measure Θ) [IsProbabilityMeasure μ] (I : Type) [Fintype I] (w : Hist J Y → I → ℝ≥0∞) (_ : ∀ H, ∑ i, w H i = 1) (t : Hist J Y → I → Pl) (f : Hist J Y → Pl) (N : ℕ) (_ : s (Nat.clog 2 N) ≠ 0),
-      ∫⁻ θ, run G (fun _ => d) g μ N 0 0 f [] θ ∂μ ≤ 2 * (s (Nat.clog 2 N))⁻¹ * ∫⁻ θ, G.loss w t N [] θ ∂μ := by
-  set v : ℕ → ℝ≥0∞ := fun h => ∑' k, if h = 2 ^ k - 1 then s k else 0 with hv
-  have hv1 : ∑' h, v h = 1 := by rw [hv, ENNReal.tsum_comm, ← hs]; exact tsum_congr fun k => by rw [tsum_ite_eq]
-  obtain ⟨g, h1, h2⟩ := blocks_any G hB hc hv1
-  refine ⟨chance G g v, g, h1, fun μ _ I _ w hw t f N hN => ?_⟩
+noncomputable def lg (h : ℕ) : ℝ := Real.log h / Real.log 2
+lemma lg_nonneg {m : ℕ} (hm : 1 ≤ m) : 0 ≤ lg m := div_nonneg (Real.log_nonneg (by exact_mod_cast hm)) (Real.log_nonneg (by norm_num))
+
+/-! ### The scale-free law
+
+A length `x` drawn from the density `1 / x` between 1 and `2 L`, rounded down. `L` is a bound on the life. -/
+
+/-- Chance, before the price, that `x` rounds down to `h + 1`. -/
+noncomputable def evenShare (L h : ℕ) : ℝ≥0∞ := if h + 1 < 2 * L then ENNReal.ofReal ((∫ x in ((h + 1 : ℕ) : ℝ)..((h + 2 : ℕ) : ℝ), x⁻¹) / Real.log (2 * L)) else 0
+
+lemma evenShare_sum {L : ℕ} (hL : 1 ≤ L) (a : ℕ) : ∀ b, a + b + 1 ≤ 2 * L → ∑ h ∈ Finset.Ico a (a + b), evenShare L h = ENNReal.ofReal ((Real.log (a + b + 1 : ℕ) - Real.log (a + 1 : ℕ)) / Real.log (2 * L))
+  | 0, _ => by simp
+  | b + 1, hb => by
+    have l0 : 0 < Real.log (2 * L) := Real.log_pos (by have : (1 : ℝ) ≤ L := by exact_mod_cast hL
+                                                       linarith)
+    have m : ∀ {i j : ℕ}, 1 ≤ i → i ≤ j → Real.log i ≤ Real.log j := fun hi hj => Real.log_le_log (by exact_mod_cast hi) (by exact_mod_cast hj)
+    rw [← add_assoc, Finset.sum_Ico_succ_top (by omega), evenShare_sum hL a b (by omega), evenShare, if_pos (by omega), integral_inv_of_pos (by positivity) (by positivity), Real.log_div (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (div_nonneg (sub_nonneg.2 (m (by omega) (by omega))) l0.le) (div_nonneg (sub_nonneg.2 (m (by omega) (by omega))) l0.le)]
+    congr 1; rw [← add_div]; congr 1; ring
+
+lemma evenShare_one {L : ℕ} (hL : 1 ≤ L) : ∑' h, evenShare L h = 1 := by
+  have z : ∀ h ∉ Finset.Ico 0 (0 + (2 * L - 1)), evenShare L h = 0 := fun h hh => if_neg (by rw [Finset.mem_Ico] at hh; omega)
+  rw [tsum_eq_sum z, evenShare_sum hL 0 _ (by omega)]
+  have l0 : Real.log (2 * L) ≠ 0 := (Real.log_pos (by have : (1 : ℝ) ≤ L := by exact_mod_cast hL
+                                                      linarith)).ne'
+  rw [show 0 + (2 * L - 1) + 1 = 2 * L by omega]; push_cast
+  rw [Real.log_one, sub_zero, div_self l0, ENNReal.ofReal_one]
+
+/-- **The scale-free law.** Draw `x` from the density `1 / x`, weighed by one over the least loss over that many episodes. Follow the best plan for that long. Draw again. One rule for every prior and every life of up to `L`
+episodes, within `2 (1 + log₂ L)` of any agent. -/
+theorem blocks_scale_free (G : World Θ J Y Pl) {B : ℝ≥0∞} (hB : B ≠ ∞) (hc : ∀ σ θ, G.cost σ θ ≤ B) {L : ℕ} (hL : 1 ≤ L) :
+    ∃ g : Measure Θ → ℕ → Hist J Y → Pl, (∀ (ν : Measure Θ) [IsProbabilityMeasure ν], ∑' h, chance G g (evenShare L) ν h = 1) ∧
+    ∀ (μ : Measure Θ) [IsProbabilityMeasure μ] (I : Type) [Fintype I] (w : Hist J Y → I → ℝ≥0∞) (_ : ∀ H, ∑ i, w H i = 1) (s : Hist J Y → I → Pl) (f : Hist J Y → Pl) (N : ℕ) (_ : N ≤ L),
+      ∫⁻ θ, run G (fun _ => chance G g (evenShare L)) g μ N 0 0 f [] θ ∂μ ≤ ENNReal.ofReal (2 * (1 + lg L)) * ∫⁻ θ, G.loss w s N [] θ ∂μ := by
+  obtain ⟨g, h1, h2⟩ := blocks_any G hB hc (evenShare_one hL)
+  refine ⟨g, h1, fun μ _ I _ w hw s f N hN => ?_⟩
   rcases Nat.eq_zero_or_pos N with rfl | hN'
   · simp [run]
-  set k := Nat.clog 2 N
-  have hk : s k ≤ v (2 ^ k - 1) := (le_of_eq (if_pos rfl).symm).trans (ENNReal.le_tsum (f := fun i => if 2 ^ k - 1 = 2 ^ i - 1 then s i else 0) k)
-  have p1 : N ≤ 2 ^ k := Nat.le_pow_clog (by norm_num) N
-  have p2 : 2 ^ k ≤ 2 * N := by
-    rcases Nat.lt_or_ge 1 N with h | h
-    · have := Nat.pow_pred_clog_lt_self (b := 2) h
-      have e : 2 ^ k = 2 * 2 ^ (k - 1) := by rw [← pow_succ']; congr 1; have := Nat.clog_pos (b := 2) (by norm_num) h; omega
-      rw [e]; exact Nat.mul_le_mul_left 2 this.le
-    · have : N = 1 := by omega
-      simp [k, this]
-  have h0 : ∑ h ∈ {2 ^ k - 1}, v h ≠ 0 := by rw [Finset.sum_singleton]; exact fun h => hN (le_antisymm (h ▸ hk) zero_le)
-  refine (h2 μ I w hw t f N {2 ^ k - 1} (fun h hh => by rw [Finset.mem_singleton.1 hh]; omega) h0).trans ?_
-  rw [Finset.sum_singleton]
-  exact mul_le_mul_left (mul_le_mul_right (ENNReal.inv_le_inv.2 hk) _) _
+  have l0 := lg_nonneg hL
+  have t : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have c0 : 0 < 1 + lg L := by linarith
+  have e : ∑ h ∈ Finset.Ico (N - 1) (N - 1 + N), evenShare L h = ENNReal.ofReal (1 + lg L)⁻¹ := by
+    rw [evenShare_sum hL _ _ (by omega)]; congr 1
+    rw [show N - 1 + N + 1 = 2 * N by omega, show N - 1 + 1 = N by omega]; push_cast
+    rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by norm_num) (by positivity), lg]; field_simp; ring
+  have := h2 μ I w hw s f N (Finset.Ico (N - 1) (N - 1 + N)) (fun h hh => by have := Finset.mem_Ico.1 hh; omega) (by rw [e]; exact (ENNReal.ofReal_pos.2 (inv_pos.2 c0)).ne')
+  rw [e, ENNReal.ofReal_inv_of_pos c0, inv_inv] at this
+  rwa [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat]
 
-/-- **No grid.** Any length `h` may be drawn, with share `1 / (1 + log₂ h) - 1 / (1 + log₂ (h + 1))`. -/
-noncomputable def lg (h : ℕ) : ℝ := Real.log h / Real.log 2
+/-- No law of lengths does better in `blocks_any`: each has a life `N = 2 ^ k` of up to `2 ^ K` episodes with a share of at most `1 / (1 + K)` for the lengths from `N` up to `2 N`, and `1 / x` gives this share to every `N`. -/
+theorem scale_free_best {v : ℕ → ℝ≥0∞} (hv : ∑' h, v h = 1) (K : ℕ) : ∃ k ≤ K, ∑ h ∈ Finset.Ico (2 ^ k - 1) (2 ^ (k + 1) - 1), v h ≤ ((K + 1 : ℕ) : ℝ≥0∞)⁻¹ := by
+  by_contra! h
+  have s : ∀ n, ∑ k ∈ Finset.range n, ∑ h ∈ Finset.Ico (2 ^ k - 1) (2 ^ (k + 1) - 1), v h = ∑ h ∈ Finset.Ico 0 (2 ^ n - 1), v h := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Finset.sum_range_succ, ih, Finset.sum_Ico_consecutive _ (Nat.zero_le _) (Nat.sub_le_sub_right (Nat.pow_le_pow_right (by norm_num) (by omega)) 1)]
+  have l : ∑ k ∈ Finset.range (K + 1), ((K + 1 : ℕ) : ℝ≥0∞)⁻¹ < ∑ k ∈ Finset.range (K + 1), ∑ h ∈ Finset.Ico (2 ^ k - 1) (2 ^ (k + 1) - 1), v h :=
+    ENNReal.sum_lt_sum_of_nonempty ⟨0, by simp⟩ fun k hk => h k (by have := Finset.mem_range.1 hk; omega)
+  rw [s, Finset.sum_const, Finset.card_range, nsmul_eq_mul, ENNReal.mul_inv_cancel (by simp) (ENNReal.natCast_ne_top _)] at l
+  exact absurd (l.trans_le (hv ▸ ENNReal.sum_le_tsum _)) (lt_irrefl _)
+
+/-! ### No bound on the life -/
+
+/-- Without a bound on the life `1 / x` has no finite total. The nearest law here is `P (length ≥ x) = 1 / (1 + log₂ x)`, rounded down. -/
 noncomputable def tailShare (h : ℕ) : ℝ := 1 / (1 + lg h)
 noncomputable def freeShare (h : ℕ) : ℝ≥0∞ := ENNReal.ofReal (tailShare (h + 1) - tailShare (h + 2))
-
-lemma lg_nonneg {m : ℕ} (hm : 1 ≤ m) : 0 ≤ lg m := div_nonneg (Real.log_nonneg (by exact_mod_cast hm)) (Real.log_nonneg (by norm_num))
 
 lemma tailShare_anti {m n : ℕ} (hm : 1 ≤ m) (h : m ≤ n) : tailShare n ≤ tailShare m := by
   have h0 := lg_nonneg hm
@@ -365,7 +398,8 @@ end Bamdp.Target
 
 #print axioms Bamdp.Target.blocks_ratio
 #print axioms Bamdp.Target.blocks_any
-#print axioms Bamdp.Target.blocks_grid
+#print axioms Bamdp.Target.blocks_scale_free
+#print axioms Bamdp.Target.scale_free_best
 #print axioms Bamdp.Target.blocks_free
 #print axioms Bamdp.Target.doubling_ratio
 #print axioms Bamdp.Target.doubling_any

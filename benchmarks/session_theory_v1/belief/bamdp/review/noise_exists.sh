@@ -15,4 +15,4 @@ build() { # a module after the modules it imports
   lean -Dpp.unicode.fun=true -DmaxSynthPendingDepth=3 -DautoImplicit=false -o "$over/$f.olean" -i "$over/$f.ilean" "$ml/$f.lean" > /dev/null
 }
 build Mathlib.Probability.Independence.InfinitePi
-lean "$here/NoiseExists.lean"
+for f in NoiseExists CoinWorld; do lean "$here/$f.lean"; done

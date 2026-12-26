@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Compile the files here in order against the oleans that ../../check.sh made. Prints axioms; what it writes goes to a scratch directory that is removed.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); base=${LEAN_SESSION_HOME:-$HOME/.cache/lean-session-theory}
+export ELAN_HOME=$base/elan PATH=$base/elan/bin:$PATH
+out=$(mktemp -d /var/tmp/untilwrong.XXXXXX); trap 'rm -rf "$out"' EXIT
+cd "$base/proj"
+LEAN_PATH=$(lake env printenv LEAN_PATH):$base/bamdp_olean:$out; export LEAN_PATH
+for f in UntilWrongChecks UntilWrongPrior UntilWrongPlain UntilWrongMoves UntilWrongToGo UntilWrongLadder UntilWrongLossy UntilWrongCourse UntilWrongLeast UntilWrongAccount UntilWrongSmooth UntilWrongBayes UntilWrongHeld UntilWrongDoubt UntilWrongUntold UntilWrongOwn UntilWrongActs UntilWrongStep UntilWrongAgain UntilWrongBetween UntilWrongBest UntilWrongKept UntilWrongMoved UntilWrongFree UntilWrongSlow UntilWrongGait UntilWrongPrice UntilWrongVector UntilWrongEpisodes UntilWrongGaitAgent UntilWrongKept2 UntilWrongLinear UntilWrongAdapts UntilWrongKeyed UntilWrongOnePass UntilWrongLinearFloor UntilWrongFullBelief UntilWrongFading UntilWrongPriced UntilWrongNextKeys UntilWrongFall UntilWrongKeepLiving UntilWrongLeastPlan UntilWrongAdapting UntilWrongAny UntilWrongByDone UntilWrongHeldPrice UntilWrongDelayed UntilWrongBend UntilWrongLinearEpisodes UntilWrongBentBelief UntilWrongByDoneChance UntilWrongCornersByDirection UntilWrongOneLine UntilWrongDelayedConstant UntilWrongOneLineCorners UntilWrongOneLineMemory UntilWrongLists UntilWrongHonestErase UntilWrongLinearKicks UntilWrongByMeanAny UntilWrongOwnCritic UntilWrongOwnAnyWays UntilWrongRoot UntilWrongWholeSum UntilWrongOneEquation UntilWrongAnyBody UntilWrongSlowCritic UntilWrongEnoughBits UntilWrongOneTheorem; do lean -R "$here" -o "$out/$f.olean" "$here/$f.lean"; done
