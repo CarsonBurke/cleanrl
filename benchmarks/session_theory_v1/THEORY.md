@@ -1811,5 +1811,6 @@ the Bayes agent leaves; and two priors with the same forecasts and the same doub
 life; that bound, along the rival's life, is assumed. By hand: near-Bayes is the same as there being a lower bound on loss that holds at every step and starts near the agent's own loss, so this restates the aim and doesn't make it easier.
 
 **Can such a memory come from return alone?** News that is bought, kept and used pays only if all of it is there. With a coin for each of `n + 1` decisions, the new way with chance `t`, the mean gain is below zero whenever `t ^ n < c / (g + c)`
-(`apart_trap`), `c` the cost and `g` the gain of the whole. With ONE coin held throughout it is `t g`, for every `t` (`held_gain`). So no bonus is needed for the direction, if whole ways of acting and writing vary and are held until the news pays. Not shown:
+(`apart_trap`), `c` the cost and `g` the gain of the whole. With ONE coin held throughout it is `t g`, for every `t` (`held_gain`). So no bonus is needed for the direction, if whole ways of acting and writing vary and are held until the news pays. The coin and `t` are means of the proof, not knobs: what varies can be the
+memory itself, and then the agent's own writes decide how long it lasts. Not shown: that this comes out well,
 how a good way is found, how likely one is to be drawn (`t` may be tiny), or how many lives it takes to see `t g` in the noise.

@@ -15,6 +15,8 @@ An agent has an old and a new way to act and write at each of its decisions, and
 
 So return alone is enough for the direction, if what varies is whole ways of acting and writing, held for as long as the news takes to pay. How long that is belongs to the world and not to this file.
 
+`t` and the coin are means of the proof, not parts for an agent: no rate of noise and no time to hold it is meant to be set. What varies can be the memory itself. Then it lasts just as long as the agent's own writes leave it, and those answer to the return like all else. That this comes out well is not shown.
+
 ## Limits
 
 * A comparison of two GIVEN ways. How the new one is found isn't said, nor how likely a draw is to be a good one: `held_gain` has the factor `t`, and `t` may be tiny.
