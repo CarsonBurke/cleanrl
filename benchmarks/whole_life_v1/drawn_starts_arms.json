@@ -1,0 +1,12 @@
+[
+ {"rule": "drawn_apart", "name": "apart_1", "stream": 11, "own_start": true},
+ {"rule": "drawn_apart", "name": "apart_2", "stream": 12, "own_start": true},
+ {"rule": "drawn_apart", "name": "apart_3", "stream": 13, "own_start": true},
+ {"rule": "drawn_apart", "name": "apart_fine_1", "stream": 14, "own_start": true, "physics_divide": 8},
+ {"rule": "drawn_apart", "name": "apart_fine_2", "stream": 15, "own_start": true, "physics_divide": 8},
+ {"rule": "drawn_apart", "name": "apart_fine_3", "stream": 16, "own_start": true, "physics_divide": 8},
+ {"rule": "drawn_beside", "name": "beside_fine_1", "stream": 17, "own_start": true, "physics_divide": 8},
+ {"rule": "told", "name": "told_1", "stream": 18, "own_start": true},
+ {"rule": "told", "name": "told_2", "stream": 19, "own_start": true},
+ {"rule": "control_v2", "name": "control_1", "stream": 20, "own_start": true}
+]

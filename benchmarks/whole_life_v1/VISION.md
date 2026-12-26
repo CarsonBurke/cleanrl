@@ -1,0 +1,70 @@
+# Vision: a learner that learns what learning is worth
+
+A bet, not a result. Nothing here is proved or measured yet unless it says so.
+
+**The exact solution.** Optimal behaviour in an unknown world is ordinary control if the state includes the belief:
+`V(o, b) = max_a E_b[ r + V(o', b') ]`, with `b'` the belief after seeing what `a` did, over the whole life. Exploration, practice and giving up are not terms in it. An act that teaches is worth more because `V(o', b')` is.
+
+**The approximation.** One network, one stream, no resets of memory.
+- `b` is the state of a KDA memory over the whole life: what it holds, and how wide it still is about each key. The write is known and cheap, so `b'` is just the memory after the write.
+- One value reads `(o, b, life left)` and is trained by its own Bellman error along the real stream, across ends of episodes. Its target is taken at the memory **after** the write. That is the only place where the worth of information enters.
+- One policy reads the same and climbs that value. No want vector, list, bonus or phase.
+
+**The obstacle, and the bet.** One life has about 50 large trials, too few to learn from pay what a large trial is worth (`BamdpFewDraws.needed`). But it has many thousands of small ones: a stumble corrected in 100 steps, a gait smoothed in 3,000. Each is a case of "I was unsure, I acted, the width shrank, pay changed".
+**The bet is that one function covers all scales**: what becoming sure is worth, as a function of how unsure, how fast the width shrinks, how far behaviour moved and how much life is left, relative to the scale. If so, the small learnings teach the value of the large ones, and the 50 trials become thousands of samples.
+
+**What would refute it.** Fitted only on short scales and early data of a recorded life, the function doesn't rank, at long scales, the practice that later paid above the practice that didn't, beyond what the plain pay trend and the change reached so far already do. "Flat, then steep" is the likeliest way to fail: large skills may have a wait that small ones don't.
+
+**If it is refuted**, the missing nats have to come from outside the life, and the honest conclusion is that a single HalfCheetah life from zero can't get there by this route.
+
+**Steps.** 1. Theorem: what sharing over scales buys, and what error at small scales says about large ones. 2. The test above on recorded lives. 3. The learner in the fast trainer, against TD7 with the same memory but the target taken at the memory before the write. That one difference is the claim.
+
+## Corrected the same day (proofs `BamdpAfterWrite`, `BamdpScales`)
+- **The ablation above was wrong.** A usual recurrent critic already takes its target after the write. "Before the write" is planning in the mean model, a handicapped learner that can also win for the wrong reason, by holding on too long. The comparison needs a third arm, an ordinary recurrent TD7, and that is the one to beat.
+- **The bet in its strong form is off.** One function over all scales turns 50 trials into thousands only if neighbouring scales agree to about 1% of the noise, and one life can't show that.
+- **The bet that replaces it: a ladder.** What works at one time scale is a good start for the next. If the step to twice the length succeeds with a chance of about 8% or more, half of the life is left when the large scale is reached, and neither a likeness of scales nor the chance itself has to be known. For the learner: when something has just paid, commit to variations of it for longer. That is still one policy with a memory of its own acts, no list.
+- **To measure on recorded lives, first:** `p`, how often a change that paid at one scale still pays or pays more at twice the scale, by scale, the last steps above all; `b`, how many practices that paid late showed nothing at half the length. The ranking test above comes second.
+
+## First measurements against it (recorded lives; `DESIGN.md`, jobs 47510 to 47527)
+- **The width of the memory is a poor stand-in for what practice buys.** Written as `life left × outlook(memory) + ordinary value`, a target after the write is one extra reward, `life left × change of outlook`. On one recorded life its sign is not settled: at equal time, surer goes with more pay (2.1, se .12, per unit of ln width), but becoming surer is followed by less (-.47, se .10, over the next 50k steps). By the reading set beforehand (after the level had been seen) it can't be used. One life, one random feature map, no second reader.
+- One step's write moves the memory by about 1e-6 of its width, below rounding, so a network can't read the difference. It would have to be computed in closed form.
+- **What practice changes sits in the weights, and the memory doesn't see it.** So the state that has to be valued is the learner's own ability and not only how sure it is of facts. This is the largest change to the picture above: `b` has to hold what the learner can do now and how that has been moving.
+- Early movement doesn't tell later pay in the two lives that shared practice evenly (correlations -.12 to +.07, se .17), but no want ever paid there. The other lives can't say (-.7 to +.85, by how unknown wants are filled in).
+- The first draft (a tilted Gaussian over wants) is dropped: it was the list in disguise, hidden in coordinates and units.
+- **No training run** until something ranks later gains with the right sign. The ladder is next in line.
+
+## The ladder on recorded lives: not supported (`SCALES.md`, `DESIGN.md`)
+- Against the learner's recent level practice has no rung: 0 of 613 windows outpaid it, and 6 of 6 practices that came to pay, all forward pitch, were 2.5 to 5.4 per step below it at a half, a quarter and an eighth of the way. The one function over scales failed its test at 30k steps too (.07 against .32 fitted there; no power at 100k).
+- A value of keeping on, read from the learner's own ability, failed as well: 0 of 7 lives.
+- **The dip turns with learning and not with length.** In random acting pitch pays at every length from 10 to 500 steps. After 100k it costs at every length in the one practising life recorded step by step (where rolling never beat running), and is about 0 in the plain life. So the valley looks like an opportunity cost: it is the running that has grown, not the pitching that got worse. One skill, one body, one life.
+- **Working hypothesis now:** what a life should do is decided early, while nothing is lost by it. Try and develop broadly what already pays a little for a beginner, before one way of moving has grown so good that every other costs. That is what a Bayes-optimal life does anyway: information is worth most, and costs least, at the start.
+
+## "Early is nearly free" was wrong (`BamdpGrowth`)
+Over a whole life an act of breadth costs the same whenever it is done: one act at the pay the best way ends with. It should come early only because what it finds earns from then on. With about one good way in 34 the best plan with a breadth share fixed beforehand gives up 36 to 46% of a 1M-step life and expects 43 to 13% of the best pay. Corrected after an independent read: trying one way at a time and keeping the first good one expects 69 to 25%, if a good way is known when seen, and if growth is gradual, dropping early what doesn't rise gives .74 where the fixed plan has .35. So the order of trying and early evidence matter much more than I wrote, and what a good way looks like is itself worth knowing. A higher chance that a try is good helps on top, and there are two sources inside one life:
+- **What pays a beginner** says where to look. In random acting forward pitch came first of 34 from 125 steps on. One good way in one body, so not yet a rate.
+- **All ways learn from every step.** The count above assumes that practising one way teaches the others nothing. Off-policy learning breaks that: if one stream trains the whole continuum of ways at once, tries stop being sequential, and breadth costs acts only for what the other data doesn't cover. How much practice of one way moves another is a number the recorded lives may hold.
+
+## Loops: the candidate for one principle
+**Observation.** Any pay that lasts comes from a loop: states the body returns to again and again. Running is one, rolling another. An off-policy value joins recorded steps into any loop they contain, whoever lived them and for whatever reason. If one join is missing, the value ends at the gap, however many updates are made. That fits what was seen once: forward pitch was learnt from data in which the body had got from its back to its feet, and not from data without it (`practice_updates`; a candidate that was never tested, ten sets from one life).
+
+**The principle, if it holds.** What a life knows is the best loop its steps contain, and that needs no practice of it and no list: every step serves every loop. What it should find out is the join that would close a better one. A gap is worth
+`life left × (pay of the loop if closed - pay of the best loop now) × chance that it closes`,
+and all three can be read from the stream: pieces of the loop have been lived and their pay is known, the width of the memory at the gap says how open the question is. It answers both failures above. A late payoff can be foreseen before it is lived, since its pieces pay already. And novelty is worth nothing by itself, only where good loops lie beyond it, which is what per-step information bonuses got wrong (five versions, no gain).
+
+**In a learner**: one replay, one critic whose backup may cross to a like state at a price that grows with the doubt of the memory there. With the price charged it is the value to live by; with the doubt read as hope it is the value to explore by. No wants, no phases.
+
+**What would refute it.** (a) Sets of data with a closed loop from which the movement is not learnt, or the reverse. (b) The same for running: a plain life starts to run without its loop being closed first, or long after. (c) The pay of the best loop with small gaps doesn't foresee, from early data, what later pays. Near kin: metric E3 (Kakade, Kearns and Langford), C-PACE (Pazis and Parr), stitching in offline RL.
+
+**Two sources of a higher chance per try, looked for in older lives** (`CHANCE.md`). *The beginner's slope as guide*: no effect seen (rank correlation +.08, -.23 to +.37), but one life's ranking of wants foretells another's at only .27, so a useful guide isn't excluded. *Spillover*: not measurable there, since a want's own practice shows no measurable effect either. One thing speaks against the simplest form of "every way learns from every step": in the lives with even practice every bare want was trained on all steps, and all but speed still earned about nothing. Loops missing from the record would explain it; so would 34 wants sharing one network's updates, or wants that simply don't pay. The loop measure on those lives could tell the first from the others.
+
+**Corrected by `BamdpLoops`.** The worth of a gap as written above is wrong: it belongs to the whole loop, with the pay given up while trying taken off. And one critic can't hold both values with the same price: for living, a doubtful join costs something at every pass; for exploring, it is open or closed once and for all, and a backup that charges the doubt at every pass never sees more than `Q / (1 - Q)` rounds of a loop, whatever life is left, if a failed pass ends all hope. If it may be tried again the backup counts `Q` of every round. Whether a trained critic does either is not known; it is being looked at. What seems to matter most is taking off the pay given up while trying: leaving it out costs up to 80% in small worlds, wrong chances a few percent. The open parts are how much hope to allow where the pieces don't show the pay, and a bound that isn't empty at real sizes.
+
+## Loops as a learner: dropped (`LOOP_LEARNER.md`)
+The kill mark set beforehand was met. Joining recorded steps adds nothing to an ordinary critic, which often closes unseen gaps by itself, and it is worse at walls (.94 claimed where the loop is shut, all evidence recorded). As hope it can't pass the best pay ever lived, and running did just that: 96% of the plain life's episodes after 50k paid more than the best single step before it, 88% after 100k. **What a life learns there comes from acts beyond those lived, not from joining old pieces.** What stays of the loop proofs: the pay given up while trying must be taken off, and doubt that is settled once must be answered once per plan.
+
+## The question that now decides the direction: does the record know?
+In `BamdpTrips.linear_life` nobody practises. Who knows the features and holds the record knows what a movement pays before living it, and the whole life costs about as many episodes as there are promising features. The learner here needs 10k to 50k steps of practice. Either the record doesn't determine the pay of a movement not yet lived, and then exploring is the problem; or it does, and the learner doesn't get it out, and then the problem is how a record is turned into acts, which no way of exploring mends.
+
+**The test**, without any planning: fit one law of the body to the record up to 26k, 50k, 100k steps. Then let it foretell the pay of movements lived only later (running at 300k and 1M, practised rolling), given the later policy or the later acts, against what they did pay. My forecast before any data: from 100k steps the pay of later running is foretold within 20% over 100 steps, .5; that of rolling, .25; from 26k steps neither, .8.
+
+**Loops: refuted as a principle too** (`LOOPS.md`). Forward pitch was learnt from a frozen record without a closed ring in 2 of 3 seeds, and in running the pay comes before its loop is in the record, not after. As a ceiling on frozen data the best loop says nothing that the best 30 successive steps don't. The test whether an early record foretells later pay was stopped before any reading: it was a side question. **The only line now is `PRINCIPLE.md`.**

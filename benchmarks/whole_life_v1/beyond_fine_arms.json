@@ -1,0 +1,4 @@
+[{"rule": "beyond", "name": "beyond_fine_14", "stream": 14, "own_start": true, "physics_divide": 8},
+ {"rule": "beyond", "name": "beyond_fine_16", "stream": 16, "own_start": true, "physics_divide": 8},
+ {"rule": "beyond", "name": "beyond_fine_21", "stream": 21, "own_start": true, "physics_divide": 8},
+ {"rule": "beyond", "name": "beyond_fine_22", "stream": 22, "own_start": true, "physics_divide": 8}]

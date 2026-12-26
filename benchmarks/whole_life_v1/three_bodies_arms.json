@@ -1,0 +1,9 @@
+[{"rule": "control_v2", "name": "plain_14", "stream": 14, "own_start": true},
+ {"rule": "lived_apart", "name": "lived_14", "stream": 14, "own_start": true},
+ {"rule": "beyond", "name": "beyond_14", "stream": 14, "own_start": true},
+ {"rule": "control_v2", "name": "plain_15", "stream": 15, "own_start": true},
+ {"rule": "lived_apart", "name": "lived_15", "stream": 15, "own_start": true},
+ {"rule": "beyond", "name": "beyond_15", "stream": 15, "own_start": true},
+ {"rule": "control_v2", "name": "plain_16", "stream": 16, "own_start": true},
+ {"rule": "lived_apart", "name": "lived_16", "stream": 16, "own_start": true},
+ {"rule": "beyond", "name": "beyond_16", "stream": 16, "own_start": true}]

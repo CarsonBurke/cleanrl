@@ -1,0 +1,12 @@
+[
+ {"rule": "lived_apart", "name": "ended_14", "stream": 14, "practise_until": 250000, "own_start": true, "physics_divide": 8},
+ {"rule": "told_forward", "name": "forward_14", "stream": 14, "own_start": true, "physics_divide": 8},
+ {"rule": "lived_apart", "name": "ended_16", "stream": 16, "practise_until": 250000, "own_start": true, "physics_divide": 8},
+ {"rule": "lived_apart", "name": "ended_21", "stream": 21, "practise_until": 250000, "own_start": true, "physics_divide": 8},
+ {"rule": "lived_apart", "name": "ended_22", "stream": 22, "practise_until": 250000, "own_start": true, "physics_divide": 8},
+ {"rule": "told_forward", "name": "forward_16", "stream": 16, "own_start": true, "physics_divide": 8},
+ {"rule": "told_forward", "name": "forward_22", "stream": 22, "own_start": true, "physics_divide": 8},
+ {"rule": "control_v2", "name": "plain_14", "stream": 14, "own_start": true, "physics_divide": 8},
+ {"rule": "control_v2", "name": "plain_16", "stream": 16, "own_start": true, "physics_divide": 8},
+ {"rule": "control_v2", "name": "plain_22", "stream": 22, "own_start": true, "physics_divide": 8}
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "rule": "drawn_beside",
+  "name": "beside_1",
+  "stream": 1
+ },
+ {
+  "rule": "drawn_beside",
+  "name": "beside_2",
+  "stream": 2
+ },
+ {
+  "rule": "drawn_beside",
+  "name": "beside_3",
+  "stream": 3
+ },
+ {
+  "rule": "drawn_beside",
+  "name": "beside_4",
+  "stream": 4
+ },
+ {
+  "rule": "drawn_apart",
+  "name": "apart_1",
+  "stream": 1
+ },
+ {
+  "rule": "drawn_apart",
+  "name": "apart_2",
+  "stream": 2
+ },
+ {
+  "rule": "drawn_apart",
+  "name": "apart_3",
+  "stream": 3
+ },
+ {
+  "rule": "drawn_apart",
+  "name": "apart_4",
+  "stream": 4
+ }
+]
