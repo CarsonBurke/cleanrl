@@ -1797,14 +1797,15 @@ stayed below the bound, but the bound was too loose there for that to test anyth
 
 ## Moves unknown, any memory, and what must be tried together (`BamdpMovesBelief`, `BamdpOwnWhole`, `BamdpAstraWrite`, `BamdpHeldVariation`)
 
-No independent review yet; one is under way.
+Reviewed by another agent (`review/untilwrong/UntilWrongMovesBelief`, `OwnWhole`, `CheapForecast`, `HeldVariation`): no false theorem; the headers claimed too much in places and were corrected. `BamdpAstraWrite` and `BamdpAstraMenu` were not in that review.
 
-**What to remember.** Next place = `A phi + normal noise`, `A` (`d` by `k`) unknown, features known. `d k + k (k + 1) / 2` whole numbers are enough for SOME agent to lose at most `e` times what the best agent with the whole record loses, and a term
+**What to remember.** Next place = `A phi + normal noise`, `A` (`d` by `k`) unknown, features known. `d k + k (k + 1) / 2` whole numbers are enough for SOME agent to lose at most `e` times the sum of what the best agent with the whole record loses and a term
 falling as `1 / N` (`moves_enough`). The table of features is shared by all `d` directions. Moves may be off by about `√(v / (N H d log N))` an act (`rough_enough`). This says that a small good memory exists. It doesn't say that an agent
 should be made to hold these sums, nor how to find the agent.
 
 **An end-to-end bound, and why it isn't the principle.** `BamdpOwnForecast`, `BamdpOwnMemory`, `BamdpOwnMoves`, `BamdpCheapForecast` and `BamdpOwnWhole` give a `√N` bound, beside an agent that knows the world, from pricing the forecast's own error.
-The constants are large and the critic reads the true law of world and state. As a worst case it stands. As a guide for an agent it is **withdrawn**: a price on forecast error is a bonus for news, useful or not. By hand: it buys a useless fact that
+The constants are so large that it says nothing before about `10⁸` episodes on the smallest body and `10¹⁸` on one still smaller than HalfCheetah (`H = 100`, `d = 6`, `k = 20`), and the critic reads the true law of world and state. It also leaves out bodies written as `next = place + speed`.
+As a worst case it stands. As a guide for an agent it is **withdrawn**: a price on forecast error is a bonus for news, useful or not. By hand: it buys a useless fact that
 the Bayes agent leaves; and two priors with the same forecasts and the same doubts can ask for opposite first acts, since what differs is which fact a LATER observation makes useful.
 
 **Forgetting for any memory** (`erasure`). For any controller, state space and random write, what an erasure costs is the rise in the least loss of handing over to that controller. No belief, list of plans or threshold comes in. `ratio` then sums a one-step bound over a
@@ -1822,3 +1823,7 @@ best agent loses. The word menu is of the proof: each state of any memory is a w
 * Quoting the last choice at `rho` times its loss mends that example and leaves the agent as it is (`lower_quotes`, `last_decision`). This is the lower bound on loss spoken of above, in one case. It asks for a bound on the error first, so it certifies and doesn't find.
 * By hand: a natural family where few ways to go on are enough. News that comes with a chance `p` and else tells nothing, at a cost of at least `lambda p`, gives `d / lambda`, `d` the cost of trying until it comes, however many worlds there are.
 * `merge_price`: to forget which of several signals came costs nothing exactly when one way to go on is best after all of them. How uncertain the agent is about them doesn't enter.
+
+**A critic of the memory alone can be exact and give a good write no credit** (`BamdpWriteCredit`; no independent review yet). A fair key is seen now, a second bit later, and only the two together tell what pays. To write the key and not a coin is worth `1 / 2` by the return (`worth`). A critic that is
+exactly right in the mean for all the agent holds after the write gives both writes the same (`blind`, `blind_before`): the memory doesn't tell whether it is the key. It has no error left to see, so how it is fitted, and how sure it is, as with a Kalman filter on the same inputs, doesn't come in. An exact critic
+that is also shown the key gives the write its whole worth (`sees`). So credit has to reach a write by the return that came after it, or by a critic that is shown in training more of the record than the agent carries on. This is one example: it shows that bootstrapping from the memory can fail, not how often.
