@@ -27,7 +27,10 @@ Expected, written before the first run (2026-12-25). The pass line is that of ru
 Added after draw 5 had been read for the right-belief members and draw 4 for the first two (runs1 22 and 42 on clues_far, 79 on linked; runs2 94 or more everywhere so far):
   either     told N. The better of two very small sets: two free episodes then settle; or repeat one fixed behaviour for as long as you like, then settle. Planned again every episode.
              Chosen after seeing scores, so it is judged on draws 6 and 7, together with runs2. Expected: 95 or more on all right-belief members but linked, 75 to 90 there,
-             60 to 80 on the wrong priors."""
+             60 to 80 on the wrong priors.
+Added last, before its run, when the scores of the other arms were known:
+  scale_free no grid and no shares to choose: any length up to 2N, density 1/x (rounded down), then as fin_*. This is `blocks_scale_free` in BamdpBlocks.lean, at a bound of N on the life.
+             Expected within 5 points of fin_told everywhere, so it fails too."""
 import json, math, sys, time
 from pathlib import Path
 import torch
@@ -50,6 +53,7 @@ def shares(kind, N):
     """Chance of the block lengths 1..R before the price."""
     v = torch.zeros(R, dtype=D, device=dev)
     if kind == "free": F = 1 / (1 + torch.log2(torch.arange(1, R + 1, device=dev, dtype=D))); v[:-1] = F[:-1] - F[1:]; v[-1] = F[-1]; return v
+    if kind == "even": h = torch.arange(1, 2 * N, device=dev, dtype=D); return v.index_add_(0, h.long().clamp_max(R) - 1, torch.log2(1 + 1 / h) / math.log2(2 * N))
     for k in range(4096):
         j = int(math.log2(k + 1)); last = math.ceil(math.log2(N)); v[2 ** min(k, CAP) - 1] += (k <= last) / (last + 1) if kind == "told" else 1 / ((k + 1) * (k + 2)) if kind == "slow" else 1 / (2 ** j * (j + 1) * (j + 2))
     v[-1] += 1 - v.sum(); return v
@@ -99,7 +103,7 @@ class Runs(Rule):
 
 
 ARMS = {**{f"disc_{s}": Blocks("disc", s) for s in ("told", "slow", "spread")}, **{f"first_{s}": Blocks("disc", s, "first") for s in ("told", "slow", "spread")}, "price_told": Blocks("disc", "told", keep=False),
-        **{f"fin_{s}": Blocks("fin", s) for s in ("told", "slow", "spread", "free")}, "doubling": Blocks("fin", "double"), "runs1": Runs(1), "runs2": Runs(2), "either": Runs(1, True)}
+        **{f"fin_{s}": Blocks("fin", s) for s in ("told", "slow", "spread", "free")}, "scale_free": Blocks("fin", "even"), "doubling": Blocks("fin", "double"), "runs1": Runs(1), "runs2": Runs(2), "either": Runs(1, True)}
 
 
 if __name__ == "__main__":

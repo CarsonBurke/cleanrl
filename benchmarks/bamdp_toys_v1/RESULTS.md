@@ -58,6 +58,46 @@ Worst ratio to the Bayes loss over all N up to 16,384. Job 46677 left out the sc
 
 With all scales in place the block shares are clearly better here. The proof promises that only from N = 2^41.
 
+## Following a drawn plan for a whole block (`blocks.py`, `judge_rules.py blocks`, `judge_rules.py fresh`)
+The rule: draw a length from the density `1 / x`, weighed by one over the least expected loss over that many episodes, follow the best plan for that long, then draw again. `BamdpBlocks.lean` proves it within `2 (1 + log2 L)` of any agent for
+every life of up to `L` episodes. Expectations are at the top of `blocks.py`. Draws 4 and 5 together, pass line 80 and 60 as before:
+
+| rule | climb | clues_far | luck | practice | linked | probe | climb wrong prior | practice wrong prior |
+|---|---|---|---|---|---|---|---|---|
+| new draw every episode, one-episode price | 90 | 87 | 70 | 18 | 29 | 39 | 49 | 19 |
+| blocks, one-episode price (no proof) | 93 | 90 | 73 | 29 | 51 | 49 | 51 | 28 |
+| new draw every episode, block price | 92 | 89 | 56 | 7 | 14 | 35 | 55 | 10 |
+| blocks, block price | 92 | 90 | 59 | 19 | 30 | 46 | 53 | 21 |
+| scale-free law (the proved rule) | 90 | 88 | 58 | 20 | 33 | 49 | not run | not run |
+| doubling: plan for as long as lived so far | 83 | 75 | 48 | 19 | 25 | 28 | 45 | 13 |
+
+The first four use discounted campaigns with equal shares up to N. Standard errors are 1 to 7 points, 10 on the wrong priors.
+
+- No block rule passes. Keeping to a plan helps by 3 to 22 points. The block price costs about as much, and it is the part the proof needs.
+- Expected but wrong: that long blocks at the one-episode price would do worst on `luck` (73 against 59 at the block price); `luck` above 65 for the proved rules; `practice` at 35 or more for blocks at the one-episode price; `scale_free` within 5
+  points of the grid (9 above it on `practice_probe`).
+- No grid is needed: without a bound on the life, the free law and the grid `2^k` (`fin_free`, `fin_slow`) differ by less than 3 points everywhere.
+- On a row holding a single clue the drawn rule still loses up to 5.1 times the optimum's loss, doubling 2.2 times (job 47084). A draw does not know that the same draw has already failed ten times.
+
+Planning over the episodes that are left, with few plans to choose from, replanned every episode. Draws 6 and 7, unseen when `either` was chosen:
+
+| plans | climb | clues_far | luck | practice | linked | probe | climb wrong prior | practice wrong prior | overcount |
+|---|---|---|---|---|---|---|---|---|---|
+| three free episodes, then settle | 100 | 100 | 100 | 85 | 84 | 100 | 65 | 73 | 93 |
+| `either`: two free episodes, or one behaviour repeated for as long as wanted; then settle | 100 | 100 | 100 | 100 | 87 | 100 | 65 | 73 | 93 |
+
+Both pass on the two draws together. On single draws the first falls to 78 on `practice` (draw 6) and `practice_linked` (draw 7), and even the exact planner gets only 53 on `climb_wrong_prior` in draw 7.
+
+Pairs of belief and action looked at for the first decision (`blocks_cost.py`, job 47103):
+
+| plans | climb | clues_far | luck | practice | linked | probe |
+|---|---|---|---|---|---|---|
+| whole life | 780,228 | 2,350,179 | 2,229,487 | 315,315 | 518,967 | 981,302 |
+| three free episodes | 350,738 | 443,782 | 1,563 | 334 | 586 | 1,047 |
+| `either` | 471,310 | 179,641 | 6,323 | 1,650 | 2,174 | 3,124 |
+
+Blocks on `luck_overcount` were cancelled before they finished. Jobs 47082, 47083, 47120, 47121, 47165, 47194, 47195.
+
 ## The proved bonus shapes (`gauss.py`, `shapes.py`)
 At the scale the theory gives, memory refrozen when log det grows by 0.5. Gaussian worlds, belief right / prior too low / too high / overcounted:
 

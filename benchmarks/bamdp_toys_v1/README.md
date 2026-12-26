@@ -63,6 +63,10 @@ In the members with a wrong belief the score is still against the exact optimum 
 - `rules.py DRAW`: exact versions of the proved rules (time scales, campaigns) next to rules that plan 1, 2 or 3 episodes ahead. Its criteria are at the top.
   `judge_rules.py` applies them to draws 4 and 5. `why.py` tests what makes the rules fail.
 - `belief_only_blocks.py`: the rows of clues of `../bamdp_reference_v1/belief_only_run1.py` with three sets of shares.
+- `blocks.py DRAW [members] [rules]`: drawn plans that are kept for a whole block, and planning with few plans. Its expectations are at the top; `judge_rules.py blocks` and
+  `judge_rules.py fresh` apply the criteria. `blocks_clues.py` runs the blocks on the rows of clues, `blocks_cost.py` counts the work for one decision.
+- `level_index.py toys DRAW | skills | finds`: follow the goal with the largest index, with a fixed or a best stopping time. Criteria and forecasts are at the top, scores in `shape_scores/index_*.json`.
+- `look_index.py`: the same index, but the look may end in following any goal. `fair_rule.py`: the rule `Fair` of `BamdpBuild.lean`. Forecasts at the top, scores in `shape_scores/look_*.json` and `fair_*.json`.
 - `gauss.py`, `shapes.py`, `judge.py`: the bonus of `BamdpFrozen.lean` and its rivals, on small worlds with a true Gaussian belief and on this suite.
   The judge criteria were written at the top of `gauss.py` before the first run; what changed afterwards is marked there and in `judge.py`.
   Scores are in `shape_scores/`. `check_gauss.py` checks the exact optimum of the Gaussian worlds.

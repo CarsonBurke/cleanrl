@@ -1,19 +1,21 @@
 """Criterion 3 of rules.py on draws 4 and 5 together, 16 instances per member. Plain arithmetic, no GPU.
-A score's standard error is over instances. `every` also lists the score per instance; `losses` gives the largest ratio of a rule's loss against knowing the world to
+A score's standard error is over instances. `every` also lists the score per instance; `blocks` judges the rules of blocks.py there, `fresh` its last ones on draws 6 and 7; `losses` gives the largest ratio of a rule's loss against knowing the world to
 the optimum's, the number the theorems bound."""
-import json, statistics as st, sys
+import json, math, statistics as st, sys
 from pathlib import Path
 
-raw = [json.loads(Path(__file__).with_name("shape_scores").joinpath(f"rules_{d}.json").read_text()) for d in (4, 5)]
+name, draws = next(((a, (4, 5)) for a in sys.argv if a == "blocks"), ("blocks", (6, 7)) if "fresh" in sys.argv else ("rules", (4, 5))); raw = [json.loads(Path(__file__).with_name("shape_scores").joinpath(f"{name}_{d}.json").read_text()) for d in draws]
 RIGHT, WRONG = ("climb", "clues_far", "luck", "practice", "practice_linked", "practice_probe"), ("climb_wrong_prior", "practice_wrong_prior", "luck_overcount"); cells = RIGHT + WRONG; short = [c.replace("practice", "pr").replace("wrong_prior", "wrong") for c in cells]
 row = lambda m, r: {k: raw[0][f"{m},{r}"][k] + raw[1][f"{m},{r}"][k] for k in ("loss", "best", "ratio")} if f"{m},{r}" in raw[0] and f"{m},{r}" in raw[1] else None
 print(" " * 14 + "".join(f"{c:>17s}" for c in short))
-if "losses" in sys.argv:  # the ratio of an agent that never learns, from the loss of knowing the world that any other row implies
+names = list(dict.fromkeys(k.split(",")[1] for x in raw for k in x))
+if "losses" in sys.argv:  # an agent that never learns: per instance from the row farthest from the optimum, since any row implies it
     out = []
     for m in cells:
-        far = [max(b / (l / (r - 1)) for l, b, r in zip(x["loss"], x["best"], x["ratio"]) if abs(r - 1) > 1e-3) for n in ("thompson",) for x in [row(m, n)]]; out.append(f"{1 + far[0]:.1f}")
+        rows = [x for x in (row(m, r) for r in names) if x]
+        far = [max(((abs(x["ratio"][i] - 1), x["best"][i] * (x["ratio"][i] - 1) / x["loss"][i]) for x in rows if abs(x["ratio"][i] - 1) > 1e-3), default=(0, math.nan))[1] for i in range(len(rows[0]["loss"]))] if rows else [math.nan]; out.append(f"{1 + max(far):.1f}")
     print(f"{'never learning':14s}" + "".join(f"{'0        x' + o:>17s}" for o in out))
-for r in dict.fromkeys(k.split(",")[1] for x in raw for k in x):
+for r in names:
     out, fail = [], []
     for m in cells:
         x = row(m, r)

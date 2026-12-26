@@ -98,7 +98,7 @@ class Rule:
                 _, one, _ = unique(key[todo]); q, s = o.q[todo][one], o.s[todo][one]
                 if e == 0: x = self.table(w, q, s, e); self.solve(x); m["tabs"].append(x); continue
                 last = self.reach(w, e); size = max(4, int(2e5 / math.comb(last - e + 4, 4)))  # beliefs no plan foresaw (overcounted): planned from in small groups, for this episode only
-                for b, c in zip(q.split(size), s.split(size)): x = Table(w, b, c, e, last); x.brief, x.acts = True, {}; self.solve(x); del x.lay[w.H:]; x.at = {e: x.at[e]}; x.far = None; [setattr(x, k, {e: getattr(x, k)[e]}) for k in ("loss", "price", "choice") if hasattr(x, k)]; m["tabs"].append(x)
+                for b, c in zip(q.split(size), s.split(size)): x = Table(w, b, c, e, last); x.brief, x.acts = True, {}; self.solve(x); del x.lay[w.H:]; x.at = {e: x.at[e]}; x.far = None; [setattr(x, k, {e: getattr(x, k)[e]}) for k in ("loss", "price", "choice", "cost", "what") if e in getattr(x, k, ())]; m["tabs"].append(x)
         a = torch.zeros_like(o.s)
         for j in m["tab"].unique().tolist():
             x = m["tabs"][j]; rows = (m["tab"] == j).nonzero()[:, 0]; i, ok = x.find(o.t, key[rows])
