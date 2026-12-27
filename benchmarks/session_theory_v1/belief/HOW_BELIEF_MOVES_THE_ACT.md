@@ -54,7 +54,7 @@ act is unique, smooth and well curved. At a tie or a change of contact use the f
 
 Suppose the belief stopped changing after this turn's write. Then what is left to pay is linear in C:
 
-    D ≲ tr[ W̄(x') C' ],   W̄(x) = W(x) + E W̄(x'),   W(x) = ½ G_a'(−Q_aa)^(−1) G_a,
+    D ≈ tr[ W̄(x') C' ],   W̄(x) = W(x) + E W̄(x'),   W(x) = ½ G_a'(−Q_aa)^(−1) G_a,
 
 C' = C − C g'(v + g C g')^(−1) g C being the belief after the act's own write. W̄ is a plain sum along the life, so it
 obeys an ordinary Bellman equation and can be learnt from lived rows. It doesn't take the belief as an input, which gets
@@ -67,6 +67,24 @@ round the fact that one life can't show the worth of beliefs it never held. The 
   teaches; that is the short-life loss to greedy measured there.
 - It needs C to be honest, W̄ to be squeezed to a workable size, and turns left (or the real end of life) to be known.
 - W̄ belongs to the way of living that made the rows; it doesn't see a way of living that needs other knowledge.
+
+## Where that price misleads, and the correction (Astra; checked by hand)
+
+It is not an upper bound in general. The act that would be best if the body were known from the next turn on can be a poor
+act for an agent that will still be unsure then. Example: hidden signs θ, z, independent and even. First act a in
+[−½, ½] costs (a − t)² with 0 < t < ½ and shows a sign s with P(s) = (1 + s a θ)/2. Then x is chosen, then u, and the life
+ends with cost (x − θ)² + [1 + (x + θ)²](u − z)². With m = s a the expected end cost is 3 + 2x² + (2 + x² + 2mx)u², so
+a = t, x = u = 0 is best and costs 3. Freezing the belief after s makes x = m, foretells 3 + 2a², picks a = t/3, and
+loses 4t²/9 even if every later act is put right.
+
+Correction. For any stand-in U for D, let η = U − (this turn's cost of the greedy act + E U') and N = η + E N' along the
+greedy life, 0 at the end. Then U − N is exactly what the greedy agent, learning as it goes, will lose (subtract the two
+linear equations), and acting greedily on that is never worse than the greedy agent: ordinary policy improvement.
+
+So nothing is gained by holding on to the frozen form for its own sake. The object to learn is the greedy life's own D:
+an ordinary critic whose cost is e plus the departure, on the rows lived, which takes as input the place AND the belief
+coordinates that move the act. With place alone it can't tell apart lives whose best act has drifted from their past acts.
+What one life can't supply is coverage of beliefs it never holds; the frozen form is a principled first guess there.
 
 ## What is not settled
 
