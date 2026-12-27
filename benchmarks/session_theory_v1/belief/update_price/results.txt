@@ -2562,3 +2562,222 @@ small luck 1 | held acts 18.62 a turn, 16 lives
    move 0.05 (after limits 0.042) | own: earned -0.33 +- 0.09, promised +0.20 | other: earned -0.99 +- 0.08, promised -0.34
    move 0.10 (after limits 0.082) | own: earned -1.48 +- 0.07, promised +0.10 | other: earned -2.82 +- 0.11, promised -0.96
    move 0.20 (after limits 0.162) | own: earned -5.95 +- 0.11, promised -0.01 | other: earned -8.08 +- 0.18, promised -2.62
+== scale.py
+price luck 0 | pay 18.51 | act noise rms 0.063 | sizes of the parts: slope 0.3715 bend 0.1149 | corr -0.05 | unexplained turn r-rho+v'-v: 6.050
+   weight on the turn        slope scale | bend scale
+   last 0                 +0.87 +- 0.45 (one life 1.8) | +0.18 +- 1.71 (one life 6.8)
+   last 3                 +0.90 +- 0.38 (one life 1.5) | -2.46 +- 1.86 (one life 7.4)
+   last 10                +1.29 +- 0.47 (one life 1.9) | -2.57 +- 2.40 (one life 9.6)
+   last 30                +1.38 +- 0.85 (one life 3.4) | -3.65 +- 3.39 (one life 13.6)
+   last 100               +0.84 +- 1.89 (one life 7.6) | -4.35 +- 4.79 (one life 19.2)
+   last 300               +1.86 +- 2.04 (one life 8.2) | -5.42 +- 5.69 (one life 22.8)
+   size of fitted b against X: 1.42 0.90
+   fitted b               +1.18 +- 0.52 (one life 2.1) | -0.64 +- 2.19 (one life 8.8)
+   by place, last 0       +0.75 +- 0.07 (one life 0.3) | +1.32 +- 0.35 (one life 1.4) | +0.87 +- 0.52 (one life 2.1) | -0.10 +- 2.23 (one life 8.9)
+   by place, last 30      -0.38 +- 0.79 (one life 3.1) | +4.51 +- 2.43 (one life 9.7) | +1.51 +- 0.92 (one life 3.7) | -5.82 +- 4.56 (one life 18.2)
+   by place, fitted b     +1.23 +- 0.27 (one life 1.1) | +2.44 +- 0.70 (one life 2.8) | +1.15 +- 0.57 (one life 2.3) | -1.41 +- 2.56 (one life 10.2)
+   (by place: slope, bend where the critic is flat | slope, bend where it is steep)
+small luck 0 | pay 18.65 | act noise rms 0.079 | sizes of the parts: slope 0.3544 bend 0.1239 | corr 0.03 | unexplained turn r-rho+v'-v: 3.478
+   weight on the turn        slope scale | bend scale
+   last 0                 +0.66 +- 0.17 (one life 0.7) | +0.31 +- 0.51 (one life 2.0)
+   last 3                 +0.29 +- 0.33 (one life 1.3) | +0.50 +- 0.94 (one life 3.7)
+   last 10                +0.85 +- 0.33 (one life 1.3) | +1.08 +- 0.78 (one life 3.1)
+   last 30                +1.02 +- 0.58 (one life 2.3) | -0.01 +- 1.01 (one life 4.0)
+   last 100               +1.40 +- 1.02 (one life 4.1) | -1.50 +- 1.58 (one life 6.3)
+   last 300               +1.13 +- 1.30 (one life 5.2) | -2.20 +- 2.36 (one life 9.4)
+   size of fitted b against X: 1.48 0.77
+   fitted b               +1.79 +- 0.56 (one life 2.2) | +0.71 +- 0.67 (one life 2.7)
+   by place, last 0       +0.71 +- 0.03 (one life 0.1) | +1.05 +- 0.07 (one life 0.3) | +0.65 +- 0.20 (one life 0.8) | -0.00 +- 0.70 (one life 2.8)
+   by place, last 30      +0.38 +- 0.46 (one life 1.8) | +1.97 +- 0.71 (one life 2.8) | +1.13 +- 0.66 (one life 2.6) | -0.74 +- 1.31 (one life 5.2)
+   by place, fitted b     +1.54 +- 0.14 (one life 0.6) | +2.20 +- 0.24 (one life 1.0) | +1.83 +- 0.66 (one life 2.6) | +0.11 +- 0.92 (one life 3.7)
+   (by place: slope, bend where the critic is flat | slope, bend where it is steep)
+price luck 1 | pay 18.55 | act noise rms 0.063 | sizes of the parts: slope 0.3696 bend 0.1132 | corr -0.03 | unexplained turn r-rho+v'-v: 5.686
+   weight on the turn        slope scale | bend scale
+   last 0                 +0.31 +- 0.31 (one life 1.2) | +0.24 +- 0.89 (one life 3.6)
+   last 3                 +0.47 +- 0.60 (one life 2.4) | +1.20 +- 1.39 (one life 5.5)
+   last 10                +0.54 +- 0.76 (one life 3.0) | +3.20 +- 1.26 (one life 5.0)
+   last 30                +0.89 +- 0.84 (one life 3.4) | +4.16 +- 2.03 (one life 8.1)
+   last 100               +0.26 +- 1.15 (one life 4.6) | +7.86 +- 4.54 (one life 18.1)
+   last 300               -1.00 +- 1.88 (one life 7.5) | +10.26 +- 5.46 (one life 21.8)
+   size of fitted b against X: 2.05 2.24
+   fitted b               +1.72 +- 0.68 (one life 2.7) | +3.81 +- 2.38 (one life 9.5)
+   by place, last 0       +0.69 +- 0.08 (one life 0.3) | +1.50 +- 0.14 (one life 0.6) | +0.25 +- 0.34 (one life 1.4) | -0.10 +- 1.09 (one life 4.3)
+   by place, last 30      +0.41 +- 1.05 (one life 4.2) | +5.69 +- 2.37 (one life 9.5) | +0.93 +- 0.95 (one life 3.8) | +3.85 +- 2.25 (one life 9.0)
+   by place, fitted b     +2.33 +- 0.46 (one life 1.8) | +5.73 +- 1.13 (one life 4.5) | +1.63 +- 0.76 (one life 3.0) | +3.31 +- 3.10 (one life 12.4)
+   (by place: slope, bend where the critic is flat | slope, bend where it is steep)
+small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.3729 bend 0.1297 | corr -0.07 | unexplained turn r-rho+v'-v: 4.454
+   weight on the turn        slope scale | bend scale
+   last 0                 +0.60 +- 0.29 (one life 1.2) | +2.39 +- 0.29 (one life 1.2)
+   last 3                 +0.68 +- 0.31 (one life 1.3) | +2.40 +- 0.95 (one life 3.8)
+   last 10                +0.99 +- 0.30 (one life 1.2) | +2.36 +- 0.99 (one life 3.9)
+   last 30                +0.81 +- 0.55 (one life 2.2) | +4.02 +- 2.20 (one life 8.8)
+   last 100               +1.28 +- 0.77 (one life 3.1) | +6.16 +- 7.90 (one life 31.6)
+   last 300               +0.86 +- 1.14 (one life 4.6) | +4.09 +- 10.24 (one life 40.9)
+   size of fitted b against X: 2.10 1.79
+   fitted b               +1.51 +- 1.12 (one life 4.5) | +3.23 +- 3.85 (one life 15.4)
+   by place, last 0       +0.76 +- 0.05 (one life 0.2) | +1.14 +- 0.09 (one life 0.3) | +0.60 +- 0.34 (one life 1.4) | +2.83 +- 0.39 (one life 1.6)
+   by place, last 30      +0.17 +- 0.43 (one life 1.7) | +2.92 +- 1.64 (one life 6.6) | +0.95 +- 0.64 (one life 2.6) | +4.50 +- 3.05 (one life 12.2)
+   by place, fitted b     +1.58 +- 0.24 (one life 1.0) | +2.51 +- 1.00 (one life 4.0) | +1.51 +- 1.27 (one life 5.1) | +3.50 +- 4.88 (one life 19.5)
+   (by place: slope, bend where the critic is flat | slope, bend where it is steep)
+== scale2.py
+price luck 0 | pay 18.51 | act noise rms 0.063 | sizes of the parts: slope 0.3715 bend 0.1149 | corr -0.05 | unexplained turn r-rho+v'-v: 6.050
+   |unexplained| at 50/90/99/99.9%: 0.57 1.95 19.48 90.76 | share of its square in the top 0.1% of rows 0.60 | pay by life 18.4 18.6 18.5 18.5 18.6 18.5 18.5 18.6 18.3 18.4 18.6 18.5 18.3 18.6 18.6 18.6
+   unexplained turn with the critic value 6.050, with the refitted one 9.935 (middle half: 0.566, 1.117)
+   columns: flat places slope, bend | steep places slope, bend
+   critic v no b   last 0   +0.75 +- 0.07 | +1.32 +- 0.35 | +0.87 +- 0.52 | -0.10 +- 2.23
+   critic v no b   last 3   +0.27 +- 0.29 | +1.17 +- 0.67 | +0.94 +- 0.42 | -3.38 +- 2.34
+   critic v no b   last 10  -0.07 +- 0.51 | +1.47 +- 1.07 | +1.42 +- 0.53 | -3.58 +- 3.18
+   critic v no b   last 30  -0.38 +- 0.79 | +4.51 +- 2.43 | +1.51 +- 0.92 | -5.82 +- 4.56
+   critic v no b   last 100 -3.72 +- 2.84 | +5.46 +- 4.43 | +1.35 +- 1.99 | -6.99 +- 6.49
+   critic v with b last 0   +1.29 +- 0.40 | +2.48 +- 1.10 | +1.21 +- 0.58 | -0.78 +- 2.81
+   critic v with b last 3   +0.33 +- 0.44 | +2.66 +- 1.07 | +1.72 +- 0.62 | -2.69 +- 2.51
+   critic v with b last 10  +0.27 +- 0.66 | +2.55 +- 1.06 | +2.40 +- 0.68 | -3.15 +- 3.56
+   critic v with b last 30  -0.53 +- 0.85 | +4.95 +- 2.37 | +2.10 +- 0.96 | -5.94 +- 4.60
+   critic v with b last 100 -3.66 +- 2.86 | +5.12 +- 4.37 | +1.42 +- 1.98 | -7.18 +- 6.42
+   refit v  no b   last 0   +1.40 +- 0.13 | +2.31 +- 0.34 | +1.12 +- 0.46 | -1.43 +- 1.51
+   refit v  no b   last 3   +0.19 +- 0.44 | +3.47 +- 1.20 | +1.96 +- 0.89 | -3.86 +- 2.34
+   refit v  no b   last 10  +0.13 +- 0.68 | +3.07 +- 1.56 | +2.86 +- 1.00 | -5.66 +- 2.94
+   refit v  no b   last 30  -0.95 +- 1.16 | +7.93 +- 3.47 | +2.38 +- 1.25 | -7.12 +- 4.29
+   refit v  no b   last 100 -4.45 +- 3.48 | +9.59 +- 3.61 | +1.72 +- 1.79 | -8.59 +- 5.83
+   refit v  with b last 0   +2.06 +- 0.79 | +2.90 +- 1.38 | +1.31 +- 0.86 | +4.88 +- 4.71
+   refit v  with b last 3   -1.54 +- 1.05 | +3.57 +- 1.37 | +1.64 +- 1.29 | -1.44 +- 3.25
+   refit v  with b last 10  +1.06 +- 1.15 | +4.81 +- 1.60 | +4.41 +- 1.42 | -5.02 +- 3.26
+   refit v  with b last 30  -1.48 +- 1.24 | +7.66 +- 3.62 | +2.44 +- 1.36 | -7.46 +- 4.52
+   refit v  with b last 100 -4.12 +- 3.51 | +9.48 +- 3.59 | +1.70 +- 1.81 | -8.78 +- 5.72
+small luck 0 | pay 18.65 | act noise rms 0.079 | sizes of the parts: slope 0.3544 bend 0.1239 | corr 0.03 | unexplained turn r-rho+v'-v: 3.478
+   |unexplained| at 50/90/99/99.9%: 0.49 1.38 7.19 45.25 | share of its square in the top 0.1% of rows 0.66 | pay by life 18.7 18.5 18.6 18.7 18.7 18.7 18.8 18.6 18.6 18.7 18.7 18.6 18.6 18.6 18.5 18.8
+   unexplained turn with the critic value 3.478, with the refitted one 5.901 (middle half: 0.489, 0.813)
+   columns: flat places slope, bend | steep places slope, bend
+   critic v no b   last 0   +0.71 +- 0.03 | +1.05 +- 0.07 | +0.65 +- 0.20 | -0.00 +- 0.70
+   critic v no b   last 3   +0.53 +- 0.17 | +1.58 +- 0.25 | +0.25 +- 0.39 | +0.03 +- 1.30
+   critic v no b   last 10  +0.27 +- 0.23 | +1.90 +- 0.34 | +0.95 +- 0.38 | +0.79 +- 1.05
+   critic v no b   last 30  +0.38 +- 0.46 | +1.97 +- 0.71 | +1.13 +- 0.66 | -0.74 +- 1.31
+   critic v no b   last 100 +0.27 +- 0.86 | +0.63 +- 2.22 | +1.59 +- 1.13 | -2.29 +- 2.14
+   critic v with b last 0   +1.69 +- 0.18 | +2.60 +- 0.24 | +1.90 +- 0.69 | +0.30 +- 0.93
+   critic v with b last 3   +0.99 +- 0.17 | +2.83 +- 0.31 | +1.48 +- 0.58 | +0.60 +- 1.40
+   critic v with b last 10  +0.57 +- 0.30 | +2.64 +- 0.44 | +1.57 +- 0.34 | +1.14 +- 0.94
+   critic v with b last 30  +0.63 +- 0.47 | +2.39 +- 0.73 | +1.35 +- 0.58 | -0.42 +- 1.28
+   critic v with b last 100 +0.39 +- 0.86 | +0.78 +- 2.22 | +1.67 +- 1.10 | -2.24 +- 2.14
+   refit v  no b   last 0   +1.22 +- 0.07 | +2.12 +- 0.18 | +1.14 +- 0.28 | +1.74 +- 1.02
+   refit v  no b   last 3   +0.40 +- 0.25 | +3.93 +- 0.49 | +1.14 +- 0.40 | +1.70 +- 2.02
+   refit v  no b   last 10  +0.08 +- 0.46 | +3.81 +- 0.82 | +1.99 +- 0.45 | +0.70 +- 2.00
+   refit v  no b   last 30  +0.52 +- 0.73 | +2.80 +- 1.52 | +1.07 +- 0.53 | -0.37 +- 2.03
+   refit v  no b   last 100 +0.57 +- 1.08 | +0.17 +- 2.94 | +1.36 +- 0.73 | -2.14 +- 2.07
+   refit v  with b last 0   +1.43 +- 0.26 | +3.55 +- 0.74 | +2.73 +- 1.19 | +1.55 +- 1.38
+   refit v  with b last 3   +0.22 +- 0.34 | +4.88 +- 1.09 | +3.10 +- 1.89 | +2.08 +- 2.09
+   refit v  with b last 10  +0.26 +- 0.50 | +4.09 +- 0.89 | +2.87 +- 1.18 | +0.42 +- 2.31
+   refit v  with b last 30  +0.66 +- 0.67 | +2.92 +- 1.50 | +1.15 +- 0.48 | -0.52 +- 2.13
+   refit v  with b last 100 +0.66 +- 1.10 | +0.01 +- 2.92 | +1.38 +- 0.72 | -2.12 +- 2.08
+price luck 1 | pay 18.55 | act noise rms 0.063 | sizes of the parts: slope 0.3696 bend 0.1132 | corr -0.03 | unexplained turn r-rho+v'-v: 5.686
+   |unexplained| at 50/90/99/99.9%: 0.56 1.82 15.32 64.40 | share of its square in the top 0.1% of rows 0.64 | pay by life 18.6 18.7 18.5 18.5 18.7 18.5 18.4 18.6 18.6 18.6 18.6 18.4 18.7 18.6 18.4 18.3
+   unexplained turn with the critic value 5.686, with the refitted one 9.017 (middle half: 0.552, 1.040)
+   columns: flat places slope, bend | steep places slope, bend
+   critic v no b   last 0   +0.69 +- 0.08 | +1.50 +- 0.14 | +0.25 +- 0.34 | -0.10 +- 1.09
+   critic v no b   last 3   +0.33 +- 0.35 | +2.95 +- 0.78 | +0.47 +- 0.66 | +0.79 +- 1.53
+   critic v no b   last 10  +0.24 +- 0.72 | +3.97 +- 1.23 | +0.57 +- 0.86 | +3.05 +- 1.37
+   critic v no b   last 30  +0.41 +- 1.05 | +5.69 +- 2.37 | +0.93 +- 0.95 | +3.85 +- 2.25
+   critic v no b   last 100 -0.36 +- 2.32 | +6.09 +- 4.41 | +0.34 +- 1.22 | +8.30 +- 5.08
+   critic v with b last 0   +2.54 +- 0.62 | +6.03 +- 0.93 | +1.42 +- 0.76 | +3.67 +- 2.83
+   critic v with b last 3   +1.85 +- 0.60 | +7.10 +- 1.03 | +1.51 +- 0.49 | +6.51 +- 3.27
+   critic v with b last 10  +1.20 +- 0.73 | +6.90 +- 1.32 | +0.88 +- 0.76 | +6.26 +- 2.27
+   critic v with b last 30  +1.14 +- 1.16 | +7.81 +- 2.35 | +1.20 +- 0.73 | +6.63 +- 3.26
+   critic v with b last 100 -0.46 +- 2.38 | +6.19 +- 4.40 | +0.33 +- 1.18 | +8.83 +- 5.27
+   refit v  no b   last 0   +0.90 +- 0.10 | +3.11 +- 0.25 | +0.23 +- 0.63 | +0.65 +- 1.94
+   refit v  no b   last 3   +0.61 +- 0.42 | +4.93 +- 0.99 | +1.23 +- 0.90 | +1.09 +- 2.72
+   refit v  no b   last 10  +0.28 +- 1.13 | +5.68 +- 2.43 | +0.98 +- 1.01 | -0.67 +- 4.20
+   refit v  no b   last 30  -0.46 +- 1.83 | +4.79 +- 3.00 | +0.83 +- 1.42 | +2.57 +- 3.51
+   refit v  no b   last 100 -0.80 +- 2.99 | +2.79 +- 4.42 | -0.22 +- 1.07 | +4.09 +- 4.65
+   refit v  with b last 0   +0.85 +- 0.86 | +2.79 +- 0.74 | +1.88 +- 0.57 | +1.47 +- 2.98
+   refit v  with b last 3   -0.00 +- 0.65 | +5.36 +- 1.10 | +2.32 +- 0.91 | +2.46 +- 3.83
+   refit v  with b last 10  +0.74 +- 0.87 | +6.72 +- 2.57 | +1.99 +- 1.26 | +0.37 +- 4.94
+   refit v  with b last 30  -0.50 +- 1.99 | +4.50 +- 3.01 | +0.56 +- 1.07 | +3.47 +- 4.10
+   refit v  with b last 100 -0.86 +- 3.04 | +2.41 +- 4.42 | -0.31 +- 1.08 | +3.91 +- 4.66
+small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.3729 bend 0.1297 | corr -0.07 | unexplained turn r-rho+v'-v: 4.454
+   |unexplained| at 50/90/99/99.9%: 0.49 1.40 8.86 53.23 | share of its square in the top 0.1% of rows 0.75 | pay by life 18.7 18.7 18.6 18.5 18.6 18.8 18.6 18.5 18.6 18.6 18.6 18.7 18.7 18.8 18.5 18.5
+   unexplained turn with the critic value 4.454, with the refitted one 7.181 (middle half: 0.493, 0.847)
+   columns: flat places slope, bend | steep places slope, bend
+   critic v no b   last 0   +0.76 +- 0.05 | +1.14 +- 0.09 | +0.60 +- 0.34 | +2.83 +- 0.39
+   critic v no b   last 3   +0.89 +- 0.09 | +1.70 +- 0.45 | +0.65 +- 0.36 | +2.63 +- 1.32
+   critic v no b   last 10  +0.63 +- 0.27 | +1.35 +- 0.50 | +1.08 +- 0.34 | +2.77 +- 1.27
+   critic v no b   last 30  +0.17 +- 0.43 | +2.92 +- 1.64 | +0.95 +- 0.64 | +4.50 +- 3.05
+   critic v no b   last 100 -3.48 +- 1.63 | +8.74 +- 3.54 | +2.09 +- 0.83 | +5.69 +- 10.65
+   critic v with b last 0   +1.23 +- 0.39 | +2.04 +- 0.65 | +1.69 +- 1.10 | +3.10 +- 4.55
+   critic v with b last 3   +1.48 +- 0.23 | +2.53 +- 0.67 | +1.59 +- 1.25 | +3.29 +- 4.33
+   critic v with b last 10  +1.10 +- 0.45 | +2.61 +- 0.68 | +1.88 +- 0.62 | +5.86 +- 4.61
+   critic v with b last 30  +0.31 +- 0.50 | +3.79 +- 1.63 | +1.70 +- 0.69 | +4.70 +- 2.38
+   critic v with b last 100 -3.60 +- 1.74 | +8.98 +- 3.54 | +2.20 +- 0.82 | +5.72 +- 10.16
+   refit v  no b   last 0   +1.37 +- 0.07 | +1.67 +- 0.17 | +1.59 +- 0.32 | +2.23 +- 1.53
+   refit v  no b   last 3   +0.93 +- 0.18 | +3.27 +- 0.83 | +3.02 +- 0.90 | +3.12 +- 2.96
+   refit v  no b   last 10  +0.78 +- 0.43 | +2.70 +- 0.95 | +3.87 +- 0.83 | +3.48 +- 4.35
+   refit v  no b   last 30  +0.02 +- 0.50 | +4.43 +- 2.72 | +3.05 +- 1.56 | +3.80 +- 7.38
+   refit v  no b   last 100 -4.85 +- 1.89 | +12.25 +- 4.30 | +3.48 +- 1.89 | +5.10 +- 11.94
+   refit v  with b last 0   +0.87 +- 0.76 | +2.26 +- 0.49 | +2.79 +- 0.98 | +3.53 +- 2.82
+   refit v  with b last 3   +0.70 +- 0.47 | +3.92 +- 1.04 | +3.67 +- 1.51 | +3.42 +- 2.27
+   refit v  with b last 10  +1.08 +- 0.45 | +4.02 +- 1.26 | +4.20 +- 1.09 | +8.77 +- 4.81
+   refit v  with b last 30  -0.46 +- 0.59 | +4.82 +- 2.68 | +3.43 +- 1.88 | +2.91 +- 6.06
+   refit v  with b last 100 -5.00 +- 2.00 | +12.13 +- 4.46 | +3.51 +- 1.91 | +4.75 +- 11.85
+== scale3.py
+price luck 0 | pay 18.51 | act noise rms 0.063 | sizes of the parts: slope 0.3715 bend 0.1149 | corr -0.05 | unexplained turn r-rho+v'-v: 6.050
+   |unexplained| at 50/90/99/99.9%: 0.57 1.95 19.48 90.76 | share of its square in the top 0.1% of rows 0.60 | pay by life 18.4 18.6 18.5 18.5 18.6 18.5 18.5 18.6 18.3 18.4 18.6 18.5 18.3 18.6 18.6 18.6
+   even weight | share of turns that count 1.00
+      last 0   slope +0.87 +- 0.45 | bend +0.18 +- 1.71 | 3106 thousand turns
+      last 1   slope +0.84 +- 0.44 | bend -0.05 +- 0.92 | 904 thousand turns
+      last 3   slope +0.90 +- 0.38 | bend -2.46 +- 1.86 | 3686 thousand turns
+      last 10  slope +1.29 +- 0.47 | bend -2.57 +- 2.40 | 6119 thousand turns
+      last 30  slope +1.38 +- 0.85 | bend -3.65 +- 3.39 | 12280 thousand turns
+      last 100 slope +0.84 +- 1.89 | bend -4.35 +- 4.79 | 24497 thousand turns
+   1/noise     | share of turns that count 0.58
+      last 0   slope +0.90 +- 0.06 | bend +1.44 +- 0.08 | 7 thousand turns
+      last 1   slope +0.59 +- 0.20 | bend +1.61 +- 0.21 | 46 thousand turns
+      last 3   slope +0.64 +- 0.19 | bend +1.99 +- 0.25 | 69 thousand turns
+      last 10  slope +0.81 +- 0.21 | bend +2.70 +- 0.41 | 183 thousand turns
+      last 30  slope +0.78 +- 0.54 | bend +6.99 +- 2.09 | 4646 thousand turns
+      last 100 slope +0.66 +- 1.04 | bend +6.66 +- 3.54 | 13356 thousand turns
+small luck 0 | pay 18.65 | act noise rms 0.079 | sizes of the parts: slope 0.3544 bend 0.1239 | corr 0.03 | unexplained turn r-rho+v'-v: 3.478
+   |unexplained| at 50/90/99/99.9%: 0.49 1.38 7.19 45.25 | share of its square in the top 0.1% of rows 0.66 | pay by life 18.7 18.5 18.6 18.7 18.7 18.7 18.8 18.6 18.6 18.7 18.7 18.6 18.6 18.6 18.5 18.8
+   even weight | share of turns that count 1.00
+      last 0   slope +0.66 +- 0.17 | bend +0.31 +- 0.51 | 279 thousand turns
+      last 1   slope +0.60 +- 0.27 | bend +0.08 +- 0.65 | 449 thousand turns
+      last 3   slope +0.29 +- 0.33 | bend +0.50 +- 0.94 | 934 thousand turns
+      last 10  slope +0.85 +- 0.33 | bend +1.08 +- 0.78 | 643 thousand turns
+      last 30  slope +1.02 +- 0.58 | bend -0.01 +- 1.01 | 1083 thousand turns
+      last 100 slope +1.40 +- 1.02 | bend -1.50 +- 1.58 | 2677 thousand turns
+   1/noise     | share of turns that count 0.69
+      last 0   slope +0.93 +- 0.01 | bend +1.28 +- 0.03 | 1 thousand turns
+      last 1   slope +0.99 +- 0.01 | bend +1.35 +- 0.04 | 2 thousand turns
+      last 3   slope +0.94 +- 0.02 | bend +1.49 +- 0.09 | 8 thousand turns
+      last 10  slope +1.03 +- 0.07 | bend +1.71 +- 0.17 | 30 thousand turns
+      last 30  slope +1.36 +- 0.15 | bend +1.66 +- 0.67 | 482 thousand turns
+      last 100 slope +1.88 +- 0.61 | bend +0.16 +- 2.44 | 6336 thousand turns
+price luck 1 | pay 18.55 | act noise rms 0.063 | sizes of the parts: slope 0.3696 bend 0.1132 | corr -0.03 | unexplained turn r-rho+v'-v: 5.686
+   |unexplained| at 50/90/99/99.9%: 0.56 1.82 15.32 64.40 | share of its square in the top 0.1% of rows 0.64 | pay by life 18.6 18.7 18.5 18.5 18.7 18.5 18.4 18.6 18.6 18.6 18.6 18.4 18.7 18.6 18.4 18.3
+   even weight | share of turns that count 1.00
+      last 0   slope +0.31 +- 0.31 | bend +0.24 +- 0.89 | 851 thousand turns
+      last 1   slope +0.55 +- 0.48 | bend +0.87 +- 1.18 | 1489 thousand turns
+      last 3   slope +0.47 +- 0.60 | bend +1.20 +- 1.39 | 2050 thousand turns
+      last 10  slope +0.54 +- 0.76 | bend +3.20 +- 1.26 | 1687 thousand turns
+      last 30  slope +0.89 +- 0.84 | bend +4.16 +- 2.03 | 4412 thousand turns
+      last 100 slope +0.26 +- 1.15 | bend +7.86 +- 4.54 | 21950 thousand turns
+   1/noise     | share of turns that count 0.56
+      last 0   slope +0.80 +- 0.09 | bend +1.49 +- 0.11 | 14 thousand turns
+      last 1   slope +0.65 +- 0.48 | bend +2.28 +- 0.52 | 293 thousand turns
+      last 3   slope +0.63 +- 0.43 | bend +2.54 +- 0.51 | 282 thousand turns
+      last 10  slope +0.65 +- 0.56 | bend +3.63 +- 0.94 | 942 thousand turns
+      last 30  slope +0.88 +- 0.82 | bend +5.41 +- 2.19 | 5099 thousand turns
+      last 100 slope -0.37 +- 1.67 | bend +6.45 +- 3.96 | 16713 thousand turns
+small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.3729 bend 0.1297 | corr -0.07 | unexplained turn r-rho+v'-v: 4.454
+   |unexplained| at 50/90/99/99.9%: 0.49 1.40 8.86 53.23 | share of its square in the top 0.1% of rows 0.75 | pay by life 18.7 18.7 18.6 18.5 18.6 18.8 18.6 18.5 18.6 18.6 18.6 18.7 18.7 18.8 18.5 18.5
+   even weight | share of turns that count 1.00
+      last 0   slope +0.60 +- 0.29 | bend +2.39 +- 0.29 | 93 thousand turns
+      last 1   slope +1.21 +- 0.32 | bend +1.48 +- 0.73 | 563 thousand turns
+      last 3   slope +0.68 +- 0.31 | bend +2.40 +- 0.95 | 971 thousand turns
+      last 10  slope +0.99 +- 0.30 | bend +2.36 +- 0.99 | 1038 thousand turns
+      last 30  slope +0.81 +- 0.55 | bend +4.02 +- 2.20 | 5158 thousand turns
+      last 100 slope +1.28 +- 0.77 | bend +6.16 +- 7.90 | 66496 thousand turns
+   1/noise     | share of turns that count 0.68
+      last 0   slope +0.95 +- 0.04 | bend +1.33 +- 0.05 | 3 thousand turns
+      last 1   slope +1.10 +- 0.06 | bend +1.32 +- 0.07 | 5 thousand turns
+      last 3   slope +1.11 +- 0.09 | bend +1.56 +- 0.12 | 14 thousand turns
+      last 10  slope +1.24 +- 0.25 | bend +2.08 +- 0.31 | 101 thousand turns
+      last 30  slope +1.37 +- 0.37 | bend +2.45 +- 0.70 | 527 thousand turns
+      last 100 slope +1.00 +- 0.92 | bend +6.79 +- 2.71 | 7827 thousand turns
