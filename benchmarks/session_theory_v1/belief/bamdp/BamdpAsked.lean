@@ -7,6 +7,7 @@ import BamdpTurnByTurn
 there: `ask r b q = Gᵀ b - (K + Kᵀ) q`, `b qᵀ` being the write to the readout and `q` its way.
 
 * `pullKey`: the pull on the key needs the slope by the landing and one answer.
+* `readout_alone`: of the readout alone, the same question is the only one. Each turn adds `(X · b) f` and the act's own reading of the memory.
 * `closes`: the answers have a Bellman equation of their own, with two answers at the next turn, **the same question and that about the write made**, and no others. So one landing
   teaches the answers to as many questions as one likes, and nothing is multiplied up over turns by hand. For any actor with slopes, good or bad.
 
@@ -83,6 +84,19 @@ theorem closes (n : ℕ) (x : o → ℝ) (M : Matrix o k ℝ) (P : Matrix k k �
   rw [BamdpTurnByTurn.slope, ask_sum]
   exact sum_congr rfl fun w _ => congrArg (p w • ·) (one_turn A v n x M P u (z w) _ b q)
 
+/-- **Asked of the readout alone, the same question is all that is asked**: each turn adds what the act's choice and the landing's own slope say, and nothing is multiplied. -/
+theorem readout_alone (n : ℕ) (x : o → ℝ) (M : Matrix o k ℝ) (P : Matrix k k ℝ) (u : ι → ℝ) (b : o → ℝ) :
+    ask (BamdpTurnByTurn.slope A v p z (n + 1) x M P u) b 0 = ∑ w, p w •
+      (let f := A.key n x M P u
+       let y := land v M P f (z w)
+       let r := BamdpTurnByTurn.slope A v p z n y (read v M P f (z w)) (left v P f) u
+       let X := r.1 + A.payLand n x M P u y
+       let B := ask r (z w) (way v P f)
+       ask r b 0 + ask (straight A n x M P u y (pullKey v M P f (z w) X B)) b 0 + (X ⬝ᵥ b) • f) := by
+  rw [closes]
+  simp [adds]
+
+#print axioms readout_alone
 #print axioms closes
 
 end BamdpAsked
