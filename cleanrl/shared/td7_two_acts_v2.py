@@ -14,10 +14,9 @@ Ahead    D = A_mu(s,a) + i(row) + g D(next, b), R = D - A_mu(s,a) - i(phi(s,a) -
          teach LESS what it goes on to cost. A critic of later telling alone sends b to places where 4 can be learnt for 3 before those where 2 cost a half
          (Astra). b climbs both twins' mean for pay, so A is their mean too.
 
-v2, after v1's three lives and a review: b could stand at the act limits with a valley between it and mu, though its own objective rated mu's act higher; mu,
-never lived, was then never corrected either. Where mu's act is worth more by the whole objective, b now climbs the straight line towards it with the slope that
-line has from end to end, not only the slope underfoot. Also: slope and bend of pay are of the twins' mean, which both actors climb; D is read as the twins' mean,
-as the A in it is (the lower one, taken at every step, sank it); one lone episode counts as hanging together; every arm has its own dice.
+v2, after v1's three lives and a review, puts right what the objective is told, not how b is steered: slope and bend of pay are of the twins' mean, which both actors
+climb; D is read as the twins' mean, as the A in it is (the lower one, taken at every step, sank it); one lone episode counts as hanging together, without which the
+first uncertainty was far too small; every arm has its own dice. b can stand at the act limits though its own objective rates mu's act higher: this is logged, not patched.
 
 Held by hand: g (TD7's), acts and doubt renewed once an episode, the climb of later uses joint by joint near mu, rows ahead that bring what rows so far have.
 """
@@ -188,11 +187,8 @@ class TwoActs(StackedTD7):
         def doer_loss(params):
             act = actor_net(params, s1, code, want)[0]
             value, b, rest = whole(act)
-            to_mu = now - act.detach()
-            length = to_mu.square().sum(-1).clamp(min=1e-6)
-            behind = (of_mu_now - value.detach()).clamp(min=0)
-            along = behind * (act * to_mu).sum(-1) / length
-            return -(value + along).mean(1).sum(), (b.mean(1), rest.mean(1), (act - now).square().mean((1, 2)).sqrt(), (behind > 0).float().mean(1), (act.abs() > 0.99).float().mean((1, 2)))
+            behind = of_mu_now - value.detach()
+            return -value.mean(1).sum(), (b.mean(1), rest.mean(1), (act - now).square().mean((1, 2)).sqrt(), (behind > 0).float().mean(1), (act.abs() > 0.99).float().mean((1, 2)))
 
         grads, (_, (b, rest, apart, behind, corner)) = torch.func.grad_and_value(doer_loss, has_aux=True)(net["doer"])
         adam(S["doer"], S["doer_m"], S["doer_v"], grads, S["doer_owner"], mine(actor_on), plan[3, F0:], plan[4, F0:])

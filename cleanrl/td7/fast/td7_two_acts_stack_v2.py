@@ -8,7 +8,7 @@
 # After td7_whole_life_stack_v2, whose telling was too weak to steer. Two causes since found: the last layer holds a hundredth of the doubt or less, and one actor
 # for both parts stands where its own price is flat. Both are gone here; no act noise, no bonus weight, no schedule.
 # v1: one of three lives of ``tell`` stood at -600 for its first 60k turns and the other two began late, then lived better than their own mu for a while (7,442 against 4,011 at 50k).
-# b was caught at the act limits; see td7_two_acts_v2.py for what changed.
+# See td7_two_acts_v2.py for what was put right in what the objective is told.
 # Score: pay lived per turn over the whole life (``life_pay``), the thing the rule is meant to climb, and exams of mu and of b.
 # Falsifier: by the end mu of ``tell`` is no better than mu of ``pay`` in all three pairs of lives though b stood clearly apart from mu.
 import os
