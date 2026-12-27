@@ -1966,3 +1966,8 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * So no floor and no bonus is called for in this small case, only a start that isn't blind, and spread moved in ratio, as a Gaussian head does. In plain steps it can reach nought.
 * The second part is for one way, one linear use and a noiseless flow. Noise in the slopes can still carry the spread down. A use slow beside the spread makes `e^{-r}` tiny, and the way back very long.
+
+**What the step is measured in decides it** (`BamdpInRatio`; no independent review yet). The floor above holds with the news used in any number of parts, now as `e^{-(r/4) ∑ w}` (`kept_off`). Move the spread `s` by its slope in `s` instead of in its log, same objective, and an agent that starts shy runs into the edge: what it shows dies off exponentially and its use never gets going, however much looking would pay (`runs_in`). In the log, cost and learning slow down together as spread falls, so use still catches up; in `s` the cost goes on while the news dries up.
+
+* Moving in ratio is what treats a small and a large spread alike in how far the law of the acts moves, so it isn't a device for looking.
+* Not covered: ways that share uses or prices, a spread that turns, noise in the slopes, and Adam, whose steps don't go with the size of the slope.
