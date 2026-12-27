@@ -3814,3 +3814,104 @@ still   6000 turns then q 1e-05 for 4000, loss over the rule told q | one over a
 still  25000 turns then q 1e-02 for 4000, loss over the rule told q | one over age: still x2.30, after x1.22, whole x1.43, worst life after x2.1 | hand 1e-3: still x4.68, after x1.05, whole x1.74, worst life after x1.3 | hand 1e-5: still x1.51, after x1.44, whole x1.46, worst life after x2.4 | never: still x1.40, after x2.98, whole x2.68, worst life after x7.1
 still  25000 turns then q 1e-03 for 4000, loss over the rule told q | one over age: still x2.30, after x1.33, whole x1.66, worst life after x2.1 | hand 1e-3: still x4.68, after x1.09, whole x2.33, worst life after x1.6 | hand 1e-5: still x1.51, after x1.61, whole x1.58, worst life after x3.5 | never: still x1.40, after x2.41, whole x2.06, worst life after x7.5
 still  25000 turns then q 1e-05 for 4000, loss over the rule told q | one over age: still x2.30, after x1.10, whole x2.01, worst life after x4.0 | hand 1e-3: still x4.68, after x2.42, whole x4.12, worst life after x4.2 | hand 1e-5: still x1.51, after x0.94, whole x1.37, worst life after x4.6 | never: still x1.40, after x0.87, whole x1.27, worst life after x5.0
+== whole_rule.py, first try with a blank memory (stopped early)
+first try, blank memory, job 48423   turn  1000 | lived pay -0.42 | act spread rms 0.4735 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 2.87
+first try, blank memory, job 48423   turn  2000 | lived pay -0.58 | act spread rms 0.2753 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 3.21
+first try, blank memory, job 48423   turn  3000 | lived pay -0.59 | act spread rms 0.2682 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 3.42
+first try, blank memory, job 48423   turn  4000 | lived pay -0.58 | act spread rms 0.2680 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.57
+first try, blank memory, job 48423   turn  5000 | lived pay -0.59 | act spread rms 0.2821 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.70
+first try, blank memory, job 48423   turn  6000 | lived pay -0.58 | act spread rms 0.2313 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.79
+first try, blank memory, job 48423   turn  7000 | lived pay -0.56 | act spread rms 0.2500 | acts moved 1.480 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.88
+first try, blank memory, job 48424   turn  1000 | lived pay -0.39 | act spread rms 0.8009 | acts moved 0.970 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 2.85
+first try, blank memory, job 48424   turn  2000 | lived pay -0.58 | act spread rms 0.8320 | acts moved 0.970 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 3.05
+first try, blank memory, job 48424   turn  3000 | lived pay -0.57 | act spread rms 0.8784 | acts moved 0.967 | likeliest rate 1.0e-07 (weight 1.00) | residual rms 3.19
+first try, blank memory, job 48424   turn  4000 | lived pay -0.53 | act spread rms 0.8177 | acts moved 0.973 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.29
+first try, blank memory, job 48424   turn  5000 | lived pay -0.52 | act spread rms 0.7811 | acts moved 0.981 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.36
+first try, blank memory, job 48424   turn  6000 | lived pay -0.56 | act spread rms 0.7920 | acts moved 0.956 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.42
+first try, blank memory, job 48424   turn  7000 | lived pay -0.57 | act spread rms 0.8174 | acts moved 0.970 | likeliest rate 1.0e-07 (weight 0.99) | residual rms 3.46
+first try, blank memory, job 48426   turn  1000 | lived pay -0.71 | act spread rms 1.3077 | acts moved 1.361 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.51
+first try, blank memory, job 48426   turn  2000 | lived pay -0.70 | act spread rms 1.3357 | acts moved 1.326 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.86
+first try, blank memory, job 48426   turn  3000 | lived pay -0.77 | act spread rms 1.3222 | acts moved 1.253 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.01
+first try, blank memory, job 48426   turn  4000 | lived pay -0.57 | act spread rms 1.3293 | acts moved 1.280 | likeliest rate 1.0e-06 (weight 0.99) | residual rms 4.79
+first try, blank memory, job 48426   turn  5000 | lived pay -0.68 | act spread rms 1.3540 | acts moved 1.295 | likeliest rate 1.0e-06 (weight 0.99) | residual rms 4.88
+first try, blank memory, job 48426   turn  6000 | lived pay -0.70 | act spread rms 1.3313 | acts moved 1.285 | likeliest rate 1.0e-06 (weight 0.99) | residual rms 5.07
+first try, blank memory, job 48426   turn  7000 | lived pay -0.55 | act spread rms 1.3481 | acts moved 1.289 | likeliest rate 1.0e-06 (weight 0.99) | residual rms 5.57
+== whole_rule.py, after reading its own past (stopped early; one run out of GPU memory)
+job 48427   memory before reading: spread of the acts it holds possible 1.956
+job 48427   own past read up to  4500 rows back | holds possible 0.0641 | best guess off by 0.0362 | likeliest rate 1.0e-10 (weight 0.22)
+job 48427   own past read up to  2000 rows back | holds possible 0.1130 | best guess off by 0.3006 | likeliest rate 3.2e-10 (weight 1.00)
+job 48427   own past read up to     0 rows back | holds possible 0.2398 | best guess off by 0.2271 | likeliest rate 1.0e-06 (weight 1.00)
+job 48427   quiet pay after moving to the best guess 10.24, before 18.90
+job 48427   turn  1000 | lived pay 3.08 | act spread rms 0.3175 | acts moved 0.724 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.13
+job 48427   turn  2000 | lived pay 2.97 | act spread rms 0.2864 | acts moved 0.748 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.56
+job 48427   turn  3000 | lived pay 2.90 | act spread rms 0.3691 | acts moved 0.878 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.12
+job 48427   turn  4000 | lived pay 3.07 | act spread rms 0.3372 | acts moved 0.890 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.35
+job 48427   turn  5000 | lived pay 2.41 | act spread rms 0.3713 | acts moved 0.957 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.52
+job 48428   memory before reading: spread of the acts it holds possible 1.956
+job 48428   own past read up to 19500 rows back | holds possible 0.0407 | best guess off by 0.0362 | likeliest rate 3.2e-11 (weight 0.93)
+job 48428   own past read up to 14500 rows back | holds possible 0.0840 | best guess off by 0.1751 | likeliest rate 0.0e+00 (weight 0.07)
+job 48428   own past read up to  9500 rows back | holds possible 0.1402 | best guess off by 0.2836 | likeliest rate 0.0e+00 (weight 0.06)
+job 48428   own past read up to  4500 rows back | holds possible 0.1228 | best guess off by 0.3188 | likeliest rate 0.0e+00 (weight 0.07)
+job 48428   own past read up to     0 rows back | holds possible 0.2494 | best guess off by 0.2793 | likeliest rate 1.0e-06 (weight 1.00)
+job 48428   quiet pay after moving to the best guess 10.87, before 18.90
+job 48428   turn  1000 | lived pay 1.68 | act spread rms 0.3673 | acts moved 0.709 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.37
+job 48428   turn  2000 | lived pay -0.38 | act spread rms 0.3069 | acts moved 0.699 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.77
+job 48428   turn  3000 | lived pay -0.54 | act spread rms 0.2737 | acts moved 0.705 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.97
+job 48428   turn  4000 | lived pay -0.46 | act spread rms 0.2917 | acts moved 0.705 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.16
+job 48428   turn  5000 | lived pay -0.47 | act spread rms 0.3360 | acts moved 0.731 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.89
+job 48428   turn  6000 | lived pay -0.65 | act spread rms 0.1513 | acts moved 0.731 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 5.00
+job 48428   turn  7000 | lived pay -0.61 | act spread rms 0.0691 | acts moved 0.731 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 5.04
+job 48428   turn  8000 | lived pay -0.63 | act spread rms 0.1520 | acts moved 0.730 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 5.06
+job 48429   memory before reading: spread of the acts it holds possible 1.702
+job 48429   own past read up to  4500 rows back | holds possible 0.1060 | best guess off by 0.1425 | likeliest rate 3.2e-10 (weight 0.84)
+job 48429   own past read up to  2000 rows back | holds possible 0.1026 | best guess off by 0.1497 | likeliest rate 3.2e-10 (weight 1.00)
+job 48429   own past read up to     0 rows back | holds possible 0.0991 | best guess off by 0.0899 | likeliest rate 3.2e-10 (weight 1.00)
+job 48429   quiet pay after moving to the best guess 18.26, before 18.94
+job 48429   turn  1000 | lived pay 1.56 | act spread rms 0.2291 | acts moved 0.666 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 2.87
+job 48429   turn  2000 | lived pay -0.57 | act spread rms 0.1892 | acts moved 0.664 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.17
+job 48429   turn  3000 | lived pay -0.62 | act spread rms 0.1799 | acts moved 0.672 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.40
+job 48429   turn  4000 | lived pay -0.64 | act spread rms 0.2193 | acts moved 0.667 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.61
+job 48429   turn  5000 | lived pay -0.57 | act spread rms 0.2011 | acts moved 0.659 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.76
+job 48429   turn  6000 | lived pay -0.57 | act spread rms 0.1798 | acts moved 0.661 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.88
+job 48429   turn  7000 | lived pay -0.55 | act spread rms 0.2484 | acts moved 0.651 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 3.99
+job 48429   turn  8000 | lived pay -0.57 | act spread rms 0.2019 | acts moved 0.652 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.07
+job 48429   turn  9000 | lived pay -0.38 | act spread rms 0.3690 | acts moved 0.662 | likeliest rate 1.0e-06 (weight 1.00) | residual rms 4.16
+job 48430   memory before reading: spread of the acts it holds possible 1.702
+job 48430   own past read up to 19500 rows back | holds possible 0.0435 | best guess off by 0.0413 | likeliest rate 3.2e-11 (weight 0.78)
+== why_wrong.py
+price | true surprises | top 1% of rows carry 0.64 of the square
+  memory before reading: spread of the acts it holds possible 1.956
+  own past read up to  4500 rows back | holds possible 0.0641 | best guess off by 0.0362 | likeliest rate 1.0e-10 (weight 0.22)
+  own past read up to  2000 rows back | holds possible 0.1130 | best guess off by 0.3006 | likeliest rate 3.2e-10 (weight 1.00)
+  own past read up to     0 rows back | holds possible 0.2398 | best guess off by 0.2271 | likeliest rate 1.0e-06 (weight 1.00)
+  quiet pay after moving to the best guess 10.24, before 18.90
+small | true surprises | top 1% of rows carry 0.29 of the square
+  memory before reading: spread of the acts it holds possible 1.702
+  own past read up to  4500 rows back | holds possible 0.1060 | best guess off by 0.1425 | likeliest rate 3.2e-10 (weight 0.84)
+  own past read up to  2000 rows back | holds possible 0.1026 | best guess off by 0.1497 | likeliest rate 3.2e-10 (weight 1.00)
+  own past read up to     0 rows back | holds possible 0.0991 | best guess off by 0.0899 | likeliest rate 3.2e-10 (weight 1.00)
+  quiet pay after moving to the best guess 18.26, before 18.94
+price | flipped surprises | top 1% of rows carry 0.64 of the square
+  memory before reading: spread of the acts it holds possible 1.956
+  own past read up to  4500 rows back | holds possible 0.0085 | best guess off by 0.0008 | likeliest rate 1.0e-13 (weight 0.09)
+  own past read up to  2000 rows back | holds possible 0.0193 | best guess off by 0.0086 | likeliest rate 1.0e-11 (weight 0.40)
+  own past read up to     0 rows back | holds possible 0.2885 | best guess off by 0.1912 | likeliest rate 1.0e-06 (weight 1.00)
+  quiet pay after moving to the best guess 10.34, before 18.90
+small | flipped surprises | top 1% of rows carry 0.29 of the square
+  memory before reading: spread of the acts it holds possible 1.702
+  own past read up to  4500 rows back | holds possible 0.0655 | best guess off by 0.0227 | likeliest rate 1.0e-10 (weight 0.94)
+  own past read up to  2000 rows back | holds possible 0.1315 | best guess off by 0.0954 | likeliest rate 1.0e-06 (weight 1.00)
+  own past read up to     0 rows back | holds possible 0.1380 | best guess off by 0.0947 | likeliest rate 1.0e-15 (weight 0.06)
+  quiet pay after moving to the best guess 18.75, before 18.94
+price | bell surprises | top 1% of rows carry 0.08 of the square
+  memory before reading: spread of the acts it holds possible 1.956
+  own past read up to  4500 rows back | holds possible 0.0073 | best guess off by 0.0008 | likeliest rate 0.0e+00 (weight 0.10)
+  own past read up to  2000 rows back | holds possible 0.0050 | best guess off by 0.0011 | likeliest rate 0.0e+00 (weight 0.11)
+  own past read up to     0 rows back | holds possible 0.0047 | best guess off by 0.0010 | likeliest rate 0.0e+00 (weight 0.12)
+  quiet pay after moving to the best guess 18.96, before 18.90
+small | bell surprises | top 1% of rows carry 0.08 of the square
+  memory before reading: spread of the acts it holds possible 1.702
+  own past read up to  4500 rows back | holds possible 0.0032 | best guess off by 0.0001 | likeliest rate 0.0e+00 (weight 0.11)
+  own past read up to  2000 rows back | holds possible 0.0028 | best guess off by 0.0002 | likeliest rate 1.0e-13 (weight 0.11)
+  own past read up to     0 rows back | holds possible 0.0037 | best guess off by 0.0004 | likeliest rate 3.2e-13 (weight 0.17)
+  quiet pay after moving to the best guess 19.12, before 18.94
