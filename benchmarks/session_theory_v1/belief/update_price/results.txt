@@ -6127,3 +6127,37 @@ at b at limits [0.33766666054725647, 0.4234166741371155, 0.4046666622161865]
    Q value [1263.0, 1143.5, 1360.1] slope rms [15.94, 9.93, 12.5] half gap of twins' slopes [5.15, 3.8, 4.31]
    R value [-68.7, -46.4, -52.3] slope rms [9.83, 4.89, 10.96] half gap of twins' slopes [3.68, 1.78, 2.93]
    D value [-73.3, -49.7, -54.7] slope rms [23.53, 13.23, 23.55] half gap of twins' slopes [7.37, 3.7, 5.41]
+== many_unknowns.py (job 48680)
+d 2 life 100 noise 1: loss over the floor 19: all past 1.74 (+-0.09), last d 1.74 (+-0.09), last row 1.77 (+-0.07), none 1.80 (+-0.08), one spread along M 1.65 (+-0.06), Thompson 2.01 (+-0.07), pay 9.69 (+-0.84)
+d 2 life 300 noise 1: loss over the floor 34: all past 1.68 (+-0.09), last d 1.65 (+-0.08), last row 1.70 (+-0.06), none 1.76 (+-0.08), one spread along M 1.50 (+-0.05), Thompson 1.79 (+-0.06), pay 16.42 (+-1.43)
+== many_unknowns.py (job 48681)
+d 8 life 100 noise 1: loss over the floor 133: all past 1.36 (+-0.03), last d 1.37 (+-0.03), last row 1.37 (+-0.03), none 1.35 (+-0.03), one spread along M 1.53 (+-0.05), Thompson 1.55 (+-0.03), pay 5.76 (+-0.27)
+d 8 life 300 noise 1: loss over the floor 235: all past 1.25 (+-0.03), last d 1.26 (+-0.03), last row 1.27 (+-0.02), none 1.26 (+-0.03), one spread along M 1.46 (+-0.04), Thompson 1.40 (+-0.02), pay 9.76 (+-0.46)
+== many_unknowns.py (job 48682)
+d 8 life 300 noise 10: loss over the floor 697: all past 1.12 (+-0.03), last d 1.13 (+-0.02), last row 1.15 (+-0.02), none 1.14 (+-0.03), one spread along M 1.48 (+-0.04), Thompson 1.34 (+-0.02), pay 3.30 (+-0.16)
+d 32 life 100 noise 1: loss over the floor 589: all past 1.99 (+-0.03), last d 1.98 (+-0.03), last row 1.91 (+-0.03), none 1.91 (+-0.03), one spread along M 2.57 (+-0.04), Thompson 2.42 (+-0.02), pay 5.53 (+-0.12)
+== price_forecast.py (job 48685)
+n 30000 forecast last against all: size 2.03/2.06 rows alike 0.81/0.79 slopes alike 0.82/0.39 slope size 3.16/2.20
+n 30000 forecast none against all: size 1.31/1.81 rows alike 0.80/0.78 slopes alike 0.66/0.33 slope size 1.58/6.54
+   30000 held 1 episodes, one more: price left of its own rows 0.84/0.80, of the next episode's 0.96/0.95, next rows ranked alike 0.99/0.99, slopes alike 0.99/1.00
+   30000 held 2 episodes, one more: price left of its own rows 0.85/0.83, of the next episode's 0.98/1.01, next rows ranked alike 1.00/1.00, slopes alike 1.00/0.99
+   30000 held 4 episodes, one more: price left of its own rows 0.87/0.81, of the next episode's 0.97/0.96, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+   30000 held 8 episodes, one more: price left of its own rows 0.88/0.86, of the next episode's 0.99/0.99, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+   30000 held 16 episodes, one more: price left of its own rows 0.86/0.77, of the next episode's 0.96/0.98, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+   30000 held 27 episodes, one more: price left of its own rows 0.89/0.86, of the next episode's 0.99/0.98, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+n 100000 forecast last against all: size 1.18/1.22 rows alike 0.77/0.75 slopes alike 0.52/0.75 slope size 2.30/1.79
+n 100000 forecast none against all: size 0.95/1.25 rows alike 0.71/0.36 slopes alike 0.57/0.39 slope size 0.77/2.65
+   100000 held 1 episodes, one more: price left of its own rows 0.85/0.79, of the next episode's 0.99/0.99, next rows ranked alike 0.98/0.98, slopes alike 0.99/1.00
+   100000 held 2 episodes, one more: price left of its own rows 0.82/0.83, of the next episode's 0.93/0.95, next rows ranked alike 1.00/0.99, slopes alike 0.99/0.99
+   100000 held 4 episodes, one more: price left of its own rows 0.83/0.77, of the next episode's 0.93/0.93, next rows ranked alike 1.00/0.99, slopes alike 0.97/1.00
+   100000 held 8 episodes, one more: price left of its own rows 0.84/0.85, of the next episode's 0.95/0.94, next rows ranked alike 1.00/0.99, slopes alike 1.00/1.00
+   100000 held 16 episodes, one more: price left of its own rows 0.87/0.86, of the next episode's 0.98/0.97, next rows ranked alike 1.00/1.00, slopes alike 0.99/1.00
+   100000 held 27 episodes, one more: price left of its own rows 0.87/0.85, of the next episode's 0.98/0.97, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+n 300000 forecast last against all: size 0.97/1.22 rows alike 0.86/0.71 slopes alike 0.66/0.79 slope size 0.84/1.82
+n 300000 forecast none against all: size 0.74/0.53 rows alike 0.61/0.88 slopes alike 0.39/0.81 slope size 0.69/0.96
+   300000 held 1 episodes, one more: price left of its own rows 0.79/0.74, of the next episode's 0.90/0.87, next rows ranked alike 0.97/0.96, slopes alike 0.98/0.99
+   300000 held 2 episodes, one more: price left of its own rows 0.80/0.76, of the next episode's 1.00/0.96, next rows ranked alike 0.99/1.00, slopes alike 0.99/1.00
+   300000 held 4 episodes, one more: price left of its own rows 0.75/0.71, of the next episode's 0.99/0.97, next rows ranked alike 1.00/1.00, slopes alike 1.00/0.99
+   300000 held 8 episodes, one more: price left of its own rows 0.86/0.85, of the next episode's 0.98/1.01, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+   300000 held 16 episodes, one more: price left of its own rows 0.86/0.88, of the next episode's 0.98/0.98, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
+   300000 held 27 episodes, one more: price left of its own rows 0.91/0.90, of the next episode's 0.98/0.96, next rows ranked alike 1.00/1.00, slopes alike 1.00/1.00
