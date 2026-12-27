@@ -956,3 +956,39 @@ price states of last  1000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [16
 small states of last  1000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [15.11 14.15 15.72 16.36 19.17 16.91 14.62 16.03 18.81 19.24 19.05 18.09] mean 16.94, last half 17.64 | end 9.49 | acts moved [0.17 0.18 0.18 0.22]
 price states of last 50000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [17.15 18.4  16.72 19.28 16.83 17.15 18.66 18.11 19.09 18.88 19.4  19.41] mean 18.26, last half 18.92 | end 19.47 | acts moved [0.14 0.15 0.13 0.13]
 small states of last 50000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [15.73 16.62 15.22 17.86 19.06 19.27 18.95 18.38 19.11 18.64 19.19 19.09] mean 18.09, last half 18.89 | end 19.16 | acts moved [0.16 0.13 0.13 0.14]
+
+== heal2.py
+price 0 unchanged 18.38, after its step 18.94
+  change 4 at 17.26 | stalled critic asked at own new states 18.28, at the unchanged twins states 17.87 | refitted there, asked at the twins 18.28
+  change 9 at 16.74 | stalled critic asked at own new states 17.78, at the unchanged twins states 16.31 | refitted there, asked at the twins 16.30
+  change 6 at 17.42 | stalled critic asked at own new states 18.62, at the unchanged twins states 18.90 | refitted there, asked at the twins 18.95
+small 0 unchanged 18.45, after its step 18.20
+  change 4 at 17.47 | stalled critic asked at own new states 18.27, at the unchanged twins states 18.30 | refitted there, asked at the twins 18.33
+  change 9 at 16.52 | stalled critic asked at own new states 18.40, at the unchanged twins states 18.17 | refitted there, asked at the twins 18.39
+  change 6 at 17.84 | stalled critic asked at own new states 18.56, at the unchanged twins states 18.68 | refitted there, asked at the twins 18.52
+price 1 unchanged 18.38, after its step 18.87
+  change 4 at 17.30 | stalled critic asked at own new states 18.38, at the unchanged twins states 18.36 | refitted there, asked at the twins 18.49
+  change 9 at 16.41 | stalled critic asked at own new states 18.77, at the unchanged twins states 16.59 | refitted there, asked at the twins 16.32
+  change 6 at 17.40 | stalled critic asked at own new states 18.49, at the unchanged twins states 18.76 | refitted there, asked at the twins 18.75
+small 1 unchanged 18.45, after its step 18.18
+  change 4 at 17.17 | stalled critic asked at own new states 18.21, at the unchanged twins states 18.16 | refitted there, asked at the twins 18.49
+  change 9 at 16.85 | stalled critic asked at own new states 18.56, at the unchanged twins states 18.38 | refitted there, asked at the twins 18.53
+  change 6 at 17.21 | stalled critic asked at own new states 18.65, at the unchanged twins states 18.66 | refitted there, asked at the twins 18.60
+price 2 unchanged 18.38, after its step 18.86
+  change 4 at 17.15 | stalled critic asked at own new states 18.40, at the unchanged twins states 17.97 | refitted there, asked at the twins 17.83
+  change 9 at 16.41 | stalled critic asked at own new states 18.75, at the unchanged twins states 16.75 | refitted there, asked at the twins 16.85
+  change 6 at 17.59 | stalled critic asked at own new states 18.58, at the unchanged twins states 18.82 | refitted there, asked at the twins 18.72
+small 2 unchanged 18.45, after its step 18.63
+  change 4 at 17.17 | stalled critic asked at own new states 18.19, at the unchanged twins states 18.31 | refitted there, asked at the twins 18.27
+  change 9 at 16.87 | stalled critic asked at own new states 18.62, at the unchanged twins states 17.83 | refitted there, asked at the twins 17.79
+  change 6 at 17.98 | stalled critic asked at own new states 18.41, at the unchanged twins states 18.68 | refitted there, asked at the twins 18.66
+
+== news.py
+price states of last 50000, rate 0e+00, luck 0 | start 18.38 | life, by 1000 [17.25 18.33 18.78 18.7  18.84 18.71 18.49 18.72 17.43 18.56 18.89 18.85] mean 18.46, last half 18.49 | end 18.38 | acts moved [0. 0. 0. 0.]
+  slope size 12.9187, one move (50 turns) 6.1193 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.51 4: 0.27 8: 0.13 16: 0.07 32: 0.04 64: 0.02 128: 0.01 | cos of first and last quarter means 0.99
+small states of last 50000, rate 0e+00, luck 0 | start 18.45 | life, by 1000 [17.19 18.49 16.64 18.62 18.64 18.65 18.67 18.56 18.68 18.5  18.71 18.71] mean 18.34, last half 18.64 | end 18.45 | acts moved [0. 0. 0. 0.]
+  slope size 10.9819, one move (50 turns) 6.4112 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.51 4: 0.27 8: 0.14 16: 0.08 32: 0.05 64: 0.03 128: 0.01 | cos of first and last quarter means 0.96
+price states of last 50000, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [16.15 18.03 19.11 19.01 19.05 18.86 18.93 17.82 18.85 19.34 19.35 18.49] mean 18.58, last half 18.80 | end 19.31 | acts moved [0.11 0.1  0.14 0.15]
+  slope size 11.6293, one move (50 turns) 4.1023 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.54 4: 0.29 8: 0.16 16: 0.09 32: 0.05 64: 0.03 128: 0.02 | cos of first and last quarter means 0.96
+small states of last 50000, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [16.71 16.93 17.94 18.76 19.3  18.96 19.04 19.06 18.88 19.24 18.29 19.25] mean 18.53, last half 18.96 | end 19.02 | acts moved [0.13 0.19 0.12 0.13]
+  slope size 5.9853, one move (50 turns) 4.3199 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.51 4: 0.27 8: 0.16 16: 0.07 32: 0.04 64: 0.03 128: 0.02 | cos of first and last quarter means 0.74
