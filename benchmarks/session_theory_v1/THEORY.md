@@ -1956,3 +1956,8 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 * By hand `S` is of the order `T √x`, so with `x` fit to the life the loss goes as `T^(2/3)`, near ties and costs of changing in it. Simulated by the reader (two ways, 4000 lives, up to 2e4 turns, cost of a change 0 to 30) what is lost after departures end was within its bound in all 12 cells.
 * It must be the mean of the worths, not the worth in the mean body. No rule against wavering is needed, and none is put in: it comes of valuing right.
 * Beside finitely many fixed ways, not the best way to live. How an agent comes to hold such means isn't shown.
+
+**No list of ways** (`BamdpOwnWorth`; no independent review yet). The list in `BamdpChangeOfMind` is there to measure by. An agent needs only acts and one worth `V` of having come to where it is, all it has seen in it. What it gets is exactly what `V` promises, less what `V` fails to keep along the agent's own life (`kept`), and the best worth of any list of ways is a `V` that owes nothing (`from_ways`). So a worth has two things to do: promise as much as can be had, and keep it at the places the agent comes to itself. How well it does elsewhere doesn't bear on what the agent gets.
+
+* The mean over what may be hidden needn't be put in: over lives drawn from what may be, the mean of what follows on the same news is that mean. In one life there is one body, and then it can come only of what was lived before or looks alike.
+* Well known in substance, and it says what a worth must do, not that learning gets there. A worth that promises little and keeps it is a trap: the agent gets little, and nothing in its own life says so.

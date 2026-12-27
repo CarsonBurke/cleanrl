@@ -15,6 +15,7 @@ Let `held k ν w` be what going way `w` for the `k` turns left is worth from pla
 
 ## Limits
 
+* The list of ways is there to measure by, not a part to build in: `BamdpOwnWorth` has an agent with acts and one worth only.
 * Beside the best of finitely many FIXED ways, each gone from now on, not beside the best way to live. The agent itself may do better than all of them.
 * `held` is the mean of the worths over what may be, NOT the worth in the mean body. The two differ where worth bends with what is hidden. How an agent comes to hold such means is asked for, not shown (`tower` says they must fit each other from turn to turn, as a Bellman equation over news).
 * `A` holds all a departing turn can lose, by later states too; `S` is asked for all numbers of turns to go. That `x` ends departures is a way to prove, not a part to build in.
