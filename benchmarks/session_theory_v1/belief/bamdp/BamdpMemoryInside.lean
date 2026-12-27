@@ -25,7 +25,9 @@ its sureness) and the weights `u`. At each turn: act by all three, land, **write
 That the memory belongs inside is the reviewer's finding, and the user's state. By their check, climbing before the first act and following the
 pull after the landing brings .437 of a best .4415 (`m = .1`, `v = .01`), against .260 with the memory left out.
 
-Limits. The forecast lets the memory learn but not `u`; what that leaves out was small in that body. The return bends more sharply with the memory inside,
+Limits. The slope of a look's worth is nought wherever the act now made teaches nothing of a way, at rest or not: a body that moves well may never try a way
+its weights leave at just nought. The valley is shown for one unknown with a Gaussian belief. It is not so for every belief: with `B` = ±20 at chance
+.005 each and else nought, `v = 20`, small tries lose and yet a first act of 1.1 brings 1.20 (reviewer). The forecast lets the memory learn but not `u`; what that leaves out was small in that body. The return bends more sharply with the memory inside,
 about as `1 / v`, so with little noise the sure moves are short. `worth` is `BamdpSizeOfATry.looks` for one look and one turn of use, put in here by hand.
 -/
 
