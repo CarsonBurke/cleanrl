@@ -4955,3 +4955,121 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   now places, rate 3e-06, step  100 | acts moved 0.035 | foretold on held path +0.25, on own path + level +0.34 | real +0.37 (+-0.01) | fallen 0.000
   now places, rate 3e-06, step  300 | acts moved 0.077 | foretold on held path +0.37, on own path + level +0.44 | real +0.48 (+-0.01) | fallen 0.000
   now places, rate 3e-06, step 1000 | acts moved 0.108 | foretold on held path +0.44, on own path + level +0.46 | real +0.41 (+-0.01) | fallen 0.000
+== slow.py
+early ascent luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.51 | acts moved 0.171 | critic slope at mean act 2.94 | quiet pay 12.323
+  turn   501 | lived pay 10.84 | acts moved 0.211 | critic slope at mean act 3.19 | quiet pay 12.131
+  turn  2500 | lived pay 11.33 | acts moved 0.254 | critic slope at mean act 3.48 | quiet pay 11.816
+  turn  5000 | lived pay 11.65 | acts moved 0.268 | critic slope at mean act 3.19 | quiet pay 11.596
+  turn  7500 | lived pay 11.53 | acts moved 0.282 | critic slope at mean act 3.25 | quiet pay 12.297
+  turn 10000 | lived pay 11.69 | acts moved 0.289 | critic slope at mean act 3.04 | quiet pay 11.969
+  turn 12500 | lived pay 11.85 | acts moved 0.296 | critic slope at mean act 2.61 | quiet pay 12.275
+  turn 15000 | lived pay 12.35 | acts moved 0.314 | critic slope at mean act 2.93 | quiet pay 12.376
+  turn 17500 | lived pay 12.04 | acts moved 0.321 | critic slope at mean act 2.92 | quiet pay 12.464
+  turn 20000 | lived pay 12.28 | acts moved 0.327 | critic slope at mean act 2.79 | quiet pay 12.432
+  turn 22500 | lived pay 12.02 | acts moved 0.342 | critic slope at mean act 2.69 | quiet pay 12.527
+  turn 25000 | lived pay 12.05 | acts moved 0.345 | critic slope at mean act 3.22 | quiet pay 12.520
+  turn 27500 | lived pay 11.67 | acts moved 0.342 | critic slope at mean act 2.98 | quiet pay 12.629
+  turn 30000 | lived pay 12.21 | acts moved 0.348 | critic slope at mean act 2.54 | quiet pay 12.700
+  turn 32500 | lived pay 11.31 | acts moved 0.337 | critic slope at mean act 6.41 | quiet pay 12.741
+  turn 35000 | lived pay 12.41 | acts moved 0.342 | critic slope at mean act 3.05 | quiet pay 12.936
+  turn 37500 | lived pay 11.68 | acts moved 0.336 | critic slope at mean act 2.67 | quiet pay 12.843
+  turn 40000 | lived pay 12.36 | acts moved 0.344 | critic slope at mean act 3.21 | quiet pay 13.134
+  turn 42500 | lived pay 11.78 | acts moved 0.349 | critic slope at mean act 3.45 | quiet pay 12.936
+  turn 45000 | lived pay 12.68 | acts moved 0.349 | critic slope at mean act 2.80 | quiet pay 12.920
+  turn 47500 | lived pay 12.22 | acts moved 0.355 | critic slope at mean act 2.93 | quiet pay 12.678
+  turn 50000 | lived pay 8.25 | acts moved 0.371 | critic slope at mean act 3.20 | quiet pay 12.192
+early recent luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.45 | acts moved 0.156 | critic slope at mean act 2.77 | quiet pay 11.575
+  turn   501 | lived pay 11.07 | acts moved 0.262 | critic slope at mean act 3.54 | quiet pay 11.906
+  turn  2500 | lived pay 8.00 | acts moved 0.351 | critic slope at mean act 8.44 | quiet pay 11.286
+  turn  5000 | lived pay 7.29 | acts moved 0.348 | critic slope at mean act 4.89 | quiet pay 11.732
+  turn  7500 | lived pay 11.02 | acts moved 0.395 | critic slope at mean act 4.50 | quiet pay 11.592
+  turn 10000 | lived pay 6.78 | acts moved 0.430 | critic slope at mean act 4.39 | quiet pay 12.090
+  turn 12500 | lived pay 10.58 | acts moved 0.449 | critic slope at mean act 4.91 | quiet pay 12.005
+  turn 15000 | lived pay 11.56 | acts moved 0.431 | critic slope at mean act 4.40 | quiet pay 12.218
+  turn 17500 | lived pay 11.13 | acts moved 0.435 | critic slope at mean act 4.54 | quiet pay 12.175
+  turn 20000 | lived pay 11.57 | acts moved 0.421 | critic slope at mean act 4.71 | quiet pay 12.282
+  turn 22500 | lived pay 11.23 | acts moved 0.415 | critic slope at mean act 4.69 | quiet pay 12.252
+  turn 25000 | lived pay 11.51 | acts moved 0.415 | critic slope at mean act 4.43 | quiet pay 11.112
+  turn 27500 | lived pay 10.27 | acts moved 0.422 | critic slope at mean act 4.37 | quiet pay 12.726
+  turn 30000 | lived pay 11.32 | acts moved 0.431 | critic slope at mean act 4.92 | quiet pay 12.436
+  turn 32500 | lived pay 11.44 | acts moved 0.437 | critic slope at mean act 3.97 | quiet pay 12.586
+  turn 35000 | lived pay 12.08 | acts moved 0.453 | critic slope at mean act 4.09 | quiet pay 12.660
+  turn 37500 | lived pay 11.83 | acts moved 0.446 | critic slope at mean act 5.13 | quiet pay 12.807
+  turn 40000 | lived pay 11.59 | acts moved 0.453 | critic slope at mean act 5.37 | quiet pay 12.719
+  turn 42500 | lived pay 11.78 | acts moved 0.463 | critic slope at mean act 5.06 | quiet pay 12.512
+  turn 45000 | lived pay 11.92 | acts moved 0.479 | critic slope at mean act 5.23 | quiet pay 12.465
+  turn 47500 | lived pay 11.09 | acts moved 0.487 | critic slope at mean act 4.19 | quiet pay 12.393
+  turn 50000 | lived pay 11.78 | acts moved 0.483 | critic slope at mean act 4.60 | quiet pay 11.749
+== rounds.py
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  taught round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  taught round 2 | acts moved in all 0.151 | real pay 17.64 (+-0.00), this round -0.41, in all -0.04 | fallen 0.000
+  taught round 3 | acts moved in all 0.158 | real pay 18.06 (+-0.01), this round +0.42, in all +0.38 | fallen 0.000
+  taught round 4 | acts moved in all 0.170 | real pay 17.83 (+-0.01), this round -0.23, in all +0.15 | fallen 0.000
+  taught round 5 | acts moved in all 0.173 | real pay 17.94 (+-0.01), this round +0.11, in all +0.26 | fallen 0.000
+  taught round 6 | acts moved in all 0.178 | real pay 18.11 (+-0.01), this round +0.17, in all +0.43 | fallen 0.000
+  stale round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  stale round 2 | acts moved in all 0.118 | real pay 18.09 (+-0.01), this round +0.05, in all +0.41 | fallen 0.000
+  stale round 3 | acts moved in all 0.117 | real pay 18.09 (+-0.01), this round +0.00, in all +0.42 | fallen 0.000
+  stale round 4 | acts moved in all 0.123 | real pay 18.02 (+-0.01), this round -0.08, in all +0.34 | fallen 0.000
+  stale round 5 | acts moved in all 0.124 | real pay 18.08 (+-0.01), this round +0.06, in all +0.40 | fallen 0.000
+  stale round 6 | acts moved in all 0.127 | real pay 18.07 (+-0.01), this round -0.01, in all +0.39 | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  taught round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  taught round 2 | acts moved in all 0.178 | real pay 16.83 (+-0.01), this round +0.35, in all +1.02 | fallen 0.000
+  taught round 3 | acts moved in all 0.260 | real pay 16.89 (+-0.02), this round +0.05, in all +1.08 | fallen 0.001
+  taught round 4 | acts moved in all 0.214 | real pay 16.43 (+-0.01), this round -0.46, in all +0.62 | fallen 0.000
+  taught round 5 | acts moved in all 0.261 | real pay 13.95 (+-0.02), this round -2.48, in all -1.86 | fallen 0.001
+  taught round 6 | acts moved in all 0.413 | real pay 14.41 (+-0.01), this round +0.46, in all -1.40 | fallen 0.000
+  stale round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  stale round 2 | acts moved in all 0.215 | real pay 16.55 (+-0.01), this round +0.07, in all +0.74 | fallen 0.000
+  stale round 3 | acts moved in all 0.220 | real pay 16.58 (+-0.01), this round +0.02, in all +0.77 | fallen 0.000
+  stale round 4 | acts moved in all 0.223 | real pay 16.63 (+-0.01), this round +0.05, in all +0.82 | fallen 0.000
+  stale round 5 | acts moved in all 0.226 | real pay 16.67 (+-0.01), this round +0.04, in all +0.86 | fallen 0.000
+  stale round 6 | acts moved in all 0.228 | real pay 16.71 (+-0.01), this round +0.04, in all +0.90 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  taught round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  taught round 2 | acts moved in all 0.292 | real pay 12.03 (+-0.03), this round -0.22, in all +0.80 | fallen 0.009
+  taught round 3 | acts moved in all 0.392 | real pay 11.62 (+-0.06), this round -0.41, in all +0.39 | fallen 0.045
+  taught round 4 | acts moved in all 0.373 | real pay 11.96 (+-0.02), this round +0.34, in all +0.73 | fallen 0.002
+  taught round 5 | acts moved in all 0.372 | real pay 11.78 (+-0.07), this round -0.18, in all +0.55 | fallen 0.044
+  taught round 6 | acts moved in all 0.402 | real pay 12.49 (+-0.03), this round +0.71, in all +1.26 | fallen 0.004
+  stale round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  stale round 2 | acts moved in all 0.294 | real pay 12.21 (+-0.02), this round -0.04, in all +0.98 | fallen 0.003
+  stale round 3 | acts moved in all 0.308 | real pay 12.11 (+-0.03), this round -0.10, in all +0.88 | fallen 0.008
+  stale round 4 | acts moved in all 0.315 | real pay 11.98 (+-0.04), this round -0.13, in all +0.75 | fallen 0.012
+  stale round 5 | acts moved in all 0.323 | real pay 11.97 (+-0.04), this round -0.01, in all +0.74 | fallen 0.014
+  stale round 6 | acts moved in all 0.331 | real pay 11.90 (+-0.04), this round -0.07, in all +0.67 | fallen 0.015
+== keep.py
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  keep1 round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  keep1 round 2 | acts moved in all 0.114 | real pay 18.22 (+-0.00), this round +0.18, in all +0.54 | fallen 0.000
+  keep1 round 3 | acts moved in all 0.113 | real pay 18.19 (+-0.01), this round -0.04, in all +0.51 | fallen 0.000
+  keep1 round 4 | acts moved in all 0.126 | real pay 18.37 (+-0.00), this round +0.19, in all +0.69 | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  keep1 round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  keep1 round 2 | acts moved in all 0.191 | real pay 16.79 (+-0.01), this round +0.31, in all +0.98 | fallen 0.000
+  keep1 round 3 | acts moved in all 0.228 | real pay 17.00 (+-0.01), this round +0.21, in all +1.19 | fallen 0.000
+  keep1 round 4 | acts moved in all 0.242 | real pay 17.16 (+-0.00), this round +0.15, in all +1.34 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  keep1 round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  keep1 round 2 | acts moved in all 0.307 | real pay 12.46 (+-0.01), this round +0.20, in all +1.23 | fallen 0.002
+  keep1 round 3 | acts moved in all 0.316 | real pay 12.77 (+-0.02), this round +0.31, in all +1.54 | fallen 0.004
+  keep1 round 4 | acts moved in all 0.346 | real pay 12.72 (+-0.04), this round -0.05, in all +1.49 | fallen 0.015
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  keep4 round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  keep4 round 2 | acts moved in all 0.112 | real pay 18.25 (+-0.00), this round +0.21, in all +0.57 | fallen 0.000
+  keep4 round 3 | acts moved in all 0.118 | real pay 18.26 (+-0.00), this round +0.01, in all +0.59 | fallen 0.000
+  keep4 round 4 | acts moved in all 0.127 | real pay 18.34 (+-0.01), this round +0.07, in all +0.66 | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  keep4 round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  keep4 round 2 | acts moved in all 0.201 | real pay 16.79 (+-0.01), this round +0.31, in all +0.98 | fallen 0.000
+  keep4 round 3 | acts moved in all 0.232 | real pay 17.02 (+-0.01), this round +0.23, in all +1.21 | fallen 0.000
+  keep4 round 4 | acts moved in all 0.247 | real pay 17.11 (+-0.01), this round +0.08, in all +1.29 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  keep4 round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  keep4 round 2 | acts moved in all 0.301 | real pay 12.44 (+-0.02), this round +0.19, in all +1.21 | fallen 0.002
+  keep4 round 3 | acts moved in all 0.327 | real pay 12.38 (+-0.05), this round -0.06, in all +1.15 | fallen 0.022
+  keep4 round 4 | acts moved in all 0.355 | real pay 12.92 (+-0.02), this round +0.54, in all +1.69 | fallen 0.001
