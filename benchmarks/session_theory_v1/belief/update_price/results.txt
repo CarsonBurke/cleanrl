@@ -3665,3 +3665,17 @@ seed 2 p 24 places 40, 1,000 -> 4,000 -> 16,000 turns: draw full, gain exact: 0.
 seed 2 p 24 places 40, 1,000 -> 4,000 -> 16,000 turns: draw copies, gain exact: 0.51 (worst 0.7, draws say/true 0.62) -> 0.64 (worst 0.9, draws say/true 0.57) -> 0.76 (worst 1.1, draws say/true 0.53)
 seed 2 p 24 places 40, 1,000 -> 4,000 -> 16,000 turns: draw copies, gain per weight: 0.51 (worst 0.7, draws say/true 0.54) -> 0.66 (worst 1.0, draws say/true 0.44) -> 0.81 (worst 1.1, draws say/true 0.37)
 seed 2 p 24 places 40, 1,000 -> 4,000 -> 16,000 turns: draw per weight, gain per weight: 0.55 (worst 0.8, draws say/true 0.98) -> 0.69 (worst 0.9, draws say/true 0.80) -> 0.80 (worst 1.0, draws say/true 0.69)
+== landing_luck.py
+life loss over sqrt N: joint draw | own doubt, rows over tau^2 | own doubt, rows over s^2
+h  1 s 1.0 N 1e+03: 4.10 | 4.12 | 4.08
+h  1 s 1.0 N 1e+05: 4.22 | 4.24 | 4.23
+h  1 s 1.0 N 1e+07: 4.24 | 4.25 | 4.25
+h  4 s 1.0 N 1e+03: 6.10 | 6.76 | 6.47
+h  4 s 1.0 N 1e+05: 6.44 | 7.12 | 7.70
+h  4 s 1.0 N 1e+07: 6.47 | 7.16 | 7.96
+h 20 s 1.0 N 1e+03: 16.64 | 22.30 | 16.12
+h 20 s 1.0 N 1e+05: 21.47 | 29.34 | 58.41
+h 20 s 1.0 N 1e+07: 22.05 | 30.17 | 92.89
+h  2 s 0.2 N 1e+03: 2.36 | 2.99 | 3.95
+h  2 s 0.2 N 1e+05: 2.43 | 3.09 | 5.40
+h  2 s 0.2 N 1e+07: 2.44 | 3.10 | 5.74
