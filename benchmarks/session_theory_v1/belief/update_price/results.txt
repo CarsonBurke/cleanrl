@@ -5242,3 +5242,99 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   51200 rows a round, round 4 | acts moved in all 0.126 | real pay 18.37 (+-0.00), this round +0.19, in all +0.69 | fallen 0.000
   51200 rows a round, round 5 | acts moved in all 0.134 | real pay 18.45 (+-0.01), this round +0.08, in all +0.77 | fallen 0.000
   51200 rows a round, round 6 | acts moved in all 0.136 | real pay 18.46 (+-0.01), this round +0.01, in all +0.78 | fallen 0.000
+== share.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  1000 rows a round at share 0.50, round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  1000 rows a round at share 0.50, round 2 | acts moved in all 0.353 | real pay 11.98 (+-0.01), this round -0.27, in all +0.75 | fallen 0.001
+  1000 rows a round at share 0.50, round 3 | acts moved in all 0.356 | real pay 12.22 (+-0.02), this round +0.24, in all +0.99 | fallen 0.004
+  1000 rows a round at share 0.50, round 4 | acts moved in all 0.373 | real pay 11.81 (+-0.04), this round -0.41, in all +0.58 | fallen 0.015
+  1000 rows a round at share 0.50, round 5 | acts moved in all 0.425 | real pay 11.36 (+-0.03), this round -0.45, in all +0.13 | fallen 0.010
+  1000 rows a round at share 0.50, round 6 | acts moved in all 0.458 | real pay 11.62 (+-0.02), this round +0.26, in all +0.39 | fallen 0.002
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  1000 rows a round at share 0.50, round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  1000 rows a round at share 0.50, round 2 | acts moved in all 0.242 | real pay 16.40 (+-0.02), this round -0.08, in all +0.59 | fallen 0.002
+  1000 rows a round at share 0.50, round 3 | acts moved in all 0.264 | real pay 16.01 (+-0.01), this round -0.40, in all +0.19 | fallen 0.000
+  1000 rows a round at share 0.50, round 4 | acts moved in all 0.249 | real pay 16.30 (+-0.02), this round +0.29, in all +0.49 | fallen 0.000
+  1000 rows a round at share 0.50, round 5 | acts moved in all 0.249 | real pay 16.81 (+-0.01), this round +0.51, in all +1.00 | fallen 0.000
+  1000 rows a round at share 0.50, round 6 | acts moved in all 0.271 | real pay 16.38 (+-0.02), this round -0.43, in all +0.56 | fallen 0.001
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  1000 rows a round at share 0.50, round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  1000 rows a round at share 0.50, round 2 | acts moved in all 0.145 | real pay 18.10 (+-0.02), this round +0.06, in all +0.42 | fallen 0.000
+  1000 rows a round at share 0.50, round 3 | acts moved in all 0.125 | real pay 17.85 (+-0.02), this round -0.25, in all +0.17 | fallen 0.001
+  1000 rows a round at share 0.50, round 4 | acts moved in all 0.133 | real pay 17.94 (+-0.02), this round +0.09, in all +0.26 | fallen 0.000
+  1000 rows a round at share 0.50, round 5 | acts moved in all 0.127 | real pay 18.10 (+-0.02), this round +0.16, in all +0.42 | fallen 0.000
+  1000 rows a round at share 0.50, round 6 | acts moved in all 0.147 | real pay 18.05 (+-0.02), this round -0.05, in all +0.37 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  1000 rows a round at share 0.20, round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  1000 rows a round at share 0.20, round 2 | acts moved in all 0.337 | real pay 12.32 (+-0.01), this round +0.07, in all +1.09 | fallen 0.001
+  1000 rows a round at share 0.20, round 3 | acts moved in all 0.404 | real pay 11.75 (+-0.04), this round -0.57, in all +0.52 | fallen 0.019
+  1000 rows a round at share 0.20, round 4 | acts moved in all 0.383 | real pay 9.86 (+-0.11), this round -1.89, in all -1.37 | fallen 0.150
+  1000 rows a round at share 0.20, round 5 | acts moved in all 0.414 | real pay 11.69 (+-0.04), this round +1.83, in all +0.46 | fallen 0.018
+  1000 rows a round at share 0.20, round 6 | acts moved in all 0.392 | real pay 8.97 (+-0.13), this round -2.72, in all -2.26 | fallen 0.239
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  1000 rows a round at share 0.20, round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  1000 rows a round at share 0.20, round 2 | acts moved in all 0.222 | real pay 16.60 (+-0.01), this round +0.12, in all +0.79 | fallen 0.000
+  1000 rows a round at share 0.20, round 3 | acts moved in all 0.244 | real pay 16.73 (+-0.02), this round +0.13, in all +0.92 | fallen 0.001
+  1000 rows a round at share 0.20, round 4 | acts moved in all 0.227 | real pay 17.10 (+-0.00), this round +0.38, in all +1.29 | fallen 0.000
+  1000 rows a round at share 0.20, round 5 | acts moved in all 0.233 | real pay 17.20 (+-0.02), this round +0.10, in all +1.39 | fallen 0.001
+  1000 rows a round at share 0.20, round 6 | acts moved in all 0.245 | real pay 17.12 (+-0.01), this round -0.08, in all +1.31 | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  1000 rows a round at share 0.20, round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  1000 rows a round at share 0.20, round 2 | acts moved in all 0.137 | real pay 18.16 (+-0.01), this round +0.11, in all +0.48 | fallen 0.000
+  1000 rows a round at share 0.20, round 3 | acts moved in all 0.123 | real pay 18.16 (+-0.01), this round +0.00, in all +0.48 | fallen 0.000
+  1000 rows a round at share 0.20, round 4 | acts moved in all 0.130 | real pay 17.77 (+-0.02), this round -0.39, in all +0.09 | fallen 0.000
+  1000 rows a round at share 0.20, round 5 | acts moved in all 0.134 | real pay 18.32 (+-0.01), this round +0.54, in all +0.64 | fallen 0.000
+  1000 rows a round at share 0.20, round 6 | acts moved in all 0.141 | real pay 18.22 (+-0.02), this round -0.10, in all +0.54 | fallen 0.000
+== onelife.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  life  5,000 turns on | lived 10.59 (TD7 on its own tape 10.88) | settled pay of the weights 12.24 (+-0.03), from start +1.01 | fallen 0.009 | acts moved 0.240
+  life 10,000 turns on | lived 10.31 (TD7 on its own tape 11.38) | settled pay of the weights 12.57 (+-0.03), from start +1.34 | fallen 0.005 | acts moved 0.282
+  life 15,000 turns on | lived 12.12 (TD7 on its own tape 11.54) | settled pay of the weights 12.66 (+-0.02), from start +1.43 | fallen 0.001 | acts moved 0.307
+  life 20,000 turns on | lived 12.07 (TD7 on its own tape 11.61) | settled pay of the weights 12.65 (+-0.02), from start +1.42 | fallen 0.004 | acts moved 0.315
+  life 25,000 turns on | lived 12.11 (TD7 on its own tape 11.86) | settled pay of the weights 12.73 (+-0.02), from start +1.50 | fallen 0.001 | acts moved 0.313
+  life 30,000 turns on | lived 12.29 (TD7 on its own tape 11.50) | settled pay of the weights 12.87 (+-0.03), from start +1.64 | fallen 0.004 | acts moved 0.314
+  life 35,000 turns on | lived 12.39 (TD7 on its own tape 12.20) | settled pay of the weights 12.96 (+-0.02), from start +1.73 | fallen 0.002 | acts moved 0.327
+  life 40,000 turns on | lived 12.30 (TD7 on its own tape 12.13) | settled pay of the weights 13.03 (+-0.03), from start +1.80 | fallen 0.005 | acts moved 0.331
+  life 45,000 turns on | lived 12.55 (TD7 on its own tape 12.40) | settled pay of the weights 13.06 (+-0.02), from start +1.83 | fallen 0.005 | acts moved 0.338
+  life 50,000 turns on | lived 12.59 (TD7 on its own tape 12.16) | settled pay of the weights 13.03 (+-0.03), from start +1.80 | fallen 0.007 | acts moved 0.336
+mean lived over 50,000 turns 11.93 | TD7 11.77
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  life  5,000 turns on | lived 15.65 (TD7 on its own tape 15.03) | settled pay of the weights 16.73 (+-0.01), from start +0.92 | fallen 0.000 | acts moved 0.220
+  life 10,000 turns on | lived 15.90 (TD7 on its own tape 15.06) | settled pay of the weights 17.01 (+-0.01), from start +1.20 | fallen 0.000 | acts moved 0.224
+  life 15,000 turns on | lived 16.00 (TD7 on its own tape 14.86) | settled pay of the weights 17.19 (+-0.01), from start +1.38 | fallen 0.000 | acts moved 0.230
+  life 20,000 turns on | lived 16.37 (TD7 on its own tape 15.13) | settled pay of the weights 17.29 (+-0.01), from start +1.48 | fallen 0.000 | acts moved 0.225
+  life 25,000 turns on | lived 16.30 (TD7 on its own tape 15.05) | settled pay of the weights 17.38 (+-0.01), from start +1.57 | fallen 0.000 | acts moved 0.228
+  life 30,000 turns on | lived 16.35 (TD7 on its own tape 13.10) | settled pay of the weights 17.42 (+-0.01), from start +1.61 | fallen 0.000 | acts moved 0.230
+  life 35,000 turns on | lived 16.48 (TD7 on its own tape 15.15) | settled pay of the weights 17.49 (+-0.01), from start +1.67 | fallen 0.000 | acts moved 0.227
+  life 40,000 turns on | lived 16.49 (TD7 on its own tape 15.68) | settled pay of the weights 17.51 (+-0.01), from start +1.70 | fallen 0.000 | acts moved 0.235
+  life 45,000 turns on | lived 16.58 (TD7 on its own tape 15.47) | settled pay of the weights 17.55 (+-0.01), from start +1.73 | fallen 0.000 | acts moved 0.239
+  life 50,000 turns on | lived 16.53 (TD7 on its own tape 15.43) | settled pay of the weights 17.63 (+-0.01), from start +1.82 | fallen 0.000 | acts moved 0.244
+mean lived over 50,000 turns 16.27 | TD7 15.00
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  life  5,000 turns on | lived 11.55 (TD7 on its own tape 10.88) | settled pay of the weights 11.97 (+-0.06), from start +0.74 | fallen 0.026 | acts moved 0.294
+  life 10,000 turns on | lived 11.88 (TD7 on its own tape 11.38) | settled pay of the weights 12.35 (+-0.05), from start +1.12 | fallen 0.018 | acts moved 0.303
+  life 15,000 turns on | lived 11.16 (TD7 on its own tape 11.54) | settled pay of the weights 12.53 (+-0.04), from start +1.30 | fallen 0.013 | acts moved 0.309
+  life 20,000 turns on | lived 11.38 (TD7 on its own tape 11.61) | settled pay of the weights 12.84 (+-0.02), from start +1.62 | fallen 0.000 | acts moved 0.326
+  life 25,000 turns on | lived 12.21 (TD7 on its own tape 11.86) | settled pay of the weights 12.85 (+-0.02), from start +1.62 | fallen 0.003 | acts moved 0.337
+  life 30,000 turns on | lived 11.63 (TD7 on its own tape 11.50) | settled pay of the weights 12.87 (+-0.04), from start +1.64 | fallen 0.008 | acts moved 0.345
+  life 35,000 turns on | lived 11.87 (TD7 on its own tape 12.20) | settled pay of the weights 13.17 (+-0.03), from start +1.94 | fallen 0.003 | acts moved 0.344
+  life 40,000 turns on | lived 12.68 (TD7 on its own tape 12.13) | settled pay of the weights 13.28 (+-0.02), from start +2.05 | fallen 0.000 | acts moved 0.356
+  life 45,000 turns on | lived 12.52 (TD7 on its own tape 12.40) | settled pay of the weights 13.47 (+-0.02), from start +2.24 | fallen 0.003 | acts moved 0.359
+  life 50,000 turns on | lived 12.77 (TD7 on its own tape 12.16) | settled pay of the weights 13.37 (+-0.03), from start +2.15 | fallen 0.004 | acts moved 0.364
+mean lived over 50,000 turns 11.97 | TD7 11.77
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  life  5,000 turns on | lived 15.71 (TD7 on its own tape 15.03) | settled pay of the weights 17.11 (+-0.01), from start +1.30 | fallen 0.001 | acts moved 0.225
+  life 10,000 turns on | lived 16.18 (TD7 on its own tape 15.06) | settled pay of the weights 17.29 (+-0.01), from start +1.48 | fallen 0.000 | acts moved 0.236
+  life 15,000 turns on | lived 16.31 (TD7 on its own tape 14.86) | settled pay of the weights 17.39 (+-0.01), from start +1.58 | fallen 0.000 | acts moved 0.235
+  life 20,000 turns on | lived 16.44 (TD7 on its own tape 15.13) | settled pay of the weights 17.51 (+-0.01), from start +1.70 | fallen 0.000 | acts moved 0.238
+  life 25,000 turns on | lived 16.34 (TD7 on its own tape 15.05) | settled pay of the weights 17.15 (+-0.02), from start +1.34 | fallen 0.000 | acts moved 0.250
+  life 30,000 turns on | lived 16.58 (TD7 on its own tape 13.10) | settled pay of the weights 17.32 (+-0.03), from start +1.51 | fallen 0.001 | acts moved 0.263
+  life 35,000 turns on | lived 16.42 (TD7 on its own tape 15.15) | settled pay of the weights 17.52 (+-0.02), from start +1.70 | fallen 0.000 | acts moved 0.261
+  life 40,000 turns on | lived 16.33 (TD7 on its own tape 15.68) | settled pay of the weights 17.71 (+-0.01), from start +1.90 | fallen 0.000 | acts moved 0.253
+  life 45,000 turns on | lived 16.49 (TD7 on its own tape 15.47) | settled pay of the weights 17.57 (+-0.03), from start +1.76 | fallen 0.002 | acts moved 0.257
+  life 50,000 turns on | lived 16.37 (TD7 on its own tape 15.43) | settled pay of the weights 17.73 (+-0.03), from start +1.92 | fallen 0.003 | acts moved 0.268
+mean lived over 50,000 turns 16.31 | TD7 15.00
+== wall.py, held weights at further TD7 checkpoints
+at 200,000 turns | held weights pay 14.25 (+-0.01)
+at 400,000 turns | held weights pay 17.06 (+-0.00)
+at 500,000 turns | held weights pay 17.43 (+-0.00)
