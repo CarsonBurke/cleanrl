@@ -2980,3 +2980,14 @@ look only at place 1          | foretold 2.828 | lived 2.915+-0.030  2.876+-0.01
 look only at place 2          | foretold 0.894 | lived 3.035+-0.313  1.581+-0.106  1.110+-0.036
 same push everywhere          | foretold 1.707 | lived 1.674+-0.013  1.689+-0.006  1.699+-0.003
 push^2 ~ taught per cost g^2/r | foretold 1.412 | lived 1.435+-0.016  1.412+-0.008  1.410+-0.004
+== averaged.py
+over best, untangled, by rate a:  0.50  0.62  0.75  0.88  0.99
+   q 0.00                          1.333  1.164  1.067  1.016  1.000
+   q 0.25                          1.125  1.029  1.000  1.029  1.114
+   q 0.40                          1.029  1.002  1.067  1.266  1.732
+   q 0.49                          1.000  1.054  1.284  2.050  8.758
+one free (a=1) and one paid (a=1/2) direction, errors of one row correlated by c, q=1/4: worst direction, average over best
+   c 0.0: 1.125  c 0.2: 1.130  c 0.4: 1.149  c 0.6: 1.195  c 0.8: 1.347  c 0.9: 1.658
+untangled                | spread over best (free, paid): best write 1.036, 1.013 | average 1.144, 1.153 (foretold 1.125, 1.125) | last weights 8148.745, 45.568
+lightly tangled, uneven  | spread over best (free, paid): best write 1.035, 1.019 | average 1.139, 1.156 (foretold 1.125, 1.125) | last weights 9499.916, 39.672
+heavily tangled          | spread over best (free, paid): best write 1.009, 0.997 | average 1.318, 1.351 (foretold 1.347, 1.347) | last weights 3507.957, 20.335
