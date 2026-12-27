@@ -1655,3 +1655,11 @@ pay and a fixed sideways .3  finite drop      N 100: 27 +- 2 (H_N 19, B 11.5) | 
 
 == forget.py
 N 1000 | keeps all: twice loss 7.5 | keeps the latest: twice loss 498.5, promised gains add to 167.0, net of what is dropped 0.50, true fall in doubt 0.50
+
+== carry.py
+exact       carried by own    | true lasting fall +0.0132 (sd over lives 0.0190) | read +0.0130 +- 0.0002 | one-life miss 0.0139, of it noise 0.0108, endpoint 0.0048 (mean +0.0001) | identity off 4e-15 | half square of moves alone 0.013
+exact       carried by fresh  | true lasting fall +0.0132 (sd over lives 0.0190) | read +0.0130 +- 0.0002 | one-life miss 0.0139, of it noise 0.0108, endpoint 0.0048 (mean +0.0001) | identity off 4e-15 | half square of moves alone 0.013
+fixed step  carried by own    | true lasting fall +0.0064 (sd over lives 0.0611) | read +0.0023 +- 0.0056 | one-life miss 0.3563, of it noise 0.3563, endpoint 0.0005 (mean -0.0000) | identity off 2e-14 | half square of moves alone 3.178
+fixed step  carried by fresh  | true lasting fall +0.0064 (sd over lives 0.0611) | read +0.0335 +- 0.0016 | one-life miss 0.1020, of it noise 0.0309, endpoint 0.0886 (mean -0.0272) | identity off 2e-14 | half square of moves alone 3.178
+forgets     carried by own    | true lasting fall +0.0036 (sd over lives 0.1107) | read +0.0006 +- 0.0055 | one-life miss 0.3497, of it noise 0.3497, endpoint 0.0000 (mean +0.0000) | identity off 6e-15 | half square of moves alone 1.867
+forgets     carried by fresh  | true lasting fall +0.0036 (sd over lives 0.1107) | read +0.0548 +- 0.0020 | one-life miss 0.1338, of it noise 0.0508, endpoint 0.1049 (mean -0.0513) | identity off 2e-14 | half square of moves alone 1.867
