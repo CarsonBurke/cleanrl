@@ -1278,3 +1278,125 @@ small luck 7 | |slope| 9.11 | news of blocks 1..5 [1.2, 1.4, 1.1, 1.4, 1.6] thei
    half pay along less against: block 4            -0.045 (+-0.027)  both ways, mean +0.016
    half pay along less against: block 5            -0.092 (+-0.049)  both ways, mean -0.036
    half pay along less against: sum of all five    -0.027 (+-0.035)  both ways, mean -0.018
+
+== mend.py
+price luck 8 held law earns 18.53 | sd of d 6.56, of pay 1.18 | score a turn rms [1.48 0.89 0.69 1.   0.93 0.9 ]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.025 -0.243  0.055  0.227 -0.254  0.119] +- [0.097 0.032 0.023 0.03  0.015 0.04 ]
+  critic pull  [ 0.05  -0.013  0.019  0.018 -0.009  0.027] mean miss 0.148
+  K    1: mended [ 0.066 -0.039  0.01   0.055  0.021  0.065] +- [0.007 0.019 0.019 0.022 0.075 0.024] mean miss 0.140 | one life: noise 0.111, mean miss 0.150, right sign 56%
+  K   10: mended [ 0.167 -0.239  0.148  0.312 -0.077  0.104] +- [0.052 0.034 0.035 0.033 0.06  0.05 ] mean miss 0.095 | one life: noise 0.176, mean miss 0.164, right sign 74%
+  K   30: mended [-0.01  -0.156  0.026  0.25  -0.057  0.12 ] +- [0.093 0.091 0.05  0.055 0.121 0.108] mean miss 0.059 | one life: noise 0.345, mean miss 0.243, right sign 71%
+  K  100: mended [-0.085 -0.079  0.02   0.317 -0.064  0.148] +- [0.219 0.238 0.127 0.177 0.223 0.158] mean miss 0.094 | one life: noise 0.761, mean miss 0.578, right sign 59%
+  K  300: mended [-0.285 -0.182 -0.008  0.463 -0.346  0.043] +- [0.455 0.416 0.28  0.4   0.33  0.207] mean miss 0.132 | one life: noise 1.392, mean miss 1.054, right sign 57%
+  K 1000: mended [ 0.668  0.262 -0.069  0.41   0.117  0.251] +- [0.948 0.579 0.32  0.709 0.563 0.593] mean miss 0.334 | one life: noise 2.475, mean miss 1.932, right sign 50%
+small luck 8 held law earns 18.60 | sd of d 4.29, of pay 1.13 | score a turn rms [0.94 0.75 0.52 0.85 0.65 0.68]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.098 -0.066 -0.009  0.061 -0.138  0.015] +- [0.031 0.018 0.019 0.025 0.028 0.02 ]
+  critic pull  [ 0.013 -0.003  0.002 -0.    -0.004  0.011] mean miss 0.064
+  K    1: mended [ 0.058 -0.005  0.023 -0.    -0.014  0.03 ] +- [0.004 0.018 0.023 0.01  0.024 0.009] mean miss 0.075 | one life: noise 0.058, mean miss 0.084, right sign 53%
+  K   10: mended [ 0.037 -0.048  0.101 -0.046  0.133  0.043] +- [0.014 0.052 0.044 0.058 0.186 0.024] mean miss 0.112 | one life: noise 0.252, mean miss 0.153, right sign 49%
+  K   30: mended [ 0.002 -0.053  0.122  0.021  0.229 -0.009] +- [0.038 0.057 0.073 0.048 0.273 0.057] mean miss 0.113 | one life: noise 0.364, mean miss 0.215, right sign 51%
+  K  100: mended [-0.237  0.041  0.074  0.001  0.691 -0.284] +- [0.173 0.147 0.13  0.084 0.679 0.232] mean miss 0.253 | one life: noise 0.964, mean miss 0.535, right sign 47%
+  K  300: mended [-0.078  0.204  0.019 -0.059  0.967 -0.242] +- [0.242 0.292 0.189 0.246 0.851 0.286] mean miss 0.301 | one life: noise 1.405, mean miss 0.840, right sign 43%
+  K 1000: mended [ 0.206  0.172  0.283 -0.102  0.908 -0.388] +- [0.52  0.416 0.375 0.39  0.711 0.549] mean miss 0.408 | one life: noise 1.974, mean miss 1.403, right sign 46%
+price luck 9 held law earns 18.52 | sd of d 5.80, of pay 1.28 | score a turn rms [1.49 0.88 0.58 0.66 0.83 0.72]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [ 0.084  0.164 -0.066 -0.141  0.066 -0.033] +- [0.021 0.026 0.044 0.036 0.037 0.03 ]
+  critic pull  [ 0.062 -0.01  -0.008 -0.016  0.016  0.01 ] mean miss 0.078
+  K    1: mended [ 0.108 -0.005 -0.02  -0.03  -0.002  0.063] +- [0.004 0.017 0.02  0.011 0.013 0.028] mean miss 0.085 | one life: noise 0.062, mean miss 0.094, right sign 58%
+  K   10: mended [ 0.168  0.059 -0.19  -0.102  0.225  0.061] +- [0.031 0.064 0.132 0.05  0.147 0.125] mean miss 0.101 | one life: noise 0.366, mean miss 0.210, right sign 73%
+  K   30: mended [ 0.234  0.091 -0.313 -0.201  0.483  0.301] +- [0.127 0.127 0.25  0.113 0.356 0.258] mean miss 0.214 | one life: noise 0.821, mean miss 0.432, right sign 60%
+  K  100: mended [ 0.325  0.419 -0.714 -0.138  1.414  0.66 ] +- [0.263 0.392 0.648 0.261 1.233 0.645] mean miss 0.531 | one life: noise 2.295, mean miss 1.020, right sign 65%
+  K  300: mended [-0.586  0.608 -1.084  0.256  1.706  0.646] +- [0.636 0.483 0.791 0.534 1.438 0.678] mean miss 0.808 | one life: noise 3.040, mean miss 1.516, right sign 60%
+  K 1000: mended [-0.045 -0.345 -0.955  0.205  0.822  1.176] +- [1.048 1.017 0.943 0.567 1.249 0.75 ] mean miss 0.640 | one life: noise 3.716, mean miss 2.100, right sign 54%
+small luck 9 held law earns 18.64 | sd of d 4.22, of pay 0.92 | score a turn rms [1.03 0.69 0.42 0.57 0.64 0.52]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.066  0.016  0.032 -0.02  -0.015 -0.064] +- [0.032 0.026 0.027 0.024 0.032 0.039]
+  critic pull  [ 0.024 -0.016 -0.004 -0.006  0.001 -0.002] mean miss 0.041
+  K    1: mended [ 0.053 -0.011  0.017 -0.003 -0.009 -0.011] +- [0.004 0.014 0.019 0.009 0.011 0.016] mean miss 0.039 | one life: noise 0.048, mean miss 0.057, right sign 46%
+  K   10: mended [ 0.033 -0.039  0.027 -0.011  0.04  -0.099] +- [0.013 0.027 0.034 0.023 0.039 0.048] mean miss 0.043 | one life: noise 0.122, mean miss 0.096, right sign 50%
+  K   30: mended [ 0.049 -0.051 -0.006 -0.086  0.087 -0.173] +- [0.035 0.066 0.083 0.065 0.072 0.064] mean miss 0.083 | one life: noise 0.257, mean miss 0.170, right sign 56%
+  K  100: mended [ 0.    -0.193 -0.083 -0.154  0.101 -0.262] +- [0.117 0.153 0.22  0.164 0.154 0.106] mean miss 0.140 | one life: noise 0.609, mean miss 0.382, right sign 52%
+  K  300: mended [ 0.384 -0.555 -0.073 -0.112  0.074 -0.116] +- [0.343 0.225 0.205 0.24  0.232 0.092] mean miss 0.226 | one life: noise 0.891, mean miss 0.616, right sign 45%
+  K 1000: mended [ 0.71  -0.554 -0.123 -0.299  0.09   0.083] +- [0.471 0.299 0.173 0.353 0.384 0.174] mean miss 0.339 | one life: noise 1.236, mean miss 0.827, right sign 55%
+
+== mend2.py
+  one-turn error on the last 10,000 old turns: 2.44 before, by ridge [2.78 2.54 2.32 2.29] ; pay itself 3.40
+fitted median |d| 0.56, 99th in 100 24.46
+price luck 8 held law earns 18.53 | sd of d 6.77, of pay 1.18 | score a turn rms [1.48 0.89 0.69 1.   0.93 0.9 ]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.025 -0.243  0.055  0.227 -0.254  0.119] +- [0.097 0.032 0.023 0.03  0.015 0.04 ]
+  critic pull  [ 0.079 -0.054  0.002  0.066 -0.058  0.057] mean miss 0.127
+  K    1: mended [ 0.071 -0.078  0.044  0.094 -0.     0.056] +- [0.008 0.026 0.024 0.022 0.078 0.025] mean miss 0.120 | one life: noise 0.122, mean miss 0.138, right sign 66%
+  K   10: mended [ 0.172 -0.252  0.169  0.348 -0.007  0.089] +- [0.05  0.053 0.053 0.054 0.086 0.049] mean miss 0.120 | one life: noise 0.230, mean miss 0.206, right sign 69%
+  K   30: mended [-0.012 -0.252  0.077  0.248 -0.194  0.151] +- [0.094 0.118 0.085 0.075 0.129 0.115] mean miss 0.026 | one life: noise 0.410, mean miss 0.280, right sign 72%
+  K  100: mended [-0.071 -0.157  0.021  0.354 -0.154  0.226] +- [0.235 0.293 0.149 0.199 0.258 0.175] mean miss 0.083 | one life: noise 0.873, mean miss 0.642, right sign 61%
+  K  300: mended [-0.359 -0.239 -0.028  0.473 -0.387  0.032] +- [0.504 0.431 0.292 0.432 0.33  0.228] mean miss 0.148 | one life: noise 1.478, mean miss 1.106, right sign 59%
+  K 1000: mended [ 0.725  0.272 -0.093  0.476  0.139  0.285] +- [0.948 0.615 0.32  0.749 0.582 0.601] mean miss 0.370 | one life: noise 2.543, mean miss 1.993, right sign 48%
+  one-turn error on the last 10,000 old turns: 1.70 before, by ridge [1.39 1.37 1.36 1.44] ; pay itself 3.40
+fitted median |d| 0.43, 99th in 100 11.98
+small luck 8 held law earns 18.60 | sd of d 6.99, of pay 1.13 | score a turn rms [0.94 0.75 0.52 0.85 0.65 0.68]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.098 -0.066 -0.009  0.061 -0.138  0.015] +- [0.031 0.018 0.019 0.025 0.028 0.02 ]
+  critic pull  [ 0.031 -0.018 -0.01   0.038 -0.038  0.044] mean miss 0.055
+  K    1: mended [ 0.053  0.025  0.053 -0.013  0.036  0.053] +- [0.005 0.085 0.112 0.035 0.061 0.02 ] mean miss 0.098 | one life: noise 0.212, mean miss 0.143, right sign 57%
+  K   10: mended [ 0.034  0.132  0.164 -0.158  0.331  0.047] +- [0.019 0.194 0.169 0.153 0.305 0.054] mean miss 0.204 | one life: noise 0.595, mean miss 0.305, right sign 48%
+  K   30: mended [-0.008  0.04   0.157 -0.009  0.281  0.038] +- [0.043 0.109 0.08  0.084 0.259 0.056] mean miss 0.146 | one life: noise 0.420, mean miss 0.261, right sign 48%
+  K  100: mended [-0.251  0.187  0.08  -0.022  0.575 -0.168] +- [0.166 0.218 0.104 0.096 0.473 0.151] mean miss 0.246 | one life: noise 0.805, mean miss 0.502, right sign 45%
+  K  300: mended [-0.032  0.255  0.038 -0.172  0.738 -0.068] +- [0.24  0.296 0.162 0.23  0.512 0.207] mean miss 0.271 | one life: noise 1.098, mean miss 0.761, right sign 39%
+  K 1000: mended [ 0.303  0.252  0.355 -0.214  0.653 -0.208] +- [0.596 0.455 0.357 0.412 0.522 0.482] mean miss 0.396 | one life: noise 1.883, mean miss 1.358, right sign 45%
+  one-turn error on the last 10,000 old turns: 1.89 before, by ridge [1.67 1.59 1.56 1.67] ; pay itself 3.40
+fitted median |d| 0.54, 99th in 100 20.20
+price luck 9 held law earns 18.52 | sd of d 10.10, of pay 1.28 | score a turn rms [1.49 0.88 0.58 0.66 0.83 0.72]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [ 0.084  0.164 -0.066 -0.141  0.066 -0.033] +- [0.021 0.026 0.044 0.036 0.037 0.03 ]
+  critic pull  [ 0.102  0.036 -0.016 -0.012  0.04   0.002] mean miss 0.064
+  K    1: mended [ 0.113 -0.     0.018 -0.02  -0.107 -0.031] +- [0.004 0.022 0.078 0.026 0.092 0.072] mean miss 0.096 | one life: noise 0.196, mean miss 0.135, right sign 70%
+  K   10: mended [ 0.166 -0.098  0.052 -0.09   0.07   0.008] +- [0.033 0.119 0.115 0.098 0.118 0.108] mean miss 0.093 | one life: noise 0.393, mean miss 0.245, right sign 71%
+  K   30: mended [ 0.207  0.171 -0.193 -0.389  0.804  0.678] +- [0.145 0.216 0.198 0.131 0.637 0.543] mean miss 0.326 | one life: noise 1.247, mean miss 0.583, right sign 62%
+  K  100: mended [ 0.38   0.782 -1.159 -0.304  2.805  1.639] +- [0.249 0.827 1.145 0.275 2.575 1.525] mean miss 1.097 | one life: noise 4.397, mean miss 1.592, right sign 65%
+  K  300: mended [-0.624  1.026 -1.658  0.266  3.382  1.458] +- [0.681 0.882 1.433 0.651 3.046 1.378] mean miss 1.396 | one life: noise 5.381, mean miss 2.143, right sign 60%
+  K 1000: mended [-0.67   0.188 -1.508  0.456  2.201  1.921] +- [1.574 1.514 1.538 0.846 2.536 1.397] mean miss 1.151 | one life: noise 6.270, mean miss 2.794, right sign 54%
+  one-turn error on the last 10,000 old turns: 1.58 before, by ridge [1.18 1.17 1.19 1.3 ] ; pay itself 3.40
+fitted median |d| 0.40, 99th in 100 8.47
+small luck 9 held law earns 18.64 | sd of d 8.40, of pay 0.92 | score a turn rms [1.03 0.69 0.42 0.57 0.64 0.52]
+  directions ['slope', 'random 0', 'random 1', 'random 2', 'random 3', 'random 4']
+  true         [-0.066  0.016  0.032 -0.02  -0.015 -0.064] +- [0.032 0.026 0.027 0.024 0.032 0.039]
+  critic pull  [ 0.027  0.004  0.005 -0.014  0.013 -0.02 ] mean miss 0.035
+  K    1: mended [ 0.033 -0.03   0.031 -0.095  0.022 -0.002] +- [0.006 0.028 0.026 0.061 0.032 0.046] mean miss 0.053 | one life: noise 0.133, mean miss 0.091, right sign 51%
+  K   10: mended [ 0.048  0.138 -0.113 -0.106  0.097 -0.105] +- [0.017 0.103 0.127 0.146 0.087 0.122] mean miss 0.103 | one life: noise 0.400, mean miss 0.218, right sign 49%
+  K   30: mended [ 0.057  0.017 -0.084 -0.087  0.161 -0.152] +- [0.047 0.114 0.154 0.154 0.135 0.078] mean miss 0.095 | one life: noise 0.455, mean miss 0.257, right sign 50%
+  K  100: mended [ 0.045 -0.191 -0.27  -0.205  0.201 -0.202] +- [0.146 0.215 0.357 0.3   0.243 0.117] mean miss 0.193 | one life: noise 0.919, mean miss 0.496, right sign 54%
+  K  300: mended [ 0.572 -0.496 -0.241 -0.188  0.244 -0.06 ] +- [0.425 0.251 0.306 0.362 0.315 0.106] mean miss 0.309 | one life: noise 1.176, mean miss 0.719, right sign 43%
+  K 1000: mended [ 0.843 -0.447 -0.291 -0.417  0.282  0.149] +- [0.613 0.315 0.277 0.505 0.515 0.202] mean miss 0.433 | one life: noise 1.618, mean miss 0.982, right sign 54%
+
+== stumble.py
+price luck 0
+  held       pay 18.57 = steady gait 18.62, lost to stumbles 0.05 | stumbles 10 in 64000 turns, 0.8% of turns, each 53 long, costs 343 | lives with none 10/16 | critic error: sd 4.99 steady, 22.58 in stumbles; the worst 1% of turns hold 92% of its square, 19% of them in stumbles
+  change 4   pay 17.34 = steady gait 17.51, lost to stumbles 0.17 | stumbles 31 in 64000 turns, 2.2% of turns, each 45 long, costs 355 | lives with none 2/16 | critic error: sd 7.98 steady, 25.81 in stumbles; the worst 1% of turns hold 75% of its square, 30% of them in stumbles
+  change 9   pay 16.95 = steady gait 17.13, lost to stumbles 0.18 | stumbles 55 in 64000 turns, 3.3% of turns, each 38 long, costs 214 | lives with none 1/16 | critic error: sd 9.75 steady, 22.15 in stumbles; the worst 1% of turns hold 70% of its square, 22% of them in stumbles
+  change 6   pay 17.69 = steady gait 17.89, lost to stumbles 0.20 | stumbles 50 in 64000 turns, 3.2% of turns, each 41 long, costs 258 | lives with none 0/16 | critic error: sd 10.92 steady, 21.93 in stumbles; the worst 1% of turns hold 87% of its square, 24% of them in stumbles
+  change 3   pay 18.25 = steady gait 18.25, lost to stumbles 0.00 | stumbles 0 in 64000 turns, 0.0% of turns, each 0 long, costs 0 | lives with none 16/16 | critic error: sd 0.87 steady, 0.00 in stumbles; the worst 1% of turns hold 39% of its square, 0% of them in stumbles
+  change 2   pay 19.16 = steady gait 19.16, lost to stumbles 0.00 | stumbles 0 in 64000 turns, 0.0% of turns, each 0 long, costs 0 | lives with none 16/16 | critic error: sd 0.79 steady, 0.00 in stumbles; the worst 1% of turns hold 47% of its square, 0% of them in stumbles
+small luck 0
+  held       pay 18.68 = steady gait 18.70, lost to stumbles 0.02 | stumbles 5 in 64000 turns, 0.3% of turns, each 33 long, costs 195 | lives with none 12/16 | critic error: sd 3.04 steady, 21.30 in stumbles; the worst 1% of turns hold 93% of its square, 9% of them in stumbles
+  change 4   pay 17.14 = steady gait 17.30, lost to stumbles 0.16 | stumbles 48 in 64000 turns, 2.7% of turns, each 36 long, costs 210 | lives with none 1/16 | critic error: sd 8.34 steady, 20.63 in stumbles; the worst 1% of turns hold 77% of its square, 25% of them in stumbles
+  change 9   pay 16.31 = steady gait 16.54, lost to stumbles 0.23 | stumbles 78 in 64000 turns, 4.3% of turns, each 35 long, costs 189 | lives with none 0/16 | critic error: sd 11.45 steady, 21.87 in stumbles; the worst 1% of turns hold 71% of its square, 22% of them in stumbles
+  change 6   pay 17.83 = steady gait 17.94, lost to stumbles 0.11 | stumbles 27 in 64000 turns, 1.8% of turns, each 42 long, costs 257 | lives with none 2/16 | critic error: sd 7.58 steady, 20.95 in stumbles; the worst 1% of turns hold 94% of its square, 28% of them in stumbles
+  change 3   pay 18.37 = steady gait 18.39, lost to stumbles 0.02 | stumbles 2 in 64000 turns, 0.3% of turns, each 82 long, costs 641 | lives with none 14/16 | critic error: sd 2.33 steady, 26.71 in stumbles; the worst 1% of turns hold 95% of its square, 20% of them in stumbles
+  change 2   pay 19.14 = steady gait 19.15, lost to stumbles 0.01 | stumbles 1 in 64000 turns, 0.1% of turns, each 72 long, costs 523 | lives with none 15/16 | critic error: sd 1.97 steady, 15.84 in stumbles; the worst 1% of turns hold 91% of its square, 9% of them in stumbles
+price luck 1
+  held       pay 18.47 = steady gait 18.61, lost to stumbles 0.14 | stumbles 19 in 64000 turns, 1.7% of turns, each 58 long, costs 476 | lives with none 6/16 | critic error: sd 5.01 steady, 24.26 in stumbles; the worst 1% of turns hold 90% of its square, 38% of them in stumbles
+  change 4   pay 17.04 = steady gait 17.27, lost to stumbles 0.23 | stumbles 37 in 64000 turns, 2.8% of turns, each 49 long, costs 391 | lives with none 1/16 | critic error: sd 8.66 steady, 25.41 in stumbles; the worst 1% of turns hold 72% of its square, 36% of them in stumbles
+  change 9   pay 16.86 = steady gait 17.02, lost to stumbles 0.16 | stumbles 60 in 64000 turns, 3.1% of turns, each 33 long, costs 169 | lives with none 2/16 | critic error: sd 10.02 steady, 20.82 in stumbles; the worst 1% of turns hold 69% of its square, 18% of them in stumbles
+  change 6   pay 17.32 = steady gait 17.76, lost to stumbles 0.44 | stumbles 80 in 64000 turns, 6.3% of turns, each 50 long, costs 355 | lives with none 0/16 | critic error: sd 14.27 steady, 23.75 in stumbles; the worst 1% of turns hold 84% of its square, 29% of them in stumbles
+  change 3   pay 18.22 = steady gait 18.22, lost to stumbles 0.00 | stumbles 0 in 64000 turns, 0.0% of turns, each 0 long, costs 0 | lives with none 16/16 | critic error: sd 0.73 steady, 0.00 in stumbles; the worst 1% of turns hold 10% of its square, 0% of them in stumbles
+  change 2   pay 19.14 = steady gait 19.14, lost to stumbles 0.00 | stumbles 0 in 64000 turns, 0.0% of turns, each 0 long, costs 0 | lives with none 16/16 | critic error: sd 0.89 steady, 0.00 in stumbles; the worst 1% of turns hold 57% of its square, 0% of them in stumbles
+small luck 1
+  held       pay 18.59 = steady gait 18.67, lost to stumbles 0.08 | stumbles 8 in 64000 turns, 0.9% of turns, each 74 long, costs 639 | lives with none 11/16 | critic error: sd 4.22 steady, 21.84 in stumbles; the worst 1% of turns hold 95% of its square, 30% of them in stumbles
+  change 4   pay 17.34 = steady gait 17.45, lost to stumbles 0.10 | stumbles 34 in 64000 turns, 1.7% of turns, each 32 long, costs 196 | lives with none 3/16 | critic error: sd 8.16 steady, 21.01 in stumbles; the worst 1% of turns hold 81% of its square, 18% of them in stumbles
+  change 9   pay 17.03 = steady gait 17.22, lost to stumbles 0.19 | stumbles 61 in 64000 turns, 3.5% of turns, each 37 long, costs 200 | lives with none 0/16 | critic error: sd 9.32 steady, 20.70 in stumbles; the worst 1% of turns hold 75% of its square, 24% of them in stumbles
+  change 6   pay 17.89 = steady gait 18.01, lost to stumbles 0.12 | stumbles 23 in 64000 turns, 1.8% of turns, each 49 long, costs 326 | lives with none 3/16 | critic error: sd 7.23 steady, 22.14 in stumbles; the worst 1% of turns hold 95% of its square, 32% of them in stumbles
+  change 3   pay 18.42 = steady gait 18.42, lost to stumbles 0.01 | stumbles 3 in 64000 turns, 0.1% of turns, each 32 long, costs 176 | lives with none 14/16 | critic error: sd 2.12 steady, 16.79 in stumbles; the worst 1% of turns hold 93% of its square, 9% of them in stumbles
+  change 2   pay 19.13 = steady gait 19.14, lost to stumbles 0.01 | stumbles 3 in 64000 turns, 0.2% of turns, each 40 long, costs 258 | lives with none 14/16 | critic error: sd 2.73 steady, 17.70 in stumbles; the worst 1% of turns hold 95% of its square, 14% of them in stumbles
