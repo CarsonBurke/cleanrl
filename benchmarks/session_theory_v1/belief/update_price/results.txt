@@ -2456,3 +2456,27 @@ body 17.2 steady,lived 1.23 steady,left 1.06 stretch,lived 1.24 stretch,left 1.2
 body 18.0 steady,lived 3.45 steady,left 2.22 stretch,lived 1.24 stretch,left 1.34
 body 18.1 steady,lived 1.42 steady,left 1.76 stretch,lived 1.12 stretch,left 1.10
 body 18.2 steady,lived 1.40 steady,left 1.06 stretch,lived 1.34 stretch,left 1.04
+
+== real_pay.py
+price luck 0 | turns 50000 weights 256 one-turn error 1.11 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+bend of the critic in the act: mean matrix eigenvalues 3.10 4.17 7.27 12.53 22.26 56.58 | bends down in all 6 at 20% of places | pay a turn 16.98
+  chance x1 turn   100: doubt costs 18.4468 a turn (mean of last 100) | worth of a reading over as many turns again 9.8091, its spread between acts at one place 0.1904 | the critic's own spread between those acts 0.2777
+  chance x1 turn  1000: doubt costs 0.2028 a turn (mean of last 100) | worth of a reading over as many turns again 0.6713, its spread between acts at one place 0.0391 | the critic's own spread between those acts 0.2777
+  chance x1 turn 10000: doubt costs 0.0194 a turn (mean of last 100) | worth of a reading over as many turns again 0.0101, its spread between acts at one place 0.0011 | the critic's own spread between those acts 0.2777
+  chance x1 turn 49999: doubt costs 0.0036 a turn (mean of last 100) | worth of a reading over as many turns again 0.0011, its spread between acts at one place 0.0001 | the critic's own spread between those acts 0.2777
+  chance x20 turn   100: doubt costs 21.1818 a turn (mean of last 100) | worth of a reading over as many turns again 9.6678, its spread between acts at one place 0.2703 | the critic's own spread between those acts 0.2777
+  chance x20 turn  1000: doubt costs 1.7828 a turn (mean of last 100) | worth of a reading over as many turns again 3.0581, its spread between acts at one place 0.2180 | the critic's own spread between those acts 0.2777
+  chance x20 turn 10000: doubt costs 0.3219 a turn (mean of last 100) | worth of a reading over as many turns again 0.1316, its spread between acts at one place 0.0126 | the critic's own spread between those acts 0.2777
+  chance x20 turn 49999: doubt costs 0.0649 a turn (mean of last 100) | worth of a reading over as many turns again 0.0202, its spread between acts at one place 0.0019 | the critic's own spread between those acts 0.2777
+small luck 0 | turns 50000 weights 256 one-turn error 0.93 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+bend of the critic in the act: mean matrix eigenvalues 2.97 4.26 7.40 12.77 22.09 47.92 | bends down in all 6 at 20% of places | pay a turn 16.95
+  chance x1 turn   100: doubt costs 18.6371 a turn (mean of last 100) | worth of a reading over as many turns again 10.2185, its spread between acts at one place 0.2565 | the critic's own spread between those acts 0.3493
+  chance x1 turn  1000: doubt costs 0.1502 a turn (mean of last 100) | worth of a reading over as many turns again 0.5342, its spread between acts at one place 0.0410 | the critic's own spread between those acts 0.3493
+  chance x1 turn 10000: doubt costs 0.0137 a turn (mean of last 100) | worth of a reading over as many turns again 0.0073, its spread between acts at one place 0.0012 | the critic's own spread between those acts 0.3493
+  chance x1 turn 49999: doubt costs 0.0015 a turn (mean of last 100) | worth of a reading over as many turns again 0.0010, its spread between acts at one place 0.0001 | the critic's own spread between those acts 0.3493
+  chance x20 turn   100: doubt costs 20.8330 a turn (mean of last 100) | worth of a reading over as many turns again 9.8942, its spread between acts at one place 0.3160 | the critic's own spread between those acts 0.3493
+  chance x20 turn  1000: doubt costs 1.3563 a turn (mean of last 100) | worth of a reading over as many turns again 2.3693, its spread between acts at one place 0.2167 | the critic's own spread between those acts 0.3493
+  chance x20 turn 10000: doubt costs 0.2379 a turn (mean of last 100) | worth of a reading over as many turns again 0.1074, its spread between acts at one place 0.0124 | the critic's own spread between those acts 0.3493
+  chance x20 turn 49999: doubt costs 0.0296 a turn (mean of last 100) | worth of a reading over as many turns again 0.0180, its spread between acts at one place 0.0023 | the critic's own spread between those acts 0.3493
