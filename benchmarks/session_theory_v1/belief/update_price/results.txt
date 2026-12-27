@@ -4430,3 +4430,52 @@ early held luck 0 | quiet pay before 11.515 (+-0.029)
   turn 45000 | lived pay 11.48 | act spread rms 0.0953, memory holds possible 0.0722 | acts moved 0.062 | likeliest rate 8.0e-11 (weight 0.40) | wager -0.1 | critic slope at mean act 5.29 | quiet pay 12.121
   turn 47500 | lived pay 11.35 | act spread rms 0.0977, memory holds possible 0.0738 | acts moved 0.077 | likeliest rate 8.0e-11 (weight 0.34) | wager 0.0 | critic slope at mean act 4.94 | quiet pay 12.208
   turn 50000 | lived pay 11.29 | act spread rms 0.0956, memory holds possible 0.0785 | acts moved 0.099 | likeliest rate 1.6e-10 (weight 0.21) | wager -0.0 | critic slope at mean act 4.52 | quiet pay 11.797
+== eager2.py
+at 100,000 turns, critic rate 3e-4, quiet pay 11.51
+  turn 1000 | error rms 8.65
+    claim  size 1.463 | share true: one turn +0.91 (+-0.26), whole future +1.50 (+-1.69)
+    100    size 0.145 | share true: one turn +1.56 (+-0.67), whole future -1.12 (+-5.11)
+    1000   size 0.200 | share true: one turn +0.54 (+-0.77), whole future -8.36 (+-3.88)
+  turn 2000 | error rms 11.64
+    claim  size 2.011 | share true: one turn +0.19 (+-0.16), whole future +0.52 (+-0.88)
+    100    size 0.127 | share true: one turn +1.74 (+-0.73), whole future -4.12 (+-8.21)
+    1000   size 0.373 | share true: one turn +0.78 (+-0.75), whole future +5.39 (+-6.74)
+  turn 3000 | error rms 13.15
+    claim  size 2.413 | share true: one turn +0.77 (+-0.11), whole future -0.05 (+-0.77)
+    100    size 0.195 | share true: one turn +0.49 (+-0.25), whole future -2.01 (+-4.16)
+    1000   size 0.262 | share true: one turn +0.56 (+-0.22), whole future -2.39 (+-3.49)
+mean of the audits, claim  one turn +0.63 (+-0.22 by spread of audits), whole future +0.66 (+-0.45)
+mean of the audits, 100    one turn +1.26 (+-0.39 by spread of audits), whole future -2.41 (+-0.89)
+mean of the audits, 1000   one turn +0.63 (+-0.08 by spread of audits), whole future -1.79 (+-3.98)
+at 300,000 turns, critic rate 3e-4, quiet pay 16.25
+  turn 1000 | error rms 4.12
+    claim  size 0.592 | share true: one turn +0.86 (+-0.07), whole future +0.71 (+-0.72)
+    100    size 0.186 | share true: one turn +1.10 (+-0.15), whole future +0.79 (+-2.20)
+    1000   size 0.154 | share true: one turn +0.78 (+-0.24), whole future +3.00 (+-2.83)
+  turn 2000 | error rms 4.14
+    claim  size 0.611 | share true: one turn +0.85 (+-0.06), whole future +0.47 (+-0.67)
+    100    size 0.163 | share true: one turn +0.02 (+-0.21), whole future +1.76 (+-2.54)
+    1000   size 0.197 | share true: one turn +0.34 (+-0.15), whole future -2.84 (+-2.04)
+  turn 3000 | error rms 4.61
+    claim  size 0.632 | share true: one turn +0.66 (+-0.11), whole future +1.23 (+-0.74)
+    100    size 0.128 | share true: one turn +0.47 (+-0.37), whole future +3.79 (+-3.75)
+    1000   size 0.184 | share true: one turn +0.77 (+-0.35), whole future -0.26 (+-1.95)
+mean of the audits, claim  one turn +0.79 (+-0.06 by spread of audits), whole future +0.80 (+-0.23)
+mean of the audits, 100    one turn +0.53 (+-0.31 by spread of audits), whole future +2.11 (+-0.88)
+mean of the audits, 1000   one turn +0.63 (+-0.15 by spread of audits), whole future -0.03 (+-1.69)
+at 700,000 turns, critic rate 3e-4, quiet pay 18.08
+  turn 1000 | error rms 1.24
+    claim  size 0.355 | share true: one turn +1.02 (+-0.04), whole future +1.60 (+-0.88)
+    100    size 0.050 | share true: one turn +0.88 (+-0.58), whole future +3.63 (+-6.45)
+    1000   size 0.047 | share true: one turn +1.19 (+-0.69), whole future +11.39 (+-6.64)
+  turn 2000 | error rms 1.23
+    claim  size 0.356 | share true: one turn +1.04 (+-0.01), whole future +0.82 (+-0.86)
+    100    size 0.044 | share true: one turn +0.88 (+-0.10), whole future -3.16 (+-6.76)
+    1000   size 0.049 | share true: one turn +0.98 (+-0.09), whole future +4.78 (+-6.12)
+  turn 3000 | error rms 1.11
+    claim  size 0.357 | share true: one turn +1.04 (+-0.04), whole future +2.92 (+-0.79)
+    100    size 0.046 | share true: one turn +0.19 (+-0.11), whole future +2.09 (+-6.11)
+    1000   size 0.055 | share true: one turn +0.41 (+-0.13), whole future +11.50 (+-5.27)
+mean of the audits, claim  one turn +1.03 (+-0.00 by spread of audits), whole future +1.78 (+-0.61)
+mean of the audits, 100    one turn +0.65 (+-0.23 by spread of audits), whole future +0.85 (+-2.06)
+mean of the audits, 1000   one turn +0.86 (+-0.23 by spread of audits), whole future +9.23 (+-2.22)
