@@ -2781,3 +2781,131 @@ small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.372
       last 10  slope +1.24 +- 0.25 | bend +2.08 +- 0.31 | 101 thousand turns
       last 30  slope +1.37 +- 0.37 | bend +2.45 +- 0.70 | 527 thousand turns
       last 100 slope +1.00 +- 0.92 | bend +6.79 +- 2.71 | 7827 thousand turns
+== scale4.py
+alike | price luck 0 | pay 18.51 | act noise rms 0.063 | sizes of the parts: slope 0.4838 bend 0.1495 | corr -0.10 | unexplained turn r-rho+v'-v: 6.216
+   |unexplained| at 50/90/99/99.9%: 0.63 2.50 22.32 87.67 | share of its square in the top 0.1% of rows 0.51 | pay by life 18.4 18.6 18.5 18.5 18.6 18.5 18.5 18.6 18.3 18.4 18.6 18.5 18.3 18.6 18.6 18.6
+   even weight | share of turns that count 1.00
+      last 0   slope +0.98 +- 0.29 | bend +0.97 +- 0.93 | 913 thousand turns
+      last 3   slope +1.04 +- 0.30 | bend +0.65 +- 1.15 | 1404 thousand turns
+      last 10  slope +0.96 +- 0.36 | bend -0.14 +- 1.60 | 2737 thousand turns
+      last 30  slope +1.01 +- 0.66 | bend -0.36 +- 1.86 | 3701 thousand turns
+   1/noise     | share of turns that count 0.39
+      last 0   slope +0.94 +- 0.11 | bend +1.14 +- 0.12 | 14 thousand turns
+      last 3   slope +0.84 +- 0.13 | bend -0.67 +- 1.85 | 3646 thousand turns
+      last 10  slope +2.86 +- 1.99 | bend -1.84 +- 2.88 | 8872 thousand turns
+      last 30  slope +2.69 +- 2.04 | bend -3.17 +- 5.07 | 27439 thousand turns
+alike | small luck 0 | pay 18.65 | act noise rms 0.079 | sizes of the parts: slope 0.4134 bend 0.1402 | corr 0.06 | unexplained turn r-rho+v'-v: 3.775
+   |unexplained| at 50/90/99/99.9%: 0.52 1.57 8.48 46.86 | share of its square in the top 0.1% of rows 0.63 | pay by life 18.7 18.5 18.6 18.7 18.7 18.7 18.8 18.6 18.6 18.7 18.7 18.6 18.6 18.6 18.5 18.8
+   even weight | share of turns that count 1.00
+      last 0   slope +0.84 +- 0.11 | bend +0.56 +- 0.43 | 199 thousand turns
+      last 3   slope +0.59 +- 0.19 | bend +1.12 +- 0.57 | 343 thousand turns
+      last 10  slope +0.90 +- 0.21 | bend +1.62 +- 0.47 | 240 thousand turns
+      last 30  slope +1.20 +- 0.42 | bend +0.90 +- 1.00 | 1059 thousand turns
+   1/noise     | share of turns that count 0.62
+      last 0   slope +0.90 +- 0.08 | bend +1.22 +- 0.02 | 0 thousand turns
+      last 3   slope +0.68 +- 0.22 | bend +1.61 +- 0.09 | 8 thousand turns
+      last 10  slope +0.76 +- 0.22 | bend +1.69 +- 0.21 | 45 thousand turns
+      last 30  slope +1.85 +- 0.51 | bend +1.71 +- 0.68 | 488 thousand turns
+alike | price luck 1 | pay 18.55 | act noise rms 0.063 | sizes of the parts: slope 0.4584 bend 0.1500 | corr -0.06 | unexplained turn r-rho+v'-v: 6.063
+   |unexplained| at 50/90/99/99.9%: 0.58 2.13 17.88 66.63 | share of its square in the top 0.1% of rows 0.59 | pay by life 18.6 18.7 18.5 18.5 18.7 18.5 18.4 18.6 18.6 18.6 18.6 18.4 18.7 18.6 18.4 18.3
+   even weight | share of turns that count 1.00
+      last 0   slope +0.79 +- 0.19 | bend +0.57 +- 0.48 | 249 thousand turns
+      last 3   slope +0.78 +- 0.49 | bend +1.14 +- 0.81 | 701 thousand turns
+      last 10  slope +0.80 +- 0.64 | bend +2.48 +- 0.69 | 505 thousand turns
+      last 30  slope +1.01 +- 0.69 | bend +2.67 +- 1.30 | 1795 thousand turns
+   1/noise     | share of turns that count 0.54
+      last 0   slope +0.86 +- 0.14 | bend +1.11 +- 0.09 | 9 thousand turns
+      last 3   slope +0.55 +- 0.50 | bend +1.27 +- 0.33 | 118 thousand turns
+      last 10  slope +0.27 +- 0.91 | bend +1.41 +- 0.46 | 230 thousand turns
+      last 30  slope +0.79 +- 1.00 | bend +1.22 +- 1.02 | 1115 thousand turns
+alike | small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.5311 bend 0.2295 | corr 0.04 | unexplained turn r-rho+v'-v: 4.481
+   |unexplained| at 50/90/99/99.9%: 0.58 1.83 14.03 59.02 | share of its square in the top 0.1% of rows 0.58 | pay by life 18.7 18.7 18.6 18.5 18.6 18.8 18.6 18.5 18.6 18.6 18.6 18.7 18.7 18.8 18.5 18.5
+   even weight | share of turns that count 1.00
+      last 0   slope +0.76 +- 0.15 | bend +1.11 +- 0.26 | 74 thousand turns
+      last 3   slope +0.82 +- 0.19 | bend +0.97 +- 0.38 | 158 thousand turns
+      last 10  slope +0.95 +- 0.19 | bend +0.83 +- 0.35 | 133 thousand turns
+      last 30  slope +0.99 +- 0.25 | bend +2.06 +- 1.05 | 1170 thousand turns
+   1/noise     | share of turns that count 0.57
+      last 0   slope +0.95 +- 0.15 | bend +0.00 +- 1.13 | 1372 thousand turns
+      last 3   slope +0.85 +- 0.21 | bend +0.97 +- 0.36 | 136 thousand turns
+      last 10  slope +1.39 +- 0.42 | bend +1.00 +- 1.56 | 2585 thousand turns
+      last 30  slope +1.44 +- 0.29 | bend +3.01 +- 3.84 | 15750 thousand turns
+weighed | price luck 0 | pay 18.51 | act noise rms 0.063 | sizes of the parts: slope 0.4531 bend 0.1349 | corr -0.03 | unexplained turn r-rho+v'-v: 6.417
+   |unexplained| at 50/90/99/99.9%: 0.56 2.24 21.18 90.79 | share of its square in the top 0.1% of rows 0.59 | pay by life 18.4 18.6 18.5 18.5 18.6 18.5 18.5 18.6 18.3 18.4 18.6 18.5 18.3 18.6 18.6 18.6
+   even weight | share of turns that count 1.00
+      last 0   slope +0.85 +- 0.29 | bend +0.83 +- 1.19 | 1518 thousand turns
+      last 3   slope +0.99 +- 0.36 | bend -0.45 +- 1.48 | 2345 thousand turns
+      last 10  slope +1.09 +- 0.49 | bend -0.60 +- 1.89 | 3808 thousand turns
+      last 30  slope +1.28 +- 0.83 | bend -0.92 +- 2.59 | 7167 thousand turns
+   1/noise     | share of turns that count 0.50
+      last 0   slope +1.04 +- 0.04 | bend +1.04 +- 0.06 | 4 thousand turns
+      last 3   slope +0.96 +- 0.08 | bend +1.01 +- 0.14 | 22 thousand turns
+      last 10  slope +0.99 +- 0.15 | bend +1.12 +- 0.22 | 53 thousand turns
+      last 30  slope +1.13 +- 0.34 | bend +2.94 +- 0.98 | 1034 thousand turns
+weighed | small luck 0 | pay 18.65 | act noise rms 0.079 | sizes of the parts: slope 0.4246 bend 0.1676 | corr 0.09 | unexplained turn r-rho+v'-v: 3.662
+   |unexplained| at 50/90/99/99.9%: 0.50 1.61 8.10 47.72 | share of its square in the top 0.1% of rows 0.63 | pay by life 18.7 18.5 18.6 18.7 18.7 18.7 18.8 18.6 18.6 18.7 18.7 18.6 18.6 18.6 18.5 18.8
+   even weight | share of turns that count 1.00
+      last 0   slope +0.70 +- 0.09 | bend +0.55 +- 0.32 | 111 thousand turns
+      last 3   slope +0.46 +- 0.20 | bend +0.98 +- 0.34 | 125 thousand turns
+      last 10  slope +0.66 +- 0.21 | bend +1.47 +- 0.48 | 247 thousand turns
+      last 30  slope +0.86 +- 0.36 | bend +1.51 +- 0.83 | 742 thousand turns
+   1/noise     | share of turns that count 0.61
+      last 0   slope +0.86 +- 0.10 | bend +1.30 +- 0.07 | 6 thousand turns
+      last 3   slope +0.74 +- 0.10 | bend +1.62 +- 0.10 | 11 thousand turns
+      last 10  slope +0.56 +- 0.31 | bend +1.84 +- 0.27 | 79 thousand turns
+      last 30  slope +2.22 +- 0.72 | bend +0.50 +- 1.09 | 1276 thousand turns
+weighed | price luck 1 | pay 18.55 | act noise rms 0.063 | sizes of the parts: slope 0.4501 bend 0.1367 | corr -0.03 | unexplained turn r-rho+v'-v: 6.025
+   |unexplained| at 50/90/99/99.9%: 0.58 2.13 17.25 66.58 | share of its square in the top 0.1% of rows 0.61 | pay by life 18.6 18.7 18.5 18.5 18.7 18.5 18.4 18.6 18.6 18.6 18.6 18.4 18.7 18.6 18.4 18.3
+   even weight | share of turns that count 1.00
+      last 0   slope +0.73 +- 0.24 | bend +0.53 +- 0.75 | 592 thousand turns
+      last 3   slope +0.97 +- 0.45 | bend +0.79 +- 1.16 | 1426 thousand turns
+      last 10  slope +0.95 +- 0.62 | bend +2.16 +- 0.83 | 727 thousand turns
+      last 30  slope +1.21 +- 0.75 | bend +2.81 +- 1.65 | 2900 thousand turns
+   1/noise     | share of turns that count 0.55
+      last 0   slope +0.97 +- 0.09 | bend +1.22 +- 0.10 | 11 thousand turns
+      last 3   slope +0.88 +- 0.40 | bend +1.41 +- 0.33 | 113 thousand turns
+      last 10  slope +0.65 +- 0.68 | bend +1.75 +- 0.50 | 268 thousand turns
+      last 30  slope +1.20 +- 0.80 | bend +1.92 +- 0.95 | 967 thousand turns
+weighed | small luck 1 | pay 18.63 | act noise rms 0.079 | sizes of the parts: slope 0.4638 bend 0.2148 | corr 0.03 | unexplained turn r-rho+v'-v: 4.347
+   |unexplained| at 50/90/99/99.9%: 0.53 1.60 10.96 57.30 | share of its square in the top 0.1% of rows 0.68 | pay by life 18.7 18.7 18.6 18.5 18.6 18.8 18.6 18.5 18.6 18.6 18.6 18.7 18.7 18.8 18.5 18.5
+   even weight | share of turns that count 1.00
+      last 0   slope +0.74 +- 0.22 | bend +1.08 +- 0.42 | 189 thousand turns
+      last 3   slope +0.79 +- 0.23 | bend +0.91 +- 0.52 | 283 thousand turns
+      last 10  slope +1.08 +- 0.25 | bend +0.94 +- 0.57 | 352 thousand turns
+      last 30  slope +1.18 +- 0.39 | bend +2.14 +- 1.12 | 1326 thousand turns
+   1/noise     | share of turns that count 0.66
+      last 0   slope +1.02 +- 0.05 | bend +1.19 +- 0.06 | 4 thousand turns
+      last 3   slope +1.05 +- 0.10 | bend +1.37 +- 0.15 | 24 thousand turns
+      last 10  slope +1.06 +- 0.26 | bend +1.88 +- 0.42 | 190 thousand turns
+      last 30  slope +1.19 +- 0.40 | bend +2.28 +- 0.63 | 418 thousand turns
+== climb2.py
+alike | price luck 0 | held acts 18.64 a turn, 16 lives
+   move 0.05 (after limits 0.043) | own: earned -0.23 +- 0.06, promised +0.23 | other: earned -1.00 +- 0.09, promised -0.43
+   move 0.10 (after limits 0.081) | own: earned -1.17 +- 0.08, promised +0.04 | other: earned -2.88 +- 0.12, promised -1.14
+alike | small luck 0 | held acts 18.63 a turn, 16 lives
+   move 0.05 (after limits 0.042) | own: earned -0.32 +- 0.10, promised +0.22 | other: earned -0.83 +- 0.07, promised -0.38
+   move 0.10 (after limits 0.083) | own: earned -1.61 +- 0.13, promised +0.28 | other: earned -2.90 +- 0.11, promised -1.06
+alike | price luck 1 | held acts 18.39 a turn, 16 lives
+   move 0.05 (after limits 0.041) | own: earned +0.06 +- 0.17, promised +0.20 | other: earned -0.69 +- 0.11, promised -0.39
+   move 0.10 (after limits 0.083) | own: earned -1.02 +- 0.12, promised +0.15 | other: earned -2.76 +- 0.08, promised -1.19
+alike | small luck 1 | held acts 18.62 a turn, 16 lives
+   move 0.05 (after limits 0.042) | own: earned -0.34 +- 0.09, promised +0.22 | other: earned -0.72 +- 0.06, promised -0.39
+   move 0.10 (after limits 0.082) | own: earned -1.55 +- 0.11, promised +0.23 | other: earned -2.89 +- 0.12, promised -1.05
+weighed | price luck 0 | held acts 18.64 a turn, 16 lives
+   move 0.05 (after limits 0.042) | own: earned -0.44 +- 0.08, promised +0.21 | other: earned -0.90 +- 0.08, promised -0.42
+   move 0.10 (after limits 0.080) | own: earned -1.32 +- 0.10, promised +0.10 | other: earned -2.95 +- 0.08, promised -1.20
+weighed | small luck 0 | held acts 18.63 a turn, 16 lives
+   move 0.05 (after limits 0.041) | own: earned -0.49 +- 0.14, promised +0.23 | other: earned -0.89 +- 0.06, promised -0.34
+   move 0.10 (after limits 0.082) | own: earned -1.42 +- 0.11, promised +0.16 | other: earned -2.92 +- 0.21, promised -1.01
+weighed | price luck 1 | held acts 18.39 a turn, 16 lives
+   move 0.05 (after limits 0.041) | own: earned +0.05 +- 0.08, promised +0.18 | other: earned -0.66 +- 0.08, promised -0.39
+   move 0.10 (after limits 0.081) | own: earned -0.93 +- 0.11, promised +0.08 | other: earned -2.62 +- 0.10, promised -1.16
+weighed | small luck 1 | held acts 18.62 a turn, 16 lives
+   move 0.05 (after limits 0.042) | own: earned -0.31 +- 0.10, promised +0.21 | other: earned -0.74 +- 0.07, promised -0.35
+   move 0.10 (after limits 0.083) | own: earned -1.47 +- 0.09, promised +0.18 | other: earned -2.75 +- 0.13, promised -1.05
+== anytime.py
+N    1000 | loss/sqrt(N) 2.213 +- 0.004
+N   10000 | loss/sqrt(N) 2.220 +- 0.003
+N   30000 | loss/sqrt(N) 2.223 +- 0.003
+N  100000 | loss/sqrt(N) 2.222 +- 0.003
+N  300000 | loss/sqrt(N) 2.226 +- 0.003
