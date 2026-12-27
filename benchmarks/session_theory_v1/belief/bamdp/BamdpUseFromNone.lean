@@ -7,7 +7,7 @@ import BamdpLookingEnds
 
 Acts as in `BamdpFromFresh`: a size `e^l` times each draw and what leans on it. `c` the use, news worth `1 - (1 - c)²` of what it could be. All three follow the slope of the return, `l` at `r`, `c` at `ρ`. Time is counted in what the size has summed to, so a small size makes a slow clock.
 
-* `takes_hold`: let `λ` be the most the body makes of a course over the turns that lean on draw `k`, `a < λ` so it would pay once used in full, `k₀ > 0` how the draw itself goes with it, `Q₀` what a draw nothing leans on shows, `d` the price of a life of fresh draws at size one. Then `l` never falls by more than `r d U`, and from `U` on looking brings something, for good, `U = log (2λ/(λ - a)) / (2 ρ Q₀) + log (1 + 2 (λ - a) d / k₀²) / (2 (λ - a))`: the time to learn the use, and the time for the course to grow.
+* `takes_hold`: let `λ` be the most the body makes of a course over the turns that lean on draw `k`, `a < λ` so it would pay once used in full, `k₀ > 0` how the draw itself goes with it, `Q₀` what a draw shows whose leans show nothing, `d` the price of a life of fresh draws at size one. Then `l` never falls by more than `r d U`, and from `U` on looking doesn't cost more than it brings, for good, `U = log (2λ/(λ - a)) / (2 ρ Q₀) + log (1 + 2 (λ - a) d / k₀²) / (2 (λ - a))`: the time to learn the use, and the time for the course to grow.
 * `never_against`: though all that is seen of the course at first is its price, the pull along it never turns against it: use comes first by as much as is needed.
 
 **Reading.** Looking, using and leaning can all start with only fresh draws to go by, at once, no order set. What saves it: the draws' own part keeps showing something, so use is learned at a pace that doesn't die with the leans.
@@ -16,7 +16,8 @@ By the reader, in 12 cases with a like bound it was never broken, falls .09 to 7
 
 ## Limits
 
-* There must be a draw nothing leans on, as the last of a life is, that shows something.
+* There must be a draw that shows something while nothing that leans on it does. Where news is worth the turns left to use it, the last draw shows nothing and an earlier one has to serve. With a draw whose leans show, this isn't covered.
+* `U` is in summed size, not turns. As the size never falls below its floor, it is reached after at most `U` over the least size.
 * One size shared by all draws is structure put in. It can die where a size for each draw lives, near the edge of paying (the reader: `a / b` 156 to 169 in a body that keeps all, 20 turns).
 * The flow is in how acts lean on DRAWS. A network that leans on its past ACTS moves other numbers; the acts it can come to are the same, the path isn't. In the reader's 8 cases it fell less.
 * One use for all news. Exact slopes: noise at the bottom of a fall is `BamdpNoisySlope`, not joined to this. A fall by a factor `e^{-7}` is a lot to come back from in practice.
@@ -206,7 +207,7 @@ def shown (G : Matrix S T ℝ) (w : J → T → ℝ) : ℝ := ∑ j, (G *ᵥ w j
 theorem takes_hold [DecidableEq T] (r0 : 0 ≤ r) (ρ0 : 0 < ρ) (a0 : 0 ≤ a) {free : J → Finset T}
     (dl : ∀ t, 0 ≤ t → HasDerivAt l (r * ∑ j, worth a (used (c t)) G (w j t)) t) (dc : ∀ t, 0 ≤ t → HasDerivAt c (ρ * (1 - c t) * shown G fun j => w j t) t) (c0 : c 0 = 0)
     (dw : ∀ j t, 0 ≤ t → ∀ i, HasDerivAt (fun s => w j s i) (if i ∈ free j then 2 * pull a (used (c t)) G (w j t) i else 0) t)
-    {z : J} (last : free z = ∅) (seen : 0 < (G *ᵥ w z 0) ⬝ᵥ (G *ᵥ w z 0))
+    {z : J} (last : ∀ i ∈ free z, ∀ s, G s i = 0) (seen : 0 < (G *ᵥ w z 0) ⬝ᵥ (G *ᵥ w z 0))
     (k : J) {q : T → ℝ} {lam : ℝ} (one : q ⬝ᵥ q = 1) (only : ∀ i ∉ free k, q i = 0) (way : ∀ i ∈ free k, (Gᵀ *ᵥ (G *ᵥ q)) i = lam * q i) (good : a < lam)
     (no_lean : q ⬝ᵥ w k 0 = 0) (told : 0 < (G *ᵥ q) ⬝ᵥ (G *ᵥ w k 0)) :
     let d := a * ∑ j, w j 0 ⬝ᵥ w j 0
@@ -238,9 +239,18 @@ theorem takes_hold [DecidableEq T] (r0 : 0 ≤ r) (ρ0 : 0 < ρ) (a0 : 0 ≤ a) 
     linarith
   have al : ∀ t, 0 ≤ t → q ⬝ᵥ pull a (used (c t)) G (w k t) = along a lam ((G *ᵥ q) ⬝ᵥ (G *ᵥ w k 0)) (c t) (q ⬝ᵥ w k t) := fun t t0 => by
     rw [pull_dot, parts t t0]; rfl
-  have hold : ∀ t, 0 ≤ t → w z t = w z 0 := fun t t0 => by
+  have hold : ∀ t, 0 ≤ t → G *ᵥ w z t = G *ᵥ w z 0 := fun t t0 => by
     funext i
-    have h : ∀ s, 0 ≤ s → HasDerivAt (fun s => w z s i) 0 s := fun s hs => by simpa [last] using dw z s hs i
+    have h : ∀ s, 0 ≤ s → HasDerivAt (fun s => (G *ᵥ w z s) i) 0 s := fun s hs => by
+      have h := dot_deriv (G i) (dw z s hs)
+      have e : G i ⬝ᵥ (fun j => if j ∈ free z then 2 * pull a (used (c s)) G (w z s) j else 0) = 0 := by
+        rw [dotProduct]
+        refine sum_eq_zero fun j _ => ?_
+        by_cases hj : j ∈ free z
+        · rw [last j hj i, zero_mul]
+        · rw [ite_eq_right hj, mul_zero]
+      rw [e] at h
+      exact h
     have h1 := OffTheEdge.stays h le_rfl (fun _ _ _ => le_rfl) t0
     have h2 := OffTheEdge.stays (fun s hs => (h s hs).neg) le_rfl (fun _ _ _ => by simp) t0
     simp only [Pi.neg_apply] at h2
