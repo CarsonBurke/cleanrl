@@ -838,3 +838,107 @@ held at 900k, pay a turn 18.28
   own life saw  [ 0.15  0.19  0.1   0.2   0.09  0.02  0.02  0.15  0.08 -0.36  0.34 -0.39]
   true          [ 0.18  0.2   0.1   0.05  0.14  0.04 -0.01  0.18 -0.02 -0.26  0.33 -0.07]
   share of promises kept: seen by the one life 1.29 (+-1.23), true 1.72 (+-0.83); totals promised +0.55 own +0.59 true +0.85
+
+== cost.py, cost_fit.py
+300 price rms move [0.04 0.04 0.04 0.04 0.04 0.04 0.03 0.03 0.03 0.03 0.03 0.03] 
+   promise [0.22 0.12 0.12 0.2  0.15 0.13 0.1  0.11 0.13 0.1  0.12 0.11] first order [0.36 0.23 0.27 0.36 0.32 0.24 0.2  0.2  0.25 0.25 0.25 0.21] 
+   own     [ 0.56  0.14 -0.45  0.78  0.03  0.11  0.22 -0.24  0.23 -0.08 -0.07  0.3 ] 
+   true    [-0.18  0.75  0.12  0.09  0.02  0.21  0.03 -0.04  0.04  0.04 -0.01  0.17]
+300 double rms move [0.078 0.12  0.08  0.149 0.23  0.228 0.226 0.234 0.154 0.213 0.158 0.118] 
+   promise [ 0.14 -0.07  0.14 -0.16  0.15  1.26  0.17  0.55 -0.14  1.48  0.75  0.44] first order [0.73 1.4  1.07 1.79 4.71 4.99 5.9  4.44 2.39 4.58 4.   2.82] 
+   own     [ 0.47  0.07  0.02 -0.97 -1.06  0.82 -0.73  1.9  -2.44  2.31 -0.31  0.13] 
+   true    [ 0.25  0.05  0.02 -0.55 -1.71  0.88 -0.55  1.96 -2.34  2.24 -0.59  0.68]
+300 small rms move [0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01] 
+   promise [0.08 0.06 0.06 0.05 0.05 0.05 0.04 0.06 0.05 0.05 0.06 0.05] first order [0.09 0.07 0.07 0.05 0.06 0.06 0.05 0.06 0.06 0.06 0.07 0.06] 
+   own     [ 0.38 -0.13  0.36 -0.1  -0.08  0.3  -0.4   0.58 -0.08 -0.26  0.27 -0.12] 
+   true    [ 0.21 -0.01  0.1   0.01  0.1   0.16 -0.06 -0.08  0.15  0.13 -0.09  0.15]
+700 price rms move [0.08 0.04 0.03 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02 0.02] 
+   promise [0.37 0.07 0.09 0.05 0.05 0.07 0.04 0.08 0.07 0.04 0.05 0.05] first order [0.72 0.16 0.18 0.2  0.08 0.11 0.09 0.11 0.11 0.08 0.09 0.14] 
+   own     [ 0.75 -0.12  0.24 -0.13 -0.07  0.32 -0.36  0.38  0.11 -0.25  0.01  0.15] 
+   true    [ 0.76 -0.08  0.13  0.13 -0.71  0.73 -0.58  0.37  0.4  -0.39  0.29 -0.12]
+700 double rms move [0.15  0.111 0.161 0.111 0.057 0.055 0.078 0.039 0.058 0.041 0.052 0.145] 
+   promise [ 0.12 -0.34 -0.12  0.12 -0.   -0.04 -0.1   0.02 -0.    0.04  0.05  0.22] first order [1.44 1.2  1.87 1.83 0.42 0.41 0.45 0.24 0.15 0.4  0.3  1.94] 
+   own     [ 0.32 -0.14 -0.6   1.42  0.33 -0.32  0.23 -0.05  0.09 -0.59 -3.04  2.84] 
+   true    [ 0.2  -0.21 -0.8   1.82  0.29 -0.22  0.17 -0.39  0.21  0.19 -2.37  1.15]
+700 small rms move [0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01 0.01] 
+   promise [0.1  0.07 0.06 0.05 0.03 0.04 0.03 0.03 0.03 0.03 0.04 0.05] first order [0.12 0.09 0.06 0.05 0.04 0.04 0.04 0.04 0.03 0.04 0.04 0.05] 
+   own     [ 0.15  0.19  0.1   0.2   0.09  0.02  0.02  0.15  0.08 -0.36  0.34 -0.39] 
+   true    [ 0.18  0.2   0.1   0.05  0.14  0.04 -0.01  0.18 -0.02 -0.26  0.33 -0.07]
+all true ~ p        1.16+-0.26 left 0.613 of 0.693
+all true ~ p,s      1.66+-0.33 13.96+-5.97 left 0.590 of 0.693
+all true ~ first,s  0.05+-0.24 -0.65+-23.72 left 0.688 of 0.693
+all true ~ s        -5.52+-5.25 left 0.688 of 0.693
+all own  ~ p        1.25+-0.29 left 0.690 of 0.774
+all own  ~ p,s      1.65+-0.38 11.11+-6.85 left 0.677 of 0.774
+all own  ~ first,s  -0.09+-0.26 -17.51+-26.29 left 0.762 of 0.774
+all own  ~ s        -8.26+-5.83 left 0.763 of 0.774
+300k true ~ p        1.07+-0.28 left 0.631 of 0.752
+300k true ~ p,s      1.81+-0.36 19.18+-6.63 left 0.565 of 0.752
+300k true ~ first,s  -0.15+-0.29 -19.84+-29.42 left 0.744 of 0.752
+300k true ~ s        -4.40+-6.11 left 0.747 of 0.752
+300k own  ~ p        1.13+-0.28 left 0.629 of 0.764
+300k own  ~ p,s      1.87+-0.36 19.31+-6.60 left 0.563 of 0.764
+300k own  ~ first,s  -0.21+-0.29 -26.02+-29.70 left 0.751 of 0.764
+300k own  ~ s        -5.12+-6.19 left 0.756 of 0.764
+700k true ~ p        2.17+-0.90 left 0.582 of 0.629
+700k true ~ p,s      2.08+-0.91 -9.98+-13.26 left 0.578 of 0.629
+700k true ~ first,s  1.44+-0.52 107.33+-45.24 left 0.559 of 0.629
+700k true ~ s        -13.95+-13.90 left 0.620 of 0.629
+700k own  ~ p        2.66+-1.13 left 0.728 of 0.784
+700k own  ~ p,s      2.42+-1.11 -27.20+-16.03 left 0.699 of 0.784
+700k own  ~ first,s  1.13+-0.66 63.09+-57.92 left 0.716 of 0.784
+700k own  ~ s        -31.81+-16.73 left 0.746 of 0.784
+chain left out, p        left [0.24, 1.26, 0.1, 0.41, 0.93, 0.14] of [0.24, 1.28, 0.12, 0.46, 0.97, 0.16]
+chain left out, p,s      left [0.27, 1.94, 0.1, 0.4, 0.99, 0.14] of [0.24, 1.28, 0.12, 0.46, 0.97, 0.16]
+chain left out, first,s  left [0.24, 2.21, 0.12, 0.46, 0.99, 0.16] of [0.24, 1.28, 0.12, 0.46, 0.97, 0.16]
+
+== twin.py, twin_fit.py ('apart by luck alone' for acts means nothing: each luck has its own states)
+stall of price 3 lucks; unchanged twin [18.38 18.89 18.82 18.9  18.18 18.95 19.03 18.93 18.94] 
+  apart by luck alone [0.   0.07 0.04 0.16 1.12 0.09 0.09 0.2  0.21]
+  acts apart by luck alone   [1.303 1.307 1.307 1.311 1.309 1.312 1.311 1.314 1.313]
+  better weights  gap [0.77 0.18 0.09 0.12 0.9  0.22 0.24 0.3  0.21] +- [0.   0.07 0.13 0.17 0.64 0.03 0.07 0.15 0.12] | sum of gaps over first gap 3.9 of 9
+    acts apart [0.093 0.092 0.082 0.08  0.091 0.084 0.088 0.088 0.094]
+  loses 1-1.6     gap [-1.15 -0.32 -0.27 -0.13  0.7   0.05 -0.08  0.09  0.23] +- [0.04 0.04 0.14 0.18 0.74 0.04 0.09 0.09 0.14] | sum of gaps over first gap 0.8 of 9
+    acts apart [0.039 0.06  0.049 0.051 0.071 0.064 0.062 0.062 0.064]
+  loses 1.8-2     gap [-1.86 -1.16 -0.1  -0.26  0.73 -0.14 -0.14 -0.13  0.04] +- [0.11 0.48 0.13 0.23 0.69 0.16 0.1  0.2  0.04] | sum of gaps over first gap 1.6 of 9
+    acts apart [0.04  0.072 0.068 0.064 0.078 0.066 0.064 0.061 0.065]
+  loses .7-.9     gap [-0.91 -0.08 -0.31 -0.14  0.73 -0.04 -0.02  0.01  0.12] +- [0.06 0.04 0.11 0.17 0.62 0.1  0.14 0.19 0.14] | sum of gaps over first gap 0.7 of 9
+    acts apart [0.042 0.045 0.041 0.047 0.071 0.065 0.063 0.067 0.066]
+stall of small 3 lucks; unchanged twin [18.45 18.41 18.2  18.43 18.62 18.91 18.74 18.66 19.01] 
+  apart by luck alone [0.   0.14 0.37 0.43 0.3  0.15 0.11 0.11 0.21]
+  acts apart by luck alone   [1.216 1.224 1.221 1.224 1.222 1.219 1.219 1.219 1.217]
+  better weights  gap [ 0.71 -0.15  0.62 -0.59  0.48 -0.48 -0.    0.08 -0.1 ] +- [0.   0.29 0.35 0.25 0.22 0.21 0.39 0.51 0.33] | sum of gaps over first gap 0.8 of 9
+    acts apart [0.072 0.068 0.07  0.069 0.069 0.071 0.069 0.07  0.068]
+  loses 1-1.6     gap [-1.18  0.22 -0.   -0.3  -0.04 -0.33  0.13  0.16 -0.1 ] +- [0.1  0.05 0.28 0.3  0.16 0.24 0.05 0.1  0.13] | sum of gaps over first gap 1.2 of 9
+    acts apart [0.037 0.05  0.044 0.051 0.048 0.048 0.046 0.049 0.052]
+  loses 1.8-2     gap [-1.7   0.02  0.49  0.2  -0.08 -0.16 -0.17  0.24 -0.25] +- [0.11 0.06 0.14 0.24 0.32 0.17 0.16 0.02 0.2 ] | sum of gaps over first gap 0.8 of 9
+    acts apart [0.04  0.06  0.056 0.051 0.046 0.045 0.042 0.047 0.045]
+  loses .7-.9     gap [-0.77  0.3  -0.01  0.31 -0.22 -0.22 -0.1   0.1  -0.22] +- [0.24 0.08 0.15 0.3  0.07 0.16 0.13 0.09 0.14] | sum of gaps over first gap 1.1 of 9
+    acts apart [0.042 0.049 0.045 0.052 0.045 0.053 0.045 0.053 0.053]
+all losing changes, gap [-1.26 -0.17 -0.03 -0.05  0.3  -0.14 -0.06  0.08 -0.03] share left [ 1.    0.14  0.03  0.04 -0.24  0.11  0.05 -0.06  0.02]
+
+== heal.py
+price 0 unchanged 18.38, after its step 18.94
+  change 4 at 17.26 | learnt 18.69 (size 0.0600) | no refit 18.28 | not lived 18.28 | twins step 18.09 | random 15.47 18.16
+  change 9 at 16.74 | learnt 18.73 (size 0.0400) | no refit 17.78 | not lived 16.30 | twins step 16.31 | random 14.47 18.49
+  change 6 at 17.42 | learnt 18.64 (size 0.0600) | no refit 18.62 | not lived 18.95 | twins step 18.79 | random 17.09 16.05
+small 0 unchanged 18.45, after its step 18.20
+  change 4 at 17.47 | learnt 18.59 (size 0.0600) | no refit 18.27 | not lived 18.33 | twins step 17.05 | random 16.06 16.79
+  change 9 at 16.52 | learnt 18.18 (size 0.0800) | no refit 18.40 | not lived 18.39 | twins step 18.17 | random 14.12 18.29
+  change 6 at 17.84 | learnt 18.62 (size 0.0400) | no refit 18.56 | not lived 18.52 | twins step 17.15 | random 17.88 16.18
+price 1 unchanged 18.38, after its step 18.87
+  change 4 at 17.30 | learnt 18.72 (size 0.0800) | no refit 18.38 | not lived 18.49 | twins step 17.40 | random 15.31 14.85
+  change 9 at 16.41 | learnt 17.28 (size 0.1200) | no refit 18.77 | not lived 16.32 | twins step 15.63 | random 17.35 13.54
+  change 6 at 17.40 | learnt 18.79 (size 0.0600) | no refit 18.49 | not lived 18.75 | twins step 18.14 | random 16.21 17.06
+small 1 unchanged 18.45, after its step 18.18
+  change 4 at 17.17 | learnt 18.59 (size 0.0600) | no refit 18.21 | not lived 18.49 | twins step 16.56 | random 17.12 16.72
+  change 9 at 16.85 | learnt 18.38 (size 0.0800) | no refit 18.56 | not lived 18.53 | twins step 16.01 | random 18.32 13.17
+  change 6 at 17.21 | learnt 18.91 (size 0.0600) | no refit 18.65 | not lived 18.60 | twins step 17.30 | random 14.63 17.22
+price 2 unchanged 18.38, after its step 18.86
+  change 4 at 17.15 | learnt 18.48 (size 0.1200) | no refit 18.40 | not lived 17.83 | twins step 17.71 | random 14.47 16.99
+  change 9 at 16.41 | learnt 17.49 (size 0.1200) | no refit 18.75 | not lived 16.85 | twins step 16.09 | random 12.00 15.45
+  change 6 at 17.59 | learnt 18.81 (size 0.0600) | no refit 18.58 | not lived 18.72 | twins step 18.77 | random 17.42 17.48
+small 2 unchanged 18.45, after its step 18.63
+  change 4 at 17.17 | learnt 18.70 (size 0.0600) | no refit 18.19 | not lived 18.27 | twins step 16.73 | random 14.72 18.25
+  change 9 at 16.87 | learnt 18.63 (size 0.0600) | no refit 18.62 | not lived 17.79 | twins step 17.70 | random 13.84 18.00
+  change 6 at 17.98 | learnt 18.66 (size 0.0600) | no refit 18.41 | not lived 18.66 | twins step 17.77 | random 17.73 17.66
