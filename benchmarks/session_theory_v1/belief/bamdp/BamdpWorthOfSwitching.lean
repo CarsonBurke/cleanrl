@@ -6,7 +6,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 
 `BamdpWorthOfLearning` priced what an act teaches by a bend of the value in the weights. Where the best thing to do jumps, the value has a corner and no bend beside it, and that price is nought however near the corner is. Here is the price without any bend. The idea, and the body of `rare_flag`, are Astra's.
 
-Let `j` run over what the agent might do from here on, each a whole course of behaviour, learning and all. Under a belief it brings the mean of what it brings in each body, so it is linear in the belief: `g j x`, `x` the belief. With a KDA memory and courses that don't lean on what they learn, `x` is the readout `m` and `g j m = c j + F j · m`, `F j` the sum of keys the course goes through. `V x` is the best of them. A look leaves `x` at `y o` with chance `p o`, and the mean of `y` is `x`.
+Let `j` run over what the agent might do from here on, each a whole course of behaviour, learning and all where `x` is the whole belief. Under a belief it brings the mean of what it brings in each body, so it is linear in the belief: `g j x`, `x` the belief. With a KDA memory, `x` can be the readout `m` for courses that don't lean on what they learn, or that are told in surprises (`BamdpInSurprises`): `g j m = c j + F j · m`, `F j` the sum of keys the course goes through. `V x` is the best of them. A look leaves `x` at `y o` with chance `p o`, and the mean of `y` is `x`.
 
 * `switch`: the look is worth the mean of how much the best course after it beats the one that was best before, exactly.
 * `no_switch`: worth nought if the old course stays best whatever is seen, however much is learnt.
@@ -14,13 +14,15 @@ Let `j` run over what the agent might do from here on, each a whole course of be
 * `all_there_is`: two values give every look at one belief the same worth only if they differ by something linear (and a constant). So this is all of `V` that looking hangs on, and no less will do for all looks.
 * `rare_flag`: a look that tells more, by the spread of the belief it leaves, is worth nought, and one that tells less is worth `1/16`, in a body where the value is flat of bend at the belief held.
 
-**Reading.** What has to be known of the value is not what the weights are worth, but by how much another course would beat the present one if the weights came out so. The bend `M` is what this comes to where there are very many courses, each a little apart from the next.
+**Reading.** What has to be known of the value is not what the weights are worth, but by how much another course would beat the present one if the weights came out so. The bend `M` should be what this comes to where there are very many courses, each a little apart from the next.
 
 ## Limits
 
 * The courses and what they bring are given. How one life learns the difference between two of them is open, and with nothing alike lived before no agent can: one act left, one act never tried that brings `1` or `-1`.
 * The look is taken to change nothing but the belief. An act that also moves the body has that beside it.
-* That a course that goes on learning is linear in the BELIEF holds; in the readout `m` alone it holds only for courses that don't lean on what they learn. The rest hangs on `P` too.
+* That a course that goes on learning is linear in the BELIEF holds; in the readout `m` alone it holds at one `P`, for courses told in surprises.
+* `all_there_is` lets beliefs be anywhere in a space without edges. Chances have edges: there it needs a belief inside them and looks that seldom tell much (Astra, by hand). And a body offers only some looks, for which less than all of `V` may do.
+* That `M` is what this comes to with very many courses isn't proved.
 -/
 
 namespace BamdpWorthOfSwitching
