@@ -9,13 +9,13 @@ import BamdpDrawn
 * `step`: one turn takes off the doubt about `x`, in the mean, at least `y ⬝ U y / (1 + δ)`, `y = R⁻¹ x`: what the departure alone would show, over `1 + δ`. `δ` is how much the whole act shows beside `R`: at most `sup (a ⬝ R⁻¹ a)`.
 * `all_ways`: for a departure with `U = u 1` the doubt summed over `D` ways, `X`, falls in the mean by at least `u X² / (D (1 + δ))`.
 * `rarely`: on EVERY path, the turns at which an act shows more than half of the noise, `a ⬝ R⁻¹ a ≥ 1 / 2`, are at most `3 D log (1 + T / (l D))` in `T` turns, acts being at most 1 long. So less noise, which comes in as smaller `l`, costs only its log.
-* `falls`: let doubt never rise, and fall in the mean by `k X²` at the turns that aren't `odd`, and let odd turns come at most `B` times in the mean. Then after `τ` turns the mean doubt is at most `(4 / k + 2 X₀ B) / τ`.
+* `falls`: let doubt never rise, and fall in the mean by `k X²` at the turns before `τ` that aren't `odd`, and let odd turns before `τ` come at most `B` times in the mean. Then after `τ` turns the mean doubt is at most `(4 / k + 2 X₀ B) / τ`.
 
-**Reading.** By hand, from these: with a steady departure `u` the doubt after `τ` turns is at most of the order `(D / u + X₀ D² log (..)) / τ`, whatever rule the acts of use go by, and with little noise too. Over a life of `T` turns, with the price `a D u / 2` a turn, with `u` fit to `T`, that is `D √(a T log T)`, and `X₀ D²` times logs once. The factor that grew like 1 over the noise is gone: an act that shows much is paid by there being less left to learn.
+**Reading.** Joined (`BamdpAnyLife`): with a steady departure `u` the doubt after `τ` turns is at most of the order `(D / u + X₀ D² log (..)) / τ`, whatever rule the acts of use go by, and with little noise too. Over a life of `T` turns, with the price `a D u / 2` a turn, with `u` fit to `T`, that is `D √(a T log T)`, and `X₀ D²` times logs once. The factor that grew like 1 over the noise is gone: an act that shows much is paid by there being less left to learn.
 
 ## Limits
 
-* The parts aren't joined in Lean. Between them stands: a turn is odd if SOME departure at it would show much, and `rarely` counts those at which the act that was DRAWN did. For a departure drawn evenly from `± √(u D) eᵢ` an odd turn has a chance of at least `1 / (2 D)` to be counted, which puts a factor `2 D` on `B` (by hand).
+* The parts are joined in `BamdpAnyLife`. Between them stands: a turn is odd if SOME departure at it would show much, and `rarely` counts those at which the act that was DRAWN did. For a departure drawn evenly from `± √(u D) eᵢ` an odd turn has a chance of at least `1 / (2 D)` to be counted, which puts a factor `2 D` on `B`.
 * What it costs if use leans off its best isn't counted, nor is `u` found: this is an upper side for ANY steady departure, not how an agent comes to one.
 * Doubt as for normal noise and prior, linear, noise 1.
 -/
@@ -152,21 +152,27 @@ lemma mostly {p : Ω → ℝ} (p0 : ∀ o, 0 ≤ p o) (p1 : ∑ o, p o = 1) {X :
     _ ≤ _ := h3.trans h2
 
 /-- **It falls like 1 over the time**, but for the odd turns. -/
-theorem falls {p : Ω → ℝ} (p0 : ∀ o, 0 ≤ p o) (p1 : ∑ o, p o = 1) {X : ℕ → Ω → ℝ} {X₀ k B : ℝ} (x0 : ∀ t o, 0 ≤ X t o) (hX : ∀ t o, X t o ≤ X₀) (k0 : 0 < k) (odd : ℕ → Ω → Prop) [∀ t, DecidablePred (odd t)]
-    (down : ∀ t, ∑ o, p o * X (t + 1) o ≤ ∑ o, p o * X t o - k * ∑ o, p o * (if odd t o then 0 else X t o ^ 2))
-    (few : ∀ τ, ∑ t ∈ range τ, ∑ o, p o * (if odd t o then 1 else 0) ≤ B) {τ : ℕ} (hτ : 0 < τ) :
+theorem falls {p : Ω → ℝ} (p0 : ∀ o, 0 ≤ p o) (p1 : ∑ o, p o = 1) {X : ℕ → Ω → ℝ} {X₀ k B : ℝ} (x0 : ∀ t o, 0 ≤ X t o) (hX : ∀ t o, X t o ≤ X₀) (k0 : 0 < k) (odd : ℕ → Ω → Prop) [∀ t, DecidablePred (odd t)] {τ : ℕ} (hτ : 0 < τ)
+    (down : ∀ t < τ, ∑ o, p o * X (t + 1) o ≤ ∑ o, p o * X t o - k * ∑ o, p o * (if odd t o then 0 else X t o ^ 2))
+    (few : ∑ t ∈ range τ, ∑ o, p o * (if odd t o then 1 else 0) ≤ B) :
     ∑ o, p o * X τ o ≤ (4 / k + 2 * X₀ * B) / τ := by
   let b : ℕ → ℝ := fun t => ∑ o, p o * X t o
   let β : ℕ → ℝ := fun t => ∑ o, p o * (if odd t o then 1 else 0)
   have t0 : (0 : ℝ) < τ := by exact_mod_cast hτ
   have b0 : ∀ t, 0 ≤ b t := fun t => sum_nonneg fun o _ => mul_nonneg (p0 o) (x0 t o)
   have β0 : ∀ t, 0 ≤ β t := fun t => sum_nonneg fun o _ => mul_nonneg (p0 o) (by split_ifs <;> norm_num)
-  have B0 : 0 ≤ B := by simpa using few 0
+  have B0 : 0 ≤ B := (sum_nonneg fun t _ => β0 t).trans few
   have X00 : 0 ≤ X₀ := by
     obtain ⟨o⟩ : Nonempty Ω := by
       by_contra h; rw [not_nonempty_iff] at h; simp at p1
     exact (x0 0 o).trans (hX 0 o)
-  have fall : Antitone b := antitone_nat_of_succ_le fun t => (down t).trans (sub_le_self _ (mul_nonneg k0.le (sum_nonneg fun o _ => mul_nonneg (p0 o) (by split_ifs <;> positivity))))
+  have next : ∀ t < τ, b (t + 1) ≤ b t := fun t h => (down t h).trans (sub_le_self _ (mul_nonneg k0.le (sum_nonneg fun o _ => mul_nonneg (p0 o) (by split_ifs <;> positivity))))
+  have fall : ∀ t ≤ τ, b τ ≤ b t := fun t h => by
+    have a : Antitone fun t => b (min t τ) := antitone_nat_of_succ_le fun t => by
+      rcases lt_or_ge t τ with q | q
+      · rw [min_eq_left q, min_eq_left q.le]; exact next t q
+      · rw [min_eq_right q, min_eq_right (by omega)]
+    simpa [h] using a h
   change b τ ≤ _
   rcases (b0 τ).eq_or_lt with e | bp
   · rw [← e]; positivity
@@ -176,12 +182,12 @@ theorem falls {p : Ω → ℝ} (p0 : ∀ o, 0 ≤ p o) (p1 : ∑ o, p o = 1) {X 
     | succ t ih =>
       intro ht
       have i := ih (by omega)
-      have q0 : 0 < b t := bp.trans_le (fall (by omega))
-      have q1 : 0 < b (t + 1) := bp.trans_le (fall ht)
+      have q0 : 0 < b t := bp.trans_le (fall t (by omega))
+      have q1 : 0 < b (t + 1) := bp.trans_le (fall _ ht)
       rw [sum_range_succ]; push_cast
       by_cases f : X₀ * β t ≤ b t / 2
       · have m := mostly p0 p1 (hX t) (odd t) f (b0 t)
-        have s : b (t + 1) ≤ b t - k * (b t ^ 2 / 4) := (down t).trans (sub_le_sub_left (mul_le_mul_of_nonneg_left m k0.le) _)
+        have s : b (t + 1) ≤ b t - k * (b t ^ 2 / 4) := (down t (by omega)).trans (sub_le_sub_left (mul_le_mul_of_nonneg_left m k0.le) _)
         have up : (b t)⁻¹ + k / 4 ≤ (b (t + 1))⁻¹ := by
           rw [← one_div (b (t + 1)), le_div_iff₀ q1]
           calc ((b t)⁻¹ + k / 4) * b (t + 1) ≤ ((b t)⁻¹ + k / 4) * (b t - k * (b t ^ 2 / 4)) := mul_le_mul_of_nonneg_left s (by positivity)
@@ -189,15 +195,15 @@ theorem falls {p : Ω → ℝ} (p0 : ∀ o, 0 ≤ p o) (p1 : ∑ o, p o = 1) {X 
             _ ≤ 1 := by linarith [sq_nonneg (k * b t / 4)]
         have g : 0 ≤ k / 4 * (2 * X₀ / b τ * β t) := mul_nonneg (by positivity) (mul_nonneg (by positivity) (β0 t))
         linarith
-      · have up : (b t)⁻¹ ≤ (b (t + 1))⁻¹ := inv_anti₀ q1 (fall (Nat.le_succ t))
+      · have up : (b t)⁻¹ ≤ (b (t + 1))⁻¹ := inv_anti₀ q1 (next t (by omega))
         have g : 1 ≤ 2 * X₀ / b τ * β t := by
           rw [div_mul_eq_mul_div, le_div_iff₀ bp]
-          have := fall (show t ≤ τ by omega)
+          have := fall t (by omega)
           linarith [not_le.1 f]
         have := mul_le_mul_of_nonneg_left g (by positivity : 0 ≤ k / 4)
         linarith
   have h := key τ le_rfl
-  have c := mul_le_mul_of_nonneg_left (few τ) (by positivity : 0 ≤ 2 * X₀ / b τ)
+  have c := mul_le_mul_of_nonneg_left few (by positivity : 0 ≤ 2 * X₀ / b τ)
   have h1 : k / 4 * (τ - 2 * X₀ / b τ * B) ≤ (b τ)⁻¹ := le_trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity)) h
   have h2 := mul_le_mul_of_nonneg_right h1 bp.le
   rw [inv_mul_cancel₀ bp.ne'] at h2
