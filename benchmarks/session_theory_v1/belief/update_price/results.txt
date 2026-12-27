@@ -1234,3 +1234,47 @@ jpt2
   old slo  mean +0.027 (+-0.043), above nought 4/8 {'1 price': [0.17, 0.1], '1 small': [-0.06, -0.1], '3 price': [0.17, 0.1], '3 small': [-0.06, -0.1]}
   news of  mean +0.147 (+-0.022), above nought 16/16 {'1 price': [0.18, 0.25, 0.28, 0.28], '1 small': [0.02, 0.12, 0.09, 0.04], '3 price': [0.08, 0.16, 0.14, 0.3], '3 small': [0.07, 0.09, 0.12, 0.11]}
   random   mean +0.101 (+-0.035), above nought 8/8 {'1 price': [0.22, 0.16], '1 small': [0.01, 0.01], '3 price': [0.22, 0.16], '3 small': [0.01, 0.01]}
+
+== follow.py
+price luck 4 along news  | true pay by step [18.57 18.97 18.62 17.59 18.5  18.66 17.76 16.61 17.72] mean of steps 18.05, last four 17.69 | news with slope cos [ 0.6  -0.55 -0.73  0.78  0.69 -0.83 -0.78  0.81]
+price luck 4 along slope | true pay by step [18.57 18.8  18.82 18.81 18.88 18.72 18.9  18.89 19.01] mean of steps 18.86, last four 18.88 | news with slope cos [ 0.6   0.14 -0.06  0.47 -0.72  0.49  0.51  0.51]
+small luck 4 along news  | true pay by step [18.69 18.78 18.41 18.74 18.72 18.36 17.66 18.32 17.79] mean of steps 18.35, last four 18.03 | news with slope cos [ 0.6   0.61  0.4  -0.16 -0.85 -0.91  0.94 -0.78]
+small luck 4 along slope | true pay by step [18.69 18.56 18.77 18.69 18.78 18.67 18.91 18.81 19.  ] mean of steps 18.77, last four 18.85 | news with slope cos [ 0.6   0.24 -0.01 -0.7  -0.62  0.57  0.34  0.47]
+price luck 5 along news  | true pay by step [18.62 18.99 18.17 18.94 18.65 18.12 18.03 18.02 17.7 ] mean of steps 18.33, last four 17.97 | news with slope cos [ 0.69 -0.35  0.87 -0.28 -0.9  -0.12 -0.11 -0.44]
+price luck 5 along slope | true pay by step [18.62 18.75 18.81 18.78 18.93 18.63 18.78 18.91 18.76] mean of steps 18.79, last four 18.77 | news with slope cos [ 0.69 -0.4  -0.86 -0.52 -0.67  0.18 -0.21  0.73]
+small luck 5 along news  | true pay by step [18.68 18.75 18.25 18.8  18.72 17.61 18.5  18.09 18.71] mean of steps 18.43, last four 18.23 | news with slope cos [ 0.39 -0.74  0.87 -0.   -0.89  0.85  0.43  0.77]
+small luck 5 along slope | true pay by step [18.68 18.55 18.76 18.47 18.85 18.7  18.84 18.68 18.81] mean of steps 18.71, last four 18.76 | news with slope cos [ 0.39  0.07 -0.59 -0.01 -0.55 -0.14  0.73 -0.09]
+
+== zero.py
+price luck 6 | |slope| 12.40 | news of blocks 1..5 [0.9, 0.7, 1.1, 1.6, 2.4] their sum 1.9 | pay in block [16.7, 17.0, 16.9, 16.9, 17.5] | acts there from the held law [0.18 0.16 0.16 0.16 0.09]
+   cosines between blocks [[1.0, -0.27, -0.49, 0.13, 0.26], [-0.27, 1.0, 0.37, 0.02, -0.4], [-0.49, 0.37, 1.0, -0.04, -0.73], [0.13, 0.02, -0.04, 1.0, -0.34], [0.26, -0.4, -0.73, -0.34, 1.0]]
+   half pay along less against: block 1            +0.034 (+-0.038)  both ways, mean +0.086
+   half pay along less against: block 2            -0.018 (+-0.048)  both ways, mean +0.001
+   half pay along less against: block 3            -0.066 (+-0.024)  both ways, mean +0.112
+   half pay along less against: block 4            -0.237 (+-0.022)  both ways, mean +0.176
+   half pay along less against: block 5            +0.069 (+-0.044)  both ways, mean +0.052
+   half pay along less against: sum of all five    -0.157 (+-0.032)  both ways, mean +0.087
+small luck 6 | |slope| 8.81 | news of blocks 1..5 [1.2, 3.5, 0.9, 1.1, 1.4] their sum 4.6 | pay in block [16.7, 17.0, 16.9, 16.8, 17.3] | acts there from the held law [0.17 0.15 0.15 0.15 0.1 ]
+   cosines between blocks [[1.0, 0.43, -0.13, -0.44, 0.2], [0.43, 1.0, 0.45, -0.55, 0.27], [-0.13, 0.45, 1.0, -0.06, -0.17], [-0.44, -0.55, -0.06, 1.0, 0.02], [0.2, 0.27, -0.17, 0.02, 1.0]]
+   half pay along less against: block 1            +0.087 (+-0.031)  both ways, mean +0.055
+   half pay along less against: block 2            +0.036 (+-0.043)  both ways, mean +0.018
+   half pay along less against: block 3            +0.008 (+-0.055)  both ways, mean +0.003
+   half pay along less against: block 4            -0.091 (+-0.046)  both ways, mean +0.039
+   half pay along less against: block 5            +0.023 (+-0.031)  both ways, mean -0.039
+   half pay along less against: sum of all five    +0.068 (+-0.022)  both ways, mean +0.020
+price luck 7 | |slope| 12.37 | news of blocks 1..5 [1.5, 0.9, 0.8, 2.0, 2.5] their sum 4.3 | pay in block [16.7, 17.0, 16.9, 16.9, 17.5] | acts there from the held law [0.18 0.16 0.16 0.16 0.09]
+   cosines between blocks [[1.0, 0.15, -0.64, 0.71, 0.26], [0.15, 1.0, 0.18, 0.3, 0.16], [-0.64, 0.18, 1.0, -0.37, -0.47], [0.71, 0.3, -0.37, 1.0, 0.1], [0.26, 0.16, -0.47, 0.1, 1.0]]
+   half pay along less against: block 1            -0.206 (+-0.047)  both ways, mean -0.108
+   half pay along less against: block 2            -0.102 (+-0.020)  both ways, mean -0.065
+   half pay along less against: block 3            -0.002 (+-0.039)  both ways, mean -0.092
+   half pay along less against: block 4            -0.231 (+-0.032)  both ways, mean +0.033
+   half pay along less against: block 5            -0.013 (+-0.031)  both ways, mean +0.026
+   half pay along less against: sum of all five    -0.110 (+-0.033)  both ways, mean +0.005
+small luck 7 | |slope| 9.11 | news of blocks 1..5 [1.2, 1.4, 1.1, 1.4, 1.6] their sum 3.1 | pay in block [16.7, 17.0, 16.9, 16.8, 17.4] | acts there from the held law [0.17 0.15 0.15 0.15 0.1 ]
+   cosines between blocks [[1.0, -0.81, 0.46, 0.62, 0.45], [-0.81, 1.0, -0.47, -0.69, -0.57], [0.46, -0.47, 1.0, 0.59, 0.3], [0.62, -0.69, 0.59, 1.0, 0.44], [0.45, -0.57, 0.3, 0.44, 1.0]]
+   half pay along less against: block 1            -0.087 (+-0.029)  both ways, mean -0.014
+   half pay along less against: block 2            +0.037 (+-0.024)  both ways, mean +0.035
+   half pay along less against: block 3            -0.064 (+-0.029)  both ways, mean -0.058
+   half pay along less against: block 4            -0.045 (+-0.027)  both ways, mean +0.016
+   half pay along less against: block 5            -0.092 (+-0.049)  both ways, mean -0.036
+   half pay along less against: sum of all five    -0.027 (+-0.035)  both ways, mean -0.018
