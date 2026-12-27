@@ -2957,3 +2957,19 @@ step 0.025 | Astra's rule 2.2059 | best 2.1777 after 5 improvements
    lived N  10000: loss/sqrt N 2.200 +- 0.004
    lived N  30000: loss/sqrt N 2.197 +- 0.004
    lived N 100000: loss/sqrt N 2.200 +- 0.004
+== tangled.py
+free: a level only, paid effect alike everywhere
+   one-sided push                     share kept at 1e4 turns 0.105, 1e6 turns 0.110
+   coin each turn                     share kept at 1e4 turns 0.993, 1e6 turns 0.999
+   sides in turn                      share kept at 1e4 turns 0.993, 1e6 turns 0.999
+   half push, half coin (same spend)  share kept at 1e4 turns 0.567, 1e6 turns 0.557
+free: a level only, paid effect differs by place
+   one-sided push                     share kept at 1e4 turns 0.934, 1e6 turns 0.939
+   coin each turn                     share kept at 1e4 turns 0.990, 1e6 turns 0.998
+   sides in turn                      share kept at 1e4 turns 0.990, 1e6 turns 0.998
+   half push, half coin (same spend)  share kept at 1e4 turns 0.979, 1e6 turns 0.970
+free: a value for each place
+   one-sided push                     share kept at 1e4 turns 0.104, 1e6 turns 0.110
+   coin each turn                     share kept at 1e4 turns 0.990, 1e6 turns 0.998
+   sides in turn                      share kept at 1e4 turns 0.990, 1e6 turns 0.998
+   half push, half coin (same spend)  share kept at 1e4 turns 0.562, 1e6 turns 0.556
