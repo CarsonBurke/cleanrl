@@ -6681,3 +6681,49 @@ life 1 n 30000 net of 1024: fitted positions 0.00411 (free 0.00188 steady 0.0039
 life 1 n 100000 net of 64: fitted positions 0.0195 (free 0.00755 steady 0.0321 changing 0.0326; most missed tenth holds 0.59, median 0.0059) | fitted velocities 0.0266 (free 0.014 steady 0.0269 changing 0.0427; most missed tenth holds 0.55, median 0.009) | unseen positions 0.0199 (free 0.0115 steady 0.0873 changing 0.0341; most missed tenth holds 0.51, median 0.0089) | unseen velocities 0.0328 (free 0.0219 steady 0.0373 changing 0.0514; most missed tenth holds 0.53, median 0.013)
 life 1 n 100000 net of 256: fitted positions 0.0094 (free 0.00344 steady 0.0128 changing 0.0164; most missed tenth holds 0.62, median 0.0023) | fitted velocities 0.0137 (free 0.00716 steady 0.0119 changing 0.0223; most missed tenth holds 0.61, median 0.0035) | unseen positions 0.0104 (free 0.00495 steady 0.0399 changing 0.0197; most missed tenth holds 0.58, median 0.0034) | unseen velocities 0.0176 (free 0.0122 steady 0.0151 changing 0.0268; most missed tenth holds 0.63, median 0.0053)
 life 1 n 100000 net of 1024: fitted positions 0.00504 (free 0.00165 steady 0.00659 changing 0.00911; most missed tenth holds 0.59, median 0.0012) | fitted velocities 0.00796 (free 0.00399 steady 0.00644 changing 0.0133; most missed tenth holds 0.65, median 0.0017) | unseen positions 0.0078 (free 0.00287 steady 0.0267 changing 0.0161; most missed tenth holds 0.62, median 0.0019) | unseen velocities 0.0123 (free 0.00813 steady 0.0106 changing 0.0193; most missed tenth holds 0.69, median 0.0027)
+== moves_rich.py (job 48707)
+      exact life 0 n 30000 output 0: v 1e-02 (tried down to 1e-06), met 0.0786 net's own 0.0707 unsure 0.0168
+      exact life 0 n 30000 output 1: v 1e-02 (tried down to 1e-06), met 0.0731 net's own 0.0506 unsure 0.0132
+      exact life 0 n 30000 output 2: v 1e-03 (tried down to 1e-06), met 0.00394 net's own 0.0044 unsure 0.00267
+      exact life 0 n 30000 output 3: v 1e-03 (tried down to 1e-06), met 0.00861 net's own 0.00826 unsure 0.00335
+      exact life 0 n 30000 output 4: v 1e-03 (tried down to 1e-06), met 0.00995 net's own 0.00742 unsure 0.00378
+      exact life 0 n 30000 output 5: v 1e-03 (tried down to 1e-06), met 0.00814 net's own 0.00773 unsure 0.00327
+      exact life 0 n 30000 output 6: v 1e-03 (tried down to 1e-06), met 0.0157 net's own 0.0132 unsure 0.00497
+      exact life 0 n 30000 output 7: v 1e-02 (tried down to 1e-06), met 0.0191 net's own 0.0199 unsure 0.00971
+      exact life 0 n 30000 output 8: v 1e-02 (tried down to 1e-06), met 0.0372 net's own 0.0377 unsure 0.013
+      exact life 0 n 30000 output 9: v 1e-02 (tried down to 1e-06), met 0.165 net's own 0.133 unsure 0.021
+      exact life 0 n 30000 output 10: v 1e-02 (tried down to 1e-06), met 0.0853 net's own 0.0615 unsure 0.0146
+      exact life 0 n 30000 output 11: v 1e-03 (tried down to 1e-06), met 0.0102 net's own 0.00861 unsure 0.00354
+      exact life 0 n 30000 output 12: v 1e-03 (tried down to 1e-06), met 0.0147 net's own 0.0102 unsure 0.00377
+      exact life 0 n 30000 output 13: v 1e-02 (tried down to 1e-06), met 0.0213 net's own 0.0187 unsure 0.0103
+      exact life 0 n 30000 output 14: v 1e-03 (tried down to 1e-06), met 0.0173 net's own 0.0125 unsure 0.00397
+      exact life 0 n 30000 output 15: v 1e-02 (tried down to 1e-06), met 0.0254 net's own 0.0233 unsure 0.0109
+      exact life 0 n 30000 output 16: v 1e-02 (tried down to 1e-06), met 0.0483 net's own 0.054 unsure 0.0125
+exact life 0 n 30000, rows in the belief 24000
+   rich positions: met 0.0271 foretold 0.0116 ratio 2.34 (noise 0.0044, unsure 0.0072) tenths 0.19 0.29 0.43 0.71 0.79 0.91 1.1 1.3 1.7 4.6 | foretold top/bottom tenth 8.04, met 195 | within 1, 2 spreads 0.74 0.93 | gain 1.23 | contact free 0.57: 0.018/0.00963 unsure 0.0053; steady 0.01: 0.115/0.0359 unsure 0.032; changing 0.42: 0.0379/0.0138 unsure 0.0094; changing among the tenth most unsure 0.54, most missed 0.65
+   rich velocities: met 0.0472 foretold 0.0174 ratio 2.71 (noise 0.007, unsure 0.01) tenths 0.23 0.37 0.63 0.95 1.1 1.4 1.7 2.1 2.7 5 | foretold top/bottom tenth 7.06, met 157 | within 1, 2 spreads 0.70 0.90 | gain 0.82 | contact free 0.57: 0.0347/0.0147 unsure 0.0077; steady 0.01: 0.17/0.0496 unsure 0.043; changing 0.42: 0.062/0.0205 unsure 0.014; changing among the tenth most unsure 0.54, most missed 0.59
+   positions: noise is 0.38 of foretold; log spread foretold 2.08 met 5.27, share 0.40 -> fails the half; foretold changing/free 1.43 met 2.10
+   velocities: noise is 0.40 of foretold; log spread foretold 1.95 met 5.06, share 0.39 -> fails the half; foretold changing/free 1.40 met 1.79
+== moves_rich.py (job 48710)
+      squeezed life 1 n 100000 output 0: v 1e-01 (tried down to 1e-06), met 0.039 net's own 0.0297 unsure 0.00879
+      squeezed life 1 n 100000 output 1: v 1e-02 (tried down to 1e-06), met 0.0125 net's own 0.012 unsure 0.0018
+      squeezed life 1 n 100000 output 2: v 1e-03 (tried down to 1e-06), met 0.00128 net's own 0.00129 unsure 0.000288
+      squeezed life 1 n 100000 output 3: v 1e-03 (tried down to 1e-06), met 0.00367 net's own 0.00372 unsure 0.000328
+      squeezed life 1 n 100000 output 4: v 1e-03 (tried down to 1e-06), met 0.00433 net's own 0.0042 unsure 0.000328
+      squeezed life 1 n 100000 output 5: v 1e-02 (tried down to 1e-06), met 0.00634 net's own 0.00586 unsure 0.0014
+      squeezed life 1 n 100000 output 6: v 1e-02 (tried down to 1e-06), met 0.00614 net's own 0.00541 unsure 0.00139
+      squeezed life 1 n 100000 output 7: v 1e-02 (tried down to 1e-06), met 0.0175 net's own 0.0166 unsure 0.00178
+      squeezed life 1 n 100000 output 8: v 1e-02 (tried down to 1e-06), met 0.0146 net's own 0.0143 unsure 0.00205
+      squeezed life 1 n 100000 output 9: v 1e-01 (tried down to 1e-06), met 0.0657 net's own 0.0475 unsure 0.00956
+      squeezed life 1 n 100000 output 10: v 1e-02 (tried down to 1e-06), met 0.0229 net's own 0.0209 unsure 0.00199
+      squeezed life 1 n 100000 output 11: v 1e-02 (tried down to 1e-06), met 0.00452 net's own 0.00423 unsure 0.00131
+      squeezed life 1 n 100000 output 12: v 1e-02 (tried down to 1e-06), met 0.0059 net's own 0.0056 unsure 0.00137
+      squeezed life 1 n 100000 output 13: v 1e-02 (tried down to 1e-06), met 0.0148 net's own 0.0172 unsure 0.0016
+      squeezed life 1 n 100000 output 14: v 1e-02 (tried down to 1e-06), met 0.0127 net's own 0.0111 unsure 0.00173
+      squeezed life 1 n 100000 output 15: v 1e-02 (tried down to 1e-06), met 0.0173 net's own 0.017 unsure 0.00174
+      squeezed life 1 n 100000 output 16: v 1e-02 (tried down to 1e-06), met 0.0275 net's own 0.0285 unsure 0.00201
+squeezed life 1 n 100000, rows in the belief 80000
+   rich positions: met 0.0113 foretold 0.0199 ratio 0.57 (noise 0.018, unsure 0.002) tenths 0.085 0.2 0.31 0.3 0.37 0.41 0.55 0.62 0.78 1.7 | foretold top/bottom tenth 1.31, met 26.6 | within 1, 2 spreads 0.78 0.93 | gain -0.06 | contact free 0.63: 0.00594/0.0196 unsure 0.0018; steady 0.00: 0.0351/0.0209 unsure 0.0031; changing 0.37: 0.0205/0.0203 unsure 0.0024; changing among the tenth most unsure 0.48, most missed 0.66
+   rich velocities: met 0.0207 foretold 0.0226 ratio 0.91 (noise 0.02, unsure 0.0026) tenths 0.12 0.25 0.31 0.4 0.55 0.66 0.84 1.1 1.4 2.8 | foretold top/bottom tenth 1.37, met 31.7 | within 1, 2 spreads 0.82 0.95 | gain 0.02 | contact free 0.63: 0.0144/0.0223 unsure 0.0023; steady 0.00: 0.0188/0.0235 unsure 0.0035; changing 0.37: 0.0313/0.0231 unsure 0.0031; changing among the tenth most unsure 0.49, most missed 0.58
+   positions: noise is 0.90 of foretold; log spread foretold 0.27 met 3.28, share 0.08 -> fails the half; foretold changing/free 1.03 met 3.45
+   velocities: noise is 0.89 of foretold; log spread foretold 0.32 met 3.46, share 0.09 -> fails the half; foretold changing/free 1.03 met 2.18
