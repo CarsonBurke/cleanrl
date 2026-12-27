@@ -1899,3 +1899,9 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * With `BamdpSharedHill` the true loss with shared joints, for use `G θ̂`, lies between two bounds, and is near neither in a small simulated case: with looks of one size, at 1000 turns the true loss is 1.1 to 1.2 times the lower (2 to 3 times without the price both share) and the upper is 3 to 4 times the true. With noise `.01` the upper is over a hundred times the true (10 turns). The upper is one hill only among shapes that share one `δ`.
 * That mean-nought draws go as `mean` and `cross` ask is by hand.
+
+**An act that shows much leaves less to be shown** (`BamdpLessToLearn`; no independent review yet). `BamdpAnyUse` says little where noise is small, since it sets an act beside what was known at birth. Set beside what is known at THAT turn, a departure takes off the doubt in the mean at least what it would show alone, over `1 + δ`, whatever the act of use (`step`, `all_ways`); and on every path
+the turns at which an act shows more than half of the noise are at most `3 D log (1 + T / (l D))` (`rarely`), so little noise costs its log and not its inverse. `falls` joins such parts for numbers: doubt that falls by `k X²` but at `B` odd turns is at most `(4 / k + 2 X₀ B) / τ` after `τ` turns.
+
+* By hand, joined: for ANY rule of use, a steady departure `u` leaves doubt of the order `(D / u + X₀ D² log (..)) / τ`, and with `u` fit to the life the prices and the doubt come to `D √(a T log T)`, and `X₀ D²` times logs once.
+* In Lean the parts are apart: a turn is odd if SOME departure at it would show much, and `rarely` counts the draws that did. What use loses by leaning off its best isn't counted, and nothing says how an agent comes to its `u`.
