@@ -2044,3 +2044,91 @@ noise square 25 near | N  4000 once  | loss 136.88 +- 3.22 = 2.164 sqrt N | bold
 noise square 25 near | N  4000 on    | loss 126.46 +- 4.42 = 2.000 sqrt N | bold steps 2.4 a life
 noise square 200 near | N  4000 once  | loss 136.81 +- 3.19 = 2.163 sqrt N | bold steps 3.2 a life
 noise square 200 near | N  4000 on    | loss 128.59 +- 4.25 = 2.033 sqrt N | bold steps 2.8 a life
+
+== go_on_d.py
+open d 1 noise square near 1 prior 1 | N  1000 once | loss 67.91 +- 1.52 = 2.148 sqrt N | long steps 3.5
+open d 1 noise square near 1 prior 1 | N  1000 on   | loss 65.81 +- 1.94 = 2.081 sqrt N | long steps 1.4
+bound d 1 noise square near 1 prior 0.3 | N 16000 once | loss 315.23 +- 15.85 = 2.492 sqrt N | long steps 167.5
+bound d 1 noise square near 1 prior 0.3 | N 16000 on   | loss 327.19 +- 14.41 = 2.587 sqrt N | long steps 137.4
+bound d 1 noise square near 1 prior 0.3 | N  4000 once | loss 148.52 +- 4.84 = 2.348 sqrt N | long steps 73.6
+bound d 1 noise square near 1 prior 0.3 | N  4000 on   | loss 151.43 +- 5.01 = 2.394 sqrt N | long steps 61.3
+open d 4 noise square near 1 prior 1 | N  1000 once | loss 285.92 +- 5.33 = 9.042 sqrt N | long steps 7.6
+open d 4 noise square near 1 prior 1 | N  1000 on   | loss 279.40 +- 5.30 = 8.835 sqrt N | long steps 6.7
+open d 4 noise square near 25 prior 1 | N  1000 once | loss 286.96 +- 5.36 = 9.075 sqrt N | long steps 7.9
+open d 4 noise square near 25 prior 1 | N  1000 on   | loss 282.67 +- 5.33 = 8.939 sqrt N | long steps 6.4
+open d 4 noise square near 1 prior 1 | N  4000 once | loss 617.07 +- 13.46 = 9.757 sqrt N | long steps 8.7
+open d 4 noise square near 1 prior 1 | N  4000 on   | loss 540.45 +- 19.99 = 8.545 sqrt N | long steps 9.0
+
+== buy_later.py (4,000 turns, 2,400 lives: once 153.83 +- 2.14, on 155.96 +- 2.10, plan 141.75 +- 2.46; same lives, on - plan 14.2 +- 3.1)
+N 4000 seed 1 prior 0.3 once | loss 157.67 +- 5.41 = 2.493 sqrt N | calm looks 251
+N 4000 seed 1 prior 0.3 on   | loss 158.55 +- 5.49 = 2.507 sqrt N | calm looks 304
+N 4000 seed 2 prior 0.3 once | loss 148.43 +- 4.68 = 2.347 sqrt N | calm looks 225
+N 4000 seed 2 prior 0.3 on   | loss 150.42 +- 4.73 = 2.378 sqrt N | calm looks 282
+N 4000 seed 3 prior 0.3 once | loss 158.98 +- 5.14 = 2.514 sqrt N | calm looks 205
+N 4000 seed 3 prior 0.3 on   | loss 156.99 +- 4.92 = 2.482 sqrt N | calm looks 259
+N 4000 seed 4 prior 0.3 once | loss 148.83 +- 4.79 = 2.353 sqrt N | calm looks 247
+N 4000 seed 4 prior 0.3 on   | loss 161.64 +- 6.26 = 2.556 sqrt N | calm looks 280
+N 4000 seed 5 prior 0.3 once | loss 153.66 +- 5.09 = 2.430 sqrt N | calm looks 240
+N 4000 seed 5 prior 0.3 on   | loss 150.40 +- 4.42 = 2.378 sqrt N | calm looks 290
+N 4000 seed 6 prior 0.3 once | loss 155.39 +- 6.12 = 2.457 sqrt N | calm looks 213
+N 4000 seed 6 prior 0.3 on   | loss 157.78 +- 4.83 = 2.495 sqrt N | calm looks 261
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 1 prior 0.3 plan | loss 141.33 +- 5.81 = 2.235 sqrt N | calm looks 365
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 2 prior 0.3 plan | loss 143.82 +- 6.14 = 2.274 sqrt N | calm looks 338
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 3 prior 0.3 plan | loss 146.30 +- 6.32 = 2.313 sqrt N | calm looks 328
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 4 prior 0.3 plan | loss 141.85 +- 5.75 = 2.243 sqrt N | calm looks 333
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 5 prior 0.3 plan | loss 137.65 +- 6.01 = 2.176 sqrt N | calm looks 326
+least precision kept by place [40.7 24.6 16.   9.8  6.  23.2  7.7 63.4 63.4 63.4 63.4]
+N 4000 plan worth with the pay error known and the guess still: 131.59 = 2.081 sqrt N; by place [154. 141. 128. 123. 121. 118. 118. 115. 115. 115. 115.]
+N 4000 seed 6 prior 0.3 plan | loss 139.53 +- 6.15 = 2.206 sqrt N | calm looks 321
+N 16000 seed 2 prior 0.3 once | loss 327.20 +- 16.52 = 2.587 sqrt N | calm looks 598
+N 16000 seed 2 prior 0.3 on   | loss 304.47 +- 10.21 = 2.407 sqrt N | calm looks 857
+N 16000 seed 3 prior 0.3 once | loss 317.32 +- 13.57 = 2.509 sqrt N | calm looks 541
+N 16000 seed 3 prior 0.3 on   | loss 303.86 +- 12.74 = 2.402 sqrt N | calm looks 682
+least precision kept by place [ 76.   41.9  16.9  59.5  17.1 126.7 126.7 126.7 126.7 126.7 126.7]
+N 16000 plan worth with the pay error known and the guess still: 268.10 = 2.120 sqrt N; by place [321. 280. 265. 247. 249. 241. 241. 241. 241. 241. 241.]
+N 16000 seed 1 prior 0.3 plan | loss 339.53 +- 24.35 = 2.684 sqrt N | calm looks 1188
+least precision kept by place [ 76.   41.9  16.9  59.5  17.1 126.7 126.7 126.7 126.7 126.7 126.7]
+N 16000 plan worth with the pay error known and the guess still: 268.10 = 2.120 sqrt N; by place [321. 280. 265. 247. 249. 241. 241. 241. 241. 241. 241.]
+N 16000 seed 2 prior 0.3 plan | loss 284.77 +- 17.21 = 2.251 sqrt N | calm looks 1108
+least precision kept by place [ 76.   41.9  16.9  59.5  17.1 126.7 126.7 126.7 126.7 126.7 126.7]
+N 16000 plan worth with the pay error known and the guess still: 268.10 = 2.120 sqrt N; by place [321. 280. 265. 247. 249. 241. 241. 241. 241. 241. 241.]
+N 16000 seed 3 prior 0.3 plan | loss 305.66 +- 18.85 = 2.416 sqrt N | calm looks 1129
+
+== worth_state.py
+N 100 dear .1 | best life 234.22, proven floor 234.02 (13 rounds) | no worth for telling 1.51 | own reading only 1.06 | later landings, doubt held as now 1.00
+N 100 dear .1 | best life 96.62, proven floor 96.52 (137 rounds) | no worth for telling 1.63 | own reading only 1.10 | later landings, doubt held as now 1.04
+N 100 dear .1 | best life 49.21, proven floor 49.16 (399 rounds) | no worth for telling 3.66 | own reading only 1.25 | later landings, doubt held as now 1.07
+N 100 dear 1 | best life 260.66, proven floor 260.43 (40 rounds) | no worth for telling 1.35 | own reading only 1.02 | later landings, doubt held as now 1.01
+N 100 dear 1 | best life 98.65, proven floor 98.56 (127 rounds) | no worth for telling 1.60 | own reading only 1.07 | later landings, doubt held as now 1.09
+N 100 dear 1 | best life 68.46, proven floor 68.39 (260 rounds) | no worth for telling 2.63 | own reading only 1.07 | later landings, doubt held as now 1.08
+N 300 dear .3 | best life 427.00, proven floor 426.58 (86 rounds) | no worth for telling 1.84 | own reading only 1.06 | later landings, doubt held as now 1.00
+N 300 dear .3 | best life 151.60, proven floor 151.45 (138 rounds) | no worth for telling 1.94 | own reading only 1.17 | later landings, doubt held as now 1.04
+N 300 dear .3 | best life 79.88, proven floor 79.80 (387 rounds) | no worth for telling 4.40 | own reading only 1.22 | later landings, doubt held as now 1.05
+N 100 dear .1 | best life 65.33, proven floor 65.26 (84 rounds) | no worth for telling 1.46 | own reading only 1.03 | later landings, doubt held as now 1.02
+N 100 dear .1 | best life 80.39, proven floor 80.31 (79 rounds) | no worth for telling 2.52 | own reading only 1.06 | later landings, doubt held as now 1.05
+N 100 dear .1 | best life 41.00, proven floor 40.95 (363 rounds) | no worth for telling 2.48 | own reading only 1.13 | later landings, doubt held as now 1.06
+N 100 dear 1 | best life 68.06, proven floor 68.00 (83 rounds) | no worth for telling 1.40 | own reading only 1.05 | later landings, doubt held as now 1.02
+N 100 dear 1 | best life 88.25, proven floor 88.17 (99 rounds) | no worth for telling 2.29 | own reading only 1.11 | later landings, doubt held as now 1.09
+N 100 dear 1 | best life 50.33, proven floor 50.29 (340 rounds) | no worth for telling 2.02 | own reading only 1.08 | later landings, doubt held as now 1.08
+N 300 dear .3 | best life 101.45, proven floor 101.34 (106 rounds) | no worth for telling 1.59 | own reading only 1.07 | later landings, doubt held as now 1.04
+N 300 dear .3 | best life 132.48, proven floor 132.35 (100 rounds) | no worth for telling 3.31 | own reading only 1.11 | later landings, doubt held as now 1.06
+N 300 dear .3 | best life 72.55, proven floor 72.47 (368 rounds) | no worth for telling 2.61 | own reading only 1.10 | later landings, doubt held as now 1.05
+N 100 dear .1 | best life 70.24, proven floor 70.15 (399 rounds) | no worth for telling 2.56 | own reading only 1.79 | later landings, doubt held as now 1.01
+N 100 dear .1 | best life 18.61, proven floor 18.60 (58 rounds) | no worth for telling 5.53 | own reading only 1.36 | later landings, doubt held as now 1.06
+N 100 dear .1 | best life 123.06, proven floor 122.94 (128 rounds) | no worth for telling 2.03 | own reading only 1.04 | later landings, doubt held as now 1.02
+N 100 dear 1 | best life 85.45, proven floor 85.34 (399 rounds) | no worth for telling 2.11 | own reading only 1.24 | later landings, doubt held as now 1.03
+N 100 dear 1 | best life 23.07, proven floor 23.04 (25 rounds) | no worth for telling 4.46 | own reading only 1.15 | later landings, doubt held as now 1.16
+N 100 dear 1 | best life 138.79, proven floor 138.65 (75 rounds) | no worth for telling 1.80 | own reading only 1.04 | later landings, doubt held as now 1.02
+N 300 dear .3 | best life 116.34, proven floor 116.15 (399 rounds) | no worth for telling 2.98 | own reading only 1.81 | later landings, doubt held as now 1.02
+N 300 dear .3 | best life 25.55, proven floor 25.52 (45 rounds) | no worth for telling 6.12 | own reading only 1.32 | later landings, doubt held as now 1.10
+N 300 dear .3 | best life 228.34, proven floor 228.11 (142 rounds) | no worth for telling 2.53 | own reading only 1.05 | later landings, doubt held as now 1.01
