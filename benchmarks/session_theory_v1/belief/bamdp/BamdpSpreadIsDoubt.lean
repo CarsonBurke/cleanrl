@@ -1,7 +1,7 @@
 import BamdpActorReads
 
 /-!
-# Spread that IS doubt: at most about twice the least any spreads lose, however long the life
+# Spread that IS doubt: at most about twice the least any spreads lose, however long the life, if one draw tells little
 
 `BamdpNoisySlope.in_step` keeps looking alive if steps in log spread shrink as what is shown. As a rule set by hand that is a patch. It comes out by itself if the agent's spread is its doubt about the best act, that is if it draws its acts from what it believes the best act to be. How much does such an agent lose?
 
@@ -9,20 +9,20 @@ The worth of an act falls off as the square of how far it is from the best one. 
 
 * `own_sure`: the agent with spread one over how sure it is. `root`: its sureness goes as the root of `p² + 2 κ n`.
 * `any`: what ANY spreads lose, set for that length of life or not, is at least what the sureness they end at asks for.
-* `twice`: so the agent's own loss, less a share `κ / (2 p²)` of it, is at most twice that of any spreads, at EVERY length of life. `κ / p²` is how much the first draw tells beside what was known.
+* `twice`: so the agent's own loss, less a share `κ / (2 p²)` of it, is at most twice that of any spreads, at EVERY length of life. `κ / p²` is how much the first draw tells beside what was known: at 1 the factor is 4, from 2 on it says nothing.
 * `many`: the same in any number of ways at once, each with its own price, start and pace.
 
 **Why.** Spread buys sureness for good and is paid once; not knowing is paid each turn. An agent that pays as much for the one as it is losing by the other can't be far out on either, and needn't know how long it will live.
 
 **Reading.** A yardstick, not the agent. Drawing acts from belief is itself a rule put in by hand: the return doesn't ask for it, and it never asks whether looking pays. What it shows is that no size of spread, floor, bonus, horizon or step rule is needed to come within about twice of any set spreads, so an agent that goes by its return over its life has that much to be held to. Spread falls in ratio just as fast as evidence comes. This is Thompson's rule, and the root of the time is well known; the factor against any spreads at every length is what is shown here.
 
-In numbers a real agent of this kind (one act, bend and level known, exact belief on a grid, 3000 lives) lost 6.3, 11.1, 19.0 by 30, 100, 300 turns. The best of seven set spreads for each length, picked in hindsight, lost 6.3, 11.6, 20.1; no spread, 14.6, 39.0, 82.7.
+In numbers a real agent of this kind (one act, bend and level known, exact belief on a grid, 3000 lives) lost 6.3, 11.1, 19.0 by 30, 100, 300 turns. The best of seven set spreads for each length, picked in hindsight, lost 6.3, 11.6, 20.1; no spread, 14.6, 39.0, 82.7. Here the first draw tells as much as was known, so the proof promises only a factor of 4. A little less was lost by the reader's fair tosses of half that spread (5.5, 10.0, 17.4).
 
 ## Limits
 
 * Beside spreads set ahead, not beside the best agent that plans by its whole belief.
 * What a turn tells is put at its mean, `κ u`, and what an error in the mean tells is left out, for both. The bend is known and is a square. Where looking pays only past a step, or after long practice, drawing from belief has NO fixed factor (`drawn_unbounded` in THEORY.md) and did over twice as badly as the rule by price there.
-* The ways are to come apart: `many` has no spread that turns.
+* The ways are to come apart: `many` has no spread that turns. By the reader, by hand: it holds for those too where the return itself is what tells, and fails without limit where something else tells and is priced otherwise, as states in a body may.
 * One place, one act. In a body each place has its own best act, what is learned at one bears on others, and a mean belief over them has to be learned. Whose belief, and held how, isn't said here.
 -/
 
