@@ -15,8 +15,8 @@ unknown, under any prior with the second moments used; the moves have no chance.
 brings to the end: the push the agent would make were it told the body.
 
 * `account`: a turn brings half the square of what the agent then makes of `worth`, less half the square of what it leans from that.
-* `news`: the mean square of what is made of a thing grows by just the squares of the changes in it. So a look is priced by how it
-  changes the acts the agent will want, whatever is unknown.
+* `news`: the mean square of what is made of a thing grows by just the squares of the changes in it. So in this body a look is priced by how
+  much it changes the acts the agent will want.
 * `at_most`: no way of acting brings more than `best = 1/2 Σ_t E (E[worth t | echo 0 .. echo (t-1)])²`.
 * `nearly`: a first push that isn't nought, and after it at each turn the mean of `worth` given what was seen, falls short by at most
   `ε² / 2` in the whole life, however long and however unstable the body. One push shows by turn `t` all that any course could have shown.
@@ -24,7 +24,12 @@ brings to the end: the push the agent would make were it told the body.
 Astra's result. Lived: scalar `A`, `B` standard normal, four turns, the last place paid, two million lives: 1.4975 ± .0030 against 1.4988 by the
 formula. Putting the mean of `A` in its place brings .999: how unsure the weights are matters even for plain use.
 
-Limits. One command: with more, one landing doesn't show all, and the order of pushes matters. The pay is linear in the place and the body starts
+Limits. FROM REST: elsewhere carry and answer come mixed in one landing. With `A`, `B` standard normal, two turns and the last place paid,
+the best is .5 from rest and nought from `x = 1`. No bound on the body: with a Gaussian `A` and a long life `best` is made by a few lives that
+blow up (20 turns: 3e18, while 98.8% of lives lose), so the promise is one for a mean no life feels, unless the prior keeps `|A^i|` bounded.
+With noise a push of `ε` tells little, and plain use after it can die out; a push must have a size. The price of a look needs linear moves, linear pay and
+a square cost: in general news is worth what the old course would lose by not heeding it.
+One command: with more, one landing doesn't show all, and the order of pushes matters. The pay is linear in the place and the body starts
 at rest. No chance in the moves. The mean of `worth` is a polynomial moment of the belief, of a degree that grows with the turns left:
 closed for a Gaussian belief but dear for long lives.
 -/
@@ -208,22 +213,41 @@ lemma Tame.le (h : Tame μ A B) (t : ℕ) : echoes A B t ≤ m0 :=
   iSup₂_le fun i _ => Measurable.comap_le (measurable_pi_iff.2 fun j => (h i j).1)
 
 /-- What a life that goes by the echoes brings. -/
-lemma life (h : Tame μ A B) (n : ℕ) (ha : ∀ t, Measurable[echoes A B t] (a t)) (h2 : ∀ t, MemLp (a t) 2 μ) :
+lemma life (h : Tame μ A B) (n : ℕ) (ha : ∀ t, Measurable[echoes A B t] (a t)) (h2 : ∀ t < n, MemLp (a t) 2 μ) :
     ∫ ω, pay A B c a n ω ∂μ
       = best μ A B c n - (∑ t ∈ range n, ∫ ω, (a t ω - (μ[worth A B c n t | echoes A B t]) ω) ^ 2 ∂μ) / 2 := by
   simp only [pay_eq]
   rw [integral_finsetSum]
-  · rw [sum_congr rfl fun t _ => account (h.le t) (h.worth n t) (h2 t) (ha t).stronglyMeasurable, best, sum_sub_distrib,
+  · rw [sum_congr rfl fun t ht => account (h.le t) (h.worth n t) (h2 t (mem_range.1 ht)) (ha t).stronglyMeasurable, best, sum_sub_distrib,
       sum_div, sum_div]
-  · exact fun t _ => ((h.worth n t).integrable_mul (h2 t)).sub ((h2 t).integrable_sq.div_const 2)
+  · exact fun t ht => ((h.worth n t).integrable_mul (h2 t (mem_range.1 ht))).sub
+      ((h2 t (mem_range.1 ht)).integrable_sq.div_const 2)
 
-/-- **No way of acting brings more**, whatever it heeds. -/
-theorem at_most (h : Tame μ A B) (n : ℕ) (ha : Heeds A B a) (h2 : ∀ t, MemLp (a t) 2 μ) :
-    ∫ ω, pay A B c a n ω ∂μ ≤ best μ A B c n := by
-  rw [life h n (fun t => (ha t).mono (seen_le ha t) le_rfl) h2]
-  have : 0 ≤ ∑ t ∈ range n, ∫ ω, (a t ω - (μ[worth A B c n t | echoes A B t]) ω) ^ 2 ∂μ :=
-    sum_nonneg fun t _ => integral_nonneg fun ω => sq_nonneg _
-  linarith
+/-- **No way of acting brings more**, whatever it heeds. (One whose pay has no mean is given nought by Lean; it is
+minus infinity in truth, as `q a - a² / 2 ≤ q² - a² / 4`.) -/
+theorem at_most (h : Tame μ A B) (n : ℕ) (ha : Heeds A B a) : ∫ ω, pay A B c a n ω ∂μ ≤ best μ A B c n := by
+  have me : ∀ t, Measurable[echoes A B t] (a t) := fun t => (ha t).mono (seen_le ha t) le_rfl
+  by_cases i : Integrable (pay A B c a n) μ
+  · have h2 : ∀ t < n, MemLp (a t) 2 μ := fun t ht => by
+      have am : AEStronglyMeasurable (a t) μ := ((me t).mono (h.le t) le_rfl).aestronglyMeasurable
+      rw [memLp_two_iff_integrable_sq am]
+      have ub : Integrable (fun ω => 4 * (∑ s ∈ range n, worth A B c n s ω ^ 2 - pay A B c a n ω)) μ :=
+        ((integrable_finsetSum _ fun s _ => (h.worth n s).integrable_sq).sub i).const_mul 4
+      refine ub.mono' (am.pow 2) (Filter.Eventually.of_forall fun ω => ?_)
+      rw [Real.norm_of_nonneg (sq_nonneg _), pay_eq, ← sum_sub_distrib]
+      have all : ∀ s ∈ range n, a s ω ^ 2 / 4 ≤ worth A B c n s ω ^ 2 - (worth A B c n s ω * a s ω - a s ω ^ 2 / 2) :=
+        fun s _ => by nlinarith [sq_nonneg (worth A B c n s ω - a s ω / 2)]
+      have one := single_le_sum (f := fun s => a s ω ^ 2 / 4) (fun s _ => by positivity) (mem_range.2 ht)
+      have := one.trans (sum_le_sum all)
+      linarith
+    rw [life h n me h2]
+    have : 0 ≤ ∑ t ∈ range n, ∫ ω, (a t ω - (μ[worth A B c n t | echoes A B t]) ω) ^ 2 ∂μ :=
+      sum_nonneg fun t _ => integral_nonneg fun ω => sq_nonneg _
+    linarith
+  · rw [integral_undef i, best]
+    have : 0 ≤ ∑ t ∈ range n, ∫ ω, (μ[worth A B c n t | echoes A B t]) ω ^ 2 ∂μ :=
+      sum_nonneg fun t _ => integral_nonneg fun ω => sq_nonneg _
+    linarith
 
 /-- **One push, then what is best by what was seen, comes within `ε² / 2` of it.** -/
 theorem nearly (h : Tame μ A B) (n : ℕ) {ε : ℝ} (hε : ε ≠ 0) :
@@ -251,7 +275,7 @@ theorem nearly (h : Tame μ A B) (n : ℕ) {ε : ℝ} (hε : ε ≠ 0) :
   have hh : Heeds A B a := fun t => (ma t).mono (ge t) le_rfl
   have eq : ∀ t, seen A B a t = echoes A B t := fun t => le_antisymm (seen_le hh t) (ge t)
   refine ⟨a, hh, a2, fun t ht => by rw [eq, as t ht], ?_⟩
-  rw [life h n ma a2]
+  rw [life h n ma fun t _ => a2 t]
   have e0 : echoes A B 0 = ⊥ := by simp [echoes]
   have one : ∀ t, ∫ ω, (a t ω - (μ[worth A B c n t | echoes A B t]) ω) ^ 2 ∂μ = if t = 0 then (a₀ - κ) ^ 2 else 0 := by
     intro t

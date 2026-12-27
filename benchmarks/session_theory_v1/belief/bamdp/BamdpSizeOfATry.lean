@@ -10,7 +10,8 @@ way of acting that looks for `r` turns, one least known way a turn, and then doe
   forecast and half `S = Σ_{i<m} |b i|²` times the doubt the looks took.
 * `best_size`: a look of size `ε` along a way with doubt `l` takes `l² ε² / (v + l ε²)` of it and costs `ε² / 2`.
   With `ε² = √(S v) - v / l` it brings `(l √S - √v)² / (2 l)`; if `S l² ≤ v` the way is not worth a try and `ε = 0`.
-  So size and threshold come from the one sum.
+  So AMONG LOOKS FIXED BEFOREHAND, size and threshold come from the one sum. The best way of acting tries sooner, as later use
+  teaches too (`v = 10`, `l = 1`, 9 turns: `S = 8`, yet the best first act is .62).
 * `floor`: from any weights and sureness the best is at least what use alone forecasts over the last `m` turns plus those gains.
 * `floor_fresh`: where `M * P = 0` the looks can be laid on top of use, and the looking turns' use is not lost.
 
