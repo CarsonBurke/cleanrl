@@ -11,7 +11,8 @@ weights are held.
   landing and one write only, and asks for three slopes of what comes after: by the landing, by the readout, by the doubt. The last two hold the worth of
   what the act teaches.
 * `faults_add`: put a critic's slopes for the true ones. If that puts one turn's pull off by at most `e`, the whole is off by at most the mean sum of `e` along
-  the life. No product of slopes comes in, and faults count only where the agent goes.
+  a life drawn from the belief. No product of slopes comes in, and faults count only where the agent goes. That is for a critic that is given: one learnt from its own next slopes has the
+  product back in the learning.
 * With `BamdpWayBack.told_wrong`, what such a fault costs a step goes as its square.
 
 Kin: following a critic's slope through a one-turn model at landings really lived is known (value gradients). What is added is that the memory's write is

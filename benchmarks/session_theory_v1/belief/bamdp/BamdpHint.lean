@@ -4,19 +4,23 @@ import BamdpWorthOfLearning
 # What knowing is worth is the sum of what heeding it gains, over the life as it goes without it
 
 Tell the agent something of the body for nothing: a hint. What is it worth? What is told and what is seen may come in either order, so if this act is held, a hint now is
-worth what the same hint is worth after the landing. From that alone, for any belief, any body, chance, hard contacts, any way of acting:
+worth what the same hint is worth after the landing. From that alone, for any belief, any body, chance, hard contacts, and any way of acting that doesn't read the belief's scale:
 
 * `now_or_after`: that sentence.
 * `bellman`: the worth of a hint is what this act gains by heeding it, and the worth of the same hint at the next turn. **What is asked never changes**: what is learnt on
   the way is in the belief, and needs no carrying.
 * `sum_of_heeds`: so it is the sum, over a life lived WITHOUT the hint, of how much better each act would have been with it, all later acts heeding it.
+* `empty_hint`: a hint that tells nothing is worth nothing.
 * `never_harms`: to an agent that acts best by its belief a hint is worth at least nought. To another it may do harm.
 
 For a KDA memory and a hint of small strength `ε` about key `q` this is Astra's critic, who found it first in that form: the worth is `ε/2 · qᵀ S q`, and
 `qᵀ S q = Σ_i |B_i P q|² + E[qᵀ S' q]`, with `B_i` how the act moves with row `i` of the readout and the square weighed by how the act's return bends. That holds for best
 acts that move smoothly; checked by sums in a small case, not proved here. `BamdpLearntAnyway` needed keys that don't hang on what is learnt. Here they may.
 
-Limits. The agent's way of acting is held: to one that never heeds, knowing is worth nothing, and rightly so. `heed` asks for the return of acts not taken, so for a critic of the
+It is the known sum of gains between two ways of acting, for one who was told against one who wasn't; what the order of news adds is that the question stays fixed.
+
+Limits. The equations hold for any actor, but one that reads the belief's scale sees news in how likely the past was, and may even lose by a hint that tells nothing (reviewer).
+`heed` is by the returns of the agent that WAS told, not of the life lived. The agent's way of acting is held: to one that never heeds, knowing is worth nothing, and rightly so. `heed` asks for the return of acts not taken, so for a critic of the
 act. It prices a hint, not a try. A try is a hint and a move, and what lies between them, that where one lands may hang on what it tells, is not here
 (`BamdpWorthOfLearning.joint`). The belief must be exact: with misfit the order matters. Places, bodies and hints are finite in number here.
 -/
@@ -111,6 +115,39 @@ theorem never_harms (sure : ∀ ω, ∑ h, tell ω h = 1)
   | zero => exact le_rfl
   | succ n ih => exact add_nonneg (sum_nonneg fun h _ => sub_nonneg.2 (best _ _ _ _)) (sum_nonneg fun y _ => ih _ _)
 
+/-- An actor that reads the belief and not its scale: how likely the past was is no news. -/
+def Scaleless : Prop := ∀ n x (b : Ω → ℝ) (c : ℝ), 0 < c → act n x (c • b) = act n x b
+
+theorem worth_nought (n : ℕ) (x : X) : worth L act n x (0 : Ω → ℝ) = 0 := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih =>
+    have e : ∀ a y, sees L x a (0 : Ω → ℝ) y = 0 := fun a y => by funext ω; simp [sees]
+    simp [worth, e, ih]
+
+theorem worth_scale (free : Scaleless act) (n : ℕ) (x : X) (b : Ω → ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    worth L act n x (c • b) = c * worth L act n x b := by
+  rcases hc.eq_or_lt with rfl | hc
+  · rw [zero_smul, worth_nought, zero_mul]
+  induction n generalizing x b with
+  | zero => simp [worth]
+  | succ n ih =>
+    have e : ∀ a y, sees L x a (c • b) y = c • sees L x a b y := fun a y => by
+      funext ω; simp only [sees, Pi.smul_apply, smul_eq_mul]; ring
+    simp only [worth, free n x b c hc, e, ih, Pi.smul_apply, smul_eq_mul, ← mul_sum]
+    rw [mul_sum]
+    refine sum_congr rfl fun y _ => ?_
+    ring
+
+/-- To such an actor **a hint that tells nothing is worth nothing**. -/
+theorem empty_hint (free : Scaleless act) {q : H → ℝ} (h0 : ∀ h, 0 ≤ q h) (h1 : ∑ h, q h = 1) (n : ℕ) (x : X) (b : Ω → ℝ) :
+    hint L act (fun _ h => q h) n x b = 0 := by
+  have e : ∀ h, told (fun _ h => q h) b h = q h • b := fun h => by
+    funext ω; simp only [told, Pi.smul_apply, smul_eq_mul]; ring
+  simp only [hint, e, worth_scale L act free n x b (h0 _)]
+  rw [← sum_mul, h1, one_mul, sub_self]
+
+#print axioms empty_hint
 #print axioms now_or_after
 #print axioms bellman
 #print axioms sum_of_heeds
