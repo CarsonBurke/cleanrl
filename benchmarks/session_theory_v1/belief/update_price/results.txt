@@ -6727,3 +6727,134 @@ squeezed life 1 n 100000, rows in the belief 80000
    rich velocities: met 0.0207 foretold 0.0226 ratio 0.91 (noise 0.02, unsure 0.0026) tenths 0.12 0.25 0.31 0.4 0.55 0.66 0.84 1.1 1.4 2.8 | foretold top/bottom tenth 1.37, met 31.7 | within 1, 2 spreads 0.82 0.95 | gain 0.02 | contact free 0.63: 0.0144/0.0223 unsure 0.0023; steady 0.00: 0.0188/0.0235 unsure 0.0035; changing 0.37: 0.0313/0.0231 unsure 0.0031; changing among the tenth most unsure 0.49, most missed 0.58
    positions: noise is 0.90 of foretold; log spread foretold 0.27 met 3.28, share 0.08 -> fails the half; foretold changing/free 1.03 met 3.45
    velocities: noise is 0.89 of foretold; log spread foretold 0.32 met 3.46, share 0.09 -> fails the half; foretold changing/free 1.03 met 2.18
+== moves_power.py (job 48716)
+life 0 n 100000: rows in the belief 24000, net stopped 20000, calibration rows 6000, test 6000, simulator lands within 6.2e-07
+   output 0: v 1e-02 / 1e-6 / 1e-12; met on test 0.0166 / 0.0568 / 0.0614; unsure 0.00459 / 0.000502 / 0.000483
+   output 1: v 1e-02 / 1e-6 / 1e-12; met on test 0.00679 / 0.0231 / 0.0278; unsure 0.00302 / 0.000259 / 0.000242
+   output 2: v 1e-04 / 1e-6 / 1e-12; met on test 0.000895 / 0.00201 / 0.00265; unsure 0.000273 / 9.66e-05 / 8.37e-05
+   output 3: v 1e-03 / 1e-6 / 1e-12; met on test 0.00415 / 0.00583 / 0.0066; unsure 0.000932 / 0.000171 / 0.000156
+   output 4: v 1e-03 / 1e-6 / 1e-12; met on test 0.00296 / 0.00916 / 0.0113; unsure 0.000805 / 0.000139 / 0.000125
+   output 5: v 1e-03 / 1e-6 / 1e-12; met on test 0.00227 / 0.00503 / 0.00652; unsure 0.000682 / 0.000106 / 9.28e-05
+   output 6: v 1e-03 / 1e-6 / 1e-12; met on test 0.0062 / 0.0246 / 0.0296; unsure 0.00104 / 0.000202 / 0.000186
+   output 7: v 1e-02 / 1e-6 / 1e-12; met on test 0.0104 / 0.0558 / 0.0676; unsure 0.00308 / 0.00025 / 0.000233
+   output 8: v 1e-02 / 1e-6 / 1e-12; met on test 0.0132 / 0.0308 / 0.035; unsure 0.00376 / 0.000358 / 0.000341
+   output 9: v 1e-02 / 1e-6 / 1e-12; met on test 0.0293 / 0.0747 / 0.0814; unsure 0.00505 / 0.000577 / 0.000557
+   output 10: v 1e-02 / 1e-6 / 1e-12; met on test 0.0155 / 0.0384 / 0.0433; unsure 0.00363 / 0.000345 / 0.000328
+   output 11: v 1e-03 / 1e-6 / 1e-12; met on test 0.00471 / 0.0131 / 0.016; unsure 0.000919 / 0.000171 / 0.000156
+   output 12: v 1e-03 / 1e-6 / 1e-12; met on test 0.00582 / 0.0161 / 0.02; unsure 0.000973 / 0.000185 / 0.00017
+   output 13: v 1e-02 / 1e-6 / 1e-12; met on test 0.0101 / 0.0308 / 0.0355; unsure 0.00276 / 0.000214 / 0.000197
+   output 14: v 1e-02 / 1e-6 / 1e-12; met on test 0.0144 / 0.0212 / 0.0236; unsure 0.00245 / 0.000166 / 0.000151
+   output 15: v 1e-02 / 1e-6 / 1e-12; met on test 0.0109 / 0.0295 / 0.0335; unsure 0.00329 / 0.000294 / 0.000277
+   output 16: v 1e-02 / 1e-6 / 1e-12; met on test 0.00837 / 0.041 / 0.045; unsure 0.00359 / 0.000319 / 0.000302
+== life 0 n 100000; changing contact 0.40 of test turns
+   v picked: p 1.00 (positions, velocities alone 0.92 1.1; by single episode 1.1 1.1 1 1 0.9 0.82; on the test rows, not used, 1 0.96 1.1); with noise allowed p 1.18, noise 0.07 of foretold
+   v 1e-6: p 0.84 (positions, velocities alone 0.8 0.88; by single episode 0.86 0.9 0.84 0.9 0.82 0.78; on the test rows, not used, 0.84 0.84 0.86); with noise allowed p 0.90, noise 0.03 of foretold
+   v zero: p 0.84 (positions, velocities alone 0.8 0.86; by single episode 0.86 0.88 0.82 0.88 0.82 0.78; on the test rows, not used, 0.84 0.82 0.86); with noise allowed p 0.88, noise 0.02 of foretold
+   (d) v picked: imagined-noise part 0.41 of q; at or under nought 0.0e+00; c by output 9.2 5.3 6.9 4.5 8.5 8.7 14 7.8 7.8 12 9 11 12 5.9 8.4 5.6 4.8
+   (d) v 1e-6: imagined-noise part 0.05 of q; at or under nought 0.0e+00; c by output 1.7e+02 1.4e+02 33 37 1e+02 88 1.9e+02 2.6e+02 1.5e+02 1.7e+02 1.7e+02 1.1e+02 1.4e+02 1.6e+02 1.4e+02 1.3e+02 1.4e+02
+   (d) v zero: imagined-noise part 0.00 of q; at or under nought 0.0e+00; c by output 1.8e+02 1.7e+02 46 44 1.3e+02 1.1e+02 2.3e+02 3e+02 1.7e+02 1.8e+02 1.9e+02 1.4e+02 1.7e+02 1.9e+02 1.6e+02 1.4e+02 1.6e+02
+   q/k** on test at picked v: median 1.4e-03, 95% 6.3e-03, most 4.4e-02; share over 1/2 0.0000 | outside by distance: test 0.005, calibration 0.019
+   among: p on calibration / test rows v picked 1.04 / 1.02; v 1e-6 0.86 / 0.86; v zero 0.84 / 0.84
+      among positions (a) v picked: score 1.290 met 0.00594 foretold 0.00602 tenths 0.36 0.43 0.55 0.62 0.79 0.9 0.98 1.1 1.3 1.9
+      among positions (d) v picked: score 1.409 met 0.00594 foretold 0.00836 tenths 1 0.83 0.83 0.77 0.83 0.81 0.74 0.73 0.65 0.62
+      among positions (b) v zero: score 0.884 met 0.0259 foretold 0.025 tenths 1 1.1 0.99 1.1 1 1 0.98 1 1 1
+      among velocities (a) v picked: score 0.851 met 0.0122 foretold 0.0109 tenths 0.3 0.42 0.59 0.71 0.8 0.85 1 1.2 1.6 2.5
+      among velocities (d) v picked: score 1.000 met 0.0122 foretold 0.0137 tenths 0.96 0.87 0.97 0.96 0.92 0.83 0.85 0.85 0.87 0.92
+      among velocities (b) v zero: score 0.546 met 0.0356 foretold 0.0339 tenths 1.1 1.1 1 1.1 1 1 0.94 0.93 1.1 1.1
+   outside: too few rows (113, 29)
+   positions (a) v picked: score 1.279 | met 0.00629 foretold 0.00607 | tenths 0.36 0.44 0.56 0.62 0.79 0.89 0.97 1.1 1.3 2.1 NOT all within 1/2..2 | log spread foretold 0.77 met 2.55 | changing/free foretold 1.05 met 4.39; met/foretold free 0.45 changing 1.88
+   positions (b) v picked: score 1.415 | met 0.00629 foretold 0.00765 | tenths 0.96 0.8 0.82 0.78 0.85 0.85 0.8 0.81 0.76 0.85 all within 1/2..2 | log spread foretold 2.67 met 2.55 | changing/free foretold 1.16 met 4.39; met/foretold free 0.37 changing 1.40
+   positions (b') v picked: score 1.419 | met 0.00629 foretold 0.00789 | tenths 0.91 0.82 0.86 0.82 0.9 0.88 0.82 0.82 0.74 0.75 all within 1/2..2 | log spread foretold 2.74 met 2.55 | changing/free foretold 1.18 met 4.39; met/foretold free 0.36 changing 1.35
+   positions (c) v picked: score 1.262 | met 0.00629 foretold 0.00686 | tenths 0.24 0.31 0.41 0.48 0.62 0.74 0.85 1.1 1.3 3.1 NOT all within 1/2..2 | log spread foretold 0.00 met 2.55 | changing/free foretold 1.00 met 4.39; met/foretold free 0.39 changing 1.71
+   positions (b) v 1e-6: score 0.966 | met 0.0228 foretold 0.0224 | tenths 1 1.1 0.99 1.1 1 1 0.96 1 1.1 1 all within 1/2..2 | log spread foretold 3.44 met 3.42 | changing/free foretold 1.15 met 3.11; met/foretold free 0.58 changing 1.59
+   positions (b') v 1e-6: score 0.966 | met 0.0228 foretold 0.0222 | tenths 0.94 1.1 1 1.1 1.1 1.1 1 1 1.1 0.98 all within 1/2..2 | log spread foretold 3.38 met 3.42 | changing/free foretold 1.15 met 3.11; met/foretold free 0.59 changing 1.59
+   positions (c) v 1e-6: score 0.732 | met 0.0228 foretold 0.0197 | tenths 0.15 0.28 0.35 0.5 0.61 0.76 0.93 1.3 2 4.7 NOT all within 1/2..2 | log spread foretold 0.00 met 3.42 | changing/free foretold 1.00 met 3.11; met/foretold free 0.63 changing 1.95
+   positions (b) v zero: score 0.878 | met 0.0267 foretold 0.026 | tenths 1 1.1 0.99 1.1 1 1 0.99 1 1.1 1 all within 1/2..2 | log spread foretold 3.51 met 3.48 | changing/free foretold 1.15 met 2.96; met/foretold free 0.61 changing 1.57
+   positions (b') v zero: score 0.878 | met 0.0267 foretold 0.0254 | tenths 0.94 1.1 1 1.1 1.1 1.1 1 1.1 1.1 1 all within 1/2..2 | log spread foretold 3.40 met 3.48 | changing/free foretold 1.15 met 2.96; met/foretold free 0.62 changing 1.61
+   positions (c) v zero: score 0.638 | met 0.0267 foretold 0.0232 | tenths 0.15 0.27 0.34 0.48 0.6 0.76 0.94 1.3 2 4.7 NOT all within 1/2..2 | log spread foretold 0.00 met 3.48 | changing/free foretold 1.00 met 2.96; met/foretold free 0.64 changing 1.91
+   positions (d) v picked: score 1.403 | met 0.00629 foretold 0.00863 | tenths 1 0.83 0.83 0.77 0.83 0.8 0.74 0.73 0.66 0.68 all within 1/2..2 | log spread foretold 2.97 met 2.55 | changing/free foretold 1.15 met 4.39; met/foretold free 0.33 changing 1.25
+   positions (d) v 1e-6: score 0.957 | met 0.0228 foretold 0.0306 | tenths 1.3 1.3 1 1.1 0.98 0.92 0.82 0.81 0.8 0.61 all within 1/2..2 | log spread foretold 4.18 met 3.42 | changing/free foretold 1.17 met 3.11; met/foretold free 0.43 changing 1.15
+   positions (d) v zero: score 0.869 | met 0.0267 foretold 0.035 | tenths 1.3 1.2 1 1.1 1 0.95 0.86 0.83 0.81 0.63 all within 1/2..2 | log spread foretold 4.20 met 3.48 | changing/free foretold 1.17 met 2.96; met/foretold free 0.46 changing 1.15
+   velocities (a) v picked: score 0.846 | met 0.0125 foretold 0.0109 | tenths 0.3 0.42 0.59 0.71 0.82 0.83 1 1.2 1.6 2.6 NOT all within 1/2..2 | log spread foretold 0.69 met 2.83 | changing/free foretold 1.02 met 1.85; met/foretold free 0.86 changing 1.56
+   velocities (b) v picked: score 1.008 | met 0.0125 foretold 0.0125 | tenths 0.89 0.84 0.97 0.97 0.98 0.86 0.93 0.95 0.99 1.1 all within 1/2..2 | log spread foretold 2.61 met 2.83 | changing/free foretold 1.08 met 1.85; met/foretold free 0.77 changing 1.31
+   velocities (b') v picked: score 1.012 | met 0.0125 foretold 0.0132 | tenths 0.88 0.88 1 1 1 0.89 0.94 0.94 0.95 0.95 all within 1/2..2 | log spread foretold 2.76 met 2.83 | changing/free foretold 1.09 met 1.85; met/foretold free 0.73 changing 1.24
+   velocities (c) v picked: score 0.834 | met 0.0125 foretold 0.0119 | tenths 0.22 0.32 0.47 0.57 0.69 0.72 0.94 1.2 1.7 3.7 NOT all within 1/2..2 | log spread foretold 0.00 met 2.83 | changing/free foretold 1.00 met 1.85; met/foretold free 0.78 changing 1.44
+   velocities (b) v 1e-6: score 0.600 | met 0.0328 foretold 0.0312 | tenths 1 1.1 1 1.1 1 1 0.95 0.92 1.1 1.1 all within 1/2..2 | log spread foretold 3.44 met 3.48 | changing/free foretold 1.07 met 2.01; met/foretold free 0.77 changing 1.44
+   velocities (b') v 1e-6: score 0.601 | met 0.0328 foretold 0.0324 | tenths 1 1.2 1.1 1.1 1.1 1 0.96 0.92 1.1 0.99 all within 1/2..2 | log spread foretold 3.51 met 3.48 | changing/free foretold 1.08 met 2.01; met/foretold free 0.75 changing 1.39
+   velocities (c) v 1e-6: score 0.350 | met 0.0328 foretold 0.0318 | tenths 0.13 0.25 0.32 0.44 0.54 0.66 0.8 1 1.8 4.4 NOT all within 1/2..2 | log spread foretold 0.00 met 3.48 | changing/free foretold 1.00 met 2.01; met/foretold free 0.74 changing 1.48
+   velocities (b) v zero: score 0.540 | met 0.037 foretold 0.0354 | tenths 1 1.1 1 1.1 1 1 0.94 0.92 1.1 1.1 all within 1/2..2 | log spread foretold 3.49 met 3.52 | changing/free foretold 1.07 met 1.96; met/foretold free 0.78 changing 1.42
+   velocities (b') v zero: score 0.540 | met 0.037 foretold 0.036 | tenths 1 1.1 1.1 1.1 1.1 1 0.96 0.93 1.1 1 all within 1/2..2 | log spread foretold 3.52 met 3.52 | changing/free foretold 1.07 met 1.96; met/foretold free 0.77 changing 1.40
+   velocities (c) v zero: score 0.281 | met 0.037 foretold 0.0359 | tenths 0.13 0.24 0.32 0.43 0.53 0.66 0.79 1 1.8 4.4 NOT all within 1/2..2 | log spread foretold 0.00 met 3.52 | changing/free foretold 1.00 met 1.96; met/foretold free 0.74 changing 1.46
+   velocities (d) v picked: score 0.996 | met 0.0125 foretold 0.0141 | tenths 0.96 0.87 0.97 0.95 0.94 0.81 0.86 0.85 0.87 0.89 all within 1/2..2 | log spread foretold 2.90 met 2.83 | changing/free foretold 1.07 met 1.85; met/foretold free 0.68 changing 1.17
+   velocities (d) v 1e-6: score 0.593 | met 0.0328 foretold 0.0416 | tenths 1.3 1.3 1.1 1.1 1 0.93 0.83 0.76 0.87 0.67 all within 1/2..2 | log spread foretold 4.17 met 3.48 | changing/free foretold 1.09 met 2.01; met/foretold free 0.58 changing 1.08
+   velocities (d) v zero: score 0.533 | met 0.037 foretold 0.0465 | tenths 1.3 1.3 1.1 1.1 1 0.94 0.83 0.77 0.87 0.68 all within 1/2..2 | log spread foretold 4.18 met 3.52 | changing/free foretold 1.08 met 1.96; met/foretold free 0.59 changing 1.07
+== moves_power.py (job 48717)
+life 0 n 30000: rows in the belief 24000, net stopped 20000, calibration rows 3000, test 6000, simulator lands within 5e-07
+   output 0: v 1e-02 / 1e-6 / 1e-12; met on test 0.0786 / 0.148 / 0.151; unsure 0.0168 / 0.00589 / 0.00581
+   output 1: v 1e-02 / 1e-6 / 1e-12; met on test 0.0731 / 0.129 / 0.131; unsure 0.0132 / 0.00419 / 0.00413
+   output 2: v 1e-03 / 1e-6 / 1e-12; met on test 0.00394 / 0.00904 / 0.0101; unsure 0.00267 / 0.00112 / 0.00109
+   output 3: v 1e-03 / 1e-6 / 1e-12; met on test 0.00861 / 0.0189 / 0.0205; unsure 0.00335 / 0.00152 / 0.00149
+   output 4: v 1e-03 / 1e-6 / 1e-12; met on test 0.00995 / 0.0278 / 0.0307; unsure 0.00378 / 0.00179 / 0.00175
+   output 5: v 1e-03 / 1e-6 / 1e-12; met on test 0.00814 / 0.0156 / 0.0186; unsure 0.00327 / 0.00147 / 0.00143
+   output 6: v 1e-02 / 1e-6 / 1e-12; met on test 0.0126 / 0.0378 / 0.0397; unsure 0.0093 / 0.00252 / 0.00247
+   output 7: v 1e-02 / 1e-6 / 1e-12; met on test 0.0191 / 0.0426 / 0.0438; unsure 0.00971 / 0.00263 / 0.00258
+   output 8: v 1e-02 / 1e-6 / 1e-12; met on test 0.0372 / 0.0886 / 0.0894; unsure 0.013 / 0.00411 / 0.00405
+   output 9: v 1e-02 / 1e-6 / 1e-12; met on test 0.165 / 0.356 / 0.361; unsure 0.021 / 0.00791 / 0.00783
+   output 10: v 1e-02 / 1e-6 / 1e-12; met on test 0.0853 / 0.193 / 0.201; unsure 0.0146 / 0.00484 / 0.00477
+   output 11: v 1e-03 / 1e-6 / 1e-12; met on test 0.0102 / 0.0275 / 0.0294; unsure 0.00354 / 0.00166 / 0.00162
+   output 12: v 1e-03 / 1e-6 / 1e-12; met on test 0.0147 / 0.0469 / 0.0509; unsure 0.00377 / 0.00181 / 0.00177
+   output 13: v 1e-02 / 1e-6 / 1e-12; met on test 0.0213 / 0.0755 / 0.0782; unsure 0.0103 / 0.00291 / 0.00286
+   output 14: v 1e-02 / 1e-6 / 1e-12; met on test 0.0145 / 0.0366 / 0.0382; unsure 0.00767 / 0.0019 / 0.00185
+   output 15: v 1e-02 / 1e-6 / 1e-12; met on test 0.0254 / 0.0838 / 0.0869; unsure 0.0109 / 0.00314 / 0.00309
+   output 16: v 1e-02 / 1e-6 / 1e-12; met on test 0.0483 / 0.155 / 0.159; unsure 0.0125 / 0.00372 / 0.00366
+== life 0 n 30000; changing contact 0.42 of test turns
+   v picked: p 1.48 (positions, velocities alone 1.4 1.6; by single episode 1.7 1.4 1.6; on the test rows, not used, 1.3 1.3 1.3); with noise allowed p 1.70, noise 0.01 of foretold
+   v 1e-6: p 1.14 (positions, velocities alone 1.1 1.2; by single episode 1.2 1.1 1.2; on the test rows, not used, 1 1 1); with noise allowed p 1.24, noise 0.01 of foretold
+   v zero: p 1.12 (positions, velocities alone 1.1 1.1; by single episode 1.2 1 1.2; on the test rows, not used, 1 0.98 1); with noise allowed p 1.24, noise 0.01 of foretold
+   (d) v picked: imagined-noise part 0.29 of q; at or under nought 0.0e+00; c by output 2.3 2.4 1.9 2.4 3.9 3.8 1.8 2.7 2.4 4 4.5 4.2 5 4.5 2.5 2.9 7.9
+   (d) v 1e-6: imagined-noise part 0.01 of q; at or under nought 0.0e+00; c by output 19 18 11 10 23 17 27 24 19 28 34 24 35 40 26 26 72
+   (d) v zero: imagined-noise part 0.00 of q; at or under nought 0.0e+00; c by output 20 20 13 12 25 23 29 25 21 29 36 27 40 42 29 27 74
+   q/k** on test at picked v: median 3.5e-03, 95% 2.1e-02, most 6.5e-02; share over 1/2 0.0000 | outside by distance: test 0.108, calibration 0.005
+   among: p on calibration / test rows v picked 1.50 / 1.46; v 1e-6 1.14 / 1.12; v zero 1.12 / 1.08
+      among positions (a) v picked: score 1.151 met 0.00839 foretold 0.00959 tenths 0.15 0.22 0.32 0.48 0.6 0.75 0.74 0.93 1.2 1.9
+      among positions (d) v picked: score 1.280 met 0.00839 foretold 0.00656 tenths 0.68 0.71 0.86 1.1 1.2 1.3 1.1 1.2 1.3 1.6
+      among positions (b) v zero: score 0.862 met 0.0199 foretold 0.0244 tenths 0.89 0.92 0.93 1.1 0.98 1 0.92 0.93 0.78 0.7
+      among velocities (a) v picked: score 0.692 met 0.0202 foretold 0.014 tenths 0.19 0.31 0.52 0.74 0.95 1.1 1.3 1.7 2 3
+      among velocities (d) v picked: score 0.844 met 0.0202 foretold 0.0163 tenths 0.5 0.6 0.84 1 1.1 1.1 1.1 1.3 1.3 1.5
+      among velocities (b) v zero: score 0.404 met 0.054 foretold 0.059 tenths 0.83 0.79 0.99 1.1 1 1.1 1 1 0.96 0.81
+   outside: too few rows (15, 646)
+   positions (a) v picked: score 0.986 | met 0.0267 foretold 0.0133 | tenths 0.16 0.23 0.34 0.58 0.65 0.76 0.87 1.1 1.5 4.3 NOT all within 1/2..2 | log spread foretold 1.95 met 5.26 | changing/free foretold 1.40 met 2.10; met/foretold free 1.59 changing 2.39
+   positions (b) v picked: score 1.139 | met 0.0267 foretold 0.0329 | tenths 0.93 0.89 0.98 1.3 1.1 1 0.92 0.89 0.73 0.8 all within 1/2..2 | log spread foretold 5.42 met 5.26 | changing/free foretold 2.09 met 2.10; met/foretold free 0.82 changing 0.83
+   positions (b') v picked: score 1.128 | met 0.0267 foretold 0.0476 | tenths 0.85 0.91 1 1.4 1.2 1 0.92 0.84 0.62 0.51 all within 1/2..2 | log spread foretold 5.78 met 5.26 | changing/free foretold 2.18 met 2.10; met/foretold free 0.59 changing 0.57
+   positions (c) v picked: score -0.358 | met 0.0267 foretold 0.00506 | tenths 0.2 0.33 0.51 0.92 1.1 1.4 1.8 2.6 4.8 39 NOT all within 1/2..2 | log spread foretold 0.00 met 5.26 | changing/free foretold 1.00 met 2.10; met/foretold free 3.51 changing 7.38
+   positions (b) v 1e-6: score 0.751 | met 0.0535 foretold 0.0781 | tenths 0.83 0.88 1 0.98 1 0.95 0.91 0.81 0.64 0.65 all within 1/2..2 | log spread foretold 5.62 met 5.37 | changing/free foretold 2.00 met 2.36; met/foretold free 0.62 changing 0.74
+   positions (b') v 1e-6: score 0.745 | met 0.0535 foretold 0.101 | tenths 0.82 0.91 1.1 1 1 0.93 0.88 0.75 0.55 0.48 NOT all within 1/2..2 | log spread foretold 5.92 met 5.37 | changing/free foretold 2.05 met 2.36; met/foretold free 0.49 changing 0.57
+   positions (c) v 1e-6: score -0.495 | met 0.0535 foretold 0.0129 | tenths 0.14 0.26 0.45 0.63 0.97 1.3 1.8 2.5 4.4 29 NOT all within 1/2..2 | log spread foretold 0.00 met 5.37 | changing/free foretold 1.00 met 2.36; met/foretold free 2.55 changing 6.03
+   positions (b) v zero: score 0.703 | met 0.0557 foretold 0.0799 | tenths 0.9 0.94 1 0.98 1 0.94 0.9 0.81 0.64 0.66 all within 1/2..2 | log spread foretold 5.54 met 5.24 | changing/free foretold 1.99 met 2.36; met/foretold free 0.63 changing 0.75
+   positions (b') v zero: score 0.696 | met 0.0557 foretold 0.107 | tenths 0.87 0.97 1.1 1 1 0.93 0.87 0.75 0.55 0.46 NOT all within 1/2..2 | log spread foretold 5.87 met 5.24 | changing/free foretold 2.04 met 2.36; met/foretold free 0.48 changing 0.55
+   positions (c) v zero: score -0.502 | met 0.0557 foretold 0.0138 | tenths 0.15 0.28 0.46 0.64 0.97 1.3 1.8 2.5 4.3 28 NOT all within 1/2..2 | log spread foretold 0.00 met 5.24 | changing/free foretold 1.00 met 2.36; met/foretold free 2.47 changing 5.83
+   positions (d) v picked: score 1.127 | met 0.0267 foretold 0.0137 | tenths 0.67 0.73 0.88 1.3 1.2 1.2 1.2 1.3 1.3 2.5 NOT all within 1/2..2 | log spread foretold 3.94 met 5.26 | changing/free foretold 1.81 met 2.10; met/foretold free 1.79 changing 2.08
+   positions (d) v 1e-6: score 0.761 | met 0.0535 foretold 0.0512 | tenths 0.71 0.81 0.97 0.98 1.1 1 1 0.97 0.85 1.1 all within 1/2..2 | log spread foretold 4.94 met 5.37 | changing/free foretold 1.93 met 2.36; met/foretold free 0.92 changing 1.13
+   positions (d) v zero: score 0.712 | met 0.0557 foretold 0.0553 | tenths 0.78 0.86 0.99 0.98 1.1 1 1 0.95 0.83 1 all within 1/2..2 | log spread foretold 4.94 met 5.24 | changing/free foretold 1.92 met 2.36; met/foretold free 0.89 changing 1.09
+   velocities (a) v picked: score 0.523 | met 0.0469 foretold 0.0188 | tenths 0.2 0.33 0.57 0.85 1 1.3 1.6 2 2.6 4.8 NOT all within 1/2..2 | log spread foretold 1.87 met 5.05 | changing/free foretold 1.37 met 1.78; met/foretold free 2.16 changing 2.80
+   velocities (b) v picked: score 0.722 | met 0.0469 foretold 0.0702 | tenths 0.75 0.79 1 1.2 1.1 1 0.98 0.93 0.76 0.59 all within 1/2..2 | log spread foretold 5.30 met 5.05 | changing/free foretold 2.06 met 1.78; met/foretold free 0.74 changing 0.64
+   velocities (b') v picked: score 0.705 | met 0.0469 foretold 0.109 | tenths 0.77 0.85 1.1 1.2 1.1 1 0.91 0.81 0.59 0.34 NOT all within 1/2..2 | log spread foretold 5.86 met 5.05 | changing/free foretold 2.15 met 1.78; met/foretold free 0.49 changing 0.41
+   velocities (c) v picked: score -0.355 | met 0.0469 foretold 0.0133 | tenths 0.14 0.26 0.47 0.75 0.97 1.3 1.8 2.6 4.6 22 NOT all within 1/2..2 | log spread foretold 0.00 met 5.05 | changing/free foretold 1.00 met 1.78; met/foretold free 2.61 changing 4.64
+   velocities (b) v 1e-6: score 0.277 | met 0.118 foretold 0.178 | tenths 0.8 0.8 1 1 1.1 1 0.97 0.95 0.74 0.58 all within 1/2..2 | log spread foretold 5.56 met 5.24 | changing/free foretold 1.98 met 2.29; met/foretold free 0.61 changing 0.71
+   velocities (b') v 1e-6: score 0.270 | met 0.118 foretold 0.217 | tenths 0.75 0.82 1.1 1.1 1.1 1.1 0.97 0.92 0.67 0.45 NOT all within 1/2..2 | log spread foretold 5.74 met 5.24 | changing/free foretold 2.01 met 2.29; met/foretold free 0.51 changing 0.58
+   velocities (c) v 1e-6: score -0.885 | met 0.118 foretold 0.0335 | tenths 0.12 0.22 0.43 0.62 0.98 1.4 1.9 2.9 4.9 22 NOT all within 1/2..2 | log spread foretold 0.00 met 5.24 | changing/free foretold 1.00 met 2.29; met/foretold free 2.23 changing 5.09
+   velocities (b) v zero: score 0.248 | met 0.122 foretold 0.177 | tenths 0.81 0.81 1 1 1.1 1.1 0.98 0.96 0.76 0.6 all within 1/2..2 | log spread foretold 5.49 met 5.19 | changing/free foretold 1.96 met 2.27; met/foretold free 0.63 changing 0.74
+   velocities (b') v zero: score 0.239 | met 0.122 foretold 0.226 | tenths 0.76 0.83 1.1 1.1 1.1 1.1 0.96 0.91 0.66 0.44 NOT all within 1/2..2 | log spread foretold 5.74 met 5.19 | changing/free foretold 2.00 met 2.27; met/foretold free 0.50 changing 0.57
+   velocities (c) v zero: score -0.877 | met 0.122 foretold 0.0349 | tenths 0.12 0.22 0.43 0.63 0.98 1.4 1.9 2.9 4.9 21 NOT all within 1/2..2 | log spread foretold 0.00 met 5.19 | changing/free foretold 1.00 met 2.27; met/foretold free 2.20 changing 5.01
+   velocities (d) v picked: score 0.710 | met 0.0469 foretold 0.0322 | tenths 0.51 0.62 0.88 1.1 1.1 1.2 1.2 1.3 1.3 1.7 all within 1/2..2 | log spread foretold 3.86 met 5.05 | changing/free foretold 1.80 met 1.78; met/foretold free 1.47 changing 1.46
+   velocities (d) v 1e-6: score 0.283 | met 0.118 foretold 0.119 | tenths 0.68 0.73 0.99 1 1.1 1.1 1.1 1.1 0.98 0.96 all within 1/2..2 | log spread foretold 4.89 met 5.24 | changing/free foretold 1.91 met 2.29; met/foretold free 0.89 changing 1.07
+   velocities (d) v zero: score 0.253 | met 0.122 foretold 0.125 | tenths 0.7 0.74 0.99 1 1.1 1.1 1.1 1.1 0.98 0.94 all within 1/2..2 | log spread foretold 4.90 met 5.19 | changing/free foretold 1.90 met 2.27; met/foretold free 0.88 changing 1.05
+== moves_power.py, saved rows of life 0 n 30000: test rows outside past rows (c from calibration episodes)
+outside rows by test episode [425, 26, 28, 87, 64, 16] contact changing 0.48
+p on outside test rows, v picked 1.5 among 1.46
+p on outside test rows, v 1e-6 1.2 among 1.12
+p on outside test rows, v zero 1.18 among 1.08
+positions (a) met 0.179 foretold 0.0436 ratio 4.10 tenths 0.78 1.3 1.9 1.8 2.9 2.3 3.3 4.1 3.9 9.6
+positions (d) met 0.179 foretold 0.0731 ratio 2.45 tenths 0.67 0.92 1.3 1.1 1.8 1.4 1.9 2.3 2.2 5.2
+velocities (a) met 0.268 foretold 0.0588 ratio 4.57 tenths 1.1 1.7 2 2.6 3.2 3.8 4.3 5.1 6.4 7.6
+velocities (d) met 0.268 foretold 0.164 ratio 1.64 tenths 0.57 0.77 0.79 0.99 1.2 1.4 1.5 1.8 2.2 2.5
