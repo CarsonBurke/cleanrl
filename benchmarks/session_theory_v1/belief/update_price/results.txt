@@ -121,3 +121,143 @@ held at 900k
   adam-like step 0.010 | true slope +0.0357 (+-0.0028) bend -0.0182 | critic slope +0.0561, with moved states +0.0669
   adam-like step 0.003 | true slope +0.0101 (+-0.0016) bend -0.0035 | critic slope +0.0167, with moved states +0.0197
   random    step 0.010 | true slope +0.0225 (+-0.0027) bend -0.0314 | critic slope +0.0182, with moved states +0.0253
+== 48025
+held at 300k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [ 0.117  0.022  0.023 -0.125 -0.009 -0.089 -0.028 -0.033] +- [0.043 0.033 0.082 0.056 0.051 0.033 0.023 0.053]
+  critic as it was       [ 0.066  0.053  0.002  0.003 -0.016 -0.016  0.014  0.002] | random ones: right sign 3/6 corr +0.09 err 0.051
+  squares                [ 0.031  0.021  0.009  0.011 -0.028 -0.006  0.025 -0.006] | random ones: right sign 4/6 corr -0.14 err 0.055
+  squares + stretch mean [ 0.038  0.025  0.012  0.012 -0.03  -0.019 -0.001 -0.01 ] | random ones: right sign 5/6 corr -0.09 err 0.048
+== 48026
+held at 500k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [0.052 0.035 0.055 0.061 0.078 0.103 0.058 0.066] +- [0.005 0.004 0.028 0.007 0.005 0.008 0.008 0.009]
+  critic as it was       [ 0.151  0.106 -0.043 -0.021  0.059  0.011 -0.048 -0.026] | random ones: right sign 2/6 corr +0.64 err 0.081
+  squares                [0.061 0.039 0.075 0.05  0.087 0.103 0.059 0.049] | random ones: right sign 6/6 corr +0.79 err 0.010
+  squares + stretch mean [0.067 0.045 0.076 0.051 0.081 0.08  0.037 0.049] | random ones: right sign 6/6 corr +0.57 err 0.016
+== 48027
+held at 700k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [-0.189 -0.086  0.015  0.023  0.075  0.041  0.091  0.001] +- [0.007 0.003 0.002 0.003 0.004 0.004 0.003 0.003]
+  critic as it was       [ 0.114  0.084 -0.022 -0.02  -0.044 -0.024 -0.034 -0.014] | random ones: right sign 0/6 corr -0.89 err 0.067
+  squares                [-0.14  -0.068  0.02   0.016  0.055  0.037  0.075  0.009] | random ones: right sign 6/6 corr +0.99 err 0.010
+  squares + stretch mean [-0.117 -0.05   0.017  0.009  0.044  0.027  0.061  0.001] | random ones: right sign 6/6 corr +0.98 err 0.015
+== 48028
+held at 900k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [ 0.08   0.045 -0.003  0.008 -0.022  0.027  0.086 -0.053] +- [0.005 0.006 0.004 0.006 0.004 0.005 0.006 0.004]
+  critic as it was       [ 0.099  0.06  -0.001 -0.013  0.001 -0.015 -0.026 -0.013] | random ones: right sign 2/6 corr -0.69 err 0.040
+  squares                [ 0.059  0.033 -0.012 -0.    -0.006  0.005  0.027 -0.037] | random ones: right sign 5/6 corr +0.95 err 0.022
+  squares + stretch mean [ 0.045  0.022 -0.006 -0.006 -0.003 -0.002  0.009 -0.03 ] | random ones: right sign 4/6 corr +0.86 err 0.028
+== 48029
+held at 500k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [0.052 0.035 0.055 0.061 0.078 0.103 0.058 0.066] +- [0.005 0.004 0.028 0.007 0.005 0.008 0.008 0.009]
+  critic as it was       [ 0.151  0.106 -0.043 -0.021  0.059  0.011 -0.048 -0.026] | random ones: right sign 2/6 corr +0.64 err 0.081
+  mean recent sq 300     [0.136 0.087 0.101 0.087 0.152 0.145 0.066 0.078] | random ones: right sign 6/6 corr +0.76 err 0.035
+  mean recent sq 1000    [0.106 0.067 0.103 0.074 0.128 0.14  0.072 0.069] | random ones: right sign 6/6 corr +0.78 err 0.028
+  mean recent sq 3000    [0.053 0.033 0.071 0.048 0.077 0.095 0.054 0.042] | random ones: right sign 6/6 corr +0.75 err 0.011
+  MIN recent sq 3000     [0.069 0.046 0.083 0.06  0.094 0.111 0.066 0.049] | random ones: right sign 6/6 corr +0.75 err 0.013
+  mean ALL sq 3000       [0.077 0.051 0.069 0.046 0.094 0.107 0.051 0.044] | random ones: right sign 6/6 corr +0.82 err 0.013
+  mean recent HUBER 3000 [0.046 0.031 0.069 0.046 0.078 0.098 0.062 0.048] | random ones: right sign 6/6 corr +0.80 err 0.009
+  MIN ALL HUBER 3000     [0.077 0.052 0.078 0.054 0.099 0.115 0.06  0.053] | random ones: right sign 6/6 corr +0.82 err 0.013
+  mean LAST 50k sq 3000  [0.056 0.042 0.074 0.043 0.078 0.101 0.064 0.053] | random ones: right sign 6/6 corr +0.76 err 0.010
+== 48030
+held at 700k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [-0.189 -0.086  0.015  0.023  0.075  0.041  0.091  0.001] +- [0.007 0.003 0.002 0.003 0.004 0.004 0.003 0.003]
+  critic as it was       [ 0.114  0.084 -0.022 -0.02  -0.044 -0.024 -0.034 -0.014] | random ones: right sign 0/6 corr -0.89 err 0.067
+  mean recent sq 300     [-0.137 -0.053  0.026  0.004  0.061  0.034  0.068 -0.003] | random ones: right sign 5/6 corr +0.95 err 0.013
+  mean recent sq 1000    [-0.136 -0.072  0.024  0.015  0.05   0.039  0.076  0.014] | random ones: right sign 6/6 corr +0.95 err 0.012
+  mean recent sq 3000    [-0.137 -0.067  0.016  0.02   0.054  0.037  0.075  0.01 ] | random ones: right sign 6/6 corr +0.99 err 0.009
+  MIN recent sq 3000     [-0.151 -0.071  0.018  0.02   0.063  0.039  0.084  0.008] | random ones: right sign 6/6 corr +0.99 err 0.006
+  mean ALL sq 3000       [-0.132 -0.067  0.022  0.015  0.051  0.034  0.07   0.004] | random ones: right sign 6/6 corr +0.98 err 0.012
+  mean recent HUBER 3000 [-0.127 -0.062  0.016  0.019  0.051  0.032  0.067  0.009] | random ones: right sign 6/6 corr +0.99 err 0.012
+  MIN ALL HUBER 3000     [-0.141 -0.069  0.025  0.015  0.056  0.033  0.073  0.006] | random ones: right sign 6/6 corr +0.98 err 0.011
+  mean LAST 50k sq 3000  [-0.105 -0.053  0.011  0.013  0.038  0.034  0.064  0.012] | random ones: right sign 6/6 corr +0.94 err 0.016
+== 48031
+held at 900k ['ascent', 'adam', 'rand0', 'rand1', 'rand2', 'rand3', 'rand4', 'rand5']
+  true                   [ 0.08   0.045 -0.003  0.008 -0.022  0.027  0.086 -0.053] +- [0.005 0.006 0.004 0.006 0.004 0.005 0.006 0.004]
+  critic as it was       [ 0.099  0.06  -0.001 -0.013  0.001 -0.015 -0.026 -0.013] | random ones: right sign 2/6 corr -0.69 err 0.040
+  mean recent sq 300     [ 0.108  0.049 -0.018 -0.022 -0.009 -0.029 -0.047 -0.052] | random ones: right sign 3/6 corr -0.18 err 0.042
+  mean recent sq 1000    [ 0.067  0.033 -0.02  -0.004 -0.005 -0.006  0.002 -0.034] | random ones: right sign 4/6 corr +0.77 err 0.030
+  mean recent sq 3000    [ 0.043  0.027 -0.01   0.003 -0.006  0.012  0.036 -0.03 ] | random ones: right sign 6/6 corr +0.98 err 0.019
+  MIN recent sq 3000     [ 0.047  0.028 -0.011  0.    -0.009  0.008  0.03  -0.038] | random ones: right sign 6/6 corr +0.97 err 0.020
+  mean ALL sq 3000       [ 0.04   0.023 -0.01   0.002 -0.01   0.006  0.017 -0.019] | random ones: right sign 6/6 corr +0.97 err 0.025
+  mean recent HUBER 3000 [ 0.056  0.031 -0.014 -0.    -0.006  0.006  0.03  -0.037] | random ones: right sign 5/6 corr +0.96 err 0.022
+  MIN ALL HUBER 3000     [ 0.073  0.039 -0.011 -0.006 -0.006 -0.003  0.008 -0.037] | random ones: right sign 4/6 corr +0.87 err 0.027
+  mean LAST 50k sq 3000  [ 0.062  0.035 -0.017  0.002 -0.005  0.006  0.028 -0.036] | random ones: right sign 6/6 corr +0.94 err 0.022
+== 48032
+held at 300k: saved encoder is swap 1095 (max diff 0.0e+00), made at lived step 300000, training step 274000; last swap before this point 1095
+  true                  [ 0.117  0.022  0.023 -0.125 -0.009 -0.089 -0.028 -0.033]
+  encoder saved beside it [ 0.066  0.053  0.002  0.003 -0.016 -0.016  0.014  0.002] | random: right sign 3/6 corr +0.08 err 0.051
+  the one before          [ 0.049  0.031 -0.01  -0.011 -0.032 -0.022  0.009 -0.017] | random: right sign 4/6 corr +0.02 err 0.048
+  two before              [ 0.084  0.054 -0.012 -0.004 -0.045 -0.034  0.01  -0.021] | random: right sign 4/6 corr -0.10 err 0.050
+== 48033
+held at 500k: saved encoder is swap 1895 (max diff 0.0e+00), made at lived step 500000, training step 474000; last swap before this point 1895
+  true                  [0.052 0.035 0.055 0.061 0.078 0.103 0.058 0.066]
+  encoder saved beside it [ 0.151  0.106 -0.043 -0.021  0.059  0.011 -0.048 -0.026] | random: right sign 2/6 corr +0.65 err 0.081
+  the one before          [0.092 0.061 0.064 0.059 0.102 0.092 0.041 0.052] | random: right sign 6/6 corr +0.74 err 0.013
+  two before              [ 0.008  0.007  0.022  0.017  0.016  0.005 -0.026  0.016] | random: right sign 5/6 corr +0.02 err 0.062
+== 48034
+held at 700k: saved encoder is swap 2695 (max diff 0.0e+00), made at lived step 700000, training step 674000; last swap before this point 2695
+  true                  [-0.189 -0.086  0.015  0.023  0.075  0.041  0.091  0.001]
+  encoder saved beside it [ 0.114  0.084 -0.022 -0.02  -0.044 -0.024 -0.034 -0.014] | random: right sign 0/6 corr -0.89 err 0.067
+  the one before          [-0.166 -0.051  0.015 -0.004  0.074  0.033  0.066 -0.013] | random: right sign 4/6 corr +0.95 err 0.013
+  two before              [-0.166 -0.058  0.024 -0.     0.08   0.031  0.072 -0.008] | random: right sign 4/6 corr +0.94 err 0.013
+== 48035
+held at 900k: saved encoder is swap 3495 (max diff 0.0e+00), made at lived step 900000, training step 874000; last swap before this point 3495
+  true                  [ 0.08   0.045 -0.003  0.008 -0.022  0.027  0.086 -0.053]
+  encoder saved beside it [ 0.099  0.06  -0.001 -0.013  0.001 -0.015 -0.026 -0.013] | random: right sign 2/6 corr -0.69 err 0.040
+  the one before          [ 0.086  0.038 -0.016 -0.017 -0.001 -0.026 -0.03  -0.051] | random: right sign 3/6 corr +0.09 err 0.038
+  two before              [ 0.144  0.078 -0.031 -0.013  0.009 -0.013  0.022 -0.092] | random: right sign 3/6 corr +0.74 err 0.037
+== 48036
+held at 300k, pay a turn 15.81
+  ascent    act change 0.03 | really earned -0.423 (+-0.101) | slope +0.187 old +0.077 new +0.078 new+v -0.077
+  ascent    act change 0.10 | really earned -1.257 (+-0.037) | slope +0.735 old -0.320 new -0.014 new+v -0.359
+  adam-like act change 0.03 | really earned +0.280 (+-0.050) | slope +0.175 old +0.120 new +0.142 new+v +0.214
+  adam-like act change 0.10 | really earned -0.634 (+-0.086) | slope +0.599 old +0.004 new +0.247 new+v +0.023
+  random    act change 0.03 | really earned +0.128 (+-0.063) | slope -0.029 old -0.065 new -0.062 new+v -0.033
+  random    act change 0.10 | really earned -0.798 (+-0.103) | slope -0.095 old -0.479 new -0.503 new+v -0.786
+== 48037
+held at 500k, pay a turn 17.50
+  ascent    act change 0.03 | really earned +0.182 (+-0.014) | slope +0.436 old +0.229 new +0.146 new+v +0.207
+  ascent    act change 0.10 | really earned -0.379 (+-0.022) | slope +1.739 old -0.596 new -0.346 new+v -0.473
+  adam-like act change 0.03 | really earned +0.216 (+-0.011) | slope +0.312 old +0.226 new +0.209 new+v +0.279
+  adam-like act change 0.10 | really earned -0.068 (+-0.035) | slope +1.061 old -0.060 new +0.008 new+v -0.040
+  random    act change 0.03 | really earned +0.200 (+-0.012) | slope +0.218 old +0.151 new +0.150 new+v +0.210
+  random    act change 0.10 | really earned -0.156 (+-0.039) | slope +0.761 old -0.063 new -0.330 new+v -0.394
+== 48038
+held at 700k, pay a turn 17.75
+  ascent    act change 0.03 | really earned +0.419 (+-0.012) | slope +0.574 old +0.328 new +0.299 new+v +0.418
+  ascent    act change 0.10 | really earned -0.469 (+-0.030) | slope +2.476 old -0.631 new -0.555 new+v -0.738
+  adam-like act change 0.03 | really earned +0.207 (+-0.004) | slope +0.301 old +0.238 new +0.235 new+v +0.295
+  adam-like act change 0.10 | really earned +0.216 (+-0.009) | slope +1.033 old +0.203 new +0.189 new+v +0.242
+  random    act change 0.03 | really earned +0.327 (+-0.022) | slope +0.373 old +0.249 new +0.244 new+v +0.337
+  random    act change 0.10 | really earned -1.767 (+-0.106) | slope +1.356 old -0.310 new -1.093 new+v -1.745
+== 48039
+held at 900k, pay a turn 18.28
+  ascent    act change 0.03 | really earned -0.134 (+-0.013) | slope +0.461 old -0.078 new +0.000 new+v -0.050
+  ascent    act change 0.10 | really earned -7.468 (+-0.127) | slope +2.771 old -2.656 new -2.716 new+v -5.447
+  adam-like act change 0.03 | really earned -0.006 (+-0.005) | slope +0.181 old +0.103 new +0.098 new+v +0.094
+  adam-like act change 0.10 | really earned -0.431 (+-0.007) | slope +0.652 old -0.287 new -0.239 new+v -0.382
+  random    act change 0.03 | really earned -0.223 (+-0.007) | slope -0.067 old -0.197 new -0.286 new+v -0.351
+  random    act change 0.10 | really earned -1.880 (+-0.063) | slope -0.221 old -1.151 new -1.793 new+v -2.411
+== 48040
+held at 300k
+  ascent    step 0.010 | true slope +0.1010 (+-0.0296) bend -0.0075 | critic slope +0.0615, with moved states +0.0915
+  adam-like step 0.010 | true slope +0.0428 (+-0.0217) bend +0.0583 | critic slope +0.0578, with moved states +0.0683
+  adam-like step 0.003 | true slope +0.0711 (+-0.0327) bend -0.0094 | critic slope +0.0173, with moved states +0.0435
+  random    step 0.010 | true slope +0.0295 (+-0.0379) bend -0.0308 | critic slope -0.0095, with moved states -0.0051
+== 48041
+held at 500k
+  ascent    step 0.010 | true slope +0.1465 (+-0.0096) bend -0.0549 | critic slope +0.1427, with moved states +0.1892
+  adam-like step 0.010 | true slope +0.1232 (+-0.0047) bend -0.0274 | critic slope +0.1038, with moved states +0.1434
+  adam-like step 0.003 | true slope +0.0325 (+-0.0030) bend -0.0011 | critic slope +0.0311, with moved states +0.0418
+  random    step 0.010 | true slope +0.0940 (+-0.0077) bend -0.0093 | critic slope +0.0720, with moved states +0.1009
+== 48042
+held at 700k
+  ascent    step 0.010 | true slope +0.1930 (+-0.0021) bend -0.0144 | critic slope +0.1850, with moved states +0.2436
+  adam-like step 0.010 | true slope +0.0706 (+-0.0022) bend +0.0001 | critic slope +0.1001, with moved states +0.1211
+  adam-like step 0.003 | true slope +0.0215 (+-0.0012) bend +0.0034 | critic slope +0.0300, with moved states +0.0363
+  random    step 0.010 | true slope +0.1304 (+-0.0021) bend -0.0051 | critic slope +0.1219, with moved states +0.1622
+== 48043
+held at 900k
+  ascent    step 0.010 | true slope +0.1090 (+-0.0029) bend -0.1430 | critic slope +0.1385, with moved states +0.1682
+  adam-like step 0.010 | true slope +0.0355 (+-0.0024) bend -0.0207 | critic slope +0.0585, with moved states +0.0678
+  adam-like step 0.003 | true slope +0.0112 (+-0.0019) bend -0.0074 | critic slope +0.0174, with moved states +0.0204
+  random    step 0.010 | true slope +0.0248 (+-0.0024) bend -0.0343 | critic slope -0.0221, with moved states -0.0135

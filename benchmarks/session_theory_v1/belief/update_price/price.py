@@ -1,3 +1,4 @@
+# Superseded by price_matched.py: the critic here is paired with an encoder swapped in after its last update.
 # Does the price of an update match what it really earned? Truth: pay a turn with old and new weights in 32 separate lives each (measurement only).
 # Prices use the agent's own critic for the OLD weights: slope = first order on old states; old = finite change on old states; new = finite change on the states the new weights visit; new+v adds (1-g)(V on new - V on old), exact if the critic is.
 import sys,numpy as np,torch,gymnasium as gym
