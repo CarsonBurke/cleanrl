@@ -5869,3 +5869,10 @@ contrast already there 0.50, need 4.0: go on by 0.7561 | grid 0.7561
 six acts: profile 10.844646, direct 10.844646
 six acts: profile 8.900357, direct 8.900357
 six acts: profile 10.231885, direct 10.231885
+
+== box_price_check.py
+m 0.30 t 0.20 act 0.50 bend 1.0: 0.0634932 brute 0.0634932 | known slope 0.0450000, brute 0.0450000
+m 2.00 t 0.50 act 0.97 bend 0.1: 0.0599584 brute 0.0599584 | known slope 0.0599550, brute 0.0599550
+m -0.10 t 3.00 act -0.90 bend 0.7: 1.7617043 brute 1.7617042 | known slope 0.0065000, brute 0.0065000
+m 0.00 t 0.01 act 1.00 bend 2.0: 0.0000125 brute 0.0000125 | known slope 0.0000000, brute 0.0000000
+double: finite True True | worst negative gain times 400,000 rows: -1.7e-08
