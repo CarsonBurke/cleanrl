@@ -2,6 +2,8 @@
 
 **By hand, small numeric checks, no independent review yet.** One turn, one act direction, and a frozen worth w of each unit of remaining slope variance. It is not an agent.
 
+**This is a check, not a part to build.** Unusual acts should come out of the agent's one choice, least charge + E D(next belief), with a belief that remembers what was already done. Repeating an act leaves that belief almost as it was, so it buys nothing. An act unlike the remembered ones can change it, and is chosen when that is worth its charge. An agent should show the sizes below in this small case without containing them. The case is also only local: it treats small changes around one habit, and says nothing about wholly different behaviour over many turns or episodes, which the same choice must also produce.
+
 ## What a habitual life cannot see
 
 Let the act be a fixed function of the place, a = pi(x), and write r = a - pi(x). Take a stationary radial belief with squared input distance |dx + H dr|_A^2 + |dr|_B^2. For affine pi this is every full length metric, by completing the square. Then
