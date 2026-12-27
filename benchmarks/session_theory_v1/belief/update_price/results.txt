@@ -572,3 +572,9 @@ held at 900k, pay a turn 18.28
   direction of shift, cosine    [ 0.48 -0.42  0.51 -0.24  0.2   0.29 -0.38  0.06 -0.27 -0.37 -0.42]
   distance to lived states real [0.31 1.24 0.27 0.3  0.94 0.46 0.54 0.48 0.41 2.72 0.36]
   rank agreement: foretold shift with real shift 0.24, with distance -0.17, with loss of pay -0.09 | acts moved with distance -0.25, with loss 0.02
+700k stall of price: held 18.63 (+-0.07)
+  direction 0, sign kept for: 1 turns -1.04 (+-0.19) | 5 turns -0.72 (+-0.10) | 25 turns -1.30 (+-0.09) | 100 turns -1.31 (+-0.15) | lasting -1.26 (+-0.24) [+ -0.40, - -2.11]
+  direction 3, sign kept for: 1 turns -0.62 (+-0.13) | 5 turns -0.38 (+-0.11) | 25 turns -0.77 (+-0.14) | 100 turns -0.67 (+-0.13) | lasting -1.06 (+-0.25) [+ -1.59, - -0.53]
+700k stall of small: held 18.58 (+-0.06)
+  direction 0, sign kept for: 1 turns -1.04 (+-0.12) | 5 turns -1.06 (+-0.15) | 25 turns -1.13 (+-0.16) | 100 turns -1.02 (+-0.13) | lasting -0.99 (+-0.22) [+ -0.20, - -1.77]
+  direction 3, sign kept for: 1 turns -0.50 (+-0.09) | 5 turns -0.86 (+-0.13) | 25 turns -1.14 (+-0.12) | 100 turns -0.99 (+-0.13) | lasting -1.32 (+-0.32) [+ -2.51, - -0.14]
