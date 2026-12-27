@@ -1128,3 +1128,13 @@ small states of last 50000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [na
   learnt rate by 1000 nan nan nan nan nan nan nan nan nan nan
 price states of last 50000, rate 3e-03, luck 0 | start 18.38 | life, by 1000 [nan nan nan nan nan nan nan nan nan nan] mean nan, last half nan | end nan | acts moved [nan nan nan nan]
   learnt rate by 1000 nan nan nan nan nan nan nan nan nan nan
+small states of last 50000, rate 3e-03, luck 0 | start 18.45 | life, by 1000 [17.44 18.56 18.24 18.34 18.08 18.39 18.46 16.83 17.31 18.21] mean 17.98, last half 17.70 | end 18.15 | acts moved [0.09 0.09 0.09 0.09]
+  learnt rate by 1000 1.3e-09 9.3e-11 3.0e-12 3.7e-13 1.6e-14 1.1e-15 1.6e-16 2.8e-17 1.1e-17 2.0e-18
+price states of last 50000, rate 3e-07, luck 0 | start 18.38 | life, by 1000 [17.53 18.03 18.86 18.9  18.53 18.68 18.9  18.84 18.98 18.71] mean 18.60, last half 18.86 | end 19.10 | acts moved [0.02 0.03 0.03 0.05]
+  held rate by 1000 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07
+small states of last 50000, rate 3e-07, luck 0 | start 18.45 | life, by 1000 [17.67 18.28 18.7  18.06 18.4  18.34 18.86 18.66 18.24 18.72] mean 18.39, last half 18.62 | end 18.29 | acts moved [0.01 0.03 0.04 0.05]
+  held rate by 1000 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07 3.0e-07
+price states of last 50000, rate 3e-03, luck 0 | start 18.38 | life, by 1000 [ 2.81 -0.58 -0.59 -0.58 -0.58 -0.53 -0.57 -0.6  -0.6  -0.6 ] mean -0.24, last half -0.59 | end 1.66 | acts moved [0.38 0.5  0.55 0.55]
+  held rate by 1000 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03
+small states of last 50000, rate 3e-03, luck 0 | start 18.45 | life, by 1000 [ 0.88 -0.54 -0.55 -0.59 -0.57 -0.59 -0.61 -0.61 -0.61 -0.62] mean -0.44, last half -0.61 | end 1.56 | acts moved [0.39 0.43 0.43 0.52]
+  held rate by 1000 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03
