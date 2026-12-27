@@ -3,19 +3,19 @@ import BamdpDrawn
 /-!
 # Whatever the acts of use are, a departure shows
 
-An act is `a = m + w`: `m` is use, by any rule of what was seen, and `w` a departure of covariance `U`, that has mean nought whatever came before. Both go through the same joints. Can use spoil what the departures show?
+An act is `a = m + w`: `m` is use, by any rule of what was seen, and `w` a departure of covariance `U`, that has mean nought whatever came before. Both go through the same joints. How far can use spoil what the departures show?
 
 The agent knows its own draws. A reader may weigh what it saw at a turn by the DEPARTURE alone, `w ⬝ y`. Then what `m` puts in has mean nought, turn by turn, and drops out.
 
 * `any_use`: what is still not known after the turns in `F` is in the mean at most `1 + δ` times what `Λ + ∑ U s` would leave. `δ` is how much one WHOLE act shows beside what was known at birth: the mean of `(w ⬝ y)² (a ⬝ Λ⁻¹ a)` is at most `δ` times that of `(w ⬝ y)²`.
-* `life`: so over a life the prices of the departures and what not knowing costs are at most `1 + δ` times `BamdpShapeConvex.loss U`, the one hill of looking apart from use.
+* `life`: so over a life the prices of the departures and what not knowing costs are at most `1 + δ` times `BamdpShapeConvex.loss U`. If use isn't the best act on what is known, it also pays for leaning off, and that isn't counted here.
 
-**Reading.** For an upper side one may think of looking as if it were apart from use, at the factor `1 + δ`, and nothing has to be asked of use: it needn't be held still, small or even. That does without the two-sided plan of `BamdpSameActs`.
-With `BamdpSharedHill.at_least` below, the true loss with shared joints lies between two hills. These differ by what use shows by the way, so it isn't shown that it is near EITHER.
+**Reading.** For an upper side one may think of looking as if it were apart from use, at the factor `1 + δ`. Use may go by any rule, but its SIZE is in `δ`, and small looks don't make that small. So use can spoil a look: with `w = ±1`, `m = 1`, `Λ = .01` the mean doubt is `50.1`, and `.99` apart from use. Where `δ` is small this does without the two-sided plan of `BamdpSameActs`; that plan has no `δ`.
+For use `G θ̂` the true loss lies between `BamdpSharedHill.life` and this. The two differ by what use shows by the way and by `1 + δ`. The upper side is one hill only among shapes that share one `δ`, for `δ` hangs on the shape. `loss U` without the factor is no upper bound.
 
 ## Limits
 
-* `δ` isn't small if a whole act shows much beside what was known, as with little noise and large acts. Then the factor is large, and the bound poor.
+* `δ` grows like 1 over the variance of the noise. In a small simulated case (2 directions, 10 turns) the bound is 2.8 times the true loss at noise 1 and some 180 times at noise .01.
 * `mean` and `cross` are how the draws have to go. That they hold for draws that have mean nought and covariance `U` given all before, use being fixed by what was before, is by hand. `U` is the same whatever was seen.
 * The best reader is as good as the one used here or better: nothing says that an agent should read so.
 * Doubt as for normal noise and prior; finitely many outcomes; linear, near the old way, noise 1.

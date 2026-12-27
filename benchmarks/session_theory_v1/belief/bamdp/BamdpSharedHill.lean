@@ -12,10 +12,12 @@ A body acts by `G t θ̂ + w`: what it holds best by what it knows, `θ̂` the m
 * `one_hill`: and `life` at a mean of shapes is at most the mean of the lives: it is convex in the shapes of all turns at once.
 * `no_false_top`: if no small step from `U` towards `U'` helps, `U'` is no better.
 
-**Reading.** That use shows things by the way does not spoil the hill. News from use saves departures, and it is all in the one return: nothing tells the agent apart into looking and using.
+**Reading.** That use shows things by the way does not spoil the hill. In the bound news from use saves departures, and looking and using aren't told apart.
 
 ## Limits
 
+* **The top of this hill is a poor guide to how far to look.** `S` credits use with news in ALL directions, `G (M - S⁻¹) Gᵀ`; a real life sees only along its own `G θ̂`. In a small simulated case (2 directions, looks falling off like `1 / √t`) the least of `life` went from 10 to 14 between 100 and 1000 turns, and the least true loss from 22 to 59. The shape best by `life` lost 101 there.
+* Finitely many outcomes in Lean.
 * As in `BamdpShapeConvex`, `life` is a BOUND for an agent that draws one act a turn, and not its return, which can have false tops. How near the two are is shown for looks apart (`BamdpDrawn`) and not here. Here the acts of use aren't small, so I don't know that they are near.
 * `G` is given and use is `G θ̂`: the best act for now under a quadratic pay, by hand. An agent whose use leans off that to look is taken in by `U` only if it leans by chance.
 * That `R` gains so (`gains`) is by hand: from `R (t + 1) = R t + act actᵀ` for normal noise and prior, `E θ̂ θ̂ᵀ = M - E R⁻¹`, and a departure that has mean nought whatever was seen.
