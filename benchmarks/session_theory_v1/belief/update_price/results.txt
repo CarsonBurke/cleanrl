@@ -2934,3 +2934,26 @@ rule e=c/x | worth of a unit of x on its own path, weighed / unweighed | one imp
    keep x=y sqrt t, y 1.000: loss/sqrt N in the limit 3.000 (floor for unknown length 2.828)
    keep x=y sqrt t, y 1.414: loss/sqrt N in the limit 2.828 (floor for unknown length 2.828)
    keep x=y sqrt t, y 2.000: loss/sqrt N in the limit 3.000 (floor for unknown length 2.828)
+== ages_two.py
+step 0.100 | Astra's rule 2.1412 | best 2.1042 after 6 improvements
+   precision/sqrt k 0.8: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 4.00 2.38 1.75 1.93 2.28 2.65
+   precision/sqrt k 1.2: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 1.60 0.58 1.10 1.55 2.00 2.43
+   precision/sqrt k 1.6: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.27 0.42 0.80 1.35 1.85 2.30
+   precision/sqrt k 2.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.15 0.33 0.67 1.23 1.75 2.23
+   precision/sqrt k 3.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.07 0.25 0.58 1.12 1.62 2.12
+step 0.050 | Astra's rule 2.1836 | best 2.1530 after 6 improvements
+   precision/sqrt k 0.8: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 4.00 2.15 1.75 1.95 2.30 2.65
+   precision/sqrt k 1.2: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 1.82 0.88 1.08 1.55 2.00 2.43
+   precision/sqrt k 1.6: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.20 0.45 0.78 1.35 1.85 2.30
+   precision/sqrt k 2.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.10 0.35 0.67 1.23 1.75 2.23
+   precision/sqrt k 3.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.05 0.30 0.58 1.12 1.62 2.12
+step 0.025 | Astra's rule 2.2059 | best 2.1777 after 5 improvements
+   precision/sqrt k 0.8: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 4.00 2.15 1.73 1.95 2.30 2.65
+   precision/sqrt k 1.2: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 2.22 0.73 1.05 1.55 2.00 2.43
+   precision/sqrt k 1.6: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.12 0.45 0.78 1.35 1.85 2.33
+   precision/sqrt k 2.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.05 0.35 0.67 1.25 1.75 2.23
+   precision/sqrt k 3.0: act distance from mean past act at guess distance 0,.25,.5,1,1.5,2: 0.02 0.28 0.58 1.12 1.62 2.12
+   lived N   1000: loss/sqrt N 2.141 +- 0.005
+   lived N  10000: loss/sqrt N 2.200 +- 0.004
+   lived N  30000: loss/sqrt N 2.197 +- 0.004
+   lived N 100000: loss/sqrt N 2.200 +- 0.004
