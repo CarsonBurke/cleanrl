@@ -10,12 +10,12 @@ The body is any: next state `f x a z`, noise `z` with weights `q`, return `r x a
 * `by_gaps`: what a life gets less than `V` is EXACTLY the sum of the gaps of its own acts, at the states it comes to itself (well known).
 * `price`: let `gap` bend by at most `b` in the act: `gap (m + w) ≤ gap m + slope ⬝ w + (b / 2) |w|²`. Then a departure of mean nought adds at most `(b / 2) E|w|²` to the gap of use at its own turn, and nothing more: the life loses at most the gaps of its use and `b / 2` times all its departures squared.
 
-**Reading.** Later states are in `V`, so a departure is paid for once. `b` is how sharply what is still to come bends in the act, which may be larger than the bend of the return of one turn, but doesn't grow by there being more departures. With `P = (b / 2) E|w|²` this is the price a turn that `BamdpPaidByDoubt` asks for. An agent needn't be told `b`: it is the bend of its own value of acts.
+**Reading.** Later states are in `V`, so a departure is paid for once. `b` is how sharply what is still to come bends in the act, which may be larger than the bend of the return of one turn, but doesn't grow by there being more departures. Measure by the best way to live: by the worth of a poor one `b` can be huge (2e8 after 50 turns, by numbers, for no use at all where the body runs away). With `P = (b / 2) E|w|²` this is the price a turn that `BamdpPaidByDoubt` asks for. An agent needn't be told `b`: it is the bend of its own value of acts.
 
 ## Limits
 
-* The gaps of use are at the states the life comes to, moved there by its departures. They are small only if use is near its best at those too.
-* That `b` stays within bounds over the turns to go is asked for. In a body linear with a square return it is the bend of `r` and of the value to go, by the acts (by hand); where contact makes `V` break it may not be there at all.
+* The gaps of use are at the states the life comes to, moved there by its departures, and departures can make them larger: beside the same use without departures these cost more than the bill where use is off its best (7 times, by numbers, for a chain of 4 with acts 30 % too strong).
+* That `b` stays within bounds over the turns to go is asked for. In a body linear with a square return it is the bend of `r` and of the value to go, by the acts (by hand); where `V` has a cusp pointing up at the best state there is none, and the cost goes like the size of a departure and not its square. A break away from the best state, or one that comes of choosing the better of ways, does no such harm (by numbers).
 * Weights and draws finite.
 -/
 

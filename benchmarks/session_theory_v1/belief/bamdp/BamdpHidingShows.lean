@@ -14,7 +14,7 @@ import BamdpReached
 
 ## Limits
 
-* One way at a time. `block` asks for one `e` for all ways, and `|h|²` can be small for ways near ones where the last act drops out. That a floor for all ways can be had without `m` is not shown here (it was seen by numbers and by hand in chains of up to 4).
+* One way at a time. `block` asks for one `e` for all ways, and `|h|²` is as small as one likes for ways near those where the last act drops out. With ONE act a floor for all ways can be had by hand, in which the spread `m` of use comes in only as `(u / m)` to the power `k / N`, `k` the size of the state, `N` the turns: a factor `e` once `N ≥ k log (m / u)`. With SEVERAL acts there is none free of `m`: in `s' = .9 s + a₁` use `a₁ = - .9 s`, `a₂ = - s / ε` keeps the way `s + ε a₂` at about `ε² u` for ever. `BamdpReached` holds there, with `m` in it.
 * `fresh` is asked for: whatever sum of earlier acts stands beside it, the act at `L` has mean square at least `u |y|²` along `y`. It holds for a departure drawn apart from all before it (by hand).
 * The next state linear in state and act, `φ` at most 1 long, normal noise 1, no word on what departures cost.
 -/
