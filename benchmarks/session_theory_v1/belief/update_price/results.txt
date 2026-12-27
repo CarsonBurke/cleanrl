@@ -3200,3 +3200,133 @@ means spread 1.00 | mean loss at 1,024 / 8,192 / 65,536 turns | long-life best f
    mean+count, softmax      17.6 26.8 37.2 +- 0.4 | median 18.4 | share of the loss in the worst 1% of lives 0.11
    mean+count, largest      11.9 19.2 28.5 +- 0.3 | median 16.8 | share of the loss in the worst 1% of lives 0.12
    means, no doubt term     24.4 163.0 1265.8 +- 51.2 | median 2.6 | share of the loss in the worst 1% of lives 0.48
+== one_hill.py
+act noise .06, pay noise .1
+   exact baseline     eta h 0.003 | |m|^2 settled: mean 0.0259 (foretold 0.026) median 0.023 | lives flown off 0.000
+   exact baseline     eta h 0.01 | |m|^2 settled: mean 0.0889 (foretold 0.0891) median 0.0789 | lives flown off 0.000
+   exact baseline     eta h 0.03 | |m|^2 settled: mean 0.291 (foretold 0.291) median 0.258 | lives flown off 0.000
+   exact baseline     eta h 0.06 | |m|^2 settled: mean 0.672 (foretold 0.675) median 0.598 | lives flown off 0.000
+   exact baseline     eta h 0.10 | |m|^2 settled: mean 1.43 (foretold 1.42) median 1.24 | lives flown off 0.000
+   exact baseline     eta h 0.20 | |m|^2 settled: mean 8.51 (foretold 8.55) median 5.71 | lives flown off 0.000
+   exact baseline     eta h 0.24 | |m|^2 settled: mean 53.3 (foretold 51.3) median 13.7 | lives flown off 0.001
+   exact baseline     eta h 0.30 | |m|^2 settled: mean 2.8e+07 (foretold inf) median 1.13e+03 | lives flown off 0.992
+   baseline rate 0.01 eta h 0.003 | |m|^2 settled: mean 0.0253 (foretold -) median 0.0224 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.01 | |m|^2 settled: mean 0.0931 (foretold -) median 0.0812 | lives flown off 0.005
+   baseline rate 0.01 eta h 0.03 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .06, pay noise .1
+   baseline rate 0.03 eta h 0.003 | |m|^2 settled: mean 0.0258 (foretold -) median 0.0231 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.01 | |m|^2 settled: mean 0.0914 (foretold -) median 0.0804 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.03 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.003 | |m|^2 settled: mean 0.0266 (foretold -) median 0.0235 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.01 | |m|^2 settled: mean 0.0937 (foretold -) median 0.0832 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.03 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .06, pay noise .1
+   baseline rate 0.30 eta h 0.003 | |m|^2 settled: mean 0.0301 (foretold -) median 0.0268 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.01 | |m|^2 settled: mean 0.104 (foretold -) median 0.0926 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.03 | |m|^2 settled: mean 0.424 (foretold -) median 0.35 | lives flown off 0.641
+   baseline rate 0.30 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .1, pay noise .1
+   exact baseline     eta h 0.003 | |m|^2 settled: mean 0.0108 (foretold 0.0109) median 0.00967 | lives flown off 0.000
+   exact baseline     eta h 0.01 | |m|^2 settled: mean 0.0376 (foretold 0.0375) median 0.0333 | lives flown off 0.000
+   exact baseline     eta h 0.03 | |m|^2 settled: mean 0.123 (foretold 0.123) median 0.109 | lives flown off 0.000
+   exact baseline     eta h 0.06 | |m|^2 settled: mean 0.283 (foretold 0.284) median 0.251 | lives flown off 0.000
+   exact baseline     eta h 0.10 | |m|^2 settled: mean 0.602 (foretold 0.6) median 0.518 | lives flown off 0.000
+   exact baseline     eta h 0.20 | |m|^2 settled: mean 3.59 (foretold 3.6) median 2.32 | lives flown off 0.000
+   exact baseline     eta h 0.24 | |m|^2 settled: mean 22.5 (foretold 21.6) median 5.6 | lives flown off 0.000
+   exact baseline     eta h 0.30 | |m|^2 settled: mean 4.75e+06 (foretold inf) median 630 | lives flown off 0.987
+   baseline rate 0.01 eta h 0.003 | |m|^2 settled: mean 0.00949 (foretold -) median 0.00839 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.01 | |m|^2 settled: mean 0.0333 (foretold -) median 0.0296 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.03 | |m|^2 settled: mean 0.12 (foretold -) median 0.1 | lives flown off 0.391
+   baseline rate 0.01 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .1, pay noise .1
+   baseline rate 0.03 eta h 0.003 | |m|^2 settled: mean 0.00966 (foretold -) median 0.00863 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.01 | |m|^2 settled: mean 0.0334 (foretold -) median 0.0296 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.03 | |m|^2 settled: mean 0.118 (foretold -) median 0.101 | lives flown off 0.103
+   baseline rate 0.03 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.003 | |m|^2 settled: mean 0.00996 (foretold -) median 0.00878 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.01 | |m|^2 settled: mean 0.0348 (foretold -) median 0.031 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.03 | |m|^2 settled: mean 0.118 (foretold -) median 0.104 | lives flown off 0.001
+   baseline rate 0.10 eta h 0.06 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .1, pay noise .1
+   baseline rate 0.30 eta h 0.003 | |m|^2 settled: mean 0.0112 (foretold -) median 0.01 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.01 | |m|^2 settled: mean 0.0388 (foretold -) median 0.0345 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.03 | |m|^2 settled: mean 0.131 (foretold -) median 0.115 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.06 | |m|^2 settled: mean 0.384 (foretold -) median 0.307 | lives flown off 0.973
+   baseline rate 0.30 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .3, pay noise .1
+   exact baseline     eta h 0.003 | |m|^2 settled: mean 0.0172 (foretold 0.0174) median 0.0156 | lives flown off 0.000
+   exact baseline     eta h 0.01 | |m|^2 settled: mean 0.0599 (foretold 0.0597) median 0.0538 | lives flown off 0.000
+   exact baseline     eta h 0.03 | |m|^2 settled: mean 0.195 (foretold 0.195) median 0.177 | lives flown off 0.000
+   exact baseline     eta h 0.06 | |m|^2 settled: mean 0.454 (foretold 0.453) median 0.404 | lives flown off 0.000
+   exact baseline     eta h 0.10 | |m|^2 settled: mean 0.956 (foretold 0.956) median 0.791 | lives flown off 0.000
+   exact baseline     eta h 0.20 | |m|^2 settled: mean 5.78 (foretold 5.73) median 3.15 | lives flown off 0.000
+   exact baseline     eta h 0.24 | |m|^2 settled: mean 29.7 (foretold 34.4) median 7.48 | lives flown off 0.002
+   exact baseline     eta h 0.30 | |m|^2 settled: mean 2.37e+06 (foretold inf) median 1.22e+03 | lives flown off 0.988
+   baseline rate 0.01 eta h 0.003 | |m|^2 settled: mean 0.00514 (foretold -) median 0.0045 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.01 | |m|^2 settled: mean 0.0175 (foretold -) median 0.0152 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.03 | |m|^2 settled: mean 0.0578 (foretold -) median 0.0471 | lives flown off 0.000
+   baseline rate 0.01 eta h 0.06 | |m|^2 settled: mean 0.145 (foretold -) median 0.101 | lives flown off 0.332
+   baseline rate 0.01 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.01 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .3, pay noise .1
+   baseline rate 0.03 eta h 0.003 | |m|^2 settled: mean 0.00511 (foretold -) median 0.00455 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.01 | |m|^2 settled: mean 0.0177 (foretold -) median 0.0154 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.03 | |m|^2 settled: mean 0.0581 (foretold -) median 0.0482 | lives flown off 0.000
+   baseline rate 0.03 eta h 0.06 | |m|^2 settled: mean 0.402 (foretold -) median 0.104 | lives flown off 0.123
+   baseline rate 0.03 eta h 0.10 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.03 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.003 | |m|^2 settled: mean 0.0053 (foretold -) median 0.00465 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.01 | |m|^2 settled: mean 0.0181 (foretold -) median 0.0158 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.03 | |m|^2 settled: mean 0.0595 (foretold -) median 0.0497 | lives flown off 0.000
+   baseline rate 0.10 eta h 0.06 | |m|^2 settled: mean 0.145 (foretold -) median 0.109 | lives flown off 0.013
+   baseline rate 0.10 eta h 0.10 | |m|^2 settled: mean 0.29 (foretold -) median 0.212 | lives flown off 0.998
+   baseline rate 0.10 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.10 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+act noise .3, pay noise .1
+   baseline rate 0.30 eta h 0.003 | |m|^2 settled: mean 0.00569 (foretold -) median 0.00505 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.01 | |m|^2 settled: mean 0.0197 (foretold -) median 0.0172 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.03 | |m|^2 settled: mean 0.0651 (foretold -) median 0.0554 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.06 | |m|^2 settled: mean 0.155 (foretold -) median 0.123 | lives flown off 0.000
+   baseline rate 0.30 eta h 0.10 | |m|^2 settled: mean 0.389 (foretold -) median 0.246 | lives flown off 0.656
+   baseline rate 0.30 eta h 0.20 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.24 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
+   baseline rate 0.30 eta h 0.30 | |m|^2 settled: mean nan (foretold -) median nan | lives flown off 1.000
