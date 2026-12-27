@@ -652,3 +652,107 @@ held at 900k, pay a turn 18.28
        ridge 1e-06 unexplained 0.6515 [ 0.11  0.17  0.19 -0.31 -0.07 -0.12 -0.32 -0.08 -0.07 -0.09 -0.22] corr 0.39 err 0.515
        ridge 1e-04 unexplained 0.6286 [ 0.11  0.17  0.19 -0.3  -0.08 -0.12 -0.31 -0.07 -0.07 -0.08 -0.23] corr 0.38 err 0.516
        ridge 1e-02 unexplained 0.7618 [ 0.11  0.17  0.2  -0.31 -0.07 -0.11 -0.33 -0.07 -0.07 -0.07 -0.23] corr 0.37 err 0.516
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.04 -0.05 -0.21 -0.17 -0.12 -0.38 -0.08 -0.02 -0.1  -0.21] right sign 9/11 corr 0.53 err 0.412 
+  from nothing ridge 1e-06
+    order 1                          [ 0.15  0.29  0.47 -0.16  0.09  0.17 -0.22 -0.08  0.02  0.08 -0.12] right sign 8/11 corr 0.50 err 0.402 | without the two drops err 0.175
+    order 2                          [ 0.16  0.35  0.63 -0.14  0.1   0.19 -0.19 -0.07  0.02  0.07 -0.12] right sign 8/11 corr 0.53 err 0.390 | without the two drops err 0.159
+    order 3                          [ 0.16  0.36  0.68 -0.14  0.1   0.2  -0.2  -0.07  0.02  0.07 -0.12] right sign 8/11 corr 0.53 err 0.393 | without the two drops err 0.163
+    order 5                          [ 0.16  0.36  0.71 -0.14  0.1   0.2  -0.19 -0.07  0.02  0.07 -0.12] right sign 8/11 corr 0.53 err 0.395 | without the two drops err 0.166
+    whole, centred at new law        [ 0.11  0.06 -0.08 -0.45 -0.18 -0.17 -0.48 -0.14 -0.05 -0.04 -0.36] right sign 9/11 corr 0.32 err 0.419 | held law forecast 17.99, without the two drops err 0.240
+  from nothing ridge 1e-04
+    order 1                          [ 0.16  0.32  0.52 -0.18  0.11  0.2  -0.24 -0.07  0.01  0.11 -0.16] right sign 8/11 corr 0.46 err 0.396 | without the two drops err 0.162
+    order 2                          [ 0.17  0.38  0.68 -0.15  0.12  0.23 -0.21 -0.06  0.02  0.11 -0.16] right sign 8/11 corr 0.49 err 0.393 | without the two drops err 0.156
+    order 3                          [ 0.17  0.39  0.74 -0.15  0.13  0.24 -0.22 -0.06  0.02  0.11 -0.16] right sign 8/11 corr 0.50 err 0.397 | without the two drops err 0.161
+    order 5                          [ 0.18  0.39  0.78 -0.15  0.13  0.24 -0.21 -0.06  0.02  0.11 -0.16] right sign 8/11 corr 0.50 err 0.401 | without the two drops err 0.165
+    whole, centred at new law        [ 0.12  0.05 -0.12 -0.51 -0.2  -0.17 -0.51 -0.14 -0.07 -0.03 -0.4 ] right sign 9/11 corr 0.28 err 0.432 | held law forecast 17.85, without the two drops err 0.256
+  from nothing ridge 1e-03
+    order 1                          [ 0.2   0.39  0.64 -0.14  0.09  0.23 -0.27 -0.11  0.04  0.16 -0.19] right sign 8/11 corr 0.47 err 0.386 | without the two drops err 0.146
+    order 2                          [ 0.21  0.47  0.86 -0.12  0.11  0.27 -0.22 -0.09  0.05  0.17 -0.19] right sign 8/11 corr 0.49 err 0.423 | without the two drops err 0.189
+    order 3                          [ 0.22  0.49  0.94 -0.12  0.11  0.28 -0.23 -0.09  0.05  0.17 -0.19] right sign 8/11 corr 0.50 err 0.432 | without the two drops err 0.199
+    order 5                          [ 0.22  0.49  1.   -0.12  0.11  0.28 -0.23 -0.09  0.05  0.17 -0.19] right sign 8/11 corr 0.50 err 0.438 | without the two drops err 0.206
+    whole, centred at new law        [ 0.14  0.05 -0.18 -0.59 -0.26 -0.21 -0.56 -0.18 -0.06 -0.02 -0.45] right sign 9/11 corr 0.25 err 0.445 | held law forecast 17.57, without the two drops err 0.277
+  from nothing ridge 1e-02
+    order 1                          [ 0.25  0.5   0.83 -0.12  0.06  0.26 -0.29 -0.12  0.06  0.23 -0.26] right sign 8/11 corr 0.46 err 0.412 | without the two drops err 0.173
+    order 2                          [ 0.27  0.6   1.09 -0.09  0.09  0.31 -0.25 -0.11  0.07  0.24 -0.26] right sign 8/11 corr 0.49 err 0.457 | without the two drops err 0.224
+    order 3                          [ 0.27  0.62  1.2  -0.09  0.09  0.32 -0.26 -0.11  0.07  0.25 -0.26] right sign 8/11 corr 0.49 err 0.469 | without the two drops err 0.239
+    order 5                          [ 0.27  0.63  1.27 -0.09  0.09  0.32 -0.26 -0.11  0.07  0.25 -0.26] right sign 8/11 corr 0.49 err 0.477 | without the two drops err 0.248
+    whole, centred at new law        [ 0.18  0.07 -0.21 -0.67 -0.32 -0.28 -0.59 -0.2  -0.05  0.01 -0.44] right sign 8/11 corr 0.22 err 0.448 | held law forecast 17.07, without the two drops err 0.284
+  on top of critic ridge 1e-06
+    order 1                          [ 0.14  0.24  0.27 -0.28 -0.14  0.06 -0.58 -0.12 -0.01 -0.   -0.32] right sign 11/11 corr 0.53 err 0.332 | without the two drops err 0.124
+    order 2                          [ 0.15  0.28  0.36 -0.21 -0.07  0.13 -0.45 -0.12 -0.01 -0.   -0.24] right sign 11/11 corr 0.58 err 0.354 | without the two drops err 0.143
+    order 3                          [ 0.16  0.29  0.4  -0.21 -0.07  0.14 -0.47 -0.12 -0.01 -0.   -0.25] right sign 11/11 corr 0.58 err 0.348 | without the two drops err 0.135
+    order 5                          [ 0.16  0.3   0.42 -0.21 -0.07  0.14 -0.46 -0.12 -0.01 -0.   -0.25] right sign 11/11 corr 0.58 err 0.346 | without the two drops err 0.133
+    whole, centred at new law        [ 0.13  0.12  0.03 -0.41 -0.21 -0.13 -0.55 -0.15 -0.06 -0.13 -0.37] right sign 10/11 corr 0.53 err 0.380 | held law forecast 18.36, without the two drops err 0.205
+  on top of critic ridge 1e-04
+    order 1                          [ 0.15  0.24  0.28 -0.27 -0.14  0.06 -0.58 -0.12 -0.01  0.01 -0.33] right sign 10/11 corr 0.52 err 0.332 | without the two drops err 0.123
+    order 2                          [ 0.16  0.28  0.36 -0.21 -0.08  0.13 -0.45 -0.11 -0.01  0.01 -0.26] right sign 10/11 corr 0.56 err 0.353 | without the two drops err 0.141
+    order 3                          [ 0.16  0.29  0.4  -0.21 -0.07  0.14 -0.47 -0.11 -0.01  0.01 -0.27] right sign 10/11 corr 0.56 err 0.347 | without the two drops err 0.134
+    order 5                          [ 0.16  0.3   0.42 -0.21 -0.07  0.14 -0.46 -0.11 -0.01  0.01 -0.27] right sign 10/11 corr 0.57 err 0.345 | without the two drops err 0.131
+    whole, centred at new law        [ 0.13  0.12  0.02 -0.43 -0.21 -0.13 -0.56 -0.15 -0.07 -0.12 -0.39] right sign 10/11 corr 0.50 err 0.387 | held law forecast 18.32, without the two drops err 0.212
+  on top of critic ridge 1e-03
+    order 1                          [ 0.15  0.25  0.3  -0.27 -0.15  0.05 -0.57 -0.13  0.    0.01 -0.33] right sign 9/11 corr 0.53 err 0.331 | without the two drops err 0.122
+    order 2                          [ 0.16  0.29  0.38 -0.21 -0.08  0.11 -0.45 -0.12  0.01  0.01 -0.26] right sign 9/11 corr 0.57 err 0.350 | without the two drops err 0.138
+    order 3                          [ 0.16  0.3   0.41 -0.21 -0.08  0.12 -0.46 -0.12  0.01  0.01 -0.27] right sign 9/11 corr 0.57 err 0.344 | without the two drops err 0.131
+    order 5                          [ 0.16  0.31  0.44 -0.21 -0.08  0.13 -0.46 -0.12  0.01  0.01 -0.27] right sign 9/11 corr 0.57 err 0.342 | without the two drops err 0.128
+    whole, centred at new law        [ 0.13  0.12 -0.01 -0.45 -0.22 -0.15 -0.56 -0.17 -0.06 -0.13 -0.4 ] right sign 9/11 corr 0.49 err 0.394 | held law forecast 18.24, without the two drops err 0.222
+  on top of critic ridge 1e-02
+    order 1                          [ 0.15  0.26  0.31 -0.26 -0.15  0.03 -0.54 -0.13  0.01  0.   -0.33] right sign 9/11 corr 0.54 err 0.330 | without the two drops err 0.121
+    order 2                          [ 0.16  0.29  0.38 -0.22 -0.1   0.08 -0.44 -0.13  0.02  0.   -0.28] right sign 9/11 corr 0.57 err 0.343 | without the two drops err 0.131
+    order 3                          [ 0.16  0.31  0.42 -0.22 -0.1   0.08 -0.46 -0.13  0.02  0.01 -0.28] right sign 9/11 corr 0.57 err 0.337 | without the two drops err 0.124
+    order 5                          [ 0.16  0.31  0.44 -0.22 -0.09  0.09 -0.46 -0.13  0.02  0.01 -0.28] right sign 9/11 corr 0.57 err 0.335 | without the two drops err 0.121
+    whole, centred at new law        [ 0.14  0.11 -0.02 -0.45 -0.22 -0.18 -0.52 -0.18 -0.05 -0.13 -0.37] right sign 9/11 corr 0.49 err 0.397 | held law forecast 18.11, without the two drops err 0.227
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.09  0.13  0.11 -0.24 -0.13 -0.18 -0.25 -0.07 -0.07 -0.13 -0.17] right sign 10/11 corr 0.54 err 0.506 
+  from nothing ridge 1e-06
+    order 1                          [ 0.06  0.11  0.16 -0.16  0.11  0.12 -0.15 -0.02 -0.01  0.08 -0.11] right sign 7/11 corr -0.07 err 0.600 | without the two drops err 0.312
+    order 2                          [ 0.06  0.11  0.15 -0.15  0.12  0.11 -0.16 -0.02 -0.01  0.08 -0.11] right sign 7/11 corr -0.07 err 0.601 | without the two drops err 0.312
+    order 3                          [ 0.06  0.11  0.15 -0.15  0.12  0.11 -0.16 -0.02 -0.01  0.08 -0.11] right sign 7/11 corr -0.06 err 0.600 | without the two drops err 0.311
+    order 5                          [ 0.06  0.11  0.15 -0.15  0.12  0.11 -0.17 -0.02 -0.01  0.08 -0.11] right sign 7/11 corr -0.06 err 0.600 | without the two drops err 0.311
+    whole, centred at new law        [ 0.05  0.   -0.13 -0.48 -0.1  -0.22 -0.45 -0.13 -0.1  -0.06 -0.31] right sign 9/11 corr -0.01 err 0.549 | held law forecast 17.93, without the two drops err 0.288
+  from nothing ridge 1e-04
+    order 1                          [ 0.06  0.11  0.16 -0.15  0.11  0.14 -0.16 -0.01 -0.02  0.12 -0.14] right sign 7/11 corr -0.14 err 0.603 | without the two drops err 0.311
+    order 2                          [ 0.06  0.11  0.15 -0.14  0.12  0.14 -0.17 -0.   -0.02  0.12 -0.14] right sign 7/11 corr -0.15 err 0.605 | without the two drops err 0.312
+    order 3                          [ 0.06  0.11  0.15 -0.14  0.12  0.14 -0.17 -0.   -0.02  0.12 -0.14] right sign 7/11 corr -0.15 err 0.605 | without the two drops err 0.312
+    order 5                          [ 0.06  0.11  0.15 -0.14  0.12  0.14 -0.17 -0.   -0.02  0.12 -0.14] right sign 7/11 corr -0.15 err 0.605 | without the two drops err 0.312
+    whole, centred at new law        [ 0.04 -0.02 -0.18 -0.53 -0.11 -0.24 -0.46 -0.14 -0.11 -0.05 -0.32] right sign 8/11 corr -0.07 err 0.556 | held law forecast 17.79, without the two drops err 0.297
+  from nothing ridge 1e-03
+    order 1                          [ 0.06  0.12  0.18 -0.13  0.09  0.14 -0.16 -0.01 -0.02  0.14 -0.15] right sign 7/11 corr -0.10 err 0.601 | without the two drops err 0.308
+    order 2                          [ 0.06  0.12  0.2  -0.12  0.1   0.14 -0.16  0.   -0.01  0.14 -0.14] right sign 6/11 corr -0.09 err 0.604 | without the two drops err 0.310
+    order 3                          [ 0.06  0.13  0.2  -0.12  0.1   0.14 -0.17  0.   -0.01  0.14 -0.14] right sign 6/11 corr -0.09 err 0.603 | without the two drops err 0.309
+    order 5                          [ 0.06  0.13  0.2  -0.12  0.1   0.14 -0.17  0.   -0.01  0.14 -0.14] right sign 6/11 corr -0.09 err 0.603 | without the two drops err 0.309
+    whole, centred at new law        [ 0.04 -0.05 -0.25 -0.62 -0.16 -0.31 -0.48 -0.17 -0.11 -0.06 -0.3 ] right sign 8/11 corr -0.07 err 0.553 | held law forecast 17.48, without the two drops err 0.300
+  from nothing ridge 1e-02
+    order 1                          [ 0.06  0.12  0.2  -0.15  0.1   0.17 -0.19  0.01 -0.04  0.17 -0.18] right sign 6/11 corr -0.15 err 0.603 | without the two drops err 0.305
+    order 2                          [ 0.07  0.14  0.23 -0.13  0.12  0.18 -0.19  0.03 -0.03  0.18 -0.18] right sign 6/11 corr -0.12 err 0.606 | without the two drops err 0.305
+    order 3                          [ 0.07  0.14  0.24 -0.13  0.13  0.18 -0.2   0.03 -0.03  0.18 -0.18] right sign 6/11 corr -0.11 err 0.605 | without the two drops err 0.304
+    order 5                          [ 0.07  0.15  0.25 -0.13  0.13  0.18 -0.2   0.03 -0.03  0.18 -0.18] right sign 6/11 corr -0.11 err 0.604 | without the two drops err 0.303
+    whole, centred at new law        [ 0.05 -0.05 -0.26 -0.69 -0.18 -0.38 -0.5  -0.2  -0.07 -0.01 -0.19] right sign 8/11 corr -0.07 err 0.549 | held law forecast 16.96, without the two drops err 0.290
+  on top of critic ridge 1e-06
+    order 1                          [ 0.09  0.14  0.13 -0.27 -0.12 -0.11 -0.33 -0.06 -0.09 -0.06 -0.25] right sign 10/11 corr 0.36 err 0.517 | without the two drops err 0.252
+    order 2                          [ 0.09  0.14  0.11 -0.22 -0.08 -0.07 -0.28 -0.04 -0.07 -0.06 -0.21] right sign 10/11 corr 0.36 err 0.532 | without the two drops err 0.264
+    order 3                          [ 0.09  0.13  0.09 -0.22 -0.08 -0.07 -0.29 -0.04 -0.07 -0.06 -0.22] right sign 10/11 corr 0.34 err 0.534 | without the two drops err 0.267
+    order 5                          [ 0.09  0.13  0.08 -0.22 -0.08 -0.07 -0.29 -0.04 -0.07 -0.06 -0.22] right sign 10/11 corr 0.33 err 0.535 | without the two drops err 0.269
+    whole, centred at new law        [ 0.08  0.09  0.03 -0.36 -0.17 -0.26 -0.39 -0.13 -0.11 -0.13 -0.27] right sign 10/11 corr 0.37 err 0.503 | held law forecast 18.33, without the two drops err 0.247
+  on top of critic ridge 1e-04
+    order 1                          [ 0.09  0.14  0.14 -0.27 -0.13 -0.11 -0.33 -0.06 -0.1  -0.05 -0.26] right sign 10/11 corr 0.35 err 0.518 | without the two drops err 0.252
+    order 2                          [ 0.09  0.14  0.11 -0.21 -0.08 -0.07 -0.28 -0.04 -0.08 -0.05 -0.22] right sign 10/11 corr 0.35 err 0.534 | without the two drops err 0.267
+    order 3                          [ 0.09  0.13  0.09 -0.22 -0.08 -0.07 -0.29 -0.04 -0.08 -0.05 -0.23] right sign 10/11 corr 0.33 err 0.536 | without the two drops err 0.270
+    order 5                          [ 0.09  0.13  0.07 -0.22 -0.08 -0.07 -0.29 -0.04 -0.08 -0.06 -0.23] right sign 10/11 corr 0.32 err 0.538 | without the two drops err 0.271
+    whole, centred at new law        [ 0.08  0.09  0.02 -0.36 -0.18 -0.28 -0.38 -0.13 -0.11 -0.13 -0.28] right sign 10/11 corr 0.37 err 0.503 | held law forecast 18.29, without the two drops err 0.248
+  on top of critic ridge 1e-03
+    order 1                          [ 0.1   0.15  0.15 -0.27 -0.13 -0.11 -0.33 -0.06 -0.09 -0.05 -0.26] right sign 10/11 corr 0.37 err 0.516 | without the two drops err 0.249
+    order 2                          [ 0.09  0.15  0.12 -0.22 -0.08 -0.07 -0.28 -0.04 -0.07 -0.06 -0.22] right sign 10/11 corr 0.36 err 0.532 | without the two drops err 0.264
+    order 3                          [ 0.09  0.14  0.1  -0.22 -0.08 -0.07 -0.29 -0.04 -0.07 -0.06 -0.23] right sign 10/11 corr 0.34 err 0.534 | without the two drops err 0.267
+    order 5                          [ 0.09  0.14  0.09 -0.22 -0.08 -0.07 -0.29 -0.04 -0.07 -0.06 -0.23] right sign 10/11 corr 0.33 err 0.535 | without the two drops err 0.269
+    whole, centred at new law        [ 0.09  0.09  0.02 -0.38 -0.19 -0.3  -0.39 -0.15 -0.11 -0.14 -0.27] right sign 10/11 corr 0.39 err 0.498 | held law forecast 18.19, without the two drops err 0.245
+  on top of critic ridge 1e-02
+    order 1                          [ 0.1   0.16  0.17 -0.29 -0.11 -0.1  -0.35 -0.07 -0.09 -0.05 -0.26] right sign 10/11 corr 0.34 err 0.519 | without the two drops err 0.250
+    order 2                          [ 0.1   0.15  0.13 -0.25 -0.06 -0.06 -0.31 -0.05 -0.07 -0.06 -0.24] right sign 10/11 corr 0.32 err 0.530 | without the two drops err 0.259
+    order 3                          [ 0.1   0.15  0.12 -0.25 -0.06 -0.06 -0.31 -0.05 -0.07 -0.06 -0.24] right sign 10/11 corr 0.31 err 0.531 | without the two drops err 0.261
+    order 5                          [ 0.1   0.15  0.11 -0.25 -0.06 -0.06 -0.31 -0.05 -0.07 -0.06 -0.24] right sign 10/11 corr 0.30 err 0.532 | without the two drops err 0.262
+    whole, centred at new law        [ 0.1   0.11  0.05 -0.4  -0.19 -0.32 -0.39 -0.17 -0.08 -0.13 -0.23] right sign 10/11 corr 0.40 err 0.493 | held law forecast 18.03, without the two drops err 0.237
