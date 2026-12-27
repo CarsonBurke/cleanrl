@@ -5361,3 +5361,54 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   life 40,000 turns on | lived 17.45 (TD7 on its own tape 17.00) | settled pay of the weights 18.62 (+-0.01), from start +0.95 | fallen 0.000 | acts moved 0.160
   life 50,000 turns on | lived 17.63 (TD7 on its own tape 16.85) | settled pay of the weights 18.63 (+-0.01), from start +0.95 | fallen 0.000 | acts moved 0.150
 mean lived over 50,000 turns 17.32 | TD7 16.89
+== onelife_long.py, start 100,000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  life 10,000 turns on | lived 10.45 (TD7 on its own tape 11.13) | settled pay of the weights 12.57 (+-0.03), from start +1.34 | fallen 0.005 | acts moved 0.282
+  life 20,000 turns on | lived 12.09 (TD7 on its own tape 11.58) | settled pay of the weights 12.65 (+-0.02), from start +1.42 | fallen 0.004 | acts moved 0.315
+  life 30,000 turns on | lived 12.20 (TD7 on its own tape 11.68) | settled pay of the weights 12.87 (+-0.03), from start +1.64 | fallen 0.004 | acts moved 0.314
+  life 40,000 turns on | lived 12.35 (TD7 on its own tape 12.16) | settled pay of the weights 13.03 (+-0.03), from start +1.80 | fallen 0.005 | acts moved 0.331
+  life 50,000 turns on | lived 12.57 (TD7 on its own tape 12.28) | settled pay of the weights 13.03 (+-0.03), from start +1.80 | fallen 0.007 | acts moved 0.336
+  life 60,000 turns on | lived 12.58 (TD7 on its own tape 12.72) | settled pay of the weights 12.96 (+-0.04), from start +1.74 | fallen 0.009 | acts moved 0.345
+  life 70,000 turns on | lived 12.59 (TD7 on its own tape 11.55) | settled pay of the weights 13.25 (+-0.03), from start +2.02 | fallen 0.004 | acts moved 0.349
+  life 80,000 turns on | lived 12.59 (TD7 on its own tape 13.19) | settled pay of the weights 13.31 (+-0.02), from start +2.08 | fallen 0.003 | acts moved 0.349
+  life 90,000 turns on | lived 12.86 (TD7 on its own tape 13.10) | settled pay of the weights 13.45 (+-0.02), from start +2.23 | fallen 0.002 | acts moved 0.352
+  life 100,000 turns on | lived 12.85 (TD7 on its own tape 13.48) | settled pay of the weights 13.58 (+-0.02), from start +2.35 | fallen 0.002 | acts moved 0.364
+  life 110,000 turns on | lived 13.02 (TD7 on its own tape 12.18) | settled pay of the weights 13.60 (+-0.03), from start +2.37 | fallen 0.003 | acts moved 0.367
+  life 120,000 turns on | lived 13.08 (TD7 on its own tape 13.87) | settled pay of the weights 13.82 (+-0.03), from start +2.59 | fallen 0.006 | acts moved 0.371
+  life 130,000 turns on | lived 13.27 (TD7 on its own tape 13.80) | settled pay of the weights 14.00 (+-0.02), from start +2.77 | fallen 0.003 | acts moved 0.374
+  life 140,000 turns on | lived 13.41 (TD7 on its own tape 14.18) | settled pay of the weights 14.17 (+-0.02), from start +2.94 | fallen 0.001 | acts moved 0.383
+  life 150,000 turns on | lived 13.52 (TD7 on its own tape 14.18) | settled pay of the weights 14.31 (+-0.03), from start +3.08 | fallen 0.005 | acts moved 0.382
+  life 160,000 turns on | lived 13.74 (TD7 on its own tape 13.30) | settled pay of the weights 14.43 (+-0.03), from start +3.20 | fallen 0.004 | acts moved 0.399
+  life 170,000 turns on | lived 13.91 (TD7 on its own tape 14.15) | settled pay of the weights 14.66 (+-0.03), from start +3.43 | fallen 0.004 | acts moved 0.401
+  life 180,000 turns on | lived 14.04 (TD7 on its own tape 14.64) | settled pay of the weights 14.60 (+-0.05), from start +3.37 | fallen 0.012 | acts moved 0.406
+  life 190,000 turns on | lived 13.89 (TD7 on its own tape 14.58) | settled pay of the weights 15.16 (+-0.03), from start +3.93 | fallen 0.002 | acts moved 0.417
+  life 200,000 turns on | lived 14.13 (TD7 on its own tape 14.73) | settled pay of the weights 15.42 (+-0.03), from start +4.19 | fallen 0.003 | acts moved 0.415
+mean lived over 200,000 turns 12.96 | TD7 13.12
+== since.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  f 0.00 acts moved 0.000 | bodies kept (not fallen) 967 | settled 11.38 | pay by window 0-3: +0.04 3-10: +0.05 10-30: +0.05 30-100: +0.05 100-300: -0.01 | transient after 10/30/100/300 turns +0.4 +1.5 +5.0 +3.0
+      one body: sd of mean over first T: 10: 0.95 (T sd2 9.0) 30: 0.91 (T sd2 24.7) 100: 0.69 (T sd2 47.3) 300: 0.41 (T sd2 51.3) 1000: 0.28 (T sd2 78.3) | settled: 10: 1.00 (10.0) 30: 0.92 (25.3) 100: 0.66 (44.0) 300: 0.42 (52.6) | raw residual by window +1.68 +1.71 +1.66 +1.59 +1.55 +1.47
+  f 0.25 acts moved 0.077 | bodies kept (not fallen) 984 | settled 11.75 | pay by window 0-3: -0.33 3-10: -0.30 10-30: -0.12 30-100: +0.03 100-300: +0.06 | transient after 10/30/100/300 turns -3.1 -5.5 -3.3 +8.7
+      one body: sd of mean over first T: 10: 0.96 (T sd2 9.2) 30: 0.89 (T sd2 24.0) 100: 0.64 (T sd2 40.8) 300: 0.38 (T sd2 42.9) 1000: 0.30 (T sd2 93.0) | settled: 10: 0.91 (8.2) 30: 0.82 (20.0) 100: 0.59 (35.2) 300: 0.36 (39.0) | raw residual by window +1.70 +1.78 +1.69 +1.61 +1.56 +1.50
+  f 0.50 acts moved 0.144 | bodies kept (not fallen) 994 | settled 12.02 | pay by window 0-3: -0.60 3-10: -0.57 10-30: -0.33 30-100: -0.00 100-300: +0.05 | transient after 10/30/100/300 turns -5.8 -12.4 -12.5 -2.0
+      one body: sd of mean over first T: 10: 0.96 (T sd2 9.2) 30: 0.91 (T sd2 24.6) 100: 0.60 (T sd2 36.4) 300: 0.35 (T sd2 37.6) 1000: 0.28 (T sd2 79.0) | settled: 10: 0.87 (7.6) 30: 0.77 (17.8) 100: 0.59 (34.5) 300: 0.35 (37.1) | raw residual by window +1.68 +1.69 +1.64 +1.56 +1.57 +1.47
+  f 1.00 acts moved 0.266 | bodies kept (not fallen) 995 | settled 12.29 | pay by window 0-3: -0.87 3-10: -0.86 10-30: -0.61 30-100: -0.13 100-300: +0.02 | transient after 10/30/100/300 turns -8.6 -20.8 -30.2 -25.9
+      one body: sd of mean over first T: 10: 0.96 (T sd2 9.1) 30: 0.92 (T sd2 25.4) 100: 0.61 (T sd2 37.3) 300: 0.33 (T sd2 32.1) 1000: 0.21 (T sd2 46.0) | settled: 10: 0.65 (4.3) 30: 0.60 (10.9) 100: 0.45 (20.5) 300: 0.29 (24.4) | raw residual by window +1.40 +1.56 +1.50 +1.47 +1.48 +1.46
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  f 0.00 acts moved 0.000 | bodies kept (not fallen) 1024 | settled 15.85 | pay by window 0-3: +0.00 3-10: +0.00 10-30: +0.02 30-100: +0.02 100-300: +0.00 | transient after 10/30/100/300 turns +0.0 +0.5 +1.8 +2.0
+      one body: sd of mean over first T: 10: 0.72 (T sd2 5.3) 30: 0.70 (T sd2 14.7) 100: 0.56 (T sd2 31.7) 300: 0.39 (T sd2 46.0) 1000: 0.24 (T sd2 56.0) | settled: 10: 0.76 (5.9) 30: 0.73 (15.9) 100: 0.58 (33.8) 300: 0.38 (43.7) | raw residual by window +1.25 +1.28 +1.29 +1.24 +1.24 +1.23
+  f 0.25 acts moved 0.049 | bodies kept (not fallen) 1024 | settled 16.21 | pay by window 0-3: -0.35 3-10: -0.33 10-30: -0.23 30-100: -0.05 100-300: +0.01 | transient after 10/30/100/300 turns -3.4 -8.0 -11.3 -9.6
+      one body: sd of mean over first T: 10: 0.73 (T sd2 5.3) 30: 0.71 (T sd2 15.1) 100: 0.50 (T sd2 25.1) 300: 0.33 (T sd2 32.7) 1000: 0.21 (T sd2 43.8) | settled: 10: 0.75 (5.6) 30: 0.69 (14.1) 100: 0.54 (28.7) 300: 0.36 (39.5) | raw residual by window +1.24 +1.31 +1.30 +1.31 +1.31 +1.30
+  f 0.50 acts moved 0.098 | bodies kept (not fallen) 1024 | settled 16.33 | pay by window 0-3: -0.49 3-10: -0.44 10-30: -0.31 30-100: -0.10 100-300: -0.02 | transient after 10/30/100/300 turns -4.6 -10.7 -17.5 -22.4
+      one body: sd of mean over first T: 10: 0.73 (T sd2 5.3) 30: 0.72 (T sd2 15.4) 100: 0.65 (T sd2 42.9) 300: 0.63 (T sd2 119.8) 1000: 0.39 (T sd2 155.2) | settled: 10: 0.80 (6.3) 30: 0.75 (17.0) 100: 0.73 (52.6) 300: 0.49 (71.9) | raw residual by window +1.23 +1.22 +1.22 +1.24 +1.24 +1.24
+  f 1.00 acts moved 0.208 | bodies kept (not fallen) 1024 | settled 16.55 | pay by window 0-3: -0.73 3-10: -0.64 10-30: -0.44 30-100: -0.15 100-300: -0.01 | transient after 10/30/100/300 turns -6.7 -15.5 -25.9 -28.5
+      one body: sd of mean over first T: 10: 0.72 (T sd2 5.2) 30: 0.72 (T sd2 15.5) 100: 0.67 (T sd2 45.4) 300: 0.60 (T sd2 108.5) 1000: 0.28 (T sd2 77.2) | settled: 10: 0.54 (2.9) 30: 0.53 (8.3) 100: 0.44 (19.4) 300: 0.32 (31.7) | raw residual by window +1.19 +1.11 +1.03 +1.05 +1.04 +1.04
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  f 0.00 acts moved 0.000 | bodies kept (not fallen) 1024 | settled 17.75 | pay by window 0-3: -0.02 3-10: +0.00 10-30: -0.01 30-100: +0.00 100-300: -0.00 | transient after 10/30/100/300 turns -0.0 -0.2 -0.1 -0.3
+      one body: sd of mean over first T: 10: 0.10 (T sd2 0.1) 30: 0.07 (T sd2 0.2) 100: 0.06 (T sd2 0.4) 300: 0.05 (T sd2 0.7) 1000: 0.03 (T sd2 0.9) | settled: 10: 0.12 (0.1) 30: 0.09 (0.2) 100: 0.06 (0.4) 300: 0.04 (0.5) | raw residual by window +1.02 +1.04 +1.05 +1.05 +1.05 +1.05
+  f 0.25 acts moved 0.031 | bodies kept (not fallen) 1024 | settled 18.04 | pay by window 0-3: -0.30 3-10: -0.27 10-30: -0.21 30-100: -0.08 100-300: -0.01 | transient after 10/30/100/300 turns -2.8 -7.1 -12.7 -15.1
+      one body: sd of mean over first T: 10: 0.10 (T sd2 0.1) 30: 0.07 (T sd2 0.2) 100: 0.06 (T sd2 0.3) 300: 0.06 (T sd2 1.2) 1000: 0.04 (T sd2 1.7) | settled: 10: 0.20 (0.4) 30: 0.17 (0.9) 100: 0.11 (1.2) 300: 0.05 (0.8) | raw residual by window +1.03 +1.04 +1.05 +1.06 +1.07 +1.07
+  f 0.50 acts moved 0.061 | bodies kept (not fallen) 1024 | settled 18.23 | pay by window 0-3: -0.49 3-10: -0.46 10-30: -0.36 30-100: -0.13 100-300: +0.00 | transient after 10/30/100/300 turns -4.7 -11.8 -21.2 -20.8
+      one body: sd of mean over first T: 10: 0.10 (T sd2 0.1) 30: 0.07 (T sd2 0.2) 100: 0.11 (T sd2 1.2) 300: 0.16 (T sd2 8.1) 1000: 0.19 (T sd2 36.9) | settled: 10: 0.56 (3.1) 30: 0.51 (7.8) 100: 0.38 (14.2) 300: 0.24 (17.9) | raw residual by window +1.05 +1.03 +1.03 +1.06 +1.08 +1.09
+  f 1.00 acts moved 0.121 | bodies kept (not fallen) 1024 | settled 18.17 | pay by window 0-3: -0.42 3-10: -0.40 10-30: -0.28 30-100: -0.07 100-300: +0.02 | transient after 10/30/100/300 turns -4.0 -9.6 -14.7 -10.3
+      one body: sd of mean over first T: 10: 0.10 (T sd2 0.1) 30: 0.12 (T sd2 0.5) 100: 0.27 (T sd2 7.2) 300: 0.39 (T sd2 46.5) 1000: 0.28 (T sd2 79.2) | settled: 10: 0.94 (8.8) 30: 0.99 (29.1) 100: 0.93 (87.2) 300: 0.52 (79.8) | raw residual by window +1.08 +1.00 +0.95 +0.97 +0.97 +0.95
