@@ -57,7 +57,14 @@ J_p = −κHh/p² ≥ −H. So the equation holds in both ranges. ∎
 
 T(D) being what D teaches and W = ½ G_a'(−Q_aa)^(−1) G_a averaged over the places lived. For a fixed way of living, with W, T and M fixed and T linear, this is
 convex, and buying at once stays best. T is linear only if g is linear in the act and departures of both signs cancel the
-cross terms; one turn buys only one direction. When different ways of living need to know different things
+cross terms; one turn buys only one direction. 
+In the vector body with both matrices unknown this solves in closed form (stated by Astra, derived again by the referee;
+smooth limit, not a theorem on the exact body). H = −½Q_aa, X = the precision held about the directions steady living hides,
+X̃ = H^½ X H^½, κ = tr(S F Σ Fᵀ S). The energy to buy is H^(−½) (√(κh) I − X̃)₊ H^(−½): fill only the directions of acts
+that lie below the level √(κh), each up to it. From nothing held the loss is 2m√(κh): it grows with the number m of act
+directions, not with the number of unknown weights except through κ. Each direction bought takes at least one turn.
+
+When different ways of living need to know different things
 (PRICE_IS_INFORMATION.md, point 4), W and M change with the way of living, and the minimum runs over those as well; that part is not convex.
 
 ## Checked against the real small body
