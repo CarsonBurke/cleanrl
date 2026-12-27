@@ -15,6 +15,7 @@ import BamdpWorthOfSwitching
 ## Limits
 
 * The SHAPE of these courses, a set loss, is put in by hand. It is one family among all that can be told in surprises (`BamdpInSurprises`), and `promise` holds for any family that keeps what is left of each.
+* The promises must be known. No closed form is known here for "stop when `a` is lost" in whole turns. Promises off by at most `ε` make `η` up to `2 ε` at every choice, so errors add up over the turns; to choose afresh less often pays them less often.
 * It promises what the best course on offer does, not what the best agent does. That the two are close is seen in two courses with one unknown and not proved.
 * "By the agent's own forecast": where the prior or the keys are wrong, so is the promise.
 * `one_number` is for looks at one key over and over. Looks at several keys that help each other, looks that move the body, and moves that aren't known are not in it.

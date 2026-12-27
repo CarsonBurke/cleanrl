@@ -9,6 +9,7 @@ import Mathlib.Data.Finset.Lattice.Fold
 Let `j` run over what the agent might do from here on, each a whole course of behaviour, learning and all where `x` is the whole belief. Under a belief it brings the mean of what it brings in each body, so it is linear in the belief: `g j x`, `x` the belief. With a KDA memory, `x` can be the readout `m` for courses that don't lean on what they learn, or that are told in surprises (`BamdpInSurprises`): `g j m = c j + F j · m`, `F j` the sum of keys the course goes through. `V x` is the best of them. A look leaves `x` at `y o` with chance `p o`, and the mean of `y` is `x`.
 
 * `switch`: the look is worth the mean of how much the best course after it beats the one that was best before, exactly.
+* `switch_used`: where the look also changes what each course brings beside its line, as it lowers `P`, what the old course loses by that comes off. `switch`, `no_switch` and `some_switch` are for constants that stay, as in the whole belief, or where the old course is rest or heeds no news.
 * `no_switch`: worth nought if the old course stays best whatever is seen, however much is learnt.
 * `some_switch`: worth more than nought as soon as one thing that may be seen makes another course better.
 * `all_there_is`: two values give every look at one belief the same worth only if they differ by something linear (and a constant). So this is all of `V` that looking hangs on, and no less will do for all looks.
@@ -20,7 +21,7 @@ Let `j` run over what the agent might do from here on, each a whole course of be
 
 * The courses and what they bring are given. How one life learns the difference between two of them is open, and with nothing alike lived before no agent can: one act left, one act never tried that brings `1` or `-1`.
 * The look is taken to change nothing but the belief. An act that also moves the body has that beside it.
-* That a course that goes on learning is linear in the BELIEF holds; in the readout `m` alone it holds at one `P`, for courses told in surprises.
+* That a course that goes on learning is linear in the BELIEF holds; in the readout `m` alone it holds at one `P`, for courses told in surprises, and a look changes `P`: there use `switch_used`. A list of courses can then price a look below nought, which the true value can't.
 * `all_there_is` lets beliefs be anywhere in a space without edges. Chances have edges: there it needs a belief inside them and looks that seldom tell much (Astra, by hand). And a body offers only some looks, for which less than all of `V` may do.
 * That `M` is what this comes to with very many courses isn't proved.
 -/
@@ -61,6 +62,17 @@ theorem switch (h : Look p y x) (c : J → ℝ) (F : J → E →ₗ[ℝ] ℝ) {j
       = ∑ o, p o * (best (fun j x => c j + F j x) (y o) - (c j₀ + F j₀ (y o))) := by
   simp_rw [mul_sub, sum_sub_distrib]
   rw [stays h, worth, h0]
+
+/-- **Where the look changes the constants too**, from `c` to `c'`, it is charged for what the old course
+loses by that. For courses told in surprises `c` is what heeding news gains, and a look uses some of it up. -/
+theorem switch_used (h : Look p y x) (c c' : J → ℝ) (F : J → E →ₗ[ℝ] ℝ) {j₀ : J}
+    (h0 : best (fun j x => c j + F j x) x = c j₀ + F j₀ x) :
+    ∑ o, p o * best (fun j x => c' j + F j x) (y o) - best (fun j x => c j + F j x) x
+      = ∑ o, p o * (best (fun j x => c' j + F j x) (y o) - (c' j₀ + F j₀ (y o)))
+        - (c j₀ - c' j₀) := by
+  simp_rw [mul_sub, sum_sub_distrib]
+  rw [stays h, h0]
+  ring
 
 /-- **If the old course stays best whatever is seen, nothing learnt is worth anything.** -/
 theorem no_switch (h : Look p y x) (c : J → ℝ) (F : J → E →ₗ[ℝ] ℝ) {j₀ : J}
@@ -118,6 +130,7 @@ theorem rare_flag :
 end BamdpWorthOfSwitching
 
 #print axioms BamdpWorthOfSwitching.switch
+#print axioms BamdpWorthOfSwitching.switch_used
 #print axioms BamdpWorthOfSwitching.no_switch
 #print axioms BamdpWorthOfSwitching.some_switch
 #print axioms BamdpWorthOfSwitching.all_there_is

@@ -12,14 +12,14 @@ Pay at key `f` is `m · f` in the mean, and what comes is that and a surprise, `
 * `pays_iff`: where it goes to one key or rests, it beats resting just when the mean pay at that key is above `- extra / turns there`. How far behind a course may be and still be worth a try is one number for each sureness and turns left.
 * `heeds_nothing`: a course that takes no heed of news has no `extra`.
 
-**Reading.** The value is the greatest of these lines over all courses told in surprises. So it bends up in `m`, and any list of them gives a value that is never too high. `keys` can be read off a life that goes the course, for `σ` and the law of `z` are the agent's own. It corrects what I had said of `BamdpWorthOfSwitching`: courses that learn are lines in the readout too, if told so.
+**Reading.** The value is the greatest of these lines over all courses told in surprises. So it bends up in `m`, and any list of them gives a value that is never too high. `σ` and the law of `z` are the agent's own, so `keys` needs no life to be known. It corrects what I had said of `BamdpWorthOfSwitching`: courses that learn are lines in the readout too, if told so.
 
 By hand, by Astra, and in my simulation: one arm half a unit behind, noise 100, 400 turns. Go on after 5, 15 and 40 more tries only if the mean rose over them. That brings 7.9, where one look ahead says never try; the best agent has 23.8.
 
 ## Limits
 
 * The keys to come may hang on the surprises, not on the weights. With moves not known, where the body lands hangs on `m` too, and then the course is no line. This is the largest gap.
-* The mean is by the agent's own forecast, over the bodies it thinks there may be. A life in one body reads `keys` under that body.
+* The mean is by the agent's own forecast, over the bodies it thinks there may be. In one body the surprises don't have that law unless its weights are the ones held, so a life there reads other `keys`.
 * It says nothing of a course never gone, but for what the memory itself foresees of it.
 * The law of `z` is the same at every turn: known noise, normal belief.
 -/
