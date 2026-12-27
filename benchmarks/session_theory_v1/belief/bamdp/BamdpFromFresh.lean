@@ -14,7 +14,8 @@ In numbers, 20 turns, `r = 1/20`, all draws, four prices across the gap, a body 
 
 ## Limits
 
-* `b` stands still: use already reads the news. Use learned too is in the numbers only.
+* `b` stands still: use already reads the news. Use learned too is `BamdpUseFromNone`.
+* One size shared by all draws is structure put in, and can die where a size for each lives. With `J` one draw this gives each its own.
 * `q` must pay over the turns that lean, without the draw's own, and `β` mustn't be nought. For a body with no negative parts it isn't, where the lean is on more than nothing (not shown).
 * Exact slopes, small departures, a linear body. Noise in the slope of `l` isn't here.
 * That `Z` grows without end is by `Z' = 4 μ e^l Z` and `l` having a floor; it isn't stated.
