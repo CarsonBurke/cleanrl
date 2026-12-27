@@ -18,7 +18,7 @@ An agent that reads the slope of its spread from a worth of acts it has LEARNED 
 ## Limits
 
 * Units mend the pace of learning, not how much there is to be learned: with noise `σ` in the return it takes of the order of `σ² / (u (b - a))²` draws to tell that looking pays, in any units. That noise isn't in this flow.
-* The gain `b` stands still here. In truth it is what use makes of news, and moves with it.
+* The gain `b` stands still here. In truth it is what use makes of news, and moves with it. For units of the spread `BamdpAllThree` has that.
 * A held gain in units of the spread is only true for the spread it was learned at, so it lags as the spread moves. That is in the flow (`θ` runs after `u b`).
 * One way, a worth with just a bend, no slope in the act, exact means.
 -/

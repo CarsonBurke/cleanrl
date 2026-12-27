@@ -1981,3 +1981,7 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * So one thing thrice: what moves the spread, the noise it is moved by, and what the critic sees must none of them go blind as departures get small.
 * Units mend the pace of learning, not the news there is: with noise `σ` in the return, telling that looking pays takes of the order of `σ² / (u (b - a))²` draws, in any units. And the gain stands still here, where in truth it moves with use.
+
+**Spread, critic and use can all learn at once** (`BamdpAllThree`; no independent review yet). Let the critic's gain be what the use makes of the news now, so that at no use there is nothing for it to find. Still what each lacks only adds: `log u + (r/2ρ) θ - (r/4) (1 - c)²` rises while `u ≤ (b - a) / (2 b)`, whatever the critic holds (`rises`), and until `u` first passes that level it keeps a floor set by its start (`kept_off`). No learner need wait for another, and no stages are called for. In 3000 random cases the floor was never broken; 87% passed the level by the end of the run.
+
+* The use follows its true slope here, not one read from the critic, and nothing is noisy. One way to look.
