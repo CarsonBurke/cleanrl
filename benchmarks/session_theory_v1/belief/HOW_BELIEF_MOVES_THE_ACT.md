@@ -86,6 +86,14 @@ an ordinary critic whose cost is e plus the departure, on the rows lived, which 
 coordinates that move the act. With place alone it can't tell apart lives whose best act has drifted from their past acts.
 What one life can't supply is coverage of beliefs it never holds; the frozen form is a principled first guess there.
 
+One improvement over the greedy life isn't enough either (Astra; the log n part followed by hand, the log log n value not
+refereed). A hidden ledge θ is uniform on [0,1]; act a pays a if a ≤ θ and costs 1 beyond it. Greedy stays at the highest
+act known safe and learns nothing. Acting greedily on the greedy life's exact D halves the unsure stretch or nearly so each
+turn, failing at least a quarter of the time, and loses order log n. The best loses order log log n, by creeping: most
+tries succeed. So D must be that of the life that explores, its own later exploring counted: improve and re-learn D until
+the two agree. A critic learnt on the rows of the agent's present way of living, with acting always greedy on it, does that
+step after step; whether it settles on the best is open.
+
 ## What one reading teaches about the act, from the critic's own uncertainty (Astra; core checked by hand)
 
 Let Y(a) be the one number read on landing, pay plus a held value of the next place. Given the past its mean is m(a) and
