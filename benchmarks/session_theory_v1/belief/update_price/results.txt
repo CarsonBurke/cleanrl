@@ -1544,3 +1544,73 @@ small luck 1 | 102 s
     changed: act redrawn                  worth of start varies: square     +47 +- 36 | spread of the pay from later chance 20.3 | mean worth against unchanged +0.9
     changed: state by .001 of its spread  worth of start varies: square     +31 +- 58 | spread of the pay from later chance 29.9 | mean worth against unchanged +0.6
     changed: state by .01                 worth of start varies: square     +40 +- 42 | spread of the pay from later chance 24.4 | mean worth against unchanged -2.2
+
+== weigh.py
+price luck 0 plain | usual miss 0.40, root mean square 1.07; chance foreseen: tenth 0.54, middle 0.76, 99th 2.80; the 5% foreseen worst hold 45% of the square | slopes from two halves cos 0.97
+price luck 0 weighed | usual miss 0.36, root mean square 1.03; chance foreseen: tenth 0.47, middle 0.76, 99th 2.71; the 5% foreseen worst hold 48% of the square | slopes from two halves cos 0.95
+   plain with weighed cos 1.00
+   pay along less against, half: plain    +0.361 +- 0.074 | bend -0.284 | along +0.077
+   pay along less against, half: weighed  +0.302 +- 0.030 | bend -0.139 | along +0.162
+small luck 0 plain | usual miss 0.41, root mean square 0.90; chance foreseen: tenth 0.51, middle 0.69, 99th 2.66; the 5% foreseen worst hold 33% of the square | slopes from two halves cos 0.98
+small luck 0 weighed | usual miss 0.39, root mean square 0.87; chance foreseen: tenth 0.51, middle 0.69, 99th 2.68; the 5% foreseen worst hold 32% of the square | slopes from two halves cos 0.95
+   plain with weighed cos 0.96
+   pay along less against, half: plain    -0.074 +- 0.019 | bend -0.342 | along -0.416
+   pay along less against, half: weighed  -0.046 +- 0.016 | bend -0.157 | along -0.203
+price luck 1 plain | usual miss 0.41, root mean square 1.04; chance foreseen: tenth 0.46, middle 0.70, 99th 2.43; the 5% foreseen worst hold 45% of the square | slopes from two halves cos 0.94
+price luck 1 weighed | usual miss 0.37, root mean square 1.04; chance foreseen: tenth 0.47, middle 0.71, 99th 2.55; the 5% foreseen worst hold 51% of the square | slopes from two halves cos 0.89
+   plain with weighed cos 1.00
+   pay along less against, half: plain    +0.297 +- 0.036 | bend -0.208 | along +0.089
+   pay along less against, half: weighed  +0.311 +- 0.029 | bend -0.170 | along +0.141
+small luck 1 plain | usual miss 0.43, root mean square 1.04; chance foreseen: tenth 0.50, middle 0.73, 99th 3.52; the 5% foreseen worst hold 48% of the square | slopes from two halves cos 0.95
+small luck 1 weighed | usual miss 0.40, root mean square 1.14; chance foreseen: tenth 0.50, middle 0.69, 99th 3.50; the 5% foreseen worst hold 58% of the square | slopes from two halves cos 0.94
+   plain with weighed cos 0.94
+   pay along less against, half: plain    -0.097 +- 0.019 | bend -0.287 | along -0.384
+   pay along less against, half: weighed  -0.053 +- 0.018 | bend -0.145 | along -0.199
+price luck 2 plain | usual miss 0.38, root mean square 1.00; chance foreseen: tenth 0.54, middle 0.76, 99th 2.55; the 5% foreseen worst hold 42% of the square | slopes from two halves cos 0.93
+price luck 2 weighed | usual miss 0.40, root mean square 1.03; chance foreseen: tenth 0.52, middle 0.74, 99th 2.73; the 5% foreseen worst hold 46% of the square | slopes from two halves cos 0.97
+   plain with weighed cos 1.00
+   pay along less against, half: plain    +0.388 +- 0.040 | bend -0.224 | along +0.164
+   pay along less against, half: weighed  +0.372 +- 0.026 | bend -0.140 | along +0.232
+small luck 2 plain | usual miss 0.40, root mean square 0.89; chance foreseen: tenth 0.48, middle 0.67, 99th 2.84; the 5% foreseen worst hold 34% of the square | slopes from two halves cos 0.95
+small luck 2 weighed | usual miss 0.39, root mean square 0.89; chance foreseen: tenth 0.49, middle 0.69, 99th 2.71; the 5% foreseen worst hold 34% of the square | slopes from two halves cos 0.94
+   plain with weighed cos 0.98
+   pay along less against, half: plain    -0.060 +- 0.025 | bend -0.265 | along -0.325
+   pay along less against, half: weighed  -0.100 +- 0.019 | bend -0.247 | along -0.347
+price luck 3 plain | usual miss 0.39, root mean square 1.15; chance foreseen: tenth 0.46, middle 0.69, 99th 2.68; the 5% foreseen worst hold 54% of the square | slopes from two halves cos 0.94
+price luck 3 weighed | usual miss 0.41, root mean square 1.15; chance foreseen: tenth 0.50, middle 0.70, 99th 3.06; the 5% foreseen worst hold 55% of the square | slopes from two halves cos 0.96
+   plain with weighed cos 1.00
+   pay along less against, half: plain    +0.386 +- 0.072 | bend -0.229 | along +0.157
+   pay along less against, half: weighed  +0.244 +- 0.020 | bend -0.130 | along +0.114
+small luck 3 plain | usual miss 0.39, root mean square 0.99; chance foreseen: tenth 0.50, middle 0.71, 99th 2.90; the 5% foreseen worst hold 34% of the square | slopes from two halves cos 0.98
+small luck 3 weighed | usual miss 0.39, root mean square 0.97; chance foreseen: tenth 0.53, middle 0.74, 99th 3.08; the 5% foreseen worst hold 31% of the square | slopes from two halves cos 0.97
+   plain with weighed cos 0.97
+   pay along less against, half: plain    -0.078 +- 0.023 | bend -0.253 | along -0.331
+   pay along less against, half: weighed  -0.009 +- 0.013 | bend -0.137 | along -0.146
+
+== afford.py
+price luck 0 stalled pay 18.56 | L 100: v 60, L 1000: v 107, L 3000: v 118, L 9000: v 109 | each direction, whole life of 1M turns: 0.0104 a turn
+price luck 0 better pay 19.15 | L 100: v 4, L 1000: v 7, L 3000: v 7, L 9000: v 6 | each direction, whole life of 1M turns: 0.0025 a turn
+small luck 0 stalled pay 18.63 | L 100: v 47, L 1000: v 91, L 3000: v 89, L 9000: v 120 | each direction, whole life of 1M turns: 0.0110 a turn
+small luck 0 better pay 19.15 | L 100: v 4, L 1000: v 7, L 3000: v 7, L 9000: v 6 | each direction, whole life of 1M turns: 0.0025 a turn
+price luck 1 stalled pay 18.49 | L 100: v 112, L 1000: v 306, L 3000: v 354, L 9000: v 406 | each direction, whole life of 1M turns: 0.0202 a turn
+price luck 1 better pay 19.14 | L 100: v 15, L 1000: v 29, L 3000: v 29, L 9000: v 28 | each direction, whole life of 1M turns: 0.0053 a turn
+small luck 1 stalled pay 18.62 | L 100: v 59, L 1000: v 127, L 3000: v 129, L 9000: v 126 | each direction, whole life of 1M turns: 0.0112 a turn
+small luck 1 better pay 19.14 | L 100: v 15, L 1000: v 29, L 3000: v 29, L 9000: v 28 | each direction, whole life of 1M turns: 0.0053 a turn
+
+== astra_rule.py
+d 2 N   100 | floor 19, 2k sqrt N 20 | rule 30 +- 0 (1.52 of 2k sqrt N) | always the mean 199 +- 4
+d 2 N  1000 | floor 62, 2k sqrt N 63 | rule 82 +- 1 (1.29 of 2k sqrt N) | always the mean 1994 +- 43
+d 2 N 10000 | floor 199, 2k sqrt N 200 | rule 224 +- 7 (1.12 of 2k sqrt N) | always the mean 20026 +- 1035
+d 4 N   100 | floor 57, 2k sqrt N 60 | rule 72 +- 1 (1.19 of 2k sqrt N) | always the mean 402 +- 6
+d 4 N  1000 | floor 187, 2k sqrt N 190 | rule 203 +- 2 (1.07 of 2k sqrt N) | always the mean 4022 +- 61
+d 4 N 10000 | floor 597, 2k sqrt N 600 | rule 636 +- 12 (1.06 of 2k sqrt N) | always the mean 38941 +- 1373
+d 8 N   100 | floor 133, 2k sqrt N 140 | rule 171 +- 1 (1.22 of 2k sqrt N) | always the mean 796 +- 9
+d 8 N  1000 | floor 436, 2k sqrt N 443 | rule 479 +- 3 (1.08 of 2k sqrt N) | always the mean 7957 +- 89
+d 8 N 10000 | floor 1393, 2k sqrt N 1400 | rule 1427 +- 19 (1.02 of 2k sqrt N) | always the mean 80276 +- 2017
+
+== astra_bend.py
+even                               all directions 753, less the dearest 627 | rule 636 +- 11 | always the mean 23864
+bend over 100x, doubt to match     all directions 753, less the dearest 627 | rule 667 +- 12 | always the mean 23864
+bend over 100x, same doubt         all directions 742, less the dearest 616 | rule 662 +- 12 | always the mean 64561
+some directions not worth it       all directions 412, less the dearest 287 | rule 300 +- 8 | always the mean 12207
+noisier readings                   all directions 1512, less the dearest 1260 | rule 1342 +- 23 | always the mean 95455
