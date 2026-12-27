@@ -36,6 +36,7 @@ no added noise.
 
 ## What is not settled
 
+0. FLUID_PRICE.md now answers 1 in the smooth limit for one direction.
 1. The later e depends on how C will shrink in the rest of the life, which the rest of the life decides. Holding the rate
    at what the life has shown so far fails (PRICE_IS_INFORMATION.md, point 4). Astra's rule requires the rate to be the one
    the chosen act itself brings, which is a choice, not a consequence.
