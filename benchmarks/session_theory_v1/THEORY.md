@@ -2793,6 +2793,23 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   with the same acts, rows and curve differ by the sign of a term that a first departure alone would meet. (3) At a tie the
   gain goes as |t|, not t^2; the sweep now counts the row itself in the news, and gives half the exact gain in place of a
   price without end.
+- **The climb waits for rows, not for writes** (`rows_or_writes.py`, job 48649). Three plain lives, each split in four at 100k
+  turns, alike to the bit until then. 60k turns on, mean of the last five exams (140k to 160k): rows and writes 10,950;
+  writes alone 9,408; rows and three times the writes 11,623; three times the writes alone 5,076; 10,139 at the split. No
+  number of writes on the rows held took the place of new ones, and more of them without new rows did harm. So a price
+  of rows that foresees .2-.5 a turn is short of what rows bring, and it is the doubt that is short: as fixed features
+  and a last layer see it, the acts to come are known. What the new rows do here may be to correct claims about acts the
+  actor has only just moved to, as much as to find anything; the split does not tell these apart. The climb itself was
+  small over this stretch (800), so three lives show the sign, not the size.
+- **Move off by as much as you doubt** (Astra; simulated, proof sketched, not yet in Lean here). One place x moved by u, one
+  hidden w ~ N(m, C), only pay seen: dY = (wx - kx^2/2 - ru^2/2)dt + noise. Let a = sqrt(k/r), F a mean that follows m at
+  speed a, and in units X = kx: X' = a(m - X + d), d = sqrt(C) to the side X + F already leans. The cost of moving off is
+  then at every moment the cost of not knowing, d^2 = C. What is lost against knowing w grows as T^(1/4), and no learner
+  does better in order; there is no timer, size or horizon in the rule. Simulated (`move_by_doubt.py`, 6,000 lives):
+  3.9, 6.0, 8.8, 12.9, 18.8 at T = 8, 32, 128, 512, 2048, power .27 over the last doublings; half the size 18.6, twice
+  29.8, the same size with its side redrawn every turn of the clock 31.7, none 1,015 (it starts at a tie and never
+  leaves it). So the size falls out and what matters beside it is to keep to one side. One hidden number, Gaussian, its
+  doubt known; what C and the side are for a net in a body is the open part.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.
