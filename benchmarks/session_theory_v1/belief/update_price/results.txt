@@ -2410,3 +2410,49 @@ dear .1 | over the best at 15, 40, 100 (loss at 600) | worth from lived places 1
 dear 1 | over the best at 15, 40, 100 (loss at 600) | worth from lived places 1.46 2.28 3.45 (600: 1334) | near 1.44 2.05 2.91 (600: 1022) | through 1.44 2.05 2.91 (600: 580)
 dear 1 | over the best at 15, 40, 100 (loss at 600) | worth from lived places 1.11 1.14 1.42 (600: 1009) | near 1.04 1.06 1.16 (600: 590) | through 1.04 1.06 1.16 (600: 590)
 dear 1 | over the best at 15, 40, 100 (loss at 600) | worth from lived places 1.23 1.41 1.40 (600: 356) | near 1.15 1.31 1.52 (600: 437) | through 1.15 1.30 1.51 (600: 429)
+
+== worth_planes.py
+body 11.0 | planes: ceiling after 1, 3, 10, 30, all lives 143.8 141.6 122.7 111.2 106.5 | best with doubt averaged over routes 83.5 | rule without a life length, on routes 125.1 +- 7.8
+body 11.1 | planes: ceiling after 1, 3, 10, 30, all lives 142.7 137.4 118.8 117.6 117.4 | best with doubt averaged over routes 109.4 | rule without a life length, on routes 222.4 +- 5.1
+body 11.2 | planes: ceiling after 1, 3, 10, 30, all lives 276.0 253.3 233.6 229.1 225.5 | best with doubt averaged over routes 212.2 | rule without a life length, on routes 416.3 +- 12.7
+body 12.0 | planes: ceiling after 1, 3, 10, 30, all lives 87.6 78.6 70.7 66.8 65.1 | best with doubt averaged over routes 50.2 | rule without a life length, on routes 75.5 +- 2.7
+body 12.1 | planes: ceiling after 1, 3, 10, 30, all lives 272.8 265.8 221.5 213.1 211.9 | best with doubt averaged over routes 200.5 | rule without a life length, on routes 227.9 +- 7.6
+body 12.2 | planes: ceiling after 1, 3, 10, 30, all lives 213.9 213.4 213.3 213.2 213.1 | best with doubt averaged over routes 211.5 | rule without a life length, on routes 236.1 +- 5.6
+body 13.0 | planes: ceiling after 1, 3, 10, 30, all lives 178.0 147.7 138.2 129.7 127.9 | best with doubt averaged over routes 102.0 | rule without a life length, on routes 117.3 +- 3.5
+body 13.1 | planes: ceiling after 1, 3, 10, 30, all lives 203.4 163.9 153.3 141.5 135.2 | best with doubt averaged over routes 95.2 | rule without a life length, on routes 120.8 +- 3.0
+body 13.2 | planes: ceiling after 1, 3, 10, 30, all lives 138.1 129.8 103.0 97.8 95.2 | best with doubt averaged over routes 66.0 | rule without a life length, on routes 99.7 +- 2.0
+body 14.0 | planes: ceiling after 1, 3, 10, 30, all lives 233.6 196.7 151.4 132.2 129.4 | best with doubt averaged over routes 87.4 | rule without a life length, on routes 150.3 +- 3.6
+body 14.1 | planes: ceiling after 1, 3, 10, 30, all lives 150.4 144.7 123.3 117.3 113.9 | best with doubt averaged over routes 89.1 | rule without a life length, on routes 122.8 +- 2.6
+body 14.2 | planes: ceiling after 1, 3, 10, 30, all lives 122.0 119.1 112.9 110.7 110.1 | best with doubt averaged over routes 102.0 | rule without a life length, on routes 149.6 +- 8.4
+body 17.0 | planes: ceiling after 1, 3, 10, 30, all lives 60.8 58.3 50.0 48.1 47.4 | best with doubt averaged over routes 37.8 | rule without a life length, on routes 55.4 +- 1.9
+body 17.1 | planes: ceiling after 1, 3, 10, 30, all lives 257.8 252.2 248.9 247.1 246.3 | best with doubt averaged over routes 242.8 | rule without a life length, on routes 291.3 +- 19.7
+body 17.2 | planes: ceiling after 1, 3, 10, 30, all lives 39.1 30.8 28.3 26.2 25.6 | best with doubt averaged over routes 18.4 | rule without a life length, on routes 23.6 +- 0.7
+body 18.0 | planes: ceiling after 1, 3, 10, 30, all lives 139.1 131.2 122.3 107.9 104.0 | best with doubt averaged over routes 85.3 | rule without a life length, on routes 308.1 +- 9.6
+body 18.1 | planes: ceiling after 1, 3, 10, 30, all lives 277.6 256.8 235.3 223.5 219.3 | best with doubt averaged over routes 166.4 | rule without a life length, on routes 309.6 +- 23.6
+body 18.2 | planes: ceiling after 1, 3, 10, 30, all lives 304.8 281.1 211.6 187.4 184.1 | best with doubt averaged over routes 157.6 | rule without a life length, on routes 224.0 +- 2.9
+
+== worth_split.py
+body 11.0 steady,lived 1.34 steady,left 1.13 stretch,lived 1.13 stretch,left 1.15
+body 11.1 steady,lived 1.98 steady,left 2.01 stretch,lived 1.21 stretch,left 1.03
+body 11.2 steady,lived 1.96 steady,left 1.90 stretch,lived 1.03 stretch,left 1.06
+body 12.0 steady,lived 1.34 steady,left 1.33 stretch,lived 1.22 stretch,left 1.18
+body 12.1 steady,lived 1.11 steady,left 1.16 stretch,lived 1.06 stretch,left 1.15
+body 12.2 steady,lived 1.09 steady,left 1.09 stretch,lived 1.02 stretch,left 1.00
+body 13.0 steady,lived 1.07 steady,left 1.05 stretch,lived 1.07 stretch,left 1.03
+body 13.1 steady,lived 1.13 steady,left 1.06 stretch,lived 1.08 stretch,left 1.06
+body 13.2 steady,lived 1.27 steady,left 1.18 stretch,lived 1.23 stretch,left 1.16
+body 14.0 steady,lived 1.61 steady,left 1.37 stretch,lived 1.26 stretch,left 1.14
+body 14.1 steady,lived 1.20 steady,left 1.64 stretch,lived 1.19 stretch,left 1.21
+body 14.2 steady,lived 1.41 steady,left 1.12 stretch,lived 1.18 stretch,left 1.06
+body 15.0 steady,lived 1.24 steady,left 1.19 stretch,lived 1.15 stretch,left 1.06
+body 15.1 steady,lived 1.42 steady,left 1.18 stretch,lived 1.17 stretch,left 1.08
+body 15.2 steady,lived 1.06 steady,left 1.18 stretch,lived 1.03 stretch,left 1.23
+body 16.0 steady,lived 1.24 steady,left 1.37 stretch,lived 1.09 stretch,left 1.31
+body 16.1 steady,lived 1.27 steady,left 1.19 stretch,lived 1.10 stretch,left 1.01
+body 16.2 steady,lived 1.11 steady,left 1.20 stretch,lived 1.08 stretch,left 1.22
+body 17.0 steady,lived 1.40 steady,left 1.30 stretch,lived 1.30 stretch,left 1.35
+body 17.1 steady,lived 1.20 steady,left 1.10 stretch,lived 1.23 stretch,left 1.21
+body 17.2 steady,lived 1.23 steady,left 1.06 stretch,lived 1.24 stretch,left 1.25
+body 18.0 steady,lived 3.45 steady,left 2.22 stretch,lived 1.24 stretch,left 1.34
+body 18.1 steady,lived 1.42 steady,left 1.76 stretch,lived 1.12 stretch,left 1.10
+body 18.2 steady,lived 1.40 steady,left 1.06 stretch,lived 1.34 stretch,left 1.04
