@@ -18,9 +18,11 @@ A stretch: act at `x + w`, `w` drawn afresh, get `g · (x + w) - a |w|² + e`, `
 
 ## Limits
 
-* The body is flat: `g` is the same wherever the weights are. In a bent one steps agree less and less, and too large an `η` costs; neither is counted.
+* The body is flat: `g` is the same wherever the weights are. In a bent one the sum of products says too little and can have the wrong sign (`BamdpBentBody`), and price and bend are one thing, not two as here.
+* `η` is set by hand, so use wasn't learned but given.
+* Paying is counted against no departures at all. An agent needs the slope in `u`; the two agree here only because the life is linear in `u`.
 * What is shown is which way the return rises near the weights. Things worth finding that no small departure shows aren't in it, nor is a memory within the life.
-* It is the mean of the reading that is right. One life's reading has noise. By hand, with noise `σ²` in what a stretch brings and at the edge of paying, the reading is about `√2 a u √D / (η σ²)` times its noise, whatever `n` is. So where `u` is small one life can't tell whether looking pays. In simulated lives this held where it is about 1 or less; above that it says up to about twice too much.
+* It is the mean of the reading that is right. One life's reading has noise. By hand, with noise `σ²` in what a stretch brings and at the edge of paying, the reading is about `√2 a u √D / (η σ²)` times its noise, whatever `n` is, `g` being at that edge for each `n`. For a `g` that stays the reading gets better with `n`. This is a limit of this reading, not of the life: the plain rise of the returns told 3 to 10 times more in the reader's runs, if nothing else changes meanwhile. In simulated lives this held where it is about 1 or less; above that it says up to about twice too much.
 * `u` is held through the life. How an agent should move `u` by the reading isn't here.
 * The slope of a return through the learner's own steps is known (meta-gradients), from memory and not looked up.
 -/
