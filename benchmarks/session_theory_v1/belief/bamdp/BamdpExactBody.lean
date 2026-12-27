@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Tactic
 
 /-!
-# A body whose answer to acts is not known, solved to the end
+# A body whose answer to acts is not known: a ceiling for all, reached with no noise
 
 `x' = A x + W a + noise`, pay `c · x' - a · a / 2`, `n` turns left, then nothing. `A` and `c` are known and may change
 with the turn. `W` is not known: its rows are Gaussian with means the rows of `M` and one sureness `P`. So the state is
@@ -17,7 +17,8 @@ which may heed all that came before.
   `most j P` is the most doubt that `j` looks can take away: the sum of the `j` greatest eigenvalues of `P`
   (`most_next` takes them off one at a time).
 * `nearly`: with no noise and nothing known yet, the act `b M + ε e`, `e` the way least known, falls short of `V` by
-  just `n ε² / 2`, for any `ε ≠ 0`. So `V` is the least upper bound. What to try, and in what order, comes from the one
+  just `n ε² / 2`, for any `ε ≠ 0`. So `V` is the least upper bound THERE. Elsewhere it is only a ceiling: with noise, or with `M * P ≠ 0`, where use of what is half known
+  spoils looks (`P = diag(1, .1)`, `M = (0, 1)`, two turns: 1.5 against a best of 1.272). What to try, and in what order, comes from the one
   sum. The size does not: smaller is always better and nought is worth nothing.
 
 The bound and the way of acting are Astra's.
@@ -25,7 +26,7 @@ The bound and the way of acting are Astra's.
 Limits. `W` meets the act only, not the place; pay is linear in the place. `nearly` needs `M * P = 0`: what is known is
 known for sure. That a landing is `A x + M a + √width z` with `z` fresh, and that the memory's write is then the exact belief,
 is put into `J` and not proved here (it is `Kda` and `Gauss`). Of `z` only mean nought and covariance one are used.
-A rival's forecast must exist (`Sound`).
+A rival's forecast must exist (`Sound`). One `P` for all outputs needs noise alike and independent in each.
 -/
 
 namespace BamdpExactBody
