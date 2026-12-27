@@ -13,15 +13,15 @@ Moves not known: a landing is `y = W f + noise`, `W` unknown, `f` the key gone t
 * `improves`: for a pay `G ≥ 0` that comes at the end of a stretch, the new course brings, in the mean by the agent's own forecast, at least the old one's `G` and the mean of `G` times those sums over the stretch, by the belief AFTER it. Pays at many turns add up, each with its own stretch.
 * `best_key`: what is to be gone up is a quadratic in `Δ`, highest where `A (f + Δ) = b`, `A` the sum of pay times `C`, `b` that of pay times `Mᵀ y`: a least squares fit of keys to the landings that paid.
 
-**Reading.** The course may be any rule on all seen so far, so it may answer to news, and what an act teaches is counted in it by the acts it makes better later. Weights as belief, one objective, and its slope read by the belief.
+**Reading.** `Δ` is the change of key AT THE SAME LANDINGS. If the course acts by its memory, other earlier keys leave another memory, and so other later keys: `Δ` holds that change too, and is then no straight function of the course's numbers, so `best_key` no longer gives the whole course at one stroke. With the memory held as it was the promise can fail: in a two-unknown body with acts leaning hard on the memory .0082 was promised and .0061 gained; with it redone .0051. So read, the course may be any rule on all seen so far, and what an act teaches is counted in it by the acts it makes better later. Weights as belief, one objective, and its slope read by the belief.
 
 ## Limits
 
 * The promise is for the MEAN over the agent's own forecast, and `b` and `A` are means over lives that have the same past. One life gives one draw of each. What ties like pasts to one another has to come from somewhere, and isn't here.
-* The landings must have chance in them: all rests on the old keys giving the new landings now and then. With `v` near nought `ell` blows up. HalfCheetah's moves have none.
-* The bound is loose. In a small body with two unknowns its slope was the true one and its price on change about 8 times too steep (five changes, a million lives each, never broken), so it vouches for small steps only.
+* The landings must have chance in them: all rests on the old keys giving the new landings now and then. With `v` near nought `ell` blows up. HalfCheetah's moves have none. A misfit of the keys can't stand in for chance: it comes back each time, and is read as luck that paid.
+* The bound is loose. In a small body with two unknowns its slope was the true one and its price on change about 8 times too steep (five changes, a million lives each; the memory was wrongly held still there, which hardly showed), so it vouches for small steps only.
 * `improves` is for one stretch with `L` the sum of `ell` over it; that lives under the old course and the belief after them make up `ν ⊗ₘ β` is Bayes' rule, put in by who uses it.
-* It goes up from a course that is held, and may stop where no small change helps. From rest that teaches nothing it is told nothing.
+* It goes up from a course that is held, and may stop where no small change helps. From rest a course that acts by its memory's mean is told nothing, even if it would use what a look taught: a look's worth goes as its square there, so its slope is nought (`BamdpExactBody` has the true answer).
 * Pay is read off the landings. Pay on the act itself adds a term.
 * `G ≥ 0`: to add a constant to pay changes how good the bound is, and a large one makes it poor.
 -/
