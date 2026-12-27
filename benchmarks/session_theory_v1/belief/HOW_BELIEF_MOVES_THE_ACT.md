@@ -9,7 +9,8 @@ Status: proposal with one checked case. First order in the belief's spread. Unde
 - g(x,a) = d(next place)/dθ: what a turn at (x,a) shows about θ. With noise v, a turn adds g'g/v to the precision.
 - G(x,a) = dQ/dθ. It obeys its own Bellman equation on the lives lived:
   G(x,a) = E[ g' (r_x' + ∇V(x')) + G(x',a') ], r_x' being how the pay changes with the next place. At the best policy
-  the change of the policy with θ drops out (envelope), so the policy's own G is right to first order.
+  the change of the policy with θ drops out (envelope), so the policy's own G is exact there. For a policy off by δ, G is off by order δ.
+  With turns left m, read G_m on the left and V_{m−1}, G_{m−1} on the right, both 0 at the end.
 
 ## What not knowing θ costs in one turn
 

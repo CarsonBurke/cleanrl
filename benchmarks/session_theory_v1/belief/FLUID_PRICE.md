@@ -1,6 +1,6 @@
 # The price the one objective implies when learning is smooth
 
-Status: by hand, by me; not refereed. A limit, not a bound: belief spread small, precision growing smoothly, places in
+Status: by hand, refereed (one formula and several statements corrected). A limit, not a bound: belief spread small, precision growing smoothly, places in
 their steady range. No claim yet about the exact problem beyond the two orders it reproduces.
 
 ## Setting
@@ -12,7 +12,9 @@ One direction of the body matters to the best act. p = precision held about it, 
 
 The best remaining loss J(p,h) obeys
 
-    J_h = κH/p + M J_p + min over E ≥ 0 of E (H + J_p),      J(p,0) = 0.
+    min{ κH/p + M J_p − J_h ,  H + J_p } = 0,      J(p,0) = 0.
+
+The first is zero where living greedily is best, the second where buying is.
 
 ## Solution
 
@@ -21,14 +23,14 @@ live greedily. Hence
 
     J(p,h) = H · min over P ≥ p of [ (P − p) + κ ∫₀ʰ dτ/(P + Mτ) ],
 
-and the precision worth buying up to solves P(P + Mh) = κMh, or P² = κh when M = 0.
+and the precision worth buying up to solves P(P + Mh) = κh, so P² = κh when M = 0.
 
 - M = 0: P = √(κh), and from p = 0 the loss is 2H√(κh): the √n of an act cost with two unknowns.
-- M > 0, long life: P tends to κ, a fixed amount, and the loss is about H(κ/M) log(1 + Mh/P): the log n of bodies
+- M > 0, long life: P tends to κ/M, a fixed amount, and the loss is about H(κ/M) log(1 + Mh/P): the log n of bodies
   that ordinary living teaches.
 
 Check at M = 0. Below P: J = H(2√(κh) − p), J_p = −H, and J_h = H√(κ/h) ≤ κH/p. Above: J = κHh/p, J_h = κH/p and
-J_p = −κHh/p² ≥ −H. Both sides of the equation hold. ∎
+J_p = −κHh/p² ≥ −H. So the equation holds in both ranges. ∎
 
 ## What it says
 
@@ -43,11 +45,33 @@ J_p = −κHh/p² ≥ −H. Both sides of the equation hold. ∎
 
 ## Many directions (proposal)
 
-    J(Λ,h) = min over departures' energy D ⪰ 0 of  ½ tr[(−Q_aa) D] + h tr[ W (Λ + what D teaches)^(−1) ],
+    J(Λ,h) = min over departures' energy D ⪰ 0 of  ½ tr[(−Q_aa) D] + ∫₀ʰ tr[ W (Λ + T(D) + Mτ)^(−1) ] dτ,
 
-W = ½ G_a'(−Q_aa)^(−1) G_a averaged over the places lived. For a fixed way of living this is a convex problem, since the
-inverse is convex and what D teaches is linear in D. When different ways of living need to know different things
-(PRICE_IS_INFORMATION.md, point 4), W and M change with the way of living, and the minimum runs over those as well.
+T(D) being what D teaches and W = ½ G_a'(−Q_aa)^(−1) G_a averaged over the places lived. For a fixed way of living, with W, T and M fixed and T linear, this is
+convex, and buying at once stays best. T is linear only if g is linear in the act and departures of both signs cancel the
+cross terms; one turn buys only one direction. When different ways of living need to know different things
+(PRICE_IS_INFORMATION.md, point 4), W and M change with the way of living, and the minimum runs over those as well; that part is not convex.
+
+## Checked against the real small body
+
+Scalar x' = Ax + Bu + noise, loss x'² + .5u², prior square centred at (.55, .5), mean excess
+(update_price/referee_fluid_price2.py; the rule minimises this turn's excess plus J after the write):
+
+| side | turns | greedy | rule | J foretold |
+|---|---|---|---|---|
+| .2 | 10,000 | 8.5 | 8.5 | 7.4 |
+| .8 | 100 | 2.8 | 3.3 | 4.3 |
+| .8 | 1,000 | 18.6 | 24.7 | 23.6 |
+| .8 | 10,000 | 178 ± 9 | 110 ± 4 | 105 |
+| .8 | 100,000 | 1407 ± 139 | 396 ± 42 | 365 |
+
+J foretells the rule's loss to about a tenth from 1,000 turns on the wide square. On the narrow one the belief starts
+above P, and nothing is bought, as it should be. Greedy is better at 100 and 1,000 turns: greedy living taught it some of
+what the rule paid for, which M = 0 leaves out. Buying half as much did as well; twice as much cost 27 to 50 percent more.
+So the scale is supported, not a sharp best amount.
+
+Choices the rule still needed: below P the value is exactly flat, so a tie had to be broken toward buying at once; p had to
+mean the direction greedy rows don't teach; M was set to 0; the belief was a Gaussian matched to the clipped posterior.
 
 ## Not settled
 
