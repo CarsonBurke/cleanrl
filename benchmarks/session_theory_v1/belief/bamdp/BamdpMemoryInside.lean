@@ -32,7 +32,8 @@ without it the pull of `inside` comes too late to be followed.
 Limits. `move` may be any rule: `learns` counts losses too, and for `G / Λ` the memory must hold all that the past tells of the body, which is so for an exact
 write and not under misfit. The valley needs a weight that acts on the first turn alone: one weight shared by both turns closes it at `v = 1/2`,
 though looking pays up to 1. With a way already in use, its doubt is noise to the other and can turn rest there into a hill. The slope of a look's worth is nought wherever the act now made teaches nothing of a way, at rest or not: a body that moves well may never try a way
-its weights leave at just nought. The valley is shown for one unknown with a Gaussian belief. It is not so for every belief: with `B` = ±20 at chance
+its weights leave at just nought. The valley is shown for one unknown with a Gaussian belief. With two, doubts 2 and 1/2, `v = 1`, rest is a saddle:
+it bends up by 3 along the first and down by 3/4 along the second, and a start wholly along the second goes back to rest (Astra). Nor is it a valley for every belief: with `B` = ±20 at chance
 .005 each and else nought, `v = 20`, small tries lose and yet a first act of 1.1 brings 1.20 (reviewer). The forecast lets the memory learn but not `u`; what that leaves out was small in that body. The return bends more sharply with the memory inside,
 about as `1 / v`, so with little noise the sure moves are short. `worth` is `BamdpSizeOfATry.looks` for one look and one turn of use, put in here by hand.
 -/
