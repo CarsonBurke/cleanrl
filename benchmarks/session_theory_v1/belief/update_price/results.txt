@@ -942,3 +942,17 @@ small 2 unchanged 18.45, after its step 18.63
   change 4 at 17.17 | learnt 18.70 (size 0.0600) | no refit 18.19 | not lived 18.27 | twins step 16.73 | random 14.72 18.25
   change 9 at 16.87 | learnt 18.63 (size 0.0600) | no refit 18.62 | not lived 17.79 | twins step 17.70 | random 13.84 18.00
   change 6 at 17.98 | learnt 18.66 (size 0.0600) | no refit 18.41 | not lived 18.66 | twins step 17.77 | random 17.73 17.66
+
+== flow.py
+price states of last   100, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [17.46 18.41 18.28 19.27 17.94 17.67 18.9  17.49 19.34 19.39 19.44 19.13] mean 18.56, last half 18.95 | end 19.35 | acts moved [0.11 0.11 0.12 0.16]
+small states of last   100, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [16.87 17.43 18.46 18.97 19.27 18.37 18.78 19.29 19.28 19.3  19.44 19.31] mean 18.73, last half 19.23 | end 19.56 | acts moved [0.14 0.1  0.12 0.17]
+price states of last  1000, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [17.67 17.45 17.56 18.96 19.07 18.66 19.31 18.29 16.82 18.72 16.61 18.02] mean 18.10, last half 17.96 | end 18.95 | acts moved [0.11 0.13 0.15 0.18]
+small states of last  1000, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [16.77 18.16 17.59 17.27 17.39 19.17 18.86 18.6  19.06 18.98 18.27 17.84] mean 18.16, last half 18.60 | end 18.93 | acts moved [0.12 0.12 0.13 0.13]
+price states of last 50000, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [17.85 18.44 19.   19.19 18.81 19.41 18.92 19.18 19.35 18.59 19.15 19.38] mean 18.94, last half 19.09 | end 19.14 | acts moved [0.09 0.1  0.12 0.13]
+small states of last 50000, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [17.21 17.74 18.04 19.04 18.11 18.3  19.17 19.14 19.35 19.23 19.43 18.46] mean 18.60, last half 19.13 | end 18.53 | acts moved [0.12 0.13 0.13 0.14]
+price states of last   100, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [14.9  10.81 16.46 16.76 17.2  18.78 18.71 18.03 18.69 18.76 19.01 18.85] mean 17.25, last half 18.68 | end 2.01 | acts moved [0.23 0.22 0.19 0.24]
+small states of last   100, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [14.85 15.41 15.6  19.11 19.12 15.76 19.16 15.16 18.76 18.73 18.8  18.77] mean 17.43, last half 18.23 | end 11.80 | acts moved [0.17 0.16 0.2  0.24]
+price states of last  1000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [16.16 15.69 16.25 14.79 15.85 18.11 19.03 18.96 19.03 19.11 19.11 19.06] mean 17.60, last half 19.05 | end 18.75 | acts moved [0.16 0.19 0.19 0.24]
+small states of last  1000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [15.11 14.15 15.72 16.36 19.17 16.91 14.62 16.03 18.81 19.24 19.05 18.09] mean 16.94, last half 17.64 | end 9.49 | acts moved [0.17 0.18 0.18 0.22]
+price states of last 50000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [17.15 18.4  16.72 19.28 16.83 17.15 18.66 18.11 19.09 18.88 19.4  19.41] mean 18.26, last half 18.92 | end 19.47 | acts moved [0.14 0.15 0.13 0.13]
+small states of last 50000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [15.73 16.62 15.22 17.86 19.06 19.27 18.95 18.38 19.11 18.64 19.19 19.09] mean 18.09, last half 18.89 | end 19.16 | acts moved [0.16 0.13 0.13 0.14]
