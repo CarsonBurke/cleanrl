@@ -24,7 +24,8 @@ held .633 / .374 / .265, floor .836 / .608 / .509, lived .888 / .663 / .622 (± 
 
 Limits. It never loses, in the mean, against the weights at birth; it says nothing of how far the best is. Most of what is won may be climbing that needed no
 news: `G² / Λ` before a landing is there whether or not it is seen, and what a short step leaves is counted again next turn. `F t` holds the
-weights from `t` on though they will go on learning, so the worth of looking on purpose is not in the pull, and weights at rest may stay there.
+weights from `t` on though they will go on learning: if the acts don't read a memory that writes itself, the worth of looking on purpose is not in the
+pull. `BamdpMemoryInside` puts it there.
 `K` is a bound weight by weight, so it must hold what weights moved together do to each other, and with many weights that is dear.
 Bodies must have a `K` with a mean: hitting the ground may leave none. `seen` may be any news at all here; that it is what the
 agent's own landings tell, and the weights at birth the same in all bodies, is for who uses it. Having `G` and `Λ` cheaply is open.
