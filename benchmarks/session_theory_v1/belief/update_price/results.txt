@@ -4357,3 +4357,76 @@ at 300,000 turns, critic rate 3e-5, quiet pay 16.25
     last   10 turns: act part size 0.015 share -1.91 (+-1.17), level size 0.485 share -1.21 (+-0.02)
     last  100 turns: act part size 0.046 share +0.61 (+-0.53), level size 0.865 share +1.86 (+-0.02)
     last 1000 turns: act part size 0.072 share +0.64 (+-0.32), level size 5.915 share +1.20 (+-0.00)
+== early.py (body stood up every 1,000 turns)
+doubt before the past rows 0.1703, after 0.1577, likeliest rate 0.0e+00 (weight 0.04)
+early ascent luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.58 | act spread rms 0.0986, memory holds possible 0.1577 | acts moved 0.237 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.24 | quiet pay 12.025
+  turn   501 | lived pay 10.94 | act spread rms 0.0958, memory holds possible 0.1577 | acts moved 0.289 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.89 | quiet pay 12.055
+  turn  2500 | lived pay 10.82 | act spread rms 0.0954, memory holds possible 0.1577 | acts moved 0.332 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.47 | quiet pay 7.874
+  turn  5000 | lived pay 5.92 | act spread rms 0.0925, memory holds possible 0.1577 | acts moved 0.340 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.00 | quiet pay 10.533
+  turn  7500 | lived pay 10.43 | act spread rms 0.1805, memory holds possible 0.1577 | acts moved 0.362 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.42 | quiet pay 12.136
+  turn 10000 | lived pay 11.25 | act spread rms 0.0912, memory holds possible 0.1577 | acts moved 0.351 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 4.14 | quiet pay 12.102
+  turn 12500 | lived pay 11.52 | act spread rms 0.0916, memory holds possible 0.1577 | acts moved 0.346 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 2.92 | quiet pay 11.724
+  turn 15000 | lived pay 11.88 | act spread rms 0.0971, memory holds possible 0.1577 | acts moved 0.367 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 2.85 | quiet pay 12.148
+  turn 17500 | lived pay 9.16 | act spread rms 0.4736, memory holds possible 0.1577 | acts moved 0.383 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 4.43 | quiet pay 11.711
+  turn 20000 | lived pay 9.80 | act spread rms 0.3996, memory holds possible 0.1577 | acts moved 0.374 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.22 | quiet pay 10.509
+  turn 22500 | lived pay 8.33 | act spread rms 0.0943, memory holds possible 0.1577 | acts moved 0.387 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.24 | quiet pay 8.974
+  turn 25000 | lived pay 6.87 | act spread rms 0.0954, memory holds possible 0.1577 | acts moved 0.391 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.23 | quiet pay 5.542
+  turn 27500 | lived pay 4.36 | act spread rms 0.7185, memory holds possible 0.1577 | acts moved 0.411 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.31 | quiet pay 0.038
+  turn 30000 | lived pay -0.00 | act spread rms 0.1002, memory holds possible 0.1577 | acts moved 0.401 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 1.96 | quiet pay 0.856
+  turn 32500 | lived pay 7.56 | act spread rms 0.0912, memory holds possible 0.1577 | acts moved 0.397 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.15 | quiet pay 12.760
+  turn 35000 | lived pay 11.78 | act spread rms 0.0909, memory holds possible 0.1577 | acts moved 0.388 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.25 | quiet pay 12.765
+  turn 37500 | lived pay 11.71 | act spread rms 0.0952, memory holds possible 0.1577 | acts moved 0.397 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.47 | quiet pay 13.305
+  turn 40000 | lived pay 12.39 | act spread rms 0.0946, memory holds possible 0.1577 | acts moved 0.401 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.33 | quiet pay 13.317
+  turn 42500 | lived pay 12.12 | act spread rms 0.0935, memory holds possible 0.1577 | acts moved 0.399 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.32 | quiet pay 13.340
+  turn 45000 | lived pay 12.31 | act spread rms 0.0930, memory holds possible 0.1577 | acts moved 0.400 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.29 | quiet pay 13.020
+  turn 47500 | lived pay 11.62 | act spread rms 0.0911, memory holds possible 0.1577 | acts moved 0.425 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.45 | quiet pay 13.608
+  turn 50000 | lived pay 12.45 | act spread rms 0.0913, memory holds possible 0.1577 | acts moved 0.424 | likeliest rate 0.0e+00 (weight 0.04) | wager 0.0 | critic slope at mean act 3.44 | quiet pay 13.524
+doubt before the past rows 0.1703, after 0.1577, likeliest rate 0.0e+00 (weight 0.04)
+early rule luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.67 | act spread rms 0.1258, memory holds possible 0.1522 | acts moved 0.016 | likeliest rate 4.0e-11 (weight 0.05) | wager 0.1 | critic slope at mean act 3.42 | quiet pay 11.832
+  turn   501 | lived pay 9.59 | act spread rms 0.1149, memory holds possible 0.0498 | acts moved 0.004 | likeliest rate 0.0e+00 (weight 0.08) | wager 0.2 | critic slope at mean act 4.18 | quiet pay 11.468
+  turn  2500 | lived pay 10.91 | act spread rms 0.0386, memory holds possible 0.0375 | acts moved 0.015 | likeliest rate 0.0e+00 (weight 0.08) | wager 0.2 | critic slope at mean act 4.20 | quiet pay 11.860
+  turn  5000 | lived pay 11.39 | act spread rms 0.0407, memory holds possible 0.0376 | acts moved 0.020 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.2 | critic slope at mean act 4.26 | quiet pay 11.914
+  turn  7500 | lived pay 11.37 | act spread rms 0.0398, memory holds possible 0.0376 | acts moved 0.022 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.2 | critic slope at mean act 4.50 | quiet pay 11.930
+  turn 10000 | lived pay 11.17 | act spread rms 0.0395, memory holds possible 0.0376 | acts moved 0.035 | likeliest rate 5.0e-12 (weight 0.08) | wager 0.2 | critic slope at mean act 5.73 | quiet pay 12.058
+  turn 12500 | lived pay 11.23 | act spread rms 0.0386, memory holds possible 0.0373 | acts moved 0.028 | likeliest rate 3.9e-14 (weight 0.08) | wager 0.2 | critic slope at mean act 4.44 | quiet pay 12.046
+  turn 15000 | lived pay 11.42 | act spread rms 0.0402, memory holds possible 0.0373 | acts moved 0.018 | likeliest rate 1.2e-12 (weight 0.08) | wager 0.2 | critic slope at mean act 5.79 | quiet pay 11.703
+  turn 17500 | lived pay 8.92 | act spread rms 0.0382, memory holds possible 0.0395 | acts moved 0.029 | likeliest rate 9.9e-12 (weight 0.08) | wager 0.2 | critic slope at mean act 5.53 | quiet pay 12.086
+  turn 20000 | lived pay 11.48 | act spread rms 0.0435, memory holds possible 0.0387 | acts moved 0.032 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 4.76 | quiet pay 12.143
+  turn 22500 | lived pay 11.30 | act spread rms 0.0390, memory holds possible 0.0373 | acts moved 0.024 | likeliest rate 6.2e-13 (weight 0.08) | wager 0.3 | critic slope at mean act 4.80 | quiet pay 11.959
+  turn 25000 | lived pay 11.71 | act spread rms 0.0393, memory holds possible 0.0372 | acts moved 0.027 | likeliest rate 0.0e+00 (weight 0.09) | wager 0.3 | critic slope at mean act 5.61 | quiet pay 12.057
+  turn 27500 | lived pay 11.37 | act spread rms 0.0378, memory holds possible 0.0374 | acts moved 0.028 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.94 | quiet pay 11.990
+  turn 30000 | lived pay 11.68 | act spread rms 0.0400, memory holds possible 0.0375 | acts moved 0.034 | likeliest rate 5.0e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.71 | quiet pay 12.127
+  turn 32500 | lived pay 11.32 | act spread rms 0.0400, memory holds possible 0.0377 | acts moved 0.038 | likeliest rate 5.0e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.88 | quiet pay 12.146
+  turn 35000 | lived pay 11.49 | act spread rms 0.0388, memory holds possible 0.0373 | acts moved 0.041 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.05 | quiet pay 12.177
+  turn 37500 | lived pay 11.46 | act spread rms 0.0396, memory holds possible 0.0372 | acts moved 0.042 | likeliest rate 1.2e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.66 | quiet pay 12.213
+  turn 40000 | lived pay 11.68 | act spread rms 0.0397, memory holds possible 0.0373 | acts moved 0.046 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 6.37 | quiet pay 12.234
+  turn 42500 | lived pay 11.46 | act spread rms 0.0380, memory holds possible 0.0373 | acts moved 0.050 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 4.93 | quiet pay 12.235
+  turn 45000 | lived pay 11.69 | act spread rms 0.0379, memory holds possible 0.0372 | acts moved 0.047 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.24 | quiet pay 12.211
+  turn 47500 | lived pay 11.41 | act spread rms 0.0387, memory holds possible 0.0377 | acts moved 0.049 | likeliest rate 5.0e-12 (weight 0.09) | wager 0.3 | critic slope at mean act 5.38 | quiet pay 12.224
+  turn 50000 | lived pay 11.76 | act spread rms 0.0386, memory holds possible 0.0373 | acts moved 0.041 | likeliest rate 2.5e-12 (weight 0.08) | wager 0.3 | critic slope at mean act 5.02 | quiet pay 12.012
+doubt before the past rows 0.1703, after 0.1577, likeliest rate 0.0e+00 (weight 0.04)
+early held luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.55 | act spread rms 0.0994, memory holds possible 0.1461 | acts moved 0.005 | likeliest rate 9.7e-15 (weight 0.04) | wager 0.0 | critic slope at mean act 3.63 | quiet pay 11.490
+  turn   501 | lived pay 10.32 | act spread rms 0.0981, memory holds possible 0.0675 | acts moved 0.006 | likeliest rate 8.0e-11 (weight 0.05) | wager 0.1 | critic slope at mean act 4.34 | quiet pay 11.438
+  turn  2500 | lived pay 10.64 | act spread rms 0.0999, memory holds possible 0.0414 | acts moved 0.006 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 4.38 | quiet pay 11.579
+  turn  5000 | lived pay 10.70 | act spread rms 0.0997, memory holds possible 0.0397 | acts moved 0.006 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 4.64 | quiet pay 11.593
+  turn  7500 | lived pay 10.88 | act spread rms 0.0999, memory holds possible 0.0396 | acts moved 0.008 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 5.14 | quiet pay 11.574
+  turn 10000 | lived pay 11.14 | act spread rms 0.0964, memory holds possible 0.0389 | acts moved 0.009 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 4.92 | quiet pay 11.494
+  turn 12500 | lived pay 10.91 | act spread rms 0.0941, memory holds possible 0.0388 | acts moved 0.012 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 5.92 | quiet pay 11.690
+  turn 15000 | lived pay 11.21 | act spread rms 0.0983, memory holds possible 0.0384 | acts moved 0.012 | likeliest rate 0.0e+00 (weight 0.08) | wager 0.1 | critic slope at mean act 5.70 | quiet pay 11.640
+  turn 17500 | lived pay 11.11 | act spread rms 0.0961, memory holds possible 0.0386 | acts moved 0.013 | likeliest rate 0.0e+00 (weight 0.08) | wager 0.1 | critic slope at mean act 5.20 | quiet pay 11.722
+  turn 20000 | lived pay 11.03 | act spread rms 0.0965, memory holds possible 0.0389 | acts moved 0.016 | likeliest rate 0.0e+00 (weight 0.07) | wager 0.1 | critic slope at mean act 6.32 | quiet pay 11.618
+  turn 22500 | lived pay 10.99 | act spread rms 0.0952, memory holds possible 0.0387 | acts moved 0.016 | likeliest rate 0.0e+00 (weight 0.08) | wager 0.2 | critic slope at mean act 5.72 | quiet pay 11.780
+  turn 25000 | lived pay 11.33 | act spread rms 0.0978, memory holds possible 0.0408 | acts moved 0.021 | likeliest rate 5.0e-12 (weight 0.07) | wager 0.2 | critic slope at mean act 4.70 | quiet pay 11.920
+  turn 27500 | lived pay 11.04 | act spread rms 0.0990, memory holds possible 0.1267 | acts moved 0.118 | likeliest rate 2.0e-08 (weight 0.66) | wager -0.1 | critic slope at mean act 4.35 | quiet pay 10.943
+  turn 30000 | lived pay 11.12 | act spread rms 0.0971, memory holds possible 0.1211 | acts moved 0.065 | likeliest rate 2.0e-08 (weight 0.32) | wager -0.1 | critic slope at mean act 4.58 | quiet pay 12.080
+  turn 32500 | lived pay 10.84 | act spread rms 0.0950, memory holds possible 0.1127 | acts moved 0.077 | likeliest rate 1.0e-08 (weight 0.20) | wager -0.2 | critic slope at mean act 4.44 | quiet pay 11.704
+  turn 35000 | lived pay 11.08 | act spread rms 0.0975, memory holds possible 0.0828 | acts moved 0.066 | likeliest rate 8.0e-11 (weight 0.23) | wager -0.1 | critic slope at mean act 4.66 | quiet pay 11.849
+  turn 37500 | lived pay 11.26 | act spread rms 0.0964, memory holds possible 0.0705 | acts moved 0.058 | likeliest rate 8.0e-11 (weight 0.49) | wager -0.1 | critic slope at mean act 4.37 | quiet pay 11.986
+  turn 40000 | lived pay 11.46 | act spread rms 0.0946, memory holds possible 0.0712 | acts moved 0.080 | likeliest rate 8.0e-11 (weight 0.45) | wager -0.1 | critic slope at mean act 4.43 | quiet pay 11.653
+  turn 42500 | lived pay 11.00 | act spread rms 0.0956, memory holds possible 0.0751 | acts moved 0.058 | likeliest rate 8.0e-11 (weight 0.36) | wager -0.1 | critic slope at mean act 4.63 | quiet pay 12.193
+  turn 45000 | lived pay 11.48 | act spread rms 0.0953, memory holds possible 0.0722 | acts moved 0.062 | likeliest rate 8.0e-11 (weight 0.40) | wager -0.1 | critic slope at mean act 5.29 | quiet pay 12.121
+  turn 47500 | lived pay 11.35 | act spread rms 0.0977, memory holds possible 0.0738 | acts moved 0.077 | likeliest rate 8.0e-11 (weight 0.34) | wager 0.0 | critic slope at mean act 4.94 | quiet pay 12.208
+  turn 50000 | lived pay 11.29 | act spread rms 0.0956, memory holds possible 0.0785 | acts moved 0.099 | likeliest rate 1.6e-10 (weight 0.21) | wager -0.0 | critic slope at mean act 4.52 | quiet pay 11.797
