@@ -4,6 +4,8 @@ import Mathlib.Tactic
 /-!
 # One body, one life: later steps tell what earlier departures were worth
 
+**A side result, not the Bayes-adaptive problem:** no prior, no belief, no worth of finding out.
+
 From `BamdpNoTrap` on, looking and use were followed by the slope of the mean over many lives, with something hidden that differs from life to life. Here is one body and one life. What the agent knows is its weights `x`, what is hidden is which way is up, `g`, and use is the step its weights take.
 
 A stretch: act at `x + w`, `w` drawn afresh, get `g · (x + w) - a |w|² + e`, `e` noise, and step by `η (what came - b) w`, `b` any baseline that goes by the weights and the turns left. Draws are even, `u` each way, `D` ways.

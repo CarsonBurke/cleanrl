@@ -6,6 +6,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 /-!
 # How long a departure's credit lasts is the body's to say
 
+**A side result, not the Bayes-adaptive problem:** no prior, no belief, no worth of finding out.
+
 `BamdpBentBody`: what a departure brings comes later, through the weights. To credit it there the agent carries `z`, how far earlier spread moved the weights, and pays each later slope along it. In the reader's runs `z` was let fade by .99 a stretch, a number set by hand. Here is what the life itself asks for.
 
 The weights follow the mean of their steps, `x' = x + η e^l d x`, `d` the slope of the return `R`, `l` the log of the spread, held through the life. Noise in the steps is left out.

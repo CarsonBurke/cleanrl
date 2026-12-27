@@ -5,6 +5,8 @@ import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # One body with a bend: which reading of one life can be trusted
 
+**A side result, not the Bayes-adaptive problem:** no prior, no belief, no worth of finding out.
+
 `BamdpOneBody` had a return that rises alike everywhere. Here `R x` is any mean return at weights `x`, `d x` its slope there. From weights `x`, with turns left, a stretch ends in `o` with weight `p`, and the weights step by `st`, whose mean is `c d x` (`step_mean`: `c = η u` for steps by return times departure, whatever even price the bend puts on them).
 
 * `products_below`: if `R` lies below its tangents, the products of each step with all steps before it are, in the mean, at most `c` times what the life gained over staying put. So they can only say too little: a sum above the price means that departures paid, one below it means nothing.
