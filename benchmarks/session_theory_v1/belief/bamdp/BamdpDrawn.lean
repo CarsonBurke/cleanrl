@@ -8,13 +8,13 @@ import BamdpShapeConvex
 * `close`: `loss U ≤ drawn ≤ (1 + δ) loss U`. `δ` is how much one draw shows beside what was known at BIRTH: the mean of `(w ⬝ y)² (w ⬝ Λ⁻¹ w)` is at most `δ` times that of `(w ⬝ y)²`, for each `y`. `if_small`: it is enough that `w ⬝ Λ⁻¹ w ≤ δ` for every draw.
 * `shallow`: so let no step of ONE size `e` from `U` toward `U'` lower what is lost, `U` and the shape stepped to being drawn so. Then what is lost at `U` times `e - δ (1 - e)` is at most `(1 + δ) e` times `loss U'`. At `e = 1 / 2`: at most `(1 + δ) / (1 - δ)` times.
 
-**Reading.** False tops are there, but only as deep as one draw is telling. Where each turn shows little beside what was known, any top that holds against steps well larger than `δ` is about as good as the best. A small false top is one that smaller steps don't leave and larger ones do.
+**Reading.** False tops are there, but only as deep as one draw is telling. A top WORSE than the factor is left by a step of size `e`. One within it may hold against nearly every step: with one normal look, uses `(1, 0)` and `(0, .1)`, prices `1.988` and `.018788`, from `diag (.001008, 0)` toward the better `diag (0, .01091)` only steps of about `.98` and more help (by numbers). So false tops may be there, and wide, but not deep where each turn shows little. It says something only if `δ < e / (1 - e)`.
 
 ## Limits
 
 * Units: noise 1. Draws have mean square `U t` and are such that what one shows beyond its mean doesn't go with what another does (`cross`; so it is for independent draws, by hand).
-* `δ` has to be small for BOTH shapes, and by `early` the one hill would have all looking at the first turn. So the best to compare with is the best among shapes that look a little at a time. How much that puts on for the delay isn't here.
-* For normal draws `δ` is at most three times the largest `tr (Λ⁻¹ U t)`, by hand.
+* `shallow` takes `f` and `g` as numbers: `close` gives `hf` with no `δ`, and `hg` for the shape stepped to, whose `δ` it is. Small at both ends is enough for that with normal draws. If departures cost the same at all turns, by `early` the one hill may as well have all looking at the first turn. So the best to compare with is the best among shapes that look a little at a time. How much that puts on for the delay isn't here.
+* Finitely many outcomes in Lean. For normal draws `δ` is at most three times the largest `tr (Λ⁻¹ U t)`, by hand.
 * `δ` beside what was known at birth, not at that turn; the latter would be less.
 * Linear and near the old way, as all of `BamdpShapeConvex`; and about the true mean, not what a few lives show of it.
 -/

@@ -7,10 +7,10 @@ import BamdpShapeConvex
 
 It looks once in each of the `D` directions, at the first `D` turns, all as far, and then never again.
 
-* `plain_life`: it loses at most `D K / l + √(2 a D K T)` in `T` turns. `K` is how much hangs on the hidden at a turn, `l` what was known at birth in the least known direction, `a` the price of a departure over the noise.
+* `plain_life`: it loses at most `D K / l + √(2 a D K T)` in `T` turns. `K` is how much hangs on the hidden at a turn, `l` what was known at birth in the least known direction, `a` the price of a departure as large as the noise (price times noise).
 * `top`: so does no worse any shape that no small step betters. By `BamdpShapeConvex` that is where a slope of `loss` in the shape can end; not so for an agent that draws one departure a turn. `plain_life` is of real departures, one a turn.
 
-**Reading.** The loss for each turn goes to nought like `1 / √T`, whatever the hidden is. With `K` in proportion to `D` this is `D √T`, from memory the order that no agent can beat for a linear hidden and `D` directions; here only the upper side is shown.
+**Reading.** The MEAN loss a turn goes to nought like `1 / √T`, with `K`, `a` and `l > 0` fixed; the few turns that look cost more the longer the life. With `K` in proportion to `D` this is `D √T`, from memory the order that no agent can beat in the worst case for a linear hidden and `D` directions; here only the upper side is shown.
 The dearness of birth, `D K / l`, is paid once.
 
 ## Limits

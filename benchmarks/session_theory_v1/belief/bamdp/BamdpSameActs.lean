@@ -9,11 +9,13 @@ import BamdpHillTop
 * `once_known`: so if the first `2 D` acts go off both ways from the old act in each direction, then at every later turn, WHATEVER is done from then on, not knowing costs at most `K / (l + 2 c² / v)`.
 * `shared`: with departures of a fit size, the prices of those departures and what not knowing costs over `T` turns come to at most `2 D K / l + √(2 a v D K T)`.
 
-**Reading.** That one body does both is no bar: the order in `D`, `K` and `T` is that of `BamdpHillTop`. Later acts can only add to what is known.
+**Reading.** The upper bound has the same order in `D`, `K` and `T` as that of `BamdpHillTop`. Later acts can only add to what is known.
 
 ## Limits
 
-* An upper side by a life that is easy to write down; its stages and its size are of the proof and not for an agent. That the loss is still ONE HILL when acts are shared is not shown, and I don't expect it as it stands: what is shown goes as the square of the whole act.
+* An upper side by a life that is easy to write down; its stages and its size are of the proof and not for an agent. Whether the loss is still one hill when acts are shared is for `BamdpSharedHill`.
+* In the first `2 D` turns the act is held about `h`, so what is lost there is by what was known at BIRTH, more than the sum in `shared` counts; the right side covers that too (`at_birth`). The price of any later departure is not counted.
+* The departures are of size `T ^ (1/4)`.
 * `K` bounds what matters at each turn, whatever was done. By hand: that a turn's loss is the price of the departure and the cost of not knowing, which needs a pay that is quadratic about the best act and a departure even in sign; and that doubt is `S⁻¹` also when later acts hang on what was seen, which holds for a normal prior and normal noise.
 * Linear in the hidden, near the old way.
 -/
@@ -110,7 +112,7 @@ lemma whole_doubt : ∑ t, ∑ i, doubt (after Λ v q t) (x t i) ≤ 2 * D * (K 
 
 omit up down in
 include K0 hT in
-/-- **One body for both.** `c` is how far the `2 D` departures go, each at the price `a c² / 2`; what is done after them is free. -/
+/-- **One body for both.** `c` is how far the `2 D` departures go, each at the price `a c² / 2`; what is done after them is arbitrary, and its price isn't counted. -/
 theorem shared (D0 : 0 < D) {a : ℝ} (a0 : 0 < a) : ∃ c : ℝ, 0 < c ∧ ∀ (h : Fin D → ℝ) (q : Fin T → Fin D → ℝ),
     (∀ i : Fin D, q ⟨2 * i, by omega⟩ = h + c • Pi.single i 1) → (∀ i : Fin D, q ⟨2 * i + 1, by omega⟩ = h - c • Pi.single i 1) →
       2 * D * (a * c ^ 2 / 2) + ∑ t, ∑ i, doubt (after Λ v q t) (x t i) ≤ 2 * D * K / l + √(2 * a * v * D * K * T) := by
