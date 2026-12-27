@@ -3560,7 +3560,7 @@ run 700 k spread 0.1108, pay 17.02
 run 800 k spread 0.1077, pay 16.97
 run 900 k spread 0.1146, pay 16.67
 run 1000 k spread 0.1106, pay 16.94
-== spread_shape.py (cut at two minutes; the last two sizes not run)
+== spread_shape.py (cut at two minutes; sizes missing below were not run)
  p  n bends | over p*d: even spread | best shape (gap to its bound) | cost share of the dearest half of places under best
  12  4 10^+-0.0 | 1.00 | 1.00 (1.00) | 0.50
  12  4 10^+-0.5 | 1.48 | 1.00 (1.00) | 0.50
@@ -3572,3 +3572,25 @@ run 1000 k spread 0.1106, pay 16.94
  12 40 10^+-0.5 | 0.76 | 0.54 (1.36) | 0.73
  12 40 10^+-1.0 | 0.49 | 0.38 (1.28) | 0.81
  48 40 10^+-0.0 | 1.00 | 0.97 (1.14) | 0.53
+== own_doubt.py
+seed 1, life loss over s sqrt(2 p d N)
+p  1 d 1 places  1 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.19 x1 0.99 x2 1.25, even x1 0.99 | N=3,000 lived: own 0.90 (0.06), x1 0.87 (0.05), x2 1.19 (0.03)
+p 12 d 3 places  4 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.15 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.79 (0.02), x1 0.79 (0.01), x2 1.17 (0.01)
+p 12 d 3 places  4 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.97, 1/bend x.5 1.09 x1 0.95 x2 1.24, even x1 1.43 | N=3,000 lived: own 0.67 (0.01), x1 0.79 (0.01), x2 1.16 (0.01)
+p 12 d 3 places 40 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.87, 1/bend x.5 1.15 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.74 (0.02), x1 0.80 (0.01), x2 1.17 (0.01)
+p 12 d 3 places 40 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.67, 1/bend x.5 1.18 x1 0.98 x2 1.25, even x1 0.74 | N=3,000 lived: own 0.61 (0.01), x1 0.90 (0.02), x2 1.22 (0.01)
+p 48 d 3 places 40 bends 10^+-0.5 | N=1e6 expected rows: own doubt 0.91, 1/bend x.5 1.04 x1 0.93 x2 1.23, even x1 0.91
+seed 2, life loss over s sqrt(2 p d N)
+p  1 d 1 places  1 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.19 x1 0.99 x2 1.25, even x1 0.99 | N=3,000 lived: own 0.86 (0.05), x1 0.84 (0.05), x2 1.19 (0.03)
+p 12 d 3 places  4 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.15 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.77 (0.02), x1 0.83 (0.02), x2 1.19 (0.01)
+p 12 d 3 places  4 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.94, 1/bend x.5 1.00 x1 0.92 x2 1.23, even x1 1.28 | N=3,000 lived: own 0.47 (0.01), x1 0.72 (0.02), x2 1.13 (0.01)
+p 12 d 3 places 40 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.89, 1/bend x.5 1.15 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.73 (0.02), x1 0.82 (0.02), x2 1.18 (0.01)
+p 12 d 3 places 40 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.69, 1/bend x.5 1.18 x1 0.98 x2 1.25, even x1 0.75 | N=3,000 lived: own 0.64 (0.01), x1 0.86 (0.02), x2 1.19 (0.01)
+p 48 d 3 places 40 bends 10^+-0.5 | N=1e6 expected rows: own doubt 0.90, 1/bend x.5 1.06 x1 0.94 x2 1.23, even x1 0.90
+seed 3, life loss over s sqrt(2 p d N)
+p  1 d 1 places  1 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.19 x1 0.99 x2 1.25, even x1 0.99 | N=3,000 lived: own 0.85 (0.05), x1 0.84 (0.04), x2 1.18 (0.02)
+p 12 d 3 places  4 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.99, 1/bend x.5 1.15 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.80 (0.02), x1 0.82 (0.01), x2 1.18 (0.01)
+p 12 d 3 places  4 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.96, 1/bend x.5 1.07 x1 0.94 x2 1.23, even x1 1.32 | N=3,000 lived: own 0.62 (0.02), x1 0.76 (0.01), x2 1.15 (0.01)
+p 12 d 3 places 40 bends 10^+-0.0 | N=1e6 expected rows: own doubt 0.89, 1/bend x.5 1.14 x1 0.97 x2 1.24, even x1 0.97 | N=3,000 lived: own 0.68 (0.01), x1 0.78 (0.01), x2 1.16 (0.01)
+p 12 d 3 places 40 bends 10^+-1.0 | N=1e6 expected rows: own doubt 0.69, 1/bend x.5 1.18 x1 0.98 x2 1.25, even x1 0.76 | N=3,000 lived: own 0.64 (0.02), x1 0.88 (0.02), x2 1.20 (0.01)
+p 48 d 3 places 40 bends 10^+-0.5 | N=1e6 expected rows: own doubt 0.90, 1/bend x.5 1.05 x1 0.94 x2 1.23, even x1 0.90
