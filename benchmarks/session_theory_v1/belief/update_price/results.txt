@@ -408,3 +408,17 @@ held at 900k, pay a turn 18.28
    7000 updates: price [0.077, 0.092, 0.008] | mean mistake on own fresh turns +0.442, on the last stretch it was fitted on +0.648
   15000 updates: price [0.107, 0.145, 0.081] | mean mistake on own fresh turns +0.059, on the last stretch it was fitted on +0.375
   31000 updates: price [0.122, 0.169, 0.108] | mean mistake on own fresh turns -0.230, on the last stretch it was fitted on +0.153
+700k stall of price: act spread by dimension [0.042 0.067 0.082 0.052 0.069 0.108]
+  way 0.05 acts by 0.005 | v a turn: median 0.0384, turns where it is infinite 0.0% | sum of the finite v 64.8, log D at lambda=2 (finite turns) 114 | KL over 1000 turns 33.3 nats
+  way 0.10 acts by 0.010 | v a turn: median 0.154, turns where it is infinite 0.0% | sum of the finite v 325, log D at lambda=2 (finite turns) 391 | KL over 1000 turns 139 nats
+  way 0.20 acts by 0.020 | v a turn: median 0.731, turns where it is infinite 0.0% | sum of the finite v 6.08e+36, log D at lambda=2 (finite turns) 1.29e+03 | KL over 1000 turns 667 nats
+  way 0.30 acts by 0.031 | v a turn: median 2.22, turns where it is infinite 0.0% | sum of the finite v 3.81e+13, log D at lambda=2 (finite turns) 2.29e+03 | KL over 1000 turns 1.67e+03 nats
+  way 0.60 acts by 0.058 | v a turn: median 76, turns where it is infinite 0.0% | sum of the finite v 6.26e+30, log D at lambda=2 (finite turns) 6.89e+03 | KL over 1000 turns 8.53e+03 nats
+  way 1.00 acts by 0.092 | v a turn: median 9.63e+04, turns where it is infinite 0.0% | sum of the finite v 9.89e+36, log D at lambda=2 (finite turns) 1.52e+04 | KL over 1000 turns 3.44e+04 nats
+700k stall of small: act spread by dimension [0.052 0.086 0.105 0.065 0.088 0.133]
+  way 0.05 acts by 0.004 | v a turn: median 0.0258, turns where it is infinite 0.0% | sum of the finite v 1.98e+08, log D at lambda=2 (finite turns) 83.8 | KL over 1000 turns 22.6 nats
+  way 0.10 acts by 0.007 | v a turn: median 0.101, turns where it is infinite 0.0% | sum of the finite v 1.34e+11, log D at lambda=2 (finite turns) 259 | KL over 1000 turns 85.8 nats
+  way 0.20 acts by 0.014 | v a turn: median 0.41, turns where it is infinite 0.0% | sum of the finite v 2.73e+16, log D at lambda=2 (finite turns) 793 | KL over 1000 turns 377 nats
+  way 0.30 acts by 0.021 | v a turn: median 1.02, turns where it is infinite 0.0% | sum of the finite v 5.85e+32, log D at lambda=2 (finite turns) 1.46e+03 | KL over 1000 turns 920 nats
+  way 0.60 acts by 0.043 | v a turn: median 9.18, turns where it is infinite 0.0% | sum of the finite v 1.12e+33, log D at lambda=2 (finite turns) 3.78e+03 | KL over 1000 turns 5.06e+03 nats
+  way 1.00 acts by 0.073 | v a turn: median 214, turns where it is infinite 0.0% | sum of the finite v 1.68e+38, log D at lambda=2 (finite turns) 8.07e+03 | KL over 1000 turns 2.21e+04 nats
