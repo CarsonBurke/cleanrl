@@ -1632,3 +1632,13 @@ case 2: best 85.844 | bought along directions [-0.    0.77 25.84 35.13] | least 
 case 3: best 123.255 | bought along directions [ 2.12  6.69 18.14 38.56] | least of G -3.5e-08, |GX| 4.2e-07 | best of 300 other plans 123.530 | never looking 890.738
 case 4: best 94.752 | bought along directions [ 1.91  6.85 30.91 74.67] | least of G -1.2e-08, |GX| 3.1e-07 | best of 300 other plans 94.803 | never looking 1794.410
 case 5: best 112.423 | bought along directions [ 1.19 13.28 23.39 76.58] | least of G -7.5e-12, |GX| 1.3e-10 | best of 300 other plans 112.626 | never looking 2333.824
+
+== speed.py
+pay only                     speed per loss   N 100: 31 +- 1 (H_N 23, B 11.7) | N 1000: 86 +- 4 (H_N 70, B 33.9) | N 10000: 249 +- 10 (H_N 211, B 102.9)
+pay only                     always the mean  N 100: 169 +- 15 (H_N 23, B 11.7) | N 1000: 1679 +- 148 (H_N 70, B 33.9) | N 10000: 16772 +- 1480 (H_N 211, B 102.9)
+pay twice                    speed per loss   N 100: 22 +- 1 (H_N 21, B 11.0) | N 1000: 62 +- 2 (H_N 67, B 33.0) | N 10000: 177 +- 6 (H_N 206, B 101.6)
+pay twice                    always the mean  N 100: 158 +- 14 (H_N 21, B 11.0) | N 1000: 1449 +- 126 (H_N 67, B 33.0) | N 10000: 13920 +- 1235 (H_N 206, B 101.6)
+pay and quarter turn         speed per loss   N 100: 12 +- 1 (H_N 8, B 3.4) | N 1000: 20 +- 1 (H_N 15, B 4.6) | N 10000: 31 +- 3 (H_N 25, B 5.9)
+pay and quarter turn         always the mean  N 100: 58 +- 4 (H_N 8, B 3.4) | N 1000: 81 +- 7 (H_N 15, B 4.6) | N 10000: 139 +- 30 (H_N 25, B 5.9)
+pay and a fixed sideways .3  speed per loss   N 100: 27 +- 1 (H_N 19, B 11.5) | N 1000: 64 +- 3 (H_N 49, B 24.7) | N 10000: 136 +- 9 (H_N 109, B 46.1)
+pay and a fixed sideways .3  always the mean  N 100: 95 +- 8 (H_N 19, B 11.5) | N 1000: 589 +- 65 (H_N 49, B 24.7) | N 10000: 2693 +- 458 (H_N 109, B 46.1)
