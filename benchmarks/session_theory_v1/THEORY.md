@@ -2833,6 +2833,19 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   A 4,096-number squeeze keeps 73 to 90 percent of the foreseen climb (with hang), 1,024 numbers about a quarter to two fifths.
   Limits: two lives of one body; 15,000 rows stand for all; the slopes also move because policy, encoder and targets do, and because the learner lags, so
   agreement in size is not proof that the doubt is a posterior; the climb formula assumes one local hill per joint.
+- **One actor for judged and lived acts sits where its own price is flat** (price_probe.py). The news of a row is counted from the act the critic takes for
+  granted at the next place. If that is also the act lived, the slope of the price there is about a hundredth of pay's, however much there is to learn beside
+  it. The performance difference identity gives the split without a new term: a life of b is worth V_mu plus the sum of A_mu(s, b(s)) along b's path, so mu
+  climbs pay and is judged, b lives and climbs Q_mu + price + what follows. With all weights in doubt telling bends more than pay does at most joints
+  (30k: median 6.1 against 4.6 and 1.4 against .3), so mu is a point b leaves.
+- **What follows must carry its cost** (Astra). D = A_mu + price + g D(next). A critic of later telling alone prefers a place where 4 is learnt for 3 to one
+  where 2 is learnt for a half.
+- **Slope changes of the right size need not be usable by one actor** (Astra): places with slopes +m and -m under one shared command gain nothing. Checked: by the
+  actor's straight-line response one set of weights follows 10 to 27 percent on held-out episodes (one_actor_lazy.py), but the real later actors took 2.9 to
+  4.0 a turn at old places by the later critic's reading, 55 to 62 percent of acts free at every place and .68 to .92 of the local-hill formula
+  (one_actor.py). So the foreseen climb is too large by less than two on this account. The later critic is judge and teacher here, which flatters the actor.
+- **A smooth law for moving off by the doubt** (Astra, by hand): Xdot = a(m - X + C/sqrt(c) + 2CX/(C + X^2)) has the same T^(1/4) loss with nothing redrawn. C/sqrt(c) is
+  what is left of a one-spread start at birth, the last term leaves the point that stops all readings.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.
