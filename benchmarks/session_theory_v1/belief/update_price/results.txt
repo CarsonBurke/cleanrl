@@ -3016,3 +3016,82 @@ body 5 | size of V 0.76 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
    trails      rms error 0.462 0.226 0.131 0.087 0.089 0.119 0.211 | best 0.087
    leads       rms error 0.304 0.103 0.057 0.060 0.083 0.118 0.210 | best 0.057
    exact lead  rms error 0.016 0.030 0.042 0.059 0.084 0.118 0.211 | best 0.016
+== lead_own.py
+body 0 | best pay 1.090
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.2877 leads 0.2908 (change +0.0031 +- 0.0001) | last tenth 0.0775 0.0821 | error of V 0.137 0.094
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.2863 leads 0.2883 (change +0.0020 +- 0.0001) | last tenth 0.0795 0.0804 | error of V 0.091 0.082
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.2868 leads 0.2876 (change +0.0007 +- 0.0000) | last tenth 0.0801 0.0803 | error of V 0.140 0.139
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.2882 leads 0.2884 (change +0.0002 +- 0.0000) | last tenth 0.0809 0.0809 | error of V 0.262 0.261
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1043 leads 0.1060 (change +0.0017 +- 0.0001) | last tenth 0.0175 0.0195 | error of V 0.184 0.154
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1025 leads 0.1044 (change +0.0019 +- 0.0001) | last tenth 0.0182 0.0187 | error of V 0.100 0.084
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1027 leads 0.1036 (change +0.0009 +- 0.0001) | last tenth 0.0185 0.0186 | error of V 0.128 0.125
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1034 leads 0.1036 (change +0.0002 +- 0.0000) | last tenth 0.0187 0.0187 | error of V 0.235 0.234
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0358 leads 0.0362 (change +0.0004 +- 0.0000) | last tenth 0.0053 0.0059 | error of V 0.210 0.167
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0344 leads 0.0354 (change +0.0009 +- 0.0001) | last tenth 0.0056 0.0057 | error of V 0.116 0.104
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0341 leads 0.0348 (change +0.0006 +- 0.0001) | last tenth 0.0056 0.0057 | error of V 0.124 0.122
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0344 leads 0.0348 (change +0.0004 +- 0.0000) | last tenth 0.0057 0.0057 | error of V 0.223 0.222
+body 1 | best pay 0.771
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.2881 leads 0.2884 (change +0.0002 +- 0.0001) | last tenth 0.0861 0.0864 | error of V 0.100 0.081
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.2898 leads 0.2905 (change +0.0007 +- 0.0001) | last tenth 0.0872 0.0872 | error of V 0.082 0.079
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.2906 leads 0.2910 (change +0.0003 +- 0.0000) | last tenth 0.0877 0.0877 | error of V 0.132 0.132
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.2911 leads 0.2912 (change +0.0001 +- 0.0000) | last tenth 0.0882 0.0881 | error of V 0.249 0.249
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1046 leads 0.1036 (change -0.0010 +- 0.0001) | last tenth 0.0183 0.0192 | error of V 0.136 0.122
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1050 leads 0.1052 (change +0.0002 +- 0.0001) | last tenth 0.0188 0.0190 | error of V 0.084 0.078
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1058 leads 0.1060 (change +0.0002 +- 0.0001) | last tenth 0.0190 0.0190 | error of V 0.123 0.122
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1064 leads 0.1065 (change +0.0002 +- 0.0001) | last tenth 0.0192 0.0192 | error of V 0.230 0.231
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0365 leads 0.0356 (change -0.0009 +- 0.0001) | last tenth 0.0055 0.0058 | error of V 0.163 0.146
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0358 leads 0.0358 (change +0.0000 +- 0.0001) | last tenth 0.0057 0.0060 | error of V 0.094 0.088
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0362 leads 0.0364 (change +0.0002 +- 0.0001) | last tenth 0.0058 0.0060 | error of V 0.121 0.119
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0368 leads 0.0368 (change -0.0000 +- 0.0001) | last tenth 0.0060 0.0060 | error of V 0.224 0.224
+body 2 | best pay 1.140
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.2906 leads 0.2917 (change +0.0012 +- 0.0001) | last tenth 0.0833 0.0851 | error of V 0.173 0.103
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.2878 leads 0.2887 (change +0.0009 +- 0.0001) | last tenth 0.0837 0.0842 | error of V 0.108 0.094
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.2874 leads 0.2876 (change +0.0003 +- 0.0001) | last tenth 0.0837 0.0839 | error of V 0.160 0.158
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.2871 leads 0.2872 (change +0.0001 +- 0.0000) | last tenth 0.0832 0.0833 | error of V 0.294 0.294
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1088 leads 0.1082 (change -0.0005 +- 0.0002) | last tenth 0.0184 0.0203 | error of V 0.221 0.147
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1052 leads 0.1063 (change +0.0011 +- 0.0001) | last tenth 0.0184 0.0189 | error of V 0.122 0.096
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1045 leads 0.1051 (change +0.0006 +- 0.0001) | last tenth 0.0186 0.0188 | error of V 0.153 0.149
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1043 leads 0.1044 (change +0.0001 +- 0.0001) | last tenth 0.0185 0.0185 | error of V 0.277 0.276
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0386 leads 0.0381 (change -0.0005 +- 0.0002) | last tenth 0.0053 0.0068 | error of V 0.245 0.171
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0364 leads 0.0373 (change +0.0009 +- 0.0002) | last tenth 0.0055 0.0062 | error of V 0.141 0.111
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0358 leads 0.0366 (change +0.0008 +- 0.0002) | last tenth 0.0056 0.0060 | error of V 0.152 0.145
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0356 leads 0.0357 (change +0.0002 +- 0.0001) | last tenth 0.0058 0.0057 | error of V 0.267 0.266
+body 3 | best pay 1.361
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.3056 leads 0.3067 (change +0.0011 +- 0.0001) | last tenth 0.0837 0.0868 | error of V 0.137 0.136
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.3075 leads 0.3081 (change +0.0006 +- 0.0001) | last tenth 0.0851 0.0855 | error of V 0.098 0.097
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.3084 leads 0.3087 (change +0.0003 +- 0.0001) | last tenth 0.0854 0.0855 | error of V 0.153 0.153
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.3084 leads 0.3085 (change +0.0001 +- 0.0000) | last tenth 0.0853 0.0853 | error of V 0.289 0.289
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1076 leads 0.1103 (change +0.0027 +- 0.0001) | last tenth 0.0197 0.0234 | error of V 0.176 0.176
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1081 leads 0.1095 (change +0.0013 +- 0.0001) | last tenth 0.0196 0.0203 | error of V 0.100 0.099
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1090 leads 0.1093 (change +0.0004 +- 0.0001) | last tenth 0.0194 0.0195 | error of V 0.143 0.142
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1095 leads 0.1096 (change +0.0001 +- 0.0001) | last tenth 0.0194 0.0194 | error of V 0.268 0.268
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0368 leads 0.0380 (change +0.0013 +- 0.0001) | last tenth 0.0072 0.0100 | error of V 0.204 0.199
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0356 leads 0.0375 (change +0.0019 +- 0.0001) | last tenth 0.0067 0.0072 | error of V 0.115 0.114
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0361 leads 0.0365 (change +0.0005 +- 0.0001) | last tenth 0.0063 0.0062 | error of V 0.139 0.139
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0362 leads 0.0365 (change +0.0002 +- 0.0001) | last tenth 0.0060 0.0061 | error of V 0.257 0.257
+body 4 | best pay 0.939
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.2895 leads 0.2882 (change -0.0013 +- 0.0001) | last tenth 0.0928 0.0934 | error of V 0.113 0.108
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.2895 leads 0.2890 (change -0.0005 +- 0.0001) | last tenth 0.0945 0.0947 | error of V 0.092 0.090
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.2896 leads 0.2894 (change -0.0002 +- 0.0001) | last tenth 0.0951 0.0952 | error of V 0.143 0.143
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.2898 leads 0.2897 (change -0.0001 +- 0.0000) | last tenth 0.0953 0.0953 | error of V 0.267 0.267
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1078 leads 0.1071 (change -0.0007 +- 0.0001) | last tenth 0.0195 0.0202 | error of V 0.121 0.112
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1082 leads 0.1080 (change -0.0002 +- 0.0001) | last tenth 0.0204 0.0205 | error of V 0.088 0.085
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1085 leads 0.1084 (change -0.0001 +- 0.0001) | last tenth 0.0206 0.0207 | error of V 0.132 0.132
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1090 leads 0.1088 (change -0.0001 +- 0.0001) | last tenth 0.0208 0.0208 | error of V 0.247 0.247
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0396 leads 0.0386 (change -0.0011 +- 0.0001) | last tenth 0.0056 0.0060 | error of V 0.133 0.120
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0379 leads 0.0378 (change -0.0001 +- 0.0001) | last tenth 0.0061 0.0062 | error of V 0.088 0.085
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0382 leads 0.0382 (change -0.0000 +- 0.0001) | last tenth 0.0063 0.0064 | error of V 0.128 0.127
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0384 leads 0.0384 (change +0.0000 +- 0.0001) | last tenth 0.0065 0.0064 | error of V 0.237 0.237
+body 5 | best pay 1.544
+   acts 0.003 critic 0.003 | given up, whole life: trails 0.3156 leads 0.3109 (change -0.0048 +- 0.0001) | last tenth 0.0800 0.0820 | error of V 0.157 0.140
+   acts 0.003 critic 0.010 | given up, whole life: trails 0.3138 leads 0.3122 (change -0.0015 +- 0.0001) | last tenth 0.0812 0.0818 | error of V 0.099 0.096
+   acts 0.003 critic 0.030 | given up, whole life: trails 0.3136 leads 0.3130 (change -0.0006 +- 0.0001) | last tenth 0.0814 0.0816 | error of V 0.146 0.145
+   acts 0.003 critic 0.100 | given up, whole life: trails 0.3134 leads 0.3134 (change -0.0001 +- 0.0000) | last tenth 0.0814 0.0815 | error of V 0.270 0.269
+   acts 0.010 critic 0.003 | given up, whole life: trails 0.1150 leads 0.1130 (change -0.0020 +- 0.0001) | last tenth 0.0187 0.0202 | error of V 0.208 0.186
+   acts 0.010 critic 0.010 | given up, whole life: trails 0.1120 leads 0.1113 (change -0.0007 +- 0.0001) | last tenth 0.0194 0.0199 | error of V 0.105 0.096
+   acts 0.010 critic 0.030 | given up, whole life: trails 0.1116 leads 0.1114 (change -0.0002 +- 0.0001) | last tenth 0.0195 0.0197 | error of V 0.132 0.131
+   acts 0.010 critic 0.100 | given up, whole life: trails 0.1115 leads 0.1113 (change -0.0001 +- 0.0001) | last tenth 0.0195 0.0195 | error of V 0.244 0.244
+   acts 0.030 critic 0.003 | given up, whole life: trails 0.0426 leads 0.0408 (change -0.0018 +- 0.0003) | last tenth 0.0067 0.0061 | error of V 0.234 0.200
+   acts 0.030 critic 0.010 | given up, whole life: trails 0.0382 leads 0.0379 (change -0.0002 +- 0.0001) | last tenth 0.0058 0.0060 | error of V 0.124 0.113
+   acts 0.030 critic 0.030 | given up, whole life: trails 0.0374 leads 0.0371 (change -0.0002 +- 0.0001) | last tenth 0.0059 0.0059 | error of V 0.129 0.126
+   acts 0.030 critic 0.100 | given up, whole life: trails 0.0370 leads 0.0370 (change +0.0000 +- 0.0001) | last tenth 0.0058 0.0059 | error of V 0.231 0.231
