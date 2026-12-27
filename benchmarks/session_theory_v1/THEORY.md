@@ -1867,3 +1867,10 @@ the sum of `x ⬝ (Λ + ∑ U s)⁻¹ x` over the things that matter. So the los
 * So in the covariance of what is done, seeking news is one hill. In the means or the weights of an agent that isn't shown. Which directions, how far, and which must go together is its top. No bonus, no price on doubt; the agent need not hold the doubt, it is here only as what the return hangs on.
 * By hand: that this is what such a life loses; the hidden enters linearly, pay is quadratic near the old way, noise and doubt as if normal. What the acts of use show by the way is left out. A turn has one departure and not a covariance, so a life lived so loses at least this much.
 * A hill in the TRUE return. To see its slope takes lives, and `U` has some `D²` parts (`BamdpHowManyLives`).
+
+**Look as far as what is seen is used** (`BamdpLookAsUsed`; no independent review yet). Where that hill has its top, in the agent's own terms. Let an agent depart by `w` at some turn, and let its later acts read what it saw with weights `r j`. To go `c` times as far and to read `1 / c` as strongly changes the price by `c²`, the noise let in by reading by `1 / c²`,
+and nothing else, however good or bad the agent is (`rescaled`). So wherever the return can't be bettered, the price of each look IS the noise that later acts let in by reading it, `w ⬝ A w / 2 = v ∑ (r j)²` (`balance`); else `(√price - √noise)²` can be saved (`out_of_balance`). A shape is best of all if no departure is cheaper than what later uses
+make of it, and those made cost just that (`best_if`), and that use is the weight with which the best reader reads the look (`read_right`).
+
+* What makes a look worth its price is that later acts hang on it: not that something is unknown, nor that a forecast was off. This is where a price on doubt went wrong.
+* It is a check and no rule to install. The old way is in balance too, `0 = 0`, so it finds nothing by itself. It needs that a departure shows linearly, is read linearly and costs its square.
