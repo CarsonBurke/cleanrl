@@ -26,7 +26,8 @@ Limits. It never loses, in the mean, against the weights at birth; it says nothi
 news: `G² / Λ` before a landing is there whether or not it is seen, and what a short step leaves is counted again next turn. `F t` holds the
 weights from `t` on though they will go on learning: if the acts don't read a memory that writes itself, the worth of looking on purpose is not in the
 pull. `BamdpMemoryInside` puts it there.
-`K` is a bound weight by weight, so it must hold what weights moved together do to each other, and with many weights that is dear.
+`K` must hold along the move that `Λ` sets: fix a box round the weights before the landing, take `K` over it
+and cut the move to it. `K` is a bound weight by weight, so it must hold what weights moved together do to each other, and with many weights that is dear.
 Bodies must have a `K` with a mean: hitting the ground may leave none. `seen` may be any news at all here; that it is what the
 agent's own landings tell, and the weights at birth the same in all bodies, is for who uses it. Having `G` and `Λ` cheaply is open.
 -/
@@ -65,6 +66,15 @@ theorem one_look {𝓕 : MeasurableSpace Ω} (h𝓕 : 𝓕 ≤ m0) {A B : Ω →
   rw [sum_congr rfl fun i _ => e i, ← integral_finsetSum _ fun i _ => ii i,
     ← integral_add iA (integrable_finsetSum _ fun i _ => ii i)]
   exact integral_mono (iA.add (integrable_finsetSum _ fun i _ => ii i)) iB bend
+
+/-- **The bend of the belief's MEAN forecast is enough**, `Λ` being any bound on it that goes by what is seen. It is never more than the mean of each
+body's bend, and can be several times less. -/
+theorem one_look_mean {𝓕 : MeasurableSpace Ω} (h𝓕 : 𝓕 ≤ m0) {A B : Ω → ℝ} {G Λ h : Ω → ι → ℝ} (iA : Integrable A μ)
+    (iS : Integrable (fun ω => ∑ i, (G ω i * h ω i - Λ ω i * h ω i ^ 2 / 2)) μ)
+    (bend : ∀ᵐ ω ∂μ, (μ[A | 𝓕]) ω + ∑ i, (G ω i * h ω i - Λ ω i * h ω i ^ 2 / 2) ≤ (μ[B | 𝓕]) ω) :
+    ∫ ω, A ω ∂μ + ∫ ω, ∑ i, (G ω i * h ω i - Λ ω i * h ω i ^ 2 / 2) ∂μ ≤ ∫ ω, B ω ∂μ := by
+  rw [← integral_condExp h𝓕 (f := A), ← integral_condExp h𝓕 (f := B), ← integral_add integrable_condExp iS]
+  exact integral_mono_ae (integrable_condExp.add iS) integrable_condExp bend
 
 omit [IsProbabilityMeasure μ] [Fintype ι] m0 in
 /-- **The best sure move is the pull over the sharpness.** -/
@@ -150,6 +160,7 @@ theorem step_news {𝓕 𝓖 : MeasurableSpace Ω} (h : 𝓕 ≤ 𝓖) (h𝓖 : 
 end BamdpPullOfNews
 
 #print axioms BamdpPullOfNews.one_look
+#print axioms BamdpPullOfNews.one_look_mean
 #print axioms BamdpPullOfNews.whole_step
 #print axioms BamdpPullOfNews.short_step
 #print axioms BamdpPullOfNews.over_life

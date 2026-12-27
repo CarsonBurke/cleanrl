@@ -19,13 +19,19 @@ its sureness) and the weights `u`. At each turn: act by all three, land, **write
 * `at_rest`: where nothing is known, `m = 0`, that slope too is nought, though a first act of the right size brings `(1 - √v)²/2`. A look's worth
   goes as its square there.
 * `leaves_by_itself`: but rest is then the floor of a valley. From any act other than nought itself, however small, the slope points outward up to the
-  best size `a² = √v - v` and stops there. So weights not born at just nought need no push, no size and no threshold: where looking
+  best size `a² = √v - v` and stops there. So weights not born at just nought need no push, but steps, about as the log of how
+  small they were born, and made before the first act or while life is left. Where looking
   isn't worth it (`v ≥ 1`) the same slope brings them back.
 
 That the memory belongs inside is the reviewer's finding, and the user's state. By their check, climbing before the first act and following the
 pull after the landing brings .437 of a best .4415 (`m = .1`, `v = .01`), against .260 with the memory left out.
 
-Limits. The slope of a look's worth is nought wherever the act now made teaches nothing of a way, at rest or not: a body that moves well may never try a way
+The weights at birth `u₀` are any constant, so the agent should climb its forecast at birth, `E[rest u]`, BEFORE its first act: that needs no landing, and
+without it the pull of `inside` comes too late to be followed.
+
+Limits. `move` may be any rule: `learns` counts losses too, and for `G / Λ` the memory must hold all that the past tells of the body, which is so for an exact
+write and not under misfit. The valley needs a weight that acts on the first turn alone: one weight shared by both turns closes it at `v = 1/2`,
+though looking pays up to 1. With a way already in use, its doubt is noise to the other and can turn rest there into a hill. The slope of a look's worth is nought wherever the act now made teaches nothing of a way, at rest or not: a body that moves well may never try a way
 its weights leave at just nought. The valley is shown for one unknown with a Gaussian belief. It is not so for every belief: with `B` = ±20 at chance
 .005 each and else nought, `v = 20`, small tries lose and yet a first act of 1.1 brings 1.20 (reviewer). The forecast lets the memory learn but not `u`; what that leaves out was small in that body. The return bends more sharply with the memory inside,
 about as `1 / v`, so with little noise the sure moves are short. `worth` is `BamdpSizeOfATry.looks` for one look and one turn of use, put in here by hand.
