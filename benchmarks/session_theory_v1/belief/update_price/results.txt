@@ -2486,3 +2486,79 @@ bend of the critic in the act: mean matrix eigenvalues 2.97 4.26 7.40 12.77 22.0
 whole write, true worth against first order / second order: mean error 0.0493 / 0.0281, mean size 0.1075 | bend C below nought in 10 of 20
 20 made-up learners | largest error of G over lives of 5 turns 4.0e-16 | of U 3.7e-05, of C 1.0e-04 (lives of 3)
 20 made-up learners | largest error of G over lives of 5 turns 4.0e-16 | of U 2.0e-06, of C 5.3e-06 (lives of 3)
+
+== whole_pay.py
+price luck 0 | pay a turn 18.54 | bend eigenvalues 4.3 4.5 10.5 16.0 26.0 115.6 | what the critic itself says is left to gain, 1/2 s'K^-1 s: 3.840
+   last layer  ridge 1000  | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0001
+   last layer  ridge 100   | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0007
+   last layer  ridge 30    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0001 | with the critic's present slope -0.0023
+   last layer  ridge 10    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0004 | with the critic's present slope -0.0059
+   last layer  ridge 3     | agreed on, to be gained +0.0000 +- 0.0003 a turn | luck of one life 0.0030 | with the critic's present slope -0.0141
+   last layer  ridge 1     | agreed on, to be gained -0.0000 +- 0.0013 a turn | luck of one life 0.0134 | with the critic's present slope -0.0242
+   all weights ridge 1000  | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0001
+   all weights ridge 100   | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0014
+   all weights ridge 30    | agreed on, to be gained +0.0001 +- 0.0000 a turn | luck of one life 0.0004 | with the critic's present slope +0.0048
+   all weights ridge 10    | agreed on, to be gained +0.0005 +- 0.0002 a turn | luck of one life 0.0032 | with the critic's present slope +0.0166
+   all weights ridge 3     | agreed on, to be gained +0.0039 +- 0.0022 a turn | luck of one life 0.0277 | with the critic's present slope +0.0739
+   all weights ridge 1     | agreed on, to be gained +0.0252 +- 0.0162 a turn | luck of one life 0.1582 | with the critic's present slope +0.2817
+small luck 0 | pay a turn 18.62 | bend eigenvalues 3.9 4.2 7.1 13.9 28.1 71.3 | what the critic itself says is left to gain, 1/2 s'K^-1 s: 2.897
+   last layer  ridge 1000  | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0000
+   last layer  ridge 100   | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0004
+   last layer  ridge 30    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0014
+   last layer  ridge 10    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0001 | with the critic's present slope -0.0035
+   last layer  ridge 3     | agreed on, to be gained +0.0003 +- 0.0002 a turn | luck of one life 0.0009 | with the critic's present slope -0.0086
+   last layer  ridge 1     | agreed on, to be gained +0.0013 +- 0.0012 a turn | luck of one life 0.0058 | with the critic's present slope -0.0194
+   all weights ridge 1000  | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0000
+   all weights ridge 100   | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0001
+   all weights ridge 30    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0002 | with the critic's present slope +0.0017
+   all weights ridge 10    | agreed on, to be gained +0.0001 +- 0.0001 a turn | luck of one life 0.0012 | with the critic's present slope +0.0069
+   all weights ridge 3     | agreed on, to be gained +0.0006 +- 0.0006 a turn | luck of one life 0.0111 | with the critic's present slope +0.0251
+   all weights ridge 1     | agreed on, to be gained +0.0033 +- 0.0034 a turn | luck of one life 0.0666 | with the critic's present slope +0.0775
+price luck 1 | pay a turn 18.45 | bend eigenvalues 4.1 4.5 10.6 15.6 25.4 115.7 | what the critic itself says is left to gain, 1/2 s'K^-1 s: 5.983
+   last layer  ridge 1000  | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0000
+   last layer  ridge 100   | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope -0.0005
+   last layer  ridge 30    | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0001 | with the critic's present slope -0.0015
+   last layer  ridge 10    | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0002 | with the critic's present slope -0.0038
+   last layer  ridge 3     | agreed on, to be gained -0.0001 +- 0.0001 a turn | luck of one life 0.0012 | with the critic's present slope -0.0093
+   last layer  ridge 1     | agreed on, to be gained -0.0002 +- 0.0005 a turn | luck of one life 0.0060 | with the critic's present slope -0.0197
+   all weights ridge 1000  | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0002
+   all weights ridge 100   | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0001 | with the critic's present slope +0.0018
+   all weights ridge 30    | agreed on, to be gained +0.0002 +- 0.0001 a turn | luck of one life 0.0005 | with the critic's present slope +0.0063
+   all weights ridge 10    | agreed on, to be gained +0.0014 +- 0.0007 a turn | luck of one life 0.0033 | with the critic's present slope +0.0217
+   all weights ridge 3     | agreed on, to be gained +0.0123 +- 0.0060 a turn | luck of one life 0.0303 | with the critic's present slope +0.0853
+   all weights ridge 1     | agreed on, to be gained +0.0640 +- 0.0315 a turn | luck of one life 0.2053 | with the critic's present slope +0.2760
+small luck 1 | pay a turn 18.66 | bend eigenvalues 3.8 4.4 7.1 13.7 24.9 77.8 | what the critic itself says is left to gain, 1/2 s'K^-1 s: 2.709
+   last layer  ridge 1000  | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0000
+   last layer  ridge 100   | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0000
+   last layer  ridge 30    | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0001
+   last layer  ridge 10    | agreed on, to be gained -0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0007
+   last layer  ridge 3     | agreed on, to be gained -0.0000 +- 0.0001 a turn | luck of one life 0.0004 | with the critic's present slope +0.0037
+   last layer  ridge 1     | agreed on, to be gained -0.0002 +- 0.0004 a turn | luck of one life 0.0027 | with the critic's present slope +0.0119
+   all weights ridge 1000  | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0000
+   all weights ridge 100   | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0000 | with the critic's present slope +0.0003
+   all weights ridge 30    | agreed on, to be gained +0.0000 +- 0.0000 a turn | luck of one life 0.0001 | with the critic's present slope +0.0010
+   all weights ridge 10    | agreed on, to be gained +0.0001 +- 0.0001 a turn | luck of one life 0.0006 | with the critic's present slope +0.0026
+   all weights ridge 3     | agreed on, to be gained +0.0005 +- 0.0009 a turn | luck of one life 0.0057 | with the critic's present slope +0.0098
+   all weights ridge 1     | agreed on, to be gained +0.0031 +- 0.0053 a turn | luck of one life 0.0355 | with the critic's present slope +0.0328
+
+== climb.py
+price luck 0 | held acts 18.64 a turn, 16 lives
+   move 0.02 (after limits 0.017) | own: earned +0.20 +- 0.12, promised +0.12 | other: earned -0.05 +- 0.06, promised -0.09
+   move 0.05 (after limits 0.041) | own: earned -0.10 +- 0.16, promised +0.15 | other: earned -1.03 +- 0.15, promised -0.34
+   move 0.10 (after limits 0.081) | own: earned -1.04 +- 0.09, promised +0.08 | other: earned -3.03 +- 0.12, promised -1.04
+   move 0.20 (after limits 0.162) | own: earned -5.36 +- 0.12, promised +0.13 | other: earned -7.81 +- 0.19, promised -2.70
+small luck 0 | held acts 18.63 a turn, 16 lives
+   move 0.02 (after limits 0.017) | own: earned +0.13 +- 0.06, promised +0.11 | other: earned -0.20 +- 0.07, promised -0.09
+   move 0.05 (after limits 0.043) | own: earned -0.60 +- 0.15, promised +0.21 | other: earned -0.84 +- 0.08, promised -0.36
+   move 0.10 (after limits 0.083) | own: earned -1.80 +- 0.17, promised +0.18 | other: earned -2.65 +- 0.12, promised -0.98
+   move 0.20 (after limits 0.162) | own: earned -5.86 +- 0.11, promised -0.06 | other: earned -8.58 +- 0.27, promised -2.72
+price luck 1 | held acts 18.39 a turn, 16 lives
+   move 0.02 (after limits 0.017) | own: earned +0.43 +- 0.11, promised +0.12 | other: earned +0.16 +- 0.08, promised -0.10
+   move 0.05 (after limits 0.042) | own: earned +0.30 +- 0.07, promised +0.14 | other: earned -0.91 +- 0.21, promised -0.34
+   move 0.10 (after limits 0.081) | own: earned -0.64 +- 0.09, promised +0.03 | other: earned -2.59 +- 0.12, promised -1.05
+   move 0.20 (after limits 0.161) | own: earned -4.99 +- 0.16, promised +0.07 | other: earned -7.55 +- 0.46, promised -2.68
+small luck 1 | held acts 18.62 a turn, 16 lives
+   move 0.02 (after limits 0.017) | own: earned +0.10 +- 0.05, promised +0.11 | other: earned -0.17 +- 0.10, promised -0.09
+   move 0.05 (after limits 0.042) | own: earned -0.33 +- 0.09, promised +0.20 | other: earned -0.99 +- 0.08, promised -0.34
+   move 0.10 (after limits 0.082) | own: earned -1.48 +- 0.07, promised +0.10 | other: earned -2.82 +- 0.11, promised -0.96
+   move 0.20 (after limits 0.162) | own: earned -5.95 +- 0.11, promised -0.01 | other: earned -8.08 +- 0.18, promised -2.62
