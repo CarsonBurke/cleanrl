@@ -1663,3 +1663,43 @@ fixed step  carried by own    | true lasting fall +0.0064 (sd over lives 0.0611)
 fixed step  carried by fresh  | true lasting fall +0.0064 (sd over lives 0.0611) | read +0.0335 +- 0.0016 | one-life miss 0.1020, of it noise 0.0309, endpoint 0.0886 (mean -0.0272) | identity off 2e-14 | half square of moves alone 3.178
 forgets     carried by own    | true lasting fall +0.0036 (sd over lives 0.1107) | read +0.0006 +- 0.0055 | one-life miss 0.3497, of it noise 0.3497, endpoint 0.0000 (mean +0.0000) | identity off 6e-15 | half square of moves alone 1.867
 forgets     carried by fresh  | true lasting fall +0.0036 (sd over lives 0.1107) | read +0.0548 +- 0.0020 | one-life miss 0.1338, of it noise 0.0508, endpoint 0.1049 (mean -0.0513) | identity off 2e-14 | half square of moves alone 1.867
+
+== cheap.py
+d 4 at N = 100, 1,000, 10,000 | floor [57, 187, 597] | sqrt2 x 2k sqrt N [85, 268, 849]
+d 4 exact  c      | 89 +- 2 | 262 +- 5 | 798 +- 14
+d 4 mean   c 0.1  | 268 +- 11 | 611 +- 27 | 1590 +- 118
+d 4 mean   c 0.3  | 137 +- 5 | 395 +- 16 | 1191 +- 33
+d 4 mean   c 1.0  | 119 +- 4 | 429 +- 10 | 1576 +- 32
+d 4 alone  c 0.01 | 415 +- 20 | 3065 +- 127 | 4642 +- 173
+d 4 alone  c 0.03 | 386 +- 19 | 963 +- 35 | 2359 +- 133
+d 4 alone  c 0.1  | 188 +- 7 | 525 +- 28 | 1802 +- 117
+d 4 alone  c 0.3  | 124 +- 4 | 492 +- 13 | 3258 +- 127
+d 16 at N = 100, 1,000, 10,000 | floor [285, 934, 2985] | sqrt2 x 2k sqrt N [424, 1342, 4243]
+d 16 exact  c      | 537 +- 8 | 1407 +- 12 | 4156 +- 32
+d 16 mean   c 0.1  | 1323 +- 27 | 4512 +- 128 | 19503 +- 818
+d 16 mean   c 0.3  | 972 +- 23 | 4029 +- 135 | 11482 +- 480
+d 16 mean   c 1.0  | 844 +- 20 | 2667 +- 61 | 8053 +- 98
+d 16 alone  c 0.01 | 1752 +- 41 | 10080 +- 183 | 23769 +- 583
+d 16 alone  c 0.03 | 1661 +- 38 | 5021 +- 109 | 23792 +- 777
+d 16 alone  c 0.1  | 1072 +- 23 | 5077 +- 167 | 22473 +- 1024
+d 16 alone  c 0.3  | 946 +- 24 | 4014 +- 141 | 10989 +- 418
+d 48 at N = 100, 1,000, 10,000 | floor [893, 2926, 9353] | sqrt2 x 2k sqrt N [1329, 4204, 13294]
+d 48 exact  c      | 2504 +- 28 | 5458 +- 38 | 14016 +- 71
+d 48 mean   c 0.1  | 4769 +- 61 | 23503 +- 399 | 147823 +- 3207
+d 48 mean   c 0.3  | 4071 +- 56 | 22983 +- 412 | 98359 +- 2406
+d 48 mean   c 1.0  | 3722 +- 52 | 15147 +- 280 | 38052 +- 756
+d 48 alone  c 0.01 | 5358 +- 69 | 31828 +- 326 | 107674 +- 1711
+d 48 alone  c 0.03 | 5217 +- 67 | 22598 +- 345 | 152494 +- 3040
+d 48 alone  c 0.1  | 4222 +- 55 | 26743 +- 465 | 168823 +- 3646
+d 48 alone  c 0.3  | 4002 +- 56 | 23319 +- 428 | 94385 +- 2398
+
+== two.py
+d 4 at N = 100, 1,000, 10,000 | floor [57, 187, 597] | sqrt2 x 2k sqrt N [85, 268, 849]
+d 4 exact  c      | 89 +- 2, error 0.2011 thought 0.1991 | 262 +- 5, error 0.0577 thought 0.0572 | 798 +- 14, error 0.0174 thought 0.0176
+d 4 two    c      | 98 +- 2, error 0.2597 thought 0.2604 | 291 +- 7, error 0.0723 thought 0.0709 | 884 +- 19, error 0.0213 thought 0.0215
+d 16 at N = 100, 1,000, 10,000 | floor [285, 934, 2985] | sqrt2 x 2k sqrt N [424, 1342, 4243]
+d 16 exact  c      | 537 +- 8, error 1.0463 thought 1.0670 | 1407 +- 12, error 0.2958 thought 0.2883 | 4156 +- 32, error 0.0969 thought 0.0902
+d 16 two    c      | 670 +- 12, error 2.0295 thought 1.9880 | 1794 +- 21, error 0.4207 thought 0.4067 | 4908 +- 43, error 0.1198 thought 0.1125
+d 48 at N = 100, 1,000, 10,000 | floor [893, 2926, 9353] | sqrt2 x 2k sqrt N [1329, 4204, 13294]
+d 48 exact  c      | 2504 +- 28, error 5.2924 thought 5.3491 | 5458 +- 38, error 0.9542 thought 0.9721 | 14016 +- 71, error 0.2893 thought 0.2931
+d 48 two    c      | 3060 +- 39, error 12.5563 thought 12.3701 | 7624 +- 73, error 1.5889 thought 1.5963 | 17837 +- 109, error 0.3763 thought 0.3757
