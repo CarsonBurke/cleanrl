@@ -40,9 +40,13 @@ The same split holds turn by turn, conditional on the past: excess now = 2v [ in
 3. For a gain in [1,2], the act of least immediate excess is within Cv of the best policy for every life length
    (proofs/AstraContinuousGain.md). The identity alone does not give this: with an unknown sign, waiting k turns before
    a first probe learns the same total and costs more by order k²v.
-4. Conjecture outside that case: exploring on purpose is worth more than O(v) only where straying can go on without
-   teaching. It is worth a little even for the gain in [1,2]: at x = 1, gains 1 or 2 evenly, two turns, the best act
-   −0.619 costs 2.19440 and the greedy −0.600 costs 2.19534.
+4. It is FALSE that exploring on purpose is worth more than O(v) only where straying can go on without teaching (my
+   conjecture, broken by Astra; checked by hand). Two unknowns θ₁, θ₂ ~ N(0,1), noise 1, a free shift a, a free
+   z in [0,1]: x' = x − a + diag(√(1+3z), √(1−z)) θ + Z, loss |x'|². With posterior variances C₁, C₂ the excess of a
+   turn is (1+3z)C₁ + (1−z)C₂. Greedy keeps z = 0 and pays 2 log n in all. One turn at z = 1 costs 4 against 2; from
+   then on greedy itself keeps z = 1 and pays log n. Stray is bounded in total along both lives, and every act teaches
+   in proportion to its stray. Exploring pays here because it changes which part of the body the agent will ever need to
+   know. Greedy still loses only a factor 2 here.
 5. For every policy, excess ≥ 2v I(b ; its own life). The right side depends on the policy, so this is no floor for all.
 
 ## Where it stops: a told life that differs between bodies
@@ -70,6 +74,8 @@ adds (sensitivities of the move to the weights, over v). The information left in
 plus the stray of the next act. Read after the real write (Λ becomes Λ + this turn's precision) it values learning with
 the rate 2v set by the loss, not chosen.
 
+It fails if M is held at the rate the life has shown so far: in the example of point 4 it stays at z = 0 for ever. M has to
+be what the life after this write will teach, not what the life before it taught.
 It leaves out all stray after the next act. The count must include what the next act itself teaches: for the gain case nM
 alone is low by v log[(1+(N+s)σ²)/(1+Nσ²)] with s = x²/v, without limit in s. n and M still have to be supplied, and
 the loss must weigh errors as the inverse of the noise covariance.
