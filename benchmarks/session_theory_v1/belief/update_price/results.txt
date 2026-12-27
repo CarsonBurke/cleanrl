@@ -5463,3 +5463,105 @@ identity, open-loop moves, exact expectation; then feedback, Monte Carlo
 (2.0, 1.0, 0.6) information 23.29194035 23.29194035 moment 24.43854618 24.43854618
 (1.0, 3.0, -1.2) information 83.65674073 83.65674073 moment 130.91414335 130.91414335
 (5.0, 0.5, 0.0) information 13.74745295 13.74745295 moment 13.40065601 13.40065601
+== meanw.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+at 100,000, after 20 moves | last weights 12.684 | last ten one by one: mean 12.635, spread 0.066, best 12.729
+   mean of last  2: pays 12.665 | over the 2 weights themselves +0.011 (+-0.013) | over the last weights -0.019 | acts apart from the last 0.028
+   mean of last  3: pays 12.705 | over the 3 weights themselves +0.026 (+-0.010) | over the last weights +0.021 | acts apart from the last 0.032
+   mean of last  5: pays 12.694 | over the 5 weights themselves +0.017 (+-0.015) | over the last weights +0.010 | acts apart from the last 0.045
+   mean of last 10: pays 12.718 | over the 10 weights themselves +0.083 (+-0.011) | over the last weights +0.035 | acts apart from the last 0.073
+   mean of last 15: pays 12.700 | over the 10 weights themselves +0.065 (+-0.016) | over the last weights +0.016 | acts apart from the last 0.099
+at 100,000, after 40 moves | last weights 13.052 | last ten one by one: mean 12.976, spread 0.039, best 13.052
+   mean of last  2: pays 13.047 | over the 2 weights themselves +0.024 (+-0.017) | over the last weights -0.005 | acts apart from the last 0.018
+   mean of last  3: pays 13.018 | over the 3 weights themselves -0.005 (+-0.019) | over the last weights -0.034 | acts apart from the last 0.029
+   mean of last  5: pays 13.024 | over the 5 weights themselves +0.034 (+-0.017) | over the last weights -0.028 | acts apart from the last 0.037
+   mean of last 10: pays 13.003 | over the 10 weights themselves +0.027 (+-0.016) | over the last weights -0.049 | acts apart from the last 0.045
+   mean of last 15: pays 12.989 | over the 10 weights themselves +0.013 (+-0.014) | over the last weights -0.063 | acts apart from the last 0.056
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+at 300,000, after 20 moves | last weights 17.274 | last ten one by one: mean 17.175, spread 0.086, best 17.274
+   mean of last  2: pays 17.280 | over the 2 weights themselves +0.012 (+-0.009) | over the last weights +0.006 | acts apart from the last 0.014
+   mean of last  3: pays 17.282 | over the 3 weights themselves +0.021 (+-0.007) | over the last weights +0.009 | acts apart from the last 0.017
+   mean of last  5: pays 17.279 | over the 5 weights themselves +0.031 (+-0.007) | over the last weights +0.005 | acts apart from the last 0.021
+   mean of last 10: pays 17.220 | over the 10 weights themselves +0.045 (+-0.007) | over the last weights -0.054 | acts apart from the last 0.033
+   mean of last 15: pays 17.159 | over the 10 weights themselves -0.016 (+-0.006) | over the last weights -0.115 | acts apart from the last 0.042
+at 300,000, after 40 moves | last weights 17.526 | last ten one by one: mean 17.446, spread 0.048, best 17.526
+   mean of last  2: pays 17.507 | over the 2 weights themselves +0.002 (+-0.008) | over the last weights -0.018 | acts apart from the last 0.011
+   mean of last  3: pays 17.499 | over the 3 weights themselves +0.016 (+-0.007) | over the last weights -0.027 | acts apart from the last 0.016
+   mean of last  5: pays 17.479 | over the 5 weights themselves +0.018 (+-0.008) | over the last weights -0.046 | acts apart from the last 0.021
+   mean of last 10: pays 17.473 | over the 10 weights themselves +0.027 (+-0.007) | over the last weights -0.053 | acts apart from the last 0.028
+   mean of last 15: pays 17.472 | over the 10 weights themselves +0.026 (+-0.006) | over the last weights -0.054 | acts apart from the last 0.036
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+at 700,000, after 20 moves | last weights 18.335 | last ten one by one: mean 18.318, spread 0.077, best 18.431
+   mean of last  2: pays 18.391 | over the 2 weights themselves +0.024 (+-0.010) | over the last weights +0.056 | acts apart from the last 0.013
+   mean of last  3: pays 18.346 | over the 3 weights themselves +0.040 (+-0.010) | over the last weights +0.011 | acts apart from the last 0.016
+   mean of last  5: pays 18.366 | over the 5 weights themselves +0.045 (+-0.009) | over the last weights +0.031 | acts apart from the last 0.018
+   mean of last 10: pays 18.403 | over the 10 weights themselves +0.085 (+-0.007) | over the last weights +0.068 | acts apart from the last 0.034
+   mean of last 15: pays 18.405 | over the 10 weights themselves +0.087 (+-0.007) | over the last weights +0.070 | acts apart from the last 0.042
+at 700,000, after 40 moves | last weights 18.629 | last ten one by one: mean 18.581, spread 0.061, best 18.637
+   mean of last  2: pays 18.630 | over the 2 weights themselves +0.004 (+-0.003) | over the last weights +0.001 | acts apart from the last 0.019
+   mean of last  3: pays 18.628 | over the 3 weights themselves +0.006 (+-0.003) | over the last weights -0.001 | acts apart from the last 0.023
+   mean of last  5: pays 18.635 | over the 5 weights themselves +0.014 (+-0.002) | over the last weights +0.006 | acts apart from the last 0.033
+   mean of last 10: pays 18.618 | over the 10 weights themselves +0.037 (+-0.003) | over the last weights -0.011 | acts apart from the last 0.033
+   mean of last 15: pays 18.612 | over the 10 weights themselves +0.030 (+-0.004) | over the last weights -0.017 | acts apart from the last 0.034
+== silent.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+at 100,000
+start weights | pay 11.307 | 114 directions | true slope size 0.000 (of which noise removed 23.633) | claimed size 4.656 | cos, noise taken out 173727.10 | true per unit claimed 1.18 | true slope square to the claimed: size 0.000
+     along claimed            acts moved, pay gained: 0.01 +0.106(0.046) | 0.02 +0.189(0.045) | 0.04 +0.321(0.047) | 0.08 +0.549(0.043) | 0.12 +0.632(0.042)
+     along true (as read)     acts moved, pay gained: 0.01 +0.065(0.045) | 0.02 +0.111(0.048) | 0.04 +0.199(0.045) | 0.08 +0.323(0.040) | 0.12 +0.333(0.036)
+     along square to claimed  acts moved, pay gained: 0.01 +0.114(0.039) | 0.02 +0.017(0.050) | 0.04 +0.123(0.043) | 0.08 +0.162(0.041) | 0.12 +0.076(0.037)
+after 40 moves | pay 13.016 | 108 directions | true slope size 10.518 (of which noise removed 17.160) | claimed size 1.835 | cos, noise taken out 0.41 | true per unit claimed 2.33 | true slope square to the claimed: size 9.613
+     along claimed            acts moved, pay gained: 0.01 +0.029(0.034) | 0.02 +0.047(0.030) | 0.04 +0.026(0.037) | 0.08 +0.069(0.026) | 0.12 +0.060(0.026)
+     along true (as read)     acts moved, pay gained: 0.01 +0.036(0.030) | 0.02 +0.065(0.023) | 0.04 +0.072(0.025) | 0.08 -0.037(0.028) | 0.12 -0.186(0.024)
+     along square to claimed  acts moved, pay gained: 0.01 +0.042(0.030) | 0.02 +0.051(0.028) | 0.04 +0.040(0.029) | 0.08 -0.037(0.026) | 0.12 -0.234(0.027)
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+at 300,000
+start weights | pay 15.774 | 90 directions | true slope size 11.728 (of which noise removed 7.984) | claimed size 4.893 | cos, noise taken out 0.65 | true per unit claimed 1.56 | true slope square to the claimed: size 8.915
+     along claimed            acts moved, pay gained: 0.01 +0.076(0.015) | 0.02 +0.152(0.015) | 0.04 +0.250(0.018) | 0.08 +0.224(0.018) | 0.12 -0.193(0.020)
+     along true (as read)     acts moved, pay gained: 0.01 +0.089(0.018) | 0.02 +0.185(0.015) | 0.04 +0.270(0.015) | 0.08 +0.198(0.021) | 0.12 -0.052(0.024)
+     along square to claimed  acts moved, pay gained: 0.01 +0.085(0.014) | 0.02 +0.129(0.017) | 0.04 +0.160(0.014) | 0.08 +0.040(0.021) | 0.12 -0.182(0.021)
+after 40 moves | pay 17.519 | 84 directions | true slope size 27.726 (of which noise removed 7.849) | claimed size 3.242 | cos, noise taken out 0.29 | true per unit claimed 2.50 | true slope square to the claimed: size 26.517
+     along claimed            acts moved, pay gained: 0.01 +0.044(0.012) | 0.02 +0.077(0.013) | 0.04 +0.104(0.011) | 0.08 -0.086(0.013) | 0.12 -0.456(0.017)
+     along true (as read)     acts moved, pay gained: 0.01 +0.013(0.014) | 0.02 -0.167(0.019) | 0.04 -5.765(0.102) | 0.08 -12.492(0.009) | 0.12 -13.827(0.009)
+     along square to claimed  acts moved, pay gained: 0.01 +0.000(0.015) | 0.02 -0.207(0.019) | 0.04 -6.841(0.105) | 0.08 -12.612(0.009) | 0.12 -13.980(0.010)
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+at 700,000
+start weights | pay 17.677 | 66 directions | true slope size 849.506 (of which noise removed 71.245) | claimed size 6.214 | cos, noise taken out -0.00 | true per unit claimed -0.67 | true slope square to the claimed: size 849.496
+     along claimed            acts moved, pay gained: 0.01 +0.092(0.002) | 0.02 +0.174(0.002) | 0.04 +0.337(0.003) | 0.08 +0.464(0.006) | 0.12 +0.085(0.014)
+     along true (as read)     acts moved, pay gained: 0.01 -0.972(0.021) | 0.02 -12.071(0.006) | 0.04 -14.401(0.005) | 0.08 -16.547(0.002) | 0.12 -18.033(0.001)
+     along square to claimed  acts moved, pay gained: 0.01 -1.005(0.029) | 0.02 -12.065(0.005) | 0.04 -14.409(0.005) | 0.08 -16.543(0.002) | 0.12 -18.033(0.001)
+after 40 moves | pay 18.636 | 72 directions | true slope size 261.733 (of which noise removed 33.435) | claimed size 3.475 | cos, noise taken out 0.02 | true per unit claimed 1.69 | true slope square to the claimed: size 261.667
+     along claimed            acts moved, pay gained: 0.01 +0.049(0.004) | 0.02 +0.091(0.005) | 0.04 +0.180(0.005) | 0.08 +0.299(0.005) | 0.12 +0.311(0.009)
+     along true (as read)     acts moved, pay gained: 0.01 -0.159(0.009) | 0.02 -3.974(0.098) | 0.04 -13.536(0.008) | 0.08 -15.341(0.004) | 0.12 -16.103(0.004)
+     along square to claimed  acts moved, pay gained: 0.01 -0.158(0.012) | 0.02 -3.865(0.095) | 0.04 -13.528(0.007) | 0.08 -15.335(0.004) | 0.12 -16.100(0.004)
+== silent2.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+at 100,000
+start weights | pay 11.307 | 42 directions | true slope size 13.694 (of which noise removed 9.052) | claimed size 3.697 | cos, noise taken out 0.71 | true per unit claimed 2.65 | true slope square to the claimed: size 9.583 | bodies fallen in the reading 0.0102
+     along claimed            acts moved, pay gained: 0.01 +0.087(0.045) | 0.02 +0.117(0.048) | 0.04 +0.230(0.045) | 0.08 +0.357(0.048) | 0.12 +0.509(0.042)
+     along true (as read)     acts moved, pay gained: 0.01 +0.114(0.044) | 0.02 +0.154(0.046) | 0.04 +0.310(0.043) | 0.08 +0.464(0.042) | 0.12 +0.534(0.041)
+     along square to claimed  acts moved, pay gained: 0.01 +0.091(0.042) | 0.02 +0.167(0.038) | 0.04 +0.137(0.043) | 0.08 +0.198(0.041) | 0.12 +0.145(0.038)
+after 40 moves | pay 13.016 | 42 directions | true slope size 2.269 (of which noise removed 6.904) | claimed size 1.371 | cos, noise taken out -0.03 | true per unit claimed -0.05 | true slope square to the claimed: size 2.268 | bodies fallen in the reading 0.0044
+     along claimed            acts moved, pay gained: 0.01 +0.019(0.031) | 0.02 +0.038(0.030) | 0.04 +0.036(0.033) | 0.08 +0.015(0.033) | 0.12 -0.088(0.041)
+     along true (as read)     acts moved, pay gained: 0.01 +0.022(0.029) | 0.02 +0.049(0.028) | 0.04 +0.050(0.026) | 0.08 -0.046(0.025) | 0.12 -0.141(0.022)
+     along square to claimed  acts moved, pay gained: 0.01 +0.009(0.029) | 0.02 +0.020(0.033) | 0.04 +0.027(0.030) | 0.08 -0.010(0.022) | 0.12 -0.136(0.022)
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+at 300,000
+start weights | pay 15.774 | 42 directions | true slope size 9.610 (of which noise removed 3.487) | claimed size 4.174 | cos, noise taken out 0.74 | true per unit claimed 1.70 | true slope square to the claimed: size 6.469 | bodies fallen in the reading 0.0002
+     along claimed            acts moved, pay gained: 0.01 +0.104(0.014) | 0.02 +0.147(0.015) | 0.04 +0.281(0.014) | 0.08 +0.269(0.016) | 0.12 -0.009(0.020)
+     along true (as read)     acts moved, pay gained: 0.01 +0.071(0.018) | 0.02 +0.166(0.016) | 0.04 +0.251(0.016) | 0.08 +0.129(0.019) | 0.12 -0.205(0.022)
+     along square to claimed  acts moved, pay gained: 0.01 +0.047(0.016) | 0.02 +0.095(0.018) | 0.04 +0.100(0.016) | 0.08 -0.045(0.019) | 0.12 -0.263(0.022)
+after 40 moves | pay 17.519 | 42 directions | true slope size 13.586 (of which noise removed 3.650) | claimed size 2.964 | cos, noise taken out 0.49 | true per unit claimed 2.23 | true slope square to the claimed: size 11.872 | bodies fallen in the reading 0.0002
+     along claimed            acts moved, pay gained: 0.01 +0.049(0.016) | 0.02 +0.065(0.013) | 0.04 +0.062(0.018) | 0.08 -0.064(0.015) | 0.12 -0.280(0.014)
+     along true (as read)     acts moved, pay gained: 0.01 +0.039(0.012) | 0.02 -0.052(0.014) | 0.04 -0.364(0.014) | 0.08 -1.487(0.020) | 0.12 -2.772(0.019)
+     along square to claimed  acts moved, pay gained: 0.01 +0.001(0.014) | 0.02 -0.071(0.012) | 0.04 -0.415(0.014) | 0.08 -1.503(0.020) | 0.12 -2.813(0.022)
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+at 700,000
+start weights | pay 17.677 | 42 directions | true slope size 10.116 (of which noise removed 0.846) | claimed size 5.528 | cos, noise taken out 0.95 | true per unit claimed 1.73 | true slope square to the claimed: size 3.303 | bodies fallen in the reading 0.0000
+     along claimed            acts moved, pay gained: 0.01 +0.086(0.002) | 0.02 +0.168(0.002) | 0.04 +0.304(0.002) | 0.08 +0.453(0.009) | 0.12 +0.154(0.015)
+     along true (as read)     acts moved, pay gained: 0.01 +0.095(0.002) | 0.02 +0.179(0.002) | 0.04 +0.321(0.002) | 0.08 +0.465(0.010) | 0.12 +0.299(0.011)
+     along square to claimed  acts moved, pay gained: 0.01 +0.034(0.002) | 0.02 +0.065(0.002) | 0.04 +0.124(0.002) | 0.08 +0.125(0.003) | 0.12 -0.121(0.006)
+after 40 moves | pay 18.636 | 42 directions | true slope size 5.522 (of which noise removed 1.402) | claimed size 3.364 | cos, noise taken out 0.89 | true per unit claimed 1.47 | true slope square to the claimed: size 2.480 | bodies fallen in the reading 0.0000
+     along claimed            acts moved, pay gained: 0.01 +0.048(0.004) | 0.02 +0.087(0.004) | 0.04 +0.159(0.007) | 0.08 +0.288(0.005) | 0.12 +0.322(0.007)
+     along true (as read)     acts moved, pay gained: 0.01 +0.053(0.004) | 0.02 +0.101(0.005) | 0.04 +0.188(0.006) | 0.08 +0.296(0.007) | 0.12 +0.229(0.011)
+     along square to claimed  acts moved, pay gained: 0.01 +0.014(0.004) | 0.02 +0.031(0.004) | 0.04 +0.039(0.006) | 0.08 -0.068(0.008) | 0.12 -0.263(0.006)
