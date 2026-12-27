@@ -3095,3 +3095,52 @@ body 5 | best pay 1.544
    acts 0.030 critic 0.010 | given up, whole life: trails 0.0382 leads 0.0379 (change -0.0002 +- 0.0001) | last tenth 0.0058 0.0060 | error of V 0.124 0.113
    acts 0.030 critic 0.030 | given up, whole life: trails 0.0374 leads 0.0371 (change -0.0002 +- 0.0001) | last tenth 0.0059 0.0059 | error of V 0.129 0.126
    acts 0.030 critic 0.100 | given up, whole life: trails 0.0370 leads 0.0370 (change +0.0000 +- 0.0001) | last tenth 0.0058 0.0059 | error of V 0.231 0.231
+== act_step.py
+body 0 | best pay 1.090
+   acts step 0.01 | 3000 turns: given up 0.6257 +- 0.0009, spread 0.017, stuck 1.00 | 30000 turns: given up 0.1150 +- 0.0002, spread 0.003, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3194 +- 0.0007, spread 0.015, stuck 1.00 | 30000 turns: given up 0.0460 +- 0.0001, spread 0.002, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1396 +- 0.0006, spread 0.011, stuck 0.00 | 30000 turns: given up 0.0177 +- 0.0001, spread 0.001, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.0945 +- 0.0007, spread 0.014, stuck 0.01 | 30000 turns: given up 0.0114 +- 0.0001, spread 0.003, stuck 0.00
+   acts step 0.40 | 3000 turns: given up 0.0770 +- 0.0013, spread 0.025, stuck 0.07 | 30000 turns: given up 0.0112 +- 0.0006, spread 0.012, stuck 0.01
+   acts step 0.80 | 3000 turns: given up 0.0991 +- 0.0034, spread 0.067, stuck 0.26 | 30000 turns: given up 0.0269 +- 0.0021, spread 0.043, stuck 0.14
+   acts step 1.60 | 3000 turns: given up 0.1770 +- 0.0072, spread 0.144, stuck 0.55 | 30000 turns: given up 0.0851 +- 0.0057, spread 0.113, stuck 0.40
+body 1 | best pay 0.771
+   acts step 0.01 | 3000 turns: given up 0.5931 +- 0.0006, spread 0.012, stuck 1.00 | 30000 turns: given up 0.1168 +- 0.0002, spread 0.003, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3156 +- 0.0006, spread 0.013, stuck 1.00 | 30000 turns: given up 0.0467 +- 0.0001, spread 0.002, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1409 +- 0.0007, spread 0.014, stuck 0.08 | 30000 turns: given up 0.0188 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.0946 +- 0.0008, spread 0.016, stuck 0.10 | 30000 turns: given up 0.0139 +- 0.0004, spread 0.009, stuck 0.02
+   acts step 0.40 | 3000 turns: given up 0.0780 +- 0.0012, spread 0.024, stuck 0.26 | 30000 turns: given up 0.0161 +- 0.0008, spread 0.015, stuck 0.08
+   acts step 0.80 | 3000 turns: given up 0.0836 +- 0.0021, spread 0.042, stuck 0.38 | 30000 turns: given up 0.0277 +- 0.0015, spread 0.030, stuck 0.23
+   acts step 1.60 | 3000 turns: given up 0.1255 +- 0.0050, spread 0.099, stuck 0.58 | 30000 turns: given up 0.0595 +- 0.0034, spread 0.067, stuck 0.47
+body 2 | best pay 1.140
+   acts step 0.01 | 3000 turns: given up 0.6186 +- 0.0008, spread 0.015, stuck 1.00 | 30000 turns: given up 0.1163 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3202 +- 0.0007, spread 0.015, stuck 1.00 | 30000 turns: given up 0.0469 +- 0.0001, spread 0.003, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1461 +- 0.0008, spread 0.015, stuck 0.04 | 30000 turns: given up 0.0194 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.1012 +- 0.0009, spread 0.019, stuck 0.04 | 30000 turns: given up 0.0149 +- 0.0004, spread 0.008, stuck 0.00
+   acts step 0.40 | 3000 turns: given up 0.0843 +- 0.0016, spread 0.032, stuck 0.06 | 30000 turns: given up 0.0177 +- 0.0008, spread 0.017, stuck 0.01
+   acts step 0.80 | 3000 turns: given up 0.0979 +- 0.0028, spread 0.056, stuck 0.20 | 30000 turns: given up 0.0305 +- 0.0018, spread 0.036, stuck 0.09
+   acts step 1.60 | 3000 turns: given up 0.1490 +- 0.0057, spread 0.114, stuck 0.44 | 30000 turns: given up 0.0732 +- 0.0043, spread 0.086, stuck 0.31
+body 3 | best pay 1.361
+   acts step 0.01 | 3000 turns: given up 0.6959 +- 0.0010, spread 0.019, stuck 1.00 | 30000 turns: given up 0.1244 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3449 +- 0.0007, spread 0.015, stuck 0.90 | 30000 turns: given up 0.0504 +- 0.0002, spread 0.003, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1546 +- 0.0008, spread 0.016, stuck 0.01 | 30000 turns: given up 0.0224 +- 0.0004, spread 0.007, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.1060 +- 0.0008, spread 0.017, stuck 0.00 | 30000 turns: given up 0.0180 +- 0.0005, spread 0.010, stuck 0.00
+   acts step 0.40 | 3000 turns: given up 0.0918 +- 0.0019, spread 0.038, stuck 0.02 | 30000 turns: given up 0.0211 +- 0.0010, spread 0.021, stuck 0.00
+   acts step 0.80 | 3000 turns: given up 0.1101 +- 0.0038, spread 0.075, stuck 0.13 | 30000 turns: given up 0.0339 +- 0.0020, spread 0.041, stuck 0.03
+   acts step 1.60 | 3000 turns: given up 0.1899 +- 0.0075, spread 0.150, stuck 0.39 | 30000 turns: given up 0.0928 +- 0.0059, spread 0.118, stuck 0.21
+body 4 | best pay 0.939
+   acts step 0.01 | 3000 turns: given up 0.5608 +- 0.0005, spread 0.011, stuck 1.00 | 30000 turns: given up 0.1183 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3138 +- 0.0008, spread 0.015, stuck 1.00 | 30000 turns: given up 0.0475 +- 0.0001, spread 0.003, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1415 +- 0.0009, spread 0.018, stuck 0.04 | 30000 turns: given up 0.0189 +- 0.0002, spread 0.005, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.1022 +- 0.0015, spread 0.031, stuck 0.12 | 30000 turns: given up 0.0147 +- 0.0005, spread 0.010, stuck 0.01
+   acts step 0.40 | 3000 turns: given up 0.1026 +- 0.0033, spread 0.066, stuck 0.23 | 30000 turns: given up 0.0223 +- 0.0016, spread 0.033, stuck 0.07
+   acts step 0.80 | 3000 turns: given up 0.1393 +- 0.0048, spread 0.097, stuck 0.44 | 30000 turns: given up 0.0562 +- 0.0039, spread 0.078, stuck 0.22
+   acts step 1.60 | 3000 turns: given up 0.2167 +- 0.0060, spread 0.120, stuck 0.70 | 30000 turns: given up 0.1315 +- 0.0058, spread 0.115, stuck 0.54
+body 5 | best pay 1.544
+   acts step 0.01 | 3000 turns: given up 0.7126 +- 0.0011, spread 0.022, stuck 1.00 | 30000 turns: given up 0.1249 +- 0.0002, spread 0.004, stuck 0.00
+   acts step 0.03 | 3000 turns: given up 0.3494 +- 0.0010, spread 0.019, stuck 0.55 | 30000 turns: given up 0.0499 +- 0.0001, spread 0.003, stuck 0.00
+   acts step 0.10 | 3000 turns: given up 0.1550 +- 0.0007, spread 0.015, stuck 0.00 | 30000 turns: given up 0.0199 +- 0.0002, spread 0.003, stuck 0.00
+   acts step 0.20 | 3000 turns: given up 0.1086 +- 0.0013, spread 0.026, stuck 0.01 | 30000 turns: given up 0.0160 +- 0.0005, spread 0.010, stuck 0.00
+   acts step 0.40 | 3000 turns: given up 0.0948 +- 0.0025, spread 0.051, stuck 0.02 | 30000 turns: given up 0.0215 +- 0.0013, spread 0.027, stuck 0.01
+   acts step 0.80 | 3000 turns: given up 0.1220 +- 0.0051, spread 0.102, stuck 0.10 | 30000 turns: given up 0.0391 +- 0.0032, spread 0.063, stuck 0.03
+   acts step 1.60 | 3000 turns: given up 0.2420 +- 0.0100, spread 0.200, stuck 0.42 | 30000 turns: given up 0.1145 +- 0.0067, spread 0.135, stuck 0.20
