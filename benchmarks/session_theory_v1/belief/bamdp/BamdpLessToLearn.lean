@@ -11,7 +11,7 @@ import BamdpDrawn
 * `rarely`: on EVERY path, the turns at which an act shows more than half of the noise, `a ⬝ R⁻¹ a ≥ 1 / 2`, are at most `3 D log (1 + T / (l D))` in `T` turns, acts being at most 1 long. So less noise, which comes in as smaller `l`, costs only its log.
 * `falls`: let doubt never rise, and fall in the mean by `k X²` at the turns before `τ` that aren't `odd`, and let odd turns before `τ` come at most `B` times in the mean. Then after `τ` turns the mean doubt is at most `(4 / k + 2 X₀ B) / τ`.
 
-**Reading.** Joined (`BamdpAnyLife`): with a steady departure `u` the doubt after `τ` turns is at most of the order `(D / u + X₀ D² log (..)) / τ`, whatever rule the acts of use go by, and with little noise too. Over a life of `T` turns, with the price `a D u / 2` a turn, with `u` fit to `T`, that is `D √(a T log T)`, and `X₀ D²` times logs once. The factor that grew like 1 over the noise is gone: an act that shows much is paid by there being less left to learn.
+**Reading.** Joined in `BamdpAnyLife`, with noise 1 and `X₀` the doubt in all at birth: with a steady departure `u` the doubt after `τ` turns is at most of the order `(D / u + X₀ D² log (..)) / τ`. The part `X₀ D² log` doesn't fall with the noise, though the true doubt does, so beside the truth the bound loosens like 1 over the noise, and at most sizes `BamdpAnyUse` says more. Counting odd turns is what costs this. `BamdpFastThenSlow` goes from `all_ways` without counting, and is the one to use.
 
 ## Limits
 

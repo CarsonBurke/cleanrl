@@ -1,15 +1,15 @@
-import BamdpAnyLife
+import BamdpFastThenSlow
 
 /-!
 # From doubt to lost return
 
-`BamdpAnyLife` bounds doubt and the price of departures. Here both are return that is lost. The return of an act `a` in the mean is `θ ⬝ a - (c / 2) a ⬝ a`, `θ` hidden, best at `a = θ / c`.
+`BamdpFastThenSlow` bounds doubt and the price of departures. Here both are return that is lost. The return of an act `a` in the mean is `θ ⬝ a - (c / 2) a ⬝ a`, `θ` hidden, best at `a = θ / c`.
 
 * `lost_eq`: what an act loses beside the best is `(1 / (2 c)) |c a - θ|²`.
 * `departing`: a departure of mean nought and mean square `u` each way adds `(c / 2) u D` to what use loses, wherever use is.
-* `whole_life`: let the hidden part (and the noise) be `h`, with weights `q`, and let use be as near to its best, in the mean, as doubt allows: the mean of `|c m - θ|²` is at most that of `left` (`near`). Then with `u` fit to `T` all that is lost in a life is at most `1 / (2 c)` times `2 D √(6 c² T (1 + log T))` and the log terms of `BamdpAnyLife.life`. So the leading term is `D √(6 T (1 + log T))`, whatever `c`.
+* `whole_life`: let the hidden part (and the noise) be `h`, with weights `q`, and let use be as near to its best, in the mean, as doubt allows: the mean of `|c m - θ|²` is at most that of `left` (`near`). Then with `u` fit to `T` all that is lost in a life is at most `D √(2 T (D / l + 1 + log T)) + D / (2 c l)`.
 
-**Reading.** Acting on what is believed, with a small steady departure, loses of the order `D √(T log T)` in all: less and less a turn.
+**Reading.** Acting on what is believed, with a small steady departure, loses of the order `D √(T log T)` in all once `log T` is above `D / l`, what isn't known at birth beside the noise: less and less a turn.
 
 ## Limits
 
@@ -50,11 +50,11 @@ theorem departing [Nonempty S] (c : ℝ) (θ m : d → ℝ) {w : S → d → ℝ
 
 /-- **What a whole life loses.** -/
 theorem whole_life [Nonempty d] {l c : ℝ} (l0 : 0 < l) (c0 : 0 < c) (T0 : 0 < T) {q : H → ℝ} (q0 : ∀ h, 0 ≤ q h) (q1 : ∑ h, q h = 1) (θ : H → d → ℝ)
-    {m : H → ℕ → (Fin T → d × Bool) → d → ℝ} (hm : ∀ h, ByPast (m h)) {u : ℝ} (hu : u = √(12 * (1 + Real.log T) / (2 * c ^ 2 * T)))
+    {m : H → ℕ → (Fin T → d × Bool) → d → ℝ} (hm : ∀ h, ByPast (m h)) {u : ℝ} (hu : u = √(4 * (Fintype.card d / l + (1 + Real.log T)) / (2 * c ^ 2 * T)))
     (short : ∀ h ω t, act (m h) (side d u) ω t ⬝ᵥ act (m h) (side d u) ω t ≤ 1)
     (near : ∀ t < T, ∑ h, q h * mean (fun ω => (c • m h t ω - θ h) ⬝ᵥ (c • m h t ω - θ h)) ≤ ∑ h, q h * mean (left l (m h) (side d u) t)) :
     ∑ h, q h * ∑ t ∈ range T, mean (fun ω => lost c (θ h) (act (m h) (side d u) ω t))
-      ≤ 1 / (2 * c) * (2 * Fintype.card d * √(3 * (2 * c ^ 2) * T * (1 + Real.log T)) + Fintype.card d / l + 12 * Fintype.card d ^ 2 / l * nats d l T * (1 + Real.log T)) := by
+      ≤ 1 / (2 * c) * (2 * Fintype.card d * √(2 * c ^ 2 * T * (Fintype.card d / l + (1 + Real.log T))) + Fintype.card d / l) := by
   have u0 : 0 ≤ u := by rw [hu]; positivity
   have n : (Fintype.card (Fin T → d × Bool) : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   have k0 : 0 ≤ 1 / (2 * c) := by positivity
@@ -88,7 +88,7 @@ theorem whole_life [Nonempty d] {l c : ℝ} (l0 : 0 < l) (c0 : 0 < c) (T0 : 0 < 
   rw [swap]
   refine (sum_le_sum each).trans ?_
   rw [← swap]
-  have a := sum_le_sum fun h (_ : h ∈ (univ : Finset H)) => mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (life l0 (by positivity : 0 < 2 * c ^ 2) T0 (hm h) hu (short h)) k0) (q0 h)
+  have a := sum_le_sum fun h (_ : h ∈ (univ : Finset H)) => mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (FastThenSlow.life l0 (by positivity : 0 < 2 * c ^ 2) T0 (hm h) hu (short h)) k0) (q0 h)
   rw [← sum_mul, q1, one_mul] at a
   simpa only [mul_sum] using a
 

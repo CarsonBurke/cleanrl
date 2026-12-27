@@ -9,7 +9,7 @@ import BamdpLessToLearn
 * `still`: after `τ` turns the mean doubt is at most `(6 D / u + 6 |S| (D / l) nats) / τ`, `nats = D log (1 + τ / (l D))`. `whole`: the same summed over a life.
 * `life`: with departures along one way or its opposite, `|S| = 2 D`, price `a / 2` on their square and `u` fit to `T`, prices and doubt over the life come to at most `2 D √(3 a T (1 + log T)) + D / l + 12 (D² / l) nats (1 + log T)`.
 
-**Reading.** Steady small departures settle the doubt at this rate whatever the acts of use do. For noise `v` and doubt `X₀` in each way at birth, set `l = v / X₀` and multiply doubt by `v`: `still` reads `(6 D v / u + 12 D² X₀ nats) / τ` (by hand), so as `v` falls the first term falls and the other grows by its log only. The log terms are large where little is known at birth, so the bound says something only for lives long enough.
+**Reading.** Kept for its lives of draws, which `BamdpFastThenSlow` builds on; its bounds are better there. Here the term with `D² / l` hides the rest unless a life is very long: `life` beats doubt that never falls only from `T` of about `12 D² log (1 + T / (l D)) (1 + log T)`, and of about `12 a l² (1 + log T)` where much is known at birth.
 
 ## Limits
 
