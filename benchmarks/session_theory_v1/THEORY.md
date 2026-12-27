@@ -1874,3 +1874,6 @@ make of it, and those made cost just that (`best_if`), and that use is the weigh
 
 * What makes a look worth its price is that later acts hang on it: not that something is unknown, nor that a forecast was off. This is where a price on doubt went wrong.
 * It is a check and no rule to install. The old way is in balance too, `0 = 0`, so it finds nothing by itself. It needs that a departure shows linearly, is read linearly and costs its square.
+
+**How good the top of that hill is** (`BamdpHillTop`; no independent review yet). Beside one who knows all from birth, a shape that no small step betters loses at most `D K / l + √(2 a D K T)` in `T` turns (`top`): `D` directions, `K` what hangs on the hidden at a turn, `a` the price of a departure over the noise, `l` what was known at birth
+in the least known direction. So the loss for each turn goes to nought like `1 / √T`. The proof writes down a plain life that looks once in each direction and then never (`plain_life`); it is a means of the proof, and a best shape does no worse. Limits as for the hill: linear, use and look apart, and pay that is quadratic as far out as `T ^ (1/4)`.
