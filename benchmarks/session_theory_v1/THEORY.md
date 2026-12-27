@@ -1881,3 +1881,9 @@ in the least known direction. So the loss for each turn goes to nought like `1 /
 **When looking and using are the same acts** (`BamdpSameActs`; no independent review yet). A body has one set of joints, so an act of use may blur or cancel a departure. To go off by `w` and then by `-w` from ONE act shows at least as much of `w` as two departures from nought, whatever that act is (`two_sided`). So with the first `2 D` acts going off both ways from the old one, and ANY acts
 after them, the prices of those departures and what not knowing costs come to at most `2 D K / l + √(2 a v D K T)` (`shared`): the order of `BamdpHillTop`. So sharing the joints doesn't spoil how low the loss can get. Whether the loss is still one hill in the shape is NOT shown, and I don't expect it as it stands, since what is shown goes as the square of the whole act.
 The stages are of the proof and not for an agent.
+
+**How deep the false tops are** (`BamdpDrawn`; no independent review yet). An agent draws one departure a turn, and what it loses can have false tops where the loss of `BamdpShapeConvex` has none. The two are within a factor `1 + δ` (`close`), `δ` being how much ONE draw shows beside what was known at birth (at most `w ⬝ Λ⁻¹ w`). So if no step of size `e` toward a better shape
+helps, what is lost times `e - δ (1 - e)` is at most `(1 + δ) e` times what the better shape loses in the one hill (`shallow`): at `e = 1 / 2`, a factor `(1 + δ) / (1 - δ)`. Where each turn shows little, false tops are shallow and larger steps leave them.
+
+* `δ` must be small for both shapes. The one hill would have all looking at the first turn, so the best to compare with is the best among shapes that look a little at a time; what that delay costs isn't here.
+* The draws must not hang together from turn to turn in what they show beyond their mean. Linear, near the old way, and of the true mean and not of a few lives.
