@@ -13,7 +13,8 @@ import BamdpLifeInBody
 
 ## Limits
 
-* Worth is worth to go. That errors in it are in step with the error in what is hidden, and don't grow with the turns to go, is asked for (`errs`). If changing ways costs something, use that keeps changing its mind at a near tie may pay each time; that isn't counted.
+* That errors in worth are in step with the error in what is hidden and don't grow with the turns to go is asked for (`errs`), and for the worth of going a way FROM NOW ON it is false: that error grows with the turns to go, and the bound then says nothing. It may hold for the worth of a way for one turn and the best after it, where changing ways costs little. `BamdpChangeOfMind` does without it, and counts what changing costs.
+* With one margin for good the power `2/3` holds only while `t` is below it; after that the loss goes as `√T` (by hand).
 * Finitely many ways at each turn. For acts that vary smoothly every turn has a near tie and `BamdpLifeInBody.near` is the right thing to ask.
 * All limits of `BamdpLifeInBody`.
 -/
