@@ -5781,3 +5781,75 @@ at 100,000 after its moves | pay 13.007 | acts with |mean| above .95: 0.41
    quiet     near .08        pays 13.167 | over no shift -0.080 (+-0.027) | acts changed 0.018, noise left after the clip 0.000
    quiet     to the limit    pays 13.276 | over no shift +0.029 (+-0.023) | acts changed 0.009, noise left after the clip 0.000
    quiet     past the limit  pays 13.276 | over no shift +0.029 (+-0.023) | acts changed 0.009, noise left after the clip 0.000
+== nonoise.py
+at 100,000 | still
+  start    | settled pay without noise 13.248 (+-0.018), with it 13.007 (+-0.017) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 13.226 (+-0.020), with it 13.002 (+-0.015) | acts moved 0.064 a joint | lived, last ten nan
+  move  11 | settled pay without noise 13.315 (+-0.023), with it 13.039 (+-0.020) | acts moved 0.080 a joint | lived, last ten 12.67
+  move  21 | settled pay without noise 13.244 (+-0.032), with it 13.007 (+-0.026) | acts moved 0.125 a joint | lived, last ten 12.83
+  move  31 | settled pay without noise 13.407 (+-0.013), with it 13.017 (+-0.018) | acts moved 0.155 a joint | lived, last ten 11.73
+  move  41 | settled pay without noise 13.586 (+-0.020), with it 13.201 (+-0.022) | acts moved 0.161 a joint | lived, last ten 12.76
+  move  51 | settled pay without noise 13.676 (+-0.021), with it 13.318 (+-0.021) | acts moved 0.166 a joint | lived, last ten 12.93
+  move  61 | settled pay without noise 13.659 (+-0.023), with it 13.287 (+-0.029) | acts moved 0.188 a joint | lived, last ten 13.08
+lived 12.67
+at 100,000 | noise
+  start    | settled pay without noise 13.248 (+-0.018), with it 13.007 (+-0.017) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 13.251 (+-0.015), with it 13.015 (+-0.011) | acts moved 0.066 a joint | lived, last ten nan
+  move  11 | settled pay without noise 13.323 (+-0.015), with it 13.052 (+-0.019) | acts moved 0.159 a joint | lived, last ten 12.21
+  move  21 | settled pay without noise 13.358 (+-0.019), with it 13.156 (+-0.017) | acts moved 0.111 a joint | lived, last ten 12.41
+  move  31 | settled pay without noise 13.349 (+-0.020), with it 13.140 (+-0.014) | acts moved 0.146 a joint | lived, last ten 12.57
+  move  41 | settled pay without noise 13.255 (+-0.034), with it 13.143 (+-0.028) | acts moved 0.167 a joint | lived, last ten 12.65
+  move  51 | settled pay without noise 13.394 (+-0.028), with it 13.256 (+-0.027) | acts moved 0.180 a joint | lived, last ten 12.72
+  move  61 | settled pay without noise 13.476 (+-0.030), with it 13.315 (+-0.027) | acts moved 0.202 a joint | lived, last ten 12.82
+lived 12.56
+at 300,000 | still
+  start    | settled pay without noise 18.211 (+-0.001), with it 17.513 (+-0.007) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 17.896 (+-0.001), with it 17.527 (+-0.007) | acts moved 0.025 a joint | lived, last ten nan
+  move  11 | settled pay without noise 18.132 (+-0.002), with it 17.492 (+-0.010) | acts moved 0.061 a joint | lived, last ten 17.18
+  move  21 | settled pay without noise 18.237 (+-0.002), with it 17.527 (+-0.011) | acts moved 0.081 a joint | lived, last ten 17.14
+  move  31 | settled pay without noise 18.719 (+-0.014), with it 17.110 (+-0.026) | acts moved 0.116 a joint | lived, last ten 17.20
+  move  41 | settled pay without noise 18.467 (+-0.013), with it 17.130 (+-0.028) | acts moved 0.152 a joint | lived, last ten 17.62
+  move  51 | settled pay without noise 18.713 (+-0.008), with it 17.270 (+-0.023) | acts moved 0.127 a joint | lived, last ten 17.33
+  move  61 | settled pay without noise 18.758 (+-0.010), with it 17.325 (+-0.018) | acts moved 0.226 a joint | lived, last ten 17.10
+lived 17.26
+at 300,000 | noise
+  start    | settled pay without noise 18.211 (+-0.001), with it 17.513 (+-0.007) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 18.149 (+-0.002), with it 17.537 (+-0.007) | acts moved 0.024 a joint | lived, last ten nan
+  move  11 | settled pay without noise 18.133 (+-0.004), with it 17.619 (+-0.007) | acts moved 0.046 a joint | lived, last ten 16.61
+  move  21 | settled pay without noise 18.089 (+-0.010), with it 17.661 (+-0.009) | acts moved 0.073 a joint | lived, last ten 16.60
+  move  31 | settled pay without noise 18.537 (+-0.011), with it 17.617 (+-0.012) | acts moved 0.083 a joint | lived, last ten 16.74
+  move  41 | settled pay without noise 18.142 (+-0.022), with it 17.540 (+-0.020) | acts moved 0.102 a joint | lived, last ten 16.68
+  move  51 | settled pay without noise 19.014 (+-0.002), with it 17.756 (+-0.014) | acts moved 0.099 a joint | lived, last ten 16.50
+  move  61 | settled pay without noise 18.776 (+-0.003), with it 17.841 (+-0.008) | acts moved 0.109 a joint | lived, last ten 16.73
+lived 16.64
+at 700,000 | still
+  start    | settled pay without noise 19.238 (+-0.001), with it 18.627 (+-0.003) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 19.337 (+-0.000), with it 18.599 (+-0.003) | acts moved 0.024 a joint | lived, last ten nan
+  move  11 | settled pay without noise 19.369 (+-0.001), with it 18.447 (+-0.010) | acts moved 0.053 a joint | lived, last ten 18.32
+  move  21 | settled pay without noise 19.387 (+-0.000), with it 18.464 (+-0.010) | acts moved 0.068 a joint | lived, last ten 18.31
+  move  31 | settled pay without noise 19.393 (+-0.000), with it 18.205 (+-0.022) | acts moved 0.072 a joint | lived, last ten 18.30
+  move  41 | settled pay without noise 19.460 (+-0.000), with it 18.288 (+-0.022) | acts moved 0.079 a joint | lived, last ten 18.32
+  move  51 | settled pay without noise 19.455 (+-0.000), with it 17.879 (+-0.029) | acts moved 0.082 a joint | lived, last ten 18.37
+  move  61 | settled pay without noise 19.273 (+-0.000), with it 18.330 (+-0.019) | acts moved 0.077 a joint | lived, last ten 18.11
+lived 18.29
+at 700,000 | noise
+  start    | settled pay without noise 19.238 (+-0.001), with it 18.627 (+-0.003) | acts moved 0.000 a joint | lived, last ten nan
+  move   1 | settled pay without noise 19.220 (+-0.000), with it 18.626 (+-0.004) | acts moved 0.016 a joint | lived, last ten nan
+  move  11 | settled pay without noise 19.107 (+-0.002), with it 18.619 (+-0.005) | acts moved 0.053 a joint | lived, last ten 17.68
+  move  21 | settled pay without noise 19.211 (+-0.000), with it 18.665 (+-0.003) | acts moved 0.067 a joint | lived, last ten 17.36
+  move  31 | settled pay without noise 19.391 (+-0.000), with it 18.709 (+-0.003) | acts moved 0.055 a joint | lived, last ten 17.64
+  move  41 | settled pay without noise 19.360 (+-0.000), with it 18.699 (+-0.004) | acts moved 0.059 a joint | lived, last ten 17.72
+  move  51 | settled pay without noise 19.360 (+-0.001), with it 18.753 (+-0.007) | acts moved 0.078 a joint | lived, last ten 17.76
+  move  61 | settled pay without noise 19.388 (+-0.001), with it 18.764 (+-0.005) | acts moved 0.091 a joint | lived, last ten 17.74
+lived 17.65
+== departure_check.py
+case 0: size at no move 0.97 | rule moves 0.000, loss 0.1131255 | best found 0.1131255 | best whole Gram 0.1131255
+case 1: size at no move 116.67 | rule moves 1.346, loss 3.8549952 | best found 3.8549952 | best whole Gram 3.8549952
+case 2: size at no move 18.16 | rule moves 2.498, loss 13.4348776 | best found 13.4348776 | best whole Gram 13.4348776
+case 3: size at no move 2.81 | rule moves 0.286, loss 0.2179601 | best found 0.2179601 | best whole Gram 0.2179601
+case 4: size at no move 2.17 | rule moves 0.626, loss 1.2014302 | best found 1.2014302 | best whole Gram 1.2014302
+case 5: size at no move 95.43 | rule moves 1.181, loss 2.9071378 | best found 2.9071378 | best whole Gram 2.9071378
+case 6: size at no move 0.65 | rule moves 0.000, loss 1.9240858 | best found 1.9240858 | best whole Gram 1.9240858
+case 7: size at no move 0.91 | rule moves 0.000, loss 0.1660278 | best found 0.1660278 | best whole Gram 0.1660278
+body +1: lived pay 0.595534, first act .0001 more, change per unit: +0.1589
+body -1: lived pay 0.595534, first act .0001 more, change per unit: -0.3390
