@@ -2480,3 +2480,9 @@ bend of the critic in the act: mean matrix eigenvalues 2.97 4.26 7.40 12.77 22.0
   chance x20 turn  1000: doubt costs 1.3563 a turn (mean of last 100) | worth of a reading over as many turns again 2.3693, its spread between acts at one place 0.2167 | the critic's own spread between those acts 0.3493
   chance x20 turn 10000: doubt costs 0.2379 a turn (mean of last 100) | worth of a reading over as many turns again 0.1074, its spread between acts at one place 0.0124 | the critic's own spread between those acts 0.3493
   chance x20 turn 49999: doubt costs 0.0296 a turn (mean of last 100) | worth of a reading over as many turns again 0.0180, its spread between acts at one place 0.0023 | the critic's own spread between those acts 0.3493
+
+== declined.py (then the same six learners with the step of the outer difference .02 and .005)
+20 made-up learners | largest error of G over lives of 5 turns 1.2e-15 | of U 7.7e-04, of C 4.1e-03 (lives of 3)
+whole write, true worth against first order / second order: mean error 0.0493 / 0.0281, mean size 0.1075 | bend C below nought in 10 of 20
+20 made-up learners | largest error of G over lives of 5 turns 4.0e-16 | of U 3.7e-05, of C 1.0e-04 (lives of 3)
+20 made-up learners | largest error of G over lives of 5 turns 4.0e-16 | of U 2.0e-06, of C 5.3e-06 (lives of 3)
