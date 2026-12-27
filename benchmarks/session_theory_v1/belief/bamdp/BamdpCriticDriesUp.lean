@@ -8,7 +8,7 @@ An agent that reads the slope of its spread from a worth of acts it has LEARNED 
 
 * `same`: `u - (r / (2 ρ)) far β` never changes, `far a b β = (a - β) - (b - a) log ((b - β) / (b - a))`.
 * `above`: so with `u` to begin with more than `(r / (2 ρ)) far β₀`, it is never less than what it has over that.
-* `below`: with less, and `β₀ < a`, the held gain never reaches the cost, and `u` dies at least as fast as one over the time, whatever looking truly pays. The line between is exact.
+* `below`: with less, and `β₀ < a`, the held gain never reaches the cost, and `u` dies at least as fast as one over the time, though looking truly pays. The line between is exact, and lower the more it pays.
 * `in_units`: let the critic hold the gain `θ` of a departure in units of the spread it was made with. Then from ANY start `u` stays above `e^m`, for good, for any `m ≤ log u₀` with `m + (r / (2 ρ)) (a e^m - θ₀) ≤ log u₀`: so above `u₀ e^{-r a u₀ / (2 ρ)}` from `θ₀ = 0`.
 
 **Why.** The pull goes as `u`, but in plain acts what tells the critic of a bend goes as `u²`: what is left to learn from is finite if `u` dies. In units of the spread the news comes at the same pace whatever the spread, and `log u + (r / (2 ρ)) θ` only ever rises, at `r u (b - a)`.

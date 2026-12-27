@@ -8,10 +8,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 * `rare`: let `h` be anything whose `e^{-θ h}` doesn't grow in the mean at a step, between `L` and `M`. Then the chance of falling from `h x` to `L` before being back at `M` is at most `e^{-θ (h x - L)}`, for however many steps.
 * `shrinking`: let a step move `h` up by at least `k u` and then by a fair toss `z` either way, with `z² ≤ s² u`. Then this holds with `θ = 2 k / s²`. `h` is to be the log spread, or that less what use still lacks, as in `BamdpInRatio`.
+* `in_step`: the other way to have it. If the noise stays, `σ`, but steps in log spread are themselves in ratio to `u`, `η u`, then `θ = 2 Δ / (η σ²)` at every depth, `Δ u` the slope.
 
 **Reading.** So noise of the order of the spread itself, `√u`, makes deep falls exponentially rare, and a smaller step makes them rarer: with step `η` both `k` and `s` go as `η`, and `θ` as `1 / η`. With a noise `s₀` that stays as spread shrinks the bound holds only while `u` is well above `η s₀² / (2 k₀)` (by hand); below, the log spread is nearly a free walk and may stay down for as long as one likes.
 
 What noise is it, for a Gaussian head? Whatever in the signal doesn't shrink with THIS act's spread: the rest of the return, the draws of other acts, a baseline off for the state. In small cases (batches of 256) the noise in the slope went as `u` to the .03 read from returns. With one act, one state and the TRUE worth it went as `u` to the .51 by the same formula. With a second act of a set spread, .14 by the formula and .51 through the act. So the slope through the act of the true worth has none of it. A worth LEARNED need not help: fitted by least squares to the same returns, with the draw's square among what it is fitted on, it gives the very same slope as the returns.
+
+With steps in ratio to `u` the spread moves about as fast as evidence can come that looking pays: of the order of `1 / (η Δ u²)` draws beside `(σ / (Δ u))²`. Steps that don't shrink move faster than their evidence once `u` is under the order of `η σ² / Δ`: the condition for them is `η σ² ≪ 2 Δ u₀`, `σ²` divided by the batch. No units for the critic, nor its averaging over time, move that line (the reader, by hand and in 4000 lives). The price is a way back as slow as the evidence.
 
 ## Limits
 
@@ -80,8 +83,17 @@ theorem shrinking {next : X → Bool → X} {h u d z : X → ℝ} {L M k s : ℝ
   have := worn (θ := 2 * k / s ^ 2) (by positivity) (u0 y) (pull y hl hm) (toss y hl hm) (by field_simp; rfl)
   simpa [up, down] using this
 
+/-- **Steps in ratio to what is shown**, `η u`, with noise that stays, `σ`: the same rarity at every depth. -/
+theorem in_step {next : X → Bool → X} {h u : X → ℝ} {L M Δ σ η : ℝ} (Δ0 : 0 ≤ Δ) (σ0 : 0 < σ) (η0 : 0 < η)
+    (up : ∀ x, h (next x true) = h x + η * u x * (Δ * u x + σ)) (down : ∀ x, h (next x false) = h x + η * u x * (Δ * u x - σ)) (n : ℕ) (x : X) :
+    falls (fun _ : Bool => (1 / 2 : ℝ)) next h L M n x ≤ Real.exp (-(2 * Δ / (η * σ ^ 2) * (h x - L))) := by
+  have := shrinking (next := next) (h := h) (u := fun x => u x ^ 2) (d := fun x => η * Δ * u x ^ 2) (z := fun x => η * σ * u x) (L := L) (M := M) (k := η * Δ) (s := η * σ) (by positivity) (by positivity)
+    (fun x => by rw [up]; ring) (fun x => by rw [down]; ring) (fun _ => sq_nonneg _) (fun _ _ _ => le_rfl) (fun _ _ _ => by ring_nf; rfl) n x
+  rwa [show 2 * (η * Δ) / (η * σ) ^ 2 = 2 * Δ / (η * σ ^ 2) by field_simp] at this
+
 end NoisySlope
 end Bamdp
 #print axioms Bamdp.NoisySlope.rare
 #print axioms Bamdp.NoisySlope.worn
 #print axioms Bamdp.NoisySlope.shrinking
+#print axioms Bamdp.NoisySlope.in_step

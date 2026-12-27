@@ -8,13 +8,13 @@ import BamdpCriticDriesUp
 * `rises`: `l + (r / (2 ρ)) θ - (r / 4) (1 - c)²` rises at `r u ((b - a) - b u (c + c²))`: whatever the critic holds, and however far it lags.
 * `kept_off`: so if looking pays when used in full (`a < b`) and use begins between 0 and 1, then as long as `u` hasn't passed `(b - a) / (2 b)` it is above `e^m`, for any `m ≤ l₀` with `m + (r / (2 ρ)) (a e^m - θ₀) + r / 4 ≤ l₀`.
 
-**Reading.** What each learner still lacks adds to what the spread can lose, and doesn't multiply it: `e^{-r/4}` for the use, about `e^{-r a u₀ / (2 ρ)}` for the critic. No learner need wait for another, and no stages are called for.
+**Reading.** What each learner still lacks adds to what the LOG of the spread can lose: `e^{-r/4}` for the use, about `e^{-r a u₀ / (2 ρ)}` for the critic. No learner need wait for another, and no stages are called for.
 
 ## Limits
 
 * Up to the first time `u` passes `(b - a) / (2 b)`; beyond, nothing is said, nor how long it takes to get there.
-* In numbers (3000 draws of `a`, both speeds and a start below that level, no use and no gain held to begin with) the bound was never broken; 87% passed the level by the end, the rest were still on the way or stuck, which the run doesn't tell.
-* The use follows its true slope, not one read from the critic. No noise in any of the three. One way, the idealised loss, a flow.
+* In numbers (3000 draws of `a`, both speeds and a start below that level, no use and no gain held to begin with) the bound was never broken; 87% passed the level by the end, the rest were still on the way: `BamdpActorReads.gets_there` rules out staying under any lower level, by the same sum.
+* The use follows its true slope; read from the critic, `BamdpActorReads`. No noise in any of the three. One way, the idealised loss, a flow.
 -/
 
 namespace Bamdp
