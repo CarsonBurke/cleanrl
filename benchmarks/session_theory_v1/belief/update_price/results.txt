@@ -1994,3 +1994,53 @@ d 4 places 20: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sq
 d 4 places 20 N 100 turns-left rule | 92 +- 2, error over thought 1.0
 d 4 places 20 N 1000 turns-left rule | 271 +- 5, error over thought 0.9
 d 4 places 20 N 4000 turns-left rule | 545 +- 10, error over thought 0.9
+
+== left_wide.py
+noise square 1 near: small steps only at least 2.00 sqrt N; floor 2 sqrt N (leading order)
+noise square 1 near, 1 far | N  1000 turns left | loss 67 +- 2 = 2.12 sqrt N | bold steps (> .5) 3.3 a life
+noise square 1 near, 1 far | N  4000 turns left | loss 136 +- 3 = 2.15 sqrt N | bold steps (> .5) 4.3 a life
+noise square 1 near, 1 far | N 16000 turns left | loss 279 +- 6 = 2.20 sqrt N | bold steps (> .5) 5.8 a life
+noise square 200 near: small steps only at least 25.24 sqrt N; floor 2 sqrt N (leading order)
+noise square 200 near, 1 far | N  1000 turns left | loss 68 +- 2 = 2.15 sqrt N | bold steps (> .5) 2.7 a life
+noise square 200 near, 1 far | N  4000 turns left | loss 137 +- 3 = 2.17 sqrt N | bold steps (> .5) 3.3 a life
+noise square 200 near, 1 far | N 16000 turns left | loss 281 +- 6 = 2.22 sqrt N | bold steps (> .5) 4.1 a life
+noise square 25 near: small steps only at least 9.02 sqrt N; floor 2 sqrt N (leading order)
+noise square 25 near, 1 far | N  1000 turns left | loss 68 +- 2 = 2.13 sqrt N | bold steps (> .5) 2.7 a life
+noise square 25 near, 1 far | N  4000 turns left | loss 137 +- 3 = 2.17 sqrt N | bold steps (> .5) 3.3 a life
+noise square 25 near, 1 far | N 16000 turns left | loss 281 +- 6 = 2.22 sqrt N | bold steps (> .5) 4.1 a life
+
+== three.py
+one write ahead at birth: best gain 0.0000 at step 0.000 (rest = 0)
+p 0.969697 = 32/33 True | gain -a^2 + 2 fall1 + E fall2 = 0.024794 ; Astra bound 13/4400 = 0.002955
+
+== go_on.py
+noise square 1 near | N     3 once  | loss 2.50 +- 0.19 = 1.446 sqrt N | bold steps 0.0 a life
+noise square 1 near | N     3 on    | loss 2.55 +- 0.17 = 1.473 sqrt N | bold steps 0.0 a life
+noise square 1 near | N    30 once  | loss 10.88 +- 0.32 = 1.987 sqrt N | bold steps 2.1 a life
+noise square 1 near | N    30 on    | loss 10.63 +- 0.35 = 1.942 sqrt N | bold steps 1.5 a life
+noise square 1 near | N   300 once  | loss 36.31 +- 0.96 = 2.097 sqrt N | bold steps 2.7 a life
+noise square 1 near | N   300 on    | loss 33.68 +- 1.12 = 1.945 sqrt N | bold steps 2.0 a life
+noise square 1 near | N  1000 once  | loss 68.06 +- 1.63 = 2.152 sqrt N | bold steps 3.1 a life
+noise square 1 near | N  1000 on    | loss 62.01 +- 2.06 = 1.961 sqrt N | bold steps 2.0 a life
+noise square 25 near | N     3 once  | loss 2.50 +- 0.19 = 1.446 sqrt N | bold steps 0.0 a life
+noise square 25 near | N     3 on    | loss 2.50 +- 0.19 = 1.446 sqrt N | bold steps 0.0 a life
+noise square 25 near | N    30 once  | loss 12.21 +- 0.36 = 2.229 sqrt N | bold steps 1.7 a life
+noise square 25 near | N    30 on    | loss 12.13 +- 0.39 = 2.215 sqrt N | bold steps 1.6 a life
+noise square 25 near | N   300 once  | loss 37.66 +- 0.84 = 2.174 sqrt N | bold steps 2.3 a life
+noise square 25 near | N   300 on    | loss 36.67 +- 0.89 = 2.117 sqrt N | bold steps 1.9 a life
+noise square 25 near | N  1000 once  | loss 68.87 +- 1.59 = 2.178 sqrt N | bold steps 2.6 a life
+noise square 25 near | N  1000 on    | loss 62.58 +- 2.06 = 1.979 sqrt N | bold steps 2.2 a life
+noise square 200 near | N     3 once  | loss 2.50 +- 0.19 = 1.446 sqrt N | bold steps 0.0 a life
+noise square 200 near | N     3 on    | loss 2.50 +- 0.19 = 1.446 sqrt N | bold steps 0.0 a life
+noise square 200 near | N    30 once  | loss 12.44 +- 0.36 = 2.272 sqrt N | bold steps 1.7 a life
+noise square 200 near | N    30 on    | loss 12.48 +- 0.39 = 2.278 sqrt N | bold steps 1.6 a life
+noise square 200 near | N   300 once  | loss 38.40 +- 0.88 = 2.217 sqrt N | bold steps 2.3 a life
+noise square 200 near | N   300 on    | loss 37.45 +- 0.87 = 2.162 sqrt N | bold steps 2.2 a life
+noise square 200 near | N  1000 once  | loss 69.33 +- 1.62 = 2.192 sqrt N | bold steps 2.6 a life
+noise square 200 near | N  1000 on    | loss 68.11 +- 1.59 = 2.154 sqrt N | bold steps 2.3 a life
+noise square 1 near | N  4000 once  | loss 136.08 +- 3.19 = 2.152 sqrt N | bold steps 4.0 a life
+noise square 1 near | N  4000 on    | loss 125.31 +- 4.33 = 1.981 sqrt N | bold steps 2.1 a life
+noise square 25 near | N  4000 once  | loss 136.88 +- 3.22 = 2.164 sqrt N | bold steps 3.2 a life
+noise square 25 near | N  4000 on    | loss 126.46 +- 4.42 = 2.000 sqrt N | bold steps 2.4 a life
+noise square 200 near | N  4000 once  | loss 136.81 +- 3.19 = 2.163 sqrt N | bold steps 3.2 a life
+noise square 200 near | N  4000 on    | loss 128.59 +- 4.25 = 2.033 sqrt N | bold steps 2.8 a life
