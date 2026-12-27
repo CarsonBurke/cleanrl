@@ -1933,3 +1933,8 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * One way at a time. For ways near those where the last act drops out `|h|²` is as small as one likes, so this gives no one floor for all ways. The reader found one by hand and numbers for chains of up to 4 (.030, .0041, .0022 times `u`); it isn't proved.
 * What a departure costs by way of later states isn't here.
+
+**In a body a departure is paid for once** (`BamdpPriceInBody`; no independent review yet). For ANY body and return, none of it linear, what a life gets less than the best is the sum of what its own acts fall short, each by the value to go (`by_gaps`, well known). Let what an act falls short bend by at most `b` in the act. Then a departure `w` of mean nought adds at most `(b / 2) E|w|²` at its own turn, and all it does to later states is in that (`price`). So the price of departing doesn't grow by there being more of it, and `P = (b / 2) E|w|²` is the price a turn that `BamdpPaidByDoubt` asks for.
+
+* `b` is the bend of the value of acts with all that is to come, so it may be far above that of one turn's return, and where contact makes the value break there may be none. That it stays in bounds is asked for.
+* What use itself falls short is counted at the states departures bring the body to. That this is small when little is left to learn is the piece that would join learning (`BamdpReached`, `BamdpHidingShows`) to price for a whole life in a body; it isn't here.
