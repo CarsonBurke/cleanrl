@@ -2156,6 +2156,15 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 - *From one life* its noise is mild, .3 to 3 times the mean, and nothing multiplies. But a rough critic read as "best act told less act held" sees gain everywhere: a hint worth .0035 read as .168 at critic noise .05. Take the told act from the actor, not from a best over the same critic.
 - *Limits:* it prices a hint, not a try, which also moves the body; it needs a critic of acts not taken; to an agent that wouldn't heed, knowing is worth nothing.
 
+**What an act teaches, from lived turns alone** (by hand, from `BamdpHint`; not in Lean). The landing of an act with key `f` is itself a hint, told with noise `v`. If later acts are the best by the readout, move with it by `B`, and their return bends by `H`, one later turn gains `|B P f|² / (2 (v + f·P f))` by it, `P` the doubt there without it, squares weighed by `H`. So the act's teaching is worth
+
+`T(f) = 1/2 Σ_later |B P f|² / (v + f·P f)`.
+
+- It is for a hint of any size, and good at `v = 0`: nothing is divided by a small noise. The memory needn't be seen to vary: `P` is held, `B` is the actor's own slope and `H` the critic's bend by the act. So the worth of looking need not be learnt as a slope by the readout.
+- As `P` only falls, `T(f) >= f·S f / (2 (v + f·P f))` with today's `P` below and `S = Σ_later P Bᵀ H B P`. `S` is a plain sum over later turns, so it is learnt as values are, and going by it doesn't overstate what the act teaches.
+- *Checked* (two unknowns, three turns, keys hanging on the place): exact sums .9097 and 1.0233, formula .9097 and 1.0233, the second with no noise at all; with keys that jump, 4 million lives, .6586 ± .0013 against .6603. An act of `g` times the readout has `g (2 - g)` in place of 1 (reviewer's and Astra's case): at twice too bold, knowing is worth nothing, in the sum and in the formula.
+- *Limits:* the return must be quadratic in the act and the act linear in the readout, or it holds only to second order. Looks that themselves heed the readout must be priced as acts too: left out, 1.278 against 1.230. It prices the news alone: that where one lands hangs on what it tells is not in it, which is the case of the fall. The later turns are those of a life without the act; a lived life has it, so its own write must be taken back out of `P`.
+
 **A critic that answers only what is asked** (`BamdpAsked`, Astra's). A turn's pull needs the slopes by the memory only against the write made there. Such answers have a Bellman equation that needs just two answers at the next turn: the same question, and that about the new write. One landing teaches any number of questions. It spares room, not what must be learnt, unless the keys to be met lie in few directions; and whether learning it settles isn't known.
 
 **Where the smoothing by doubt goes** (Astra, by hand; law checked to 14 digits on a random case). Hold the landings and change the weights. A landing then shows part of the change, `I`, and the belief's own slope holds the rest, `B`, both as Fisher information: `B_t + (|M f'|² + d f'·P f') / v = I_t + E B_(t+1)`.
