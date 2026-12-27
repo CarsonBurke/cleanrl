@@ -2200,4 +2200,16 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 So the belief's chief work there is not to choose looks but to say how the weights should best move.
 
+**A sureness of the weights is the wrong thing to hold** (the user's point; tried on one recorded life of 1M steps, 280 fixed keys, all choices from the past alone; mlq 48009). A memory's `P` was asked how far its forecasts would miss, beyond what a fresh fit misses, on the next 10k steps. True over claimed, middle case, by how fast the memory fades (half-life in steps):
+
+| steps lived | 1k | 3k | 10k | 30k | 100k | never |
+|---|---|---|---|---|---|---|
+| 0 to 200k | 2 | 4 | 14 | 49 | 148 | 241 |
+| 200k to 500k | 3 | 5 | 12 | 37 | 209 | 757 |
+| 500k to 1M | 2 | 4 | 9 | 22 | 160 | 2,750 |
+
+- The memories that foretell best over 10k steps later in life (30k) claim 20 to 40 times too much; those nearly honest have forgotten nearly all, and foretell worse. Choosing the fade by past one-block forecasts took the 1k and 3k ones, and still missed by 3 to 5 times. So in this family no fade gives both. One body, one life, keys that aren't learnt.
+- Weights are not a guess at some true weights, with an error bar. They are what is best for the loss they are moved by. What the agent believes is in them, and in its memory, just as far as that lowers the loss. So the question is the LOSS, whole life, own later learning in it, and the cheap slope of it; not a second object that tracks doubt.
+- What was proved with an exact `P` stays true where the model is true. It is a yardstick for small bodies, not a part to build with here.
+
 **Where this stands.** One equation over what is seen, weights with sureness and turns left; its loss under a wrong critic is in `BamdpOptimal.greedy_loss`. It is solved, to within any `ε`, for linear bodies without noise where either only the answers to acts are unknown and nothing is half known, or all is unknown, there is one command and the body starts at rest. With noise there is a floor and a ceiling. Where the return has a mean sharpness there is a floor over the weights at birth, that grows with the news. Elsewhere there are parts: lines that tie weights never had to weights lived (moves known), courses on a list that keep their promise, and a course bettered by later memory where moves have chance. An agent whose memory writes itself inside its own forecast is pulled to look, with nothing added, except where its acts teach nothing or a small try the wrong way loses; and that pull is exact at a small price. Told turn by turn with a given critic's slopes, its faults add and don't multiply, slopes by place and act may be had from a critic of values, and those by the memory from the actor's own reading of it. Such a critic need only answer what is asked of it, and what knowing is worth has a Bellman equation in which the question never changes. Missing: slopes by the act that can be trusted where moves have next to no chance in them and lives keep to a narrow way; starts away from rest and many commands with all unknown; moves that bend in place and act; the wanted act's mean at a price one can pay; tries under misfit; and keys that are learnt.
