@@ -1893,3 +1893,9 @@ the prices and what not knowing costs are convex in the shapes of all turns at o
 
 * It is a bound again, not the return of an agent that draws one act a turn. For looks apart the two are near where one draw shows little (`BamdpDrawn`). Here that isn't shown, and acts of use aren't small.
 * `G` is given. That what is known gains so in the mean is by hand, for normal noise and prior and departures that have mean nought whatever was seen.
+
+**Whatever the acts of use are, a departure shows** (`BamdpAnyUse`; no independent review yet). An act is use, by any rule of what was seen, and a departure of covariance `U t` that has mean nought whatever came before. The agent knows its own draws, and a reader that weighs what it saw by the departure alone lets use drop out. So what is still not known is in the mean at most `1 + δ`
+times what looking apart from use would leave (`any_use`), and so for the whole life (`life`): `1 + δ` times the one hill of `BamdpShapeConvex`. `δ` is how much one WHOLE act shows beside what was known at birth. Use needn't be held still or small or go both ways.
+
+* With `BamdpSharedHill` the true loss with shared joints lies between two hills, which differ by what use shows by the way. That it is near either isn't shown. With little noise and large acts `δ` is large and this says little.
+* That mean-nought draws go as `mean` and `cross` ask is by hand.
