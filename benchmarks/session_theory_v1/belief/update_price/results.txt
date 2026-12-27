@@ -6194,3 +6194,390 @@ updates 30000 (1 a row): exams [2728, 1953, 4853] / [-212, 1240, 2366] best [272
 updates 60000 (2 a row): exams [1560, 1498, 1500] / [263, 180, 521] best [2728, 1953, 4853] / [263, 1240, 2366] Q [600, 554, 596, 597, 636, 643] 159s
 updates 90000 (3 a row): exams [1857, 209, -105] / [-89, -201, -74] best [2728, 1953, 4853] / [263, 1240, 2366] Q [705, 662, 757, 789, 818, 830] 249s
 updates 120000 (4 a row): exams [802, -266, -119] / [-83, -236, -476] best [2728, 1953, 4853] / [263, 1240, 2366] Q [702, 698, 792, 837, 854, 838] 347s
+== what_is_v.py (job 48690)
+30000 life 0 trained: miss^2 now 20.4 (mean miss 3.5), against lagged target 11.7, the two targets differ by 5.33; spread^2 of y 5.09e+03, of pay 7.94
+30000 life 0 left_out: miss^2 now 18.9 (mean miss 3.4), against lagged target 12.4, the two targets differ by 4.48; spread^2 of y 2.57e+03, of pay 6
+30000 life 0 next: miss^2 now 31.3 (mean miss 3.4), against lagged target 24.7, the two targets differ by 5.29; spread^2 of y 3.46e+03, of pay 4.69
+   on 1000 updates: trained 2.81 own 17.2, left_out 5.67 own 20.3, next 17.1 own 29.8
+   on 4000 updates: trained 2.39 own 17.5, left_out 7.51 own 22.6, next 18.4 own 28.9
+   on 16000 updates: trained 0.839 own 18.4, left_out 8.87 own 26.4, next 18.5 own 29.9
+   on 40000 updates: trained 0.328 own 18, left_out 11.2 own 29.3, next 18.5 own 31.4
+   anew 1000 updates: trained 82 own 148, left_out 104 own 125, next 104 own 114
+   anew 4000 updates: trained 22.5 own 61.6, left_out 35.8 own 50.6, next 38.3 own 56.1
+   anew 16000 updates: trained 5.79 own 27.1, left_out 19.5 own 28.6, next 21.8 own 33.8
+   anew 40000 updates: trained 1.96 own 27.6, left_out 18.4 own 34.3, next 24.2 own 38
+30000 life 0 hang, rows 24 episodes: now 39.2, on trained 8.4, anew trained 3.9 | prior spread^2 of psi.w 445, of labels 90.9
+   v 617 (30 of now): evidence a row -3.2878, left on trained 12.2 hang 2.0; left_out: miss^2 19.2 foretold 682 (psi'C psi 65.3, corr 0.10), kept critic's miss^2 19; next: miss^2 42.9 foretold 661 (psi'C psi 44.1, corr 0.09), kept critic's miss^2 32.4
+   v 206 (10 of now): evidence a row -2.8101, left on trained 6.74 hang 1.9; left_out: miss^2 13.2 foretold 250 (psi'C psi 44.2, corr 0.14), kept critic's miss^2 19; next: miss^2 29.3 foretold 234 (psi'C psi 28.5, corr 0.05), kept critic's miss^2 32.4
+   v 61.7 (3 of now): evidence a row -2.3411, left on trained 3.26 hang 1.9; left_out: miss^2 8.89 foretold 89.5 (psi'C psi 27.8, corr 0.15), kept critic's miss^2 19; next: miss^2 20.5 foretold 78.6 (psi'C psi 17, corr 0.09), kept critic's miss^2 32.4
+   v 20.6 (1 of now): evidence a row -1.9792, left on trained 1.64 hang 1.9; left_out: miss^2 6.75 foretold 39.1 (psi'C psi 18.5, corr 0.17), kept critic's miss^2 19; next: miss^2 16.1 foretold 31.3 (psi'C psi 10.7, corr 0.20), kept critic's miss^2 32.4
+   v 6.17 (0.3 of now): evidence a row -1.6738, left on trained 0.764 hang 1.8; left_out: miss^2 5.75 foretold 18.9 (psi'C psi 12.7, corr 0.22), kept critic's miss^2 19; next: miss^2 13.6 foretold 13 (psi'C psi 6.88, corr 0.29), kept critic's miss^2 32.4
+   v 2.06 (0.1 of now): evidence a row -1.4904, left on trained 0.36 hang 1.6; left_out: miss^2 5.71 foretold 11.8 (psi'C psi 9.77, corr 0.29), kept critic's miss^2 19; next: miss^2 12.7 foretold 7.02 (psi'C psi 4.97, corr 0.34), kept critic's miss^2 32.4
+   v 0.617 (0.03 of now): evidence a row -1.3919, left on trained 0.137 hang 1.3; left_out: miss^2 6.29 foretold 8.6 (psi'C psi 7.98, corr 0.35), kept critic's miss^2 19; next: miss^2 12.7 foretold 4.44 (psi'C psi 3.82, corr 0.36), kept critic's miss^2 32.4
+   v 0.206 (0.01 of now): evidence a row -1.3734, left on trained 0.0474 hang 1.1; left_out: miss^2 7.12 foretold 7.28 (psi'C psi 7.08, corr 0.39), kept critic's miss^2 19; next: miss^2 13.3 foretold 3.45 (psi'C psi 3.24, corr 0.37), kept critic's miss^2 32.4
+   v 0.0206 (0.001 of now): evidence a row -1.3978, left on trained 0.00247 hang 1.0; left_out: miss^2 9.06 foretold 6.3 (psi'C psi 6.28, corr 0.41), kept critic's miss^2 19; next: miss^2 15.2 foretold 2.77 (psi'C psi 2.75, corr 0.39), kept critic's miss^2 32.4
+   present: v now, C by v x hang (20.6, 805) left_out: refit foretold 47.2/55.6/63.3/71.8/80.5/89.3/98.6/110/128/173 | met 25.7/21.9/20.4/19/16.6/19.2/19.6/17.1/18.2/33.2
+        the kept critic's own misses there 21.3/19/16.1/16.7/15.9/17.1/18.3/18.7/18.6/28.1
+   present: v now, C by v x hang (20.6, 805) next: refit foretold 42.6/46.7/49.5/52.5/56.3/60.9/67.7/78/95/142 | met 42.3/45.6/45/43.3/46.5/48.3/47.2/49/42.6/62.9
+        the kept critic's own misses there 19.9/18.9/21.8/23.2/24.6/23.2/28.7/29.1/39.9/95.1
+   v now, no hang (20.6, 20.6) left_out: refit foretold 24.1/25.9/27.8/30.2/32.9/36.7/42.8/48.4/53.3/68.8 | met 6.48/5.52/6.49/5.58/5.81/6.31/5.1/5.12/7.99/13.1
+        the kept critic's own misses there 20/19.4/16.5/15.9/17.3/20.4/19/16.7/17.2/27.3
+   v now, no hang (20.6, 20.6) next: refit foretold 23.4/24.1/24.7/25.3/26.1/27.2/29/32.2/39.9/60.7 | met 11.8/13.3/12.7/14/14.6/17.3/17.6/18.2/15.5/26.2
+        the kept critic's own misses there 19.7/20/21.6/22.5/22.8/24.9/28.7/31/38.4/94.7
+   evidence's v (0.206, 0.206) left_out: refit foretold 0.614/0.984/1.47/2.18/3.14/4.76/8.33/12.8/15.6/23 | met 2.21/2.4/2.52/3.58/4.51/6.24/9.01/11.2/9.25/20.3
+        the kept critic's own misses there 20.5/19.1/15.8/15.9/19.1/18.2/20.9/19/17.7/23.5
+   evidence's v (0.206, 0.206) next: refit foretold 0.482/0.615/0.727/0.849/1.01/1.28/1.73/2.7/6.51/18.6 | met 3.3/5.18/4.95/4.9/6.43/8.07/8.67/11.6/14.5/65.7
+        the kept critic's own misses there 20/20.2/21.8/22.7/22.8/24.7/27.5/33.2/36.2/95.4
+   evidence's v, C by v x its hang (0.206, 0.221) left_out: refit foretold 0.623/0.999/1.49/2.21/3.17/4.81/8.39/12.9/15.7/23.1 | met 2.23/2.42/2.52/3.57/4.43/6.24/8.92/11/9.2/20
+        the kept critic's own misses there 20.5/19.1/15.8/15.9/19/18.2/20.9/18.8/17.7/23.7
+   evidence's v, C by v x its hang (0.206, 0.221) next: refit foretold 0.489/0.625/0.739/0.863/1.03/1.3/1.76/2.74/6.56/18.7 | met 3.36/5.24/4.99/5/6.44/8.14/8.72/11.6/14.4/64.8
+        the kept critic's own misses there 20.1/20.2/21.9/22.6/22.9/24.6/27.5/33.2/36.2/95.4
+30000 life 1 trained: miss^2 now 14.4 (mean miss 2.8), against lagged target 11.9, the two targets differ by 3.68; spread^2 of y 8.42e+03, of pay 7.26
+30000 life 1 left_out: miss^2 now 20.9 (mean miss 3.5), against lagged target 16.3, the two targets differ by 5.35; spread^2 of y 2.14e+03, of pay 5.44
+30000 life 1 next: miss^2 now 35.4 (mean miss 4.1), against lagged target 29.9, the two targets differ by 6.32; spread^2 of y 553, of pay 2.42
+   on 1000 updates: trained 1.99 own 13.5, left_out 7.74 own 22.1, next 13 own 31.2
+   on 4000 updates: trained 1.34 own 14.5, left_out 8.84 own 24.4, next 13.3 own 31.8
+   on 16000 updates: trained 0.512 own 14.9, left_out 12.6 own 29.6, next 13.5 own 33.7
+   on 40000 updates: trained 0.242 own 15.2, left_out 15.5 own 36.7, next 14.8 own 35.3
+   anew 1000 updates: trained 73 own 98, left_out 128 own 163, next 91.7 own 99.5
+   anew 4000 updates: trained 17.7 own 31.5, left_out 48.4 own 49.1, next 36.4 own 52.6
+   anew 16000 updates: trained 3.92 own 21.4, left_out 19.4 own 45.9, next 17.3 own 39.9
+   anew 40000 updates: trained 1.05 own 32.5, left_out 29.9 own 54.7, next 18 own 44.5
+30000 life 1 hang, rows 24 episodes: now 15.8, on trained 8.3, anew trained 6.8 | prior spread^2 of psi.w 247, of labels 81.1
+   v 436 (30 of now): evidence a row -3.1108, left on trained 10.2 hang 1.5; left_out: miss^2 18.5 foretold 488 (psi'C psi 52.8, corr 0.02), kept critic's miss^2 22.8; next: miss^2 53.9 foretold 468 (psi'C psi 32.7, corr 0.11), kept critic's miss^2 36.7
+   v 145 (10 of now): evidence a row -2.6309, left on trained 5.73 hang 1.4; left_out: miss^2 12.3 foretold 182 (psi'C psi 37.1, corr -0.01), kept critic's miss^2 22.8; next: miss^2 40.4 foretold 167 (psi'C psi 21.5, corr 0.10), kept critic's miss^2 36.7
+   v 43.6 (3 of now): evidence a row -2.1596, left on trained 2.88 hang 1.2; left_out: miss^2 8.98 foretold 68 (psi'C psi 24.5, corr 0.07), kept critic's miss^2 22.8; next: miss^2 32.1 foretold 56.6 (psi'C psi 13, corr 0.27), kept critic's miss^2 36.7
+   v 14.5 (1 of now): evidence a row -1.7960, left on trained 1.5 hang 1.1; left_out: miss^2 8.2 foretold 31.5 (psi'C psi 17, corr 0.24), kept critic's miss^2 22.8; next: miss^2 28.2 foretold 22.7 (psi'C psi 8.22, corr 0.39), kept critic's miss^2 36.7
+   v 4.36 (0.3 of now): evidence a row -1.4880, left on trained 0.7 hang 1.0; left_out: miss^2 9.35 foretold 16.6 (psi'C psi 12.2, corr 0.39), kept critic's miss^2 22.8; next: miss^2 26.4 foretold 9.57 (psi'C psi 5.22, corr 0.47), kept critic's miss^2 36.7
+   v 1.45 (0.1 of now): evidence a row -1.2983, left on trained 0.317 hang 1.0; left_out: miss^2 11.8 foretold 11.2 (psi'C psi 9.73, corr 0.46), kept critic's miss^2 22.8; next: miss^2 25.8 foretold 5.16 (psi'C psi 3.71, corr 0.51), kept critic's miss^2 36.7
+   v 0.436 (0.03 of now): evidence a row -1.1812, left on trained 0.111 hang 1.0; left_out: miss^2 15.3 foretold 8.64 (psi'C psi 8.2, corr 0.50), kept critic's miss^2 22.8; next: miss^2 25.9 foretold 3.23 (psi'C psi 2.79, corr 0.54), kept critic's miss^2 36.7
+   v 0.145 (0.01 of now): evidence a row -1.1270, left on trained 0.0345 hang 1.0; left_out: miss^2 18.6 foretold 7.57 (psi'C psi 7.43, corr 0.52), kept critic's miss^2 22.8; next: miss^2 26.5 foretold 2.49 (psi'C psi 2.34, corr 0.55), kept critic's miss^2 36.7
+   v 0.0145 (0.001 of now): evidence a row -1.0183, left on trained 0.00143 hang 1.0; left_out: miss^2 22.3 foretold 6.75 (psi'C psi 6.74, corr 0.54), kept critic's miss^2 22.8; next: miss^2 27.9 foretold 1.99 (psi'C psi 1.97, corr 0.56), kept critic's miss^2 36.7
+   present: v now, C by v x hang (14.5, 229) left_out: refit foretold 27.3/32.8/38.7/43.8/49.9/57.1/66/75.1/83.8/103 | met 21.6/17.5/15.6/12.5/11.8/8.81/10.1/12.8/15.6/17.9
+        the kept critic's own misses there 13.6/19.7/19.2/21.7/19.5/17.5/18.4/20.9/21.1/56.4
+   present: v now, C by v x hang (14.5, 229) next: refit foretold 25.2/27.8/29.8/32.1/34.7/37.6/41.4/45.7/51.8/76.7 | met 35.7/42.2/42.7/43.6/49.1/48.9/46.4/44.5/48.7/50.2
+        the kept critic's own misses there 20.9/21.5/26.2/27.3/28.5/29.6/32.9/33.8/40.3/106
+   v now, no hang (14.5, 14.5) left_out: refit foretold 17.5/19.2/21.2/23.2/25.8/29.1/33.1/39.6/47.6/59.1 | met 8.05/6.85/6.85/5.15/7.32/5.7/6.9/8.14/8.41/18.6
+        the kept critic's own misses there 15.2/18.7/20.7/19.8/21.6/15.8/18.3/19/20.1/58.9
+   v now, no hang (14.5, 14.5) next: refit foretold 16.9/17.7/18.4/19.1/20/21.1/22.5/24.3/26.9/40.4 | met 17/21/23.3/23.8/22.9/27.9/28.2/27/31.3/60
+        the kept critic's own misses there 21.4/21.9/23.8/26.2/28.3/30/31.9/35.1/42.6/106
+   evidence's v (0.0145, 0.0145) left_out: refit foretold 0.298/0.647/1.14/1.78/2.68/4.03/5.78/9/16.8/25.4 | met 2.37/3.77/5.05/6.95/9.48/9.7/14.6/19.8/31.3/120
+        the kept critic's own misses there 16.5/17.6/20.7/21.3/19.8/16.4/18.2/19.8/17.9/59.7
+   evidence's v (0.0145, 0.0145) next: refit foretold 0.204/0.332/0.455/0.604/0.8/1.08/1.44/2.01/2.96/10 | met 4.23/8.3/8.47/9.14/10.8/16.4/19/20.6/29/153
+        the kept critic's own misses there 23.5/22.6/23.7/23.2/28.5/31.8/32.2/33.3/43.9/104
+   evidence's v, C by v x its hang (0.0145, 0.0145) left_out: refit foretold 0.298/0.647/1.14/1.78/2.68/4.03/5.78/9/16.8/25.4 | met 2.37/3.77/5.05/6.95/9.48/9.7/14.6/19.8/31.3/120
+        the kept critic's own misses there 16.5/17.6/20.7/21.3/19.8/16.4/18.2/19.8/17.9/59.7
+   evidence's v, C by v x its hang (0.0145, 0.0145) next: refit foretold 0.204/0.332/0.455/0.604/0.8/1.08/1.44/2.01/2.96/10 | met 4.23/8.3/8.47/9.14/10.8/16.4/19/20.6/29/153
+        the kept critic's own misses there 23.5/22.6/23.7/23.2/28.5/31.8/32.2/33.3/43.9/104
+== what_is_v.py (job 48691)
+100000 life 0 trained: miss^2 now 36.6 (mean miss 2.4), against lagged target 33.2, the two targets differ by 9.46; spread^2 of y 1.19e+04, of pay 12.1
+100000 life 0 left_out: miss^2 now 31.1 (mean miss 2.5), against lagged target 30.7, the two targets differ by 6.68; spread^2 of y 1.46e+04, of pay 13.1
+100000 life 0 next: miss^2 now 39.2 (mean miss 2.5), against lagged target 36.8, the two targets differ by 7.1; spread^2 of y 2.6e+03, of pay 3.75
+   on 1000 updates: trained 11.1 own 29.2, left_out 11.6 own 29.7, next 15.6 own 32.1
+   on 4000 updates: trained 8.27 own 33.1, left_out 11.6 own 34.1, next 14 own 38.1
+   on 16000 updates: trained 7.06 own 33.5, left_out 14.5 own 39.2, next 13.5 own 37.5
+   on 40000 updates: trained 5.12 own 35.6, left_out 15 own 44.1, next 13.2 own 41.2
+   anew 1000 updates: trained 624 own 755, left_out 2.39e+03 own 3.8e+03, next 430 own 419
+   anew 4000 updates: trained 155 own 201, left_out 389 own 439, next 127 own 156
+   anew 16000 updates: trained 29.3 own 46.5, left_out 87.3 own 96.8, next 23.4 own 46.7
+   anew 40000 updates: trained 15.5 own 32.8, left_out 74.5 own 43.4, next 16.9 own 38
+100000 life 0 hang, rows 24 episodes: now 23.7, on trained 23.7, anew trained 73.6 | prior spread^2 of psi.w 2.74e+03, of labels 397
+   v 978 (30 of now): evidence a row -3.5854, left on trained 15.9 hang 1.4; left_out: miss^2 20.5 foretold 1.08e+03 (psi'C psi 104, corr 0.27), kept critic's miss^2 26.7; next: miss^2 35.7 foretold 1.07e+03 (psi'C psi 97.3, corr 0.13), kept critic's miss^2 38.3
+   v 326 (10 of now): evidence a row -3.1375, left on trained 7.44 hang 1.2; left_out: miss^2 11.7 foretold 385 (psi'C psi 59.1, corr 0.38), kept critic's miss^2 26.7; next: miss^2 20 foretold 381 (psi'C psi 55.6, corr 0.28), kept critic's miss^2 38.3
+   v 97.8 (3 of now): evidence a row -2.6987, left on trained 3.09 hang 1.1; left_out: miss^2 7.36 foretold 131 (psi'C psi 32.8, corr 0.43), kept critic's miss^2 26.7; next: miss^2 12.3 foretold 128 (psi'C psi 30.7, corr 0.39), kept critic's miss^2 38.3
+   v 32.6 (1 of now): evidence a row -2.3542, left on trained 1.4 hang 1.0; left_out: miss^2 5.57 foretold 53 (psi'C psi 20.4, corr 0.42), kept critic's miss^2 26.7; next: miss^2 9 foretold 51.3 (psi'C psi 18.7, corr 0.44), kept critic's miss^2 38.3
+   v 9.78 (0.3 of now): evidence a row -2.0462, left on trained 0.588 hang 1.0; left_out: miss^2 4.7 foretold 23 (psi'C psi 13.2, corr 0.42), kept critic's miss^2 26.7; next: miss^2 7.24 foretold 21.5 (psi'C psi 11.7, corr 0.46), kept critic's miss^2 38.3
+   v 3.26 (0.1 of now): evidence a row -1.8328, left on trained 0.257 hang 1.0; left_out: miss^2 4.42 foretold 12.9 (psi'C psi 9.66, corr 0.45), kept critic's miss^2 26.7; next: miss^2 6.43 foretold 11.5 (psi'C psi 8.29, corr 0.47), kept critic's miss^2 38.3
+   v 0.978 (0.03 of now): evidence a row -1.6715, left on trained 0.0939 hang 1.0; left_out: miss^2 4.46 foretold 8.48 (psi'C psi 7.51, corr 0.48), kept critic's miss^2 26.7; next: miss^2 5.98 foretold 7.17 (psi'C psi 6.19, corr 0.47), kept critic's miss^2 38.3
+   v 0.326 (0.01 of now): evidence a row -1.5811, left on trained 0.0329 hang 1.0; left_out: miss^2 4.69 foretold 6.73 (psi'C psi 6.4, corr 0.49), kept critic's miss^2 26.7; next: miss^2 5.79 foretold 5.44 (psi'C psi 5.12, corr 0.47), kept critic's miss^2 38.3
+   v 0.0326 (0.001 of now): evidence a row -1.4912, left on trained 0.00202 hang 1.0; left_out: miss^2 5.4 foretold 5.45 (psi'C psi 5.42, corr 0.49), kept critic's miss^2 26.7; next: miss^2 5.74 foretold 4.19 (psi'C psi 4.16, corr 0.46), kept critic's miss^2 38.3
+   present: v now, C by v x hang (32.6, 771) left_out: refit foretold 64.3/74.9/82/88.7/96.3/105/117/134/166/315 | met 17.9/16.8/18.6/17/16.1/12.8/13.4/14/16.5/36.8
+        the kept critic's own misses there 16.4/23.7/18.1/20.5/23.1/23.9/26.2/34/36/45.6
+   present: v now, C by v x hang (32.6, 771) next: refit foretold 65.1/75/81.2/87.1/93.7/101/111/126/156/293 | met 23.7/25.8/29/29.3/30.8/33/32.8/36.5/33.9/37.5
+        the kept critic's own misses there 19.4/25/32.8/32.4/31/26.6/35/34.7/54.6/91.2
+   v now, no hang (32.6, 32.6) left_out: refit foretold 36.8/38.7/40.1/41.5/43.1/45.2/47.9/52.3/61.9/122 | met 2.69/2.76/3.21/3.8/3.18/4.12/3.77/4.75/6.87/20.5
+        the kept critic's own misses there 17.3/21.2/20.3/20.2/24.9/22.5/25.4/29.9/40.1/45.5
+   v now, no hang (32.6, 32.6) next: refit foretold 37/38.8/40/41.4/42.7/44.6/47/50.7/59/112 | met 4.52/5.12/6.08/5.9/6.53/8.1/8.78/11.1/10.4/23.5
+        the kept critic's own misses there 20/25.3/29.4/29.8/29.9/30.1/33.4/38.6/58.1/88
+   evidence's v (0.0326, 0.0326) left_out: refit foretold 0.23/0.447/0.642/0.851/1.18/1.63/2.26/3.41/6.37/37.5 | met 0.582/1.17/1.23/1.49/1.95/2.43/2.94/4.71/7.91/29.6
+        the kept critic's own misses there 20.1/22.6/21.6/20/21.5/22.5/23/30.4/43.5/41.9
+   evidence's v (0.0326, 0.0326) next: refit foretold 0.224/0.388/0.532/0.689/0.9/1.19/1.63/2.43/4.51/29.4 | met 0.826/1.51/2.15/2.2/2.46/3.17/3.98/4.59/6.67/29.8
+        the kept critic's own misses there 18.2/29/26.7/34.1/27.6/29.6/34.2/36.3/56.7/90.2
+   evidence's v, C by v x its hang (0.0326, 0.0326) left_out: refit foretold 0.23/0.447/0.642/0.851/1.18/1.63/2.26/3.41/6.37/37.5 | met 0.582/1.17/1.23/1.49/1.95/2.43/2.94/4.71/7.91/29.6
+        the kept critic's own misses there 20.1/22.6/21.6/20/21.5/22.5/23/30.4/43.5/41.9
+   evidence's v, C by v x its hang (0.0326, 0.0326) next: refit foretold 0.224/0.388/0.532/0.689/0.9/1.19/1.63/2.43/4.51/29.4 | met 0.826/1.51/2.15/2.2/2.46/3.17/3.98/4.59/6.67/29.8
+        the kept critic's own misses there 18.2/29/26.7/34.1/27.6/29.6/34.2/36.3/56.7/90.2
+100000 life 1 trained: miss^2 now 42.4 (mean miss 3.7), against lagged target 37.5, the two targets differ by 7.89; spread^2 of y 3.31e+04, of pay 16.5
+100000 life 1 left_out: miss^2 now 47 (mean miss 3.6), against lagged target 41.9, the two targets differ by 9.61; spread^2 of y 3.62e+04, of pay 17.3
+100000 life 1 next: miss^2 now 72 (mean miss 3.1), against lagged target 66.9, the two targets differ by 7.61; spread^2 of y 4.19e+03, of pay 5.02
+   on 1000 updates: trained 12 own 37.3, left_out 22.5 own 46, next 36.5 own 58.7
+   on 4000 updates: trained 10.6 own 39.9, left_out 28.7 own 55.5, next 36.1 own 65.2
+   on 16000 updates: trained 7.18 own 40.3, left_out 32.4 own 63.5, next 35.9 own 71.1
+   on 40000 updates: trained 5.43 own 42.6, left_out 38.5 own 75.6, next 35.1 own 75.4
+   anew 1000 updates: trained 823 own 1.13e+03, left_out 2.9e+03 own 1.51e+03, next 678 own 818
+   anew 4000 updates: trained 220 own 288, left_out 576 own 454, next 252 own 247
+   anew 16000 updates: trained 40 own 75.1, left_out 200 own 171, next 53 own 79.8
+   anew 40000 updates: trained 28.5 own 51.4, left_out 206 own 113, next 50.3 own 67
+100000 life 1 hang, rows 24 episodes: now 19.0, on trained 33.1, anew trained 61.8 | prior spread^2 of psi.w 2.35e+03, of labels 408
+   v 1.37e+03 (30 of now): evidence a row -3.7250, left on trained 21.7 hang 1.8; left_out: miss^2 60.9 foretold 1.58e+03 (psi'C psi 213, corr 0.55), kept critic's miss^2 50.5; next: miss^2 52.2 foretold 1.52e+03 (psi'C psi 148, corr 0.21), kept critic's miss^2 78
+   v 457 (10 of now): evidence a row -3.2610, left on trained 10.3 hang 1.5; left_out: miss^2 53.5 foretold 597 (psi'C psi 140, corr 0.57), kept critic's miss^2 50.5; next: miss^2 28.7 foretold 545 (psi'C psi 88.2, corr 0.31), kept critic's miss^2 78
+   v 137 (3 of now): evidence a row -2.8008, left on trained 4.36 hang 1.2; left_out: miss^2 47.7 foretold 229 (psi'C psi 92.3, corr 0.58), kept critic's miss^2 50.5; next: miss^2 17 foretold 188 (psi'C psi 50.7, corr 0.43), kept critic's miss^2 78
+   v 45.7 (1 of now): evidence a row -2.4350, left on trained 1.98 hang 1.1; left_out: miss^2 45.8 foretold 113 (psi'C psi 67.4, corr 0.57), kept critic's miss^2 50.5; next: miss^2 12.5 foretold 77.8 (psi'C psi 32.1, corr 0.47), kept critic's miss^2 78
+   v 13.7 (0.3 of now): evidence a row -2.1038, left on trained 0.82 hang 1.0; left_out: miss^2 46.5 foretold 65.5 (psi'C psi 51.8, corr 0.55), kept critic's miss^2 50.5; next: miss^2 10.5 foretold 34.6 (psi'C psi 20.9, corr 0.48), kept critic's miss^2 78
+   v 4.57 (0.1 of now): evidence a row -1.8707, left on trained 0.35 hang 1.0; left_out: miss^2 48.3 foretold 48.3 (psi'C psi 43.7, corr 0.53), kept critic's miss^2 50.5; next: miss^2 9.79 foretold 19.8 (psi'C psi 15.3, corr 0.49), kept critic's miss^2 78
+   v 1.37 (0.03 of now): evidence a row -1.6893, left on trained 0.123 hang 1.0; left_out: miss^2 50.6 foretold 39.9 (psi'C psi 38.5, corr 0.51), kept critic's miss^2 50.5; next: miss^2 9.47 foretold 13.2 (psi'C psi 11.8, corr 0.50), kept critic's miss^2 78
+   v 0.457 (0.01 of now): evidence a row -1.5803, left on trained 0.0405 hang 1.0; left_out: miss^2 53 foretold 36.2 (psi'C psi 35.7, corr 0.49), kept critic's miss^2 50.5; next: miss^2 9.49 foretold 10.5 (psi'C psi 10, corr 0.50), kept critic's miss^2 78
+   v 0.0457 (0.001 of now): evidence a row -1.4459, left on trained 0.00203 hang 1.0; left_out: miss^2 58.5 foretold 33 (psi'C psi 33, corr 0.48), kept critic's miss^2 50.5; next: miss^2 9.93 foretold 8.51 (psi'C psi 8.46, corr 0.51), kept critic's miss^2 78
+   present: v now, C by v x hang (45.7, 870) left_out: refit foretold 87.5/100/109/119/129/142/162/193/256/947 | met 14.1/14.5/13.3/14.8/15.7/16.7/16.3/18/25.4/428
+        the kept critic's own misses there 28.6/32.1/28.6/30.1/35.7/37.8/34.2/41.4/44.9/191
+   present: v now, C by v x hang (45.7, 870) next: refit foretold 89.4/99.7/108/115/124/136/149/172/220/440 | met 32.1/30.5/32.3/35.7/36/40.7/42.2/48.1/44.2/61.7
+        the kept critic's own misses there 27.5/31.2/35.2/35.2/36.7/33.6/40/52.7/96.1/392
+   v now, no hang (45.7, 45.7) left_out: refit foretold 52.8/55.4/57.4/59.9/62.4/66.1/72.1/82.4/107/515 | met 2.03/2.93/3.12/3.57/4.12/5.2/5.11/6.4/11/414
+        the kept critic's own misses there 28.1/31.3/27/35/28.4/42.7/32.4/40.5/47.4/192
+   v now, no hang (45.7, 45.7) next: refit foretold 53.1/55.4/57.1/59/61.2/64/67.7/74.8/90.4/195 | met 5.95/6.52/7.05/8.32/9.33/10.1/9.69/11.4/12.6/44.5
+        the kept critic's own misses there 26.4/30.3/31.9/35.5/34.9/36.8/42.1/53.3/104/385
+   evidence's v (0.0457, 0.0457) left_out: refit foretold 0.548/0.889/1.22/1.65/2.15/2.99/4.47/7.49/18.2/291 | met 0.745/1.42/1.63/2.41/2.8/4.58/5.9/9.4/13.6/543
+        the kept critic's own misses there 25.3/37.6/27.4/31/32.8/37.1/37.1/36.1/48/192
+   evidence's v (0.0457, 0.0457) next: refit foretold 0.477/0.72/0.942/1.22/1.55/2.01/2.83/4.43/9.04/61.8 | met 1.15/1.61/1.95/2.56/2.85/4.51/4.76/7.11/10.4/62.4
+        the kept critic's own misses there 25.5/30.5/31.6/36.6/34.6/38.9/43.5/46.8/104/388
+   evidence's v, C by v x its hang (0.0457, 0.0457) left_out: refit foretold 0.548/0.889/1.22/1.65/2.15/2.99/4.47/7.49/18.2/291 | met 0.745/1.42/1.63/2.41/2.8/4.58/5.9/9.4/13.6/543
+        the kept critic's own misses there 25.3/37.6/27.4/31/32.8/37.1/37.1/36.1/48/192
+   evidence's v, C by v x its hang (0.0457, 0.0457) next: refit foretold 0.477/0.72/0.942/1.22/1.55/2.01/2.83/4.43/9.04/61.8 | met 1.15/1.61/1.95/2.56/2.85/4.51/4.76/7.11/10.4/62.4
+        the kept critic's own misses there 25.5/30.5/31.6/36.6/34.6/38.9/43.5/46.8/104/388
+== what_is_v.py (job 48692)
+300000 life 0 trained: miss^2 now 68.7 (mean miss 2.9), against lagged target 59.9, the two targets differ by 19.6; spread^2 of y 5.34e+04, of pay 19.9
+300000 life 0 left_out: miss^2 now 66.6 (mean miss 2.9), against lagged target 49.5, the two targets differ by 15.5; spread^2 of y 2.32e+04, of pay 11.2
+   on 1000 updates: trained 27.1 own 70.1, left_out 22.6 own 63.8
+   on 4000 updates: trained 20.7 own 60, left_out 21.8 own 54
+   on 16000 updates: trained 19.8 own 70, left_out 23.3 own 66.8
+   on 40000 updates: trained 14.5 own 74.3, left_out 22.4 own 70.6
+   anew 1000 updates: trained 1.04e+03 own 1.13e+03, left_out 1.09e+03 own 1.43e+03
+   anew 4000 updates: trained 208 own 280, left_out 230 own 301
+   anew 16000 updates: trained 53.8 own 116, left_out 60.7 own 95.1
+   anew 40000 updates: trained 37.1 own 88.5, left_out 43.3 own 74.2
+300000 life 0 hang, rows 24 episodes: now 8.7, on trained 3.1, anew trained 2.9 | prior spread^2 of psi.w 9.32e+03, of labels 832
+   v 1.98e+03 (30 of now): evidence a row -3.9171, left on trained 18 hang 1.5; left_out: miss^2 30.4 foretold 2.24e+03 (psi'C psi 264, corr 0.43), kept critic's miss^2 61.2
+   v 660 (10 of now): evidence a row -3.4479, left on trained 8 hang 1.3; left_out: miss^2 16.8 foretold 818 (psi'C psi 158, corr 0.52), kept critic's miss^2 61.2
+   v 198 (3 of now): evidence a row -2.9748, left on trained 3.29 hang 1.2; left_out: miss^2 10.2 foretold 292 (psi'C psi 93.7, corr 0.57), kept critic's miss^2 61.2
+   v 66 (1 of now): evidence a row -2.5903, left on trained 1.55 hang 1.0; left_out: miss^2 7.76 foretold 128 (psi'C psi 61.7, corr 0.59), kept critic's miss^2 61.2
+   v 19.8 (0.3 of now): evidence a row -2.2330, left on trained 0.716 hang 1.0; left_out: miss^2 6.82 foretold 62.1 (psi'C psi 42.3, corr 0.59), kept critic's miss^2 61.2
+   v 6.6 (0.1 of now): evidence a row -1.9757, left on trained 0.348 hang 1.0; left_out: miss^2 6.76 foretold 39 (psi'C psi 32.4, corr 0.61), kept critic's miss^2 61.2
+   v 1.98 (0.03 of now): evidence a row -1.7754, left on trained 0.143 hang 1.0; left_out: miss^2 7.3 foretold 28.1 (psi'C psi 26.1, corr 0.64), kept critic's miss^2 61.2
+   v 0.66 (0.01 of now): evidence a row -1.6642, left on trained 0.0559 hang 1.0; left_out: miss^2 8.19 foretold 23.4 (psi'C psi 22.7, corr 0.66), kept critic's miss^2 61.2
+   v 0.066 (0.001 of now): evidence a row -1.5878, left on trained 0.00455 hang 1.0; left_out: miss^2 10.3 foretold 19.5 (psi'C psi 19.5, corr 0.67), kept critic's miss^2 61.2
+   present: v now, C by v x hang (66, 576) left_out: refit foretold 107/119/129/138/148/162/180/208/274/682 | met 5.33/6.5/10.3/11.1/9.62/8.21/13.4/15.9/20.3/56.7
+        the kept critic's own misses there 32/38.1/48.5/52.3/54/60.1/60.2/87.8/71.7/107
+   v now, no hang (66, 66) left_out: refit foretold 76.6/80.5/83.9/87.2/90.8/95.6/103/114/145/400 | met 1.65/1.76/2.92/4.24/4.08/3.32/4.51/5.4/8.31/41.4
+        the kept critic's own misses there 30.7/38.7/50.6/52/48.4/64.3/60.3/83.2/80.5/103
+   evidence's v (0.066, 0.066) left_out: refit foretold 0.62/1.01/1.4/1.84/2.36/3.2/4.43/7.03/14.9/158 | met 0.79/0.927/1.47/1.39/2.32/2.98/3.76/6.07/10.7/72.8
+        the kept critic's own misses there 30.1/41.9/47.5/54.6/46.3/56.8/63.1/88.7/74.9/108
+   evidence's v, C by v x its hang (0.066, 0.066) left_out: refit foretold 0.62/1.01/1.4/1.84/2.36/3.2/4.43/7.03/14.9/158 | met 0.79/0.927/1.47/1.39/2.32/2.98/3.76/6.07/10.7/72.8
+        the kept critic's own misses there 30.1/41.9/47.5/54.6/46.3/56.8/63.1/88.7/74.9/108
+300000 life 1 trained: miss^2 now 37 (mean miss 2.1), against lagged target 28.9, the two targets differ by 11.1; spread^2 of y 3.25e+04, of pay 18.3
+300000 life 1 left_out: miss^2 now 40.6 (mean miss 2.4), against lagged target 33, the two targets differ by 9.38; spread^2 of y 2.9e+04, of pay 13.6
+   on 1000 updates: trained 10.8 own 60.9, left_out 14.9 own 49.5
+   on 4000 updates: trained 9.22 own 59.5, left_out 15.1 own 51.3
+   on 16000 updates: trained 8.41 own 51.8, left_out 16 own 52
+   on 40000 updates: trained 7.97 own 59, left_out 17.7 own 55.2
+   anew 1000 updates: trained 900 own 2.03e+03, left_out 1.4e+03 own 1.56e+03
+   anew 4000 updates: trained 239 own 327, left_out 353 own 434
+   anew 16000 updates: trained 44.6 own 110, left_out 70.7 own 114
+   anew 40000 updates: trained 29.9 own 68.8, left_out 54.3 own 75.8
+300000 life 1 hang, rows 24 episodes: now 19.1, on trained 3.9, anew trained 4.2 | prior spread^2 of psi.w 7.3e+03, of labels 829
+   v 1.36e+03 (30 of now): evidence a row -3.7424, left on trained 12.2 hang 2.0; left_out: miss^2 27.5 foretold 1.56e+03 (psi'C psi 197, corr 0.47), kept critic's miss^2 49.6
+   v 454 (10 of now): evidence a row -3.2790, left on trained 5.39 hang 1.6; left_out: miss^2 17.2 foretold 575 (psi'C psi 121, corr 0.50), kept critic's miss^2 49.6
+   v 136 (3 of now): evidence a row -2.8141, left on trained 2.16 hang 1.4; left_out: miss^2 11.8 foretold 211 (psi'C psi 75, corr 0.50), kept critic's miss^2 49.6
+   v 45.4 (1 of now): evidence a row -2.4379, left on trained 0.973 hang 1.1; left_out: miss^2 9.49 foretold 97.1 (psi'C psi 51.6, corr 0.48), kept critic's miss^2 49.6
+   v 13.6 (0.3 of now): evidence a row -2.0883, left on trained 0.416 hang 1.0; left_out: miss^2 8.33 foretold 50.9 (psi'C psi 37.3, corr 0.47), kept critic's miss^2 49.6
+   v 4.54 (0.1 of now): evidence a row -1.8327, left on trained 0.187 hang 1.0; left_out: miss^2 7.89 foretold 34.3 (psi'C psi 29.7, corr 0.46), kept critic's miss^2 49.6
+   v 1.36 (0.03 of now): evidence a row -1.6245, left on trained 0.0712 hang 1.0; left_out: miss^2 7.65 foretold 26.3 (psi'C psi 24.9, corr 0.46), kept critic's miss^2 49.6
+   v 0.454 (0.01 of now): evidence a row -1.4947, left on trained 0.0261 hang 1.0; left_out: miss^2 7.56 foretold 22.7 (psi'C psi 22.3, corr 0.44), kept critic's miss^2 49.6
+   v 0.0454 (0.001 of now): evidence a row -1.3508, left on trained 0.00193 hang 1.0; left_out: miss^2 8.03 foretold 19.8 (psi'C psi 19.8, corr 0.37), kept critic's miss^2 49.6
+   present: v now, C by v x hang (45.4, 865) left_out: refit foretold 85.3/96.7/107/119/133/149/171/206/279/716 | met 9.15/10.6/10.9/13.6/16.3/19.8/21.3/19/23.5/79.2
+        the kept critic's own misses there 39.8/38.4/51.7/46.4/47.5/46.9/48.9/47.9/56.1/72.4
+   v now, no hang (45.4, 45.4) left_out: refit foretold 52.2/54.6/57/59.6/63.2/67.4/73.6/84/110/349 | met 1.89/2.21/2.85/2.76/4.04/6.53/6.83/7.11/9.55/51.1
+        the kept critic's own misses there 39.6/36.6/50.2/46.1/48.3/48.6/45.7/50.1/55.3/75.8
+   evidence's v (0.0454, 0.0454) left_out: refit foretold 0.448/0.696/0.98/1.36/1.92/2.73/4.13/6.94/15.2/164 | met 0.427/0.696/1.13/1.42/2.86/3.8/3.66/5.84/9.88/50.5
+        the kept critic's own misses there 39.4/43.2/49.1/45/45.5/45.8/50/46.6/54.5/76.9
+   evidence's v, C by v x its hang (0.0454, 0.0454) left_out: refit foretold 0.448/0.696/0.98/1.36/1.92/2.73/4.13/6.94/15.2/164 | met 0.427/0.696/1.13/1.42/2.86/3.8/3.66/5.84/9.88/50.5
+        the kept critic's own misses there 39.4/43.2/49.1/45/45.5/45.8/50/46.6/54.5/76.9
+== what_is_v_next.py (job 48697)
+30000 life 0: mean square change of slopes to the next kept network 23.3, by 1000 more updates on a held target 1.26, by 10000 more updates on a held target 2.52; of the slopes themselves 2.47
+   v now x hang 37.7 in C, v now beside it (20.3, 767): slopes' own spread^2 153 | latest: score -3.310 (kept critic's misses -3.157), miss^2 38.4 foretold 66.2, tenths foretold 48.4/53/55.7/58.2/60.7/63.8/67.4/72.1/79.8/103 met 39.9/39.1/41.5/38.6/43/40.2/35.4/35.8/39.1/31.6 kept critic 17.6/18/19.1/19.9/17.9/19.7/22.4/19.4/21.1/22.7 | next: score -3.455 (kept critic's misses -3.255), miss^2 56.4 foretold 75.3, tenths foretold 49/54.2/57.7/61.1/65.2/70.5/76.5/84.2/97.3/137 met 49.3/55.2/54.5/51.5/60.3/57.6/57.2/50.6/49.8/78.2 kept critic 19/17.8/21/22.2/23.1/25.4/28.2/31.3/40.3/96
+   3 v now (61, 61): slopes' own spread^2 61.9 | latest: score -3.200 (kept critic's misses -3.211), miss^2 18.1 foretold 75.6, tenths foretold 68.5/70.3/71.3/72.3/73.3/74.4/75.8/77.7/80.9/91.1 met 15.1/17.8/17.9/18.4/18/19.3/18.5/19.5/19.6/16.4 kept critic 18.2/17.9/17.8/19.5/18.5/21.2/21.9/19.1/20.6/23.1 | next: score -3.284 (kept critic's misses -3.297), miss^2 27.4 foretold 81, tenths foretold 69.2/71.2/72.5/73.9/75.6/77.7/80.5/84.2/92/113 met 22.9/27.1/27.7/28.4/31.6/28.5/31.7/28.1/24.6/23.6 kept critic 19/18.8/20/21.6/23.9/27.1/26.7/34.2/38.6/94.5
+   1 v now (20.3, 20.3): slopes' own spread^2 39.4 | latest: score -2.837 (kept critic's misses -2.941), miss^2 13.8 foretold 28.9, tenths foretold 24.3/25.4/26.1/26.7/27.4/28.1/28.9/30.2/32.3/39.4 met 10.2/12.9/13.3/13.4/14.1/14/16.2/15.6/14.7/13.4 kept critic 18.2/17.8/17.5/19.8/18/22.5/20.6/19.9/20.8/22.6 | next: score -3.007 (kept critic's misses -3.103), miss^2 22 foretold 33.1, tenths foretold 24.8/26.1/26.9/27.8/28.9/30.3/32.2/34.9/41/57.7 met 17.5/21/22.1/22.6/25.9/23.6/25.4/25.4/18.8/18 kept critic 19.4/18.5/20.3/21.9/23/26.8/27.4/34.3/37.2/95.6
+   0.5 v now (10.2, 10.2): slopes' own spread^2 30.5 | latest: score -2.682 (kept critic's misses -2.925), miss^2 12 foretold 16.4, tenths foretold 12.9/13.7/14.2/14.7/15.2/15.7/16.4/17.4/19/24.8 met 8.55/10.6/11.7/11.5/12.1/12.3/14.2/13.5/13.7/11.7 kept critic 18.5/17.2/17.2/20.1/18.6/21.6/20.8/19.8/21.1/22.8 | next: score -2.942 (kept critic's misses -3.142), miss^2 19.9 foretold 20, tenths foretold 13.3/14.2/14.9/15.6/16.4/17.5/19/21.2/26.5/41 met 15.6/18.3/19.7/20.3/22.8/22/23.2/23.1/17.7/16.7 kept critic 19.3/19.4/19.6/21.9/23.3/25.3/29.2/33.8/37.1/95.5
+   0.25 v now (5.09, 5.09): slopes' own spread^2 24.3 | latest: score -2.612 (kept critic's misses -3.103), miss^2 10.7 foretold 9.73, tenths foretold 6.96/7.57/7.95/8.32/8.71/9.15/9.68/10.5/11.8/16.7 met 7.47/9.4/10/10.2/10.3/11.2/12.6/12.3/13/10.4 kept critic 18.7/17.2/16.8/20.3/18.4/21.8/20.8/19.6/21.1/22.9 | next: score -3.000 (kept critic's misses -3.367), miss^2 18.5 foretold 12.8, tenths foretold 7.26/7.99/8.49/9.05/9.72/10.6/11.8/13.6/18.3/31.3 met 14/17/17.5/18.2/20.8/21.5/21/21.6/17.9/15.6 kept critic 19.3/19.3/20.1/21/23.6/25.1/30.1/33.3/37.3/95.4
+   0.12 v now (2.44, 2.44): slopes' own spread^2 19.7 | latest: score -2.657 (kept critic's misses -3.586), miss^2 9.72 foretold 5.96, tenths foretold 3.75/4.21/4.51/4.79/5.1/5.45/5.89/6.54/7.59/11.8 met 6.61/8.4/8.73/9.37/9.06/9.95/12/11.3/12/9.73 kept critic 19/17/17.6/19.1/18.6/22.2/20.2/20.3/20.6/23.2 | next: score -3.224 (kept critic's misses -3.862), miss^2 17.5 foretold 8.66, tenths foretold 3.99/4.55/4.94/5.39/5.93/6.62/7.6/9.17/13.3/25.1 met 12.6/15.8/15.5/17.3/20.2/20.8/18.7/20.9/17.4/16.2 kept critic 19.4/19/20.5/20.8/24.2/24.1/29.7/35.3/36.5/95.1
+   0.06 v now (1.22, 1.22): slopes' own spread^2 16.7 | latest: score -2.826 (kept critic's misses -4.379), miss^2 9.06 foretold 4.04, tenths foretold 2.18/2.55/2.79/3.02/3.28/3.57/3.94/4.5/5.39/9.17 met 5.96/7.86/7.99/8.58/8.29/9.46/10.9/10.7/11.6/9.39 kept critic 19/17.1/17.4/18.7/18.8/22.9/19.4/20.6/20.7/23.2 | next: score -3.594 (kept critic's misses -4.598), miss^2 16.9 foretold 6.46, tenths foretold 2.38/2.82/3.15/3.53/3.97/4.55/5.39/6.76/10.5/21.5 met 11.5/15/13.8/16.9/19.1/20.1/18.3/19.8/17.1/17.5 kept critic 19.3/19/21.1/20/24.5/24.4/29.2/35.8/35.8/95.3
+   0.03 v now (0.61, 0.61): slopes' own spread^2 14.5 | latest: score -3.108 (kept critic's misses -5.497), miss^2 8.6 foretold 2.95, tenths foretold 1.35/1.65/1.85/2.05/2.26/2.52/2.83/3.33/4.11/7.58 met 5.58/7.35/7.32/7.93/8.1/9.17/10.1/9.87/11.2/9.41 kept critic 19.1/16.9/16.9/19.6/18.2/23.1/19.1/21/20.3/23.5 | next: score -4.085 (kept critic's misses -5.574), miss^2 16.5 foretold 5.17, tenths foretold 1.51/1.88/2.15/2.47/2.86/3.36/4.1/5.33/8.82/19.3 met 10.5/14.2/12.7/16.6/17.5/20.1/17.5/19.7/17.4/18.9 kept critic 19.5/19.1/20.8/19.9/24.5/24.9/29.1/35.7/38.6/92.5
+   0.01 v now (0.203, 0.203): slopes' own spread^2 12.2 | latest: score -3.696 (kept critic's misses -7.685), miss^2 8.17 foretold 2.09, tenths foretold 0.732/0.968/1.13/1.29/1.47/1.68/1.95/2.39/3.07/6.23 met 5.11/6.73/6.73/7.43/7.82/8.55/9.83/9.18/10.8/9.53 kept critic 19/17.2/16.6/19.4/18.7/22.7/19.1/21.4/20.2/23.5 | next: score -4.947 (kept critic's misses -7.378), miss^2 16.2 foretold 4.11, tenths foretold 0.855/1.15/1.38/1.64/1.96/2.4/3.03/4.12/7.35/17.2 met 9.41/12.9/11.8/15.5/17/18.8/17.5/18.8/18/22 kept critic 19.6/19.4/20.1/20.5/23.8/25.5/28.7/35.8/38.4/92.6
+   0.003 v now (0.061, 0.061): slopes' own spread^2 10.9 | latest: score -4.317 (kept critic's misses -9.901), miss^2 8.01 foretold 1.7, tenths foretold 0.478/0.678/0.821/0.964/1.12/1.31/1.55/1.95/2.58/5.58 met 4.89/6.32/6.45/7.46/7.46/8.6/9.28/9.3/10.5/9.89 kept critic 19.2/17.2/16.7/19.3/18.8/22.2/19.9/21.1/19.8/23.5 | next: score -5.725 (kept critic's misses -9.140), miss^2 16.1 foretold 3.61, tenths foretold 0.579/0.83/1.03/1.27/1.56/1.95/2.53/3.54/6.63/16.2 met 8.7/12.2/10.7/14.9/16.9/18.5/17.7/18.3/18/25.1 kept critic 19.7/18.7/21.1/20.4/22.6/26.9/28.4/34.7/40.4/91.7
+30000 life 1: mean square change of slopes to the next kept network 18.2, by 1000 more updates on a held target 0.706, by 10000 more updates on a held target 1.57; of the slopes themselves 1.85
+   v now x hang 25.4 in C, v now beside it (14.6, 370): slopes' own spread^2 71 | latest: score -3.269 (kept critic's misses -3.082), miss^2 39.1 foretold 50.8, tenths foretold 33.1/37.3/40.3/43/45.9/48.9/52.5/57.1/64.5/85.8 met 31.4/36/38.5/43.9/37.3/37.7/37.8/39.9/43/45 kept critic 13.6/13.3/15.9/17.7/21.8/21.9/28/25.9/29/38.5 | next: score -3.504 (kept critic's misses -3.220), miss^2 64.7 foretold 59.3, tenths foretold 36.3/40.8/44.6/48.2/52.1/56.8/62.7/70.1/79.6/102 met 45.2/53/59.1/61.4/62.3/70.6/69.5/69.9/70.2/85.6 kept critic 18.9/21.9/26.8/24.4/31.2/34.5/30.1/33.7/38.3/107
+   3 v now (43.7, 43.7): slopes' own spread^2 36.9 | latest: score -3.163 (kept critic's misses -3.142), miss^2 24.5 foretold 59.5, tenths foretold 50.7/52.5/53.9/55.2/56.7/58.2/60/62.3/66.3/78.7 met 15.9/19.6/21.4/24.6/23.1/25.4/26.7/27.1/29.6/31.4 kept critic 13.5/14.7/16.5/18.6/20.9/22.7/23.8/26.2/29.7/39.2 | next: score -3.341 (kept critic's misses -3.258), miss^2 44.2 foretold 65.7, tenths foretold 52.7/55.1/57.1/59/61.1/63.9/67.2/71.4/77.5/92.1 met 26.4/32.3/38.9/46.9/46.3/49.5/49.4/45.2/53.5/53.7 kept critic 17.4/20.6/25.1/27.5/28.5/33.3/32.7/33.9/36.9/111
+   1 v now (14.6, 14.6): slopes' own spread^2 24.8 | latest: score -2.921 (kept critic's misses -2.956), miss^2 20.2 foretold 24.6, tenths foretold 18.5/19.7/20.6/21.5/22.6/23.6/24.9/26.5/29.4/39 met 11.2/14.5/16.6/18.9/20.1/21.4/23.1/22.8/26.1/27.5 kept critic 13.3/16.1/15.8/19.1/20.6/23.6/21.8/26.1/29.6/39.7 | next: score -3.260 (kept critic's misses -3.151), miss^2 38.7 foretold 29.7, tenths foretold 20/21.8/23.1/24.5/26.1/28.1/30.6/33.9/38.6/50.8 met 19.8/28.5/32.5/40.5/42.4/44.1/42.5/39.9/45.2/51.3 kept critic 16.8/20.7/24.9/26/29.2/32.4/32.2/36/37.6/111
+   0.5 v now (7.29, 7.29): slopes' own spread^2 19.7 | latest: score -2.871 (kept critic's misses -2.998), miss^2 18.3 foretold 15, tenths foretold 10.1/11/11.7/12.4/13.3/14.1/15.1/16.4/18.9/27.2 met 9.29/12.6/14/17.3/17.6/19.3/21.9/22.5/22.9/26.1 kept critic 13.7/16.2/15.6/19.4/20.6/23.4/21.2/26.1/30/39.4 | next: score -3.347 (kept critic's misses -3.229), miss^2 36.3 foretold 19.5, tenths foretold 11.2/12.7/13.8/15/16.3/18/20.1/23/27.1/38 met 17.6/26/30.9/36.7/41.5/39.9/39.9/37.1/41.3/52 kept critic 16.7/21.1/24/26.4/29.2/32.5/31.1/36.9/36.4/113
+   0.25 v now (3.64, 3.64): slopes' own spread^2 16.1 | latest: score -2.922 (kept critic's misses -3.209), miss^2 16.9 foretold 9.74, tenths foretold 5.67/6.38/6.94/7.53/8.21/8.92/9.74/10.9/12.9/20.2 met 7.99/10.7/12.8/15.2/15.9/17.8/20.3/22.1/21.4/25 kept critic 13.6/16.3/15.8/20/20.2/22.9/22.3/25.4/29.4/39.8 | next: score -3.546 (kept critic's misses -3.436), miss^2 34.5 foretold 13.7, tenths foretold 6.62/7.86/8.77/9.75/10.8/12.3/14/16.6/20.3/30.3 met 15.9/23.8/29.1/34.5/39.2/38.2/37.8/34.4/37.7/54.3 kept critic 16.5/21.3/24.1/25.4/30/31.6/30.7/37.3/37.2/113
+   0.12 v now (1.75, 1.75): slopes' own spread^2 13.3 | latest: score -3.087 (kept critic's misses -3.642), miss^2 15.9 foretold 6.66, tenths foretold 3.23/3.8/4.26/4.74/5.3/5.9/6.59/7.54/9.31/15.9 met 6.83/9.54/11.8/13.5/15.3/16.6/19.3/21/20.8/23.8 kept critic 13.8/16.4/16.3/19.1/20.3/22.7/23.1/24.9/29.5/39.5 | next: score -3.861 (kept critic's misses -3.787), miss^2 33.1 foretold 10.2, tenths foretold 4.02/5.05/5.82/6.65/7.58/8.81/10.4/12.7/15.9/25.3 met 14.7/22.1/28.6/32.6/36.4/36.8/35.4/32.8/34.3/57.5 kept critic 16.8/20.5/25.4/24.8/28.7/32.4/30.7/36.3/38.7/113
+   0.06 v now (0.875, 0.875): slopes' own spread^2 11.5 | latest: score -3.333 (kept critic's misses -4.232), miss^2 15.2 foretold 5.02, tenths foretold 2.02/2.5/2.89/3.29/3.78/4.31/4.91/5.75/7.33/13.4 met 6.14/8.62/10.7/12.8/15.1/15.4/19.2/20.2/20.1/23.3 kept critic 13.9/16.4/16.5/19/20.4/23.1/22.4/25.4/29.1/39.4 | next: score -4.218 (kept critic's misses -4.208), miss^2 32.2 foretold 8.27, tenths foretold 2.69/3.59/4.26/4.99/5.81/6.91/8.31/10.5/13.4/22.3 met 13.8/21.2/27.4/31.7/34.7/35.5/33.3/31.4/31.7/61.4 kept critic 17.1/20/26.4/23.9/27.4/34.2/29.6/36.4/39.9/112
+   0.03 v now (0.437, 0.437): slopes' own spread^2 10.1 | latest: score -3.630 (kept critic's misses -4.932), miss^2 14.7 foretold 4.06, tenths foretold 1.37/1.77/2.12/2.48/2.91/3.38/3.93/4.69/6.14/11.9 met 5.73/8.05/10.3/11.8/15.2/15.1/18.1/20.7/19.2/23.1 kept critic 13.8/16.8/16.7/18.5/20.5/23.4/22.1/25.9/28.8/39.3 | next: score -4.588 (kept critic's misses -4.659), miss^2 31.6 foretold 7.09, tenths foretold 1.96/2.75/3.35/4/4.76/5.77/7.05/9.08/11.9/20.3 met 12.9/20.7/26.8/31.6/33.3/33.6/32/30.2/29.7/65.4 kept critic 17.1/20/26.4/24.6/26.8/33.9/29.4/37/39.4/112
+   0.01 v now (0.146, 0.146): slopes' own spread^2 8.7 | latest: score -4.099 (kept critic's misses -6.015), miss^2 14.4 foretold 3.29, tenths foretold 0.875/1.22/1.52/1.84/2.21/2.64/3.13/3.81/5.14/10.5 met 5.15/7.42/10.4/11/15.1/14.2/18.3/20.6/18.7/23.5 kept critic 13.8/16.7/17/18.5/20.6/23.3/21.9/26/28.6/39.3 | next: score -5.105 (kept critic's misses -5.290), miss^2 31.3 foretold 6.07, tenths foretold 1.38/2.08/2.61/3.19/3.88/4.8/5.98/7.87/10.5/18.5 met 12.5/20.3/26.5/31.3/31.7/33/30.5/28.6/28.7/69.8 kept critic 17.2/20.1/26.3/24.6/26.4/33.8/30.2/35.9/40.2/112
+   0.003 v now (0.0437, 0.0437): slopes' own spread^2 7.74 | latest: score -4.469 (kept critic's misses -6.842), miss^2 14.4 foretold 2.93, tenths foretold 0.671/0.987/1.26/1.55/1.9/2.3/2.76/3.41/4.66/9.79 met 4.9/7.2/10.3/11/14.7/14.6/18.4/20.4/19.1/23.6 kept critic 13.8/16.7/17.2/18.2/20.7/22.9/22.4/26/28.7/39.2 | next: score -5.485 (kept critic's misses -5.736), miss^2 31.2 foretold 5.59, tenths foretold 1.14/1.78/2.27/2.82/3.47/4.34/5.46/7.28/9.78/17.5 met 12.5/19.7/26.6/30.9/31.4/32.5/30.8/27.6/28.2/72.3 kept critic 17.3/20.6/26.1/24.1/26.8/32.9/30.6/35.9/40.5/112
+== what_is_v_next.py (job 48698)
+100000 life 0: mean square change of slopes to the next kept network 76.4, by 1000 more updates on a held target 8.77, by 10000 more updates on a held target 15.8; of the slopes themselves 12.1
+   v now x hang 23.6 in C, v now beside it (30.5, 720): slopes' own spread^2 498 | latest: score -3.416 (kept critic's misses -3.438), miss^2 32.1 foretold 127, tenths foretold 64.6/75.4/81.6/88.2/95.5/104/115/132/168/350 met 21.4/26.1/30.8/29.2/30.4/30.8/29.1/32.5/30.4/59.8 kept critic 17.3/22.8/25/28.2/27.4/36.3/32.3/50.3/76.5/108 | next: score -3.459 (kept critic's misses -3.445), miss^2 36.8 foretold 130, tenths foretold 67.3/79.7/88.3/95.8/104/113/123/140/172/318 met 24.8/28.5/29.5/35.5/39.9/39/39.5/46.4/43.7/41.3 kept critic 19.1/22/25.5/31.7/35.7/31.4/32.2/40.3/47.1/97.9
+   3 v now (91.6, 91.6): slopes' own spread^2 196 | latest: score -3.375 (kept critic's misses -3.481), miss^2 13 foretold 128, tenths foretold 101/105/107/109/112/115/120/127/144/244 met 7.15/8.5/10.3/11.8/10.4/12.3/11.8/12.9/14.6/30.1 kept critic 18.5/20.8/26/29/27.8/33.3/35.2/48.3/74.6/111 | next: score -3.397 (kept critic's misses -3.474), miss^2 16.5 foretold 129, tenths foretold 102/106/110/113/116/120/124/132/147/226 met 9.24/10.4/12.2/14.7/16.5/16.7/18.2/20.1/17.3/29.2 kept critic 19/21.2/23/33.1/34.8/29.1/35.9/38.9/49.1/98.6
+   1 v now (30.5, 30.5): slopes' own spread^2 126 | latest: score -2.945 (kept critic's misses -3.244), miss^2 9.3 foretold 53.8, tenths foretold 35.3/37.3/38.7/40.1/41.8/43.9/46.9/51.7/62.8/139 met 4.54/5.47/6.3/7.53/7.08/8.88/8.43/9.76/11.5/23.5 kept critic 19.6/20.6/26.6/28.3/29.1/30.8/36.9/49.3/72.6/110 | next: score -2.988 (kept critic's misses -3.217), miss^2 12.3 foretold 54.2, tenths foretold 35.9/38.3/40.3/42.2/44.3/46.6/49.8/54.6/64.9/125 met 6.2/7.01/8.97/9.53/11.1/12.9/12.9/14.8/13.2/26.2 kept critic 20/20.3/24.5/30.8/33/30.9/35.4/38.3/51.6/97.7
+   0.5 v now (15.3, 15.3): slopes' own spread^2 99.2 | latest: score -2.709 (kept critic's misses -3.245), miss^2 7.98 foretold 33.2, tenths foretold 18.4/19.8/20.8/21.9/23.1/24.8/27.1/30.8/39.7/106 met 3.58/4.19/4.7/6.24/5.74/7.08/7.45/8.79/10.4/21.6 kept critic 20.1/20.4/26.8/28.9/29.2/29.8/37.1/48.3/73.6/110 | next: score -2.770 (kept critic's misses -3.189), miss^2 10.7 foretold 33.4, tenths foretold 18.8/20.6/22/23.5/25/26.8/29.3/33/41.3/93.8 met 4.92/5.54/7.51/7.71/9.4/10.9/11.4/12.3/11.9/25.4 kept critic 20/20.1/24.9/31.1/31.7/31/36/37.7/51.9/98.2
+   0.25 v now (7.64, 7.64): slopes' own spread^2 80.3 | latest: score -2.507 (kept critic's misses -3.432), miss^2 7.13 foretold 21.9, tenths foretold 9.74/10.8/11.5/12.3/13.2/14.5/16.3/19.2/26.5/84.9 met 2.88/3.29/3.86/5.19/4.86/5.8/6.75/8.09/9.78/20.8 kept critic 20.5/20.4/25.9/29.9/29.5/29.2/36.4/47.9/74.1/111 | next: score -2.592 (kept critic's misses -3.321), miss^2 9.62 foretold 21.9, tenths foretold 10/11.3/12.4/13.5/14.7/16.1/18/21/27.8/74.1 met 4.05/4.49/6.56/6.25/8.17/9.59/9.63/10.7/11.8/24.9 kept critic 20.4/19.2/26.2/30.3/33/28.5/35.8/38.8/52.6/98
+   0.12 v now (3.67, 3.67): slopes' own spread^2 66.3 | latest: score -2.339 (kept critic's misses -3.916), miss^2 6.61 foretold 15.2, tenths foretold 5.08/5.82/6.37/6.97/7.67/8.66/10/12.4/18.4/70.6 met 2.38/2.65/3.3/4.25/4.41/4.86/6.17/7.51/9.42/21.1 kept critic 21.1/21.8/24.9/29.2/29.9/28.6/35.4/48.2/77.2/108 | next: score -2.457 (kept critic's misses -3.701), miss^2 8.9 foretold 15, tenths foretold 5.29/6.21/7.02/7.86/8.8/9.88/11.4/13.8/19.4/60.8 met 3.35/3.88/5.53/5.43/7.3/7.91/8.84/9.32/11.5/25.9 kept critic 20.8/19.1/25.4/30.6/33.7/26.9/35.8/39.4/53.1/97.8
+   0.06 v now (1.83, 1.83): slopes' own spread^2 57 | latest: score -2.232 (kept critic's misses -4.733), miss^2 6.39 foretold 11.6, tenths foretold 2.82/3.38/3.8/4.27/4.83/5.62/6.74/8.7/13.8/61.6 met 2.06/2.17/2.84/3.91/3.89/4.35/5.47/7.19/9.68/22.4 kept critic 21.4/21.9/25.6/28.4/29/28.9/35.7/43.5/81.9/108 | next: score -2.385 (kept critic's misses -4.351), miss^2 8.52 foretold 11.3, tenths foretold 2.98/3.67/4.31/4.97/5.71/6.59/7.82/9.79/14.6/52.6 met 2.9/3.56/4.69/5.01/6.48/7.11/7.84/8.68/11.7/27.2 kept critic 20.8/19.4/25.1/30.9/32.9/27.3/35.1/40.4/52.8/97.8
+   0.03 v now (0.916, 0.916): slopes' own spread^2 50.3 | latest: score -2.180 (kept critic's misses -5.973), miss^2 6.4 foretold 9.34, tenths foretold 1.63/2.06/2.39/2.77/3.22/3.87/4.81/6.46/10.9/55.3 met 1.73/1.95/2.58/3.44/3.62/4.05/5.04/7.04/9.87/24.7 kept critic 21.7/22/27.1/26.9/29.3/28.5/35.7/43.2/82/108 | next: score -2.374 (kept critic's misses -5.331), miss^2 8.36 foretold 9.02, tenths foretold 1.75/2.29/2.79/3.32/3.93/4.66/5.68/7.36/11.5/46.9 met 2.61/3.15/4.35/4.52/5.93/6.46/7.41/8.29/11.8/29 kept critic 21/18.8/26.1/29.1/33.3/29.1/34.8/38.6/53.6/98.2
+   0.01 v now (0.305, 0.305): slopes' own spread^2 43.3 | latest: score -2.201 (kept critic's misses -8.825), miss^2 6.68 foretold 7.39, tenths foretold 0.759/1.06/1.31/1.59/1.93/2.43/3.18/4.52/8.22/48.9 met 1.38/1.67/2.3/2.93/3.44/3.64/4.83/6.92/10.4/29.3 kept critic 21.4/23.1/26.5/28/28.1/28.2/36.3/41.4/80.4/111 | next: score -2.472 (kept critic's misses -7.552), miss^2 8.44 foretold 7, tenths foretold 0.841/1.23/1.59/2/2.46/3.03/3.84/5.2/8.68/41.1 met 2.19/2.76/3.98/4.03/5.48/5.92/7.04/8.38/12.2/32.3 kept critic 21/18.8/26.2/27.8/33.5/29.8/35.6/39.4/52.9/97.7
+   0.003 v now (0.0916, 0.0916): slopes' own spread^2 39 | latest: score -2.323 (kept critic's misses -12.686), miss^2 7.12 foretold 6.36, tenths foretold 0.402/0.633/0.827/1.05/1.32/1.74/2.37/3.52/6.78/44.9 met 1.12/1.51/2.15/2.76/3.29/3.29/4.78/7.21/10.8/34.2 kept critic 21.4/23.7/25.6/27.1/30.2/26/37/41.2/81/111 | next: score -2.684 (kept critic's misses -10.511), miss^2 8.78 foretold 5.92, tenths foretold 0.463/0.757/1.04/1.37/1.74/2.21/2.89/4.06/7.1/37.6 met 1.92/2.5/3.69/3.86/5.17/5.64/7.01/8.32/13.9/35.8 kept critic 20.9/18.7/25.8/28.2/33.4/30.6/32.7/40.4/53.4/98.4
+100000 life 1: mean square change of slopes to the next kept network 130, by 1000 more updates on a held target 33.6, by 10000 more updates on a held target 69.2; of the slopes themselves 22.2
+   v now x hang 15.9 in C, v now beside it (39.8, 634): slopes' own spread^2 419 | latest: score -3.485 (kept critic's misses -3.500), miss^2 39.5 foretold 140, tenths foretold 77.4/86.7/94/100/108/117/128/146/180/361 met 22.6/26.9/35/36.6/35.3/31.1/43.5/47.2/50.3/66.5 kept critic 27.6/31.3/31.5/31/35.9/36.8/35.2/45.9/67.8/144 | next: score -3.529 (kept critic's misses -3.560), miss^2 43.1 foretold 157, tenths foretold 81.3/91.8/99.2/106/115/125/139/162/208/440 met 24.4/34.4/34.6/35.8/40.6/43.3/42/51/48.9/75.5 kept critic 25/29.7/35.2/35.4/34.4/34.2/40.2/50.1/77/419
+   3 v now (119, 119): slopes' own spread^2 204 | latest: score -3.512 (kept critic's misses -3.590), miss^2 19.5 foretold 165, tenths foretold 133/137/140/143/146/151/156/165/183/299 met 9.18/9.74/14.8/15.9/15/14.7/20.6/22.2/26.4/46.3 kept critic 26.3/30/31.7/31.7/34.5/38/35.1/47.2/69.5/143 | next: score -3.539 (kept critic's misses -3.644), miss^2 22.5 foretold 176, tenths foretold 135/139/143/146/150/155/161/173/199/355 met 9.72/14.6/16.5/16.9/18.7/19.5/19.5/25.8/26.7/57.5 kept critic 24/28.5/32.6/35.3/35.1/37.8/39.8/47.1/77.9/422
+   1 v now (39.8, 39.8): slopes' own spread^2 132 | latest: score -3.087 (kept critic's misses -3.323), miss^2 14.3 foretold 68.7, tenths foretold 46.8/49.1/50.8/52.6/54.8/57.5/61.1/67/79.1/168 met 5.48/6.61/9.31/9.39/10.5/9.78/14.3/16/19.1/42.5 kept critic 25.3/30.3/31.5/31.9/33.4/39.7/35/47.9/68/144 | next: score -3.132 (kept critic's misses -3.400), miss^2 17.6 foretold 76.5, tenths foretold 47.9/50.7/52.7/54.8/57.1/60.3/64.5/72.3/90/214 met 6.08/9.64/11.1/11.8/12.6/13.6/14.3/18.6/21.4/57 kept critic 23.5/28.7/31.2/35.1/36.1/36.2/42.2/49/75.9/422
+   0.5 v now (19.9, 19.9): slopes' own spread^2 104 | latest: score -2.854 (kept critic's misses -3.289), miss^2 12.4 foretold 42.1, tenths foretold 24.6/26.2/27.5/28.8/30.4/32.5/35.3/39.9/49.4/126 met 4.33/5.01/7.19/7.51/8.83/8.23/11.4/12.9/17.6/41.1 kept critic 25.5/29.5/31.5/32/34.5/37.9/36.4/47.7/67.4/145 | next: score -2.915 (kept critic's misses -3.370), miss^2 16 foretold 48.7, tenths foretold 25.5/27.5/29/30.5/32.3/34.7/37.9/44/58.3/168 met 4.82/7.7/8.85/9.99/10.3/11.4/12.6/16/18.9/58.9 kept critic 23.3/28.3/31.6/34.8/37/34.5/44.2/48.3/75.3/423
+   0.25 v now (9.94, 9.94): slopes' own spread^2 84.2 | latest: score -2.655 (kept critic's misses -3.420), miss^2 11.1 foretold 27.5, tenths foretold 13.2/14.3/15.3/16.3/17.5/19.1/21.3/25/32.6/100 met 3.4/4.32/5.4/6.45/7.24/7.15/9.77/11.4/15.8/40.3 kept critic 25.6/28.8/32.5/31/34.5/37.9/37/46.5/68.6/145 | next: score -2.737 (kept critic's misses -3.485), miss^2 14.9 foretold 33.3, tenths foretold 13.8/15.3/16.4/17.6/18.9/20.8/23.4/28.2/40/138 met 3.86/6.3/7.39/8.56/8.88/9.76/10.9/15/17.2/60.9 kept critic 23.6/27.8/31.1/34.4/37.5/34.4/44.5/48.9/74.6/423
+   0.12 v now (4.77, 4.77): slopes' own spread^2 69.5 | latest: score -2.490 (kept critic's misses -3.811), miss^2 10.2 foretold 18.9, tenths foretold 6.96/7.83/8.51/9.27/10.2/11.5/13.2/16.1/22.4/82.7 met 2.77/3.75/4.45/5.3/6.21/6.33/8.32/10.3/14.5/39.8 kept critic 25.5/28.7/32.8/31.2/33.8/38/38.2/45.6/68.5/145 | next: score -2.596 (kept critic's misses -3.817), miss^2 14.1 foretold 23.9, tenths foretold 7.45/8.55/9.43/10.3/11.3/12.8/14.9/18.8/28.6/117 met 3.11/5.45/6.57/7.03/8.01/8.39/9.72/13.7/16.4/62.3 kept critic 23.8/27.3/31.7/33/39.6/33.2/44.4/52.4/71/423
+   0.06 v now (2.39, 2.39): slopes' own spread^2 59.6 | latest: score -2.383 (kept critic's misses -4.491), miss^2 9.55 foretold 14.2, tenths foretold 3.95/4.61/5.14/5.73/6.47/7.51/8.89/11.4/16.7/71.7 met 2.34/3.25/3.98/4.68/5.48/5.58/7.43/9.53/14.2/39 kept critic 25.3/28.5/33.4/30.9/33.8/38.1/38/46.9/67.3/145 | next: score -2.511 (kept critic's misses -4.372), miss^2 13.5 foretold 18.8, tenths foretold 4.33/5.17/5.87/6.54/7.37/8.61/10.3/13.6/22/104 met 2.55/4.74/6.02/6.26/7.15/7.74/8.84/12.8/16/62.9 kept critic 23.7/27.4/32.4/32.2/39.4/34/42.8/53.6/71.1/423
+   0.03 v now (1.19, 1.19): slopes' own spread^2 52.4 | latest: score -2.324 (kept critic's misses -5.522), miss^2 9.1 foretold 11.4, tenths foretold 2.34/2.86/3.28/3.76/4.36/5.22/6.39/8.49/13.1/64.1 met 1.98/2.99/3.5/4.27/4.66/5.36/7.2/8.6/13.6/38.8 kept critic 25.6/28.6/33.1/30.2/34.1/38.4/38.9/46.2/67.2/145 | next: score -2.473 (kept critic's misses -5.181), miss^2 13.1 foretold 15.6, tenths foretold 2.64/3.31/3.88/4.42/5.1/6.13/7.56/10.4/17.8/94.4 met 2.23/4.26/5.38/5.87/6.45/7.37/7.88/12.3/15.6/63.5 kept critic 24.1/27.1/32.4/32.4/38.7/34.6/42.8/54.4/70.1/423
+   0.01 v now (0.398, 0.398): slopes' own spread^2 44.8 | latest: score -2.325 (kept critic's misses -7.830), miss^2 8.77 foretold 8.94, tenths foretold 1.15/1.53/1.84/2.21/2.67/3.35/4.3/6.02/9.93/56.4 met 1.64/2.69/3.09/3.81/4.1/5.18/6.42/8.13/12.8/39.8 kept critic 26/28.4/33.3/30.1/33.9/38.5/38.5/46.8/66.1/146 | next: score -2.500 (kept critic's misses -6.890), miss^2 12.8 foretold 12.7, tenths foretold 1.38/1.86/2.3/2.71/3.25/4.06/5.24/7.59/14/84.6 met 1.84/3.64/4.93/5.57/6/6.49/7.21/12/15.4/65.3 kept critic 24.3/26.3/33.2/32.8/38.5/33.4/44.1/53.7/70.3/423
+   0.003 v now (0.119, 0.119): slopes' own spread^2 40 | latest: score -2.414 (kept critic's misses -10.747), miss^2 8.83 foretold 7.67, tenths foretold 0.658/0.952/1.21/1.5/1.88/2.46/3.28/4.76/8.22/51.8 met 1.45/2.39/3.05/3.52/3.91/4.92/6.18/8.13/12.6/42.1 kept critic 25.8/28.4/33.4/29.8/35/37.6/39/46.4/66.8/145 | next: score -2.610 (kept critic's misses -8.905), miss^2 13 foretold 11.2, tenths foretold 0.836/1.22/1.57/1.92/2.36/3.05/4.07/6.14/11.9/78.6 met 1.68/3.29/4.68/5.43/6.15/6/7.1/11.9/15.4/68.5 kept critic 24.4/26.7/32.3/33.7/37.9/34.5/42.4/53.7/69.5/425
+== what_is_v_next.py (job 48699)
+300000 life 0: mean square change of slopes by 1000 more updates on a held target 45.1, by 10000 more updates on a held target 50.1; of the slopes themselves 36.9
+   v now x hang 14.7 in C, v now beside it (64.9, 954): slopes' own spread^2 945 | latest: score -3.699 (kept critic's misses -3.778), miss^2 161 foretold 346, tenths foretold 98.6/114/127/142/156/173/197/262/495/1.7e+03 met 23.6/23.4/16.1/18.9/21.7/16.9/21.3/26.8/87/1.36e+03 kept critic 61.5/50.3/50/59.5/71.9/66.7/54.7/87/86.6/356
+   3 v now (195, 195): slopes' own spread^2 462 | latest: score -3.817 (kept critic's misses -3.882), miss^2 152 foretold 381, tenths foretold 207/213/218/225/231/239/251/283/448/1.5e+03 met 11.2/8.93/7.18/9.09/12/8.63/11.6/12.2/49.3/1.39e+03 kept critic 62.8/50.7/49.4/61.4/71.9/64.7/54.5/90.3/91.6/347
+   1 v now (64.9, 64.9): slopes' own spread^2 299 | latest: score -3.396 (kept critic's misses -3.636), miss^2 145 foretold 217, tenths foretold 71.1/74.5/77.5/81/84.8/89.4/97/117/244/1.23e+03 met 7.81/6.08/4.98/6.68/8.43/6.37/8.82/8.53/23.2/1.37e+03 kept critic 63.6/50/50.8/60.6/72.1/65.4/52.2/91.7/101/336
+   0.5 v now (32.4, 32.4): slopes' own spread^2 235 | latest: score -3.154 (kept critic's misses -3.630), miss^2 141 foretold 170, tenths foretold 36.5/38.8/41/43.4/46.2/49.7/55.4/70.6/179/1.14e+03 met 6.51/5.01/4.6/5.73/6.91/5.38/7.57/7.38/19.4/1.35e+03 kept critic 64.5/49.3/50.2/62/71.3/65.9/53.2/91/104/333
+   0.25 v now (16.2, 16.2): slopes' own spread^2 191 | latest: score -2.936 (kept critic's misses -3.824), miss^2 138 foretold 143, tenths foretold 18.9/20.5/22.1/23.9/25.9/28.5/33/44.9/139/1.08e+03 met 5.79/4.2/4.44/4.76/5.77/4.4/6.57/6.8/18.1/1.32e+03 kept critic 64.5/49.1/51/62.1/70.8/63.7/54.5/91.9/104/332
+   0.12 v now (7.79, 7.79): slopes' own spread^2 159 | latest: score -2.740 (kept critic's misses -4.379), miss^2 136 foretold 127, tenths foretold 9.55/10.7/11.9/13.1/14.6/16.6/20/29.6/112/1.03e+03 met 4.99/3.9/3.98/4/4.83/3.57/5.52/6.55/18.4/1.3e+03 kept critic 65.2/48.2/51.7/59.7/72/63.6/57.1/90.4/104/332
+   0.06 v now (3.89, 3.89): slopes' own spread^2 137 | latest: score -2.592 (kept critic's misses -5.408), miss^2 134 foretold 117, tenths foretold 5.09/5.91/6.81/7.72/8.88/10.5/13.2/21.2/96/994 met 4.17/3.78/3.66/3.14/4.29/2.97/4.57/6.51/19.5/1.29e+03 kept critic 67.2/46.4/52.6/59.1/71.8/63.7/55.9/92/104/331
+   0.03 v now (1.95, 1.95): slopes' own spread^2 122 | latest: score -2.487 (kept critic's misses -7.153), miss^2 133 foretold 110, tenths foretold 2.77/3.38/4.09/4.77/5.69/6.97/9.27/16.1/84.8/966 met 3.44/3.69/2.99/2.76/3.68/2.59/3.87/6.61/20.9/1.28e+03 kept critic 68.6/45.4/51.7/59.7/73.1/63/55.4/92/103/332
+   0.01 v now (0.649, 0.649): slopes' own spread^2 106 | latest: score -2.417 (kept critic's misses -12.063), miss^2 131 foretold 104, tenths foretold 1.13/1.53/2.02/2.49/3.16/4.13/5.92/11.5/73.6/935 met 2.64/3.08/2.36/2.36/3.09/2.44/3.13/7.23/24.2/1.26e+03 kept critic 69.7/45.7/51.3/58/75/63.6/55.7/91.2/102/332
+   0.003 v now (0.195, 0.195): slopes' own spread^2 96.4 | latest: score -2.484 (kept critic's misses -21.684), miss^2 129 foretold 100, tenths foretold 0.478/0.747/1.11/1.45/1.97/2.73/4.2/8.97/66.5/912 met 1.87/2.74/1.92/2.18/2.69/2.39/3.11/8.23/28.6/1.24e+03 kept critic 71.8/44.4/51.8/58.1/73.9/64.1/55.6/90.6/104/330
+300000 life 1: mean square change of slopes by 1000 more updates on a held target 21.2, by 10000 more updates on a held target 41.3; of the slopes themselves 44.7
+   v now x hang 38.2 in C, v now beside it (47.3, 1.81e+03): slopes' own spread^2 1.51e+03 | latest: score -3.538 (kept critic's misses -3.616), miss^2 39.8 foretold 192, tenths foretold 93.5/101/108/118/127/137/148/167/228/695 met 16.1/18.3/21.6/29/39.5/38.5/37/37.1/34.5/126 kept critic 38.3/22.7/31.4/78.3/63.9/78/64.8/40.6/49.7/77.7
+   3 v now (142, 142): slopes' own spread^2 541 | latest: score -3.531 (kept critic's misses -3.655), miss^2 18.8 foretold 189, tenths foretold 151/153/155/157/160/163/166/170/189/429 met 3.32/4.33/5.68/10.7/13.1/13.4/9.59/8.16/10.2/109 kept critic 29.4/25/29/70/68.1/75.1/76/45.2/47.3/80.2
+   1 v now (47.3, 47.3): slopes' own spread^2 374 | latest: score -3.065 (kept critic's misses -3.426), miss^2 16.1 foretold 79.7, tenths foretold 52.1/53.3/54.2/55.4/56.7/58.5/60.4/62.8/74.5/269 met 2.13/3.56/4.1/8.26/9.55/9.45/6.47/5.65/7.39/104 kept critic 28.7/22.1/42.8/59.7/65.2/72.5/83.8/42.7/47.7/80.3
+   0.5 v now (23.6, 23.6): slopes' own spread^2 308 | latest: score -2.797 (kept critic's misses -3.480), miss^2 14.9 foretold 50.3, tenths foretold 26.9/27.7/28.4/29.1/30.1/31.4/32.8/34.5/43.4/218 met 1.8/3.17/3.33/6.5/8.76/8.58/4.75/4.84/6.14/101 kept critic 27.9/21.6/45.4/57.1/63.6/75.4/82.2/43.7/48.4/80.2
+   0.25 v now (11.8, 11.8): slopes' own spread^2 261 | latest: score -2.558 (kept critic's misses -3.818), miss^2 14 foretold 34.4, tenths foretold 14/14.6/15.1/15.6/16.3/17.2/18.3/19.6/26.4/187 met 1.53/2.97/2.84/5.17/8.16/7.65/3.65/4.24/5.06/98.9 kept critic 28.2/19.6/54.7/50.6/62.6/75.1/79.6/46.2/47.2/81.5
+   0.12 v now (5.68, 5.68): slopes' own spread^2 227 | latest: score -2.348 (kept critic's misses -4.682), miss^2 13.4 foretold 25.2, tenths foretold 7.12/7.54/7.87/8.23/8.72/9.4/10.2/11.2/16.6/165 met 1.27/2.52/2.59/4.67/7.17/6.78/3.15/3.43/4.36/98.2 kept critic 28.4/18.8/56.7/50.9/60.6/74.7/81.6/44.5/47.5/81.8
+   0.06 v now (2.84, 2.84): slopes' own spread^2 204 | latest: score -2.203 (kept critic's misses -6.238), miss^2 13.1 foretold 20.4, tenths foretold 3.84/4.15/4.39/4.64/5.01/5.52/6.16/6.97/11.4/152 met 1.07/2.37/2.13/4.24/6.79/5.65/2.86/3.09/3.81/98.8 kept critic 28.7/18.3/56.2/52.9/60.8/75.2/77.8/45.2/48.5/81.8
+   0.03 v now (1.42, 1.42): slopes' own spread^2 188 | latest: score -2.122 (kept critic's misses -8.833), miss^2 12.9 foretold 17.5, tenths foretold 2.12/2.35/2.53/2.72/3/3.39/3.9/4.56/8.26/143 met 0.925/2.15/2/3.59/6.36/5.02/2.66/2.81/3.41/101 kept critic 28.8/17.6/54.7/55.8/60.1/73.9/78.7/46.2/48.2/81.4
+   0.01 v now (0.473, 0.473): slopes' own spread^2 170 | latest: score -2.143 (kept critic's misses -15.888), miss^2 13 foretold 15.1, tenths foretold 0.889/1.03/1.15/1.28/1.47/1.73/2.11/2.6/5.57/133 met 0.814/1.78/1.74/3.17/5.53/4.3/2.09/2.74/2.94/104 kept critic 28.7/16.4/57.6/54/60.9/73.5/72.4/53.6/47/81.4
+   0.003 v now (0.142, 0.142): slopes' own spread^2 159 | latest: score -2.349 (kept critic's misses -28.681), miss^2 13.2 foretold 13.7, tenths foretold 0.391/0.484/0.563/0.648/0.778/0.961/1.24/1.63/4.11/126 met 0.692/1.61/1.49/2.74/4.41/3.78/1.59/2.4/3/110 kept critic 28.2/16.6/56.3/55.8/59.6/73.8/69.9/55.8/49.9/79.5
+== solve_or_step.py (job 48700)
+30000 life 0
+   kept critic: fit held 20.3 own 20.3 | latest held 19.8 own 19.8 | next held 32.4 own 32.4
+   steps held 1000: fit held 1.77 own 15.2 | latest held 4.26 own 18.1 | next held 18.1 own 30.1
+   steps held 10000: fit held 0.268 own 16.9 | latest held 5.71 own 22 | next held 20.1 own 34.8
+   steps held, all past rows 1000: fit held 2.67 own 16.6 | latest held 4.06 own 18.6 | next held 18.7 own 31.4
+   steps held, all past rows 10000: fit held 0.996 own 18.4 | latest held 5.43 own 23.4 | next held 20.6 own 35.9
+   steps own 1000: fit held 2.95e+04 own 160 | latest held 4.44e+04 own 292 | next held 4.19e+04 own 294
+   steps own 10000: fit held 1.14e+05 own 45.8 | latest held 1.67e+05 own 85.6 | next held 1.67e+05 own 120
+   steps own, all past rows 1000: fit held 5.29e+04 own 127 | latest held 7.87e+04 own 119 | next held 7.45e+04 own 166
+   steps own, all past rows 10000: fit held 9.44e+04 own 29.5 | latest held 1.3e+05 own 43.8 | next held 1.27e+05 own 67.5
+   solve held, prior about birth, v 5.09, line: fit held 1.33 own 17.2 | latest held 4.98 own 19 | next held 19.1 own 31.4
+         in the net: fit held 5.53e+04 own 11.3 | latest held 9.62e+04 own 37.6 | next held 9.22e+04 own 39.5
+   solve held, prior about kept, v 5.09, line: fit held 1.11 own 15.5 | latest held 4.37 own 19.2 | next held 18.3 own 31
+         in the net: fit held 14.6 own 19 | latest held 14.1 own 28.2 | next held 29.8 own 43.1
+   solve own, prior about birth, v 5.09, line: fit held 8.87e+03 own 0.409 | latest held 2.34e+04 own 10.7 | next held 2.31e+04 own 18.5
+         in the net: fit held 5.51e+04 own 9.98 | latest held 9.75e+04 own 36.5 | next held 9.34e+04 own 38.6
+   solve own, prior about kept, v 5.09, line: fit held 1.53e+04 own 0.478 | latest held 3.23e+04 own 12 | next held 3.15e+04 own 20.2
+         in the net: fit held 1.56e+04 own 5.27 | latest held 3.1e+04 own 19.3 | next held 3e+04 own 24.7
+30000 life 1
+   kept critic: fit held 14.6 own 14.6 | latest held 22.6 own 22.6 | next held 36.7 own 36.7
+   steps held 1000: fit held 1.28 own 11.7 | latest held 7.06 own 20.4 | next held 17 own 32.5
+   steps held 10000: fit held 0.291 own 11.7 | latest held 12.1 own 26.9 | next held 34.8 own 44.8
+   steps held, all past rows 1000: fit held 1.86 own 13.6 | latest held 7.04 own 20.8 | next held 19.2 own 34
+   steps held, all past rows 10000: fit held 0.663 own 13.7 | latest held 9.76 own 27.8 | next held 31.2 own 48.2
+   steps own 1000: fit held 2.82e+04 own 76.9 | latest held 2.85e+04 own 118 | next held 2.71e+04 own 129
+   steps own 10000: fit held 3.62e+04 own 12.1 | latest held 4.48e+04 own 79.1 | next held 4.03e+04 own 284
+   steps own, all past rows 1000: fit held 3.77e+04 own 73.3 | latest held 3.13e+04 own 73.7 | next held 2.88e+04 own 78.9
+   steps own, all past rows 10000: fit held 4.2e+04 own 13.2 | latest held 3.55e+04 own 22.5 | next held 3.38e+04 own 81.1
+   solve held, prior about birth, v 7.29, line: fit held 1.3 own 14.1 | latest held 9.75 own 21.4 | next held 25.2 own 36.9
+         in the net: fit held 3.68e+04 own 7.06 | latest held 7.84e+04 own 32.9 | next held 8.51e+04 own 45.4
+   solve held, prior about kept, v 7.29, line: fit held 0.968 own 11.7 | latest held 7.52 own 20.2 | next held 19.4 own 33.1
+         in the net: fit held 12.5 own 12.7 | latest held 18.9 own 21.8 | next held 33 own 35.7
+   solve own, prior about birth, v 7.29, line: fit held 7.46e+03 own 0.464 | latest held 2.43e+04 own 18.3 | next held 2.87e+04 own 36.3
+         in the net: fit held 3.7e+04 own 6.72 | latest held 7.92e+04 own 32.8 | next held 8.6e+04 own 45.6
+   solve own, prior about kept, v 7.29, line: fit held 1.02e+04 own 0.465 | latest held 2.66e+04 own 19.2 | next held 3.03e+04 own 36.3
+         in the net: fit held 1.04e+04 own 4.07 | latest held 2.5e+04 own 24.7 | next held 2.8e+04 own 39.2
+== solve_or_step.py (job 48701)
+100000 life 0
+   kept critic: fit held 30.5 own 30.5 | latest held 42.4 own 42.4 | next held 38.3 own 38.3
+   steps held 1000: fit held 5.61 own 26 | latest held 17.8 own 35.3 | next held 14.9 own 36.2
+   steps held 10000: fit held 1.83 own 35.1 | latest held 22 own 45.5 | next held 21.3 own 47.3
+   steps held, all past rows 1000: fit held 9.28 own 26.6 | latest held 14.6 own 31.3 | next held 13.2 own 31.9
+   steps held, all past rows 10000: fit held 6.95 own 30 | latest held 14 own 32.6 | next held 12.5 own 34.9
+   steps own 1000: fit held 7.09e+03 own 377 | latest held 5.26e+03 own 258 | next held 5e+03 own 235
+   steps own 10000: fit held 2.55e+04 own 25.5 | latest held 3.11e+04 own 41.4 | next held 3.2e+04 own 45.2
+   steps own, all past rows 1000: fit held 1.16e+04 own 261 | latest held 1.13e+04 own 300 | next held 1.1e+04 own 294
+   steps own, all past rows 10000: fit held 1.65e+04 own 56.3 | latest held 2.15e+04 own 56.9 | next held 2.26e+04 own 57
+   solve held, prior about birth, v 0.916, line: fit held 0.937 own 59.2 | latest held 23.9 own 52.8 | next held 20.7 own 48.9
+         in the net: fit held 5.11e+05 own 108 | latest held 6.78e+05 own 187 | next held 6.99e+05 own 198
+   solve held, prior about kept, v 0.916, line: fit held 0.93 own 39.9 | latest held 23.4 own 52.5 | next held 20.3 own 48.1
+         in the net: fit held 311 own 127 | latest held 273 own 169 | next held 293 own 207
+   solve own, prior about birth, v 0.916, line: fit held 1.1e+04 own 0.0935 | latest held 2.63e+03 own 6.4 | next held 2.03e+03 own 8.36
+         in the net: fit held 4.9e+05 own 62.6 | latest held 6.37e+05 own 108 | next held 6.54e+05 own 118
+   solve own, prior about kept, v 0.916, line: fit held 7.47e+03 own 0.113 | latest held 1.68e+03 own 8.59 | next held 1.28e+03 own 10.2
+         in the net: fit held 7.63e+03 own 17 | latest held 1.48e+03 own 15.7 | next held 1.15e+03 own 15.7
+100000 life 1
+   kept critic: fit held 39.8 own 39.8 | latest held 48.7 own 48.7 | next held 78 own 78
+   steps held 1000: fit held 6.68 own 34.9 | latest held 19 own 43.9 | next held 44 own 61.5
+   steps held 10000: fit held 2.3 own 54.4 | latest held 22.9 own 61.1 | next held 45.5 own 79.3
+   steps held, all past rows 1000: fit held 12.5 own 37.3 | latest held 18.6 own 39.8 | next held 42.4 own 58.1
+   steps held, all past rows 10000: fit held 8.93 own 40.8 | latest held 17.7 own 57.1 | next held 38.2 own 75.6
+   steps own 1000: fit held 1.16e+04 own 372 | latest held 1.11e+04 own 363 | next held 1.07e+04 own 364
+   steps own 10000: fit held 2.33e+04 own 63.7 | latest held 2.73e+04 own 105 | next held 2.71e+04 own 139
+   steps own, all past rows 1000: fit held 3.58e+04 own 617 | latest held 4.15e+03 own 540 | next held 4e+03 own 611
+   steps own, all past rows 10000: fit held 5.29e+04 own 116 | latest held 6.64e+04 own 145 | next held 6.56e+04 own 190
+   solve held, prior about birth, v 1.19, line: fit held 1.02 own 51.2 | latest held 28.5 own 63.5 | next held 54.1 own 86.4
+         in the net: fit held 5.15e+05 own 188 | latest held 7.69e+05 own 314 | next held 7.58e+05 own 314
+   solve held, prior about kept, v 1.19, line: fit held 1.03 own 51.5 | latest held 27.6 own 64.1 | next held 54.3 own 89.2
+         in the net: fit held 638 own 289 | latest held 871 own 544 | next held 879 own 526
+   solve own, prior about birth, v 1.19, line: fit held 3.83e+03 own 0.104 | latest held 4.92e+03 own 9.1 | next held 4.74e+03 own 13.1
+         in the net: fit held 5.03e+05 own 55.7 | latest held 7.46e+05 own 123 | next held 7.35e+05 own 120
+   solve own, prior about kept, v 1.19, line: fit held 3.48e+03 own 0.126 | latest held 8.61e+03 own 12.3 | next held 8.17e+03 own 16.7
+         in the net: fit held 3.26e+03 own 14 | latest held 7.44e+03 own 19.7 | next held 7.09e+03 own 28.3
+== solve_or_step.py (job 48702)
+300000 life 0
+   kept critic: fit held 64.9 own 64.9 | latest held 94.4 own 94.4
+   steps held 1000: fit held 9.91 own 60 | latest held 56.5 own 87.5
+   steps held 10000: fit held 4.04 own 57.2 | latest held 115 own 102
+   steps held, all past rows 1000: fit held 18.8 own 66.6 | latest held 57.4 own 85.5
+   steps held, all past rows 10000: fit held 15.5 own 62.7 | latest held 52.8 own 81.4
+   steps own 1000: fit held 1.64e+04 own 700 | latest held 2.06e+04 own 525
+   steps own 10000: fit held 7.97e+04 own 92.5 | latest held 9.96e+04 own 264
+   steps own, all past rows 1000: fit held 1.18e+04 own 345 | latest held 1.83e+04 own 363
+   steps own, all past rows 10000: fit held 4.49e+04 own 91.5 | latest held 6.45e+04 own 237
+   solve held, prior about birth, v 0.649, line: fit held 0.901 own 79.7 | latest held 1.36e+03 own 229
+         in the net: fit held 1.43e+06 own 1.16e+03 | latest held 1.59e+06 own 1.5e+03
+   solve held, prior about kept, v 0.649, line: fit held 0.903 own 76.2 | latest held 203 own 136
+         in the net: fit held 4.63e+03 own 1.07e+03 | latest held 6.55e+03 own 1.57e+03
+   solve own, prior about birth, v 0.649, line: fit held 2.18e+04 own 0.0491 | latest held 1.12e+04 own 131
+         in the net: fit held 1.34e+06 own 178 | latest held 1.45e+06 own 213
+   solve own, prior about kept, v 0.649, line: fit held 1.82e+04 own 0.0476 | latest held 8.06e+03 own 45.5
+         in the net: fit held 1.92e+04 own 24.1 | latest held 7.7e+03 own 59.2
+300000 life 1
+   kept critic: fit held 47.3 own 47.3 | latest held 54.5 own 54.5
+   steps held 1000: fit held 5.79 own 40 | latest held 11.4 own 65.8
+   steps held 10000: fit held 3.28 own 51.8 | latest held 15.9 own 77.5
+   steps held, all past rows 1000: fit held 11 own 44.5 | latest held 10.5 own 67.8
+   steps held, all past rows 10000: fit held 11.3 own 49.3 | latest held 12.2 own 70.9
+   steps own 1000: fit held 3.45e+03 own 572 | latest held 1.5e+03 own 696
+   steps own 10000: fit held 3.33e+04 own 58.4 | latest held 3.18e+04 own 80
+   steps own, all past rows 1000: fit held 3.75e+04 own 988 | latest held 4.13e+04 own 947
+   steps own, all past rows 10000: fit held 6.55e+04 own 133 | latest held 8.21e+04 own 131
+   solve held, prior about birth, v 1.42, line: fit held 0.869 own 58.9 | latest held 39.1 own 79
+         in the net: fit held 1.36e+06 own 323 | latest held 1.61e+06 own 546
+   solve held, prior about kept, v 1.42, line: fit held 0.865 own 54.3 | latest held 20.6 own 79
+         in the net: fit held 929 own 542 | latest held 1.26e+03 own 488
+   solve own, prior about birth, v 1.42, line: fit held 1.12e+04 own 0.0631 | latest held 4.04e+03 own 12.9
+         in the net: fit held 1.32e+06 own 149 | latest held 1.58e+06 own 204
+   solve own, prior about kept, v 1.42, line: fit held 8.89e+03 own 0.0605 | latest held 3.09e+03 own 9.86
+         in the net: fit held 8.91e+03 own 16.1 | latest held 2.78e+03 own 30
