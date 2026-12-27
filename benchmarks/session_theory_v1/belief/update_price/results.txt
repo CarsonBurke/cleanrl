@@ -3372,3 +3372,203 @@ last 1000 turns, rate 3e-04 n 16, acts moved 0.093 | pay against 1x at 0,.5,1,2,
 last 1000 turns, rate all   n 32, acts moved 0.070 | pay against 1x at 0,.5,1,2,3: -0.03+-0.12  +0.13+-0.08  +0.00+-0.00  -1.91+-0.34  -5.70+-0.80 | best multiple by a parabola 0.51 (0.36 to 0.63) | move itself gained in 19 of 32
 rate 3e-05 pay of held weights 19.00 (spread 0.34) | mean of last 2,000 turns weights against last: -0.01 +- 0.09, spread of pay then 0.53
 rate 3e-04 pay of held weights 18.79 (spread 0.91) | mean of last 2,000 turns weights against last: +0.26 +- 0.22, spread of pay then 0.40
+== hill.py
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 8 s
+pulls from 32768 nudged states | 32 s
+  taper 32  size 14.156 (halves agree 0.90) | cosine with the critic pull, noise taken out 0.06
+  taper 64  size 50.372 (halves agree 0.90) | cosine with the critic pull, noise taken out 0.01
+  taper 128 size 120.934 (halves agree 0.84) | cosine with the critic pull, noise taken out -0.01
+  .99       size 131.380 (halves agree 0.81) | cosine with the critic pull, noise taken out -0.03
+  critic    size 5.339 (halves agree 0.99) | cosine with the critic pull, noise taken out 1.00
+  pay along the true pull, acts moved  -0.02: -1.814 (0.016) +0.01: -0.044 (0.013) +0.02: -2.526 (0.024) +0.04: -13.588 (0.020) +0.08: -15.433 (0.013)
+  pay along the critic pull, acts moved  -0.02: -0.258 (0.013) +0.01: -0.072 (0.012) +0.02: -0.134 (0.014) +0.04: -0.264 (0.012) +0.08: -0.554 (0.009)
+  climb on the true pull, step: pay (acts moved) 5: 18.65 (0.064) | 81 s
+  climb on the true pull, step: pay (acts moved) 10: 18.65 (0.077) | 93 s
+  climb on the true pull, step: pay (acts moved) 20: 19.15 (0.104) | 112 s
+  climb on the true pull, step: pay (acts moved) 40: 19.28 (0.141) | 140 s
+  climb on the true pull, step: pay (acts moved) 80: 18.68 (0.230) | 189 s
+  climb on the true pull, step: pay (acts moved) 120: 19.42 (0.177) | 244 s
+  climb on the true pull, step: pay (acts moved) 160: 18.26 (0.158) | 296 s
+  climb on the true pull, step: pay (acts moved) 200: 18.25 (0.140) | 350 s
+  climb on the critic pull, step: pay (acts moved) 5: 17.95 (0.068) | 354 s
+  climb on the critic pull, step: pay (acts moved) 10: 18.49 (0.049) | 357 s
+  climb on the critic pull, step: pay (acts moved) 20: 19.36 (0.042) | 360 s
+  climb on the critic pull, step: pay (acts moved) 40: 19.02 (0.063) | 364 s
+  climb on the critic pull, step: pay (acts moved) 80: 19.36 (0.059) | 373 s
+  climb on the critic pull, step: pay (acts moved) 120: 19.01 (0.062) | 381 s
+  climb on the critic pull, step: pay (acts moved) 160: 19.13 (0.055) | 387 s
+  climb on the critic pull, step: pay (acts moved) 200: 19.17 (0.064) | 393 s
+== slope_check.py
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 11 s
+spread of the acts: mean 0.0069, rms 0.0070, by joint [0.0067 0.0068 0.0075 0.0068 0.0068 0.0068]
+nudge 0.007 | share of the squared readings in the top 1% of rows 0.81, top .1% 0.25
+taper 32: size 14.11, halves agree 0.44
+taper 64: size 44.10, halves agree 0.20
+   gain foretold -0.017 | got +0.002 (0.008), median life -0.010 | acts moved 0.0016
+   gain foretold -0.006 | got +0.004 (0.007), median life -0.005 | acts moved 0.0005
+   gain foretold -0.002 | got +0.014 (0.006), median life -0.001 | acts moved 0.0002
+   gain foretold +0.002 | got +0.018 (0.006), median life +0.005 | acts moved 0.0002
+   gain foretold +0.006 | got +0.007 (0.007), median life +0.006 | acts moved 0.0005
+   gain foretold +0.017 | got +0.004 (0.007), median life +0.016 | acts moved 0.0016
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 12 s
+spread of the acts: mean 0.0069, rms 0.0070, by joint [0.0067 0.0068 0.0075 0.0068 0.0068 0.0068]
+nudge 0.050 | share of the squared readings in the top 1% of rows 0.68, top .1% 0.18
+taper 32: size 14.36, halves agree 0.88
+taper 64: size 52.92, halves agree 0.78
+   gain foretold -0.028 | got +0.002 (0.006), median life -0.014 | acts moved 0.0006
+   gain foretold -0.009 | got +0.008 (0.007), median life -0.004 | acts moved 0.0002
+   gain foretold -0.003 | got +0.002 (0.009), median life -0.001 | acts moved 0.0001
+   gain foretold +0.003 | got +0.018 (0.007), median life +0.005 | acts moved 0.0001
+   gain foretold +0.009 | got +0.010 (0.007), median life +0.003 | acts moved 0.0002
+   gain foretold +0.028 | got +0.014 (0.007), median life +0.014 | acts moved 0.0006
+taper 128: size 123.00, halves agree 0.56
+   gain foretold -0.025 | got +0.007 (0.006), median life -0.002 | acts moved 0.0003
+   gain foretold -0.008 | got +0.011 (0.006), median life -0.000 | acts moved 0.0001
+   gain foretold -0.002 | got +0.005 (0.008), median life +0.002 | acts moved 0.0000
+   gain foretold +0.002 | got +0.011 (0.007), median life +0.002 | acts moved 0.0000
+   gain foretold +0.008 | got +0.016 (0.006), median life +0.000 | acts moved 0.0001
+   gain foretold +0.025 | got +0.012 (0.007), median life +0.006 | acts moved 0.0003
+== hill2.py
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 14 s
+  true pull, rate 1e-05, step 10: pay 19.39 (median life 19.46), mean weights 19.39 (19.46), acts moved 0.005, spread 0.007 | 51 s
+  true pull, rate 1e-05, step 25: pay 19.46 (median life 19.49), mean weights 19.43 (19.48), acts moved 0.011, spread 0.007 | 83 s
+  true pull, rate 1e-05, step 49: pay 19.46 (median life 19.48), mean weights 19.46 (19.50), acts moved 0.017, spread 0.007 | 127 s
+  true pull, rate 1e-05, step 99: pay 19.36 (median life 19.37), mean weights 19.38 (19.39), acts moved 0.025, spread 0.007 | 208 s
+  true pull, rate 1e-05, step 199: pay 19.20 (median life 19.24), mean weights 19.32 (19.33), acts moved 0.037, spread 0.007 | 361 s
+  true pull, rate 1e-05, step 299: pay 19.18 (median life 19.22), mean weights 19.13 (19.20), acts moved 0.043, spread 0.007 | 514 s
+  true pull, rate 1e-05, step 399: pay 19.26 (median life 19.30), mean weights 19.18 (19.22), acts moved 0.046, spread 0.007 | 676 s
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 16 s
+  true pull, rate 3e-06, step 10: pay 19.33 (median life 19.40), mean weights 19.33 (19.40), acts moved 0.001, spread 0.007 | 56 s
+  true pull, rate 3e-06, step 25: pay 19.37 (median life 19.43), mean weights 19.35 (19.42), acts moved 0.003, spread 0.007 | 93 s
+  true pull, rate 3e-06, step 49: pay 19.43 (median life 19.46), mean weights 19.37 (19.43), acts moved 0.005, spread 0.007 | 144 s
+  true pull, rate 3e-06, step 99: pay 19.45 (median life 19.50), mean weights 19.46 (19.49), acts moved 0.009, spread 0.007 | 236 s
+  true pull, rate 3e-06, step 199: pay 19.41 (median life 19.42), mean weights 19.47 (19.49), acts moved 0.020, spread 0.007 | 405 s
+  true pull, rate 3e-06, step 299: pay 19.36 (median life 19.37), mean weights 19.36 (19.38), acts moved 0.022, spread 0.007 | 592 s
+  true pull, rate 3e-06, step 399: pay 19.32 (median life 19.32), mean weights 19.35 (19.37), acts moved 0.025, spread 0.007 | 751 s
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 18 s
+  critic pull, rate 3e-05, step 10: pay 19.24 (median life 19.38), mean weights 19.24 (19.38), acts moved 0.032, spread 0.007 | 37 s
+  critic pull, rate 3e-05, step 25: pay 19.34 (median life 19.38), mean weights 19.30 (19.39), acts moved 0.040, spread 0.007 | 51 s
+  critic pull, rate 3e-05, step 49: pay 19.36 (median life 19.42), mean weights 19.33 (19.40), acts moved 0.039, spread 0.007 | 65 s
+  critic pull, rate 3e-05, step 99: pay 19.34 (median life 19.41), mean weights 19.33 (19.41), acts moved 0.043, spread 0.007 | 83 s
+  critic pull, rate 3e-05, step 199: pay 19.35 (median life 19.40), mean weights 19.37 (19.42), acts moved 0.045, spread 0.007 | 108 s
+  critic pull, rate 3e-05, step 299: pay 19.35 (median life 19.36), mean weights 19.37 (19.41), acts moved 0.045, spread 0.007 | 136 s
+  critic pull, rate 3e-05, step 399: pay 19.31 (median life 19.32), mean weights 19.37 (19.41), acts moved 0.045, spread 0.007 | 159 s
+price 3e-05 | mean weights pay 19.307 +- 0.007, end weights 19.168 | 14 s
+  critic pull, rate 1e-05, step 10: pay 19.32 (median life 19.40), mean weights 19.32 (19.40), acts moved 0.012, spread 0.007 | 34 s
+  critic pull, rate 1e-05, step 25: pay 19.30 (median life 19.40), mean weights 19.34 (19.41), acts moved 0.025, spread 0.007 | 49 s
+  critic pull, rate 1e-05, step 49: pay 19.31 (median life 19.38), mean weights 19.33 (19.40), acts moved 0.035, spread 0.007 | 63 s
+  critic pull, rate 1e-05, step 99: pay 19.34 (median life 19.40), mean weights 19.33 (19.39), acts moved 0.036, spread 0.007 | 79 s
+  critic pull, rate 1e-05, step 199: pay 19.35 (median life 19.42), mean weights 19.35 (19.41), acts moved 0.039, spread 0.007 | 99 s
+  critic pull, rate 1e-05, step 299: pay 19.38 (median life 19.43), mean weights 19.36 (19.42), acts moved 0.042, spread 0.007 | 118 s
+  critic pull, rate 1e-05, step 399: pay 19.38 (median life 19.42), mean weights 19.38 (19.42), acts moved 0.043, spread 0.007 | 138 s
+== quiet.py
+price 3e-05 turn     0 | pay (median life) at own spread 18.55 (18.69) | .0067 18.82 (19.02) | .03 18.47 (18.68) | .07 17.55 (17.78)
+price 3e-05 turn  1000 | pay (median life) at own spread 18.65 (18.82) | .0067 18.66 (18.83) | .03 18.40 (18.57) | .07 17.43 (17.62)
+price 3e-05 turn  3000 | pay (median life) at own spread 18.72 (19.01) | .0067 18.72 (18.99) | .03 18.40 (18.65) | .07 16.98 (17.15)
+price 3e-05 turn  6000 | pay (median life) at own spread 19.10 (19.32) | .0067 19.13 (19.33) | .03 18.68 (18.92) | .07 17.14 (17.31)
+price 3e-05 turn  9000 | pay (median life) at own spread 19.22 (19.23) | .0067 19.22 (19.23) | .03 19.00 (19.10) | .07 17.57 (17.77)
+price 3e-05 turn 12000 | pay (median life) at own spread 19.17 (19.23) | .0067 19.17 (19.23) | .03 18.89 (19.05) | .07 17.38 (17.61)
+mean weights of the last 2,000 turns at .0067, .03, .07: 19.33 (19.38) | 18.91 (19.09) | 17.29 (17.47)
+price 3e-04 turn     0 | pay (median life) at own spread 18.55 (18.69) | .0067 18.82 (19.02) | .03 18.47 (18.68) | .07 17.55 (17.78)
+price 3e-04 turn  1000 | pay (median life) at own spread 18.70 (19.05) | .0067 18.74 (19.05) | .03 18.11 (18.42) | .07 16.33 (16.59)
+price 3e-04 turn  3000 | pay (median life) at own spread 19.03 (19.34) | .0067 19.04 (19.34) | .03 18.24 (18.57) | .07 16.41 (16.66)
+price 3e-04 turn  6000 | pay (median life) at own spread 18.96 (19.15) | .0067 18.98 (19.15) | .03 17.94 (18.41) | .07 15.95 (16.41)
+price 3e-04 turn  9000 | pay (median life) at own spread 18.92 (19.19) | .0067 18.96 (19.19) | .03 18.14 (18.57) | .07 16.04 (16.57)
+price 3e-04 turn 12000 | pay (median life) at own spread 19.18 (19.36) | .0067 19.22 (19.37) | .03 18.52 (19.00) | .07 15.70 (16.19)
+mean weights of the last 2,000 turns at .0067, .03, .07: 19.35 (19.38) | 18.80 (19.07) | 16.74 (17.34)
+small 3e-05 turn     0 | pay (median life) at own spread 18.59 (18.67) | .0067 19.14 (19.26) | .03 18.83 (18.94) | .07 17.81 (17.99)
+small 3e-05 turn  1000 | pay (median life) at own spread 17.59 (17.74) | .0067 17.61 (17.77) | .03 17.50 (17.69) | .07 16.70 (16.85)
+small 3e-05 turn  3000 | pay (median life) at own spread 18.56 (18.88) | .0067 18.60 (18.88) | .03 18.53 (18.77) | .07 17.30 (17.56)
+small 3e-05 turn  6000 | pay (median life) at own spread 18.91 (19.11) | .0067 18.91 (19.12) | .03 18.60 (18.87) | .07 17.56 (17.78)
+small 3e-05 turn  9000 | pay (median life) at own spread 19.21 (19.38) | .0067 19.24 (19.39) | .03 18.83 (18.99) | .07 17.63 (17.82)
+small 3e-05 turn 12000 | pay (median life) at own spread 18.77 (19.04) | .0067 18.82 (19.03) | .03 18.30 (18.52) | .07 17.05 (17.27)
+mean weights of the last 2,000 turns at .0067, .03, .07: 19.30 (19.37) | 18.73 (18.93) | 17.46 (17.71)
+small 3e-04 turn     0 | pay (median life) at own spread 18.59 (18.67) | .0067 19.14 (19.26) | .03 18.83 (18.94) | .07 17.81 (17.99)
+small 3e-04 turn  1000 | pay (median life) at own spread 18.04 (18.33) | .0067 18.06 (18.35) | .03 17.68 (17.94) | .07 16.33 (16.55)
+small 3e-04 turn  3000 | pay (median life) at own spread 17.76 (18.09) | .0067 17.76 (18.09) | .03 17.81 (18.20) | .07 15.27 (15.56)
+small 3e-04 turn  6000 | pay (median life) at own spread 19.29 (19.41) | .0067 19.28 (19.41) | .03 19.03 (19.11) | .07 17.46 (17.93)
+small 3e-04 turn  9000 | pay (median life) at own spread 19.07 (19.11) | .0067 19.09 (19.11) | .03 18.81 (18.97) | .07 16.77 (17.21)
+small 3e-04 turn 12000 | pay (median life) at own spread 19.00 (19.12) | .0067 19.03 (19.11) | .03 18.34 (18.90) | .07 16.33 (17.02)
+mean weights of the last 2,000 turns at .0067, .03, .07: 19.09 (19.17) | 18.81 (19.06) | 17.01 (17.61)
+== spread_price.py
+world 1, bends spread over 10^+-0; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 0.89 1.17 (+-0.03)
+   x0.5, by bend                  0.77 0.91 (+-0.02)
+   x1, by bend                    0.82 0.88 (+-0.01)
+   x2, by bend                    1.15 1.20 (+-0.01)
+   x4, by bend                    1.99 2.06 (+-0.00)
+   x1, even                       0.82 0.88 (+-0.01)
+   fixed at its value at 10,000   1.02 1.19 (+-0.03)
+   fixed at its value at 1,000    0.90 1.25 (+-0.01)
+world 1, bends spread over 10^+-1; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 nan nan (+-nan)
+   x0.5, by bend                  nan nan (+-nan)
+   x1, by bend                    nan nan (+-nan)
+   x2, by bend                    nan nan (+-nan)
+   x4, by bend                    2.04 2.09 (+-0.01)
+   x1, even                       0.83 0.88 (+-0.01)
+   fixed at its value at 10,000   1.89 1.69 (+-0.04)
+   fixed at its value at 1,000    nan nan (+-nan)
+world 2, bends spread over 10^+-0; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 1.01 1.31 (+-0.04)
+   x0.5, by bend                  0.84 0.98 (+-0.02)
+   x1, by bend                    0.85 0.91 (+-0.01)
+   x2, by bend                    1.16 1.21 (+-0.01)
+   x4, by bend                    2.00 2.07 (+-0.00)
+   x1, even                       0.85 0.91 (+-0.01)
+   fixed at its value at 10,000   1.16 1.29 (+-0.03)
+   fixed at its value at 1,000    0.97 1.29 (+-0.01)
+world 2, bends spread over 10^+-1; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 nan nan (+-nan)
+   x0.5, by bend                  nan nan (+-nan)
+   x1, by bend                    nan nan (+-nan)
+   x2, by bend                    1.17 1.21 (+-0.01)
+   x4, by bend                    2.00 2.07 (+-0.00)
+   x1, even                       0.79 0.88 (+-0.01)
+   fixed at its value at 10,000   nan nan (+-nan)
+   fixed at its value at 1,000    nan nan (+-nan)
+world 3, bends spread over 10^+-0; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 0.96 1.21 (+-0.03)
+   x0.5, by bend                  0.81 0.92 (+-0.02)
+   x1, by bend                    0.83 0.88 (+-0.01)
+   x2, by bend                    1.15 1.19 (+-0.01)
+   x4, by bend                    1.99 2.06 (+-0.00)
+   x1, even                       0.83 0.88 (+-0.01)
+   fixed at its value at 10,000   1.14 1.24 (+-0.03)
+   fixed at its value at 1,000    0.95 1.26 (+-0.01)
+world 3, bends spread over 10^+-1; life loss over s sqrt(2pdN) at 2,000 and 10,000 turns
+   x0.25, by bend                 nan nan (+-nan)
+   x0.5, by bend                  nan nan (+-nan)
+   x1, by bend                    nan nan (+-nan)
+   x2, by bend                    nan nan (+-nan)
+   x4, by bend                    nan nan (+-nan)
+   x1, even                       nan nan (+-nan)
+   fixed at its value at 10,000   1.70 1.64 (+-0.05)
+   fixed at its value at 1,000    nan nan (+-nan)
+== spread.py
+price 3e-05 spread at turns 0,1k,3k,6k,9k,12k ['0.0670', '0.0124', '0.0080', '0.0071', '0.0069', '0.0071']
+price 3e-04 spread at turns 0,1k,3k,6k,9k,12k ['0.0675', '0.0071', '0.0068', '0.0068', '0.0067', '0.0067']
+small 3e-05 spread at turns 0,1k,3k,6k,9k,12k ['0.0861', '0.0143', '0.0088', '0.0075', '0.0071', '0.0069']
+small 3e-04 spread at turns 0,1k,3k,6k,9k,12k ['0.0847', '0.0072', '0.0068', '0.0068', '0.0068', '0.0067']
+run 100 k spread 0.0904, pay 11.17
+run 200 k spread 0.1016, pay 13.37
+run 300 k spread 0.1118, pay 14.12
+run 400 k spread 0.1068, pay 16.02
+run 500 k spread 0.1035, pay 16.61
+run 600 k spread 0.1101, pay 16.46
+run 700 k spread 0.1108, pay 17.02
+run 800 k spread 0.1077, pay 16.97
+run 900 k spread 0.1146, pay 16.67
+run 1000 k spread 0.1106, pay 16.94
+== spread_shape.py (cut at two minutes; the last two sizes not run)
+ p  n bends | over p*d: even spread | best shape (gap to its bound) | cost share of the dearest half of places under best
+ 12  4 10^+-0.0 | 1.00 | 1.00 (1.00) | 0.50
+ 12  4 10^+-0.5 | 1.48 | 1.00 (1.00) | 0.50
+ 12  4 10^+-1.0 | 4.42 | 1.00 (1.00) | 0.50
+ 12  8 10^+-0.0 | 1.00 | 0.90 (1.13) | 0.56
+ 12  8 10^+-0.5 | 1.03 | 0.82 (1.12) | 0.59
+ 12  8 10^+-1.0 | 1.21 | 0.74 (1.10) | 0.63
+ 12 40 10^+-0.0 | 1.00 | 0.71 (1.40) | 0.63
+ 12 40 10^+-0.5 | 0.76 | 0.54 (1.36) | 0.73
+ 12 40 10^+-1.0 | 0.49 | 0.38 (1.28) | 0.81
+ 48 40 10^+-0.0 | 1.00 | 0.97 (1.14) | 0.53
