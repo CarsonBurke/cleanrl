@@ -5073,3 +5073,172 @@ at 100,000 turns | held weights pay 11.23 (+-0.04)
   keep4 round 2 | acts moved in all 0.301 | real pay 12.44 (+-0.02), this round +0.19, in all +1.21 | fallen 0.002
   keep4 round 3 | acts moved in all 0.327 | real pay 12.38 (+-0.05), this round -0.06, in all +1.15 | fallen 0.022
   keep4 round 4 | acts moved in all 0.355 | real pay 12.92 (+-0.02), this round +0.54, in all +1.69 | fallen 0.001
+== worth.py
+at 100,000 | residual rms 3.30 | bend: median eigenvalue 1.70, share bending up 0.30 | spread rms 0.098
+  floor 0.1 | turns to pay, places at 10/50/90%: best direction 3.3e+02 1.5e+03 5.3e+03, 2nd 1.4e+03 5.7e+03 2.5e+04, 6th 9.0e+04 2.3e+05 5.1e+05, round spread 1.1e+04 4.0e+04 9.2e+04 | share of worth in best direction 0.69 | worth of 1,000 more turns at this spread 0.0140 a turn, cost 0.089 a turn
+  floor 0.3 | turns to pay, places at 10/50/90%: best direction 2.4e+03 1.0e+04 2.9e+04, 2nd 9.5e+03 3.0e+04 7.6e+04, 6th 2.3e+05 5.6e+05 1.2e+06, round spread 3.2e+04 1.1e+05 2.3e+05 | share of worth in best direction 0.61 | worth of 1,000 more turns at this spread 0.0054 a turn, cost 0.094 a turn
+  floor 1.0 | turns to pay, places at 10/50/90%: best direction 1.7e+04 6.3e+04 1.6e+05, 2nd 6.2e+04 1.5e+05 3.3e+05, 6th 6.3e+05 1.5e+06 3.3e+06, round spread 1.1e+05 3.3e+05 6.4e+05 | share of worth in best direction 0.54 | worth of 1,000 more turns at this spread 0.0021 a turn, cost 0.112 a turn
+  rows design: directions holding 90/99% of x square: 31, 226 of 513
+at 300,000 | residual rms 3.48 | bend: median eigenvalue 2.12, share bending up 0.27 | spread rms 0.125
+  floor 0.1 | turns to pay, places at 10/50/90%: best direction 5.5e+01 3.3e+02 1.8e+03, 2nd 2.0e+02 1.4e+03 8.3e+03, 6th 2.1e+04 7.8e+04 2.0e+05, round spread 3.2e+03 1.1e+04 2.9e+04 | share of worth in best direction 0.70 | worth of 1,000 more turns at this spread 0.0370 a turn, cost 0.197 a turn
+  floor 0.3 | turns to pay, places at 10/50/90%: best direction 3.7e+02 2.1e+03 8.0e+03, 2nd 1.4e+03 7.0e+03 2.2e+04, 6th 5.2e+04 1.9e+05 5.0e+05, round spread 8.8e+03 2.6e+04 6.8e+04 | share of worth in best direction 0.63 | worth of 1,000 more turns at this spread 0.0146 a turn, cost 0.204 a turn
+  floor 1.0 | turns to pay, places at 10/50/90%: best direction 2.5e+03 1.3e+04 3.8e+04, 2nd 9.7e+03 3.5e+04 8.7e+04, 6th 1.7e+05 5.0e+05 1.2e+06, round spread 2.9e+04 7.6e+04 2.0e+05 | share of worth in best direction 0.57 | worth of 1,000 more turns at this spread 0.0060 a turn, cost 0.242 a turn
+  rows design: directions holding 90/99% of x square: 47, 243 of 513
+at 700,000 | residual rms 1.49 | bend: median eigenvalue 1.74, share bending up 0.28 | spread rms 0.126
+  floor 0.1 | turns to pay, places at 10/50/90%: best direction 3.7e+01 1.5e+02 7.5e+02, 2nd 1.4e+02 7.5e+02 4.4e+03, 6th 1.3e+04 4.3e+04 9.6e+04, round spread 1.5e+03 6.4e+03 1.6e+04 | share of worth in best direction 0.72 | worth of 1,000 more turns at this spread 0.1720 a turn, cost 0.137 a turn
+  floor 0.3 | turns to pay, places at 10/50/90%: best direction 2.9e+02 1.0e+03 3.5e+03, 2nd 1.0e+03 3.5e+03 1.3e+04, 6th 3.4e+04 1.0e+05 2.3e+05, round spread 4.4e+03 1.7e+04 4.0e+04 | share of worth in best direction 0.65 | worth of 1,000 more turns at this spread 0.0685 a turn, cost 0.144 a turn
+  floor 1.0 | turns to pay, places at 10/50/90%: best direction 2.2e+03 6.8e+03 1.9e+04, 2nd 7.2e+03 1.8e+04 5.0e+04, 6th 9.1e+04 2.9e+05 5.9e+05, round spread 1.5e+04 5.3e+04 1.2e+05 | share of worth in best direction 0.58 | worth of 1,000 more turns at this spread 0.0275 a turn, cost 0.175 a turn
+  rows design: directions holding 90/99% of x square: 34, 171 of 513
+== aim.py
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  none  luck 0 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.83, 300 steps +0.84 (+-0.01) | fallen 0.000
+  round luck 0 | gathering pay 15.55, acts off the mean 0.103 rms | gain after 100 steps +0.68, 300 steps +0.77 (+-0.01) | fallen 0.000
+  aimed luck 0 | gathering pay 11.40, acts off the mean 0.243 rms | gain after 100 steps +0.79, 300 steps +0.85 (+-0.00) | fallen 0.000
+  cheap luck 0 | gathering pay 11.95, acts off the mean 0.253 rms | gain after 100 steps +0.39, 300 steps +0.42 (+-0.01) | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  none  luck 0 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +1.07, 300 steps +0.97 (+-0.02) | fallen 0.003
+  round luck 0 | gathering pay 11.46, acts off the mean 0.085 rms | gain after 100 steps +1.05, 300 steps +0.91 (+-0.01) | fallen 0.000
+  aimed luck 0 | gathering pay 10.23, acts off the mean 0.185 rms | gain after 100 steps +0.88, 300 steps +0.58 (+-0.02) | fallen 0.005
+  cheap luck 0 | gathering pay 10.32, acts off the mean 0.202 rms | gain after 100 steps +0.74, 300 steps +0.71 (+-0.01) | fallen 0.001
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  none  luck 0 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.46, 300 steps +0.42 (+-0.01) | fallen 0.000
+  round luck 0 | gathering pay 17.32, acts off the mean 0.101 rms | gain after 100 steps +0.35, 300 steps +0.06 (+-0.01) | fallen 0.000
+  aimed luck 0 | gathering pay 9.47, acts off the mean 0.323 rms | gain after 100 steps +0.38, 300 steps +0.35 (+-0.00) | fallen 0.000
+  cheap luck 0 | gathering pay 10.30, acts off the mean 0.315 rms | gain after 100 steps +0.20, 300 steps +0.14 (+-0.01) | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  none  luck 1 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.81, 300 steps +0.82 (+-0.01) | fallen 0.000
+  round luck 1 | gathering pay 15.54, acts off the mean 0.102 rms | gain after 100 steps +0.79, 300 steps +0.84 (+-0.01) | fallen 0.000
+  aimed luck 1 | gathering pay 11.42, acts off the mean 0.241 rms | gain after 100 steps +0.58, 300 steps +0.65 (+-0.01) | fallen 0.000
+  cheap luck 1 | gathering pay 11.86, acts off the mean 0.255 rms | gain after 100 steps +0.72, 300 steps +0.79 (+-0.01) | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  none  luck 1 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +1.08, 300 steps +1.03 (+-0.02) | fallen 0.002
+  round luck 1 | gathering pay 11.41, acts off the mean 0.089 rms | gain after 100 steps +1.03, 300 steps +0.80 (+-0.01) | fallen 0.001
+  aimed luck 1 | gathering pay 10.22, acts off the mean 0.185 rms | gain after 100 steps +0.71, 300 steps +0.49 (+-0.01) | fallen 0.000
+  cheap luck 1 | gathering pay 10.29, acts off the mean 0.207 rms | gain after 100 steps +0.83, 300 steps +0.69 (+-0.01) | fallen 0.001
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  none  luck 1 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.42, 300 steps +0.42 (+-0.01) | fallen 0.000
+  round luck 1 | gathering pay 17.31, acts off the mean 0.100 rms | gain after 100 steps +0.38, 300 steps +0.18 (+-0.01) | fallen 0.000
+  aimed luck 1 | gathering pay 9.45, acts off the mean 0.326 rms | gain after 100 steps +0.32, 300 steps +0.30 (+-0.00) | fallen 0.000
+  cheap luck 1 | gathering pay 10.27, acts off the mean 0.317 rms | gain after 100 steps +0.27, 300 steps +0.24 (+-0.00) | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  none  luck 2 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.81, 300 steps +0.79 (+-0.01) | fallen 0.000
+  round luck 2 | gathering pay 15.55, acts off the mean 0.102 rms | gain after 100 steps +0.87, 300 steps +0.82 (+-0.01) | fallen 0.000
+  aimed luck 2 | gathering pay 11.44, acts off the mean 0.243 rms | gain after 100 steps +0.75, 300 steps +0.86 (+-0.01) | fallen 0.000
+  cheap luck 2 | gathering pay 11.95, acts off the mean 0.256 rms | gain after 100 steps +0.68, 300 steps +0.61 (+-0.01) | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  none  luck 2 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +1.07, 300 steps +1.00 (+-0.02) | fallen 0.004
+  round luck 2 | gathering pay 11.47, acts off the mean 0.087 rms | gain after 100 steps +1.01, 300 steps +0.82 (+-0.01) | fallen 0.001
+  aimed luck 2 | gathering pay 10.22, acts off the mean 0.184 rms | gain after 100 steps +0.83, 300 steps +0.70 (+-0.01) | fallen 0.000
+  cheap luck 2 | gathering pay 10.24, acts off the mean 0.210 rms | gain after 100 steps +1.00, 300 steps +0.85 (+-0.01) | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  none  luck 2 | gathering pay nan, acts off the mean 0.000 rms | gain after 100 steps +0.44, 300 steps +0.32 (+-0.01) | fallen 0.000
+  round luck 2 | gathering pay 17.32, acts off the mean 0.100 rms | gain after 100 steps +0.30, 300 steps +0.16 (+-0.01) | fallen 0.000
+  aimed luck 2 | gathering pay 9.59, acts off the mean 0.324 rms | gain after 100 steps +0.33, 300 steps +0.20 (+-0.00) | fallen 0.000
+  cheap luck 2 | gathering pay 10.35, acts off the mean 0.319 rms | gain after 100 steps +0.18, 300 steps +0.13 (+-0.00) | fallen 0.000
+== stay.py (old places rerun after a crash)
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  fleet round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  fleet round 2 | acts moved in all 0.346 | real pay 12.24 (+-0.03), this round -0.01, in all +1.01 | fallen 0.010
+  fleet round 3 | acts moved in all 0.396 | real pay 11.83 (+-0.04), this round -0.41, in all +0.60 | fallen 0.017
+  fleet round 4 | acts moved in all 0.405 | real pay 11.38 (+-0.06), this round -0.45, in all +0.15 | fallen 0.039
+  fleet round 5 | acts moved in all 0.407 | real pay 10.96 (+-0.07), this round -0.41, in all -0.26 | fallen 0.046
+  fleet round 6 | acts moved in all 0.405 | real pay 10.65 (+-0.06), this round -0.31, in all -0.58 | fallen 0.047
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  fleet round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  fleet round 2 | acts moved in all 0.229 | real pay 16.65 (+-0.01), this round +0.17, in all +0.84 | fallen 0.000
+  fleet round 3 | acts moved in all 0.237 | real pay 16.83 (+-0.01), this round +0.18, in all +1.02 | fallen 0.000
+  fleet round 4 | acts moved in all 0.250 | real pay 16.76 (+-0.01), this round -0.07, in all +0.95 | fallen 0.000
+  fleet round 5 | acts moved in all 0.259 | real pay 16.53 (+-0.02), this round -0.24, in all +0.71 | fallen 0.001
+  fleet round 6 | acts moved in all 0.262 | real pay 16.45 (+-0.02), this round -0.07, in all +0.64 | fallen 0.001
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  fleet round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  fleet round 2 | acts moved in all 0.132 | real pay 18.18 (+-0.01), this round +0.14, in all +0.50 | fallen 0.000
+  fleet round 3 | acts moved in all 0.135 | real pay 18.03 (+-0.02), this round -0.15, in all +0.35 | fallen 0.000
+  fleet round 4 | acts moved in all 0.133 | real pay 17.72 (+-0.02), this round -0.31, in all +0.04 | fallen 0.000
+  fleet round 5 | acts moved in all 0.136 | real pay 17.55 (+-0.02), this round -0.18, in all -0.13 | fallen 0.000
+  fleet round 6 | acts moved in all 0.144 | real pay 17.48 (+-0.02), this round -0.07, in all -0.20 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  old round 1 | acts moved in all 0.213 | real pay 11.90 (+-0.04), this round +0.67, in all +0.67 | fallen 0.013
+  old round 2 | acts moved in all 0.232 | real pay 11.84 (+-0.05), this round -0.06, in all +0.62 | fallen 0.024
+  old round 3 | acts moved in all 0.254 | real pay 11.73 (+-0.05), this round -0.11, in all +0.50 | fallen 0.022
+  old round 4 | acts moved in all 0.271 | real pay 11.44 (+-0.06), this round -0.29, in all +0.21 | fallen 0.038
+  old round 5 | acts moved in all 0.288 | real pay 11.48 (+-0.06), this round +0.04, in all +0.25 | fallen 0.041
+  old round 6 | acts moved in all 0.298 | real pay 11.37 (+-0.07), this round -0.11, in all +0.14 | fallen 0.043
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  old round 1 | acts moved in all 0.154 | real pay 16.49 (+-0.02), this round +0.68, in all +0.68 | fallen 0.002
+  old round 2 | acts moved in all 0.219 | real pay 16.53 (+-0.01), this round +0.03, in all +0.72 | fallen 0.001
+  old round 3 | acts moved in all 0.227 | real pay 16.29 (+-0.01), this round -0.23, in all +0.48 | fallen 0.000
+  old round 4 | acts moved in all 0.222 | real pay 16.46 (+-0.01), this round +0.16, in all +0.64 | fallen 0.000
+  old round 5 | acts moved in all 0.229 | real pay 16.29 (+-0.01), this round -0.17, in all +0.48 | fallen 0.000
+  old round 6 | acts moved in all 0.231 | real pay 16.43 (+-0.01), this round +0.14, in all +0.62 | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  old round 1 | acts moved in all 0.138 | real pay 17.78 (+-0.01), this round +0.10, in all +0.10 | fallen 0.000
+  old round 2 | acts moved in all 0.144 | real pay 18.12 (+-0.01), this round +0.34, in all +0.44 | fallen 0.000
+  old round 3 | acts moved in all 0.149 | real pay 17.91 (+-0.02), this round -0.21, in all +0.23 | fallen 0.000
+  old round 4 | acts moved in all 0.152 | real pay 17.69 (+-0.02), this round -0.21, in all +0.02 | fallen 0.001
+  old round 5 | acts moved in all 0.167 | real pay 17.43 (+-0.02), this round -0.26, in all -0.25 | fallen 0.000
+  old round 6 | acts moved in all 0.167 | real pay 17.28 (+-0.02), this round -0.16, in all -0.40 | fallen 0.000
+== few.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  1000 rows a round, round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  1000 rows a round, round 2 | acts moved in all 0.319 | real pay 12.34 (+-0.02), this round +0.09, in all +1.11 | fallen 0.003
+  1000 rows a round, round 3 | acts moved in all 0.336 | real pay 12.17 (+-0.03), this round -0.16, in all +0.94 | fallen 0.008
+  1000 rows a round, round 4 | acts moved in all 0.355 | real pay 12.00 (+-0.05), this round -0.17, in all +0.77 | fallen 0.022
+  1000 rows a round, round 5 | acts moved in all 0.360 | real pay 12.28 (+-0.04), this round +0.28, in all +1.05 | fallen 0.017
+  1000 rows a round, round 6 | acts moved in all 0.377 | real pay 11.98 (+-0.07), this round -0.31, in all +0.75 | fallen 0.036
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  10000 rows a round, round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  10000 rows a round, round 2 | acts moved in all 0.301 | real pay 12.37 (+-0.03), this round +0.11, in all +1.14 | fallen 0.006
+  10000 rows a round, round 3 | acts moved in all 0.340 | real pay 11.58 (+-0.08), this round -0.79, in all +0.35 | fallen 0.062
+  10000 rows a round, round 4 | acts moved in all 0.382 | real pay 12.78 (+-0.02), this round +1.21, in all +1.56 | fallen 0.003
+  10000 rows a round, round 5 | acts moved in all 0.391 | real pay 12.80 (+-0.03), this round +0.01, in all +1.57 | fallen 0.010
+  10000 rows a round, round 6 | acts moved in all 0.395 | real pay 13.05 (+-0.01), this round +0.26, in all +1.82 | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  51200 rows a round, round 1 | acts moved in all 0.267 | real pay 12.25 (+-0.02), this round +1.02, in all +1.02 | fallen 0.004
+  51200 rows a round, round 2 | acts moved in all 0.307 | real pay 12.46 (+-0.01), this round +0.20, in all +1.23 | fallen 0.002
+  51200 rows a round, round 3 | acts moved in all 0.316 | real pay 12.77 (+-0.02), this round +0.31, in all +1.54 | fallen 0.004
+  51200 rows a round, round 4 | acts moved in all 0.346 | real pay 12.72 (+-0.04), this round -0.05, in all +1.49 | fallen 0.015
+  51200 rows a round, round 5 | acts moved in all 0.353 | real pay 12.95 (+-0.03), this round +0.23, in all +1.72 | fallen 0.005
+  51200 rows a round, round 6 | acts moved in all 0.351 | real pay 13.29 (+-0.02), this round +0.34, in all +2.06 | fallen 0.002
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  1000 rows a round, round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  1000 rows a round, round 2 | acts moved in all 0.211 | real pay 16.76 (+-0.01), this round +0.28, in all +0.95 | fallen 0.000
+  1000 rows a round, round 3 | acts moved in all 0.232 | real pay 16.88 (+-0.01), this round +0.12, in all +1.07 | fallen 0.000
+  1000 rows a round, round 4 | acts moved in all 0.244 | real pay 16.80 (+-0.01), this round -0.08, in all +0.99 | fallen 0.000
+  1000 rows a round, round 5 | acts moved in all 0.246 | real pay 16.69 (+-0.01), this round -0.11, in all +0.87 | fallen 0.000
+  1000 rows a round, round 6 | acts moved in all 0.248 | real pay 16.79 (+-0.01), this round +0.10, in all +0.97 | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  10000 rows a round, round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  10000 rows a round, round 2 | acts moved in all 0.213 | real pay 16.73 (+-0.01), this round +0.25, in all +0.92 | fallen 0.000
+  10000 rows a round, round 3 | acts moved in all 0.234 | real pay 16.83 (+-0.01), this round +0.10, in all +1.02 | fallen 0.000
+  10000 rows a round, round 4 | acts moved in all 0.236 | real pay 17.02 (+-0.01), this round +0.19, in all +1.20 | fallen 0.000
+  10000 rows a round, round 5 | acts moved in all 0.247 | real pay 17.06 (+-0.01), this round +0.04, in all +1.25 | fallen 0.000
+  10000 rows a round, round 6 | acts moved in all 0.254 | real pay 17.06 (+-0.02), this round -0.01, in all +1.24 | fallen 0.001
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  51200 rows a round, round 1 | acts moved in all 0.209 | real pay 16.48 (+-0.01), this round +0.67, in all +0.67 | fallen 0.000
+  51200 rows a round, round 2 | acts moved in all 0.191 | real pay 16.79 (+-0.01), this round +0.31, in all +0.98 | fallen 0.000
+  51200 rows a round, round 3 | acts moved in all 0.228 | real pay 17.00 (+-0.01), this round +0.21, in all +1.19 | fallen 0.000
+  51200 rows a round, round 4 | acts moved in all 0.242 | real pay 17.16 (+-0.00), this round +0.15, in all +1.34 | fallen 0.000
+  51200 rows a round, round 5 | acts moved in all 0.258 | real pay 17.13 (+-0.02), this round -0.03, in all +1.31 | fallen 0.002
+  51200 rows a round, round 6 | acts moved in all 0.262 | real pay 17.26 (+-0.01), this round +0.13, in all +1.45 | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  1000 rows a round, round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  1000 rows a round, round 2 | acts moved in all 0.128 | real pay 18.19 (+-0.01), this round +0.15, in all +0.52 | fallen 0.000
+  1000 rows a round, round 3 | acts moved in all 0.132 | real pay 18.12 (+-0.02), this round -0.07, in all +0.44 | fallen 0.000
+  1000 rows a round, round 4 | acts moved in all 0.134 | real pay 17.98 (+-0.02), this round -0.14, in all +0.30 | fallen 0.000
+  1000 rows a round, round 5 | acts moved in all 0.133 | real pay 17.84 (+-0.02), this round -0.14, in all +0.16 | fallen 0.000
+  1000 rows a round, round 6 | acts moved in all 0.134 | real pay 17.87 (+-0.02), this round +0.03, in all +0.19 | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  10000 rows a round, round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  10000 rows a round, round 2 | acts moved in all 0.139 | real pay 18.05 (+-0.02), this round +0.01, in all +0.37 | fallen 0.000
+  10000 rows a round, round 3 | acts moved in all 0.114 | real pay 18.19 (+-0.01), this round +0.14, in all +0.51 | fallen 0.000
+  10000 rows a round, round 4 | acts moved in all 0.114 | real pay 18.15 (+-0.02), this round -0.04, in all +0.47 | fallen 0.000
+  10000 rows a round, round 5 | acts moved in all 0.121 | real pay 18.27 (+-0.01), this round +0.12, in all +0.59 | fallen 0.000
+  10000 rows a round, round 6 | acts moved in all 0.124 | real pay 18.18 (+-0.02), this round -0.09, in all +0.50 | fallen 0.000
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  51200 rows a round, round 1 | acts moved in all 0.117 | real pay 18.04 (+-0.01), this round +0.37, in all +0.37 | fallen 0.000
+  51200 rows a round, round 2 | acts moved in all 0.114 | real pay 18.22 (+-0.00), this round +0.18, in all +0.54 | fallen 0.000
+  51200 rows a round, round 3 | acts moved in all 0.113 | real pay 18.19 (+-0.01), this round -0.04, in all +0.51 | fallen 0.000
+  51200 rows a round, round 4 | acts moved in all 0.126 | real pay 18.37 (+-0.00), this round +0.19, in all +0.69 | fallen 0.000
+  51200 rows a round, round 5 | acts moved in all 0.134 | real pay 18.45 (+-0.01), this round +0.08, in all +0.77 | fallen 0.000
+  51200 rows a round, round 6 | acts moved in all 0.136 | real pay 18.46 (+-0.01), this round +0.01, in all +0.78 | fallen 0.000
