@@ -7,14 +7,16 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 The *choice* uses only J(u) + p c(u). There are two different audits.
 
 * `read_table` compares c with the quadratic form of the true second moment
-  of the coefficient error, evaluated on **forecast** trajectories. Only
-  the average deficit on the comparator's ways enters. Neither b nor an
+  of the coefficient error, evaluated on **forecast** trajectories. Of
+  the claim's faults only the average deficit on the comparator's ways enters; the
+  price p c(a) and told less true pay on those ways stay in the bound. Neither b nor an
   upper bound on the chosen claim is needed to state this result.
 * `read_lived` compares c with mean squared error on **lived** trajectories.
   It retains the constant of `one_state` and charges two signed errors.
   The chosen claim is priced at half the original multiplier.
 * `clipped_rank` bounds the sum of diagonal gains by K plus clipped
-  off-diagonal squares on an arbitrary finite sample of block factors.
+  off-diagonal squares on an arbitrary finite sample of block factors, if no gain is
+  above 1 (`cap`) and each diagonal cost is at most its gain (`diag`).
 
 The audits use the true conditional law. The proofs do not estimate it.
 -/

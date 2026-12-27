@@ -13,8 +13,8 @@ An agent varies about its old way: `w` is how far it goes in looking and writing
 `k > 0` says that the two help one another. `c > 0` is the price of looking.
 
 * `mean_return`: for ANY joint law of `w` and `r`, with means `mw`, `mr`, the mean return hangs on how they go together by `k * E[w r]` and by nothing else.
-* `trapped`: with both means at nought, no link and no use, more looking is a loss at the rate `c`. That is all that a learner of the means can see.
-* `linked`: let `w` and `r` vary by THEMSELVES, each with mean nought. Then the return goes with their product by exactly `k E[w²] E[r²]`: neither the price `c` nor any other part of the return comes in. A law of variation that is itself moved toward what returned more thus gains a link between the two, and with the sign of `k`.
+* `trapped`: with no use and no link, more looking is a loss at the rate `c`. If use alone gains nothing either (`s ≤ 0`, `b ≤ 0`), that is all that a learner of the means can see near the old way. If `s > 0`, use may grow by itself and make looking pay.
+* `linked`: let `w` and `r` vary by THEMSELVES, each with mean nought. Then the return goes with their product by exactly `k E[w²] E[r²]`: neither the price `c` nor any other part of the return comes in. That needs `E[w] = 0`: the old way must be able to look LESS as well as more, and is then paid back the price. If it can't (`w ≥ 0`), varying has `E[w] > 0` and costs `c E[w]`, of FIRST order, and the trap stays for small variation. A law of variation that is itself moved toward what returned more thus gains a link between the two, and with the sign of `k`.
 * `link_pays`: and the link raises the mean return, at the rate `k`, with the means and the sizes left as they are.
 
 So the trap is one of the means. If the SHAPE of the variation answers to the return as well, the way out has a slope from the start, and that slope is of the one objective: no bonus, no list of habits to try, no holding time.
@@ -23,7 +23,7 @@ So the trap is one of the means. If the SHAPE of the variation answers to the re
 
 * Quadratic, so near the old way, and for two things that go together. For three with no gain from any pair all pair links are blind, by hand; a longer chain needs links of its own order.
 * The slope goes as the product of two variances. It is small if the variation is, and nothing here says how many lives it takes to see it in the noise.
-* `linked` asks for variation that is there to begin with, in both. Its size isn't derived. If either is nought, nothing is seen. By hand: the return moves the size too, at the rates `a` and `b`. If both are below nought the variation shrinks in each, and a joint direction grows only if `k² > 4 a b`; else the old way is a true local best and return alone stays there.
+* `linked` asks for variation that is there to begin with, in both. Its size isn't derived. If either is nought, nothing is seen. By hand: the return moves the size too, at the rates `a` and `b`. If both are below nought the variation shrinks in each, and a joint direction grows only if `k² > 4 a b`; else, if also `c = s = 0`, the old way is a true local best and return alone stays there.
 * Which `w` and `r` an agent has to vary is given by its make.
 * That a given rule of learning follows this slope isn't shown.
 * Not new in kind, from memory and not looked up: covariance adapted by the return (evolution strategies, natural gradients of a Gaussian law, whose slope in the covariance is half the mean Hessian).

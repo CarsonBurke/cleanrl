@@ -10,13 +10,13 @@ At each try the agent does any `z` it likes, by all it has seen so far, and is s
 * `spread`: let the squares of the hidden parts be at most `G²` in the mean over `θ`, at every `z`. Then no test, whatever the agent does for `n` tries, tells the `θ` from their absence by more than `√(n G² / v) / 2` in the mean over `θ`.
 * `named`: so the chance to name the true one is at most `1 / (number of θ) + √(n G² / v) / 2`.
 * `pairs`: let one of `D` ways to look help one of `D'` ways to use, by `k w_i r_j`, with `|w|² ≤ A` and `|r|² ≤ B`. Then it is at most `1 / (D D') + k √(A B) √(n / (D D' v)) / 2`.
-* `got`: and what try `n` brings from the link, whatever the agent does, is at most `gain · (1 / √(D D') + gain √(n / (D D' v)) / 2)`, `gain = k √(A B)`.
+* `got`: and what try `n` brings from the link, whatever the agent does, is, in the mean over which pair it is, at most `gain · (1 / √(D D') + gain √(n / (D D' v)) / 2)`, `gain = k √(A B)`.
 
 **Reading.** `gain = k √(A B)` is the most the right pair can bring in a try. To name it with a chance of a half more than by a blind guess takes `n ≥ D D' v / gain²` tries.
 
-* For ONE known pair that is `v / gain²`: what it takes to see any gain of that size. So the slope of `BamdpShapeOfVariation` isn't faint by a fault of its own.
-* The price is the number of places the link could be, `D D'`. If all that is shown is the return, it can't be escaped by a better rule of learning, a better critic or a better law of noise. For all the weights of a network it is hopeless.
-* What helps is in the formula: fewer places (what looking and using can be is not any weight), less noise (whatever the agent knows, its own draws first, isn't noise), or MORE SHOWN than the return: `G²` sums over all `d` numbers, and if the moves show the link as well, by more than their noise, few tries do.
+* For ONE place, there or not, `spread` gives `v / gain²`: what it takes to see any gain of that size. The slope of `BamdpShapeOfVariation` costs more than that by as much as `E[w²] E[r²]` is below `A B`.
+* The price is the number of places the link could be, `D D'`, WHERE ALL PLACES SHARE ONE BUDGET, `|w|² ≤ A`, `|r|² ≤ B`. That is so when a departure costs its square, summed over the directions. Then a better rule of learning, critic or law of noise doesn't get below it. If instead each direction may go to its own bound at once, `A B` grows with the places and this bound has no `D D'` left: many can be tried in one go.
+* What helps is in the formula: fewer places (what looking and using can be is not any weight), less noise (whatever the agent knows, its own draws first, isn't noise), or MORE SHOWN than the return: `G²` sums over all `d` numbers. This is a lower side, so it says only that fewer tries aren't ruled out then, and that the summed square of what is shown, over the noise, must come to the order of `D D'` for few to do.
 
 ## Limits
 

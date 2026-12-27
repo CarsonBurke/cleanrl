@@ -12,7 +12,9 @@ finite memory, measurable argmin or independence of observations is required.
 
 `erasure` separates lost information from suboptimal use of what survives a write.
 `ratio` is the accounting part of the lifetime comparison. Prefix laws, informed
-costs and the single-step bound are inputs. Neither identifying the true law nor
+costs, the bound at the start (`init`), the single-step bound and a vanishing tail
+(`tail`) are inputs. The tail is asked of EVERY rival, also of one whose cost has no
+end, so one that never learns in an endless life can leave the theorem empty. Neither identifying the true law nor
 checking those bounds from one life is claimed.
 -/
 

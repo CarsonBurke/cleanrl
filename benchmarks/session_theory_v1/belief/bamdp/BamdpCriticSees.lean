@@ -11,7 +11,7 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 * `gap_size`: so the credit is wrong in the mean by no more than that change.
 * `right`: if being shown the past would change nothing, the credit is right. For this the critic needn't know the world, nor all that the past tells of it: only what of the past still bears on the return.
 * `right_if_shown`: it is so if the critic is shown the past.
-* `steps`: along a chain of critics, each graded by the next, the errors add up, one for each hand-over. The return itself makes none.
+* `steps`: along a chain of critics, each graded by the next, the errors add up to at most their sum, one for each hand-over (they can cancel). The return itself makes none.
 
 Nothing is asked of the world, the memory, the agent or the features, but that the return has a mean.
 

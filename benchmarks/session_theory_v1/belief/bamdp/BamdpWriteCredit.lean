@@ -9,11 +9,11 @@ A hidden bit `θ`. The agent first sees a fair key `K`, and writes one bit `m`: 
 * `worth`: to write the key is worth `1 / 2` more than to write the coin, by the return itself.
 * `blind`: a critic of all that the agent then holds, `(m, Y)`, that is EXACTLY right in the mean for each of them, says the same after either write. The credit it gives the write is zero.
 * `blind_before`: so does an exact critic of the bit `m`, before `Y` comes.
-* `sees`: an exact critic that is also shown the key `K` that was there to be written gives the write all it is worth, `1 / 2`.
+* `sees`: if `0 < p < 1`, an exact critic that is also shown the key `K` that was there to be written gives the write all it is worth, `1 / 2`.
 
 Why. A TD step gives the write the credit of what the critic says of the state after it. The state `m` doesn't tell whether it is the key or the coin, so the critic has to give their mean to both. It has no error left that it could see. That holds for whatever learns such a critic: how it is fitted, or how sure it is of it (as a Kalman filter on the same inputs would be), doesn't come in.
 
-So where a memory is judged by its own critic, credit has to reach the write by the return that came after it, or by a critic that is shown, in training only, more of the record than the agent goes on with.
+So in this example credit has to reach the write by the return that came after it, or by a critic that is shown, in training only, more of the record than the agent goes on with.
 
 ## Limits
 

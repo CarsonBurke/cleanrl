@@ -3,7 +3,7 @@ import BamdpUntilWrong
 /-!
 # What lies within the agent needn't be found by trying
 
-`BamdpHowManyLives`: where a link between two ways to ACT could be in `N` places and only the return is shown, any agent needs on the order of `N` tries. What to keep, how to write and how to read it are links too, and there are far more places for them. But they are in the agent, not in the world, and the agent can work out what it would have done.
+`BamdpHowManyLives`: where a link between two ways to ACT could be in `N` places and only the return is shown, any agent needs on the order of `N` tries, if all places share one budget. What to keep, how to write and how to read it are links too, and there are far more places for them. But they are in the agent, not in the world, and the agent can work out what it would have done.
 
 The world answers by any law that hangs on all that was seen and done. A way (`Way`) holds any inner state, with chance if it likes; at each turn it sees, acts and writes.
 
@@ -11,10 +11,11 @@ The world answers by any law that hangs on all that was seen and done. A way (`W
 * `sign`: let a private fair sign say which of two ways lives. The mean of the sign for all that is seen from outside is `(own b - own a) / (own b + own a)`. That is the `d` which `BamdpAstraCredit` is given.
 * `hindsight`: `n` lives of one way `b` are on record, and there are `N` ways, however built inside, none of which does a whole record more than `C` times as often as `b`. Weigh the returns by `own i / own b` and take the way that comes out best. In the mean it earns at most `C √(2 log N / n)` less than the best of the `N` (returns between 0 and 1).
 
-**Reading.** `n` grows with the LOG of the number of inner ways, against the number itself for the places in the world. Two ways that act alike are one way to the record, however they differ inside. So:
+**Reading.** At one `C`, `n` grows with the LOG of the number of ways. Two ways that act alike are one way to the record, however they differ inside. So:
 
 * What has to be tried is what the world has to answer: acts. Keeping, writing and reading can be judged on lives already lived, by ways that didn't keep, write or read so.
-* So the trap of `BamdpHeldVariation` has two halves. That news is not kept or not used is no reason to have to vary keeping and using at the same time as looking: a few looks on record are enough to judge both. That news is not looked for stays: with no looks on record `C` has no bound.
+* So of the trap of `BamdpHeldVariation` one part goes: KEEPING needn't vary at all, for the record keeps. Looking has to, and so have the ACTS by which news is used: they must have come after looks on record, with some chance, though they need not have hung on what was seen. With no looks, or none of those acts, there is no `C`. If they are `m` acts, each taken by itself with chance `t`, `C` is `t ^ -m`, as bad as the trap.
+* The number of lives goes as `C² log N`, and `C` can hide an `N`: ways that surely do `N` different acts at the same sight force `C ≥ N`. So the gain over trying is for ways that differ inside and not in how rare their acts are.
 * It asks that the record hold what was SEEN, not what the way wrote of it.
 
 ## Limits
