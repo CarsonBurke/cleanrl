@@ -14,6 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 What noise is it, for a Gaussian head? Whatever in the signal doesn't shrink with THIS act's spread: the rest of the return, the draws of other acts, a baseline off for the state. In small cases (batches of 256) the noise in the slope went as `u` to the .03 read from returns. With one act, one state and the TRUE worth it went as `u` to the .51 by the same formula. With a second act of a set spread, .14 by the formula and .51 through the act. So the slope through the act of the true worth has none of it. A worth LEARNED need not help: fitted by least squares to the same returns, with the draw's square among what it is fitted on, it gives the very same slope as the returns.
 
+This has the use standing still where looking pays, `Δ > 0`. With the use learned from noisy slopes too, in steps that don't shrink, it wanders off and takes the spread down with it (the reader's runs). And as a rule for steps it is a patch: nothing in the return asks for it. `BamdpSpreadIsDoubt` has an agent for which that pace comes by itself.
+
 With steps in ratio to `u` the spread moves about as fast as evidence can come that looking pays: of the order of `1 / (η Δ u²)` draws beside `(σ / (Δ u))²`. Steps that don't shrink move faster than their evidence once `u` is under the order of `η σ² / Δ`: the condition for them is `η σ² ≪ 2 Δ u₀`, `σ²` divided by the batch. No units for the critic, nor its averaging over time, move that line (the reader, by hand and in 4000 lives). The price is a way back as slow as the evidence.
 
 ## Limits

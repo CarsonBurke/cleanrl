@@ -3,14 +3,14 @@ import BamdpAllThree
 /-!
 # An actor that reads its use of news from the critic keeps looking, and gets there
 
-In `BamdpAllThree` the use follows its true slope. Here it follows what the critic holds. The worth of an act tells how to use the news by the term where news and act come TOGETHER; the critic holds that term as `ρ g`, news and act each in units of its own spread, and learns it as fast, `ρ`, as the gain `θ`. `u = e^l` is what is shown, `c` the use.
+In `BamdpAllThree` the use follows its true slope. Here it follows what the critic holds. The worth of an act tells how to use the news by the term where news and act come TOGETHER; the critic holds that term as `ρ g`, news and act each in units of its own spread, and learns it at the pace `ρ`, the gain `θ` at `2 ρ`. `u = e^l` is what is shown, `c` the use.
 
 * `rises`: `l + (r / (2 ρ)) θ - (r / 4) lacks`, `lacks = (1 - c - g)² + g²`, rises while `u` is small, however far the critic lags: the lag drops out of `1 - c - g`.
 * `in_bounds`: and `lacks` never grows past 1 there.
-* `kept_off`: so with `U (9 b + 6 b² / ρ) ≤ b - a`, while `u ≤ U` it keeps the very floor of `BamdpAllThree`, reading the use from the critic costs nothing in it.
-* `gets_there`: and it can't stay under `U` for good: a bound on how long. Not only is looking not lost, it grows to a size that its worth sets.
+* `kept_off`: so from `lacks ≤ 1`, with `U (9 b + 6 b² / ρ) ≤ b - a`, while `u ≤ U` it keeps the very floor of `BamdpAllThree`, reading the use from the critic costs nothing in it.
+* `gets_there`: and with `<` there and `r > 0` it can't stay under `U` for good: a bound on how long. Not only is looking not lost, it grows to a size that its worth sets.
 
-**Reading.** Spread, use and the critic's two terms, all learned at once from one start with no use and nothing held, need no order, bonus or floor. What it asks of a critic: news and act TOGETHER, not a part for each added up, or the use has nothing to read and looking dies; and both in units of their own spread. In plain units the reader found no trap in this term, but losses in `log u` that went as one over the start.
+**Reading.** Spread, use and the critic's two terms, all learned at once from one start with no use and nothing held, need no order, bonus or floor. What it asks of a critic: news and act TOGETHER, not a part for each added up, or the use has nothing to read, and if it starts too low to pay, looking dies (by hand); and both in units of their own spread. In plain units the reader found no trap in this term, but losses in `log u` that went as one over the start.
 
 ## Limits
 
