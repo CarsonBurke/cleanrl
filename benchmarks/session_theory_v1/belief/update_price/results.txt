@@ -1754,3 +1754,68 @@ small luck 0 one-turn differences | share of what is read in the top 1, 4, 16, 6
    each weight + 4 directions 300: 9.21e+01, thinks 1.93e+02 (0.5x) | 3000: 4.16e+01, thinks 8.17e+01 (0.5x) | 10000: 1.88e+01, thinks 3.61e+01 (0.5x)
    each weight + 16 directions 300: 5.80e+01, thinks 6.16e+01 (0.9x) | 3000: 8.40e+00, thinks 9.88e+00 (0.9x) | 10000: 2.89e+00, thinks 3.55e+00 (0.8x)
    each weight + 64 directions 300: 5.77e+01, thinks 5.80e+01 (1.0x) | 3000: 7.97e+00, thinks 8.00e+00 (1.0x) | 10000: 2.48e+00, thinks 2.49e+00 (1.0x)
+
+== found.py
+price luck 0 values
+   exact                              300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6001: 1.00x exact, off by 1.0x
+   4 found while living, rest dropped 300: 1.28x exact, off by 0.6x | 3000: 3.23x exact, off by 0.5x | 6001: 5.98x exact, off by 0.5x
+   4 found while living, rest each    300: 1.16x exact, off by 0.7x | 3000: 1.52x exact, off by 0.9x | 6001: 1.63x exact, off by 1.0x
+   4 found while living, rest even    300: 1.24x exact, off by 0.7x | 3000: 1.86x exact, off by 0.7x | 6001: 2.07x exact, off by 0.8x
+   16 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.12x exact, off by 0.7x | 6001: 1.39x exact, off by 0.6x
+   16 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.05x exact, off by 0.9x | 6001: 1.11x exact, off by 0.9x
+   16 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.08x exact, off by 0.8x | 6001: 1.21x exact, off by 0.8x
+   32 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.01x exact, off by 0.9x | 6001: 1.06x exact, off by 0.7x
+   32 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.01x exact, off by 0.9x | 6001: 1.02x exact, off by 0.9x
+   32 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.01x exact, off by 0.9x | 6001: 1.04x exact, off by 0.8x
+small luck 0 values
+   exact                              300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6001: 1.00x exact, off by 1.0x
+   4 found while living, rest dropped 300: 1.53x exact, off by 0.5x | 3000: 5.50x exact, off by 0.5x | 6001: 9.06x exact, off by 0.5x
+   4 found while living, rest each    300: 1.34x exact, off by 0.7x | 3000: 1.75x exact, off by 0.8x | 6001: 1.81x exact, off by 0.9x
+   4 found while living, rest even    300: 1.48x exact, off by 0.6x | 3000: 2.50x exact, off by 0.6x | 6001: 2.55x exact, off by 0.7x
+   16 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.26x exact, off by 0.6x | 6001: 1.63x exact, off by 0.6x
+   16 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.08x exact, off by 0.8x | 6001: 1.15x exact, off by 0.8x
+   16 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.16x exact, off by 0.7x | 6001: 1.31x exact, off by 0.7x
+   32 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.03x exact, off by 0.8x | 6001: 1.09x exact, off by 0.7x
+   32 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.01x exact, off by 0.9x | 6001: 1.03x exact, off by 0.9x
+   32 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.02x exact, off by 0.9x | 6001: 1.05x exact, off by 0.8x
+price luck 0 one-turn differences
+   exact                              300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.00x exact, off by 1.0x
+   4 found while living, rest dropped 300: 1.84x exact, off by 0.5x | 3000: 13.82x exact, off by 0.5x | 6000: 27.77x exact, off by 0.5x
+   4 found while living, rest each    300: 1.55x exact, off by 0.5x | 3000: 4.41x exact, off by 0.5x | 6000: 5.02x exact, off by 0.5x
+   4 found while living, rest even    300: 1.60x exact, off by 0.5x | 3000: 4.76x exact, off by 0.5x | 6000: 5.52x exact, off by 0.5x
+   16 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.03x exact, off by 0.9x | 6000: 1.11x exact, off by 0.8x
+   16 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.02x exact, off by 1.0x | 6000: 1.03x exact, off by 0.9x
+   16 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.02x exact, off by 1.0x | 6000: 1.05x exact, off by 0.9x
+   32 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.01x exact, off by 1.0x
+   32 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.00x exact, off by 1.0x
+   32 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.00x exact, off by 1.0x
+small luck 0 one-turn differences
+   exact                              300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.00x exact, off by 1.0x
+   4 found while living, rest dropped 300: 1.85x exact, off by 0.5x | 3000: 14.17x exact, off by 0.5x | 6000: 27.88x exact, off by 0.5x
+   4 found while living, rest each    300: 1.64x exact, off by 0.5x | 3000: 4.12x exact, off by 0.5x | 6000: 4.84x exact, off by 0.5x
+   4 found while living, rest even    300: 1.69x exact, off by 0.5x | 3000: 4.95x exact, off by 0.5x | 6000: 6.01x exact, off by 0.5x
+   16 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.10x exact, off by 0.9x | 6000: 1.13x exact, off by 0.8x
+   16 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.03x exact, off by 0.9x | 6000: 1.03x exact, off by 1.0x
+   16 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.06x exact, off by 0.9x | 6000: 1.06x exact, off by 0.9x
+   32 found while living, rest dropped 300: 1.00x exact, off by 1.0x | 3000: 1.01x exact, off by 1.0x | 6000: 1.02x exact, off by 1.0x
+   32 found while living, rest each   300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.01x exact, off by 1.0x
+   32 found while living, rest even   300: 1.00x exact, off by 1.0x | 3000: 1.00x exact, off by 1.0x | 6000: 1.01x exact, off by 1.0x
+
+== one_memory.py
+d 16 doubt over 10^0 exact        | 498 +- 8 (1.00x), error over thought 1.01 | 1311 +- 18 (1.00x), error over thought 0.95 | 2201 +- 28 (1.00x), error over thought 0.94
+d 16 doubt over 10^0 keeps 1      | 511 +- 10 (1.03x), error over thought 1.37 | 1410 +- 26 (1.08x), error over thought 1.25 | 2400 +- 45 (1.09x), error over thought 1.28
+d 16 doubt over 10^0 keeps 2      | 510 +- 9 (1.02x), error over thought 1.22 | 1388 +- 22 (1.06x), error over thought 1.11 | 2361 +- 41 (1.07x), error over thought 1.13
+d 16 doubt over 10^0 keeps 4      | 508 +- 8 (1.02x), error over thought 0.99 | 1380 +- 17 (1.05x), error over thought 1.04 | 2353 +- 31 (1.07x), error over thought 0.98
+d 16 doubt over 10^2 exact        | 204 +- 4 (1.00x), error over thought 0.98 | 885 +- 15 (1.00x), error over thought 0.94 | 1728 +- 28 (1.00x), error over thought 1.02
+d 16 doubt over 10^2 keeps 1      | 206 +- 3 (1.01x), error over thought 0.97 | 908 +- 13 (1.03x), error over thought 1.04 | 1778 +- 28 (1.03x), error over thought 1.06
+d 16 doubt over 10^2 keeps 2      | 207 +- 4 (1.01x), error over thought 0.96 | 921 +- 15 (1.04x), error over thought 1.01 | 1793 +- 30 (1.04x), error over thought 1.01
+d 16 doubt over 10^2 keeps 4      | 208 +- 4 (1.02x), error over thought 0.94 | 911 +- 14 (1.03x), error over thought 0.93 | 1787 +- 27 (1.03x), error over thought 1.00
+d 4 doubt over 10^2 exact        | 43 +- 1 (1.00x), error over thought 0.96 | 174 +- 6 (1.00x), error over thought 0.93 | 324 +- 11 (1.00x), error over thought 0.87
+d 4 doubt over 10^2 keeps 1      | 43 +- 1 (1.01x), error over thought 0.94 | 175 +- 6 (1.01x), error over thought 0.89 | 332 +- 10 (1.02x), error over thought 0.85
+d 4 doubt over 10^2 keeps 2      | 43 +- 1 (1.00x), error over thought 0.96 | 175 +- 6 (1.00x), error over thought 0.88 | 327 +- 10 (1.01x), error over thought 0.94
+d 48 doubt over 10^2 exact        | 657 +- 6 (1.00x), error over thought 0.99 | 2848 +- 25 (1.00x), error over thought 1.03 | 5589 +- 50 (1.00x), error over thought 1.04
+d 48 doubt over 10^2 keeps 1      | 665 +- 8 (1.01x), error over thought 1.08 | 2870 +- 31 (1.01x), error over thought 1.06 | 5566 +- 54 (1.00x), error over thought 1.09
+d 48 doubt over 10^2 keeps 2      | 667 +- 7 (1.02x), error over thought 1.06 | 2925 +- 28 (1.03x), error over thought 1.06 | 5674 +- 52 (1.02x), error over thought 1.04
+d 48 doubt over 10^2 exact        | 657 +- 6 (1.00x), error over thought 0.99 | 2848 +- 25 (1.00x), error over thought 1.03 | 5589 +- 50 (1.00x), error over thought 1.04
+d 48 doubt over 10^2 keeps 4      | 670 +- 7 (1.02x), error over thought 1.01 | 2936 +- 26 (1.03x), error over thought 1.06 | 5703 +- 49 (1.02x), error over thought 1.02
+d 48 doubt over 10^2 keeps 8      | 675 +- 7 (1.03x), error over thought 1.00 | 2957 +- 27 (1.04x), error over thought 0.99 | 5735 +- 50 (1.03x), error over thought 0.99
