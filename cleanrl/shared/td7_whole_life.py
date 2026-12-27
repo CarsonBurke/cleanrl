@@ -58,16 +58,17 @@ def reply_bend(m, spread, act, bend):
     return torch.where(size > 0, hill, valley)
 
 
-def omega(now, ahead, length, J, rest, m, act, bend, miss):
-    """now (heads, d, d); ahead (steps, heads, d, d), length (steps,); J (heads, places, joints, d) the slopes of the features in the acts, rest
-    (heads, places, d) the row that staying brings; m, act, bend (heads, places, joints) of pay; miss (heads,) -> (heads, d, d)"""
+def omega(now, ahead, length, info, J, rest, m, act, bend, miss):
+    """now (heads, d, d); ahead (steps, heads, d, d), length (steps,); info (heads, d, d) a turn brings; J (heads, places, joints, d) the slopes of the features in the acts, rest
+    (heads, places, d) the row that staying brings; m, act, bend (heads, places, joints) of pay; miss (heads,) -> (heads, d, d)
+    The news an act is chosen after holds the row being priced: one row's worth is always in the spread, without which a tie would be priced without end."""
     heads, places, joints, d = J.shape
     flat = J.reshape(heads, -1, d)
     noise = (miss[:, None] + ((rest @ now) * rest).sum(-1))[..., None]
-    total = torch.zeros_like(now)
+    total, held = torch.zeros_like(now), flat @ now
     for C, step in zip(reversed(ahead), reversed(length.tolist())):
         inner = flat @ C
-        spread = ((flat @ now - inner) * flat).sum(-1).view(heads, places, joints).clamp(min=1e-12).sqrt()
+        spread = (((held - inner) * flat).sum(-1).clamp(min=0) + ((inner @ info) * inner).sum(-1)).view(heads, places, joints).clamp(min=1e-20).sqrt()
 
         def rate(total):  # what an age adds, given what is still ahead of it
             told = (flat @ total).view(heads, places, joints, d)
@@ -103,6 +104,7 @@ class WholeLife(StackedTD7):
         S["later"], S["later_target"], S["later_owner"] = S["critic"].clone(), S["critic"].clone(), S["critic_owner"]
         S["later_m"], S["later_v"] = torch.zeros_like(S["critic"]), torch.zeros_like(S["critic"])
         S["omega"], S["doubt"], S["miss"] = torch.zeros(2 * self.K, d, d, **f32), torch.zeros(2 * self.K, d, d, **f32), torch.ones(2 * self.K, **f32)
+        S["running_ahead"], S["most_ahead"] = torch.zeros(self.K, **f32), torch.zeros(self.K, **f32)
         S["tell"] = torch.tensor([float(a.tell) for a in self.arms], **f32)
         S["ahead"] = torch.tensor([float(a.tell and a.later) for a in self.arms], **f32)
 
@@ -169,7 +171,10 @@ class WholeLife(StackedTD7):
         zs_next = zs_net(here, next_state)
         onward = self.gamma * self._keys(critic, here, next_state, zs_next, actor_net(net["actor"], next_state, zs_next, p)[0], p)
         told, stand_in = price(lived - alive.repeat_interleave(2, 0)[..., None] * onward, S), price(lived - stay, S)
-        after = alive * self.gamma * critic_net(net["later_target"], next_state, clean2, zsa_net(seen, zs2, clean2), zs2, p)[..., 0].mean(1)
+        # read as pay is, the lower twin within what targets have held: the actor climbs this too, and climbed the errors of the twins' mean without end
+        after = critic_net(net["later_target"], next_state, clean2, zsa_net(seen, zs2, clean2), zs2, p)[..., 0].amin(1)
+        after = alive * self.gamma * torch.minimum(after.clamp(min=0), S["most_ahead"][:, None])
+        keep("running_ahead", torch.maximum(S["running_ahead"], (told + after).amax(1)))
         ahead = torch.stack([told + after, told + after - stand_in], -1)
 
         def later_loss(params):
@@ -213,6 +218,14 @@ class WholeLife(StackedTD7):
             return
         assert len(which) == self.K
         self.S["later_target"].copy_(self.S["later"])
+        self.S["most_ahead"].copy_(self.S["running_ahead"])
+
+    def _has_turn(self, k, t):
+        """The doubt is read half way between two copies: right after one the critic has not yet learnt on the encoder it is given."""
+        return self.telling and t % 250 == 124
+
+    def _turn(self, arms):
+        assert len(arms) == self.K
         self.refresh_doubt()
 
     @torch.no_grad()
@@ -227,7 +240,7 @@ class WholeLife(StackedTD7):
 
         w = torch.cat([critic[7], critic[8]], 1)[..., 0]  # (heads, d)
         episodes = self.dice.permutation(n // EPISODE)[:EPISODES]
-        info, miss, joint, size, count = 0, 0, 0, 0, len(episodes) * EPISODE
+        info, miss, joint, mean, size, count = 0, 0, 0, 0, 0, len(episodes) * EPISODE
         for few in np.array_split(episodes, -(-len(episodes) // 10)):
             index = torch.from_numpy((few[:, None] * EPISODE + np.arange(EPISODE)).ravel()).to(self.device)
             rows = self.rows[:, index]
@@ -238,8 +251,10 @@ class WholeLife(StackedTD7):
             error = reward.repeat_interleave(2, 0) - (psi @ w[..., None]).squeeze(-1)
             push = psi * error[..., None]
             info, miss = info + psi.mT @ psi, miss + error.square().sum(1)
-            joint, size = joint + push.view(2 * K, len(few), EPISODE, -1).sum(2).square().sum(1), size + push.square().sum(1)
+            by_life = push.view(2 * K, len(few), EPISODE, -1).sum(2)
+            joint, mean, size = joint + by_life.square().sum(1), mean + by_life.sum(1), size + push.square().sum(1)
         each = info.diagonal(dim1=1, dim2=2).clamp(min=1e-9)
+        joint = (joint - mean.square() / len(episodes)) * len(episodes) / max(len(episodes) - 1, 1)
         hang = ((joint / each).sum(1) / (size / each).sum(1).clamp(min=1e-30)).clamp(min=1.0)
         miss = (miss / count * hang).clamp(min=1e-12)
         info, prior = (info / count / miss[:, None, None]).double(), 1 / w.square().mean(1).double()
@@ -260,7 +275,7 @@ class WholeLife(StackedTD7):
         shape = (2 * K, PLACES, a)
         m, bend = ((x @ w[..., None]).view(shape) for x in (J, -J2))
         rest = (1 - self.gamma) * phi.view(*shape, -1)[:, :, 0]
-        total = omega(doubt[0], doubt[1:], torch.from_numpy(length), J.view(*shape, -1), rest, m, act.repeat_interleave(2, 0), bend, miss)
+        total = omega(doubt[0], doubt[1:], torch.from_numpy(length), info.float(), J.view(*shape, -1), rest, m, act.repeat_interleave(2, 0), bend, miss)
         S["omega"].copy_(total), S["doubt"].copy_(doubt[0]), S["miss"].copy_(miss)
         if self.steps[0] % 5000 < 250:
             J = J.view(*shape, -1)

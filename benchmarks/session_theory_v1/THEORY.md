@@ -2782,6 +2782,17 @@ So the belief's chief work there is not to choose looks but to say how the weigh
 - **With an actor whose weights flow** (Astra, not yet rebuilt here): conditional pay th'Bm - th'K th/2, th' = P(Bm - K th), rows
   to come given: the same integral with W(h) = D'[I - exp(-2Sh)]D/2, h the time left after that age, D = K^-1/2 B,
   S = K^1/2 P K^1/2. No joints or places; a frozen writer gets nothing from a row, an instant one gives W above.
+- **First life of the smooth whole-life agent failed for a plain reason** (`td7_whole_life_stack_v1`, job 48647, stopped at 180k of
+  400k). Both full lives fell to nought repeatedly while plain ones climbed: the critic of later telling had neither the
+  lower twin nor the bound pay's critic has, and the actor climbed its errors (R .01 x 567 against a row price of .45;
+  found in review). Says nothing for or against the idea. The price of a turn's teaching was .2-.5 with 10 a turn still to
+  climb. Two lives of the plain rule, unlike only in batches, were 4,000 apart.
+- **What a price by bends cannot see** (Astra). (1) A far change of the best act: one place, exact doubt, slope of the unsure
+  feature nought at the act in use, and still the pay a turn is to rise by 10; Omega is nought there. The rise comes from
+  max over acts of E pay changing hands between far branches. (2) The size of what is taught does not steer: two bodies
+  with the same acts, rows and curve differ by the sign of a term that a first departure alone would meet. (3) At a tie the
+  gain goes as |t|, not t^2; the sweep now counts the row itself in the news, and gives half the exact gain in place of a
+  price without end.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.

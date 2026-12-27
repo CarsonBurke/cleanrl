@@ -17,7 +17,7 @@ for lam in (.1, .3, .4, .45):
     n, v = 1000., 1000.; T = lam * v; row = []
     for steps in (4, 8, 32):
         mid, length = clock(n, T, steps)
-        O = omega(one, one[None].expand(steps, 1, 1, 1), torch.tensor(length), one[..., None], one * 0, one * 0, one * 0, one, torch.tensor([v]))
+        O = omega(one, one[None].expand(steps, 1, 1, 1), torch.tensor(length), one * 0, one[..., None], one * 0, one * 0, one * 0, one, torch.tensor([v]))
         row.append((1 - 2 * O / v).item())
     print("lambda %.2f: bend left with 4, 8, 32 steps %s, exact %.4f" % (lam, [round(x, 4) for x in row], (1 - 2 * lam) ** .5))
 D, H, A, P = 5, 2, 3, 4
@@ -35,5 +35,8 @@ for n, left in ((1000, 9000), (20000, 380000)):
     for steps in (6, 8, 32):
         mid, length = clock(n, left, steps)
         # noise in the sweep set huge: the acts climb pay alone, as in the exact sum
-        O = omega(now, memories(info, p, n, mid), torch.tensor(length), J, torch.zeros(H, P, D), m, a0, K, v * 1e12)
+        O = omega(now, memories(info, p, n, mid), torch.tensor(length), info, J, torch.zeros(H, P, D), m, a0, K, v * 1e12)
         print("n %d, %d steps: smooth over exact" % (n, steps), (price(psi, dict(omega=O, miss=v, doubt=now))[0] / out).numpy().round(3))
+# Astra's tie: valley, act and slope at nought, a row that moves the slope by .01, met once: exact .01 sqrt(2 / pi)
+v = 1e-4 / .01**2; tie = omega(one, one[None], torch.tensor([1.]), one / v, one[..., None], one * 0, one * 0, one * 0, -one, torch.tensor([v]))
+print("a tie: price %.5f, exact %.5f" % (tie.item() / v, (1 / v) ** .5 * (2 / torch.pi) ** .5 ))
