@@ -2741,10 +2741,18 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   size of any price of telling is fixed by the learning curve; a model of doubt can only say how it is shared among rows.
   Where the rest of the climb falls as 1/n it equals n times the climb speed, which is where "n uses" came from. Checked
   on a small body of known law (`rest_of_climb.py`): 4.75 +- .03 against 4.73, and 4.53 +- .36 against 4.42 where a first
-  skill opens a second. In that second body n x (gain in today's pay), the price in `td7_whole_life_v2`, is .36: twelve
-  times too small, because what a climb opens is not in today's pay. With both skills open it is 8.6, too large, since
-  that memory began further off than it claimed. Open: J(X_T) lies ahead and has to be guessed from the curve so far; and
-  the identity gives the mean, not which rows carry it.
+  skill opens a second. That body starts from a memory that is wrong, not honestly unsure, so its price says nothing fair
+  about n x (gain in today's pay). With true slopes drawn from the starting doubt (`telling_not_reward.py`) the price is
+  .095 against .112 or .262 when the first skill opens the second: 1.2 to 2.8 times too small, more so the less the second
+  is known. With both open it is right (.190 against .191) when each slope rests on n rows, and nearly six times too large
+  (5.7 against .99) when one rests on n/9: the count of uses belongs to the direction, not to the life. The identity gives
+  the mean against no learning, not which rows carry it, and J(X_T) lies ahead.
+- **The whole worth of a turn must not be summed again.** If i(a) = P_a V - V is already all that a turn is worth, a critic
+  T = i + g T(next) has contrast (1 - g)(P_a - P_a')(I - gK)^-1 V (Astra's; checked to 1e-14, and on random chains at .99
+  it keeps 1.2% of the right contrast). So stretching the price of telling until its mean meets the rest of the climb, and
+  then feeding it to the critic of telling, is wrong; a stretch by one number cannot mend the shares either. The critic of
+  telling in `td7_whole_life_v2` sums a different thing, a row's own gain with later rows left out, so that later rows count
+  through where the act lands. It still ignores that later rows repeat what this one told.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.

@@ -5881,3 +5881,11 @@ double: finite True True | worst negative gain times 400,000 rows: -1.7e-08
 two climbs, the first opens the second: worth of one turn of learning 4.527 +- 0.361 | rest of the climb 4.423
   n x gain of one turn in today's pay 0.363
 the same with the second open from the start: 4.748 +- 0.034 | rest 4.725 | n x gain now 8.635
+
+== telling_not_reward.py
+g 0.90: error of identity 1.2e-14 | summed contrast over right contrast 0.1309
+g 0.99: error of identity 6.0e-15 | summed contrast over right contrast 0.0117
+gated, second slope's spread x1: rest of the climb 0.112 +- 0.000 | n x gain in today's pay 0.095
+gated, second slope's spread x3: rest of the climb 0.262 +- 0.001 | n x gain in today's pay 0.095
+open, second slope's spread x1: rest of the climb 0.191 +- 0.000 | n x gain in today's pay 0.190
+open, second slope's spread x3: rest of the climb 0.990 +- 0.002 | n x gain in today's pay 5.681
