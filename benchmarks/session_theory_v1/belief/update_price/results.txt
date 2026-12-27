@@ -4609,3 +4609,91 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   step  30 moved 0.140 | foretold: old places +0.51, new places +0.19, + level -0.13 = +0.06 (+-0.01) | real -0.32 (+-0.02) | fallen 0.000 (held 0.000) | standing: foretold +0.06 real -0.32
   step 100 moved 0.156 | foretold: old places +0.52, new places +0.22, + level -0.11 = +0.12 (+-0.01) | real -0.29 (+-0.01) | fallen 0.000 (held 0.000) | standing: foretold +0.12 real -0.29
   step 300 moved 0.170 | foretold: old places +0.56, new places +0.21, + level +0.01 = +0.22 (+-0.01) | real +0.10 (+-0.01) | fallen 0.000 (held 0.000) | standing: foretold +0.22 real +0.10
+== resolve.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  avg       says held weights pay 12.02 | row weights: mean 1.00, worth of rows 8170 of 50000, below zero 0.38
+  avg wide  says held weights pay 11.95 | row weights: mean 1.00, worth of rows 5479 of 50000, below zero 0.41
+  disc      says held weights pay 11.65 | row weights: mean 0.99, worth of rows 8986 of 50000, below zero 0.37
+  disc wide says held weights pay 11.62 | row weights: mean 0.99, worth of rows 5814 of 50000, below zero 0.40
+  climb old rows  step   1 moved 0.061 | foretold avg +0.25, avg wide +0.29, disc +0.17, disc wide +0.20 | real +0.70 (+-0.04) fallen 0.001 | avg worth of rows 7741, below zero 0.39
+  climb old rows  step   3 moved 0.116 | foretold avg +0.31, avg wide +0.37, disc +0.22, disc wide +0.26 | real +0.78 (+-0.04) fallen 0.002 | avg worth of rows 7313, below zero 0.40
+  climb old rows  step  10 moved 0.212 | foretold avg +0.40, avg wide +0.53, disc +0.29, disc wide +0.37 | real +0.76 (+-0.05) fallen 0.005 | avg worth of rows 6562, below zero 0.39
+  climb old rows  step  30 moved 0.222 | foretold avg +0.59, avg wide +0.62, disc +0.41, disc wide +0.44 | real +0.49 (+-0.05) fallen 0.016 | avg worth of rows 5728, below zero 0.40
+  climb old rows  step 100 moved 0.238 | foretold avg +0.73, avg wide +0.81, disc +0.51, disc wide +0.57 | real +0.16 (+-0.07) fallen 0.038 | avg worth of rows 5195, below zero 0.40
+  climb old rows  step 300 moved 0.273 | foretold avg +0.92, avg wide +0.95, disc +0.63, disc wide +0.67 | real +0.05 (+-0.08) fallen 0.047 | avg worth of rows 5334, below zero 0.40
+  climb avg       step   1 moved 0.067 | foretold avg +0.30, avg wide +0.31, disc +0.19, disc wide +0.20 | real +0.75 (+-0.04) fallen 0.000 | avg worth of rows 7724, below zero 0.37
+  climb avg       step   3 moved 0.116 | foretold avg +0.72, avg wide +0.67, disc +0.43, disc wide +0.42 | real +0.81 (+-0.04) fallen 0.003 | avg worth of rows 6645, below zero 0.37
+  climb avg       step  10 moved 0.236 | foretold avg +2.08, avg wide +1.83, disc +0.91, disc wide +0.81 | real +0.62 (+-0.04) fallen 0.002 | avg worth of rows 3193, below zero 0.36
+  climb avg       step  30 moved 0.376 | foretold avg +2.03, avg wide +6.12, disc -6.71, disc wide -3.19 | real -5.06 (+-0.05) fallen 0.445 | avg worth of rows 894, below zero 0.43
+  climb avg       step 100 moved 0.545 | foretold avg -6.90, avg wide -5.87, disc -4.81, disc wide -4.32 | real -7.13 (+-0.04) fallen 1.000 | avg worth of rows 773, below zero 0.49
+  climb avg       step 300 moved 0.538 | foretold avg -5.32, avg wide -4.38, disc -3.95, disc wide -3.43 | real -7.19 (+-0.04) fallen 1.000 | avg worth of rows 1005, below zero 0.47
+  climb disc      step   1 moved 0.067 | foretold avg +0.30, avg wide +0.32, disc +0.19, disc wide +0.21 | real +0.77 (+-0.04) fallen 0.001 | avg worth of rows 7673, below zero 0.37
+  climb disc      step   3 moved 0.116 | foretold avg +0.64, avg wide +0.62, disc +0.40, disc wide +0.40 | real +0.76 (+-0.05) fallen 0.004 | avg worth of rows 6810, below zero 0.38
+  climb disc      step  10 moved 0.221 | foretold avg +1.52, avg wide +1.32, disc +0.80, disc wide +0.72 | real +0.73 (+-0.05) fallen 0.004 | avg worth of rows 4343, below zero 0.36
+  climb disc      step  30 moved 0.393 | foretold avg -1.74, avg wide -2.03, disc -2.21, disc wide -3.78 | real -5.32 (+-0.06) fallen 0.499 | avg worth of rows 2694, below zero 0.40
+  climb disc      step 100 moved 0.685 | foretold avg -8.04, avg wide -14.07, disc -5.92, disc wide -7.67 | real -8.28 (+-0.04) fallen 1.000 | avg worth of rows 277, below zero 0.47
+  climb disc      step 300 moved 0.653 | foretold avg -2.43, avg wide -3.14, disc -2.25, disc wide -2.78 | real -5.43 (+-0.04) fallen 0.350 | avg worth of rows 462, below zero 0.44
+  climb disc wide step   1 moved 0.066 | foretold avg +0.29, avg wide +0.34, disc +0.18, disc wide +0.22 | real +0.77 (+-0.04) fallen 0.002 | avg worth of rows 7668, below zero 0.38
+  climb disc wide step   3 moved 0.114 | foretold avg +0.51, avg wide +0.67, disc +0.33, disc wide +0.44 | real +0.84 (+-0.04) fallen 0.002 | avg worth of rows 6940, below zero 0.39
+  climb disc wide step  10 moved 0.224 | foretold avg +0.94, avg wide +1.75, disc +0.55, disc wide +0.98 | real +0.88 (+-0.05) fallen 0.009 | avg worth of rows 5001, below zero 0.38
+  climb disc wide step  30 moved 0.400 | foretold avg +3.77, avg wide -1.03, disc -4.86, disc wide -0.56 | real -8.91 (+-0.04) fallen 1.000 | avg worth of rows 322, below zero 0.46
+  climb disc wide step 100 moved 0.575 | foretold avg -5.26, avg wide -5.85, disc -3.90, disc wide -4.54 | real -8.84 (+-0.04) fallen 1.000 | avg worth of rows 584, below zero 0.47
+  climb disc wide step 300 moved 0.609 | foretold avg -3.07, avg wide +2.74, disc -2.37, disc wide +2.03 | real -8.66 (+-0.04) fallen 1.000 | avg worth of rows 362, below zero 0.47
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  avg       says held weights pay 16.23 | row weights: mean 1.00, worth of rows 20384 of 50000, below zero 0.16
+  avg wide  says held weights pay 16.23 | row weights: mean 1.00, worth of rows 10715 of 50000, below zero 0.29
+  disc      says held weights pay 16.06 | row weights: mean 1.00, worth of rows 21851 of 50000, below zero 0.16
+  disc wide says held weights pay 16.06 | row weights: mean 1.00, worth of rows 11380 of 50000, below zero 0.28
+  climb old rows  step   1 moved 0.037 | foretold avg +0.33, avg wide +0.27, disc +0.21, disc wide +0.20 | real +0.09 (+-0.01) fallen 0.000 | avg worth of rows 17775, below zero 0.17
+  climb old rows  step   3 moved 0.070 | foretold avg +0.06, avg wide -0.07, disc +0.06, disc wide +0.02 | real -0.45 (+-0.02) fallen 0.000 | avg worth of rows 18808, below zero 0.18
+  climb old rows  step  10 moved 0.123 | foretold avg +0.43, avg wide +0.41, disc +0.31, disc wide +0.29 | real +0.54 (+-0.01) fallen 0.000 | avg worth of rows 16173, below zero 0.20
+  climb old rows  step  30 moved 0.163 | foretold avg +0.75, avg wide +0.64, disc +0.51, disc wide +0.47 | real +0.50 (+-0.02) fallen 0.000 | avg worth of rows 14373, below zero 0.21
+  climb old rows  step 100 moved 0.189 | foretold avg +0.74, avg wide +0.63, disc +0.54, disc wide +0.47 | real +0.66 (+-0.01) fallen 0.000 | avg worth of rows 13160, below zero 0.23
+  climb old rows  step 300 moved 0.209 | foretold avg +0.80, avg wide +0.63, disc +0.58, disc wide +0.49 | real +0.77 (+-0.01) fallen 0.000 | avg worth of rows 12589, below zero 0.24
+  climb avg       step   1 moved 0.041 | foretold avg +0.42, avg wide +0.32, disc +0.25, disc wide +0.23 | real +0.10 (+-0.02) fallen 0.001 | avg worth of rows 17317, below zero 0.18
+  climb avg       step   3 moved 0.085 | foretold avg +0.75, avg wide +0.58, disc +0.41, disc wide +0.37 | real +0.36 (+-0.02) fallen 0.000 | avg worth of rows 12428, below zero 0.20
+  climb avg       step  10 moved 0.184 | foretold avg +6.55, avg wide +2.75, disc +1.61, disc wide +0.98 | real -0.19 (+-0.04) fallen 0.004 | avg worth of rows 1114, below zero 0.26
+  climb avg       step  30 moved 0.259 | foretold avg +1.40, avg wide -2.19, disc +7.38, disc wide +1.47 | real -12.53 (+-0.02) fallen 1.000 | avg worth of rows 338, below zero 0.45
+  climb avg       step 100 moved 0.367 | foretold avg -4.69, avg wide -4.26, disc -4.77, disc wide -7.21 | real -13.39 (+-0.01) fallen 1.000 | avg worth of rows 266, below zero 0.48
+  climb avg       step 300 moved 0.771 | foretold avg -158.56, avg wide -3.74, disc +64.71, disc wide -1.48 | real -13.25 (+-0.02) fallen 1.000 | avg worth of rows 0, below zero 0.52
+  climb disc      step   1 moved 0.043 | foretold avg +0.40, avg wide +0.31, disc +0.26, disc wide +0.23 | real +0.12 (+-0.01) fallen 0.000 | avg worth of rows 17697, below zero 0.18
+  climb disc      step   3 moved 0.084 | foretold avg +0.69, avg wide +0.59, disc +0.42, disc wide +0.39 | real +0.35 (+-0.01) fallen 0.000 | avg worth of rows 13158, below zero 0.20
+  climb disc      step  10 moved 0.161 | foretold avg +2.78, avg wide +1.89, disc +1.10, disc wide +0.91 | real +0.58 (+-0.02) fallen 0.000 | avg worth of rows 4197, below zero 0.22
+  climb disc      step  30 moved 0.279 | foretold avg -2.45, avg wide -2.30, disc -1.90, disc wide -1.83 | real -11.43 (+-0.07) fallen 0.903 | avg worth of rows 3141, below zero 0.39
+  climb disc      step 100 moved 0.436 | foretold avg -5.60, avg wide -5.01, disc -5.87, disc wide -4.15 | real -13.19 (+-0.02) fallen 1.000 | avg worth of rows 39, below zero 0.48
+  climb disc      step 300 moved 0.390 | foretold avg -9.71, avg wide -8.26, disc -8.51, disc wide -3.31 | real -9.83 (+-0.07) fallen 0.813 | avg worth of rows 97, below zero 0.49
+  climb disc wide step   1 moved 0.045 | foretold avg +0.36, avg wide +0.33, disc +0.23, disc wide +0.23 | real +0.11 (+-0.02) fallen 0.001 | avg worth of rows 18270, below zero 0.17
+  climb disc wide step   3 moved 0.077 | foretold avg +0.54, avg wide +0.66, disc +0.34, disc wide +0.42 | real +0.29 (+-0.01) fallen 0.000 | avg worth of rows 13876, below zero 0.21
+  climb disc wide step  10 moved 0.161 | foretold avg +1.27, avg wide +2.68, disc +0.63, disc wide +1.16 | real +0.40 (+-0.01) fallen 0.000 | avg worth of rows 9250, below zero 0.23
+  climb disc wide step  30 moved 0.208 | foretold avg -0.18, avg wide -2.13, disc -0.39, disc wide -2.31 | real -0.85 (+-0.03) fallen 0.004 | avg worth of rows 856, below zero 0.36
+  climb disc wide step 100 moved 0.215 | foretold avg +1.31, avg wide -2.61, disc +12.13, disc wide -2.01 | real -1.57 (+-0.04) fallen 0.005 | avg worth of rows 791, below zero 0.37
+  climb disc wide step 300 moved 0.214 | foretold avg +0.66, avg wide -2.00, disc +4.13, disc wide -1.45 | real -1.46 (+-0.04) fallen 0.004 | avg worth of rows 1263, below zero 0.36
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  avg       says held weights pay 17.82 | row weights: mean 1.00, worth of rows 14922 of 50000, below zero 0.26
+  avg wide  says held weights pay 17.78 | row weights: mean 1.00, worth of rows 7468 of 50000, below zero 0.37
+  disc      says held weights pay 17.76 | row weights: mean 1.00, worth of rows 14959 of 50000, below zero 0.26
+  disc wide says held weights pay 17.75 | row weights: mean 1.00, worth of rows 7451 of 50000, below zero 0.37
+  climb old rows  step   1 moved 0.038 | foretold avg +0.37, avg wide +0.41, disc +0.25, disc wide +0.28 | real +0.44 (+-0.00) fallen 0.000 | avg worth of rows 17866, below zero 0.21
+  climb old rows  step   3 moved 0.094 | foretold avg +0.49, avg wide +0.49, disc +0.34, disc wide +0.34 | real -0.27 (+-0.01) fallen 0.000 | avg worth of rows 12767, below zero 0.26
+  climb old rows  step  10 moved 0.169 | foretold avg +0.39, avg wide +0.30, disc +0.29, disc wide +0.23 | real -1.55 (+-0.02) fallen 0.000 | avg worth of rows 10619, below zero 0.29
+  climb old rows  step  30 moved 0.140 | foretold avg +0.59, avg wide +0.62, disc +0.42, disc wide +0.43 | real -0.32 (+-0.02) fallen 0.000 | avg worth of rows 14225, below zero 0.24
+  climb old rows  step 100 moved 0.156 | foretold avg +0.63, avg wide +0.67, disc +0.45, disc wide +0.46 | real -0.29 (+-0.01) fallen 0.000 | avg worth of rows 13615, below zero 0.24
+  climb old rows  step 300 moved 0.170 | foretold avg +0.65, avg wide +0.70, disc +0.46, disc wide +0.47 | real +0.10 (+-0.01) fallen 0.000 | avg worth of rows 15456, below zero 0.22
+  climb avg       step   1 moved 0.043 | foretold avg +0.39, avg wide +0.43, disc +0.26, disc wide +0.29 | real +0.38 (+-0.01) fallen 0.000 | avg worth of rows 16932, below zero 0.22
+  climb avg       step   3 moved 0.110 | foretold avg +0.57, avg wide +0.51, disc +0.37, disc wide +0.35 | real -0.11 (+-0.02) fallen 0.000 | avg worth of rows 11179, below zero 0.28
+  climb avg       step  10 moved 0.181 | foretold avg +2.38, avg wide +0.62, disc +0.58, disc wide +0.31 | real -1.75 (+-0.05) fallen 0.004 | avg worth of rows 2185, below zero 0.36
+  climb avg       step  30 moved 0.350 | foretold avg -4.44, avg wide -10.08, disc -7.17, disc wide -6.34 | real -13.72 (+-0.02) fallen 1.000 | avg worth of rows 33, below zero 0.51
+  climb avg       step 100 moved 0.500 | foretold avg -9.71, avg wide -1.37, disc -10.02, disc wide -9.42 | real -15.49 (+-0.01) fallen 1.000 | avg worth of rows 18, below zero 0.50
+  climb avg       step 300 moved 0.509 | foretold avg -9.30, avg wide -9.09, disc -12.62, disc wide -4.67 | real -15.65 (+-0.02) fallen 1.000 | avg worth of rows 8, below zero 0.50
+  climb disc      step   1 moved 0.043 | foretold avg +0.39, avg wide +0.43, disc +0.26, disc wide +0.29 | real +0.39 (+-0.01) fallen 0.000 | avg worth of rows 17058, below zero 0.22
+  climb disc      step   3 moved 0.109 | foretold avg +0.59, avg wide +0.46, disc +0.38, disc wide +0.33 | real -0.23 (+-0.02) fallen 0.001 | avg worth of rows 11334, below zero 0.27
+  climb disc      step  10 moved 0.170 | foretold avg +2.93, avg wide -0.44, disc +0.81, disc wide +0.30 | real -5.67 (+-0.13) fallen 0.263 | avg worth of rows 1040, below zero 0.35
+  climb disc      step  30 moved 0.192 | foretold avg +13.53, avg wide -1.82, disc +6.47, disc wide -0.80 | real -11.41 (+-0.10) fallen 0.800 | avg worth of rows 1, below zero 0.48
+  climb disc      step 100 moved 0.302 | foretold avg -7.01, avg wide -10.35, disc -4.02, disc wide -11.01 | real -13.13 (+-0.07) fallen 0.929 | avg worth of rows 38, below zero 0.50
+  climb disc      step 300 moved 0.441 | foretold avg -5.99, avg wide -6.93, disc +1.41, disc wide -5.97 | real -15.61 (+-0.02) fallen 1.000 | avg worth of rows 13, below zero 0.50
+  climb disc wide step   1 moved 0.044 | foretold avg +0.37, avg wide +0.43, disc +0.25, disc wide +0.29 | real +0.39 (+-0.01) fallen 0.000 | avg worth of rows 17185, below zero 0.22
+  climb disc wide step   3 moved 0.106 | foretold avg +0.52, avg wide +0.50, disc +0.35, disc wide +0.35 | real +0.10 (+-0.02) fallen 0.000 | avg worth of rows 13353, below zero 0.25
+  climb disc wide step  10 moved 0.160 | foretold avg +0.65, avg wide +0.84, disc +0.42, disc wide +0.53 | real +0.07 (+-0.02) fallen 0.001 | avg worth of rows 10529, below zero 0.28
+  climb disc wide step  30 moved 0.249 | foretold avg +1.60, avg wide -6.38, disc +1.62, disc wide -4.07 | real -7.03 (+-0.05) fallen 0.122 | avg worth of rows 15, below zero 0.52
+  climb disc wide step 100 moved 0.232 | foretold avg -0.23, avg wide -3.44, disc -0.45, disc wide -2.24 | real -4.99 (+-0.04) fallen 0.004 | avg worth of rows 242, below zero 0.50
+  climb disc wide step 300 moved 0.463 | foretold avg -10.98, avg wide +5.00, disc -7.56, disc wide +1.57 | real -14.17 (+-0.05) fallen 0.980 | avg worth of rows 1, below zero 0.53
