@@ -458,3 +458,67 @@ held at 900k, pay a turn 18.28
    3000 updates: price [0.043, 0.07, 0.085] | mean mistake on own fresh turns +0.376, on the last stretch it was fitted on +0.357
    7000 updates: price [0.018, 0.02, 0.003] | mean mistake on own fresh turns +0.296, on the last stretch it was fitted on +0.287
   12000 updates: price [0.02, 0.027, 0.019] | mean mistake on own fresh turns +0.305, on the last stretch it was fitted on +0.301
+700k stall of price, plain
+   real            [-0.23  0.45  0.46 -0.37 -1.52 -0.18 -0.73 -0.15 -0.13 -1.68 -0.61]
+   acts lived in the window differ from the held ones by [0.079 0.155 0.12  0.126 0.198 0.173]
+       0 updates   [ 0.05  0.04 -0.05 -0.2  -0.17 -0.12 -0.37 -0.08 -0.02 -0.1  -0.22] | corr 0.47 err 0.480, random only corr 0.17
+     500 updates   [ 0.05  0.05 -0.05 -0.29 -0.14 -0.09 -0.43 -0.09 -0.01 -0.12 -0.23] | corr 0.41 err 0.469, random only corr 0.11
+    1000 updates   [ 0.06  0.06 -0.03 -0.28 -0.14 -0.07 -0.44 -0.09 -0.01 -0.12 -0.24] | corr 0.43 err 0.469, random only corr 0.12
+    3000 updates   [ 0.03  0.01 -0.11 -0.29 -0.15 -0.08 -0.42 -0.06 -0.05 -0.13 -0.24] | corr 0.38 err 0.475, random only corr 0.16
+    7000 updates   [ 0.05  0.04 -0.07 -0.31 -0.22 -0.07 -0.48 -0.1  -0.03 -0.14 -0.31] | corr 0.47 err 0.449, random only corr 0.22
+   12000 updates   [ 0.08  0.11  0.03 -0.34 -0.18 -0.03 -0.57 -0.1  -0.02 -0.1  -0.34] | corr 0.45 err 0.433, random only corr 0.10
+700k stall of price, diff
+   real            [-0.23  0.45  0.46 -0.37 -1.52 -0.18 -0.73 -0.15 -0.13 -1.68 -0.61]
+   acts lived in the window differ from the held ones by [0.079 0.155 0.12  0.126 0.198 0.173]
+       0 updates   [ 0.05  0.04 -0.05 -0.2  -0.17 -0.12 -0.37 -0.08 -0.02 -0.1  -0.22] | corr 0.47 err 0.480, random only corr 0.17
+     500 updates   [ 0.05  0.04 -0.06 -0.23 -0.15 -0.13 -0.36 -0.07 -0.03 -0.13 -0.18] | corr 0.47 err 0.481, random only corr 0.18
+    1000 updates   [ 0.03  0.01 -0.11 -0.25 -0.13 -0.14 -0.35 -0.08 -0.02 -0.15 -0.16] | corr 0.40 err 0.488, random only corr 0.19
+    3000 updates   [ 0.04  0.03 -0.08 -0.24 -0.15 -0.14 -0.36 -0.11  0.02 -0.09 -0.22] | corr 0.38 err 0.481, random only corr 0.08
+    7000 updates   [ 0.06  0.06 -0.03 -0.22 -0.19 -0.18 -0.34 -0.16  0.04 -0.07 -0.25] | corr 0.43 err 0.473, random only corr 0.06
+   12000 updates   [ 0.03  0.02 -0.1  -0.22 -0.2  -0.14 -0.39 -0.15  0.02 -0.05 -0.3 ] | corr 0.32 err 0.473, random only corr 0.04
+700k stall of small, plain
+   real            [ 0.27  0.37  0.65 -0.11 -1.51 -0.48 -0.65 -0.27 -0.17 -2.61 -0.07]
+   acts lived in the window differ from the held ones by [0.077 0.157 0.123 0.126 0.181 0.167]
+       0 updates   [ 0.08  0.12  0.1  -0.24 -0.14 -0.17 -0.26 -0.07 -0.08 -0.12 -0.19] | corr 0.47 err 0.555, random only corr -0.16
+     500 updates   [ 0.08  0.12  0.11 -0.22 -0.17 -0.17 -0.27 -0.06 -0.08 -0.12 -0.21] | corr 0.48 err 0.553, random only corr -0.15
+    1000 updates   [ 0.08  0.12  0.11 -0.26 -0.15 -0.16 -0.28 -0.07 -0.07 -0.13 -0.21] | corr 0.47 err 0.556, random only corr -0.16
+    3000 updates   [ 0.08  0.11  0.08 -0.26 -0.13 -0.2  -0.23 -0.07 -0.07 -0.16 -0.17] | corr 0.51 err 0.555, random only corr -0.04
+    7000 updates   [ 0.09  0.12  0.1  -0.26 -0.14 -0.17 -0.28 -0.08 -0.06 -0.13 -0.21] | corr 0.45 err 0.555, random only corr -0.19
+   12000 updates   [ 0.1   0.14  0.12 -0.27 -0.16 -0.15 -0.31 -0.08 -0.06 -0.11 -0.25] | corr 0.41 err 0.555, random only corr -0.25
+700k stall of small, diff
+   real            [ 0.27  0.37  0.65 -0.11 -1.51 -0.48 -0.65 -0.27 -0.17 -2.61 -0.07]
+   acts lived in the window differ from the held ones by [0.077 0.157 0.123 0.126 0.181 0.167]
+       0 updates   [ 0.08  0.12  0.1  -0.24 -0.14 -0.17 -0.26 -0.07 -0.08 -0.12 -0.19] | corr 0.47 err 0.555, random only corr -0.16
+     500 updates   [ 0.08  0.11  0.09 -0.24 -0.14 -0.18 -0.25 -0.07 -0.08 -0.14 -0.18] | corr 0.49 err 0.554, random only corr -0.11
+    1000 updates   [ 0.07  0.1   0.07 -0.24 -0.14 -0.19 -0.25 -0.07 -0.07 -0.15 -0.17] | corr 0.50 err 0.556, random only corr -0.05
+    3000 updates   [ 0.08  0.12  0.09 -0.3  -0.1  -0.19 -0.26 -0.08 -0.06 -0.15 -0.16] | corr 0.45 err 0.559, random only corr -0.15
+    7000 updates   [ 0.09  0.13  0.12 -0.32 -0.08 -0.16 -0.3  -0.1  -0.05 -0.16 -0.16] | corr 0.44 err 0.555, random only corr -0.14
+   12000 updates   [ 0.1   0.14  0.13 -0.32 -0.08 -0.18 -0.29 -0.1  -0.04 -0.17 -0.15] | corr 0.46 err 0.551, random only corr -0.12
+700k stall of price, plain
+   real            [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31] 
+   its error       [0.14 0.14 0.13 0.13 0.15 0.21 0.17 0.14 0.14 0.3  0.14] 
+   median life     [ 0.19  0.33  0.44 -0.46 -1.15 -0.01 -0.99 -0.14 -0.18 -2.51 -0.47]
+   acts lived in the window differ from the held ones by [0.079 0.155 0.12  0.126 0.198 0.173]
+       0 updates   [ 0.05  0.05 -0.04 -0.21 -0.18 -0.12 -0.38 -0.08 -0.02 -0.1  -0.21] | right sign 9/11 corr 0.55 err 0.408, random only corr 0.26
+    3000 updates   [ 0.04  0.02 -0.09 -0.3  -0.16 -0.08 -0.44 -0.06 -0.05 -0.14 -0.23] | right sign 9/11 corr 0.52 err 0.400, random only corr 0.31
+700k stall of price, plain
+   real            [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31] 
+   its error       [0.14 0.14 0.13 0.13 0.15 0.21 0.17 0.14 0.14 0.3  0.14] 
+   median life     [ 0.19  0.33  0.44 -0.46 -1.15 -0.01 -0.99 -0.14 -0.18 -2.51 -0.47]
+   acts lived in the window differ from the held ones by [0.079 0.155 0.12  0.126 0.198 0.173]
+       0 updates   [ 0.05  0.05 -0.04 -0.21 -0.18 -0.12 -0.38 -0.08 -0.02 -0.1  -0.21] | right sign 9/11 corr 0.55 err 0.408, random only corr 0.26
+   31000 updates   [ 0.14  0.22  0.23 -0.37 -0.18  0.06 -0.75 -0.13 -0.   -0.05 -0.4 ] | right sign 11/11 corr 0.53 err 0.330, random only corr 0.17
+700k stall of small, plain
+   real            [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16] 
+   its error       [0.26 0.09 0.04 0.04 0.19 0.09 0.15 0.08 0.08 0.15 0.04] 
+   median life     [ 0.23  0.41  0.48 -0.28 -1.49 -0.75 -0.51 -0.23 -0.18 -2.01 -0.2 ]
+   acts lived in the window differ from the held ones by [0.077 0.157 0.123 0.126 0.181 0.167]
+       0 updates   [ 0.08  0.12  0.1  -0.22 -0.15 -0.17 -0.26 -0.07 -0.07 -0.12 -0.19] | right sign 10/11 corr 0.54 err 0.509, random only corr -0.07
+    3000 updates   [ 0.08  0.11  0.08 -0.25 -0.13 -0.19 -0.23 -0.07 -0.07 -0.15 -0.17] | right sign 10/11 corr 0.55 err 0.509, random only corr -0.01
+700k stall of small, plain
+   real            [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16] 
+   its error       [0.26 0.09 0.04 0.04 0.19 0.09 0.15 0.08 0.08 0.15 0.04] 
+   median life     [ 0.23  0.41  0.48 -0.28 -1.49 -0.75 -0.51 -0.23 -0.18 -2.01 -0.2 ]
+   acts lived in the window differ from the held ones by [0.077 0.157 0.123 0.126 0.181 0.167]
+       0 updates   [ 0.08  0.12  0.1  -0.22 -0.15 -0.17 -0.26 -0.07 -0.07 -0.12 -0.19] | right sign 10/11 corr 0.54 err 0.509, random only corr -0.07
+   31000 updates   [ 0.1   0.14  0.13 -0.32 -0.17 -0.17 -0.35 -0.09 -0.07 -0.13 -0.29] | right sign 10/11 corr 0.45 err 0.507, random only corr -0.23
