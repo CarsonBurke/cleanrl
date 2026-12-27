@@ -5889,3 +5889,10 @@ gated, second slope's spread x1: rest of the climb 0.112 +- 0.000 | n x gain in 
 gated, second slope's spread x3: rest of the climb 0.262 +- 0.001 | n x gain in today's pay 0.095
 open, second slope's spread x1: rest of the climb 0.191 +- 0.000 | n x gain in today's pay 0.190
 open, second slope's spread x3: rest of the climb 0.990 +- 0.002 | n x gain in today's pay 5.681
+
+== later_uses_check.py
+sum written out  [ 6.8276 23.1583 13.04   16.165   1.9486 23.5743]
+by drawn uses    [ 6.8353 23.172  13.0401 16.171   1.9483 23.5709]
+standard error   [0.0096 0.047  0.018  0.0197 0.0015 0.0314]
+spread with the row: 0.62722594 from the two memories, 0.62722594 from the formula
+gain by grid 0.1501323, closed form 0.1501323
