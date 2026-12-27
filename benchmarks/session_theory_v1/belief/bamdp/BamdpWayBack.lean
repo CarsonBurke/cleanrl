@@ -1,4 +1,5 @@
 import BamdpMemoryInside
+import BamdpExactBody
 
 /-!
 # The way back through a life of writes, one small step for each turn
@@ -11,22 +12,23 @@ the landing is `M f + width z`, the write adds `z hᵀ` to `M` and takes `h hᵀ
   the new doubt over the width.
 * `turn_back`, `wayBack`, `life_runs`: so the pulls go back turn by turn. The pull on the key is `M⁺ᵀ X + P⁺ (Gᵀ z - 2 K h) / width`, with `X`, `G`, `K` the pulls on the
   landing, the new readout and the new doubt. The first part is what the act does to the body; **the second is the worth of what the landing teaches**.
-* `undone`: going back, `z` and `h` give the old memory from the new. What is kept is two vectors a turn, not a memory a turn.
-* `in_the_mean`: over lives whose surprises come by the belief, the mean of these pulls is the forecast's.
-* `told_wrong`: a step set by a pull that is off by `e` still surely gains `(|g|² - |e|²) / (2 L)`, where the bend is at most `L`.
+* `undone`: going back, `z` and `h` give the old memory from the new. What is kept is `x`, `z` and `h` for each turn, not a memory a turn.
+* `at_birth`: any weighing of lives weighs their pulls. `told_wrong`: where the return bends down by at most `L`, a step set by a pull that is off by
+  `e` still gains `(|g|² - |e|²) / (2 L)`.
 
-The formulas, the two vectors and the last line are Astra's. Run against a machine's own slopes, twelve turns, an actor that reads `M` and `P`: the
-same to 1e-15. For 1,000 turns, 17 numbers seen and keys of 256, the two vectors take about 1 MB where the memories would take 280.
+The formulas and what need be kept are Astra's; that slopes be asked only of true doubts, and that no width is nought while `v > 0`, the reviewer's. Run against a
+machine's own slopes, twelve turns, an actor that reads `M` and `P`: the same to 1e-15. For 1,000 turns, 17 numbers seen and keys of 256, what is kept
+is about 1.2 MB, where the memories would take 280.
 
 Limits.
-* **One body is not the belief.** `z` is held while the weights move. Over all bodies the belief allows that is right; in the one body lived in, other
-  acts would have met other surprises. Many lives in one body do not average to the mean over bodies, nor to that body's own slope.
-* `in_the_mean` takes finitely many surprises, their law the same whatever is done. Normal noise and an exact belief have such a law, but the
-  passage to it isn't proved here. Under misfit it fails.
-* The slope is exact, not tame. Over many turns the pulls are a product of the slopes of single turns, and in a body that hits the ground
-  that product may grow without end. Keys and acts must have slopes (`Agent.key_runs`), so no corners.
-* `Open`: every width is above nought. Without noise a key wholly known has none, and there the way back breaks.
-* The weights are held through the life, as in `BamdpMemoryInside`: a pull taken from a life in which they moved is not this one.
+* **One body is not the belief.** `z` is held while the weights move. Averaged over all bodies the belief allows, with normal surprises, that is the forecast's own
+  slope (by hand; the passage from `at_birth` to that law isn't proved here). It is a yardstick, not a thing the agent has: in the one body lived in, other
+  acts would have met other surprises. Two turns, `x' = a B + noise`, `v = 1/4`, `a = 1/2`, nothing known: in the body `B = -2` these pulls have mean .75 and that
+  body's own slope is -.50 (reviewer, by hand and lived).
+* **Exact is not tame.** The pulls are a product of the slopes of single turns. In a small body that is contracting and well known the noise of one life's pull grows
+  as the root of the turns; ill known, or near neutral, or expanding, it soon drowns the pull (reviewer). In a body that hits the ground expect the last.
+* Keys and acts must have slopes, so no corners. At `v = 0` a key wholly known has no width, and there the way back breaks.
+* The weights are held through the life, as in `BamdpMemoryInside`. No `Agent` is built here.
 -/
 
 namespace BamdpWayBack
@@ -194,97 +196,107 @@ theorem turn_back (v : ℝ) (M M' : Matrix o k ℝ) (P P' : Matrix k k ℝ) (f f
 
 end turn
 
-/-- An agent and its keys. `key` is where its act by what is seen, readout, doubt and weights takes it; `pay` what the turn brings.
-`pull` sends a pull on the key, and the pay with it, back through one turn's choice of act. -/
+/-- An agent and its keys. `n` is the turns left after this one. `key` is where its act by what is seen, readout, doubt and weights takes it; `pay` what the
+turn brings, the landing `y` counted. `payLand` is the pay's own pull on the landing; `pull` sends a pull on the key, and the pay with it, back through the choice of act.
+Slopes are asked only where `P` can be a doubt. -/
 structure Agent (o k ι : Type*) [Fintype o] [Fintype k] [Fintype ι] where
-  key : (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → k → ℝ
-  pay : (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → ℝ
-  pull : (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (k → ℝ) →
+  key : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → k → ℝ
+  pay : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (o → ℝ) → ℝ
+  payLand : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (o → ℝ) → o → ℝ
+  pull : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (o → ℝ) → (k → ℝ) →
     (o → ℝ) × Matrix o k ℝ × Matrix k k ℝ × (ι → ℝ)
-  dkey : (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) →
+  dkey : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) →
     (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → k → ℝ
-  dpay : (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) →
-    (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → ℝ
-  key_runs : ∀ {x : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ} {u : ℝ → ι → ℝ} {x' M' P' u'} {t : ℝ},
-    Runs x x' t → Runs₂ M M' t → Runs₂ P P' t → Runs u u' t →
-      Runs (fun s => key (x s) (M s) (P s) (u s)) (dkey (x t) (M t) (P t) (u t) x' M' P' u') t
-  pay_runs : ∀ {x : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ} {u : ℝ → ι → ℝ} {x' M' P' u'} {t : ℝ},
-    Runs x x' t → Runs₂ M M' t → Runs₂ P P' t → Runs u u' t →
-      HasDerivAt (fun s => pay (x s) (M s) (P s) (u s)) (dpay (x t) (M t) (P t) (u t) x' M' P' u') t
-  pulls : ∀ x M P u φ x' M' P' u', dpay x M P u x' M' P' u' + φ ⬝ᵥ dkey x M P u x' M' P' u'
-    = (pull x M P u φ).1 ⬝ᵥ x' + on (pull x M P u φ).2.1 M' + on (pull x M P u φ).2.2.1 P' + (pull x M P u φ).2.2.2 ⬝ᵥ u'
+  dpay : ℕ → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (o → ℝ) →
+    (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → (o → ℝ) → ℝ
+  key_runs : ∀ (n : ℕ) {x : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ} {u : ℝ → ι → ℝ} {x' M' P' u'} {t : ℝ},
+    (P t).PosSemidef → Runs x x' t → Runs₂ M M' t → Runs₂ P P' t → Runs u u' t →
+      Runs (fun s => key n (x s) (M s) (P s) (u s)) (dkey n (x t) (M t) (P t) (u t) x' M' P' u') t
+  pay_runs : ∀ (n : ℕ) {x y : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ} {u : ℝ → ι → ℝ} {x' M' P' u' y'} {t : ℝ},
+    (P t).PosSemidef → Runs x x' t → Runs₂ M M' t → Runs₂ P P' t → Runs u u' t → Runs y y' t →
+      HasDerivAt (fun s => pay n (x s) (M s) (P s) (u s) (y s)) (dpay n (x t) (M t) (P t) (u t) (y t) x' M' P' u' y') t
+  pulls : ∀ n x M P u y φ x' M' P' u' y', P.PosSemidef →
+    dpay n x M P u y x' M' P' u' y' + φ ⬝ᵥ dkey n x M P u x' M' P' u'
+    = payLand n x M P u y ⬝ᵥ y' + ((pull n x M P u y φ).1 ⬝ᵥ x' + on (pull n x M P u y φ).2.1 M'
+      + on (pull n x M P u y φ).2.2.1 P' + (pull n x M P u y φ).2.2.2 ⬝ᵥ u')
 
 variable (A : Agent o k ι) (v : ℝ)
 
 /-- What a life brings whose surprises are `zs`, the memory writing itself at every turn. -/
 noncomputable def life : List (o → ℝ) → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → ℝ
   | [], _, _, _, _ => 0
-  | z :: zs, x, M, P, u => A.pay x M P u
-      + life zs (land v M P (A.key x M P u) z) (read v M P (A.key x M P u) z) (left v P (A.key x M P u)) u
-
-/-- No landing in this life is foreseen with no width. -/
-def Open : List (o → ℝ) → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) → Prop
-  | [], _, _, _, _ => True
-  | z :: zs, x, M, P, u => 0 < v + A.key x M P u ⬝ᵥ P *ᵥ A.key x M P u
-      ∧ Open zs (land v M P (A.key x M P u) z) (read v M P (A.key x M P u) z) (left v P (A.key x M P u)) u
+  | z :: zs, x, M, P, u =>
+      let f := A.key zs.length x M P u
+      A.pay zs.length x M P u (land v M P f z) + life zs (land v M P f z) (read v M P f z) (left v P f) u
 
 /-- **The way back**: the pulls on what is seen, the readout, the doubt and the weights, last turn first. -/
 noncomputable def wayBack : List (o → ℝ) → (o → ℝ) → Matrix o k ℝ → Matrix k k ℝ → (ι → ℝ) →
     (o → ℝ) × Matrix o k ℝ × Matrix k k ℝ × (ι → ℝ)
   | [], _, _, _, _ => (0, 0, 0, 0)
   | z :: zs, x, M, P, u =>
-      let f := A.key x M P u
-      let r := wayBack zs (land v M P f z) (read v M P f z) (left v P f) u
-      let q := A.pull x M P u (onKey v M P f z r.1 r.2.1 r.2.2.1)
-      (q.1, onRead f r.1 r.2.1 + q.2.1, onDoubt v P f z r.1 r.2.1 r.2.2.1 + q.2.2.1, r.2.2.2 + q.2.2.2)
+      let f := A.key zs.length x M P u
+      let y := land v M P f z
+      let r := wayBack zs y (read v M P f z) (left v P f) u
+      let X := r.1 + A.payLand zs.length x M P u y
+      let q := A.pull zs.length x M P u y (onKey v M P f z X r.2.1 r.2.2.1)
+      (q.1, onRead f X r.2.1 + q.2.1, onDoubt v P f z X r.2.1 r.2.2.1 + q.2.2.1, r.2.2.2 + q.2.2.2)
+
+variable {v}
+
+/-- The doubt stays a doubt. -/
+theorem left_psd (hv : 0 < v) {P : Matrix k k ℝ} (h : P.PosSemidef) (f : k → ℝ) : (left v P f).PosSemidef := by
+  have q : 0 ≤ v + f ⬝ᵥ P *ᵥ f := add_nonneg hv.le (BamdpExactBody.nn h f)
+  have e : left v P f = BamdpWorthOfLearning.left v P f := by
+    rw [left, way, wide, smul_vecMulVec, vecMulVec_smul, smul_smul, ← mul_inv, Real.mul_self_sqrt q]
+    rfl
+  rw [e]
+  exact BamdpExactBody.left_psd hv.le h f
 
 /-- **The way back gives the slope of the whole life**, writes, and all later acts' heed of them, included. -/
-theorem life_runs (zs : List (o → ℝ)) {x : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ} {u : ℝ → ι → ℝ}
-    {x' M' P' u'} {t : ℝ} (hx : Runs x x' t) (hM : Runs₂ M M' t) (hP : Runs₂ P P' t) (hu : Runs u u' t)
-    (sym : (P t)ᵀ = P t) (op : Open A v zs (x t) (M t) (P t) (u t)) :
+theorem life_runs (hv : 0 < v) (zs : List (o → ℝ)) {x : ℝ → o → ℝ} {M : ℝ → Matrix o k ℝ} {P : ℝ → Matrix k k ℝ}
+    {u : ℝ → ι → ℝ} {x' M' P' u'} {t : ℝ} (hx : Runs x x' t) (hM : Runs₂ M M' t) (hP : Runs₂ P P' t) (hu : Runs u u' t)
+    (psd : (P t).PosSemidef) :
     HasDerivAt (fun s => life A v zs (x s) (M s) (P s) (u s))
       ((wayBack A v zs (x t) (M t) (P t) (u t)).1 ⬝ᵥ x' + on (wayBack A v zs (x t) (M t) (P t) (u t)).2.1 M'
         + on (wayBack A v zs (x t) (M t) (P t) (u t)).2.2.1 P' + (wayBack A v zs (x t) (M t) (P t) (u t)).2.2.2 ⬝ᵥ u') t := by
   induction zs generalizing x M P x' M' P' with
   | nil => simpa [life, wayBack, on_comm 0, on_zero] using hasDerivAt_const t (0 : ℝ)
   | cons z zs ih =>
-    have hf := A.key_runs hx hM hP hu
-    have sym' : (left v (P t) (A.key (x t) (M t) (P t) (u t)))ᵀ = left v (P t) (A.key (x t) (M t) (P t) (u t)) := by
-      rw [left, transpose_sub, sym, transpose_vecMulVec]
-    have a := (A.pay_runs hx hM hP hu).fun_add
-      (ih (x := fun s => land v (M s) (P s) (A.key (x s) (M s) (P s) (u s)) z)
-        (M := fun s => read v (M s) (P s) (A.key (x s) (M s) (P s) (u s)) z)
-        (P := fun s => left v (P s) (A.key (x s) (M s) (P s) (u s))) (land_runs z sym op.1 hM hP hf) (read_runs z sym op.1 hM hP hf) (left_runs sym op.1 hP hf) sym' op.2)
-    refine a.congr_deriv ?_
-    have b := turn_back v (M t) M' (P t) P' (A.key (x t) (M t) (P t) (u t))
-      (A.dkey (x t) (M t) (P t) (u t) x' M' P' u') z
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).1
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).2.1
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).2.2.1
-    have c := A.pulls (x t) (M t) (P t) (u t) (onKey v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).1
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).2.1
-      (wayBack A v zs (land v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z) (read v (M t) (P t) (A.key (x t) (M t) (P t) (u t)) z)
-        (left v (P t) (A.key (x t) (M t) (P t) (u t))) (u t)).2.2.1) x' M' P' u'
-    rw [b]
-    simp only [wayBack, on_add, add_dotProduct]
-    linear_combination c
+    have sym : (P t)ᵀ = P t := BamdpLearntAnyway.sym psd
+    have hf := A.key_runs zs.length psd hx hM hP hu
+    have op : 0 < v + A.key zs.length (x t) (M t) (P t) (u t) ⬝ᵥ P t *ᵥ A.key zs.length (x t) (M t) (P t) (u t) :=
+      add_pos_of_pos_of_nonneg hv (BamdpExactBody.nn psd _)
+    have hy := land_runs (f := fun s => A.key zs.length (x s) (M s) (P s) (u s))
+      z sym op hM hP hf
+    have a := (A.pay_runs zs.length psd hx hM hP hu hy).fun_add
+      (ih (x := fun s => land v (M s) (P s) (A.key zs.length (x s) (M s) (P s) (u s)) z)
+        (M := fun s => read v (M s) (P s) (A.key zs.length (x s) (M s) (P s) (u s)) z)
+        (P := fun s => left v (P s) (A.key zs.length (x s) (M s) (P s) (u s)))
+        hy (read_runs (f := fun s => A.key zs.length (x s) (M s) (P s) (u s)) z sym op hM hP hf)
+        (left_runs (f := fun s => A.key zs.length (x s) (M s) (P s) (u s)) sym op hP hf) (left_psd hv psd _))
+    refine HasDerivAt.congr_deriv (f := fun s => life A v (z :: zs) (x s) (M s) (P s) (u s)) a ?_
+    set f := A.key zs.length (x t) (M t) (P t) (u t) with ef
+    set y := land v (M t) (P t) f z with ey
+    set r := wayBack A v zs y (read v (M t) (P t) f z) (left v (P t) f) (u t) with er
+    have c := A.pulls zs.length (x t) (M t) (P t) (u t) y
+      (onKey v (M t) (P t) f z (r.1 + A.payLand zs.length (x t) (M t) (P t) (u t) y) r.2.1 r.2.2.1) x' M' P' u'
+      (M' *ᵥ f + M t *ᵥ A.dkey zs.length (x t) (M t) (P t) (u t) x' M' P' u'
+        + dwide v (P t) P' f (A.dkey zs.length (x t) (M t) (P t) (u t) x' M' P' u') • z) psd
+    have b := turn_back v (M t) M' (P t) P' f (A.dkey zs.length (x t) (M t) (P t) (u t) x' M' P' u') z
+      (r.1 + A.payLand zs.length (x t) (M t) (P t) (u t) y) r.2.1 r.2.2.1
+    rw [add_dotProduct] at b
+    simp only [wayBack, ← ef, ← ey, ← er, on_add, add_dotProduct] at b c ⊢
+    linear_combination b + c
 
-/-- **Lives lived by the belief draw the forecast's pull.** `p` is the law of a life's surprises, the same whatever the weights are. -/
-theorem in_the_mean {O : Type*} [Fintype O] (p : O → ℝ) (zs : O → List (o → ℝ)) (x : o → ℝ) (M : Matrix o k ℝ)
-    {P : Matrix k k ℝ} (sym : Pᵀ = P) {u : ℝ → ι → ℝ} {u' : ι → ℝ} {t : ℝ} (hu : Runs u u' t)
-    (op : ∀ w, Open A v (zs w) x M P (u t)) :
+/-- The same at birth: only the weights move, and any weighing of lives weighs their pulls. -/
+theorem at_birth (hv : 0 < v) {O : Type*} [Fintype O] (p : O → ℝ) (zs : O → List (o → ℝ)) (x : o → ℝ) (M : Matrix o k ℝ)
+    {P : Matrix k k ℝ} (psd : P.PosSemidef) {u : ℝ → ι → ℝ} {u' : ι → ℝ} {t : ℝ} (hu : Runs u u' t) :
     HasDerivAt (fun s => ∑ w, p w * life A v (zs w) x M P (u s))
       ((∑ w, p w • (wayBack A v (zs w) x M P (u t)).2.2.2) ⬝ᵥ u') t := by
   rw [sum_dotProduct]
   refine HasDerivAt.fun_sum fun w _ => ?_
-  have a := life_runs A v (zs w) (x := fun _ => x) (M := fun _ => M) (P := fun _ => P) (x' := 0) (M' := 0) (P' := 0)
-    (fun i => hasDerivAt_const t (x i)) (fun i j => hasDerivAt_const t (M i j)) (fun i j => hasDerivAt_const t (P i j)) hu sym (op w)
+  have a := life_runs A hv (zs w) (x := fun _ => x) (M := fun _ => M) (P := fun _ => P) (x' := 0) (M' := 0) (P' := 0)
+    (fun i => hasDerivAt_const t (x i)) (fun i j => hasDerivAt_const t (M i j)) (fun i j => hasDerivAt_const t (P i j)) hu psd
   refine (a.const_mul (p w)).congr_deriv ?_
   simp [on_zero, smul_dotProduct]
 
@@ -295,18 +307,20 @@ theorem undone (M : Matrix o k ℝ) (P : Matrix k k ℝ) (f : k → ℝ) (z : o 
   ⟨add_sub_cancel_right _ _, sub_add_cancel _ _⟩
 
 omit [Fintype o] [Fintype k] in
-/-- **A pull told wrong costs the square of what is wrong**: the sure gain of the step it sets. -/
-theorem told_wrong (g e : ι → ℝ) {L : ℝ} (hL : 0 < L) :
-    ∑ i, (g i * ((g i + e i) / L) - L / 2 * ((g i + e i) / L) ^ 2)
-      = (∑ i, g i ^ 2 - ∑ i, e i ^ 2) / (2 * L) := by
-  rw [← sum_sub_distrib, sum_div]
+/-- **A pull told wrong costs the square of what is wrong**, where the return bends down by at most `L`. -/
+theorem told_wrong {F : (ι → ℝ) → ℝ} {u g : ι → ℝ} {L : ℝ} (hL : 0 < L)
+    (bend : ∀ h, F u + ∑ i, g i * h i - L / 2 * ∑ i, h i ^ 2 ≤ F (u + h)) (e : ι → ℝ) :
+    F u + (∑ i, g i ^ 2 - ∑ i, e i ^ 2) / (2 * L) ≤ F (u + fun i => (g i + e i) / L) := by
+  refine le_trans (le_of_eq ?_) (bend _)
+  rw [add_sub_assoc, mul_sum, ← sum_sub_distrib, ← sum_sub_distrib, sum_div]
+  congr 1
   refine sum_congr rfl fun i _ => ?_
   field_simp
   ring
 
 #print axioms by_the_new
 #print axioms life_runs
-#print axioms in_the_mean
+#print axioms at_birth
 #print axioms undone
 #print axioms told_wrong
 
