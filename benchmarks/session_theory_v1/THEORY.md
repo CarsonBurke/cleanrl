@@ -2851,6 +2851,17 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   sign: summed prices are O(T^(1/4)), the summed rise of the reference is cT/(2 kappa) less that. In td7_two_acts both sides of D's target are re-read with one
   version of the weights, which is the first pairing up to how far the learner lags (our reading, not measured). The second pairing, r + U+ - U + D+, needs no price at all and is
   exact for any reference U, but asks for a D that is told which weights are installed; a table read from replay is not.
+- **How far the rule is from the Bayes-optimal agent, and what later rows must be taken to bring** (gap_to_best.py: one free act a turn, pay theta a - a^2/2, one unknown,
+  solved exactly on a grid; lives of 10 to 100 turns, noise 1 to 100). All rules climb pay plus a^2 Om/(v + a^2 C). Loss over the best agent's:
+    later rows like the mean of the past (td7_two_acts v1, v2)   1.00 to 1.50, growing with the life
+    later acts that follow what is learnt                        1.00 to 9.9: explores nothing, every turn leaves the learning to the next
+    as informative as the act being weighed                      1.00 to 1.67
+    settled: as informative as the act the rule itself settles on    1.00 to 1.08
+    Om backed up under the rule itself (Astra's)                 1.00 to 1.08
+    one spread off 1.20 to 1.69, Thompson 1.51 to 1.75, pay alone up to 9.9
+  The settled form is closed and needs nothing but the rate of present rows, so v3 of the agent reads it from b's last episode. At noise 100 every such rule sits still
+  at m = 0 where the best agent jumps to 1.45, a loss of 7 percent: the price is flat there and a far act must be weighed as a whole. One dimension, no body, no net: a
+  bound for all lives is not proved, and nothing here says the network's prices are as good.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.
