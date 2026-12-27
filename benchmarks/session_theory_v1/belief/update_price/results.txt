@@ -2921,3 +2921,16 @@ how far the lasting moves of climb.py leave the held acts, in nats a turn = 6 (m
    move 0.05: 1.33 / 0.85
    move 0.10: 5.08 / 3.23
    move 0.20: 19.84 / 12.62
+== ages.py
+rule e=c/x | worth of a unit of x on its own path, weighed / unweighed | one improvement moves x/sqrt t to (from sqrt 2c)
+   c 0.1  | 5.5000 / 11.0000 | 4.472 (from 0.447)
+   c 0.3  | 2.1667 / 4.3333 | 2.582 (from 0.775)
+   c 1    | 1.0000 / 2.0000 | 1.414 (from 1.414)
+   c 3    | 0.6667 / 1.3333 | 0.816 (from 2.449)
+   c 10   | 0.5500 / 1.1000 | 0.447 (from 4.472)
+   from "hardly spends, floor .1": loss/sqrt N after each improvement 20.070 19.858 2.811 | rule settles at x >= 1.422 sqrt t
+   from "floor 1": loss/sqrt N after each improvement 2.985 2.975 2.811 | rule settles at x >= 1.422 sqrt t
+   from "spends hard, floor 10": loss/sqrt N after each improvement 10.113 2.811 | rule settles at x >= 1.422 sqrt t
+   keep x=y sqrt t, y 1.000: loss/sqrt N in the limit 3.000 (floor for unknown length 2.828)
+   keep x=y sqrt t, y 1.414: loss/sqrt N in the limit 2.828 (floor for unknown length 2.828)
+   keep x=y sqrt t, y 2.000: loss/sqrt N in the limit 3.000 (floor for unknown length 2.828)
