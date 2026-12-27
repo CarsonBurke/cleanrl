@@ -1925,3 +1925,21 @@ small luck 1 | 538626 weights, 8 lives of 1500 turns spread over 6000 | one-turn
    all weights ridge 10     | value change strays between lives by   2.44 (size of the mean change   1.44) | square over thought: misses as seen 0.4x, even chance 0.7x | error on the new life after learning one life 0.479, mean of all 0.453
    all weights ridge 1      | value change strays between lives by   6.86 (size of the mean change   5.81) | square over thought: misses as seen 0.4x, even chance 0.9x | error on the new life after learning one life 0.706, mean of all 0.507
    most memory 14.7 GiB
+
+== offset.py
+d 1 places 1: floor with one unknown error 2d(sqrt(N+1)-1) = [18, 61, 125], sqrt2 x 2d sqrt N = [28, 89, 179]
+d 1 places 1 carries b          | 20 +- 1, error over thought 0.8 | 66 +- 2, error over thought 1.0 | 132 +- 5, error over thought 0.9 | switches side at a place 3%
+d 1 places 1 takes it for noise | 47 +- 6, error over thought 8.1 | 465 +- 75, error over thought 29.3 | 1872 +- 309, error over thought 61.2 | switches side at a place 19%
+d 1 places 1 blind              | 49 +- 7, error over thought 12.9 | 488 +- 77, error over thought 44.6 | 1961 +- 315, error over thought 92.4 | switches side at a place 19%
+d 1 places 20: floor with one unknown error 2d(sqrt(N+1)-1) = [18, 61, 125], sqrt2 x 2d sqrt N = [28, 89, 179]
+d 1 places 20 carries b          | 18 +- 1, error over thought 0.8 | 61 +- 3, error over thought 1.1 | 131 +- 6, error over thought 1.0 | switches side at a place 13%
+d 1 places 20 takes it for noise | 20 +- 2, error over thought 1.7 | 116 +- 12, error over thought 8.9 | 453 +- 59, error over thought 22.4 | switches side at a place 7%
+d 1 places 20 blind              | 22 +- 2, error over thought 3.7 | 135 +- 16, error over thought 15.5 | 518 +- 71, error over thought 36.5 | switches side at a place 7%
+d 4 places 1: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sqrt2 x 2d sqrt N = [113, 358, 716]
+d 4 places 1 carries b          | 92 +- 3, error over thought 1.0 | 284 +- 8, error over thought 1.0 | 574 +- 14, error over thought 1.0
+d 4 places 1 takes it for noise | 124 +- 6, error over thought 1.8 | 700 +- 79, error over thought 5.2 | 2314 +- 335, error over thought 10.1
+d 4 places 1 blind              | 125 +- 8, error over thought 3.2 | 748 +- 88, error over thought 8.8 | 2516 +- 369, error over thought 16.3
+d 4 places 20: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sqrt2 x 2d sqrt N = [113, 358, 716]
+d 4 places 20 carries b          | 87 +- 3, error over thought 0.9 | 264 +- 7, error over thought 1.0 | 547 +- 13, error over thought 1.1
+d 4 places 20 takes it for noise | 107 +- 4, error over thought 1.0 | 360 +- 13, error over thought 1.3 | 773 +- 41, error over thought 1.8
+d 4 places 20 blind              | 106 +- 4, error over thought 1.9 | 363 +- 19, error over thought 2.5 | 844 +- 87, error over thought 3.8
