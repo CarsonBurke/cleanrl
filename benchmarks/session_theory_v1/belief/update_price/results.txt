@@ -540,3 +540,35 @@ held at 900k, pay a turn 18.28
   direction 3 acts by about 0.02: pay 18.44 by life [18.1 18.2 18.3 18.4 18.5 18.6 18.7 18.8] distance 0.41
   direction 3 acts by about 0.03: pay 17.97 by life [16.6 17.8 17.9 17.9 18.  18.3 18.4 18.7] distance 0.53
   direction 3 acts by about 0.04: pay 16.30 by life [15.7 15.9 16.  16.4 16.5 16.6 16.7 16.8] distance 1.06
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.05 -0.04 -0.21 -0.18 -0.12 -0.37 -0.08 -0.02 -0.1  -0.21] right sign 9/11 corr 0.54 err 0.410 
+  solve from nothing g 0.990 ridge 1e-04 [ 0.08  0.17  0.29 -0.16  0.11  0.16 -0.18 -0.02 -0.02  0.1  -0.14] right sign 9/11 corr 0.34 err 0.438 | unexplained 0.1462, own +- [0.01 0.02 0.03 0.02 0.02 0.02 0.02 0.01 0.01 0.02 0.02]
+  solve on top of critic g 0.990 ridge 1e-02 [ 0.06  0.08  0.   -0.22 -0.17 -0.11 -0.38 -0.09 -0.02 -0.1  -0.22] right sign 10/11 corr 0.57 err 0.401 | unexplained 0.9976, own +- [0.01 0.02 0.04 0.02 0.02 0.02 0.02 0.02 0.01 0.02 0.02]
+  solve from nothing g 0.999 ridge 1e-04 [ 0.11  0.23  0.39 -0.19  0.13  0.2  -0.23 -0.03 -0.02  0.15 -0.19] right sign 9/11 corr 0.33 err 0.418 | unexplained 0.2401, own +- [0.01 0.02 0.04 0.03 0.03 0.03 0.03 0.02 0.02 0.02 0.02]
+  solve from nothing g 1.000 ridge 1e-03 [ 1.24  2.76  4.91 -1.21  0.68  1.84 -1.9  -0.58  0.23  1.65 -1.57] right sign 8/11 corr 0.40 err 1.673 | unexplained 10.7794, own +- [0.08 0.15 0.25 0.19 0.16 0.16 0.18 0.12 0.1  0.13 0.15]
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.08  0.12  0.1  -0.22 -0.15 -0.18 -0.26 -0.07 -0.07 -0.12 -0.18] right sign 10/11 corr 0.54 err 0.511 
+  solve from nothing g 0.990 ridge 1e-06 [ 0.05  0.09  0.14 -0.12  0.08  0.12 -0.14 -0.01 -0.    0.06 -0.08] right sign 7/11 corr -0.02 err 0.608 | unexplained 0.1191, own +- [0.01 0.01 0.02 0.02 0.02 0.02 0.02 0.01 0.01 0.01 0.02]
+  solve on top of critic g 0.990 ridge 1e-03 [ 0.08  0.12  0.1  -0.24 -0.12 -0.16 -0.27 -0.06 -0.08 -0.11 -0.18] right sign 10/11 corr 0.49 err 0.511 | unexplained 0.9724, own +- [0.   0.01 0.02 0.02 0.01 0.01 0.02 0.01 0.01 0.01 0.01]
+  solve from nothing g 0.999 ridge 1e-06 [ 0.05  0.09  0.14 -0.15  0.1   0.15 -0.18 -0.   -0.01  0.09 -0.11] right sign 7/11 corr -0.10 err 0.604 | unexplained 0.2158, own +- [0.01 0.02 0.03 0.03 0.02 0.02 0.03 0.02 0.01 0.02 0.02]
+  solve from nothing g 1.000 ridge 1e-04 [-0.24 -0.4  -0.28 -1.28  0.8   1.16 -1.26  0.26 -0.21  0.71 -0.57] right sign 5/11 corr -0.53 err 1.025 | unexplained 6.0733, own +- [0.04 0.08 0.14 0.14 0.12 0.11 0.13 0.08 0.07 0.1  0.11]
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.05 -0.04 -0.21 -0.18 -0.12 -0.37 -0.08 -0.02 -0.1  -0.21] right sign 9/11 corr 0.54 err 0.410 
+  acts moved (own spreads)      [0.52 0.97 1.54 0.86 0.77 0.79 0.84 0.64 0.6  0.7  0.78]
+  shift of mean state foretold  [0.04 0.08 0.13 0.08 0.06 0.06 0.08 0.04 0.02 0.04 0.05]
+  shift of mean state real      [2.15 0.22 0.47 0.7  1.19 1.09 0.64 0.22 0.21 1.   0.77]
+  direction of shift, cosine    [-0.43  0.53 -0.17  0.5   0.56  0.44 -0.11 -0.38 -0.77  0.02  0.5 ]
+  distance to lived states real [2.14 0.23 0.31 0.31 1.08 1.11 0.93 0.33 0.45 0.71 1.  ]
+  rank agreement: foretold shift with real shift 0.04, with distance -0.29, with loss of pay -0.25 | acts moved with distance -0.55, with loss -0.24
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.08  0.12  0.1  -0.22 -0.15 -0.18 -0.26 -0.07 -0.07 -0.12 -0.18] right sign 10/11 corr 0.54 err 0.511 
+  acts moved (own spreads)      [0.36 0.73 1.26 0.88 0.82 0.79 0.82 0.66 0.61 0.69 0.78]
+  shift of mean state foretold  [0.04 0.08 0.13 0.08 0.07 0.11 0.12 0.04 0.04 0.05 0.06]
+  shift of mean state real      [0.34 0.79 0.52 0.71 0.83 1.05 0.4  0.48 0.42 2.54 0.24]
+  direction of shift, cosine    [ 0.48 -0.42  0.51 -0.24  0.2   0.29 -0.38  0.06 -0.27 -0.37 -0.42]
+  distance to lived states real [0.31 1.24 0.27 0.3  0.94 0.46 0.54 0.48 0.41 2.72 0.36]
+  rank agreement: foretold shift with real shift 0.24, with distance -0.17, with loss of pay -0.09 | acts moved with distance -0.25, with loss 0.02
