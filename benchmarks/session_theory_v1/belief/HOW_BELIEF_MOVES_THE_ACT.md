@@ -103,6 +103,13 @@ told Q if the held value is wrong. It fails at a sharp threshold, where only fin
 turns left; HalfCheetah never returns exactly, so it says nothing yet about what a reading here teaches elsewhere. That is
 the belief's job, and it is unproved that it does it well. (Refereed.)
 
+**Between two acts, through contacts, for any law (Astra; checked by hand).** Let X and Z be the misses at acts a and b of
+any forecast made before the reading at a, with root mean squares t_a and t_b. Forecasting the difference Y_b − Y_a as
+M_b − M_a + (r − 1)X, r = min(1, t_b/t_a), cuts its expected squared error by at least (t_a − t_b)₊²: at r = t_b/t_a the cut
+is at least (1 − r²)t_a² − 2(1 − r)t_a t_b = (t_a − t_b)². It holds for a biased net and needs only the ratio of the two
+spreads. So trying the act one knows less about surely teaches the comparison; trying the better known one may not. This is
+about knowing the difference, not about its being worth the price.
+
 With no noise a row's worth isn't a count to be bought up to √(κh). A row read exactly removes C Fᵀ(F C Fᵀ)⁺F C whatever its
 scale, and reading the same row again removes nothing.
 
