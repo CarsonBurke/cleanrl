@@ -5853,3 +5853,19 @@ case 6: size at no move 0.65 | rule moves 0.000, loss 1.9240858 | best found 1.9
 case 7: size at no move 0.91 | rule moves 0.000, loss 0.1660278 | best found 0.1660278 | best whole Gram 0.1660278
 body +1: lived pay 0.595534, first act .0001 more, change per unit: +0.1589
 body -1: lived pay 0.595534, first act .0001 more, change per unit: -0.3390
+== signed_departure_check.py
+information 32.31377484, brute 32.31377484
+information 33.36825874, brute 33.36825874
+information 48.62896922, brute 48.62896922
+contrast already there 0.01, need 0.3: go on by 0.0043 | grid 0.0043
+contrast already there 0.01, need 0.9: go on by 0.0779 | grid 0.0779
+contrast already there 0.01, need 4.0: go on by 0.9950 | grid 0.9950
+contrast already there 0.10, need 0.3: go on by 0.0405 | grid 0.0406
+contrast already there 0.10, need 0.9: go on by 0.2500 | grid 0.2500
+contrast already there 0.10, need 4.0: go on by 0.9501 | grid 0.9501
+contrast already there 0.50, need 0.3: go on by 0.0973 | grid 0.0973
+contrast already there 0.50, need 0.9: go on by 0.2727 | grid 0.2727
+contrast already there 0.50, need 4.0: go on by 0.7561 | grid 0.7561
+six acts: profile 10.844646, direct 10.844646
+six acts: profile 8.900357, direct 8.900357
+six acts: profile 10.231885, direct 10.231885
