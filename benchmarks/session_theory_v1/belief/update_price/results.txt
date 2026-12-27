@@ -2973,3 +2973,10 @@ free: a value for each place
    coin each turn                     share kept at 1e4 turns 0.990, 1e6 turns 0.998
    sides in turn                      share kept at 1e4 turns 0.990, 1e6 turns 0.998
    half push, half coin (same spend)  share kept at 1e4 turns 0.562, 1e6 turns 0.556
+== where.py
+time spent at places [0.515 0.47  0.015] | cost per unit taught r/g^2 [1.  4.  0.4]
+look only at place 0          | foretold 1.414 | lived 1.418+-0.017  1.406+-0.007  1.409+-0.003
+look only at place 1          | foretold 2.828 | lived 2.915+-0.030  2.876+-0.014  2.847+-0.006
+look only at place 2          | foretold 0.894 | lived 3.035+-0.313  1.581+-0.106  1.110+-0.036
+same push everywhere          | foretold 1.707 | lived 1.674+-0.013  1.689+-0.006  1.699+-0.003
+push^2 ~ taught per cost g^2/r | foretold 1.412 | lived 1.435+-0.016  1.412+-0.008  1.410+-0.004
