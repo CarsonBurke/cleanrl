@@ -14,26 +14,28 @@ import Mathlib.Tactic.Positivity
 
 `BamdpHeldVariation` has a trap: news costs a fixed `c`, pays only if used, and near the old way neither step pays alone. Here the old way is locally best at ACTING, so a small departure `w` costs only `a w² / 2`. What a small departure shows is of the same order, `w²`. So which is larger is settled at once, near nothing, and not over a hill.
 
-A hidden `θ` (mean square `τ`) is shown as `w θ + ξ`, `ξ` of mean square `v` and not going with `θ`. For `m` turns after, the agent acts by `r = s (w θ + ξ)`: `s` is how strongly it writes and uses what it saw. Each such turn pays `k θ r - b r² / 2`. Nothing else is assumed of the laws. `J w s` is the return of the life beside the old way `(0, 0)`.
+A hidden `θ` (mean nought, mean square `τ`) is shown as `w θ + ξ`, `ξ` of mean square `v` and not going with `θ`. For `m` turns after, the agent acts by `r = s (w θ + ξ)`: `s` is how strongly it writes and uses what it saw. Each such turn pays `k θ r - b r² / 2`. Nothing else is assumed of the laws. `J w s` is the return of the life beside the old way `(0, 0)`.
 
 * `life`: `J w s = m (k τ s w - b s² (w² τ + v) / 2) - a w² / 2`.
 * `never`: if `m k² τ² ≤ a b v`, no `w`, `s` beat the old way. (For laws that are not normal, a use that is not linear might.)
 * `at_once`: if `m k² τ² > a b v`, there are better ways as near to the old way as one likes, along a line.
-* `no_false_top`: any place where both slopes are nought is the old way, or is a best way of all.
+* `no_false_top`: any place where both slopes are nought is the old way, or is a best of all THESE ways.
 * `how_far`: a best way looks as far as `(w² τ + v)² = m k² τ² v / (a b)`.
 
-So in this family there is no trap: if looking pays at all, the return itself leads away from the old way, with no price on doubt, no bonus and no noise added for its sake, and it leads to nothing but a best way.
+So in this family there is no trap: if looking pays at all, the return itself leads away from beside the old way (at it, both slopes are nought), with no price on doubt, no bonus and no noise added for its sake, and it leads to nothing but a best way.
 
 **Reading.**
 * Whether to look is `m k² τ² / (a b v) > 1`: how long the news will serve, how much hangs on it, how little is known, how dear a departure is, and the noise. Each is in the one objective: none is set. The life must be long enough, and the return must be of the WHOLE life: over one turn, `m = 0`, looking never pays.
 * A return over the life that an agent is graded on is what makes it look. An agent whose memory is wiped, or whose credit is cut before the news has served, has a smaller `m`, and may rightly find that looking doesn't pay.
-* The less noise, the smaller the best departure and its cost: where little but the agent's own draws is random, and these it knows, small departures tell nearly all.
+* As the noise goes to nought so do the best departure and its cost (not steadily: from much noise to less, the departure first grows). Where little but the agent's own draws is random, and these it knows, small departures tell nearly all.
 
 ## Limits
 
+* `life` holds for any mean of `θ`, but if the mean isn't nought a steady act without a look does better than these ways.
+* Linear use. If `θ` is far from normal there can be a hill even so: `θ = ±10` with chance `.01` in all, else 0, `a = 1.3`, the rest 1. `never` holds, the best use of a look loses at `w = .1` and gains at `w = .5`.
 * The slope out is the product of the two, `m k τ s w`: at the old way itself, both slopes are nought, and an agent has to vary in `w` and `s` TOGETHER to leave (`BamdpShapeOfVariation`), or judge the use in hindsight (`BamdpWithin`).
 * One hidden number, one look, linear use, a pay that is quadratic near the old way. With several that don't touch one another the sums are apart (by hand).
-* It does NOT hold where a departure costs at first order (`c |w|`, a bound, a fall), nor where use is a choice between few acts with one strictly best: there a little news is worth nothing (known for long in economics, from memory: Radner and Stiglitz). Then the trap is real.
+* It does NOT hold where a departure costs at first order (`c |w|`, a bound, a fall), nor where use is a choice between few acts with one strictly best: there a little news is worth nothing at the order of its cost (known for long in economics, from memory: Radner and Stiglitz). Then the trap is real.
 * Returns in the mean; how many lives it takes to see the slope is `BamdpHowManyLives`.
 -/
 

@@ -9,15 +9,16 @@ An agent departs by `w s` at turn `s`, at the price `w ⬝ A w / 2`, sees `w s �
 
 * `rescaled`: look `c` times as far and read it `1 / c` as strongly. What is made of the hidden stays as it was. The price goes up by `c²`, the noise let in goes down by `c²`, and NOTHING else changes, however good or bad the agent is.
 * `balance`: so if no such change helps, the price of each look IS the noise that later acts let in by reading it: `w ⬝ A w / 2 = v ∑ j (r j s)²`.
-* `out_of_balance`: if not, rescaling saves as nearly as one likes the whole of `(√price - √noise)²`.
-* `best_if`: a shape is best of all if no departure, at any turn, costs less than the sum of the squares `(w ⬝ y)²` over all later uses, and those it makes cost just that. `read_right`: and `(w s ⬝ y) / v` is the weight with which the best reader reads that look.
+* `out_of_balance`: if not, for any one look, rescaling saves as nearly as one likes the whole of `(√price - √noise)²`.
+* `best_if`: a shape is best of all if no departure, at any turn, costs less than the sum of the squares `(w ⬝ y)²` over all later uses (prices here for `w` in units of the noise; for `w` as above it is `(w ⬝ y)² / v`), and those it makes cost just that. `read_right`: and `(w s ⬝ y) / v` is the weight with which the best reader reads that look.
 
-**Reading.** What a look is worth is how strongly the acts after it hang on it. An agent whose acts don't hang on what it saw has nothing to look for: its best look is none (`balance` with `r = 0`). One that reads strongly ought to look further. The balance can be checked on an agent with no measure of what it knows. It is no rule to install: it holds wherever the return can't be bettered.
+**Reading.** What a look is worth to a best reader is how strongly the acts after it hang on it. An agent whose acts don't hang on what it saw has nothing to look for: its best look is none (`balance` with `r = 0`). One that lets in more noise than its look cost gains by looking further AND reading less; looking further alone may lose. The balance can be checked on an agent with no measure of what it knows, but it asks how the pay bends in its acts, and how far the noise in what it read moves its later pay. It is no rule to install: it holds wherever the return can't be bettered.
 
 It also tells a poor agent from a good one: news that is read and wasn't paid for, or paid for and not read, is a loss of known size. By hand: a bonus for news shifts the balance, for it pays for looks whether or not an act reads them.
 
 ## Limits
 
+* `r` is a weight on things scaled so that a squared error costs 1. For an act whose pay bends by `b` the noise let in costs `b v r² / 2`.
 * The old way, no look and nothing read, is in balance too, `0 = 0`, also where it is a bad one. So the balance finds nothing by itself. What tells the old way from the best is `best_if`: whether some departure costs less than its use would be worth.
 * `balance` needs that departures show linearly and are read linearly, and that a price is the square of the departure. It is needed for a best way and not enough for one. `best_if` is enough, under all the limits of `BamdpShapeConvex`.
 * What an act shows without any departure, and is read as well, isn't in the balance: that has no price.
@@ -63,16 +64,21 @@ lemma as_is (Λ : Matrix d d ℝ) (A : Fin n → Matrix d d ℝ) (v : ℝ) (x : 
   have h := rescaled Λ A v x w r (c := fun _ => 1) fun _ => one_ne_zero
   simpa using h
 
+/-- Look `s` alone gone `c` times as far. -/
+noncomputable def further (w : Fin n → d → ℝ) (s : Fin n) (c : ℝ) : Fin n → d → ℝ := fun t => (if t = s then c else 1) • w t
+
+/-- Look `s` alone read `1 / c` as strongly. -/
+noncomputable def less (r : ι → Fin n → ℝ) (s : Fin n) (c : ℝ) : ι → Fin n → ℝ := fun j t => (if t = s then c else 1)⁻¹ * r j t
+
 /-- Rescaling the look `s` alone, by `c² = q`. -/
 lemma alone (Λ : Matrix d d ℝ) (A : Fin n → Matrix d d ℝ) (v : ℝ) (x : ι → d → ℝ) (w : Fin n → d → ℝ) (r : ι → Fin n → ℝ) (s : Fin n) {q : ℝ} (q0 : 0 < q) :
-    ∃ w' r', whole Λ A v x w' r' = whole Λ A v x w r - (price A w s + let_in v r s) + (q * price A w s + q⁻¹ * let_in v r s) := by
-  classical
+    whole Λ A v x (further w s √q) (less r s √q) = whole Λ A v x w r - (price A w s + let_in v r s) + (q * price A w s + q⁻¹ * let_in v r s) := by
   let c : Fin n → ℝ := fun t => if t = s then √q else 1
   have c0 : ∀ t, c t ≠ 0 := fun t => by
     simp only [c]; split_ifs
     · exact (Real.sqrt_pos.2 q0).ne'
     · exact one_ne_zero
-  refine ⟨_, _, (rescaled Λ A v x w r c0).trans ?_⟩
+  refine (rescaled Λ A v x w r c0).trans ?_
   rw [as_is Λ A v x w r, ← add_sum_erase univ _ (mem_univ s), ← add_sum_erase univ (fun s => price A w s + let_in v r s) (mem_univ s)]
   have rest : ∑ t ∈ univ.erase s, (c t ^ 2 * price A w t + (c t ^ 2)⁻¹ * let_in v r t) = ∑ t ∈ univ.erase s, (price A w t + let_in v r t) := sum_congr rfl fun t ht => by
     simp [c, ne_of_mem_erase ht]
@@ -87,7 +93,7 @@ lemma price_pos (w : Fin n → d → ℝ) (s : Fin n) : 0 ≤ price A w s := div
 
 /-- **Out of balance is a loss of known size**, or as near to it as one likes. -/
 theorem out_of_balance (Λ : Matrix d d ℝ) {v : ℝ} (v0 : 0 ≤ v) (x : ι → d → ℝ) (w : Fin n → d → ℝ) (r : ι → Fin n → ℝ) (s : Fin n) {e : ℝ} (e0 : 0 < e) :
-    ∃ w' r', whole Λ A v x w' r' ≤ whole Λ A v x w r - (√(price A w s) - √(let_in v r s)) ^ 2 + e := by
+    ∃ c : ℝ, 0 < c ∧ whole Λ A v x (further w s c) (less r s c) ≤ whole Λ A v x w r - (√(price A w s) - √(let_in v r s)) ^ 2 + e := by
   have X0 := price_pos hA w s
   have Y0 : 0 ≤ let_in v r s := mul_nonneg v0 (sum_nonneg fun j _ => sq_nonneg _)
   set X := price A w s with hX
@@ -101,8 +107,8 @@ theorem out_of_balance (Λ : Matrix d d ℝ) {v : ℝ} (v0 : 0 ≤ v) (x : ι �
   have a0 : 0 < X + g := by linarith
   have b0 : 0 < Y + g := by linarith
   have q0 : 0 < √((Y + g) / (X + g)) := Real.sqrt_pos.2 (div_pos b0 a0)
-  obtain ⟨w', r', h⟩ := alone Λ A v x w r s q0
-  refine ⟨w', r', ?_⟩
+  have h := alone Λ A v x w r s q0
+  refine ⟨_, Real.sqrt_pos.2 q0, ?_⟩
   rw [h, ← hX, ← hY]
   have key : √((Y + g) / (X + g)) * (X + g) + (√((Y + g) / (X + g)))⁻¹ * (Y + g) = 2 * √((X + g) * (Y + g)) := by
     have pq : ∀ P Q : ℝ, 0 < P → 0 < Q → Q / P * P ^ 2 + (Q / P)⁻¹ * Q ^ 2 = 2 * (P * Q) := fun P Q hP hQ => by field_simp; ring
@@ -116,13 +122,13 @@ theorem out_of_balance (Λ : Matrix d d ℝ) {v : ℝ} (v0 : 0 ≤ v) (x : ι �
   linarith
 
 /-- **The price of a look is the noise that is let in by reading it**, if nothing is to be won by looking further and reading less, or the other way. -/
-theorem balance (Λ : Matrix d d ℝ) {v : ℝ} (v0 : 0 ≤ v) (x : ι → d → ℝ) (w : Fin n → d → ℝ) (r : ι → Fin n → ℝ) (best : ∀ w' r', whole Λ A v x w r ≤ whole Λ A v x w' r') (s : Fin n) :
+theorem balance (Λ : Matrix d d ℝ) {v : ℝ} (v0 : 0 ≤ v) (x : ι → d → ℝ) (w : Fin n → d → ℝ) (r : ι → Fin n → ℝ) (s : Fin n) (best : ∀ c : ℝ, 0 < c → whole Λ A v x w r ≤ whole Λ A v x (further w s c) (less r s c)) :
     price A w s = let_in v r s := by
   have X0 := price_pos hA w s
   have Y0 : 0 ≤ let_in v r s := mul_nonneg v0 (sum_nonneg fun j _ => sq_nonneg _)
   have h : (√(price A w s) - √(let_in v r s)) ^ 2 ≤ 0 := le_of_forall_pos_le_add fun e e0 => by
-    obtain ⟨w', r', h⟩ := out_of_balance hA Λ v0 x w r s e0
-    linarith [best w' r']
+    obtain ⟨c, c0, h⟩ := out_of_balance hA Λ v0 x w r s e0
+    linarith [best c c0]
   have h0 : √(price A w s) = √(let_in v r s) := by
     have := pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h (sq_nonneg _))
     linarith

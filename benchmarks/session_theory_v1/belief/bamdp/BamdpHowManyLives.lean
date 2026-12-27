@@ -16,7 +16,7 @@ At each try the agent does any `z` it likes, by all it has seen so far, and is s
 
 * For ONE place, there or not, `spread` gives `v / gain²`: what it takes to see any gain of that size. The slope of `BamdpShapeOfVariation` costs more than that by as much as `E[w²] E[r²]` is below `A B`.
 * The price is the number of places the link could be, `D D'`, WHERE ALL PLACES SHARE ONE BUDGET, `|w|² ≤ A`, `|r|² ≤ B`. That is so when a departure costs its square, summed over the directions. Then a better rule of learning, critic or law of noise doesn't get below it. If instead each direction may go to its own bound at once, `A B` grows with the places and this bound has no `D D'` left: many can be tried in one go.
-* What helps is in the formula: fewer places (what looking and using can be is not any weight), less noise (whatever the agent knows, its own draws first, isn't noise), or MORE SHOWN than the return: `G²` sums over all `d` numbers. This is a lower side, so it says only that fewer tries aren't ruled out then, and that the summed square of what is shown, over the noise, must come to the order of `D D'` for few to do.
+* What helps is in the formula: fewer places (what looking and using can be is not any weight), less noise (whatever the agent knows, its own draws first, isn't noise), or MORE SHOWN than the return: `G²` sums over all `d` numbers. This is a lower side, so it says only that fewer tries aren't ruled out then, and that the summed square of what is shown, over the noise and summed over the PLACES too, must come to the order of `D D'` for few to do.
 
 ## Limits
 

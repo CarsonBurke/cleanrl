@@ -14,7 +14,7 @@ The world answers by any law that hangs on all that was seen and done. A way (`W
 **Reading.** At one `C`, `n` grows with the LOG of the number of ways. Two ways that act alike are one way to the record, however they differ inside. So:
 
 * What has to be tried is what the world has to answer: acts. Keeping, writing and reading can be judged on lives already lived, by ways that didn't keep, write or read so.
-* So of the trap of `BamdpHeldVariation` one part goes: KEEPING needn't vary at all, for the record keeps. Looking has to, and so have the ACTS by which news is used: they must have come after looks on record, with some chance, though they need not have hung on what was seen. With no looks, or none of those acts, there is no `C`. If they are `m` acts, each taken by itself with chance `t`, `C` is `t ^ -m`, as bad as the trap.
+* So of the trap of `BamdpHeldVariation` one part goes: KEEPING needn't vary at all, for the record keeps. Looking has to, and so have the ACTS by which news is used: they must have come after looks on record, with some chance, though they need not have hung on what was seen. With no looks, or none of those acts, there is no `C`. If they are `m` acts, each taken by itself with chance `t`, after a look with chance `q`, `C` is `1 / (q t ^ m)`, as bad as the trap.
 * The number of lives goes as `C² log N`, and `C` can hide an `N`: ways that surely do `N` different acts at the same sight force `C ≥ N`. So the gain over trying is for ways that differ inside and not in how rare their acts are.
 * It asks that the record hold what was SEEN, not what the way wrote of it.
 

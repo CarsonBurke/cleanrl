@@ -6,21 +6,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# The shape of the variation has no false top
+# In the shapes of the variation, a bound on the loss of a life is one hill
 
 `BamdpNoTrap` had one hidden number and one look. Here are many, tied together as they may be, and a life of any length.
 
 `U t` is the covariance of the agent's departures at turn `t`, over the noise: how far it varies, and which things vary TOGETHER. Its cost is linear in it, `tr (A t U t) / 2`, where the old way is locally best at acting. What is still not known after turns `s < t` is `S⁻¹`, `S = Λ + ∑ U s`, with `Λ` what was known at birth. At turn `t` the things that matter for use are `x t i`, and not knowing them costs `x ⬝ S⁻¹ x`. `loss` is the sum over the life.
 
 * `least`: no linear reader of what was seen has a smaller mean square error for `x` than `x ⬝ S⁻¹ x`.
-* `mixes`: `loss` at a mean of shapes is at most the mean of the losses. So it is convex in the shape of the variation, over the whole life at once. Also: to make the shape hang on lots, or on what was seen, gains nothing over its mean.
-* `no_false_top`: if no small step from `U` towards `U'` helps, `U'` is no better than `U`. So the slope of the return in the shape leads to a best shape, from anywhere.
+* `mixes`: `loss` at a mean of shapes is at most the mean of the losses. So it is convex in the shape of the variation, over the whole life at once. Also: to make the shape hang on lots gains nothing over its mean. By hand, for normal laws and prices and uses that don't hang on what was seen, nor does making it hang on that.
+* `no_false_top`: if no small step from `U` towards `U'` helps, `U'` is no better than `U`. So the slope of `loss` in the shape leads to a best shape, from anywhere.
 * `early`: if a departure costs the same at all turns, all looking may as well be at the first.
 
-**Reading.** In the WEIGHTS of an agent, or in means, the way from not looking to looking can be flat or a trap. In the covariance of what it does it is not, within the limits below: there the return of the life is one hill, and which directions are worth looking in, how far, and which must go together, comes out as its top. Nothing is set by hand: no bonus and no price on doubt. The doubt is here in the proof, as what the return hangs on; the agent need hold no such thing.
+**Reading.** In the WEIGHTS of an agent, or in means, the way from not looking to looking can be flat or a trap. For `loss`, in the covariances, it is not: that is one hill, and which directions are worth looking in, how far, and which must go together, comes out as its top. Nothing is set by hand: no bonus and no price on doubt. The doubt is here in the proof, as what the return hangs on; the agent need hold no such thing.
 
 ## Limits
 
+* **`loss U` is NOT the return of an agent that draws one departure a turn with covariance `U`.** It is what that agent loses at least. Its true return can have a false top, by a worked case with one look: known precisions 1, 1, noise 1, uses `(1, 0)` and `(0, √.1)`, prices `.3114` and `.000107`; no small step helps from about `diag (1, 0)`, loss about `.91`, nor from about `diag (0, 100)`, loss about `1.02` (by numbers). Over many like turns, where what is shown comes near its mean, the two should come together; not shown.
 * What is hidden enters what is seen linearly, noise and doubt as if normal, and the pay is quadratic near the old way. That `loss` is what such a life loses beside one who knows, is by hand.
 * Looking and using are apart: what the acts of use show by the way is left out. It can only lower the doubt, but then the loss is no longer shown to be convex.
 * A turn has one departure, of rank one. Its covariance over lots is `U t`, and by `mixes` a life lived so loses at least `loss U`; how much more isn't shown. Over many turns that are alike it should be little.
