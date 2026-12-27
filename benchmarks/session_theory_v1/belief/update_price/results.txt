@@ -522,3 +522,21 @@ held at 900k, pay a turn 18.28
    acts lived in the window differ from the held ones by [0.077 0.157 0.123 0.126 0.181 0.167]
        0 updates   [ 0.08  0.12  0.1  -0.22 -0.15 -0.17 -0.26 -0.07 -0.07 -0.12 -0.19] | right sign 10/11 corr 0.54 err 0.509, random only corr -0.07
    31000 updates   [ 0.1   0.14  0.13 -0.32 -0.17 -0.17 -0.35 -0.09 -0.07 -0.13 -0.29] | right sign 10/11 corr 0.45 err 0.507, random only corr -0.23
+700k stall of price: pay by life [18.4 18.4 18.5 18.7 18.7 18.8 18.8 18.9] distance to nearest lived state 0.33
+  direction 0 acts by about 0.01: pay 18.18 by life [17.4 17.9 18.  18.3 18.3 18.3 18.4 18.7] distance 0.89
+  direction 0 acts by about 0.02: pay 18.29 by life [17.7 17.9 17.9 18.5 18.6 18.6 18.6 18.8] distance 0.65
+  direction 0 acts by about 0.03: pay 18.11 by life [17.6 17.8 18.  18.  18.2 18.3 18.5 18.5] distance 1.04
+  direction 0 acts by about 0.04: pay 17.55 by life [17.  17.2 17.5 17.6 17.6 17.7 17.8 18.1] distance 1.62
+  direction 3 acts by about 0.01: pay 18.73 by life [18.4 18.6 18.6 18.8 18.8 18.9 18.9 18.9] distance 0.27
+  direction 3 acts by about 0.02: pay 18.76 by life [18.1 18.8 18.8 18.8 18.9 18.9 18.9 18.9] distance 0.25
+  direction 3 acts by about 0.03: pay 18.66 by life [18.2 18.5 18.7 18.7 18.7 18.8 18.8 18.8] distance 0.26
+  direction 3 acts by about 0.04: pay 16.83 by life [14.8 15.3 15.6 16.9 17.5 17.5 18.5 18.6] distance 1.07
+700k stall of small: pay by life [17.8 18.5 18.5 18.6 18.8 18.8 18.8 18.8] distance to nearest lived state 0.43
+  direction 0 acts by about 0.01: pay 18.57 by life [17.8 18.5 18.5 18.7 18.7 18.8 18.8 18.9] distance 0.37
+  direction 0 acts by about 0.02: pay 18.27 by life [17.5 18.2 18.2 18.2 18.3 18.4 18.7 18.7] distance 0.82
+  direction 0 acts by about 0.03: pay 17.75 by life [17.4 17.4 17.6 17.6 17.6 17.9 18.  18.4] distance 0.74
+  direction 0 acts by about 0.04: pay 17.23 by life [17.  17.1 17.1 17.2 17.2 17.2 17.5 17.5] distance 0.76
+  direction 3 acts by about 0.01: pay 18.73 by life [18.7 18.7 18.7 18.7 18.7 18.7 18.8 18.9] distance 0.29
+  direction 3 acts by about 0.02: pay 18.44 by life [18.1 18.2 18.3 18.4 18.5 18.6 18.7 18.8] distance 0.41
+  direction 3 acts by about 0.03: pay 17.97 by life [16.6 17.8 17.9 17.9 18.  18.3 18.4 18.7] distance 0.53
+  direction 3 acts by about 0.04: pay 16.30 by life [15.7 15.9 16.  16.4 16.5 16.6 16.7 16.8] distance 1.06
