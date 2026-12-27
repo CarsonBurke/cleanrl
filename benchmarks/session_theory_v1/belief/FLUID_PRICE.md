@@ -3,6 +3,14 @@
 Status: by hand, refereed (one formula and several statements corrected). A limit, not a bound: belief spread small, precision growing smoothly, places in
 their steady range. No claim yet about the exact problem beyond the two orders it reproduces.
 
+**Exact in one case.** For the scalar body with both numbers unknown, a fixed smooth prior and the start of life, 2H√(κn)
+averaged over the prior is the exact leading term of the best excess over all policies as n grows
+(proofs/AstraFluidLQ.md, refereed). Any policy that attains it must have bought nearly all that precision within a vanishing
+share of the life. Everything else here is still a smooth-limit approximation. Two warnings from the same work: precision
+alone can miss the value in mid-life, when the drift of the best act from past acts matters; and a value equal to this one
+to leading order can make a greedy agent stay at act 0 for ever (B symmetric about 0), so being right to leading order
+does not make the greedy step on it right.
+
 ## Setting
 
 One direction of the body matters to the best act. p = precision held about it, h = turns left.
