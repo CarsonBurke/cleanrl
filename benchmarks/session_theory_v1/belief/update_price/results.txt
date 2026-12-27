@@ -4697,3 +4697,94 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   climb disc wide step  30 moved 0.249 | foretold avg +1.60, avg wide -6.38, disc +1.62, disc wide -4.07 | real -7.03 (+-0.05) fallen 0.122 | avg worth of rows 15, below zero 0.52
   climb disc wide step 100 moved 0.232 | foretold avg -0.23, avg wide -3.44, disc -0.45, disc wide -2.24 | real -4.99 (+-0.04) fallen 0.004 | avg worth of rows 242, below zero 0.50
   climb disc wide step 300 moved 0.463 | foretold avg -10.98, avg wide +5.00, disc -7.56, disc wide +1.57 | real -14.17 (+-0.05) fallen 0.980 | avg worth of rows 1, below zero 0.53
+== here.py
+doubt before the past rows 0.1703, after 0.1577, likeliest rate 0.0e+00 (weight 0.04)
+early here luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 6.27 | critic slope at mean act 3.72 | quiet pay 11.024
+  turn   501 | lived pay 9.39 | critic slope at mean act 4.98 | quiet pay 9.507
+  turn  2500 | lived pay 9.05 | critic slope at mean act 5.59 | quiet pay 9.874
+  turn  5000 | lived pay 8.72 | critic slope at mean act 6.54 | quiet pay 10.035
+  turn  7500 | lived pay 8.15 | critic slope at mean act 6.89 | quiet pay 8.563
+  turn 10000 | lived pay 9.54 | critic slope at mean act 5.92 | quiet pay 9.613
+  turn 12500 | lived pay 9.47 | critic slope at mean act 7.20 | quiet pay 11.091
+  turn 15000 | lived pay 10.23 | critic slope at mean act 7.55 | quiet pay 10.934
+  turn 17500 | lived pay 10.57 | critic slope at mean act 6.69 | quiet pay 11.440
+  turn 20000 | lived pay 10.95 | critic slope at mean act 7.30 | quiet pay 10.969
+  turn 22500 | lived pay 10.46 | critic slope at mean act 6.80 | quiet pay 11.435
+  turn 25000 | lived pay 10.95 | critic slope at mean act 6.65 | quiet pay 11.712
+  turn 27500 | lived pay 7.72 | critic slope at mean act 9.81 | quiet pay 10.928
+  turn 30000 | lived pay 10.25 | critic slope at mean act 8.51 | quiet pay 11.944
+  turn 32500 | lived pay 9.58 | critic slope at mean act 10.59 | quiet pay 11.826
+  turn 35000 | lived pay 11.08 | critic slope at mean act 7.88 | quiet pay 11.219
+  turn 37500 | lived pay 10.73 | critic slope at mean act 6.71 | quiet pay 12.308
+  turn 40000 | lived pay 11.09 | critic slope at mean act 6.71 | quiet pay 11.504
+  turn 42500 | lived pay 10.23 | critic slope at mean act 10.91 | quiet pay 7.805
+  turn 45000 | lived pay 7.86 | critic slope at mean act 12.44 | quiet pay 11.323
+  turn 47500 | lived pay 10.25 | critic slope at mean act 8.42 | quiet pay 11.468
+  turn 50000 | lived pay 11.09 | critic slope at mean act 6.57 | quiet pay 10.679
+doubt before the past rows 0.1703, after 0.1577, likeliest rate 0.0e+00 (weight 0.04)
+early recent luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 5.60 | critic slope at mean act 4.16 | quiet pay 10.562
+  turn   501 | lived pay 9.98 | critic slope at mean act 4.92 | quiet pay 10.522
+  turn  2500 | lived pay 9.81 | critic slope at mean act 5.05 | quiet pay 9.818
+  turn  5000 | lived pay 5.09 | critic slope at mean act 5.67 | quiet pay 9.567
+  turn  7500 | lived pay 4.50 | critic slope at mean act 4.67 | quiet pay 9.069
+  turn 10000 | lived pay 10.74 | critic slope at mean act 5.33 | quiet pay 10.698
+  turn 12500 | lived pay 10.47 | critic slope at mean act 4.85 | quiet pay 10.649
+  turn 15000 | lived pay 10.47 | critic slope at mean act 5.48 | quiet pay 10.215
+  turn 17500 | lived pay 9.80 | critic slope at mean act 5.68 | quiet pay 11.630
+  turn 20000 | lived pay 11.60 | critic slope at mean act 5.06 | quiet pay 11.136
+  turn 22500 | lived pay 8.78 | critic slope at mean act 4.73 | quiet pay 11.292
+  turn 25000 | lived pay 7.90 | critic slope at mean act 7.95 | quiet pay 11.620
+  turn 27500 | lived pay 8.89 | critic slope at mean act 4.27 | quiet pay 11.336
+  turn 30000 | lived pay 10.93 | critic slope at mean act 5.72 | quiet pay 12.281
+  turn 32500 | lived pay 11.37 | critic slope at mean act 4.10 | quiet pay 11.468
+  turn 35000 | lived pay 11.37 | critic slope at mean act 4.57 | quiet pay 11.629
+  turn 37500 | lived pay 11.42 | critic slope at mean act 4.97 | quiet pay 12.332
+  turn 40000 | lived pay 11.90 | critic slope at mean act 4.84 | quiet pay 12.490
+  turn 42500 | lived pay 9.10 | critic slope at mean act 5.15 | quiet pay 11.654
+  turn 45000 | lived pay 9.22 | critic slope at mean act 5.59 | quiet pay 11.191
+  turn 47500 | lived pay 11.19 | critic slope at mean act 6.33 | quiet pay 11.762
+  turn 50000 | lived pay 11.44 | critic slope at mean act 6.11 | quiet pay 11.922
+== oneerr.py (slope finished; one crashed on a name clash; path cancelled after collapse; landing spread wrongly read through the moving trunk)
+early slope luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 5.88 | acts moved 0.234 | size of the critic part 101.11, of the surprise part 4115.14, surprise rms 5.793 mean +1.121 | quiet pay 9.848
+  turn   501 | lived pay 9.71 | acts moved 0.373 | size of the critic part 145.15, of the surprise part 4608.42, surprise rms 6.749 mean +1.171 | quiet pay 9.803
+  turn  2500 | lived pay 9.39 | acts moved 0.371 | size of the critic part 139.96, of the surprise part 5063.56, surprise rms 8.071 mean +0.343 | quiet pay 5.881
+  turn  5000 | lived pay 3.14 | acts moved 0.573 | size of the critic part 151.77, of the surprise part 54993.89, surprise rms 37.072 mean -3.541 | quiet pay 6.981
+  turn  7500 | lived pay 6.62 | acts moved 0.459 | size of the critic part 175.15, of the surprise part 4048.94, surprise rms 9.035 mean +0.039 | quiet pay 10.315
+  turn 10000 | lived pay 9.21 | acts moved 0.452 | size of the critic part 178.01, of the surprise part 4959.33, surprise rms 10.480 mean -0.300 | quiet pay 10.386
+  turn 12500 | lived pay 9.49 | acts moved 0.477 | size of the critic part 182.00, of the surprise part 25549.96, surprise rms 19.345 mean -0.147 | quiet pay 9.035
+  turn 15000 | lived pay 9.84 | acts moved 0.473 | size of the critic part 201.22, of the surprise part 26661.96, surprise rms 16.824 mean +0.149 | quiet pay 10.868
+  turn 17500 | lived pay 10.35 | acts moved 0.446 | size of the critic part 180.28, of the surprise part 3410.70, surprise rms 7.920 mean +0.545 | quiet pay 11.176
+  turn 20000 | lived pay 10.64 | acts moved 0.420 | size of the critic part 135.80, of the surprise part 2545.53, surprise rms 5.912 mean +0.703 | quiet pay 12.026
+  turn 22500 | lived pay 10.62 | acts moved 0.467 | size of the critic part 173.04, of the surprise part 3744.45, surprise rms 8.559 mean +0.258 | quiet pay 11.076
+  turn 25000 | lived pay 10.86 | acts moved 0.484 | size of the critic part 142.78, of the surprise part 3179.63, surprise rms 7.323 mean +0.452 | quiet pay 11.660
+  turn 27500 | lived pay 6.84 | acts moved 0.531 | size of the critic part 181.62, of the surprise part 14842.09, surprise rms 21.966 mean -2.729 | quiet pay 8.273
+  turn 30000 | lived pay 9.16 | acts moved 0.468 | size of the critic part 178.98, of the surprise part 8694.02, surprise rms 9.294 mean +0.491 | quiet pay 11.348
+  turn 32500 | lived pay 10.88 | acts moved 0.451 | size of the critic part 139.83, of the surprise part 2849.46, surprise rms 6.910 mean +0.321 | quiet pay 10.959
+  turn 35000 | lived pay 11.16 | acts moved 0.468 | size of the critic part 153.31, of the surprise part 3216.97, surprise rms 6.589 mean +0.549 | quiet pay 12.086
+  turn 37500 | lived pay 11.14 | acts moved 0.471 | size of the critic part 165.15, of the surprise part 3642.15, surprise rms 7.429 mean +0.259 | quiet pay 11.605
+  turn 40000 | lived pay 11.20 | acts moved 0.472 | size of the critic part 182.85, of the surprise part 3738.38, surprise rms 7.403 mean +0.097 | quiet pay 11.660
+  turn 42500 | lived pay 10.94 | acts moved 0.470 | size of the critic part 157.31, of the surprise part 4935.82, surprise rms 6.293 mean +0.301 | quiet pay 12.540
+  turn 45000 | lived pay 11.49 | acts moved 0.496 | size of the critic part 237.88, of the surprise part 13319.81, surprise rms 12.163 mean +0.117 | quiet pay 11.301
+  turn 47500 | lived pay 10.46 | acts moved 0.462 | size of the critic part 162.50, of the surprise part 3784.15, surprise rms 6.863 mean -0.271 | quiet pay 12.420
+  turn 50000 | lived pay 11.47 | acts moved 0.470 | size of the critic part 214.83, of the surprise part 5814.32, surprise rms 8.656 mean +0.007 | quiet pay 12.167
+mean lived 9.74
+early path luck 0 | quiet pay before 11.515 (+-0.029)
+  turn   101 | lived pay 5.34 | acts moved 0.396 | size of the critic part 31.05, of the surprise part 4046.62, surprise rms 6.861 mean -0.238 | quiet pay 6.213
+  turn   501 | lived pay 4.04 | acts moved 0.605 | size of the critic part 27.77, of the surprise part 4232.76, surprise rms 10.711 mean -3.197 | quiet pay 0.812
+  turn  2500 | lived pay 1.17 | acts moved 1.088 | size of the critic part 8.17, of the surprise part 2243.09, surprise rms 7.444 mean -6.147 | quiet pay -0.623
+  turn  5000 | lived pay -0.47 | acts moved 0.931 | size of the critic part 10.44, of the surprise part 1113.92, surprise rms 6.143 mean -5.521 | quiet pay -0.597
+  turn  7500 | lived pay -0.54 | acts moved 0.853 | size of the critic part 0.18, of the surprise part 610.69, surprise rms 4.870 mean -4.799 | quiet pay -0.597
+  turn 10000 | lived pay -0.54 | acts moved 0.884 | size of the critic part 0.29, of the surprise part 259.76, surprise rms 4.458 mean -4.282 | quiet pay -0.597
+== surprise.py
+at 100,000 | surprise rms 6.42, mean +1.647, of which carried by the body over turns (mean per body rms) 0.597
+  size of mean slope: critic part 24.079, surprise part 38.215, sum (true) 52.301 | cosine critic-true 0.74
+  one row: critic part 139.8, surprise part 6766.1 | rows for parity: critic part 34, surprise part 31347
+at 300,000 | surprise rms 4.13, mean +1.231, of which carried by the body over turns (mean per body rms) 0.310
+  size of mean slope: critic part 21.694, surprise part 12.693, sum (true) 19.819 | cosine critic-true 0.82
+  one row: critic part 166.7, surprise part 2985.5 | rows for parity: critic part 59, surprise part 55318
+at 700,000 | surprise rms 1.15, mean +1.044, of which carried by the body over turns (mean per body rms) 0.028
+  size of mean slope: critic part 29.721, surprise part 6.812, sum (true) 35.337 | cosine critic-true 0.99
+  one row: critic part 80.5, surprise part 440.3 | rows for parity: critic part 7, surprise part 4177
