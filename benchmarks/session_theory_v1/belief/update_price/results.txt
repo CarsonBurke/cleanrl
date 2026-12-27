@@ -1066,3 +1066,65 @@ small states of last 50000, rate 0e+00, luck 1 | start 18.45 | life, by 1000 [17
       error of the pooled mean [0.22 0.39 0.65 0.17 0.24 0.45 0.31 0.25 0.32 0.39 0.45] | one life alone: mean err 1.23, right sign 49%
   400 turns on: pay alone, first order [-0.61 -1.42 -2.23  0.13 -0.37 -2.03  2.07  0.81 -1.1   0.44 -0.23] right sign 5/11 corr -0.41 err 1.380
       error of the pooled mean [0.58 1.03 1.67 0.57 0.56 1.01 0.95 0.56 0.74 0.92 1.06] | one life alone: mean err 2.66, right sign 50%
+
+== rate.py
+price states of last 50000, rate 3e-06, luck 0 | start 18.38 | life, by 1000 [17.56 18.5  18.58 18.46 18.81 18.95 19.12 18.83 19.39 19.32 19.37 18.74] mean 18.80, last half 19.13 | end 19.05 | acts moved [0.04 0.06 0.07 0.1 ]
+  move of last   10 turns: slope now along it +0.0016, cosine +0.0598 (+-0.0025)
+  move of last   50 turns: slope now along it +0.0006, cosine +0.0128 (+-0.0023)
+  move of last  200 turns: slope now along it +0.0025, cosine +0.0139 (+-0.0016)
+  move of last 1000 turns: slope now along it +0.0149, cosine +0.0213 (+-0.0016)
+  move of last 4000 turns: slope now along it +0.0590, cosine +0.0223 (+-0.0017)
+small states of last 50000, rate 3e-06, luck 0 | start 18.45 | life, by 1000 [17.11 17.63 18.35 18.85 17.3  19.09 19.04 19.26 19.38 19.47 19.22 19.19] mean 18.66, last half 19.26 | end 19.29 | acts moved [0.05 0.07 0.07 0.09]
+  move of last   10 turns: slope now along it +0.0017, cosine +0.0667 (+-0.0024)
+  move of last   50 turns: slope now along it +0.0009, cosine +0.0166 (+-0.0030)
+  move of last  200 turns: slope now along it +0.0027, cosine +0.0169 (+-0.0019)
+  move of last 1000 turns: slope now along it +0.0171, cosine +0.0264 (+-0.0021)
+  move of last 4000 turns: slope now along it +0.0635, cosine +0.0262 (+-0.0021)
+price states of last 50000, rate 1e-05, luck 0 | start 18.38 | life, by 1000 [17.   17.33 19.13 18.76 17.   18.98 18.61 19.05 17.38 18.41 17.81 19.1 ] mean 18.21, last half 18.39 | end 19.03 | acts moved [0.07 0.09 0.12 0.11]
+  move of last   10 turns: slope now along it +0.0034, cosine +0.0409 (+-0.0015)
+  move of last   50 turns: slope now along it -0.0049, cosine -0.0104 (+-0.0018)
+  move of last  200 turns: slope now along it -0.0018, cosine +0.0006 (+-0.0012)
+  move of last 1000 turns: slope now along it +0.0127, cosine +0.0087 (+-0.0006)
+  move of last 4000 turns: slope now along it +0.0453, cosine +0.0084 (+-0.0004)
+small states of last 50000, rate 1e-05, luck 0 | start 18.45 | life, by 1000 [17.23 17.29 18.27 18.83 18.51 18.84 18.92 19.14 19.38 19.44 19.35 19.33] mean 18.71, last half 19.26 | end 19.19 | acts moved [0.08 0.1  0.11 0.14]
+  move of last   10 turns: slope now along it +0.0021, cosine +0.0318 (+-0.0021)
+  move of last   50 turns: slope now along it -0.0036, cosine -0.0146 (+-0.0019)
+  move of last  200 turns: slope now along it -0.0019, cosine -0.0032 (+-0.0013)
+  move of last 1000 turns: slope now along it +0.0082, cosine +0.0066 (+-0.0008)
+  move of last 4000 turns: slope now along it +0.0393, cosine +0.0081 (+-0.0005)
+price states of last 50000, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [17.85 18.44 19.   19.19 18.81 19.41 18.92 19.18 19.35 18.59 19.15 19.38] mean 18.94, last half 19.09 | end 19.14 | acts moved [0.09 0.1  0.12 0.13]
+  move of last   10 turns: slope now along it -0.0022, cosine -0.0115 (+-0.0020)
+  move of last   50 turns: slope now along it -0.0072, cosine -0.0187 (+-0.0012)
+  move of last  200 turns: slope now along it -0.0080, cosine -0.0085 (+-0.0009)
+  move of last 1000 turns: slope now along it -0.0024, cosine -0.0004 (+-0.0004)
+  move of last 4000 turns: slope now along it +0.0163, cosine +0.0023 (+-0.0003)
+small states of last 50000, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [17.21 17.74 18.04 19.04 18.11 18.3  19.17 19.14 19.35 19.23 19.43 18.46] mean 18.60, last half 19.13 | end 18.53 | acts moved [0.12 0.13 0.13 0.14]
+  move of last   10 turns: slope now along it -0.0025, cosine -0.0053 (+-0.0018)
+  move of last   50 turns: slope now along it -0.0108, cosine -0.0189 (+-0.0014)
+  move of last  200 turns: slope now along it -0.0125, cosine -0.0092 (+-0.0008)
+  move of last 1000 turns: slope now along it -0.0050, cosine -0.0004 (+-0.0004)
+  move of last 4000 turns: slope now along it +0.0151, cosine +0.0019 (+-0.0003)
+price states of last 50000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [17.15 18.4  16.72 19.28 16.83 17.15 18.66 18.11 19.09 18.88 19.4  19.41] mean 18.26, last half 18.92 | end 19.47 | acts moved [0.14 0.15 0.13 0.13]
+  move of last   10 turns: slope now along it -0.0225, cosine -0.0216 (+-0.0011)
+  move of last   50 turns: slope now along it -0.0294, cosine -0.0126 (+-0.0012)
+  move of last  200 turns: slope now along it -0.0280, cosine -0.0071 (+-0.0010)
+  move of last 1000 turns: slope now along it +0.0016, cosine -0.0030 (+-0.0008)
+  move of last 4000 turns: slope now along it -0.0083, cosine -0.0013 (+-0.0004)
+small states of last 50000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [15.73 16.62 15.22 17.86 19.06 19.27 18.95 18.38 19.11 18.64 19.19 19.09] mean 18.09, last half 18.89 | end 19.16 | acts moved [0.16 0.13 0.13 0.14]
+  move of last   10 turns: slope now along it -0.0187, cosine -0.0213 (+-0.0009)
+  move of last   50 turns: slope now along it -0.0415, cosine -0.0136 (+-0.0008)
+  move of last  200 turns: slope now along it -0.0700, cosine -0.0092 (+-0.0011)
+  move of last 1000 turns: slope now along it -0.0776, cosine -0.0055 (+-0.0008)
+  move of last 4000 turns: slope now along it -0.0497, cosine -0.0016 (+-0.0003)
+
+== own_rate.py (simulator warnings left out)
+price states of last 50000, rate 3e-07, luck 0 | start 18.38 | life, by 1000 [8.25 8.39 7.54 7.98 7.29 7.7  8.48 7.23 7.47 7.39] mean 7.77, last half 7.64 | end 8.18 | acts moved [0.48 0.48 0.48 0.48]
+  learnt rate by 1000 1.3e-24 6.1e-33 8.9e-41 3.8e-47 1.6e-52 9.9e-58 1.2e-61 6.6e-65 5.4e-68 1.6e-70
+small states of last 50000, rate 3e-07, luck 0 | start 18.45 | life, by 1000 [14.25 14.86 15.23 15.75 15.08 15.16 15.04 15.24 15.89 15.26] mean 15.18, last half 15.36 | end 15.18 | acts moved [0.15 0.15 0.15 0.15]
+  learnt rate by 1000 5.3e-30 8.9e-43 1.2e-52 1.5e-60 6.6e-68 9.7e-75 4.4e-81 1.2e-86 6.5e-92 6.4e-97
+price states of last 50000, rate 3e-04, luck 0 | start 18.38 | life, by 1000 [ 1.9  -0.39 -0.39 -0.39 -0.39 -0.39 -0.39 -0.39 -0.39 -0.39] mean -0.16, last half -0.39 | end -0.23 | acts moved [0.47 0.47 0.47 0.47]
+  learnt rate by 1000 1.0e-20 2.1e-22 3.3e-23 1.8e-24 1.3e-24 9.0e-25 5.0e-25 4.9e-26 5.7e-27 9.6e-28
+small states of last 50000, rate 3e-04, luck 0 | start 18.45 | life, by 1000 [nan nan nan nan nan nan nan nan nan nan] mean nan, last half nan | end nan | acts moved [nan nan nan nan]
+  learnt rate by 1000 nan nan nan nan nan nan nan nan nan nan
+price states of last 50000, rate 3e-03, luck 0 | start 18.38 | life, by 1000 [nan nan nan nan nan nan nan nan nan nan] mean nan, last half nan | end nan | acts moved [nan nan nan nan]
+  learnt rate by 1000 nan nan nan nan nan nan nan nan nan nan
