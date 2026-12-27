@@ -9,7 +9,7 @@ import BamdpFastThenSlow
 * `departing`: a departure of mean nought and mean square `u` each way adds `(c / 2) u D` to what use loses, wherever use is.
 * `whole_life`: let the hidden part (and the noise) be `h`, with weights `q`, and let use be as near to its best, in the mean, as doubt allows: the mean of `|c m - θ|²` is at most that of `left` (`near`). Then with `u` fit to `T` all that is lost in a life is at most `D √(2 T (D / l + 1 + log T)) + D / (2 c l)`.
 
-**Reading.** A safe bound for one steady `u`: of the order `D √(T log T)` once `log T` is above `D / l`, what isn't known at birth beside the noise. Not advice on how much to depart: at little noise a steady departure was seen to lose up to 200 times what a few looks at the start did.
+**Reading.** A safe bound for one steady `u`: of the order `D √(T log T)` once `log T` is above `D / l`, what isn't known at birth beside the noise. Not advice on how much to depart: at little noise a steady departure was seen to lose up to 200 times what a few looks at the start did (at noise 1 those did worse).
 
 ## Limits
 

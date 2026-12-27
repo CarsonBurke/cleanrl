@@ -3,7 +3,7 @@ import BamdpFastThenSlow
 /-!
 # Departures are paid by the doubt they take away
 
-One steady departure for a whole life (`BamdpFastThenSlow.life`) pays long after there is little left to learn. Here an agent departs, by draws of mean square `u` each way at price `P` a turn, just while more than `x` is left to learn. Use is any rule (`Use`), all acts at most 1 long.
+One steady departure for a whole life (`BamdpFastThenSlow.life`) pays long after there is little left to learn. Here an agent departs, by draws of mean square `u` each way at price `P` a turn, just while more than `x` is left to learn. Use is any rule (`Use`), with acts at most 1 long while it departs (`Short`).
 
 * `leaves`: where `X` was left to learn, one act leaves at least `X / (1 + X)`.
 * `turn`: on the scale `height = log X - 1 / X` each departing turn goes down in the mean by at least `u / D`, whatever use does. So all departures of a life together cost at most `P D / u` times the height gone down, however they are spread.
@@ -12,11 +12,15 @@ One steady departure for a whole life (`BamdpFastThenSlow.life`) pays long after
 
 **Reading.** The root of `T` now carries no `X₀` and no log. For noise `v` (doubt and price put beside it, by hand) the first term is `2 √(v T (P + v) D / u)`: with little noise what a life loses hardly grows with its length. What use costs beside its best is not in `pays`.
 
-That it ends at `x` is a way to PROVE how little exploring need cost, not a rule for an agent. The rule here is one of those open to an agent that weighs price against doubt over its life, so the best of those pays no more, for the same use. In it departures end when what one takes away, over the turns left, no longer covers its price; that comes out of the one sum.
+That it ends at `x` is a way to PROVE how little exploring need cost, not a rule for an agent. With use that acts as near its best as doubt allows it is one way to live among those open to an agent, so the way that loses least over the life loses no more. That one departs where the fall in all later loss, later acts answering, covers the price, and it may pause and begin again: when to look comes out of the one sum.
+
+In a small simulation (`D` 1, 4, 6, noise 1 to .0001, up to 1e5 turns, 54 cells) the bound held, at 1.4 to 410 times the loss, nearest at noise 1; departing until `x` beat one steady departure in all.
 
 ## Limits
 
-* An upper side. The first part, `(D / u) X₀` and `K log`, doesn't gain from low noise: a few looks can do far better.
+* An upper side. The first part, `(D / u) X₀` and `K log`, doesn't fall with the noise as the root does (its log grows): at very little noise a few looks at the start can do better, at noise 1 they did far worse.
+* It says something only for lives long enough: in that simulation from about 100 turns for `D = 1`, 1000 to 1750 for `D = 4`, 2000 to 4000 for `D = 6`.
+* That departures leave use less room isn't counted; in the simulation it was at most about 1.5 % of the loss.
 * `x` is fit to `T`, `P`, `u`, and what is left to learn is known to the agent (normal noise and prior, linear, noise 1, one joint of `D` ways).
 * Use goes by the draws; by news too with noise and hidden part held fixed, as in `BamdpAnyLife`.
 -/
@@ -112,10 +116,10 @@ def Use (d : Type v₁) (S : Type v₂) : ℕ → Type (max v₁ v₂)
   | 0 => PUnit
   | n + 1 => (d → ℝ) × (S → Use d S n)
 
-/-- Each act, with any departure on it, is at most 1 long. -/
-def Short (w : S → d → ℝ) : (n : ℕ) → Use d S n → Prop
-  | 0, _ => True
-  | n + 1, g => (∀ s, (g.1 + w s) ⬝ᵥ (g.1 + w s) ≤ 1) ∧ ∀ s, Short w n (g.2 s)
+/-- While more than `x` is left to learn each act, with any departure on it, is at most 1 long. After that acts are free. -/
+def Short (w : S → d → ℝ) (x : ℝ) : (n : ℕ) → Use d S n → Matrix d d ℝ → Prop
+  | 0, _, _ => True
+  | n + 1, g, R => x < total R → (∀ s, (g.1 + w s) ⬝ᵥ (g.1 + w s) ≤ 1) ∧ ∀ s, Short w x n (g.2 s) (R + one (g.1 + w s))
 
 open Classical in
 /-- Doubt and prices from here on, in the mean, if the agent departs, at price `P`, just while more than `x` is left to learn. -/
@@ -135,15 +139,16 @@ lemma below_it {p : S → ℝ} (p0 : ∀ s, 0 ≤ p s) (p1 : ∑ s, p s = 1) {w 
 
 /-- **Departures are paid by the doubt they take away**, whatever use does. -/
 theorem paid [Nonempty d] {p : S → ℝ} (p0 : ∀ s, 0 ≤ p s) (p1 : ∑ s, p s = 1) {w : S → d → ℝ} (nought : ∑ s, p s • w s = 0) {u : ℝ} (u0 : 0 < u) (shape : ∑ s, p s • one (w s) = u • (1 : Matrix d d ℝ)) {P x : ℝ} (P0 : 0 ≤ P) (x0 : 0 < x) :
-    ∀ (n : ℕ) (g : Use d S n), Short w n g → ∀ {R : Matrix d d ℝ}, R.PosDef → x < total R →
+    ∀ (n : ℕ) (g : Use d S n) {R : Matrix d d ℝ}, Short w x n g R → R.PosDef → x < total R →
       pays p w P x n g R ≤ n * x + Fintype.card d / u * total R + (P + 1) * (Fintype.card d / u) * (height (total R) - height (x / (1 + x)))
-  | 0, _, _, R, hR, h => by
+  | 0, _, R, _, hR, h => by
     have y : x / (1 + x) ≤ total R := (div_le_self x0.le (by linarith)).trans h.le
     have := height_mono (by positivity) y
     have : 0 ≤ (P + 1) * (Fintype.card d / u) * (height (total R) - height (x / (1 + x))) := mul_nonneg (by positivity) (by linarith)
     have : 0 ≤ Fintype.card d / u * total R := mul_nonneg (by positivity) (x0.trans h).le
     simp only [pays]; push_cast; linarith
-  | n + 1, g, sh, R, hR, h => by
+  | n + 1, g, R, sh, hR, h => by
+    have sh := sh h
     have D0 : (0 : ℝ) < Fintype.card d := by exact_mod_cast Fintype.card_pos
     unfold pays
     rw [ite_eq_left h]
@@ -183,7 +188,7 @@ theorem paid [Nonempty d] {p : S → ℝ} (p0 : ∀ s, 0 ≤ p s) (p1 : ∑ s, p
 
 /-- **A whole life**: `K` is the price of one even step down, and stopping is fit to the length. -/
 theorem life [Nonempty d] {p : S → ℝ} (p0 : ∀ s, 0 ≤ p s) (p1 : ∑ s, p s = 1) {w : S → d → ℝ} (nought : ∑ s, p s • w s = 0) {u : ℝ} (u0 : 0 < u) (shape : ∑ s, p s • one (w s) = u • (1 : Matrix d d ℝ)) {P : ℝ} (P0 : 0 ≤ P) {T : ℕ} (T0 : 0 < T)
-    {K x : ℝ} (hK : K = (P + 1) * (Fintype.card d / u)) (hx : x = √(K / T)) (g : Use d S T) (sh : Short w T g) {R : Matrix d d ℝ} (hR : R.PosDef) (much : x < total R) :
+    {K x : ℝ} (hK : K = (P + 1) * (Fintype.card d / u)) (hx : x = √(K / T)) (g : Use d S T) {R : Matrix d d ℝ} (sh : Short w x T g R) (hR : R.PosDef) (much : x < total R) :
     pays p w P x T g R ≤ 2 * √(K * T) + K * (1 + Real.log (total R * (1 + √(T / K)))) + Fintype.card d / u * total R := by
   have D0 : (0 : ℝ) < Fintype.card d := by exact_mod_cast Fintype.card_pos
   have t0 : (0 : ℝ) < T := by exact_mod_cast T0
