@@ -354,3 +354,21 @@ held at 900k, pay a turn 18.28
   pay     [18.65 18.61 18.52 18.49 18.74 18.79 19.01 19.13 19.17]
   spread  [0.17 0.18 0.48 0.49 0.37 0.23 0.17 0.04 0.02]
   critic  [0.   0.01 0.03 0.05 0.07 0.09 0.09 0.09 0.06]
+700k stall of price: critic mean mistake on its own fresh turns +0.707
+  way 0.3 real +0.206 = price on old states +0.032, states move that by -0.006, value moves +0.063, critic mistaken on new turns +0.128 | sum +0.217
+  way 0.6 real +0.433 = price on old states +0.003, states move that by +0.018, value moves +0.150, critic mistaken on new turns +0.289 | sum +0.460
+  way 1.0 real +0.637 = price on old states -0.134, states move that by +0.136, value moves +0.220, critic mistaken on new turns +0.426 | sum +0.649
+700k stall of small: critic mean mistake on its own fresh turns +0.888
+  way 0.3 real +0.091 = price on old states +0.059, states move that by +0.003, value moves -0.000, critic mistaken on new turns -0.007 | sum +0.054
+  way 0.6 real +0.361 = price on old states +0.074, states move that by +0.010, value moves +0.113, critic mistaken on new turns +0.139 | sum +0.337
+  way 1.0 real +0.512 = price on old states +0.010, states move that by +0.057, value moves +0.164, critic mistaken on new turns +0.260 | sum +0.491
+700k stall of price; real gain at .3 .6 1.: [0.206, 0.433, 0.637]
+   3000 updates: price [0.03, -0.002, -0.145] | mean mistake on own fresh turns +0.708, on the last stretch it was fitted on +0.723
+   7000 updates: price [0.046, 0.027, -0.105] | mean mistake on own fresh turns +0.551, on the last stretch it was fitted on +0.585
+  15000 updates: price [0.089, 0.11, 0.032] | mean mistake on own fresh turns +0.301, on the last stretch it was fitted on +0.355
+  31000 updates: price [0.144, 0.215, 0.192] | mean mistake on own fresh turns +0.038, on the last stretch it was fitted on +0.111
+700k stall of small; real gain at .3 .6 1.: [0.091, 0.361, 0.512]
+   3000 updates: price [0.061, 0.074, 0.011] | mean mistake on own fresh turns +0.890, on the last stretch it was fitted on +0.896
+   7000 updates: price [0.067, 0.084, 0.023] | mean mistake on own fresh turns +0.723, on the last stretch it was fitted on +0.741
+  15000 updates: price [0.08, 0.106, 0.054] | mean mistake on own fresh turns +0.461, on the last stretch it was fitted on +0.492
+  31000 updates: price [0.092, 0.126, 0.081] | mean mistake on own fresh turns +0.178, on the last stretch it was fitted on +0.220
