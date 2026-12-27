@@ -2761,6 +2761,15 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   direction (n + p/f of them for a long life when F stays, fewer once acts bring more of it) and rows to come repeat this
   one. It costs one eigenbasis per refresh and one drawn s per place (`later_uses_check.py`; in `td7_whole_life_v3`). Not
   covered: an act that changes which rows will come, except through the landing's own critic.
+- **Knowledge must be priced by an act that climbs the whole objective.** Astra's chain: at each place a hidden sign, a move of
+  size e pays g m sqrt(e) - k e, reaches the next place with chance e and is told its sign with chance e/(1+e). With U the
+  worth of arriving untold and D what being told adds, the best move solves max |g m| sqrt(e) - (k - U)e + D e/(1+e): moving
+  is worth U, being taught D. If the better-told actor is taken to climb this place's pay alone, D at the middle place is
+  priced .25; it is .50, because a told actor also moves on and learns at the last place (`chain_one_objective.py`). The
+  first move is then .06 in place of .50, and with the last place gone the right first move is none, on the same lived
+  rows. `td7_whole_life_v3` prices knowledge the first way while its actor climbs pay and telling; v4 uses the slope and
+  bend of all the actor climbs. In the chain this is exact, since what is known there bears on one place only; in a body
+  it leaves out doubt about the telling itself, and nothing in it finds a place no lived row or prior hints at.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.

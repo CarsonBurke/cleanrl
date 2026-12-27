@@ -5896,3 +5896,10 @@ by drawn uses    [ 6.8353 23.172  13.0401 16.171   1.9483 23.5709]
 standard error   [0.0096 0.047  0.018  0.0197 0.0015 0.0314]
 spread with the row: 0.62722594 from the two memories, 0.62722594 from the formula
 gain by grid 0.1501323, closed form 0.1501323
+
+== chain_one_objective.py
+three places, place 1: worth untold 0.0556, told adds 0.0000, pay-alone price 0.0000, untold move 0.500
+three places, place 2: worth untold 0.2500, told adds 0.5000, pay-alone price 0.2500, untold move 1.000
+three places, place 3: worth untold 0.0000, told adds 1.0000, pay-alone price 1.0000, untold move 0.000
+last removed, place 1: worth untold 0.0000, told adds 0.0000, pay-alone price 0.0000, untold move 0.000
+last removed, place 2: worth untold 0.0000, told adds 0.2500, pay-alone price 0.2500, untold move 0.000
