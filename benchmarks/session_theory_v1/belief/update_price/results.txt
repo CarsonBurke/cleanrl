@@ -2132,3 +2132,65 @@ N 100 dear 1 | best life 138.79, proven floor 138.65 (75 rounds) | no worth for 
 N 300 dear .3 | best life 116.34, proven floor 116.15 (399 rounds) | no worth for telling 2.98 | own reading only 1.81 | later landings, doubt held as now 1.02
 N 300 dear .3 | best life 25.55, proven floor 25.52 (45 rounds) | no worth for telling 6.12 | own reading only 1.32 | later landings, doubt held as now 1.10
 N 300 dear .3 | best life 228.34, proven floor 228.11 (142 rounds) | no worth for telling 2.53 | own reading only 1.05 | later landings, doubt held as now 1.01
+
+== live_mean.py
+guess 0 doubt 1 act 0 | j 1 floor 1.0000 true 1.0000(0e+00) held 1.0000 | j 3 floor 1.0000 true 1.0000(0e+00) held 1.0000 | j 10 floor 1.0000 true 1.0000(0e+00) held 1.0000 | j 40 floor 1.0000 true 1.0000(0e+00) held 1.0000
+guess 0 doubt 1 act 2 | j 1 floor 0.2308 true 0.2605(1e-04) held 0.2727 | j 3 floor 0.1550 true 0.2293(2e-04) held 0.2381 | j 10 floor 0.0761 true 0.2102(2e-04) held 0.2143 | j 40 floor 0.0237 true 0.2008(2e-04) held 0.2039
+guess 0 doubt 0.1 act 0.3 | j 1 floor 0.0994 true 0.0994(9e-08) held 0.0994 | j 3 floor 0.0993 true 0.0993(2e-07) held 0.0993 | j 10 floor 0.0991 true 0.0992(3e-07) held 0.0992 | j 40 floor 0.0987 true 0.0991(4e-07) held 0.0991
+guess 2 doubt 0.3 act 2.05 | j 1 floor 0.1617 true 0.1636(3e-05) held 0.1648 | j 3 floor 0.1433 true 0.1506(4e-05) held 0.1521 | j 10 floor 0.1161 true 0.1408(5e-05) held 0.1425 | j 40 floor 0.0657 true 0.1358(6e-05) held 0.1380
+guess 3 doubt 1 act 3.02 | j 1 floor 0.1272 true 0.1390(7e-05) held 0.1420 | j 3 floor 0.0925 true 0.1214(8e-05) held 0.1216 | j 10 floor 0.0545 true 0.1105(9e-05) held 0.1080 | j 40 floor 0.0209 true 0.1056(1e-04) held 0.1022
+
+== worth_place.py
+N 150 dear .3 | best found 257.4, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 9.6e-04 | none 4.58 cost 1.07 tell 2.66 both 1.04
+N 150 dear .3 | best found 204.0, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 6.3e-03 | none 12.53 cost 2.18 tell 3.57 both 1.39
+N 150 dear .3 | best found 19.6, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 4.4e-03 | none 7.34 cost 2.14 tell 1.18 both 1.15
+N 60 dear .1 | best found 120.2, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 6.8e-04 | none 4.80 cost 1.01 tell 3.21 both 1.09
+N 60 dear .1 | best found 121.5, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.4e-03 | none 8.77 cost 1.64 tell 3.69 both 1.55
+N 60 dear .1 | best found 9.2, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 7.3e-03 | none 9.45 cost 2.02 tell 1.27 both 1.18
+N 60 dear 1 | best found 167.0, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 2.7e-04 | none 3.46 cost 1.00 tell 2.59 both 1.07
+N 60 dear 1 | best found 151.5, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 4.6e-03 | none 7.04 cost 1.47 tell 3.17 both 1.42
+N 60 dear 1 | best found 20.5, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 9.9e-04 | none 4.25 cost 2.20 tell 1.22 both 1.20
+N 150 dear .3 | best found 86.6, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 9.8e-03 | none 6.52 cost 1.91 tell 1.40 both 1.05
+N 150 dear .3 | best found 168.2, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 4.4e-03 | none 3.11 cost 2.27 tell 1.25 both 1.13
+N 150 dear .3 | best found 47.8, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 2.0e-02 | none 2.35 cost 1.95 tell 1.62 both 1.41
+N 60 dear .1 | best found 38.9, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.3e-03 | none 8.48 cost 1.76 tell 1.83 both 1.03
+N 60 dear .1 | best found 124.3, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 3.5e-03 | none 2.72 cost 2.04 tell 1.30 both 1.14
+N 60 dear .1 | best found 29.2, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.1e-03 | none 2.21 cost 1.20 tell 2.13 both 1.63
+N 60 dear 1 | best found 72.0, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.2e-03 | none 4.58 cost 1.41 tell 1.17 both 1.03
+N 60 dear 1 | best found 131.5, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 3.7e-03 | none 2.57 cost 1.94 tell 1.28 both 1.15
+N 60 dear 1 | best found 37.3, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.4e-03 | none 1.73 cost 1.44 tell 1.72 both 1.49
+N 150 dear .3 | best found 40.8, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 5.7e-03 | none 4.08 cost 1.33 tell 1.93 both 1.35
+N 150 dear .3 | best found 17.4, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 8.5e-03 | none 8.54 cost 3.50 tell 2.58 both 1.88
+N 150 dear .3 | best found 45.6, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 2.6e-03 | none 5.84 cost 2.19 tell 1.74 both 1.50
+N 60 dear .1 | best found 20.2, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 4.5e-03 | none 4.60 cost 1.47 tell 2.50 both 1.55
+N 60 dear .1 | best found 9.6, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 1.2e-02 | none 7.61 cost 2.78 tell 3.15 both 2.26
+N 60 dear .1 | best found 25.4, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 1.8e-03 | none 5.94 cost 1.52 tell 2.23 both 1.82
+N 60 dear 1 | best found 34.6, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 1.3e-03 | none 2.68 cost 1.25 tell 1.77 both 1.31
+N 60 dear 1 | best found 14.1, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 6.0e-03 | none 5.19 cost 2.16 tell 2.72 both 1.99
+N 60 dear 1 | best found 41.0, eight starts end at (over best) [1. 1. 1. 1. 1. 1. 1. 1.], gap left <= 1.3e-03 | none 3.69 cost 1.77 tell 1.67 both 1.49
+
+== worth_flow.py
+N 60 dear .1 | best 74.0 gap 4e-03 | doubt held 1.22 | carried: once a turn 1.02, three times 1.01
+N 60 dear .1 | best 79.4 gap 9e-04 | doubt held 1.03 | carried: once a turn 1.00, three times 1.00
+N 60 dear .1 | best 173.9 gap 9e-04 | doubt held 1.04 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 41.1 gap 2e-03 | doubt held 1.23 | carried: once a turn 1.02, three times 1.00
+N 60 dear 1 | best 156.5 gap 1e-03 | doubt held 1.15 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 134.8 gap 6e-07 | doubt held 1.00 | carried: once a turn 1.00, three times 1.00
+N 60 dear .1 | best 88.9 gap 1e-03 | doubt held 1.04 | carried: once a turn 1.01, three times 1.00
+N 60 dear .1 | best 85.6 gap 1e-03 | doubt held 1.12 | carried: once a turn 1.01, three times 1.00
+N 60 dear .1 | best 60.2 gap 1e-03 | doubt held 1.16 | carried: once a turn 1.02, three times 1.00
+N 60 dear 1 | best 77.3 gap 1e-03 | doubt held 1.34 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 71.2 gap 1e-03 | doubt held 1.23 | carried: once a turn 1.03, three times 1.03
+N 60 dear 1 | best 74.9 gap 1e-03 | doubt held 1.10 | carried: once a turn 1.00, three times 1.00
+N 60 dear .1 | best 50.3 gap 1e-03 | doubt held 1.06 | carried: once a turn 1.01, three times 1.00
+N 60 dear .1 | best 5.3 gap 9e-04 | doubt held 1.08 | carried: once a turn 1.00, three times 1.00
+N 60 dear .1 | best 102.8 gap 1e-03 | doubt held 1.15 | carried: once a turn 1.00, three times 1.00
+N 60 dear 1 | best 46.0 gap 9e-04 | doubt held 1.28 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 92.9 gap 9e-04 | doubt held 1.02 | carried: once a turn 1.00, three times 1.00
+N 60 dear 1 | best 123.6 gap 1e-03 | doubt held 1.20 | carried: once a turn 1.15, three times 1.14
+N 60 dear .1 | best 32.7 gap 1e-03 | doubt held 1.41 | carried: once a turn 1.11, three times 1.04
+N 60 dear .1 | best 172.6 gap 9e-04 | doubt held 1.13 | carried: once a turn 1.06, three times 1.06
+N 60 dear .1 | best 14.7 gap 2e-03 | doubt held 1.31 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 68.0 gap 1e-03 | doubt held 1.28 | carried: once a turn 1.01, three times 1.00
+N 60 dear 1 | best 132.4 gap 1e-03 | doubt held 1.37 | carried: once a turn 1.02, three times 1.00
+N 60 dear 1 | best 130.5 gap 1e-03 | doubt held 1.04 | carried: once a turn 1.01, three times 1.00
