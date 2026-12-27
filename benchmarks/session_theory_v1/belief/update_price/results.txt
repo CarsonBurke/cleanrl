@@ -2246,3 +2246,59 @@ N 60 | best 14.7 (26% of it in 5 turns) | lived 1.30 (88% of its excess in 5 tur
 N 60 | best 68.0 (35% of it in 5 turns) | lived 1.16 (111% of its excess in 5 turns) | good start, then lived 1.04 | averages ahead 1.11
 N 60 | best 132.4 (33% of it in 5 turns) | lived 1.33 (113% of its excess in 5 turns) | good start, then lived 1.02 | averages ahead 1.02
 N 60 | best 130.5 (35% of it in 5 turns) | lived 1.03 (99% of its excess in 5 turns) | good start, then lived 1.01 | averages ahead 1.04
+
+== real_worth.py
+price luck 0 | turns 50000 weights 256 one-turn error 1.11 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 57% 74% 94%
+  at turn    30: told / truly saved, sum (middle one): off the life 2331.31 (4207.46), doubt held 2325.7 (4168.9) | correlation of logs 0.488, 0.485, plain doubt 0.140 | saved per reading, share of loss from doubt still to come: 2.7e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 3738.44 (5201.57), doubt held 3699.0 (4898.0) | correlation of logs -0.002, 0.019, plain doubt -0.089 | saved per reading, share of loss from doubt still to come: 1.0e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 8.87 (7.89), doubt held 368.2 (424.1) | correlation of logs 0.841, 0.880, plain doubt 0.791 | saved per reading, share of loss from doubt still to come: 4.3e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 9.49 (17.35), doubt held 126.0 (459.1) | correlation of logs 0.783, 0.622, plain doubt 0.921 | saved per reading, share of loss from doubt still to come: 7.7e-04
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.44 (2.37), doubt held 32.5 (35.1) | correlation of logs 0.957, 0.957, plain doubt 0.912 | saved per reading, share of loss from doubt still to come: 3.6e-05
+  at turn 10000: told / truly saved, sum (middle one): off the life 1.73 (1.70), doubt held 7.8 (8.4) | correlation of logs 0.944, 0.940, plain doubt 0.924 | saved per reading, share of loss from doubt still to come: 4.4e-05
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.34 (1.52), doubt held 2.6 (3.0) | correlation of logs 0.965, 0.965, plain doubt 0.906 | saved per reading, share of loss from doubt still to come: 2.0e-05
+prior x30 | loss from doubt by turn 100, 1k, 10k: 90% 96% 100%
+  at turn    30: told / truly saved, sum (middle one): off the life 2907.31 (10111.44), doubt held 2907.1 (10109.8) | correlation of logs 0.458, 0.458, plain doubt 0.109 | saved per reading, share of loss from doubt still to come: 4.5e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 10926.39 (35144.83), doubt held 10837.0 (35031.3) | correlation of logs 0.042, 0.038, plain doubt -0.255 | saved per reading, share of loss from doubt still to come: 2.6e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 19.15 (16.67), doubt held 1063.5 (1114.3) | correlation of logs 0.850, 0.827, plain doubt 0.834 | saved per reading, share of loss from doubt still to come: 4.4e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 3.13 (34.74), doubt held 34.0 (795.4) | correlation of logs 0.647, 0.482, plain doubt 0.938 | saved per reading, share of loss from doubt still to come: 3.3e-03
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.49 (2.20), doubt held 35.9 (34.7) | correlation of logs 0.939, 0.940, plain doubt 0.905 | saved per reading, share of loss from doubt still to come: 1.7e-05
+  at turn 10000: told / truly saved, sum (middle one): off the life 0.86 (2.03), doubt held 3.0 (9.7) | correlation of logs 0.932, 0.923, plain doubt 0.933 | saved per reading, share of loss from doubt still to come: 1.5e-04
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.34 (1.51), doubt held 2.6 (3.0) | correlation of logs 0.962, 0.962, plain doubt 0.907 | saved per reading, share of loss from doubt still to come: 1.8e-05
+small luck 0 | turns 50000 weights 256 one-turn error 0.93 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 61% 75% 95%
+  at turn    30: told / truly saved, sum (middle one): off the life 2924.90 (6053.77), doubt held 2916.1 (6020.1) | correlation of logs 0.309, 0.308, plain doubt 0.131 | saved per reading, share of loss from doubt still to come: 2.6e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 4112.08 (5903.72), doubt held 3924.5 (5435.1) | correlation of logs -0.062, 0.026, plain doubt -0.087 | saved per reading, share of loss from doubt still to come: 1.1e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 9.33 (8.09), doubt held 407.2 (444.7) | correlation of logs 0.769, 0.799, plain doubt 0.740 | saved per reading, share of loss from doubt still to come: 3.7e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 17.57 (19.43), doubt held 163.9 (427.8) | correlation of logs 0.890, 0.751, plain doubt 0.925 | saved per reading, share of loss from doubt still to come: 5.3e-04
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.52 (2.17), doubt held 33.9 (33.2) | correlation of logs 0.956, 0.960, plain doubt 0.895 | saved per reading, share of loss from doubt still to come: 2.6e-05
+  at turn 10000: told / truly saved, sum (middle one): off the life 1.89 (1.62), doubt held 8.3 (8.0) | correlation of logs 0.968, 0.967, plain doubt 0.922 | saved per reading, share of loss from doubt still to come: 3.9e-05
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.42 (1.66), doubt held 2.8 (3.3) | correlation of logs 0.963, 0.963, plain doubt 0.904 | saved per reading, share of loss from doubt still to come: 1.9e-05
+prior x30 | loss from doubt by turn 100, 1k, 10k: 86% 90% 100%
+  at turn    30: told / truly saved, sum (middle one): off the life 3429.94 (12063.89), doubt held 3429.7 (12064.2) | correlation of logs 0.315, 0.315, plain doubt 0.140 | saved per reading, share of loss from doubt still to come: 3.8e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 11759.38 (38172.30), doubt held 11643.2 (38005.1) | correlation of logs 0.055, 0.056, plain doubt -0.239 | saved per reading, share of loss from doubt still to come: 1.5e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 18.66 (17.76), doubt held 965.0 (1295.5) | correlation of logs 0.751, 0.715, plain doubt 0.790 | saved per reading, share of loss from doubt still to come: 1.7e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 12.34 (33.32), doubt held 83.2 (872.9) | correlation of logs 0.790, 0.721, plain doubt 0.955 | saved per reading, share of loss from doubt still to come: 5.6e-04
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.09 (2.03), doubt held 29.8 (32.7) | correlation of logs 0.922, 0.922, plain doubt 0.908 | saved per reading, share of loss from doubt still to come: 3.9e-06
+  at turn 10000: told / truly saved, sum (middle one): off the life 7.06 (3.05), doubt held 14.4 (10.7) | correlation of logs 0.795, 0.876, plain doubt 0.923 | saved per reading, share of loss from doubt still to come: 5.1e-05
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.41 (1.66), doubt held 2.8 (3.3) | correlation of logs 0.962, 0.962, plain doubt 0.906 | saved per reading, share of loss from doubt still to come: 1.8e-05
+price luck 1 | turns 50000 weights 256 one-turn error 0.99 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 61% 77% 95%
+  at turn    30: told / truly saved, sum (middle one): off the life 2392.39 (4620.67), doubt held 2387.7 (4586.3) | correlation of logs 0.487, 0.485, plain doubt 0.137 | saved per reading, share of loss from doubt still to come: 2.9e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 4109.68 (5832.54), doubt held 4024.2 (5426.8) | correlation of logs -0.001, 0.016, plain doubt -0.104 | saved per reading, share of loss from doubt still to come: 1.1e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 9.50 (8.42), doubt held 394.0 (445.7) | correlation of logs 0.840, 0.876, plain doubt 0.790 | saved per reading, share of loss from doubt still to come: 4.4e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 9.11 (18.09), doubt held 120.3 (474.7) | correlation of logs 0.775, 0.621, plain doubt 0.923 | saved per reading, share of loss from doubt still to come: 8.4e-04
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.47 (2.38), doubt held 33.3 (35.8) | correlation of logs 0.957, 0.958, plain doubt 0.913 | saved per reading, share of loss from doubt still to come: 3.5e-05
+  at turn 10000: told / truly saved, sum (middle one): off the life 1.65 (1.71), doubt held 7.4 (8.4) | correlation of logs 0.942, 0.934, plain doubt 0.924 | saved per reading, share of loss from doubt still to come: 4.7e-05
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.33 (1.52), doubt held 2.6 (3.0) | correlation of logs 0.965, 0.965, plain doubt 0.906 | saved per reading, share of loss from doubt still to come: 2.1e-05
+prior x30 | loss from doubt by turn 100, 1k, 10k: 91% 96% 100%
+  at turn    30: told / truly saved, sum (middle one): off the life 2924.40 (10582.10), doubt held 2924.2 (10580.8) | correlation of logs 0.456, 0.456, plain doubt 0.108 | saved per reading, share of loss from doubt still to come: 4.5e-03
+  at turn   100: told / truly saved, sum (middle one): off the life 11352.22 (40742.46), doubt held 11276.1 (40228.2) | correlation of logs 0.046, 0.042, plain doubt -0.259 | saved per reading, share of loss from doubt still to come: 2.8e-03
+  at turn   300: told / truly saved, sum (middle one): off the life 19.60 (17.00), doubt held 1108.9 (1156.8) | correlation of logs 0.847, 0.822, plain doubt 0.837 | saved per reading, share of loss from doubt still to come: 4.3e-04
+  at turn  1000: told / truly saved, sum (middle one): off the life 2.86 (36.18), doubt held 31.0 (787.8) | correlation of logs 0.638, 0.468, plain doubt 0.939 | saved per reading, share of loss from doubt still to come: 3.6e-03
+  at turn  3000: told / truly saved, sum (middle one): off the life 2.42 (2.13), doubt held 35.0 (34.0) | correlation of logs 0.929, 0.930, plain doubt 0.896 | saved per reading, share of loss from doubt still to come: 1.7e-05
+  at turn 10000: told / truly saved, sum (middle one): off the life 0.79 (2.04), doubt held 2.9 (9.8) | correlation of logs 0.928, 0.921, plain doubt 0.934 | saved per reading, share of loss from doubt still to come: 1.6e-04
+  at turn 25000: told / truly saved, sum (middle one): off the life 1.33 (1.52), doubt held 2.6 (3.0) | correlation of logs 0.962, 0.962, plain doubt 0.907 | saved per reading, share of loss from doubt still to come: 1.9e-05
