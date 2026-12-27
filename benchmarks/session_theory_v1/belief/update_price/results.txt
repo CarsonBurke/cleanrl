@@ -1614,3 +1614,13 @@ bend over 100x, doubt to match     all directions 753, less the dearest 627 | ru
 bend over 100x, same doubt         all directions 742, less the dearest 616 | rule 662 +- 12 | always the mean 64561
 some directions not worth it       all directions 412, less the dearest 287 | rule 300 +- 8 | always the mean 12207
 noisier readings                   all directions 1512, less the dearest 1260 | rule 1342 +- 23 | always the mean 95455
+
+== free.py
+h 1 v 1 J0 1 free 0 | bought by formula 19.00, by search 19.00 (in first 5 turns 100%) | loss formula 39.000, search 39.000, never looking 400.00 | look until sqrt(v/N) regardless 39.00
+h 1 v 1 J0 1 free 0.01 | bought by formula 17.10, by search 17.10 (in first 5 turns 100%) | loss formula 37.072, search 37.072, never looking 161.34 | look until sqrt(v/N) regardless 37.24
+h 1 v 1 J0 1 free 0.05 | bought by formula 11.36, by search 11.39 (in first 5 turns 100%) | loss formula 30.634, search 30.634, never looking 61.37 | look until sqrt(v/N) regardless 32.88
+h 1 v 1 J0 1 free 0.3 | bought by formula 2.25, by search 2.39 (in first 5 turns 100%) | loss formula 14.521, search 14.517, never looking 16.51 | look until sqrt(v/N) regardless 25.51
+h 1 v 1 J0 1 free 2 | bought by formula 0.00, by search 0.13 (in first 5 turns 100%) | loss formula 3.977, search 3.963, never looking 3.98 | look until sqrt(v/N) regardless 20.88
+h 5 v 1 J0 1 free 0.3 | bought by formula 55.62, by search 55.77 (in first 5 turns 100%) | loss formula 30.115, search 30.115, never looking 82.53 | look until sqrt(v/N) regardless 32.95
+h 0.2 v 1 J0 1 free 0.05 | bought by formula 0.00, by search 0.00 (in first 5 turns 0%) | loss formula 12.274, search 12.274, never looking 12.27 | look until sqrt(v/N) regardless 22.19
+h 1 v 4 J0 0.1 free 0.05 | bought by formula 4.04, by search 4.07 (in first 5 turns 100%) | loss formula 51.524, search 51.523, never looking 111.45 | look until sqrt(v/N) regardless 61.61
