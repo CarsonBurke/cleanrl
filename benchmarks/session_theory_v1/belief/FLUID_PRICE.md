@@ -88,6 +88,13 @@ So the scale is supported, not a sharp best amount.
 Choices the rule still needed: below P the value is exactly flat, so a tie had to be broken toward buying at once; p had to
 mean the direction greedy rows don't teach; M was set to 0; the belief was a Gaussian matched to the clipped posterior.
 
+**The flat price needs a tie rule; the frozen one doesn't.** Below P, J is exactly flat, and any fixed preference between
+equal acts, however small, gives loss linear in n in the end (proofs/AstraGreedyFlat.md, refereed). So the table above must
+not be read as √n growth. Charging instead what the rest of the life costs at the precision held after this write,
+κh/p', as in HOW_BELIEF_MOVES_THE_ACT.md, isn't flat, needs no tie rule, and met 25.1, 120 ± 4 and 390 ± 22 at 1,000,
+10,000 and 100,000 turns (update_price/referee_local.py). It reaches the exact leading cost when the prior is narrow about
+a known body (proofs/AstraMatrixLocal.md, refereed). Its growth from a broad prior is not proved. Use this form.
+
 ## Not settled
 
 Whether this value, used after each real write in the exact problem, is within a small constant of the best; early in life
