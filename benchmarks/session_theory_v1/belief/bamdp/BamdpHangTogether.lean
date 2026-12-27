@@ -8,16 +8,16 @@ Acts change later states, so a body adds up what is done over many turns. Should
 * `fresh`: if no single turn's departure pays for itself, departures that don't go with one another bring nothing in the mean, at ANY size.
 * `gap`: and yet for a body that keeps what it is given, over `n` turns, with `a / b` between `n` and `(n + 1)(2 n + 1) / 6`, one departure held throughout brings something. So there the return's own best fresh size is nought, and only hanging together looks at all.
 * `one_way`: where the body only ever adds up (`G ≥ 0`), no departure does better than the same without its turns back. How long one holds is a RESULT of the body: where it shows only changes in the act the best one flips each turn (the reader's case), and holding would be wrong.
-* `kept_off`, `takes_hold`: let the size, in its log, and how each act leans on the agent's OWN earlier draw both follow the slope of the return. Then `log u - (r / 4) |w|²` never changes, so the size is never lost; and any way that pays grows exponentially from any trace of it in the start.
+* `kept_off`, `takes_hold`: let the size, in its log, and how each act leans on the agent's OWN earlier draw both follow the slope of the return. Then `log u - (r / 4) |w|²` never changes, so `u` is never lost; and any way that pays grows exponentially from any trace of it in the start. Mind that `u` is a free size and NOT what is shown, which is `u |w|²`: where no way pays that vanishes, as it should, with `u` above its floor. `BamdpFromFresh` has a floor on what is shown.
 
 **Reading.** An agent needs no rule for holding a course, and none for how long. It needs to be able to lean on what it did before, by memory or by a state that carries it, and a worth in which acts of different turns come TOGETHER. One that adds up a part for each turn sees `fresh` only, and looking dies in the gap.
 
-In numbers, 20 turns, starting from wholly FRESH draws, each act free to lean on all earlier draws, by the slope of the return: in 6 cases across the gap (a body that keeps all, one that forgets at .9) it came to hang together and grew, never turning back, after its size had first fallen to between .67 and .02. Kept to fresh draws it died in all 6.
+In numbers, 20 turns, starting from wholly FRESH draws, each act free to lean on all earlier draws, by the slope of the return: in 6 cases across the gap (a body that keeps all, one that forgets at .9) it came to hang together and grew, never turning back, after its size had first fallen to between .67 and .02. Kept to fresh draws it died in all 6. (That run moves the leans and the draw's own part by plain slopes, with no size apart, so it isn't the flow of the theorems.)
 
 ## Limits
 
 * Small departures: `b` stands still and what is learned doesn't run out. As the agent grows sure and life runs out `b` falls, and looking stops when `b |G v|² < a |v|²` for all `v` (by hand); that isn't here.
-* Use already reads the news, one kind of act and of news a turn, a body that is linear, exact slopes.
+* Use already reads the news. Where it is learned too, this freedom can kill looking: in the reader's runs each draw's own part shrank before use had caught up. One kind of act and of news a turn, a body that is linear, exact slopes.
 * `takes_hold` has one draw at the start which all acts may lean on, its own part learned too. Many draws, each leant on only later, are in the numbers and not proved.
 * `v` is a way with `pull v = μ v`. That any gap has one with `μ > 0` is well known and not shown.
 -/
@@ -134,7 +134,7 @@ theorem same (dl : ∀ t, 0 ≤ t → HasDerivAt l (r * (Real.exp (l t) * worth 
   simp only [Pi.neg_apply] at h2
   linarith
 
-/-- **So its size is never lost.** -/
+/-- So the free size `e^l` is never lost. What is shown is `e^l |w|²`, and can be. -/
 theorem kept_off (r0 : 0 ≤ r) (dl : ∀ t, 0 ≤ t → HasDerivAt l (r * (Real.exp (l t) * worth a b G (w t))) t) (dw : ∀ t, 0 ≤ t → ∀ i, HasDerivAt (fun s => w s i) (2 * Real.exp (l t) * pull a b G (w t) i) t) {t : ℝ} (t0 : 0 ≤ t) :
     Real.exp (l 0 - r / 4 * (w 0 ⬝ᵥ w 0)) ≤ Real.exp (l t) := by
   refine Real.exp_le_exp.2 ?_
