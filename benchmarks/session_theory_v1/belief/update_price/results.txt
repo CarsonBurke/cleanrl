@@ -5425,3 +5425,12 @@ at 700,000 turns | held weights pay 17.68 (+-0.00)
   noise power at period [1024, 512, 256, 128, 64, 32, 16]: 1.19 1.06 0.64 0.18 0.04 0.01 0.01 | one-turn variance 0.39
   switch 0.25 gain +0.29 (+-0.00) | share reaching pay 0.97 0.88 0.69 0.44 0.28 0.17 0.22 | information, longest period = 1: 1.00 0.93 0.94 1.36 2.50 3.04 9.63
   switch 0.50 gain +0.50 (+-0.00) | share reaching pay 0.97 0.89 0.69 0.41 0.25 0.14 0.22 | information, longest period = 1: 1.00 0.95 0.93 1.17 1.92 2.18 9.44
+== moving_key_check.py
+information formula: brute / formula
+0.97 0.97 [1. 1. 1.]
+0.97 0.9 [1. 1. 1.]
+0.9 0.97 [1. 1. 1.]
+identity, open-loop moves, exact expectation; then feedback, Monte Carlo
+0.8 0.5 min pivot 6.045 open loop -78.34029368 -78.34029368 | feedback -10.8502 -10.8502 diff 0.0000 +- 0.0001
+0.5 0.8 min pivot 4.766 open loop -156.26452652 -156.26452652 | feedback -10.0534 -10.0536 diff 0.0001 +- 0.0001
+0.9 0.9 min pivot 3.006 open loop -51.58625498 -51.58625498 | feedback -4.9364 -4.9364 diff 0.0000 +- 0.0000
