@@ -992,3 +992,33 @@ price states of last 50000, rate 3e-05, luck 0 | start 18.38 | life, by 1000 [16
   slope size 11.6293, one move (50 turns) 4.1023 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.54 4: 0.29 8: 0.16 16: 0.09 32: 0.05 64: 0.03 128: 0.02 | cos of first and last quarter means 0.96
 small states of last 50000, rate 3e-05, luck 0 | start 18.45 | life, by 1000 [16.71 16.93 17.94 18.76 19.3  18.96 19.04 19.06 18.88 19.24 18.29 19.25] mean 18.53, last half 18.96 | end 19.02 | acts moved [0.13 0.19 0.12 0.13]
   slope size 5.9853, one move (50 turns) 4.3199 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.51 4: 0.27 8: 0.16 16: 0.07 32: 0.04 64: 0.03 128: 0.02 | cos of first and last quarter means 0.74
+
+== news_price.py
+price states of last 50000, rate 0e+00, luck 0 | start 18.38 | life, by 1000 [17.25 18.33 18.78 18.7  18.84 18.71 18.49 18.72 17.43 18.56 18.89 18.85] mean 18.46, last half 18.49 | end 18.38 | acts moved [0. 0. 0. 0.]
+  slope size 12.9006, one move (50 turns) 6.3530 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.52 4: 0.25 8: 0.13 16: 0.07 32: 0.04 64: 0.02 128: 0.01 | cos of first and last quarter means 0.97
+  real    [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  mean of 200 answers [ 0.06  0.07 -0.   -0.25 -0.15 -0.   -0.39 -0.07 -0.03 -0.12 -0.24] err 0.385 corr 0.59 right sign 9/11
+  spread of one answer [0.02 0.04 0.07 0.08 0.05 0.05 0.05 0.01 0.01 0.06 0.04]
+  one answer alone: mean err 0.391, mean corr 0.58
+  first half against second half: mean difference 0.024
+price states of last 50000, rate 0e+00, luck 1 | start 18.38 | life, by 1000 [17.53 18.78 18.46 18.41 18.73 18.58 18.6  18.77 18.73 18.38 18.4  18.21] mean 18.46, last half 18.51 | end 18.38 | acts moved [0. 0. 0. 0.]
+  slope size 12.9259, one move (50 turns) 5.5493 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.53 4: 0.28 8: 0.15 16: 0.07 32: 0.04 64: 0.02 128: 0.02 | cos of first and last quarter means 0.97
+  real    [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  mean of 200 answers [ 0.02 -0.06 -0.14 -0.31 -0.11 -0.08 -0.38 -0.06 -0.04 -0.15 -0.21] err 0.425 corr 0.42 right sign 8/11
+  spread of one answer [0.01 0.03 0.05 0.08 0.04 0.05 0.05 0.01 0.01 0.06 0.04]
+  one answer alone: mean err 0.429, mean corr 0.40
+  first half against second half: mean difference 0.021
+small states of last 50000, rate 0e+00, luck 0 | start 18.45 | life, by 1000 [17.19 18.49 16.64 18.62 18.64 18.65 18.67 18.56 18.68 18.5  18.71 18.71] mean 18.34, last half 18.64 | end 18.45 | acts moved [0. 0. 0. 0.]
+  slope size 9.9738, one move (50 turns) 5.8511 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.55 4: 0.28 8: 0.15 16: 0.07 32: 0.04 64: 0.02 128: 0.01 | cos of first and last quarter means 0.94
+  real    [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  mean of 200 answers [ 0.09  0.13  0.09 -0.26 -0.25 -0.18 -0.33 -0.08 -0.09 -0.14 -0.28] err 0.498 corr 0.55 right sign 10/11
+  spread of one answer [0.01 0.02 0.04 0.06 0.07 0.06 0.06 0.02 0.02 0.05 0.06]
+  one answer alone: mean err 0.501, mean corr 0.53
+  first half against second half: mean difference 0.027
+small states of last 50000, rate 0e+00, luck 1 | start 18.45 | life, by 1000 [17.49 18.64 18.76 18.54 18.48 18.07 18.78 18.46 18.85 18.83 18.79 18.78] mean 18.54, last half 18.75 | end 18.45 | acts moved [0. 0. 0. 0.]
+  slope size 10.8238, one move (50 turns) 7.1727 | ratio |move over n|^2 / (n |move over 1|^2), n in blocks of 50: 2: 0.51 4: 0.25 8: 0.14 16: 0.07 32: 0.04 64: 0.02 128: 0.01 | cos of first and last quarter means 0.87
+  real    [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  mean of 200 answers [ 0.08  0.13  0.09 -0.14 -0.15 -0.16 -0.16 -0.04 -0.1  -0.13 -0.15] err 0.526 corr 0.65 right sign 10/11
+  spread of one answer [0.01 0.03 0.05 0.05 0.04 0.05 0.04 0.02 0.02 0.05 0.04]
+  one answer alone: mean err 0.528, mean corr 0.63
+  first half against second half: mean difference 0.015
