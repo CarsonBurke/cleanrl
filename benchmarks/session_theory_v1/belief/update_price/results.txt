@@ -4479,3 +4479,46 @@ at 700,000 turns, critic rate 3e-4, quiet pay 18.08
 mean of the audits, claim  one turn +1.03 (+-0.00 by spread of audits), whole future +1.78 (+-0.61)
 mean of the audits, 100    one turn +0.65 (+-0.23 by spread of audits), whole future +0.85 (+-2.06)
 mean of the audits, 1000   one turn +0.86 (+-0.23 by spread of audits), whole future +9.23 (+-2.22)
+== dice.py
+at 100,000 turns, rate 3e-04
+  after    1 updates | act part: size of change 0.059, share that is luck 0.13 | level: 18.431, 0.00
+  after   10 updates | act part: size of change 0.076, share that is luck 0.49 | level: 9.488, 0.02
+  after  100 updates | act part: size of change 0.075, share that is luck 0.74 | level: 3.457, 0.10
+  after  300 updates | act part: size of change 0.090, share that is luck 0.64 | level: 5.352, 0.05
+  after 1000 updates | act part: size of change 0.121, share that is luck 0.56 | level: 11.872, 0.02
+  after 3000 updates | act part: size of change 0.160, share that is luck 0.39 | level: 30.932, 0.00
+at 100,000 turns, rate 3e-05
+  after    1 updates | act part: size of change 0.006, share that is luck 0.13 | level: 1.838, 0.00
+  after   10 updates | act part: size of change 0.013, share that is luck 0.87 | level: 1.522, 0.07
+  after  100 updates | act part: size of change 0.036, share that is luck 0.43 | level: 3.039, 0.02
+  after  300 updates | act part: size of change 0.042, share that is luck 0.46 | level: 5.030, 0.01
+  after 1000 updates | act part: size of change 0.056, share that is luck 0.38 | level: 11.689, 0.00
+  after 3000 updates | act part: size of change 0.075, share that is luck 0.22 | level: 29.777, 0.00
+at 300,000 turns, rate 3e-04
+  after    1 updates | act part: size of change 0.071, share that is luck 0.23 | level: 17.198, 0.00
+  after   10 updates | act part: size of change 0.113, share that is luck 0.79 | level: 8.581, 0.02
+  after  100 updates | act part: size of change 0.114, share that is luck 0.73 | level: 2.429, 0.22
+  after  300 updates | act part: size of change 0.119, share that is luck 0.92 | level: 3.686, 0.13
+  after 1000 updates | act part: size of change 0.143, share that is luck 0.75 | level: 8.440, 0.03
+  after 3000 updates | act part: size of change 0.171, share that is luck 0.47 | level: 21.140, 0.00
+at 300,000 turns, rate 3e-05
+  after    1 updates | act part: size of change 0.007, share that is luck 0.22 | level: 1.713, 0.00
+  after   10 updates | act part: size of change 0.032, share that is luck 0.62 | level: 1.573, 0.06
+  after  100 updates | act part: size of change 0.046, share that is luck 0.64 | level: 2.145, 0.06
+  after  300 updates | act part: size of change 0.057, share that is luck 0.47 | level: 3.817, 0.01
+  after 1000 updates | act part: size of change 0.075, share that is luck 0.38 | level: 8.152, 0.00
+  after 3000 updates | act part: size of change 0.078, share that is luck 0.36 | level: 20.671, 0.00
+at 700,000 turns, rate 3e-04
+  after    1 updates | act part: size of change 0.031, share that is luck 0.17 | level: 12.426, 0.00
+  after   10 updates | act part: size of change 0.044, share that is luck 0.80 | level: 6.230, 0.02
+  after  100 updates | act part: size of change 0.032, share that is luck 0.65 | level: 1.641, 0.01
+  after  300 updates | act part: size of change 0.040, share that is luck 0.81 | level: 2.750, 0.01
+  after 1000 updates | act part: size of change 0.045, share that is luck 0.73 | level: 6.354, 0.00
+  after 3000 updates | act part: size of change 0.060, share that is luck 0.50 | level: 16.537, 0.00
+at 700,000 turns, rate 3e-05
+  after    1 updates | act part: size of change 0.003, share that is luck 0.17 | level: 1.238, 0.00
+  after   10 updates | act part: size of change 0.008, share that is luck 0.41 | level: 1.193, 0.01
+  after  100 updates | act part: size of change 0.014, share that is luck 0.52 | level: 1.657, 0.00
+  after  300 updates | act part: size of change 0.021, share that is luck 0.30 | level: 2.703, 0.01
+  after 1000 updates | act part: size of change 0.022, share that is luck 0.44 | level: 6.241, 0.00
+  after 3000 updates | act part: size of change 0.026, share that is luck 0.48 | level: 15.979, 0.00
