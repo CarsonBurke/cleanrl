@@ -39,6 +39,8 @@ SIZE, KEPT, MIXED, PLACES, EPISODES, NEAR = 4096, 512, 256, 256, 30, 0.03
 class TwoActsArm(LearnerArm):
     tell: bool = True
     """the acts lived are b's; else mu's, and the arm is ``pay`` of td7_whole_life_stack"""
+    blind: bool = False
+    """a control: the price keeps its size on lived rows but its directions among the weights are shuffled, so b goes off as much without knowing where to"""
 
 
 def inverse_root(info, n):
@@ -83,6 +85,7 @@ class TwoActs(StackedTD7):
             S[name] = torch.zeros(M, **f32)
         self.tangent = tangent(self.state_dim, self.action_dim, self.want_dim, self.layouts["encoder"][0]["zsa3.weight"][1][1], self.layouts["critic"][0]["q2.weight"][1][0], SIZE)
         self.mixing = torch.Generator(self.device).manual_seed(self.arms[0].seed)
+        self.shuffle = torch.randperm(SIZE, device=self.device, generator=self.mixing)
         self.mix = torch.randn(SIZE, KEPT, generator=torch.Generator(self.device).manual_seed(1), **f32)
 
     def _price(self, seen):
@@ -286,6 +289,10 @@ class TwoActs(StackedTD7):
         inside = basis.mT @ total @ basis
         values, vectors = torch.linalg.eigh((inside + inside.mT) / 2)
         strongest = basis @ (vectors * values.clamp(min=0).sqrt()[:, None])
+        for k, arm in enumerate(self.arms[self.first_teller :]):
+            if arm.blind:
+                shuffled = strongest[k, self.shuffle]
+                strongest[k] = shuffled * ((psi[k] @ strongest[k]).square().sum() / (psi[k] @ shuffled).square().sum().clamp(min=1e-30)).sqrt()
         mixed = torch.linalg.solve_triangular(root.mT, torch.randn(M, SIZE, MIXED, device=self.device, generator=self.mixing), upper=True) / math.sqrt(MIXED)
         old = self._price(psi @ S["price_map"])
         S["price_map"].copy_(torch.cat([strongest, mixed], 2)), S["miss"].copy_(miss), S["spread"].copy_(spread)

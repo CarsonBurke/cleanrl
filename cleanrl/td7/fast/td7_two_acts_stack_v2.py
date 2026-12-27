@@ -3,6 +3,8 @@
 #   pay   mu lives: TD7's update with no act noise and no kept-back best copy, 1,000 random turns at birth
 #   tell  b lives: it climbs mu's critic plus what this turn's row and the rows after it go on to teach (cleanrl/shared/td7_two_acts_v2.py)
 #
+#   blind b lives on a price of the same size whose directions among the weights are shuffled: a control for going off as such
+#
 # After td7_whole_life_stack_v2, whose telling was too weak to steer. Two causes since found: the last layer holds a hundredth of the doubt or less, and one actor
 # for both parts stands where its own price is flat. Both are gone here; no act noise, no bonus weight, no schedule.
 # v1: one of three lives of ``tell`` stood at -600 for its first 60k turns and the other two began late, then lived better than their own mu for a while (7,442 against 4,011 at 50k).
@@ -25,7 +27,7 @@ from cleanrl.shared.timing import PhaseTimer
 from cleanrl.td7.fast.td7_practice_stack_v3 import initial_networks
 
 COORDS, STATE, ACT = 17, 17, 6
-RULES = dict(pay=dict(tell=False), tell={})
+RULES = dict(pay=dict(tell=False), tell={}, blind=dict(blind=True))
 
 
 @dataclass
@@ -34,7 +36,7 @@ class Args:
     """the name of this experiment; arms append their own"""
     seed: int = 1
     """seed of the first weights, the bodies and the opening of every life"""
-    arms: str = ",".join(RULES)
+    arms: str = "pay,tell"
     """rules, comma separated, each lived ``lives`` times"""
     lives: int = 3
     env_id: str = "HalfCheetah-v4"
