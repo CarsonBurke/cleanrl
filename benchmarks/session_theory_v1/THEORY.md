@@ -1905,3 +1905,8 @@ the turns at which an act shows more than half of the noise are at most `3 D log
 
 * Joined (`BamdpAnyLife`; no independent review yet), over all lives of drawn departures and for ANY use that goes by what came before: a steady departure `u` leaves mean doubt of at most `(6 D / u + 12 (D² / l) nats) / τ` after `τ` turns, `nats = D log (1 + τ / (l D))` (`still`); with `u` fit to the life, prices and doubt come to at most `2 D √(3 a T (1 + log T))` and terms that grow as logs of `T` (`life`). So use can't keep a joint from being learned, with little noise either.
 * It needs a life of at least the order `D² log T / a`, and more where little is known at birth. What use loses by leaning off its best isn't counted, and nothing says how an agent comes to its `u`.
+
+**From doubt to lost return** (`BamdpLostReturn`; no independent review yet). Let the mean return of an act be one hill, `θ ⬝ a - (c / 2) a ⬝ a`, `θ` hidden. An act loses `(1 / (2 c)) |c a - θ|²` beside the best (`lost_eq`), and a departure adds its price and no more, wherever use is (`departing`). So an agent that acts as near its best as its doubt allows, with a small steady departure fit to the life, loses in all at most `D √(6 T (1 + log T))` and `BamdpAnyLife`'s log terms over `2 c` (`whole_life`).
+
+* That use is as near its best as doubt allows is asked for. By hand it holds for the best act under the belief, with normal prior and noise, but for a small chance that an act is longer than the bound allows.
+* One hill with a known bend, linear in what is hidden: not yet a body with states.
