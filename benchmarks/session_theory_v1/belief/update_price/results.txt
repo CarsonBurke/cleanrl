@@ -7200,3 +7200,299 @@ life 1 n 10000: near repeats 0 of 6000 test rows; q/Q quantiles 5 25 50 75 95: 0
    tilt, mean only: one-step guess of B/A by output, +- over episodes (null spreads): 0: -0.0017 +- 0.0006 (-3.7); 1: -0.0074 +- 0.003 (-5.8); 2: -0.00042 +- 0.0004 (-2.7); 3: -0.00018 +- 0.0002 (-1.6); 4: -1.3e-08 +- 5e-08 (-0.2); 5: -0.00059 +- 0.0003 (-1.8); 6: -0.0021 +- 0.0009 (-2.4); 7: -1.2e-08 +- 4e-08 (-0.4); 11: -0.0016 +- 0.002 (-5.3); 12: -0.00048 +- 0.0004 (-3.2); 13: -2.1e-08 +- 2e-08 (-0.6); 14: 0.00032 +- 0.002 (0.7); 15: 0.0036 +- 0.002 (2.4); 16: 0.00086 +- 0.002 (0.4) | mean over 14 outputs -1.7 +- 1.6 null spreads, by episode 0.08 -0.19 -0.097 0.041 0.0099 -1.6
    nats a row the score promises at best, one step: 0 0 0 0 0 0 0 0 0 0.001 0 0 0 0
    by how rough-exposed a row is (wide, tenths, least first), mean of xi^2, those outputs pooled: 0.87 1.2 1.1 1.2 1.1 1.1 1.2 0.98 0.99 1.1
+== moves_slope_split.py (job 48747)
+life 0 n 10000, simulator lands within 4.9e-07, contact changes in 0.45 of test turns. nets, unseen miss^2 positions, velocities: 64: 0.22 0.22 (stopped 10000); 256: 0.33 0.31 (stopped 1000); 1024: 0.32 0.32 (stopped 1000); chosen 64, refitted on all rows 0.13 0.14; to beat within 1.5: 0.13 0.14
+   repeats left out: 2063 of 10000 rows; the belief holds 7937, evidence scores 4778 (raw), 778 (features); known rounding 2e-14 to 6e-13 of a spread^2
+   rows 30005 to 49985, simulator lands within 5.3e-07; smooth 0.84 near 0.04 other 0.12
+   check: s = 0 through the split's code differs from raw by at most 0e+00
+   check, law 1.5: slope -0.12 -0.78 0.2 -0.25 0.36 0.057, off differences by 2.8e-05; write -0.075 0.037 -0.023 -0.034 -0.03 -0.0014, off a full solve by 5.0e-09
+   check, law (1.5, 0.02779442159639641, 26.074254979426787): slope -0.12 -0.78 0.2 -0.25 0.37 0.054, off differences by 3.3e-08; write -0.074 0.036 -0.025 -0.034 -0.03 -0.0011, off a full solve by 1.3e-11
+   output 0: raw index 1.5 evidence 0.079 (off the finished run: q 5e-14 miss 4e-10 fine_said 7e-13 fine_c 2e-13 wide_said 7e-13 c1 1e-13 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence 0.079; all tried 0.5:0.363 1.5:0.079 2.5:0.200 1.5+0.028:0.106 2.5+0.081:0.124 | jitter 0e+00 | 119 s, peak 1.0 GiB
+   output 1: raw index 1.5 evidence 0.093 (off the finished run: q 5e-14 miss 1e-11 fine_said 3e-14 fine_c 2e-13 wide_said 3e-14 c1 8e-14 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence 0.093; all tried 0.5:0.333 1.5:0.093 2.5:0.231 1.5+0.07:0.098 2.5+0.1:0.109 | jitter 0e+00 | 92 s, peak 1.0 GiB
+   output 2: raw index 1.5 evidence -1.039 (off the finished run: q 1e-12 miss 4e-08 fine_said 7e-11 fine_c 2e-11 wide_said 1e-10 c1 3e-12 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -1.039; all tried 0.5:-0.719 1.5:-1.039 2.5:-0.841 1.5+0.036:-1.013 2.5+0.074:-0.980 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 3: raw index 1.5 evidence -0.965 (off the finished run: q 7e-12 miss 6e-08 fine_said 2e-11 fine_c 2e-11 wide_said 2e-11 c1 8e-12 a 0e+00) | split: smooth 1.5, rough share 0.045, its length 17, evidence -0.984; all tried 0.5:-0.641 1.5:-0.965 2.5:-0.596 1.5+0.045:-0.984 2.5+0.051:-0.965 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 4: raw index 1.5 evidence -0.892 (off the finished run: q 2e-13 miss 7e-09 fine_said 1e-10 fine_c 7e-13 wide_said 2e-10 c1 4e-13 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.892; all tried 0.5:-0.547 1.5:-0.892 2.5:-0.829 1.5+0.0035:-0.869 2.5+0.0078:-0.811 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 5: raw index 1.5 evidence -0.734 (off the finished run: q 2e-12 miss 9e-09 fine_said 3e-11 fine_c 5e-12 wide_said 3e-11 c1 7e-13 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.734; all tried 0.5:-0.434 1.5:-0.734 2.5:-0.375 1.5+0.026:-0.715 2.5+0.063:-0.674 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 6: raw index 1.5 evidence -0.998 (off the finished run: q 8e-13 miss 2e-08 fine_said 1e-11 fine_c 4e-12 wide_said 1e-11 c1 1e-12 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.998; all tried 0.5:-0.588 1.5:-0.998 2.5:-0.674 1.5+0.013:-0.966 2.5+0.034:-0.897 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 7: raw index 1.5 evidence -0.758 (off the finished run: q 2e-13 miss 2e-09 fine_said 1e-11 fine_c 4e-13 wide_said 1e-11 c1 1e-13 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.758; all tried 0.5:-0.460 1.5:-0.758 2.5:-0.668 1.5+0.0052:-0.735 2.5+0.048:-0.679 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 8: raw index 1 evidence -0.045 (off the finished run: q 7e-15 miss 2e-12 fine_said 2e-14 fine_c 2e-14 wide_said 2e-14 c1 1e-14 a 0e+00) | split: smooth 2.5, rough share 0.15, its length 5.6, evidence -0.076; all tried 0.5:0.089 1:-0.045 1.5:0.012 2.5:0.208 1.5+0.15:-0.069 2.5+0.15:-0.076 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 9: raw index 1 evidence 0.531 (off the finished run: q 4e-15 miss 2e-13 fine_said 5e-15 fine_c 1e-14 wide_said 5e-15 c1 9e-15 a 0e+00) | split: smooth 2.5, rough share 0.34, its length 4.5, evidence 0.505; all tried 0.5:0.577 1:0.531 1.5:0.581 2.5:0.712 1.5+0.34:0.507 2.5+0.34:0.505 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 10: raw index 0.5 evidence 0.583 (off the finished run: q 1e-15 miss 8e-14 fine_said 2e-15 fine_c 1e-15 wide_said 2e-15 c1 4e-15 a 0e+00) | split: smooth 2.5, rough share 0.48, its length 5, evidence 0.534; all tried 0.5:0.583 1:0.584 1.5:0.662 2.5:0.779 1.5+0.58:0.539 2.5+0.48:0.534 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 11: raw index 1 evidence -0.860 (off the finished run: q 2e-14 miss 1e-11 fine_said 1e-13 fine_c 6e-14 wide_said 1e-13 c1 4e-14 a 0e+00) | split: smooth 1.5, rough share 0.17, its length 5.9, evidence -0.839; all tried 0.5:-0.747 1:-0.860 1.5:-0.816 2.5:-0.653 1.5+0.17:-0.839 2.5+0.18:-0.830 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 12: raw index 1 evidence -0.546 (off the finished run: q 2e-14 miss 1e-10 fine_said 1e-13 fine_c 1e-13 wide_said 1e-13 c1 7e-14 a 0e+00) | split: smooth 2.5, rough share 0.16, its length 5.4, evidence -0.604; all tried 0.5:-0.511 1:-0.546 1.5:-0.394 2.5:-0.141 1.5+0.17:-0.601 2.5+0.16:-0.604 | jitter 0e+00 | 117 s, peak 1.0 GiB
+   output 13: raw index 1.5 evidence -0.482 (off the finished run: q 2e-13 miss 9e-10 fine_said 1e-10 fine_c 3e-13 wide_said 2e-10 c1 5e-13 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.482; all tried 0.5:-0.352 1.5:-0.482 2.5:-0.414 1.5+0.0098:-0.456 2.5+0.33:-0.389 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 14: raw index 1 evidence -0.720 (off the finished run: q 1e-14 miss 1e-10 fine_said 7e-13 fine_c 6e-14 wide_said 7e-13 c1 3e-14 a 0e+00) | split: smooth 1.5, rough share 0.17, its length 5.3, evidence -0.702; all tried 0.5:-0.612 1:-0.720 1.5:-0.662 2.5:-0.401 1.5+0.17:-0.702 2.5+0.18:-0.694 | jitter 0e+00 | 116 s, peak 1.0 GiB
+   output 15: raw index 1 evidence -0.654 (off the finished run: q 3e-14 miss 2e-10 fine_said 7e-13 fine_c 6e-14 wide_said 7e-13 c1 6e-14 a 0e+00) | split: smooth 1.5, rough share 0.17, its length 5.5, evidence -0.641; all tried 0.5:-0.545 1:-0.654 1.5:-0.615 2.5:-0.418 1.5+0.17:-0.641 2.5+0.18:-0.632 | jitter 0e+00 | 86 s, peak 1.0 GiB
+   output 16: raw index 1 evidence -0.527 (off the finished run: q 3e-14 miss 1e-10 fine_said 6e-12 fine_c 2e-13 wide_said 6e-12 c1 7e-14 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -0.525; all tried 0.5:-0.442 1:-0.527 1.5:-0.525 2.5:-0.433 1.5+0.16:-0.485 2.5+0.54:-0.478 | jitter 0e+00 | 81 s, peak 1.0 GiB
+== life 0 n 10000, episodes 21 to 40 after n; sums over 17 outputs, means over rows, +- by episode
+   rough share by output 0 0 0 0.045 0 0 0 0 0.15 0.34 0.48 0.17 0.16 0 0.17 0.17 0; nats a row the split gains on raw 0 0 0 0.019 0 0 0 0 0.031 0.026 0.049 -0.022 0.058 0 -0.018 -0.013 -0.0026
+   ALL (2000 rows); true size^2 20.8, a net's error/size 0.69
+      raw: slope error^2 before 9.78 (error/size 0.69, met/foretold 0.44); fall 0.0242 +- 0.018, foretold 0.102, met/foretold 0.24; scale 0.635 +- 0.1; shared over foretold 0.56 +- 0.084, |step|^2 over foretold 0.882 +- 0.042 | miss^2 3.1 foretold 3.79; nearby fall 1.78 +- 0.12, foretold 2.14
+      split: slope error^2 before 9.73 (error/size 0.68, met/foretold 1.22); fall 0.0229 +- 0.017, foretold 0.0499, met/foretold 0.46 -> fails; scale 0.757 +- 0.19; shared over foretold 0.677 +- 0.17, |step|^2 over foretold 0.894 +- 0.053 | miss^2 2.9 foretold 3.67; nearby fall 1.66 +- 0.12, foretold 2.16
+      split less raw, paired: before -0.0458 +- 0.0087, fall -0.00124 +- 0.0078, scale 0.122 +- 0.11, miss^2 -0.2 +- 0.021, nearby fall -0.118 +- 0.018
+   smooth (1686 rows); true size^2 15.4, a net's error/size 0.47
+      raw: slope error^2 before 3.5 (error/size 0.48, met/foretold 0.16); fall -0.0259 +- 0.014, foretold 0.089, met/foretold -0.29; scale 0.338 +- 0.083; shared over foretold 0.305 +- 0.067, |step|^2 over foretold 0.9 +- 0.043 | miss^2 3.04 foretold 3.77; nearby fall 1.79 +- 0.13, foretold 2.14
+      split: slope error^2 before 3.45 (error/size 0.47, met/foretold 0.42); fall -0.00605 +- 0.013, foretold 0.0408, met/foretold -0.15 -> fails; scale 0.422 +- 0.16; shared over foretold 0.403 +- 0.14, |step|^2 over foretold 0.954 +- 0.057 | miss^2 2.87 foretold 3.65; nearby fall 1.69 +- 0.13, foretold 2.16
+      split less raw, paired: before -0.057 +- 0.006, fall 0.0198 +- 0.0043, scale 0.0838 +- 0.082, miss^2 -0.174 +- 0.025, nearby fall -0.098 +- 0.021
+   near and other, at .05 (314 rows); true size^2 49.7, a net's error/size 0.95
+      raw: slope error^2 before 43.5 (error/size 0.93, met/foretold 1.97); fall 0.293 +- 0.072, foretold 0.169, met/foretold 1.73; scale 1.54 +- 0.25; shared over foretold 1.28 +- 0.22, |step|^2 over foretold 0.831 +- 0.079 | miss^2 3.44 foretold 3.88; nearby fall 1.71 +- 0.13, foretold 2.15
+      split: slope error^2 before 43.5 (error/size 0.93, met/foretold 6.24); fall 0.179 +- 0.067, foretold 0.0989, met/foretold 1.80; scale 1.69 +- 0.41; shared over foretold 1.28 +- 0.32, |step|^2 over foretold 0.761 +- 0.1 | miss^2 3.1 foretold 3.77; nearby fall 1.48 +- 0.13, foretold 2.19
+      split less raw, paired: before 0.0147 +- 0.04, fall -0.114 +- 0.043, scale 0.145 +- 0.26, miss^2 -0.341 +- 0.046, nearby fall -0.224 +- 0.039
+   near (76 rows); true size^2 29.3, a net's error/size 0.77
+      raw: slope error^2 before 19 (error/size 0.81, met/foretold 0.90); fall -0.0511 +- 0.11, foretold 0.148, met/foretold -0.35; scale 0.31 +- 0.4; shared over foretold 0.283 +- 0.37, |step|^2 over foretold 0.912 +- 0.095 | miss^2 3.58 foretold 3.61; nearby fall 1.74 +- 0.18, foretold 1.72
+      split: slope error^2 before 19 (error/size 0.81, met/foretold 2.78); fall -0.0232 +- 0.088, foretold 0.0897, met/foretold -0.26; scale 0.363 +- 0.53; shared over foretold 0.341 +- 0.51, |step|^2 over foretold 0.94 +- 0.15 | miss^2 3.69 foretold 3.46; nearby fall 1.87 +- 0.21, foretold 1.72
+      split less raw, paired: before -0.00832 +- 0.021, fall 0.0279 +- 0.026, scale 0.0524 +- 0.16, miss^2 0.101 +- 0.062, nearby fall 0.128 +- 0.06
+   other (238 rows); true size^2 56.3, a net's error/size 0.97
+      raw: slope error^2 before 51.3 (error/size 0.95, met/foretold 2.30); fall 0.403 +- 0.081, foretold 0.176, met/foretold 2.28; scale 1.91 +- 0.32; shared over foretold 1.55 +- 0.25, |step|^2 over foretold 0.809 +- 0.099 | miss^2 3.39 foretold 3.96; nearby fall 1.7 +- 0.14, foretold 2.29
+      split: slope error^2 before 51.3 (error/size 0.95, met/foretold 7.32); fall 0.243 +- 0.075, foretold 0.102, met/foretold 2.38; scale 2.18 +- 0.51; shared over foretold 1.55 +- 0.36, |step|^2 over foretold 0.711 +- 0.14 | miss^2 2.91 foretold 3.86; nearby fall 1.36 +- 0.12, foretold 2.33
+      split less raw, paired: before 0.0221 +- 0.051, fall -0.16 +- 0.058, scale 0.267 +- 0.36, miss^2 -0.482 +- 0.059, nearby fall -0.337 +- 0.045
+   raw, ALL rows by surprise on the turn before, least to most (surprise a number seen / fall met +- / foretold / scale / slope error^2 before)
+      0.218 / 0.123 +- 0.035 / 0.136 / 1.1 +- 0.18 / 15
+      0.338 / 0.106 +- 0.05 / 0.14 / 0.991 +- 0.24 / 11.5
+      0.433 / 0.0752 +- 0.042 / 0.116 / 0.92 +- 0.23 / 11.6
+      0.534 / 0.0533 +- 0.036 / 0.108 / 0.804 +- 0.22 / 10.3
+      0.647 / 0.0523 +- 0.06 / 0.104 / 0.728 +- 0.25 / 15.2
+      0.802 / 0.085 +- 0.05 / 0.0955 / 1.01 +- 0.31 / 11.6
+      1.02 / -0.0092 +- 0.065 / 0.0817 / 0.434 +- 0.46 / 6.61
+      1.31 / -0.0999 +- 0.025 / 0.0802 / -0.123 +- 0.14 / 5.53
+      1.73 / -0.0761 +- 0.032 / 0.0722 / -0.064 +- 0.2 / 2.96
+      2.68 / -0.068 +- 0.027 / 0.0827 / 0.132 +- 0.14 / 7.52
+   split, ALL rows by surprise on the turn before, least to most (surprise a number seen / fall met +- / foretold / scale / slope error^2 before)
+      0.212 / 0.0681 +- 0.036 / 0.0624 / 1.65 +- 0.4 / 16.4
+      0.32 / 0.0519 +- 0.016 / 0.067 / 1.18 +- 0.22 / 10.6
+      0.422 / 0.0727 +- 0.032 / 0.0566 / 1.44 +- 0.41 / 13.2
+      0.534 / -0.00885 +- 0.035 / 0.048 / 0.385 +- 0.45 / 12.6
+      0.677 / 0.102 +- 0.048 / 0.0538 / 1.24 +- 0.35 / 12.4
+      0.858 / 0.0744 +- 0.067 / 0.0498 / 1.05 +- 0.48 / 10.3
+      1.11 / 0.0165 +- 0.037 / 0.0432 / 0.703 +- 0.46 / 8.99
+      1.44 / -0.0685 +- 0.024 / 0.0411 / -0.334 +- 0.22 / 2.72
+      1.88 / -0.0485 +- 0.038 / 0.0401 / -0.153 +- 0.41 / 2.6
+      3.01 / -0.0307 +- 0.023 / 0.0371 / 0.157 +- 0.25 / 7.44
+== moves_slope_split.py (job 48748)
+life 1 n 10000, simulator lands within 4.8e-07, contact changes in 0.42 of test turns. nets, unseen miss^2 positions, velocities: 64: 0.27 0.24 (stopped 2000); 256: 0.29 0.29 (stopped 1000); 1024: 0.41 0.35 (stopped 2000); chosen 64, refitted on all rows 0.15 0.16; to beat within 1.5: 0.15 0.16
+   repeats left out: 3196 of 10000 rows; the belief holds 6804, evidence scores 4410 (raw), 1000 (features); known rounding 2e-14 to 4e-13 of a spread^2
+   rows 30005 to 49985, simulator lands within 4.9e-07; smooth 0.88 near 0.02 other 0.10
+   check: s = 0 through the split's code differs from raw by at most 0e+00
+   check, law (1.5, 0.060426939600434035, 11.522118935976343): slope -0.17 -0.5 0.02 -0.48 0.2 0.0043, off differences by 1.9e-08; write 0.019 0.032 -0.0037 0.015 -0.016 -0.0087, off a full solve by 3.9e-13
+   output 0: raw index 1 evidence -0.264 (off the finished run: q 2e-12 miss 4e-12 fine_said 2e-13 fine_c 1e-12 wide_said 2e-13 c1 1e-12 a 0e+00) | split: smooth 1.5, rough share 0.06, its length 12, evidence -0.289; all tried 0.5:0.040 1:-0.264 1.5:0.063 2.5:0.625 1.5+0.06:-0.289 2.5+0.058:-0.268 | jitter 0e+00 | 114 s, peak 1.0 GiB
+   output 1: raw index 1 evidence -0.336 (off the finished run: q 7e-13 miss 1e-12 fine_said 1e-13 fine_c 7e-13 wide_said 1e-13 c1 7e-13 a 0e+00) | split: smooth 1.5, rough share 0.078, its length 10, evidence -0.397; all tried 0.5:-0.105 1:-0.336 1.5:0.102 2.5:0.621 1.5+0.078:-0.397 2.5+0.076:-0.378 | jitter 0e+00 | 85 s, peak 1.0 GiB
+   output 2: raw index 1 evidence -1.632 (off the finished run: q 2e-12 miss 4e-11 fine_said 3e-13 fine_c 4e-12 wide_said 3e-13 c1 1e-12 a 0e+00) | split: smooth 1.5, rough share 0.045, its length 17, evidence -1.670; all tried 0.5:-1.290 1:-1.632 1.5:-1.362 2.5:-0.606 1.5+0.045:-1.670 2.5+0.038:-1.624 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 3: raw index 1 evidence -1.883 (off the finished run: q 2e-12 miss 4e-10 fine_said 3e-12 fine_c 1e-12 wide_said 3e-12 c1 1e-12 a 0e+00) | split: smooth 1.5, rough share 0.015, its length 48, evidence -1.931; all tried 0.5:-1.414 1:-1.883 1.5:-1.753 2.5:-0.834 1.5+0.015:-1.931 2.5+0.015:-1.864 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 4: raw index 1.5 evidence -1.555 (off the finished run: q 0e+00 miss 0e+00 fine_said 0e+00 fine_c 0e+00 wide_said 0e+00 c1 1e-15 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -1.555; all tried 0.5:-0.957 1.5:-1.555 2.5:-1.021 1.5+0.0023:-1.538 2.5+0.0079:-1.464 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 5: raw index 1 evidence -1.338 (off the finished run: q 5e-12 miss 2e-10 fine_said 4e-12 fine_c 9e-12 wide_said 4e-12 c1 5e-12 a 0e+00) | split: smooth 1.5, rough share 0.032, its length 23, evidence -1.364; all tried 0.5:-0.932 1:-1.338 1.5:-1.247 2.5:-0.478 1.5+0.032:-1.364 2.5+0.037:-1.310 | jitter 0e+00 | 112 s, peak 1.0 GiB
+   output 6: raw index 1 evidence -1.285 (off the finished run: q 6e-12 miss 9e-11 fine_said 7e-13 fine_c 5e-12 wide_said 7e-13 c1 5e-12 a 0e+00) | split: smooth 1.5, rough share 0.036, its length 22, evidence -1.302; all tried 0.5:-0.886 1:-1.285 1.5:-0.979 2.5:-0.124 1.5+0.036:-1.302 2.5+0.037:-1.247 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 7: raw index 1.5 evidence -1.471 (off the finished run: q 0e+00 miss 0e+00 fine_said 0e+00 fine_c 0e+00 wide_said 0e+00 c1 9e-16 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -1.471; all tried 0.5:-0.882 1.5:-1.471 2.5:-0.868 1.5+0.007:-1.466 2.5+0.011:-1.408 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 8: raw index 0.5 evidence -0.513 (off the finished run: q 2e-16 miss 2e-14 fine_said 1e-15 fine_c 1e-16 wide_said 1e-15 c1 2e-16 a 0e+00) | split: smooth 2.5, rough share 0.18, its length 6.1, evidence -0.710; all tried 0.5:-0.513 1:-0.471 1.5:-0.000 2.5:0.492 1.5+0.21:-0.704 2.5+0.18:-0.710 | jitter 0e+00 | 110 s, peak 1.0 GiB
+   output 9: raw index 0.5 evidence 0.321 (off the finished run: q 1e-16 miss 1e-14 fine_said 1e-15 fine_c 1e-16 wide_said 1e-15 c1 2e-16 a 0e+00) | split: smooth 2.5, rough share 0.43, its length 6, evidence 0.215; all tried 0.5:0.321 1.5:0.746 2.5:0.974 1.5+0.45:0.223 2.5+0.43:0.215 | jitter 0e+00 | 110 s, peak 1.0 GiB
+   output 10: raw index 0.5 evidence 0.144 (off the finished run: q 1e-16 miss 1e-14 fine_said 1e-15 fine_c 6e-17 wide_said 1e-15 c1 1e-16 a 0e+00) | split: smooth 2.5, rough share 0.5, its length 7.2, evidence 0.044; all tried 0.5:0.144 1.5:0.690 2.5:0.997 1.5+0.54:0.053 2.5+0.5:0.044 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 11: raw index 1 evidence -1.436 (off the finished run: q 9e-13 miss 2e-11 fine_said 2e-13 fine_c 1e-12 wide_said 2e-13 c1 9e-13 a 0e+00) | split: smooth 1.5, rough share 0.064, its length 12, evidence -1.409; all tried 0.5:-1.236 1:-1.436 1.5:-1.144 2.5:-0.334 1.5+0.064:-1.409 2.5+0.069:-1.346 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 12: raw index 1 evidence -1.337 (off the finished run: q 4e-12 miss 3e-10 fine_said 2e-12 fine_c 3e-12 wide_said 2e-12 c1 3e-12 a 0e+00) | split: smooth 1.5, rough share 0.13, its length 6.1, evidence -1.369; all tried 0.5:-1.208 1:-1.337 1.5:-1.047 2.5:-0.421 1.5+0.13:-1.369 2.5+0.17:-1.351 | jitter 0e+00 | 112 s, peak 1.0 GiB
+   output 13: raw index 1.5 evidence -1.315 (off the finished run: q 0e+00 miss 0e+00 fine_said 0e+00 fine_c 0e+00 wide_said 0e+00 c1 2e-16 a 0e+00) | split: smooth 1.5, rough share 0, its length 1, evidence -1.315; all tried 0.5:-0.959 1.5:-1.315 2.5:-0.948 1.5+0.0054:-1.295 2.5+0.038:-1.165 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 14: raw index 1 evidence -1.367 (off the finished run: q 3e-12 miss 3e-11 fine_said 8e-13 fine_c 2e-12 wide_said 8e-13 c1 2e-12 a 0e+00) | split: smooth 1.5, rough share 0.064, its length 12, evidence -1.319; all tried 0.5:-1.142 1:-1.367 1.5:-1.098 2.5:-0.545 1.5+0.064:-1.319 2.5+0.14:-1.277 | jitter 0e+00 | 111 s, peak 1.0 GiB
+   output 15: raw index 1 evidence -0.959 (off the finished run: q 5e-13 miss 1e-11 fine_said 6e-13 fine_c 6e-13 wide_said 6e-13 c1 5e-13 a 0e+00) | split: smooth 1.5, rough share 0.12, its length 8.3, evidence -1.004; all tried 0.5:-0.855 1:-0.959 1.5:-0.611 2.5:-0.107 1.5+0.12:-1.004 2.5+0.19:-0.983 | jitter 0e+00 | 104 s, peak 1.0 GiB
+   output 16: raw index 1 evidence -1.055 (off the finished run: q 1e-13 miss 5e-13 fine_said 5e-13 fine_c 6e-13 wide_said 5e-13 c1 2e-13 a 0e+00) | split: smooth 1.5, rough share 0.031, its length 28, evidence -1.056; all tried 0.5:-0.786 1:-1.055 1.5:-1.017 2.5:-0.372 1.5+0.031:-1.056 2.5+0.042:-0.968 | jitter 0e+00 | 83 s, peak 1.0 GiB
+== life 1 n 10000, episodes 21 to 40 after n; sums over 17 outputs, means over rows, +- by episode
+   rough share by output 0.06 0.078 0.045 0.015 0 0.032 0.036 0 0.18 0.43 0.5 0.064 0.13 0 0.064 0.12 0.031; nats a row the split gains on raw 0.025 0.06 0.039 0.048 0 0.025 0.017 0 0.2 0.11 0.1 -0.028 0.032 0 -0.048 0.044 0.0012
+   ALL (2000 rows); true size^2 14.1, a net's error/size 0.64
+      raw: slope error^2 before 5.18 (error/size 0.61, met/foretold 0.17); fall -0.00714 +- 0.013, foretold 0.138, met/foretold -0.05; scale 0.49 +- 0.018; shared over foretold 1.21 +- 0.074, |step|^2 over foretold 2.48 +- 0.18 | miss^2 3.22 foretold 2.5; nearby fall 1.69 +- 0.24, foretold 1.2
+      split: slope error^2 before 5.09 (error/size 0.60, met/foretold 2.30); fall 0.0499 +- 0.0058, foretold 0.0173, met/foretold 2.88 -> fails; scale 2.37 +- 0.097; shared over foretold 1.82 +- 0.098, |step|^2 over foretold 0.771 +- 0.032 | miss^2 2.71 foretold 4.31; nearby fall 1.37 +- 0.2, foretold 2.56
+      split less raw, paired: before -0.0982 +- 0.029, fall 0.057 +- 0.016, scale 1.88 +- 0.092, miss^2 -0.507 +- 0.12, nearby fall -0.324 +- 0.046
+   smooth (1760 rows); true size^2 11.5, a net's error/size 0.48
+      raw: slope error^2 before 2.08 (error/size 0.43, met/foretold 0.07); fall -0.0214 +- 0.015, foretold 0.123, met/foretold -0.17; scale 0.461 +- 0.023; shared over foretold 1.04 +- 0.051, |step|^2 over foretold 2.26 +- 0.16 | miss^2 3.01 foretold 2.49; nearby fall 1.64 +- 0.22, foretold 1.21
+      split: slope error^2 before 2 (error/size 0.42, met/foretold 0.91); fall 0.0432 +- 0.0049, foretold 0.016, met/foretold 2.71 -> fails; scale 2.36 +- 0.088; shared over foretold 1.72 +- 0.087, |step|^2 over foretold 0.728 +- 0.027 | miss^2 2.56 foretold 4.28; nearby fall 1.35 +- 0.19, foretold 2.57
+      split less raw, paired: before -0.0827 +- 0.028, fall 0.0647 +- 0.018, scale 1.9 +- 0.083, miss^2 -0.452 +- 0.1, nearby fall -0.292 +- 0.039
+   near and other, at .05 (240 rows); true size^2 33.1, a net's error/size 0.94
+      raw: slope error^2 before 27.9 (error/size 0.92, met/foretold 0.80); fall 0.0978 +- 0.044, foretold 0.246, met/foretold 0.40; scale 0.561 +- 0.027; shared over foretold 1.83 +- 0.2, |step|^2 over foretold 3.26 +- 0.29 | miss^2 4.76 foretold 2.56; nearby fall 2.09 +- 0.38, foretold 1.15
+      split: slope error^2 before 27.7 (error/size 0.91, met/foretold 12.60); fall 0.0987 +- 0.017, foretold 0.0274, met/foretold 3.60; scale 2.38 +- 0.26; shared over foretold 2.28 +- 0.26, |step|^2 over foretold 0.956 +- 0.057 | miss^2 3.84 foretold 4.49; nearby fall 1.53 +- 0.29, foretold 2.5
+      split less raw, paired: before -0.212 +- 0.051, fall 0.000836 +- 0.04, scale 1.82 +- 0.26, miss^2 -0.916 +- 0.27, nearby fall -0.557 +- 0.1
+   near (47 rows); true size^2 48.1, a net's error/size 0.92
+      raw: slope error^2 before 40.2 (error/size 0.91, met/foretold 1.25); fall 0.33 +- 0.42, foretold 0.174, met/foretold 1.90; scale 0.829 +- 0.4; shared over foretold 2.39 +- 1.3, |step|^2 over foretold 2.88 +- 0.41 | miss^2 5.06 foretold 2.6; nearby fall 1.99 +- 0.59, foretold 0.957
+      split: slope error^2 before 39.8 (error/size 0.91, met/foretold 18.15); fall 0.0369 +- 0.042, foretold 0.0251, met/foretold 1.47; scale 1.22 +- 0.72; shared over foretold 1.24 +- 0.77, |step|^2 over foretold 1.02 +- 0.081 | miss^2 4.74 foretold 4.78; nearby fall 1.64 +- 0.63, foretold 2.3
+      split less raw, paired: before -0.41 +- 0.11, fall -0.293 +- 0.39, scale 0.394 +- 0.51, miss^2 -0.32 +- 0.31, nearby fall -0.353 +- 0.11
+   other (193 rows); true size^2 29.5, a net's error/size 0.94
+      raw: slope error^2 before 24.9 (error/size 0.92, met/foretold 0.70); fall 0.0414 +- 0.1, foretold 0.263, met/foretold 0.16; scale 0.524 +- 0.061; shared over foretold 1.74 +- 0.15, |step|^2 over foretold 3.32 +- 0.31 | miss^2 4.68 foretold 2.55; nearby fall 2.11 +- 0.35, foretold 1.2
+      split: slope error^2 before 24.8 (error/size 0.92, met/foretold 11.25); fall 0.114 +- 0.016, foretold 0.028, met/foretold 4.06; scale 2.66 +- 0.34; shared over foretold 2.5 +- 0.28, |step|^2 over foretold 0.942 +- 0.057 | miss^2 3.62 foretold 4.41; nearby fall 1.51 +- 0.22, foretold 2.55
+      split less raw, paired: before -0.164 +- 0.062, fall 0.0723 +- 0.11, scale 2.13 +- 0.31, miss^2 -1.06 +- 0.4, nearby fall -0.606 +- 0.13
+   raw, ALL rows by surprise on the turn before, least to most (surprise a number seen / fall met +- / foretold / scale / slope error^2 before)
+      0.213 / 0.0689 +- 0.044 / 0.305 / 0.533 +- 0.022 / 9.92
+      0.468 / -0.0249 +- 0.032 / 0.2 / 0.479 +- 0.026 / 6.07
+      0.684 / 0.0119 +- 0.031 / 0.129 / 0.521 +- 0.055 / 4.81
+      0.865 / -0.0216 +- 0.034 / 0.109 / 0.446 +- 0.079 / 4.67
+      1.07 / -0.0171 +- 0.024 / 0.113 / 0.446 +- 0.076 / 1.71
+      1.29 / 0.0151 +- 0.013 / 0.0819 / 0.559 +- 0.058 / 3.24
+      1.52 / 0.00981 +- 0.038 / 0.0954 / 0.525 +- 0.1 / 3.56
+      1.78 / 0.0682 +- 0.075 / 0.0992 / 0.682 +- 0.17 / 7.32
+      2.12 / -0.00725 +- 0.032 / 0.1 / 0.48 +- 0.089 / 3.27
+      3.22 / -0.175 +- 0.096 / 0.144 / 0.302 +- 0.03 / 7.27
+   split, ALL rows by surprise on the turn before, least to most (surprise a number seen / fall met +- / foretold / scale / slope error^2 before)
+      0.152 / 0.0892 +- 0.0083 / 0.0204 / 3.06 +- 0.17 / 4.79
+      0.228 / 0.0558 +- 0.0072 / 0.0189 / 2.36 +- 0.18 / 4.69
+      0.287 / 0.0365 +- 0.0088 / 0.0185 / 2 +- 0.39 / 5.64
+      0.376 / 0.0363 +- 0.0071 / 0.0178 / 2.05 +- 0.31 / 9.11
+      0.488 / 0.0627 +- 0.014 / 0.0176 / 3.2 +- 0.42 / 7.61
+      0.61 / 0.0457 +- 0.011 / 0.0171 / 2.07 +- 0.23 / 4.24
+      0.752 / 0.0381 +- 0.0097 / 0.0174 / 1.75 +- 0.23 / 5.77
+      0.938 / 0.0442 +- 0.013 / 0.0158 / 2.24 +- 0.21 / 3.31
+      1.19 / 0.0471 +- 0.011 / 0.0155 / 2.5 +- 0.36 / 3.31
+      1.88 / 0.0431 +- 0.006 / 0.0144 / 2.37 +- 0.21 / 2.39
+== moves_slope_groups.py 0 10000 matern
+== matern file, raw, life 0 n 10000, ALL rows, 34000 items; scale over all 0.49 +- 0.07; totals a row: shared 0.1, step2 0.102, told 0.103
+   z^2 0 to 0.1:  11684 items | shared 0.00178, step2 0.00113, told 0.035 (a row) | scale 0.79 +- 0.43 | step2/told 0.03 +- 0.00, shared/(2 told) 0.03 +- 0.01
+   z^2 0.1 to 0.5:   9792 items | shared 0.0141, step2 0.00784, told 0.0311 (a row) | scale 0.90 +- 0.20 | step2/told 0.25 +- 0.00, shared/(2 told) 0.23 +- 0.05
+   z^2 0.5 to 1:   4492 items | shared 0.0102, step2 0.0111, told 0.0151 (a row) | scale 0.46 +- 0.08 | step2/told 0.74 +- 0.01, shared/(2 told) 0.34 +- 0.06
+   z^2 1 to 2:   3687 items | shared 0.015, step2 0.0156, told 0.0112 (a row) | scale 0.48 +- 0.11 | step2/told 1.39 +- 0.01, shared/(2 told) 0.67 +- 0.15
+   z^2 2 to 4:   2350 items | shared 0.0159, step2 0.0174, told 0.00631 (a row) | scale 0.46 +- 0.09 | step2/told 2.75 +- 0.04, shared/(2 told) 1.26 +- 0.26
+   z^2 4 to 9:   1420 items | shared 0.0229, step2 0.0185, told 0.00324 (a row) | scale 0.62 +- 0.14 | step2/told 5.72 +- 0.14, shared/(2 told) 3.54 +- 0.78
+   z^2 9 to 25:    511 items | shared 0.00426, step2 0.0135, told 0.000964 (a row) | scale 0.16 +- 0.22 | step2/told 14.00 +- 0.42, shared/(2 told) 2.21 +- 3.10
+   z^2 25 to inf:     64 items | shared 0.0159, step2 0.0168, told 0.000321 (a row) | scale 0.47 +- 0.23 | step2/told 52.42 +- 11.27, shared/(2 told) 24.79 +- 7.33
+   told slope variance, tenth 1 (mean 0.032, met error^2 0.063):   3400 items | shared 0.00158, step2 0.000717, told 0.000655 (a row) | scale 1.10 +- 0.25 | step2/told 1.09 +- 0.06, shared/(2 told) 1.21 +- 0.28
+   told slope variance, tenth 2 (mean 0.068, met error^2 0.11):   3400 items | shared 0.0025, step2 0.00159, told 0.00112 (a row) | scale 0.79 +- 0.17 | step2/told 1.42 +- 0.11, shared/(2 told) 1.12 +- 0.27
+   told slope variance, tenth 3 (mean 0.1, met error^2 0.19):   3400 items | shared 0.000796, step2 0.00262, told 0.00201 (a row) | scale 0.15 +- 0.18 | step2/told 1.30 +- 0.10, shared/(2 told) 0.20 +- 0.24
+   told slope variance, tenth 4 (mean 0.15, met error^2 0.22):   3400 items | shared 0.002, step2 0.00102, told 0.00135 (a row) | scale 0.98 +- 0.55 | step2/told 0.76 +- 0.05, shared/(2 told) 0.74 +- 0.43
+   told slope variance, tenth 5 (mean 0.18, met error^2 0.23):   3400 items | shared 0.00496, step2 0.00187, told 0.00152 (a row) | scale 1.33 +- 0.17 | step2/told 1.23 +- 0.11, shared/(2 told) 1.63 +- 0.28
+   told slope variance, tenth 6 (mean 0.21, met error^2 0.29):   3400 items | shared 0.00877, step2 0.00266, told 0.00244 (a row) | scale 1.65 +- 0.41 | step2/told 1.09 +- 0.07, shared/(2 told) 1.80 +- 0.43
+   told slope variance, tenth 7 (mean 0.29, met error^2 0.35):   3400 items | shared 0.00526, step2 0.00399, told 0.00325 (a row) | scale 0.66 +- 0.13 | step2/told 1.23 +- 0.12, shared/(2 told) 0.81 +- 0.20
+   told slope variance, tenth 8 (mean 0.47, met error^2 0.85):   3400 items | shared 0.0125, step2 0.0041, told 0.00264 (a row) | scale 1.52 +- 0.33 | step2/told 1.55 +- 0.15, shared/(2 told) 2.35 +- 0.50
+   told slope variance, tenth 9 (mean 1.7, met error^2 1.3):   3400 items | shared 0.0313, step2 0.0222, told 0.015 (a row) | scale 0.70 +- 0.29 | step2/told 1.48 +- 0.54, shared/(2 told) 1.04 +- 0.28
+   told slope variance, tenth 10 (mean 9.2, met error^2 1.3):   3400 items | shared 0.0305, step2 0.0611, told 0.0733 (a row) | scale 0.25 +- 0.07 | step2/told 0.83 +- 0.04, shared/(2 told) 0.21 +- 0.06
+   act 0 (told variance a row 3.5, met error^2 1.4):  34000 items | shared 0.0432, step2 0.0197, told 0.0215 (a row) | scale 1.09 +- 0.09 | step2/told 0.92 +- 0.04, shared/(2 told) 1.00 +- 0.10
+   act 1 (told variance a row 3.2, met error^2 0.8):  34000 items | shared -0.00267, step2 0.0071, told 0.0104 (a row) | scale -0.19 +- 0.27 | step2/told 0.68 +- 0.06, shared/(2 told) -0.13 +- 0.18
+   act 2 (told variance a row 5.2, met error^2 2.6):  34000 items | shared 0.0155, step2 0.0303, told 0.0231 (a row) | scale 0.26 +- 0.16 | step2/told 1.31 +- 0.25, shared/(2 told) 0.34 +- 0.19
+   act 3 (told variance a row 4, met error^2 1.3):  34000 items | shared 0.0377, step2 0.0186, told 0.0188 (a row) | scale 1.01 +- 0.11 | step2/told 0.99 +- 0.11, shared/(2 told) 1.00 +- 0.17
+   act 4 (told variance a row 3.7, met error^2 1.3):  34000 items | shared 0.00598, step2 0.0209, told 0.0252 (a row) | scale 0.14 +- 0.11 | step2/told 0.83 +- 0.05, shared/(2 told) 0.12 +- 0.09
+   act 5 (told variance a row 1.4, met error^2 0.89):  34000 items | shared 0.00042, step2 0.00521, told 0.00426 (a row) | scale 0.04 +- 0.31 | step2/told 1.22 +- 0.07, shared/(2 told) 0.05 +- 0.37
+== moves_slope_groups.py 1 10000 matern
+== matern file, raw, life 1 n 10000, ALL rows, 34000 items; scale over all 0.47 +- 0.03; totals a row: shared 0.306, step2 0.328, told 0.175
+   z^2 0 to 0.1:  11504 items | shared 0.000307, step2 0.00126, told 0.038 (a row) | scale 0.12 +- 0.20 | step2/told 0.03 +- 0.00, shared/(2 told) 0.00 +- 0.01
+   z^2 0.1 to 0.5:   9362 items | shared 0.00608, step2 0.0118, told 0.0444 (a row) | scale 0.26 +- 0.12 | step2/told 0.27 +- 0.00, shared/(2 told) 0.07 +- 0.03
+   z^2 0.5 to 1:   4023 items | shared 0.0199, step2 0.0172, told 0.0239 (a row) | scale 0.58 +- 0.15 | step2/told 0.72 +- 0.01, shared/(2 told) 0.42 +- 0.11
+   z^2 1 to 2:   3575 items | shared 0.038, step2 0.0339, told 0.0235 (a row) | scale 0.56 +- 0.10 | step2/told 1.44 +- 0.02, shared/(2 told) 0.81 +- 0.14
+   z^2 2 to 4:   2821 items | shared 0.0693, step2 0.064, told 0.0224 (a row) | scale 0.54 +- 0.08 | step2/told 2.85 +- 0.03, shared/(2 told) 1.54 +- 0.22
+   z^2 4 to 9:   1841 items | shared 0.0943, step2 0.0943, told 0.0162 (a row) | scale 0.50 +- 0.05 | step2/told 5.81 +- 0.08, shared/(2 told) 2.91 +- 0.27
+   z^2 9 to 25:    771 items | shared 0.0535, step2 0.0693, told 0.00525 (a row) | scale 0.39 +- 0.10 | step2/told 13.21 +- 0.62, shared/(2 told) 5.10 +- 1.32
+   z^2 25 to inf:    103 items | shared 0.0246, step2 0.036, told 0.000899 (a row) | scale 0.34 +- 0.09 | step2/told 40.10 +- 3.20, shared/(2 told) 13.67 +- 4.68
+   told slope variance, tenth 1 (mean 0.078, met error^2 0.14):   3400 items | shared 0.000609, step2 0.00103, told 0.000995 (a row) | scale 0.30 +- 0.31 | step2/told 1.03 +- 0.07, shared/(2 told) 0.31 +- 0.32
+   told slope variance, tenth 2 (mean 0.11, met error^2 0.094):   3400 items | shared 0.00311, step2 0.00106, told 0.000877 (a row) | scale 1.47 +- 0.41 | step2/told 1.20 +- 0.28, shared/(2 told) 1.77 +- 0.86
+   told slope variance, tenth 3 (mean 0.13, met error^2 0.23):   3400 items | shared 0.0128, step2 0.00263, told 0.00212 (a row) | scale 2.43 +- 0.26 | step2/told 1.24 +- 0.36, shared/(2 told) 3.01 +- 1.06
+   told slope variance, tenth 4 (mean 0.15, met error^2 0.22):   3400 items | shared 0.0195, step2 0.00402, told 0.00238 (a row) | scale 2.43 +- 0.22 | step2/told 1.69 +- 0.78, shared/(2 told) 4.09 +- 2.00
+   told slope variance, tenth 5 (mean 0.17, met error^2 0.35):   3400 items | shared 0.013, step2 0.00254, told 0.00207 (a row) | scale 2.56 +- 0.27 | step2/told 1.23 +- 0.33, shared/(2 told) 3.13 +- 0.92
+   told slope variance, tenth 6 (mean 0.24, met error^2 0.63):   3400 items | shared 0.0152, step2 0.00359, told 0.00255 (a row) | scale 2.12 +- 0.45 | step2/told 1.40 +- 0.17, shared/(2 told) 2.98 +- 0.86
+   told slope variance, tenth 7 (mean 0.37, met error^2 0.43):   3400 items | shared 0.0124, step2 0.00495, told 0.00341 (a row) | scale 1.25 +- 0.40 | step2/told 1.45 +- 0.17, shared/(2 told) 1.82 +- 0.70
+   told slope variance, tenth 8 (mean 0.64, met error^2 0.21):   3400 items | shared 0.0114, step2 0.00296, told 0.0034 (a row) | scale 1.92 +- 0.29 | step2/told 0.87 +- 0.15, shared/(2 told) 1.67 +- 0.51
+   told slope variance, tenth 9 (mean 3.4, met error^2 0.48):   3400 items | shared 0.0841, step2 0.0908, told 0.0246 (a row) | scale 0.46 +- 0.06 | step2/told 3.70 +- 0.98, shared/(2 told) 1.71 +- 0.35
+   told slope variance, tenth 10 (mean 13, met error^2 1.6):   3400 items | shared 0.134, step2 0.214, told 0.132 (a row) | scale 0.31 +- 0.06 | step2/told 1.62 +- 0.23, shared/(2 told) 0.51 +- 0.10
+   act 0 (told variance a row 7.8, met error^2 1.6):  34000 items | shared 0.148, step2 0.119, told 0.0617 (a row) | scale 0.62 +- 0.06 | step2/told 1.93 +- 0.19, shared/(2 told) 1.20 +- 0.20
+   act 1 (told variance a row 7.4, met error^2 1.2):  34000 items | shared 0.0655, step2 0.0711, told 0.0372 (a row) | scale 0.46 +- 0.11 | step2/told 1.91 +- 0.33, shared/(2 told) 0.88 +- 0.26
+   act 2 (told variance a row 2.4, met error^2 1.6):  34000 items | shared 0.0146, step2 0.0058, told 0.0041 (a row) | scale 1.26 +- 0.31 | step2/told 1.41 +- 0.15, shared/(2 told) 1.78 +- 0.51
+   act 3 (told variance a row 6.9, met error^2 1.2):  34000 items | shared 0.0367, step2 0.0779, told 0.0295 (a row) | scale 0.24 +- 0.07 | step2/told 2.64 +- 0.63, shared/(2 told) 0.62 +- 0.10
+   act 4 (told variance a row 5.4, met error^2 1):  34000 items | shared 0.0228, step2 0.0497, told 0.0388 (a row) | scale 0.23 +- 0.05 | step2/told 1.28 +- 0.15, shared/(2 told) 0.29 +- 0.08
+   act 5 (told variance a row 1, met error^2 0.71):  34000 items | shared 0.0182, step2 0.00418, told 0.00337 (a row) | scale 2.18 +- 0.40 | step2/told 1.24 +- 0.27, shared/(2 told) 2.70 +- 1.04
+== moves_slope_groups.py 0 10000 split
+== split file, raw, life 0 n 10000, ALL rows, 34000 items; scale over all 0.63 +- 0.10; totals a row: shared 0.114, step2 0.0896, told 0.102
+   z^2 0 to 0.1:  10883 items | shared 0.003, step2 0.000918, told 0.0308 (a row) | scale 1.63 +- 0.61 | step2/told 0.03 +- 0.00, shared/(2 told) 0.05 +- 0.02
+   z^2 0.1 to 0.5:   9567 items | shared 0.00931, step2 0.00757, told 0.0291 (a row) | scale 0.61 +- 0.23 | step2/told 0.26 +- 0.00, shared/(2 told) 0.16 +- 0.06
+   z^2 0.5 to 1:   5152 items | shared 0.0188, step2 0.011, told 0.0153 (a row) | scale 0.86 +- 0.24 | step2/told 0.71 +- 0.01, shared/(2 told) 0.61 +- 0.17
+   z^2 1 to 2:   4109 items | shared 0.0375, step2 0.0217, told 0.0153 (a row) | scale 0.86 +- 0.15 | step2/told 1.41 +- 0.02, shared/(2 told) 1.22 +- 0.20
+   z^2 2 to 4:   2559 items | shared 0.0244, step2 0.0212, told 0.00794 (a row) | scale 0.58 +- 0.16 | step2/told 2.66 +- 0.03, shared/(2 told) 1.54 +- 0.42
+   z^2 4 to 9:   1292 items | shared 0.0107, step2 0.0121, told 0.0021 (a row) | scale 0.44 +- 0.22 | step2/told 5.75 +- 0.13, shared/(2 told) 2.55 +- 1.30
+   z^2 9 to 25:    400 items | shared 0.00307, step2 0.0114, told 0.000813 (a row) | scale 0.13 +- 0.21 | step2/told 14.08 +- 0.64, shared/(2 told) 1.89 +- 2.96
+   z^2 25 to inf:     38 items | shared 0.00698, step2 0.00381, told 0.000134 (a row) | scale 0.92 +- 0.33 | step2/told 28.53 +- 1.72, shared/(2 told) 26.13 +- 8.40
+   told slope variance, tenth 1 (mean 0.038, met error^2 0.1):   3400 items | shared 0.00107, step2 0.000892, told 0.000663 (a row) | scale 0.60 +- 0.48 | step2/told 1.34 +- 0.08, shared/(2 told) 0.81 +- 0.63
+   told slope variance, tenth 2 (mean 0.082, met error^2 0.11):   3400 items | shared 0.00082, step2 0.00122, told 0.00108 (a row) | scale 0.34 +- 0.15 | step2/told 1.13 +- 0.06, shared/(2 told) 0.38 +- 0.16
+   told slope variance, tenth 3 (mean 0.11, met error^2 0.28):   3400 items | shared -0.00182, step2 0.00274, told 0.0022 (a row) | scale -0.33 +- 0.17 | step2/told 1.25 +- 0.05, shared/(2 told) -0.41 +- 0.21
+   told slope variance, tenth 4 (mean 0.16, met error^2 0.24):   3400 items | shared 0.00167, step2 0.000559, told 0.000784 (a row) | scale 1.49 +- 0.36 | step2/told 0.71 +- 0.06, shared/(2 told) 1.06 +- 0.24
+   told slope variance, tenth 5 (mean 0.2, met error^2 0.45):   3400 items | shared 0.00624, step2 0.00146, told 0.00145 (a row) | scale 2.13 +- 0.53 | step2/told 1.01 +- 0.06, shared/(2 told) 2.15 +- 0.49
+   told slope variance, tenth 6 (mean 0.23, met error^2 0.75):   3400 items | shared 0.0104, step2 0.00201, told 0.00192 (a row) | scale 2.60 +- 0.30 | step2/told 1.04 +- 0.05, shared/(2 told) 2.71 +- 0.33
+   told slope variance, tenth 7 (mean 0.32, met error^2 0.21):   3400 items | shared 0.00163, step2 0.00258, told 0.00289 (a row) | scale 0.32 +- 0.18 | step2/told 0.89 +- 0.07, shared/(2 told) 0.28 +- 0.16
+   told slope variance, tenth 8 (mean 0.49, met error^2 1):   3400 items | shared 0.0198, step2 0.00496, told 0.00238 (a row) | scale 1.99 +- 0.33 | step2/told 2.09 +- 0.21, shared/(2 told) 4.16 +- 0.63
+   told slope variance, tenth 9 (mean 1.8, met error^2 1.5):   3400 items | shared 0.0393, step2 0.0124, told 0.0179 (a row) | scale 1.58 +- 0.35 | step2/told 0.70 +- 0.10, shared/(2 told) 1.10 +- 0.25
+   told slope variance, tenth 10 (mean 9.5, met error^2 1.1):   3400 items | shared 0.0346, step2 0.0607, told 0.0703 (a row) | scale 0.29 +- 0.09 | step2/told 0.86 +- 0.04, shared/(2 told) 0.25 +- 0.08
+   act 0 (told variance a row 3.7, met error^2 1.9):  34000 items | shared 0.0385, step2 0.019, told 0.0209 (a row) | scale 1.01 +- 0.11 | step2/told 0.91 +- 0.04, shared/(2 told) 0.92 +- 0.09
+   act 1 (told variance a row 3.5, met error^2 0.72):  34000 items | shared -0.00219, step2 0.0118, told 0.0147 (a row) | scale -0.09 +- 0.09 | step2/told 0.80 +- 0.04, shared/(2 told) -0.07 +- 0.07
+   act 2 (told variance a row 5.5, met error^2 1.9):  34000 items | shared 0.0197, step2 0.0238, told 0.0277 (a row) | scale 0.41 +- 0.31 | step2/told 0.86 +- 0.07, shared/(2 told) 0.36 +- 0.27
+   act 3 (told variance a row 4.3, met error^2 2.2):  34000 items | shared 0.0317, step2 0.0149, told 0.0195 (a row) | scale 1.07 +- 0.16 | step2/told 0.76 +- 0.04, shared/(2 told) 0.81 +- 0.14
+   act 4 (told variance a row 3.5, met error^2 2.1):  34000 items | shared 0.0256, step2 0.0157, told 0.015 (a row) | scale 0.81 +- 0.17 | step2/told 1.05 +- 0.07, shared/(2 told) 0.85 +- 0.19
+   act 5 (told variance a row 1.4, met error^2 0.95):  34000 items | shared 0.000546, step2 0.00444, told 0.00391 (a row) | scale 0.06 +- 0.17 | step2/told 1.13 +- 0.07, shared/(2 told) 0.07 +- 0.20
+== split file, split, life 0 n 10000, ALL rows, 34000 items; scale over all 0.76 +- 0.19; totals a row: shared 0.0675, step2 0.0446, told 0.0499
+   z^2 0 to 0.1:  10803 items | shared 0.00249, step2 0.000597, told 0.0206 (a row) | scale 2.09 +- 0.87 | step2/told 0.03 +- 0.00, shared/(2 told) 0.06 +- 0.03
+   z^2 0.1 to 0.5:   9324 items | shared 0.00639, step2 0.00356, told 0.0144 (a row) | scale 0.90 +- 0.41 | step2/told 0.25 +- 0.00, shared/(2 told) 0.22 +- 0.10
+   z^2 0.5 to 1:   4814 items | shared 0.0122, step2 0.00371, told 0.00525 (a row) | scale 1.64 +- 0.55 | step2/told 0.71 +- 0.01, shared/(2 told) 1.16 +- 0.40
+   z^2 1 to 2:   4388 items | shared 0.0278, step2 0.00622, told 0.00443 (a row) | scale 2.23 +- 0.40 | step2/told 1.40 +- 0.02, shared/(2 told) 3.14 +- 0.56
+   z^2 2 to 4:   2710 items | shared 0.00973, step2 0.00756, told 0.00275 (a row) | scale 0.64 +- 0.44 | step2/told 2.75 +- 0.06, shared/(2 told) 1.77 +- 1.19
+   z^2 4 to 9:   1488 items | shared 0.000738, step2 0.0095, told 0.00159 (a row) | scale 0.04 +- 0.25 | step2/told 5.98 +- 0.11, shared/(2 told) 0.23 +- 1.48
+   z^2 9 to 25:    424 items | shared 0.00102, step2 0.00998, told 0.000714 (a row) | scale 0.05 +- 0.23 | step2/told 13.98 +- 0.71, shared/(2 told) 0.72 +- 3.20
+   z^2 25 to inf:     49 items | shared 0.00724, step2 0.00348, told 0.000126 (a row) | scale 1.04 +- 0.32 | step2/told 27.70 +- 1.26, shared/(2 told) 28.82 +- 8.18
+   told slope variance, tenth 1 (mean 0.016, met error^2 0.22):   3400 items | shared 0.00018, step2 0.000235, told 0.000198 (a row) | scale 0.38 +- 0.38 | step2/told 1.19 +- 0.06, shared/(2 told) 0.46 +- 0.45
+   told slope variance, tenth 2 (mean 0.035, met error^2 0.13):   3400 items | shared 0.00154, step2 0.000757, told 0.000407 (a row) | scale 1.02 +- 0.44 | step2/told 1.86 +- 0.14, shared/(2 told) 1.90 +- 0.82
+   told slope variance, tenth 3 (mean 0.05, met error^2 0.61):   3400 items | shared 0.00431, step2 0.00129, told 0.000715 (a row) | scale 1.67 +- 0.22 | step2/told 1.81 +- 0.12, shared/(2 told) 3.01 +- 0.43
+   told slope variance, tenth 4 (mean 0.076, met error^2 0.76):   3400 items | shared 0.00332, step2 0.000816, told 0.000792 (a row) | scale 2.03 +- 0.77 | step2/told 1.03 +- 0.07, shared/(2 told) 2.10 +- 0.79
+   told slope variance, tenth 5 (mean 0.092, met error^2 0.52):   3400 items | shared 0.000829, step2 0.00115, told 0.00107 (a row) | scale 0.36 +- 0.38 | step2/told 1.08 +- 0.07, shared/(2 told) 0.39 +- 0.42
+   told slope variance, tenth 6 (mean 0.11, met error^2 0.38):   3400 items | shared 0.00137, step2 0.00288, told 0.00224 (a row) | scale 0.24 +- 0.22 | step2/told 1.29 +- 0.06, shared/(2 told) 0.31 +- 0.28
+   told slope variance, tenth 7 (mean 0.16, met error^2 1):   3400 items | shared 0.0175, step2 0.00246, told 0.00213 (a row) | scale 3.55 +- 0.26 | step2/told 1.15 +- 0.04, shared/(2 told) 4.10 +- 0.35
+   told slope variance, tenth 8 (mean 0.23, met error^2 0.3):   3400 items | shared 0.00603, step2 0.00101, told 0.00179 (a row) | scale 2.99 +- 0.35 | step2/told 0.56 +- 0.03, shared/(2 told) 1.69 +- 0.23
+   told slope variance, tenth 9 (mean 0.32, met error^2 0.8):   3400 items | shared 0.00832, step2 0.00318, told 0.00296 (a row) | scale 1.31 +- 0.33 | step2/told 1.07 +- 0.06, shared/(2 told) 1.40 +- 0.36
+   told slope variance, tenth 10 (mean 3.6, met error^2 0.99):   3400 items | shared 0.0242, step2 0.0308, told 0.0376 (a row) | scale 0.39 +- 0.28 | step2/told 0.82 +- 0.06, shared/(2 told) 0.32 +- 0.23
+   act 0 (told variance a row 0.65, met error^2 1.9):  34000 items | shared 0.028, step2 0.00501, told 0.00439 (a row) | scale 2.80 +- 0.22 | step2/told 1.14 +- 0.09, shared/(2 told) 3.20 +- 0.42
+   act 1 (told variance a row 0.27, met error^2 0.69):  34000 items | shared -0.00292, step2 0.0016, told 0.00162 (a row) | scale -0.92 +- 0.40 | step2/told 0.98 +- 0.04, shared/(2 told) -0.90 +- 0.40
+   act 2 (told variance a row 4.1, met error^2 1.9):  34000 items | shared 0.0145, step2 0.0217, told 0.0255 (a row) | scale 0.33 +- 0.35 | step2/told 0.85 +- 0.07, shared/(2 told) 0.28 +- 0.30
+   act 3 (told variance a row 2.2, met error^2 2.2):  34000 items | shared 0.0206, step2 0.0094, told 0.0136 (a row) | scale 1.10 +- 0.23 | step2/told 0.69 +- 0.04, shared/(2 told) 0.76 +- 0.17
+   act 4 (told variance a row 0.26, met error^2 2.1):  34000 items | shared 0.00852, step2 0.00275, told 0.0017 (a row) | scale 1.55 +- 0.32 | step2/told 1.61 +- 0.11, shared/(2 told) 2.50 +- 0.53
+   act 5 (told variance a row 0.44, met error^2 0.96):  34000 items | shared -0.00119, step2 0.00414, told 0.00311 (a row) | scale -0.14 +- 0.24 | step2/told 1.33 +- 0.08, shared/(2 told) -0.19 +- 0.32
+== moves_slope_groups.py 1 10000 split
+== split file, raw, life 1 n 10000, ALL rows, 34000 items; scale over all 0.49 +- 0.02; totals a row: shared 0.334, step2 0.341, told 0.138
+   z^2 0 to 0.1:  11001 items | shared 0.000211, step2 0.000659, told 0.0196 (a row) | scale 0.16 +- 0.43 | step2/told 0.03 +- 0.00, shared/(2 told) 0.01 +- 0.01
+   z^2 0.1 to 0.5:   8913 items | shared 0.00515, step2 0.0067, told 0.0246 (a row) | scale 0.38 +- 0.12 | step2/told 0.27 +- 0.00, shared/(2 told) 0.10 +- 0.03
+   z^2 0.5 to 1:   4215 items | shared 0.0117, step2 0.0136, told 0.0189 (a row) | scale 0.43 +- 0.09 | step2/told 0.72 +- 0.01, shared/(2 told) 0.31 +- 0.06
+   z^2 1 to 2:   4108 items | shared 0.0436, step2 0.0354, told 0.0239 (a row) | scale 0.62 +- 0.05 | step2/told 1.48 +- 0.01, shared/(2 told) 0.91 +- 0.07
+   z^2 2 to 4:   2869 items | shared 0.0792, step2 0.0677, told 0.0241 (a row) | scale 0.58 +- 0.05 | step2/told 2.81 +- 0.03, shared/(2 told) 1.64 +- 0.13
+   z^2 4 to 9:   2125 items | shared 0.123, step2 0.113, told 0.019 (a row) | scale 0.55 +- 0.04 | step2/told 5.91 +- 0.06, shared/(2 told) 3.23 +- 0.24
+   z^2 9 to 25:    726 items | shared 0.0659, step2 0.0895, told 0.00693 (a row) | scale 0.37 +- 0.05 | step2/told 12.91 +- 0.24, shared/(2 told) 4.76 +- 0.57
+   z^2 25 to inf:     43 items | shared 0.00495, step2 0.0146, told 0.000451 (a row) | scale 0.17 +- 0.08 | step2/told 32.31 +- 1.47, shared/(2 told) 5.49 +- 2.27
+   told slope variance, tenth 1 (mean 0.082, met error^2 0.068):   3400 items | shared -0.000502, step2 0.000661, told 0.000837 (a row) | scale -0.38 +- 0.21 | step2/told 0.79 +- 0.05, shared/(2 told) -0.30 +- 0.17
+   told slope variance, tenth 2 (mean 0.12, met error^2 0.041):   3400 items | shared 0.00224, step2 0.000714, told 0.00069 (a row) | scale 1.57 +- 0.19 | step2/told 1.03 +- 0.11, shared/(2 told) 1.62 +- 0.16
+   told slope variance, tenth 3 (mean 0.14, met error^2 0.17):   3400 items | shared 0.00576, step2 0.00104, told 0.00112 (a row) | scale 2.77 +- 0.23 | step2/told 0.93 +- 0.12, shared/(2 told) 2.58 +- 0.51
+   told slope variance, tenth 4 (mean 0.15, met error^2 0.3):   3400 items | shared 0.00837, step2 0.00155, told 0.0015 (a row) | scale 2.70 +- 0.22 | step2/told 1.04 +- 0.12, shared/(2 told) 2.79 +- 0.44
+   told slope variance, tenth 5 (mean 0.18, met error^2 0.19):   3400 items | shared 0.0091, step2 0.00199, told 0.00142 (a row) | scale 2.29 +- 0.14 | step2/told 1.40 +- 0.44, shared/(2 told) 3.20 +- 1.10
+   told slope variance, tenth 6 (mean 0.26, met error^2 0.29):   3400 items | shared 0.00433, step2 0.00169, told 0.00131 (a row) | scale 1.28 +- 0.30 | step2/told 1.29 +- 0.06, shared/(2 told) 1.65 +- 0.39
+   told slope variance, tenth 7 (mean 0.37, met error^2 0.31):   3400 items | shared 0.00713, step2 0.00237, told 0.00175 (a row) | scale 1.51 +- 0.51 | step2/told 1.35 +- 0.14, shared/(2 told) 2.04 +- 0.80
+   told slope variance, tenth 8 (mean 0.65, met error^2 0.19):   3400 items | shared 0.00767, step2 0.00164, told 0.00209 (a row) | scale 2.34 +- 0.33 | step2/told 0.78 +- 0.06, shared/(2 told) 1.84 +- 0.38
+   told slope variance, tenth 9 (mean 3.4, met error^2 0.34):   3400 items | shared 0.0753, step2 0.0852, told 0.017 (a row) | scale 0.44 +- 0.04 | step2/told 5.01 +- 0.47, shared/(2 told) 2.21 +- 0.12
+   told slope variance, tenth 10 (mean 13, met error^2 1.1):   3400 items | shared 0.214, step2 0.244, told 0.11 (a row) | scale 0.44 +- 0.03 | step2/told 2.22 +- 0.15, shared/(2 told) 0.97 +- 0.07
+   act 0 (told variance a row 7.8, met error^2 1.6):  34000 items | shared 0.183, step2 0.139, told 0.0518 (a row) | scale 0.66 +- 0.04 | step2/told 2.69 +- 0.18, shared/(2 told) 1.76 +- 0.09
+   act 1 (told variance a row 7.8, met error^2 0.71):  34000 items | shared 0.0809, step2 0.111, told 0.0424 (a row) | scale 0.36 +- 0.04 | step2/told 2.62 +- 0.17, shared/(2 told) 0.96 +- 0.13
+   act 2 (told variance a row 2.7, met error^2 0.73):  34000 items | shared 0.0184, step2 0.0117, told 0.00573 (a row) | scale 0.79 +- 0.09 | step2/told 2.04 +- 0.12, shared/(2 told) 1.61 +- 0.22
+   act 3 (told variance a row 6.5, met error^2 0.86):  34000 items | shared 0.0131, step2 0.0472, told 0.0164 (a row) | scale 0.14 +- 0.06 | step2/told 2.87 +- 0.32, shared/(2 told) 0.40 +- 0.19
+   act 4 (told variance a row 4.8, met error^2 0.76):  34000 items | shared 0.0293, step2 0.0299, told 0.0197 (a row) | scale 0.49 +- 0.08 | step2/told 1.52 +- 0.14, shared/(2 told) 0.74 +- 0.10
+   act 5 (told variance a row 1, met error^2 0.54):  34000 items | shared 0.00913, step2 0.0014, told 0.0016 (a row) | scale 3.26 +- 0.26 | step2/told 0.87 +- 0.12, shared/(2 told) 2.86 +- 0.46
+== split file, split, life 1 n 10000, ALL rows, 34000 items; scale over all 2.37 +- 0.10; totals a row: shared 0.0632, step2 0.0134, told 0.0173
+   z^2 0 to 0.1:  12748 items | shared 0.00068, step2 0.000178, told 0.00552 (a row) | scale 1.91 +- 0.48 | step2/told 0.03 +- 0.00, shared/(2 told) 0.06 +- 0.02
+   z^2 0.1 to 0.5:  10121 items | shared 0.00901, step2 0.00135, told 0.00514 (a row) | scale 3.34 +- 0.26 | step2/told 0.26 +- 0.00, shared/(2 told) 0.88 +- 0.07
+   z^2 0.5 to 1:   4615 items | shared 0.0101, step2 0.00193, told 0.00268 (a row) | scale 2.62 +- 0.21 | step2/told 0.72 +- 0.00, shared/(2 told) 1.88 +- 0.15
+   z^2 1 to 2:   3600 items | shared 0.0179, step2 0.0031, told 0.00218 (a row) | scale 2.88 +- 0.15 | step2/told 1.42 +- 0.01, shared/(2 told) 4.10 +- 0.22
+   z^2 2 to 4:   2042 items | shared 0.0188, step2 0.00365, told 0.00133 (a row) | scale 2.57 +- 0.18 | step2/told 2.75 +- 0.03, shared/(2 told) 7.08 +- 0.51
+   z^2 4 to 9:    761 items | shared 0.00642, step2 0.00236, told 0.000431 (a row) | scale 1.36 +- 0.15 | step2/told 5.47 +- 0.08, shared/(2 told) 7.44 +- 0.83
+   z^2 9 to 25:    107 items | shared 0.000418, step2 0.000717, told 5.35e-05 (a row) | scale 0.29 +- 0.34 | step2/told 13.41 +- 0.59, shared/(2 told) 3.90 +- 4.55
+   z^2 25 to inf:      6 items | shared -2.43e-05, step2 8.8e-05, told 2.74e-06 (a row) | scale -0.14 +- 0.65 | step2/told 32.11 +- 1.99, shared/(2 told) -4.44 +- 20.85
+   told slope variance, tenth 1 (mean 0.028, met error^2 0.089):   3400 items | shared 0.000641, step2 0.00036, told 0.000483 (a row) | scale 0.89 +- 0.30 | step2/told 0.74 +- 0.03, shared/(2 told) 0.66 +- 0.23
+   told slope variance, tenth 2 (mean 0.043, met error^2 0.12):   3400 items | shared 0.000764, step2 0.000567, told 0.000734 (a row) | scale 0.67 +- 0.34 | step2/told 0.77 +- 0.06, shared/(2 told) 0.52 +- 0.25
+   told slope variance, tenth 3 (mean 0.049, met error^2 0.17):   3400 items | shared 0.00387, step2 0.00105, told 0.000965 (a row) | scale 1.84 +- 0.32 | step2/told 1.09 +- 0.09, shared/(2 told) 2.01 +- 0.31
+   told slope variance, tenth 4 (mean 0.065, met error^2 0.18):   3400 items | shared 0.0076, step2 0.00139, told 0.00145 (a row) | scale 2.73 +- 0.19 | step2/told 0.96 +- 0.04, shared/(2 told) 2.63 +- 0.18
+   told slope variance, tenth 5 (mean 0.088, met error^2 0.26):   3400 items | shared 0.00738, step2 0.000838, told 0.00141 (a row) | scale 4.41 +- 0.77 | step2/told 0.60 +- 0.13, shared/(2 told) 2.62 +- 0.24
+   told slope variance, tenth 6 (mean 0.13, met error^2 0.27):   3400 items | shared 0.00488, step2 0.0013, told 0.00203 (a row) | scale 1.87 +- 0.14 | step2/told 0.64 +- 0.04, shared/(2 told) 1.20 +- 0.11
+   told slope variance, tenth 7 (mean 0.16, met error^2 0.36):   3400 items | shared 0.00397, step2 0.00134, told 0.00218 (a row) | scale 1.49 +- 0.30 | step2/told 0.61 +- 0.04, shared/(2 told) 0.91 +- 0.19
+   told slope variance, tenth 8 (mean 0.2, met error^2 0.25):   3400 items | shared 0.00992, step2 0.00234, told 0.00293 (a row) | scale 2.12 +- 0.16 | step2/told 0.80 +- 0.03, shared/(2 told) 1.70 +- 0.14
+   told slope variance, tenth 9 (mean 0.25, met error^2 0.64):   3400 items | shared 0.0129, step2 0.00198, told 0.00248 (a row) | scale 3.26 +- 0.23 | step2/told 0.80 +- 0.04, shared/(2 told) 2.60 +- 0.20
+   told slope variance, tenth 10 (mean 0.29, met error^2 0.64):   3400 items | shared 0.0113, step2 0.0022, told 0.00269 (a row) | scale 2.56 +- 0.34 | step2/told 0.82 +- 0.07, shared/(2 told) 2.10 +- 0.20
+   act 0 (told variance a row 0.38, met error^2 1.5):  34000 items | shared 0.0231, step2 0.00265, told 0.00347 (a row) | scale 4.36 +- 0.71 | step2/told 0.76 +- 0.07, shared/(2 told) 3.33 +- 0.25
+   act 1 (told variance a row 0.3, met error^2 0.65):  34000 items | shared 0.00346, step2 0.00172, told 0.00229 (a row) | scale 1.01 +- 0.21 | step2/told 0.75 +- 0.11, shared/(2 told) 0.76 +- 0.20
+   act 2 (told variance a row 0.38, met error^2 0.73):  34000 items | shared 0.00548, step2 0.0011, told 0.00158 (a row) | scale 2.50 +- 0.66 | step2/told 0.69 +- 0.05, shared/(2 told) 1.73 +- 0.49
+   act 3 (told variance a row 0.58, met error^2 0.87):  34000 items | shared 0.0133, step2 0.00505, told 0.00659 (a row) | scale 1.32 +- 0.16 | step2/told 0.77 +- 0.02, shared/(2 told) 1.01 +- 0.13
+   act 4 (told variance a row 0.21, met error^2 0.75):  34000 items | shared 0.00816, step2 0.00165, told 0.00176 (a row) | scale 2.47 +- 0.35 | step2/told 0.94 +- 0.09, shared/(2 told) 2.32 +- 0.46
+   act 5 (told variance a row 0.35, met error^2 0.55):  34000 items | shared 0.0097, step2 0.00121, told 0.00165 (a row) | scale 4.02 +- 0.34 | step2/told 0.73 +- 0.06, shared/(2 told) 2.94 +- 0.29
+== nearby later rows, miss^2 a row before and after the write (sum of 17 outputs, mean of 10 rows), fresh rows, from slope_split files
+life 0 raw: before 3.07 after 1.29
+life 0 split: before 2.87 after 1.21
+   after, split less raw -0.0813 +- 0.0043
+life 1 raw: before 3.22 after 1.52
+life 1 split: before 2.7 after 1.33
+   after, split less raw -0.19 +- 0.068
