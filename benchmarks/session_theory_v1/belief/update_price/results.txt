@@ -2302,3 +2302,45 @@ prior x30 | loss from doubt by turn 100, 1k, 10k: 91% 96% 100%
   at turn  3000: told / truly saved, sum (middle one): off the life 2.42 (2.13), doubt held 35.0 (34.0) | correlation of logs 0.929, 0.930, plain doubt 0.896 | saved per reading, share of loss from doubt still to come: 1.7e-05
   at turn 10000: told / truly saved, sum (middle one): off the life 0.79 (2.04), doubt held 2.9 (9.8) | correlation of logs 0.928, 0.921, plain doubt 0.934 | saved per reading, share of loss from doubt still to come: 1.6e-04
   at turn 25000: told / truly saved, sum (middle one): off the life 1.33 (1.52), doubt held 2.6 (3.0) | correlation of logs 0.962, 0.962, plain doubt 0.907 | saved per reading, share of loss from doubt still to come: 1.9e-05
+
+== real_left.py
+price luck 0 | turns 50000 weights 256 one-turn error 1.11 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 57% 74% 94%
+  lived turn    30: told/saved plain 2331.31, left out 2331.34 | with the cap 2.69, 2.69 | log correlation 0.488, 0.488 | mean saved over: cap 0.372, true fall tr H(P_t-P_n) 0.372 | exposure now over next turns true 2.81
+  lived turn   100: told/saved plain 3738.44, left out 3744.58 | with the cap 4.46, 4.46 | log correlation -0.002, -0.002 | mean saved over: cap 0.224, true fall tr H(P_t-P_n) 0.224 | exposure now over next turns true 4.32
+  lived turn   300: told/saved plain 8.87, left out 6.21 | with the cap 2.82, 2.82 | log correlation 0.841, 0.837 | mean saved over: cap 0.355, true fall tr H(P_t-P_n) 0.355 | exposure now over next turns true 2.44
+  lived turn  1000: told/saved plain 9.49, left out 7.90 | with the cap 0.50, 0.50 | log correlation 0.783, 0.778 | mean saved over: cap 1.987, true fall tr H(P_t-P_n) 1.997 | exposure now over next turns true 0.70
+  lived turn  3000: told/saved plain 2.44, left out 1.98 | with the cap 2.44, 1.98 | log correlation 0.957, 0.960 | mean saved over: cap 0.268, true fall tr H(P_t-P_n) 0.275 | exposure now over next turns true 1.62
+  lived turn 10000: told/saved plain 1.73, left out 1.53 | with the cap 1.73, 1.53 | log correlation 0.944, 0.947 | mean saved over: cap 0.525, true fall tr H(P_t-P_n) 0.606 | exposure now over next turns true 1.43
+  lived turn 25000: told/saved plain 1.34, left out 1.27 | with the cap 1.34, 1.27 | log correlation 0.965, 0.965 | mean saved over: cap 0.376, true fall tr H(P_t-P_n) 0.568 | exposure now over next turns true 1.35
+small luck 0 | turns 50000 weights 256 one-turn error 0.93 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 61% 75% 95%
+  lived turn    30: told/saved plain 2924.90, left out 2924.94 | with the cap 2.92, 2.92 | log correlation 0.309, 0.309 | mean saved over: cap 0.343, true fall tr H(P_t-P_n) 0.343 | exposure now over next turns true 2.76
+  lived turn   100: told/saved plain 4112.08, left out 4121.57 | with the cap 5.08, 5.08 | log correlation -0.062, -0.063 | mean saved over: cap 0.197, true fall tr H(P_t-P_n) 0.197 | exposure now over next turns true 5.28
+  lived turn   300: told/saved plain 9.33, left out 6.46 | with the cap 3.29, 3.29 | log correlation 0.769, 0.760 | mean saved over: cap 0.304, true fall tr H(P_t-P_n) 0.304 | exposure now over next turns true 2.97
+  lived turn  1000: told/saved plain 17.57, left out 14.91 | with the cap 0.62, 0.62 | log correlation 0.890, 0.891 | mean saved over: cap 1.603, true fall tr H(P_t-P_n) 1.611 | exposure now over next turns true 0.66
+  lived turn  3000: told/saved plain 2.52, left out 1.99 | with the cap 2.52, 1.99 | log correlation 0.956, 0.958 | mean saved over: cap 0.286, true fall tr H(P_t-P_n) 0.296 | exposure now over next turns true 1.52
+  lived turn 10000: told/saved plain 1.89, left out 1.70 | with the cap 1.89, 1.70 | log correlation 0.968, 0.967 | mean saved over: cap 0.225, true fall tr H(P_t-P_n) 0.242 | exposure now over next turns true 1.61
+  lived turn 25000: told/saved plain 1.42, left out 1.37 | with the cap 1.42, 1.37 | log correlation 0.963, 0.963 | mean saved over: cap 0.220, true fall tr H(P_t-P_n) 0.328 | exposure now over next turns true 1.47
+price luck 0 | turns 50000 weights 256 one-turn error 1.11 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 41% 68% 93%
+  shuffled turn    30: told/saved plain 3614.94, left out 3615.78 | with the cap 3.32, 3.32 | log correlation 0.207, 0.207 | mean saved over: cap 0.301, true fall tr H(P_t-P_n) 0.301 | exposure now over next turns true 3.42
+  shuffled turn   100: told/saved plain 409.05, left out 403.23 | with the cap 1.72, 1.72 | log correlation 0.612, 0.614 | mean saved over: cap 0.581, true fall tr H(P_t-P_n) 0.581 | exposure now over next turns true 1.70
+  shuffled turn   300: told/saved plain 16.07, left out 14.77 | with the cap 1.33, 1.33 | log correlation 0.920, 0.911 | mean saved over: cap 0.753, true fall tr H(P_t-P_n) 0.754 | exposure now over next turns true 1.44
+  shuffled turn  1000: told/saved plain 8.34, left out 7.54 | with the cap 1.60, 1.60 | log correlation 0.961, 0.958 | mean saved over: cap 0.626, true fall tr H(P_t-P_n) 0.630 | exposure now over next turns true 0.22
+  shuffled turn  3000: told/saved plain 4.22, left out 3.25 | with the cap 2.77, 2.77 | log correlation 0.976, 0.973 | mean saved over: cap 0.361, true fall tr H(P_t-P_n) 0.366 | exposure now over next turns true 3.26
+  shuffled turn 10000: told/saved plain 2.55, left out 2.43 | with the cap 2.55, 2.43 | log correlation 0.974, 0.972 | mean saved over: cap 0.192, true fall tr H(P_t-P_n) 0.209 | exposure now over next turns true 1.36
+  shuffled turn 25000: told/saved plain 1.30, left out 1.23 | with the cap 0.98, 0.98 | log correlation 0.989, 0.989 | mean saved over: cap 1.018, true fall tr H(P_t-P_n) 1.946 | exposure now over next turns true 1.01
+small luck 0 | turns 50000 weights 256 one-turn error 0.93 weight size 0.5141
+directions holding 90% / 99% of the exposure: 26 / 96
+prior x1 | loss from doubt by turn 100, 1k, 10k: 40% 58% 93%
+  shuffled turn    30: told/saved plain 4826.00, left out 4826.33 | with the cap 3.70, 3.70 | log correlation -0.099, -0.099 | mean saved over: cap 0.270, true fall tr H(P_t-P_n) 0.270 | exposure now over next turns true 3.92
+  shuffled turn   100: told/saved plain 513.36, left out 509.14 | with the cap 1.70, 1.70 | log correlation 0.650, 0.651 | mean saved over: cap 0.588, true fall tr H(P_t-P_n) 0.589 | exposure now over next turns true 2.23
+  shuffled turn   300: told/saved plain 17.52, left out 16.61 | with the cap 0.92, 0.92 | log correlation 0.888, 0.883 | mean saved over: cap 1.089, true fall tr H(P_t-P_n) 1.091 | exposure now over next turns true 1.03
+  shuffled turn  1000: told/saved plain 8.54, left out 7.52 | with the cap 1.14, 1.14 | log correlation 0.953, 0.951 | mean saved over: cap 0.880, true fall tr H(P_t-P_n) 0.885 | exposure now over next turns true 0.09
+  shuffled turn  3000: told/saved plain 3.63, left out 3.06 | with the cap 3.63, 3.06 | log correlation 0.956, 0.953 | mean saved over: cap 0.083, true fall tr H(P_t-P_n) 0.083 | exposure now over next turns true 8.05
+  shuffled turn 10000: told/saved plain 1.46, left out 1.19 | with the cap 1.46, 1.19 | log correlation 0.984, 0.981 | mean saved over: cap 0.182, true fall tr H(P_t-P_n) 0.189 | exposure now over next turns true 2.20
+  shuffled turn 25000: told/saved plain 0.95, left out 0.90 | with the cap 0.95, 0.90 | log correlation 0.987, 0.986 | mean saved over: cap 0.999, true fall tr H(P_t-P_n) 1.479 | exposure now over next turns true 1.85
