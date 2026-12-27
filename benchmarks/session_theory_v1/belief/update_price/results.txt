@@ -5903,3 +5903,25 @@ three places, place 2: worth untold 0.2500, told adds 0.5000, pay-alone price 0.
 three places, place 3: worth untold 0.0000, told adds 1.0000, pay-alone price 1.0000, untold move 0.000
 last removed, place 1: worth untold 0.0000, told adds 0.0000, pay-alone price 0.0000, untold move 0.000
 last removed, place 2: worth untold 0.0000, told adds 0.2500, pay-alone price 0.2500, untold move 0.000
+
+== smooth_price_check.py
+bend  1.00: closed 0.83999, by differences 0.83996
+bend  0.05: closed 1.95945, by differences 1.95906
+bend -0.70: closed 2.34710, by differences 2.34645
+bend -0.01: closed 0.98944, by differences 0.98933
+lambda 0.10: bend left with 4, 8, 32 steps [0.8944, 0.8944, 0.8944], exact 0.8944
+lambda 0.30: bend left with 4, 8, 32 steps [0.6338, 0.6328, 0.6325], exact 0.6325
+lambda 0.40: bend left with 4, 8, 32 steps [0.4544, 0.4493, 0.4474], exact 0.4472
+lambda 0.45: bend left with 4, 8, 32 steps [0.3363, 0.3229, 0.3168], exact 0.3162
+n 1000, 6 steps: smooth over exact [0.995 0.995 0.998 0.993 0.991 0.996]
+n 1000, 8 steps: smooth over exact [0.994 0.995 0.998 0.994 0.992 0.996]
+n 1000, 32 steps: smooth over exact [0.994 0.995 0.998 0.995 0.993 0.996]
+n 20000, 6 steps: smooth over exact [0.991 0.939 0.989 0.96  0.999 0.99 ]
+n 20000, 8 steps: smooth over exact [0.992 0.941 0.991 0.963 0.999 0.992]
+n 20000, 32 steps: smooth over exact [0.992 0.944 0.993 0.967 1.    0.995]
+
+== from-birth TD7, 400,000 turns, seed 1 (jobs 48636-48639; writes in bursts at episode ends, kept-back best copy; two openings of 25,000 random turns, two of 2,000)
+[td7_birth_noise_opening_v1] 0k:-11 40k:4981 80k:9879 120k:11136 160k:12050 200k:12758 240k:14810 280k:15536 320k:15826 360k:15843 400k:16211 
+[td7_birth_still_opening_v1] 0k:-11 40k:5381 80k:9747 120k:9625 160k:12137 200k:13064 240k:14735 280k:15419 320k:15921 360k:16279 400k:16638 
+[td7_birth_still_bare_v1] 0k:-11 40k:6529 80k:8087 120k:10725 160k:11491 200k:10614 240k:13352 280k:14706 320k:15442 360k:16004 400k:16280 
+[td7_birth_noise_bare_v1] 0k:-11 40k:7849 80k:9252 120k:10501 160k:10516 200k:12213 240k:13198 280k:13754 320k:14194 360k:14212 400k:14537 

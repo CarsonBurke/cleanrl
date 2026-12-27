@@ -72,10 +72,11 @@ class Bodies:
             model.opt.enableflags |= mujoco.mjtEnableBit.mjENBL_ENERGY
             self.envs.append(env), self.energy_models.append(model), self.scratch.append(mujoco.MjData(model))
 
-    def live(self, which, *, policy, wants, threads, steps=1000, noise=None, actions=None, rows=None, raw=None, rewards=None, habits=None, stop_when_broken=False):
+    def live(self, which, *, policy, wants, threads, steps=1000, noise=None, actions=None, rows=None, raw=None, rewards=None, habits=None, stop_when_broken=False, positions=8):
         """Reset bodies ``which`` and live one episode each. Per body, in the order of ``which``: ``policy`` a flat float32 row, ``wants`` (want,) or
         (steps, want), ``noise``/``actions`` (steps, act), ``rows``/``raw``/``rewards`` buffers to fill. ``habits``: None, or per body None or
-        (first layer, last layers (n, (features + 1) * act), which (steps,) int32), a deviation added to the policy's mean (see hc_lives.c). Returns the filled ``Life`` records and the
+        (first layer, last layers (n, (features + 1) * act), which (steps,) int32), a deviation added to the policy's mean (see hc_lives.c).
+        ``positions``: how many of the first observations are felt as sine and cosine; 0 gives Gymnasium's own 17 numbers. Returns the filled ``Life`` records and the
         first and last raw observations."""
         n = len(which)
         lives, kept = (Life * n)(), []
@@ -107,7 +108,7 @@ class Bodies:
                 life.habit_in, life.habits, life.habit_of = pointer(first_layer, np.float32), pointer(last_layers, np.float32), pointer(which_habit, np.int32)
                 life.features = last_layers.shape[1] // 6 - 1
                 assert first_layer.size == 26 * life.features and life.features <= 1024
-            life.obs, life.positions, life.act, life.want, life.zs, life.hidden = 17, 8, 6, wants[i].shape[-1], 256, 256
+            life.obs, life.positions, life.act, life.want, life.zs, life.hidden = 17, positions, 6, wants[i].shape[-1], 256, 256
         _library().cleanrl_live(lives, n, threads)
         return lives, first, final
 
