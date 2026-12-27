@@ -5630,7 +5630,7 @@ body 2: critic+actor bend at the places 0.73603, places moving -0.28361, sum 0.4
 body 3: critic+actor bend at the places 1.10706, places moving 0.19190, sum 1.29896 | true 1.29896
 body 4: critic+actor bend at the places 0.55747, places moving -0.60035, sum -0.04287 | true -0.04287
 body 5: critic+actor bend at the places 0.29417, places moving 0.10046, sum 0.39463 | true 0.39463
-== after.py (after_100_raw ran out of memory in its second arm, 'bent')
+== after.py
 at 700,000 after its moves | pay 18.627 | acts with |mean| above .95: 0.75
    raw        acts changed, pay gained: 0.007 +0.049(0.004) | 0.015 -0.196(0.011) | 0.032 -0.875(0.019) | 0.052 -1.660(0.023) | 0.096 -4.038(0.034)
    bent       acts changed, pay gained: 0.006 -0.001(0.004) | 0.005 -0.012(0.005) | 0.009 -0.009(0.005) | 0.008 -0.023(0.006) | 0.014 -0.027(0.005)
