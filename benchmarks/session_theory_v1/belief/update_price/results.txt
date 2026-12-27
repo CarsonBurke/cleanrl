@@ -3755,3 +3755,52 @@ small | last 5000 rows, acts off the present mean by 0.091 rms, residual rms 1.2
    l1: |sum x d|^2 over chance -1.0 sd (chance share above it 0.74) | step variance read -9.44e-05 +- 9.3e-05, as acts off by 0.000, at most (2 sd) 0.024
    l2: |sum x d|^2 over chance +0.2 sd (chance share above it 0.40) | step variance read 9.29e-07 +- 4.0e-06, as acts off by 0.005, at most (2 sd) 0.015
    l3: |sum x d|^2 over chance -0.5 sd (chance share above it 0.43) | step variance read -8.78e-07 +- 1.8e-06, as acts off by 0.000, at most (2 sd) 0.010
+== doubt_of_doubt.py
+seed 1 steady q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.1019 (+-0.0006, worst 0.13)
+   whole      q thought fixed      : 0.1088 (+-0.0010, worst 0.15)
+   best guess q thought fixed      : 0.1094 (+-0.0010, worst 0.18)
+   whole      q may change (1e-3)  : 0.1138 (+-0.0010, worst 0.15)
+   best guess q may change (1e-3)  : 0.1186 (+-0.0017, worst 0.24)
+seed 1 steady q 1e-6, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.0196 (+-0.0007, worst 0.08)
+   whole      q thought fixed      : 0.0225 (+-0.0005, worst 0.06)
+   best guess q thought fixed      : 0.0230 (+-0.0008, worst 0.07)
+   whole      q may change (1e-3)  : 0.0367 (+-0.0004, worst 0.06)
+   best guess q may change (1e-3)  : 0.0276 (+-0.0007, worst 0.06)
+seed 1 still for 6,000 turns, then q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.0183 (+-0.0007, worst 0.07) | 0.1007 (+-0.0007, worst 0.14)
+   whole      q thought fixed      : 0.0217 (+-0.0005, worst 0.06) | 0.1367 (+-0.0023, worst 0.26)
+   best guess q thought fixed      : 0.0220 (+-0.0007, worst 0.05) | 0.1665 (+-0.0044, worst 0.47)
+   whole      q may change (1e-3)  : 0.0362 (+-0.0004, worst 0.06) | 0.1138 (+-0.0010, worst 0.15)
+   best guess q may change (1e-3)  : 0.0267 (+-0.0006, worst 0.05) | 0.1445 (+-0.0036, worst 0.36)
+seed 1 q 1e-3, still, q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.1019 (+-0.0006, worst 0.13) | 0.0168 (+-0.0006, worst 0.05) | 0.1000 (+-0.0006, worst 0.13)
+   whole      q thought fixed      : 0.1088 (+-0.0010, worst 0.15) | 0.0668 (+-0.0007, worst 0.09) | 0.0982 (+-0.0008, worst 0.13)
+   best guess q thought fixed      : 0.1094 (+-0.0010, worst 0.18) | 0.0654 (+-0.0008, worst 0.11) | 0.1011 (+-0.0010, worst 0.18)
+   whole      q may change (1e-3)  : 0.1138 (+-0.0010, worst 0.15) | 0.0513 (+-0.0007, worst 0.08) | 0.1110 (+-0.0009, worst 0.14)
+   best guess q may change (1e-3)  : 0.1186 (+-0.0017, worst 0.24) | 0.0450 (+-0.0022, worst 0.25) | 0.1808 (+-0.0060, worst 0.66)
+seed 2 steady q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.1020 (+-0.0007, worst 0.13)
+   whole      q thought fixed      : 0.1067 (+-0.0010, worst 0.15)
+   best guess q thought fixed      : 0.1105 (+-0.0012, worst 0.19)
+   whole      q may change (1e-3)  : 0.1116 (+-0.0009, worst 0.14)
+   best guess q may change (1e-3)  : 0.1232 (+-0.0023, worst 0.33)
+seed 2 steady q 1e-6, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.0189 (+-0.0006, worst 0.06)
+   whole      q thought fixed      : 0.0222 (+-0.0005, worst 0.06)
+   best guess q thought fixed      : 0.0226 (+-0.0007, worst 0.05)
+   whole      q may change (1e-3)  : 0.0364 (+-0.0004, worst 0.06)
+   best guess q may change (1e-3)  : 0.0269 (+-0.0007, worst 0.07)
+seed 2 still for 6,000 turns, then q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.0178 (+-0.0006, worst 0.05) | 0.0994 (+-0.0007, worst 0.13)
+   whole      q thought fixed      : 0.0220 (+-0.0005, worst 0.06) | 0.1383 (+-0.0025, worst 0.27)
+   best guess q thought fixed      : 0.0221 (+-0.0007, worst 0.08) | 0.1656 (+-0.0047, worst 0.45)
+   whole      q may change (1e-3)  : 0.0361 (+-0.0003, worst 0.06) | 0.1130 (+-0.0010, worst 0.17)
+   best guess q may change (1e-3)  : 0.0264 (+-0.0007, worst 0.06) | 0.1368 (+-0.0030, worst 0.29)
+seed 2 q 1e-3, still, q 1e-3, loss a turn by stretch of 6000 turns
+   told       q thought fixed      : 0.1020 (+-0.0007, worst 0.13) | 0.0160 (+-0.0007, worst 0.10) | 0.0992 (+-0.0006, worst 0.12)
+   whole      q thought fixed      : 0.1067 (+-0.0010, worst 0.15) | 0.0647 (+-0.0008, worst 0.09) | 0.1011 (+-0.0011, worst 0.19)
+   best guess q thought fixed      : 0.1105 (+-0.0012, worst 0.19) | 0.0648 (+-0.0008, worst 0.13) | 0.1000 (+-0.0009, worst 0.15)
+   whole      q may change (1e-3)  : 0.1116 (+-0.0009, worst 0.14) | 0.0501 (+-0.0007, worst 0.08) | 0.1137 (+-0.0010, worst 0.15)
+   best guess q may change (1e-3)  : 0.1232 (+-0.0023, worst 0.33) | 0.0470 (+-0.0020, worst 0.22) | 0.1891 (+-0.0080, worst 0.96)
