@@ -9,17 +9,18 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 One way to look, `u` how much is shown (the square of the spread), `c` the use, `lost = a u + b ((1 - c u)² + c² u)`. The use follows its slope (`slopes`), and the spread follows its slope in `l = log u`, `r` times as fast.
 
-* `kept_off`: if looking pays at all (`a < b`), then at all times `u ≥ e^{-r} m`, with `m` the lesser of where `u` began and `(b - a) / (4 b)`.
+* `kept_off`: if looking pays at all (`a < b`) and use begins between 0 and 1, then at all times `u ≥ e^{-r} m`, with `m` the lesser of where `u` began and `(b - a) / (4 b)`.
 
-**Why.** What spread is lost to cost is the same spread that teaches the use. Below `m`, `log u + r c` can only rise, and `c` is between 0 and 1, so all the spread can lose before the use has caught up is a factor `e^r`.
+**Why.** What spread is lost to cost is the same spread that teaches the use. (`BamdpInRatio.kept_off` has this for many uses and with the far better `e^{-r/4}` and `(b - a) / (2 b)`.) Below `m`, `log u + r c` can only rise, and `c` is between 0 and 1, so all the spread can lose before the use has caught up is a factor `e^r`.
 
-**Reading.** No floor on spread is called for here, nor a bonus for it: the slope of the return keeps the agent off the edge, given that it moves its spread in ratio. The slope in log spread does, as in the usual Gaussian head. If the spread moved in plain steps nothing here holds, and it can reach nought.
+**Reading.** No floor on spread is called for here, nor a bonus for it: the slope of the return keeps the agent off the edge, given that it moves its spread in ratio. The exact slope in log spread does; an estimate of it from draws may not (`BamdpNoisySlope`). If the spread moved in plain steps nothing here holds, and it can reach nought.
 
 ## Limits
 
-* In numbers (4000 draws of `a`, `r` and the start) the bound was never broken, and came within a tenth of being met; 95% ended within 1% of the best `u`, 2% were still under a tenth of it. In plain steps from `c = 0`, 69% reached nought.
+* In numbers (4000 draws of `a`, `r` and the start) the bound was never broken, and came within a tenth of being met, where `r` was small; 95% ended within 1% of the best `u`, 2% were still under a tenth of it. In plain steps from `c = 0`, 69% reached nought.
 * One way, the idealised loss, one linear use, exact slopes and steps so small they are a flow. Noise in the slopes can carry the log spread down, and isn't here.
-* `r` is how fast the log spread moves beside the use. For a use slow beside the spread `e^{-r}` is tiny: kept off, but the way back may be very long.
+* `r` is how fast `log u` moves beside the use, in units where what is hidden has spread 1. For a head in log standard deviation with equal steps it is 4, since `u` goes as the square. For a use slow beside the spread `e^{-r}` is tiny: kept off, but the way back may be very long.
+* Without the use beginning in 0 to 1 it fails: from `c = -2` far less was left. Decay on the use breaks it too: in the reader's run use then died away and spread kept falling.
 * It says the edge isn't reached, not that the best is.
 -/
 

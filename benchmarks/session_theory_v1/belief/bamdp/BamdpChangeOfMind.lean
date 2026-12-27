@@ -1,13 +1,13 @@
 import BamdpRivalWays
 
 /-!
-# Changing one's mind costs nothing, in the mean
+# Changing one's mind never leaves it with less than the best way held, in the mean
 
 `BamdpRivalWays` asked that errors in worth not grow with the turns to go. For the worth of going a way FROM NOW ON they do grow, so that bound says nothing there; nor did it count what changing ways costs. Neither is needed.
 
 Let `held k ν w` be what going way `w` for the `k` turns left is worth from place `ν`, whatever changing to it costs included, in the MEAN over what may be hidden given the news at `ν`. The agent goes the way held best, and picks afresh each turn.
 
-* `never`: what it gets, in the mean given the news, is at least what ANY way is held to be worth. A mean of worths is the mean of what it will be once more is seen (`tower`), so a change is made only for something held better, its cost included.
+* `never`: what it gets, in the mean given the news, is at least what ANY way is held to be worth. A mean of worths is the mean of what it will be once more is seen (`tower`), so a change is made only for something held better, its cost included. Changes do cost: in one simulation they were over half of what was lost beside knowing beforehand. They are paid for by what is held.
 * `apart`: let `G h w` be the worth of `w` if `h` is so, with weights `β` given the news. Then the best way for each `h`, known beforehand, is worth in the mean at most the best held, and the root of the summed spreads of `G h w` about their means.
 * `life`: let the agent depart while more than `x` is left to learn, each such turn losing at most `A` beside the best known beforehand, and let that best be worth at most `S` more than what is held best once at most `x` is left. Then over the life it loses at most `S + (A / κ) (height X - height (x / (1 + x)))`.
 
@@ -18,7 +18,7 @@ Let `held k ν w` be what going way `w` for the `k` turns left is worth from pla
 * The list of ways is there to measure by, not a part to build in: `BamdpOwnWorth` has an agent with acts and one worth only.
 * Beside the best of finitely many FIXED ways, each gone from now on, not beside the best way to live. The agent itself may do better than all of them.
 * `held` is the mean of the worths over what may be, NOT the worth in the mean body. The two differ where worth bends with what is hidden. How an agent comes to hold such means is asked for, not shown (`tower` says they must fit each other from turn to turn, as a Bellman equation over news).
-* `A` holds all a departing turn can lose, by later states too; `S` is asked for all numbers of turns to go. That `x` ends departures is a way to prove, not a part to build in.
+* `A` holds all a departing turn can lose, by later states too; `S` is asked for every number of turns to go up to the life's length `n`, as it grows with them. That `x` ends departures is a way to prove, not a part to build in.
 -/
 
 set_option linter.unusedSectionVars false
@@ -74,21 +74,21 @@ noncomputable def lives (r : N → W → ℝ) (π : N → W → O → ℝ) (next
 theorem life (π0 : ∀ ν w o, 0 ≤ π ν w o) (none : ∀ ν w, held 0 ν w ≤ 0) (tower : ∀ k ν w, held (k + 1) ν w ≤ r ν w + ∑ o, π ν w o * held k (next ν w o) w) (picks : ∀ k ν w, held k ν w ≤ held k ν (pick k ν))
     {X : N → ℝ} (X0 : ∀ ν, 0 < X ν) {x κ A S : ℝ} (x0 : 0 < x) (κ0 : 0 < κ) (A0 : 0 ≤ A) (S0 : 0 ≤ S) {rd : N → ℝ} {πd : N → O → ℝ} {nextd : N → O → N} (d0 : ∀ ν o, 0 ≤ πd ν o) (d1 : ∀ ν, ∑ o, πd ν o = 1)
     (leaves : ∀ ν o, x < X ν → X ν / (1 + X ν) ≤ X (nextd ν o)) (steps : ∀ ν, x < X ν → ∑ o, πd ν o * height (X (nextd ν o)) ≤ height (X ν) - κ)
-    {best : ℕ → N → ℝ} (start : ∀ ν, best 0 ν ≤ 0) (departs : ∀ k ν, x < X ν → best (k + 1) ν ≤ rd ν + ∑ o, πd ν o * best k (nextd ν o) + A) (known : ∀ k ν, X ν ≤ x → best k ν ≤ held k ν (pick k ν) + S) :
-    ∀ k ν, (X ν ≤ x → best k ν - lives r π next pick X x rd πd nextd k ν ≤ S) ∧
+    {best : ℕ → N → ℝ} (start : ∀ ν, best 0 ν ≤ 0) (departs : ∀ k ν, x < X ν → best (k + 1) ν ≤ rd ν + ∑ o, πd ν o * best k (nextd ν o) + A) {n : ℕ} (known : ∀ k ≤ n, ∀ ν, X ν ≤ x → best k ν ≤ held k ν (pick k ν) + S) :
+    ∀ k ≤ n, ∀ ν, (X ν ≤ x → best k ν - lives r π next pick X x rd πd nextd k ν ≤ S) ∧
       (x < X ν → best k ν - lives r π next pick X x rd πd nextd k ν ≤ S + A / κ * (height (X ν) - height (x / (1 + x))))
-  | 0, ν => by
+  | 0, _, ν => by
     have s := start ν
     refine ⟨fun _ => by simp only [lives]; linarith, fun h => ?_⟩
     have := height_mono (by positivity) ((div_le_self x0.le (by linarith : (1 : ℝ) ≤ 1 + x)).trans h.le)
     have : 0 ≤ A / κ * (height (X ν) - height (x / (1 + x))) := mul_nonneg (by positivity) (by linarith)
     simp only [lives]; linarith
-  | k + 1, ν => by
-    have ih := life π0 none tower picks X0 x0 κ0 A0 S0 d0 d1 leaves steps start departs known k
+  | k + 1, kn, ν => by
+    have ih := life π0 none tower picks X0 x0 κ0 A0 S0 d0 d1 leaves steps start departs known k (Nat.le_of_succ_le kn)
     constructor
     · intro h
       simp only [lives]; rw [ite_eq_right (not_lt.2 h)]
-      linarith [known (k + 1) ν h, never π0 none tower picks (k + 1) ν (pick (k + 1) ν)]
+      linarith [known (k + 1) kn ν h, never π0 none tower picks (k + 1) ν (pick (k + 1) ν)]
     · intro h
       set y := x / (1 + x) with hy
       set K := A / κ with hK

@@ -14,8 +14,8 @@ import BamdpOffTheEdge
 
 ## Limits
 
-* One way at a time. Ways that share no use and no price come apart into this; ways that do, or a spread that turns, aren't here.
-* The idealised loss, exact slopes, a flow. Noise in the slope isn't here, nor steps whose size doesn't go with the slope (Adam's).
+* One way at a time. Ways that share no use and no price come apart into this. With a use shared by ways it can FAIL: way one sets the use where it suits, too little for way two, whose spread then only costs and dies, though both would gain by more (the reader's case, in THEORY.md).
+* The idealised loss, exact slopes, a flow. Noise in the slope is `BamdpNoisySlope`; not here are steps whose size doesn't go with the slope (Adam's).
 * `runs_in` is for a shy start only: `s² < r a² / (4 b²)` from no use at all.
 -/
 

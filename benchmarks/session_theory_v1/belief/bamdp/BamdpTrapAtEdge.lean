@@ -8,9 +8,9 @@ A worth that promises little and keeps it is a trap (`BamdpOwnWorth`). The one t
 `L U c` is what is lost with departures of shape `U` and use `c`, `F U` what is lost at `U` with the best use for it.
 
 * `no_trap`: let `F` be convex, use be the best for `U₀`, and a small step AWAY from any better `U₁`, use held fixed, raise what is lost by less than any share of the step. Then there is no better `U₁`. So where departures can be made smaller in every way as well as larger, no slope means the best there is.
-* `edge`: one way, price `a u`, use `c`, `L = a u + b ((1 - c u)² + c² u)`. At `u = 0`, `c = 0` no small step helps, not in both at once either: `c ≤ a / (2 b)` never gains. `better`: yet for `2 a < b` looking and using are better.
+* `edge`: one way, price `a u`, use `c`, `L = a u + b ((1 - c u)² + c² u)`. At `u = 0`, `c = 0` no small step helps, not in both at once either: `c ≤ a / (2 b)` never gains. `better`: yet for `2 a < b` looking and using are better (the true line is `a < b`). It takes both: with nothing shown but some use left, `(1 - c)² < 1 - a / b`, there is a slope toward looking.
 
-**Reading.** The slope alone is enough wherever some departure is left in every way: there use has a slope toward reading what is shown, and once it reads departures have a slope toward the right size. The trap is the edge itself, where nothing is shown. So an agent need not be told how much to look, only not start blind, or go blind in some way: it must come with some spread in what it does, as any agent that draws its acts does. That spread is a start, not a floor to hold it to.
+**Reading.** The slope alone is enough wherever some departure is left in every way: there use has a slope toward reading what is shown, and once it reads departures have a slope toward the right size. The trap is the edge itself, where nothing is shown and use is poor. So an agent need not be told how much to look, only not start blind, or go blind in some way: it must come with some spread in what it does, as any agent that draws its acts does. That spread is a start, not a floor to hold it to.
 
 ## Limits
 

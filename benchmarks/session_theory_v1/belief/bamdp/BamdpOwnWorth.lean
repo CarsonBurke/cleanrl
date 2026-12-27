@@ -10,11 +10,11 @@ In `BamdpChangeOfMind` the agent picks from a list of ways. A list is no part to
 * `beats`: so if `V` promises at least as much as a way `w` is worth, less `S`, the agent gets at least that, less `S` and what is owed.
 * `from_ways`: ways of going on need only be there to measure by. The best worth of any list of them is a `V` with nothing owed, for an agent that takes the act of the best at each turn. So what `BamdpChangeOfMind` shows of a list holds of this one too.
 
-**Reading.** All an agent needs is a worth that promises much and keeps it along its own life. Only its own acts at places it comes to itself bear on what is owed, and only promises not kept cost anything: a worth too low there costs nothing in itself. A worth learned from its own life by what comes after is learned just where it is needed. The mean over what may be hidden isn't put in: the mean of what follows on the same news IS that mean, for lives drawn from what may be.
+**Reading.** For the acts it does take, what an agent gets is what its worth promises less what is owed, and only places it comes to itself bear on that. WHICH acts it takes is another matter: an agent that picks by `V` is steered by `V` at places it has never been. Held too low there, a good place is never tried, nothing is owed, and nothing in its own life tells it so. So a worth true along its own life is not enough. The mean over what may be hidden isn't put in: the mean of what follows on the same news IS that mean, for lives drawn from what may be.
 
 ## Limits
 
-* Well known in substance. It says what a worth must do, not that learning gets there: `V` may promise little and keep it, and then the agent gets little (`beats` asks for the promise). To promise what more knowing would bring it must have been seen to come of it.
+* Well known in substance, and near to a restating: `kept` is `BamdpPriceInBody.by_gaps` over news, `from_ways` with `beats` gives back `BamdpChangeOfMind.never`. `act` is any acts at all; nothing here ties it to `V`. It says what a worth must do, not that learning gets there: `V` may promise little and keep it, and then the agent gets little (`beats` asks for the promise). To promise what more knowing would bring it must have been seen to come of it.
 * In ONE life the body is one. The mean over bodies can come only of what was lived before, or of what looks alike within the life; how much that takes is `BamdpHowManyLives` and `BamdpWithin`.
 -/
 
