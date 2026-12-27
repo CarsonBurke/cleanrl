@@ -94,6 +94,18 @@ tries succeed. So D must be that of the life that explores, its own later explor
 the two agree. A critic learnt on the rows of the agent's present way of living, with acting always greedy on it, does that
 step after step; whether it settles on the best is open.
 
+**What to guess for D where nothing was lived (Astra; the identity checked by hand).** Guess low. Let D̂ be the guess, π the
+agent acting greedily on it, c its cost a turn (e + departure), and ε = c + E D̂' − D̂ its own residual. Summing along its life,
+
+    loss of π − best loss = [ D̂(start) − D(start) ] + E Σ ε.
+
+So a guess no higher than the truth at the start, plus small residuals along the agent's OWN life, is enough, with nothing
+asked elsewhere. A high guess gives no such safety even when it is exactly right on everything lived: on the ledge,
+D̂ = h/2 everywhere agrees with its own life and never leaves the first step. e itself is a safe low guess where nothing is
+known, since later costs can't be negative. The frozen price is a high guess: good near a known body, not safe in general.
+Two cautions: fresh low guesses never yet corrected can also leave an agent at rest, with large residuals; and a net that
+moves its value at beliefs it hasn't met can lose the low guess.
+
 ## What one reading teaches about the act, from the critic's own uncertainty (Astra; core checked by hand)
 
 Let Y(a) be the one number read on landing, pay plus a held value of the next place. Given the past its mean is m(a) and
