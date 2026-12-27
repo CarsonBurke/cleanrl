@@ -11,11 +11,12 @@ The state is what is seen and the agent's own weights, and a step of learning is
 What comes is `m · f + ξ`. The agent foresees `ξ` with mean nought and square `s = v + f · P f`. The write is `m + (ξ / s) P f`, and `P` loses `(P f)(P f)ᵀ / s`. Let `V m P` be what is still to be had, and take it up to second order in `m` and first in `P`: `c + b · m + m · H m + tr (G P)`.
 
 * `worth`: the act is worth, through the weights, `(P f) · (H - G) (P f) / s`. Exact for such a `V`, for any chance with that mean and square. `c`, `b` and `m` drop out.
-* `is_fall`, `over_life`: that is the fall of one number, `tr (M P)`, `M = H - G`. At one `M` all acts of a life together are worth no more, through the weights, than that number at birth. So looking ends by itself.
+* `is_fall`, `over_life`: that is the fall of one number, `tr (M P)`, `M = H - G`. At one `M` all acts of a life together are worth that number at birth less what is left of it at the end; where `M` and `P` are nowhere below nought, no more than at birth. So looking ends by itself.
 * `last_look`: if `n` turns by the weights follow and no more is learnt, `M` is `n K`, `K` the bend of what a turn is worth to who goes by weights `m`.
 * `near`: for any `V`, off by at most the mean of what the second order misses.
+* `joint`: with unknown moves what is seen next is itself the surprise. Then the slope of value in the weights differs from outcome to outcome, and an act is worth `(mean of ξ b) · P f / s` besides.
 * `nothing_foreseen`: a memory that takes its own forecast for sure expects no write, so no act is worth anything by what it teaches, for any `V`.
-* `noise_pays`: the plain write `m + β ξ f`, with chance `v` foreseen but no sureness held, prices an act at `β² v f · H f`, whether or not anything is left to learn there. It never stops looking at noise.
+* `noise_pays`: the plain write `m + β ξ f`, with chance `v` foreseen but no sureness held, prices an act at `β² v f · H f`, whether or not anything is left to learn there. With `β` fixed it never stops looking at noise.
 * `sureness_not_enough`: two acts with one forecast and one sureness, in one memory, with worths `1 / (v + 1)` and nought.
 
 **Reading.** What the agent needs of `V` is one matrix, `H - G`: what knowing is worth, by direction. It has the shape of the slope of value in the belief, and acts on `P f`, all that the act would teach about every key, not only its own. So a critic told only the forecast, the sureness at the act and the life left can't do, however well it is trained.
@@ -24,8 +25,8 @@ What comes is `m · f + ξ`. The agent foresees `ξ` with mean nought and square
 
 ## Limits
 
-* `V` is given here. Nothing says how one life finds `M`, which hangs on the turns left, on what is seen, and on what will be learnt later. In `last_look` nothing is learnt later.
-* `near` says what is missed and doesn't bound it. Early in a life, or where a write would turn the acts over, the second order may be poor: a jump in what is best has no bend at all just beside it, and `M` would say that looking is worth nothing.
+* `V` is given here. Nothing says how one life finds `M`, which hangs on the turns left, on what is seen, and on what will be learnt later. In `last_look` nothing is learnt later, and `n K` is far off both ways once more is: `BamdpLearntAnyway`.
+* `near` says what is missed and doesn't bound it. Early in a life, or where a write would turn the acts over, the second order may be poor: a jump in what is best has no bend at all just beside it, and `M` would say that looking is worth nothing: `BamdpWorthOfSwitching`.
 * One number comes at each act, linear in known keys. The keys of a network that learns move.
 * `noise_pays` and `nothing_foreseen` are about what the memory itself foresees, not about how well it learns.
 -/
@@ -106,7 +107,7 @@ noncomputable def unsure (v : ℝ) (P : Matrix k k ℝ) (f : ℕ → k → ℝ) 
   | 0 => P
   | t + 1 => left v (unsure v P f t) (f t)
 
-/-- **Over a life at one `M` all acts together teach no more than was unsure at birth.** -/
+/-- **Over a life at one `M`** all acts together are worth what was unsure at birth less what still is. -/
 theorem over_life (v : ℝ) (P M : Matrix k k ℝ) (f : ℕ → k → ℝ) (n : ℕ) :
     ∑ t ∈ range n, (unsure v P f t *ᵥ f t) ⬝ᵥ M *ᵥ (unsure v P f t *ᵥ f t)
         / width v (unsure v P f t) (f t)
@@ -139,6 +140,26 @@ theorem near {p ξ : O → ℝ} {v : ℝ} {P : Matrix k k ℝ} {f : k → ℝ} (
   rw [← mul_sub, abs_mul, abs_of_nonneg (h.pos o)]
   exact mul_le_mul_of_nonneg_left (hV o) (h.pos o)
 
+/-- **Where what is seen next goes with the surprise**, as with unknown moves, the value ahead has its own
+`c o` and `b o` for each outcome, and one term more: how the slope in the weights goes with the surprise. -/
+theorem joint {p ξ : O → ℝ} {v : ℝ} {P : Matrix k k ℝ} {f : k → ℝ} (h : Chance p ξ (width v P f))
+    (hs : width v P f ≠ 0) (c : O → ℝ) (b : O → k → ℝ) (m : k → ℝ) (H G : Matrix k k ℝ) :
+    ∑ o, p o * ahead (c o) (b o) H G (write v P f m (ξ o)) (left v P f)
+        - ∑ o, p o * ahead (c o) (b o) H G m P
+      = (∑ o, (p o * ξ o) • b o) ⬝ᵥ (P *ᵥ f) / width v P f
+        + (P *ᵥ f) ⬝ᵥ (H - G) *ᵥ (P *ᵥ f) / width v P f := by
+  have w := worth h hs 0 0 m H G
+  have e : ∀ o, p o * ahead (c o) (b o) H G (write v P f m (ξ o)) (left v P f)
+        - p o * ahead (c o) (b o) H G m P
+      = ((p o * ξ o) • b o) ⬝ᵥ (P *ᵥ f) / width v P f
+        + (p o * ahead 0 0 H G (write v P f m (ξ o)) (left v P f) - p o * ahead 0 0 H G m P) := by
+    intro o
+    simp only [ahead, write, dotProduct_add, dotProduct_smul, smul_dotProduct, smul_eq_mul,
+      zero_dotProduct]
+    ring
+  rw [← sum_sub_distrib, sum_congr rfl fun o _ => e o, sum_add_distrib, ← sum_div,
+    ← sum_dotProduct, sum_sub_distrib, ← sum_mul, h.one, one_mul, w]
+
 /-- **Who takes the forecast for sure foresees no write.** -/
 theorem nothing_foreseen (β : ℝ) (f m : k → ℝ) (V : (k → ℝ) → ℝ) :
     V (m + (β * (m ⬝ᵥ f - m ⬝ᵥ f)) • f) - V m = 0 := by simp
@@ -170,6 +191,7 @@ end BamdpWorthOfLearning
 #print axioms BamdpWorthOfLearning.over_life
 #print axioms BamdpWorthOfLearning.last_look
 #print axioms BamdpWorthOfLearning.near
+#print axioms BamdpWorthOfLearning.joint
 #print axioms BamdpWorthOfLearning.nothing_foreseen
 #print axioms BamdpWorthOfLearning.noise_pays
 #print axioms BamdpWorthOfLearning.sureness_not_enough
