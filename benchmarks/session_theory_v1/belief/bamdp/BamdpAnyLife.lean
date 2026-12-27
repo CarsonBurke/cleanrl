@@ -1,7 +1,7 @@
 import BamdpLessToLearn
 
 /-!
-# A whole life under any use, with little noise costing its log
+# A whole life under any use, by counting the turns that show much
 
 `BamdpLessToLearn` had the parts; here they are one theorem, over all lives of `T` drawn departures. The act at turn `t` is `m t + w t`: use `m t` is ANY act that goes by the draws before it (`ByPast`), `w t` is drawn afresh, evenly, with mean nought and covariance `u 1`. `left` is the doubt summed over the `D` ways, `l` what is known of each at birth (noise 1).
 
@@ -9,7 +9,7 @@ import BamdpLessToLearn
 * `still`: after `τ` turns the mean doubt is at most `(6 D / u + 6 |S| (D / l) nats) / τ`, `nats = D log (1 + τ / (l D))`. `whole`: the same summed over a life.
 * `life`: with departures along one way or its opposite, `|S| = 2 D`, price `a / 2` on their square and `u` fit to `T`, prices and doubt over the life come to at most `2 D √(3 a T (1 + log T)) + D / l + 12 (D² / l) nats (1 + log T)`.
 
-**Reading.** Kept for its lives of draws, which `BamdpFastThenSlow` builds on; its bounds are better there. Here the term with `D² / l` hides the rest unless a life is very long: `life` beats doubt that never falls only from `T` of about `12 D² log (1 + T / (l D)) (1 + log T)`, and of about `12 a l² (1 + log T)` where much is known at birth.
+**Reading.** Kept for its lives of draws, which `BamdpFastThenSlow` builds on; its bounds are better there but for very long lives. Here the term with `D² / l` hides the rest unless a life is very long: `life` beats doubt that never falls only from `T` of about `12 D² log (1 + T / (l D)) (1 + log T)`, and of about `12 a l² (1 + log T)` where much is known at birth.
 
 ## Limits
 

@@ -10,12 +10,14 @@ import BamdpAnyLife
 * `still`: after `τ` turns the mean doubt is at most `2 D / (u τ) + (D / l) exp (- u τ / (2 D))`.
 * `whole`, `life`: summed over a life, and with prices, `u` fit to `T`: at most `2 D √(a T (D / l + 1 + log T)) + D / l`.
 
-**Reading.** For noise `v` and doubt `X₀` in all at birth set `D / l = X₀ / v` and multiply by `v`: `2 D v / (u τ) + X₀ exp (- u τ / (2 D))` (by hand). What is known at birth is forgotten at an exponential rate, and what stays is in step with the noise. Use is any rule that goes by what came before. In a small simulation (`D` 1, 2, 4, noise 1 to .0001, six rules of use) it held in all 540 cells. Once the fast part was over it was about 2 times the doubt under the rules slowest to learn, at every noise tried; while the fast part lasts it can be far above.
+**Reading.** For noise `v` and doubt `X₀` in all at birth set `D / l = X₀ / v` and multiply by `v`: `2 D v / (u τ) + X₀ exp (- u τ / (2 D))` (by hand). Doubt from birth is forgotten at an exponential rate, and what stays is in step with the noise. Use is any rule that goes by what came before. In a small simulation (`D` 1, 2, 4, noise 1 to .0001, six rules of use) it held in all 540 cells. Where the fast part was over (`D` 1 and 2, `u D = .1`, 1000 turns) it was 2 to 4 times the doubt with no use at all, the slowest to learn there; while the fast part lasts it can be up to 5e5 times too high.
+
+For a whole life the gain over `BamdpAnyUse` is smaller: with price `a` and noise `v`, `life` reads `2 D √(a T (X₀ + v (1 + log T))) + X₀`, and at little noise is below it only once `1 + log T` is above about `2 D`; at noise 1 and doubt 1 each way, never.
 
 ## Limits
 
 * An upper side. The rate `u / (2 D)` of the fast part doesn't gain from low noise, though a departure then shows much: it is safe against use that hides it, and may be far too slow otherwise.
-* In `life` one steady `u` serves both parts, so `X₀` stays under the root. `u` is fit to `T` and to what is known at birth, and is given.
+* In `life` one steady `u` serves both parts, so `X₀` stays under the root, and at little noise it pays far more than looking first would. `BamdpPaidByDoubt` lets departures end. `u` is fit to `T` and to what is known at birth, and is given.
 * Acts at most 1 long for every draw (`short`), so `u D` at most 1. `ByPast` and use by news: see `BamdpAnyLife`. Doubt as for normal noise and prior, linear, one joint of `D` ways all life long.
 -/
 

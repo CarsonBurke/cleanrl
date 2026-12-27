@@ -9,11 +9,11 @@ import BamdpFastThenSlow
 * `departing`: a departure of mean nought and mean square `u` each way adds `(c / 2) u D` to what use loses, wherever use is.
 * `whole_life`: let the hidden part (and the noise) be `h`, with weights `q`, and let use be as near to its best, in the mean, as doubt allows: the mean of `|c m - θ|²` is at most that of `left` (`near`). Then with `u` fit to `T` all that is lost in a life is at most `D √(2 T (D / l + 1 + log T)) + D / (2 c l)`.
 
-**Reading.** Acting on what is believed, with a small steady departure, loses of the order `D √(T log T)` in all once `log T` is above `D / l`, what isn't known at birth beside the noise: less and less a turn.
+**Reading.** A safe bound for one steady `u`: of the order `D √(T log T)` once `log T` is above `D / l`, what isn't known at birth beside the noise. Not advice on how much to depart: at little noise a steady departure was seen to lose up to 200 times what a few looks at the start did.
 
 ## Limits
 
-* `near` is asked for, not shown. It holds with `=` for `m = (mean of θ given what was seen) / c`, with normal prior and noise (by hand); but then `m` has no bound, and `short` asks for one. Bringing `m` back into a ball that holds the best act makes it no worse (by hand); a normal `θ` lies in no ball for sure, so the two meet only but for a small chance, not counted.
+* `near` is asked for, not shown, and it doesn't ask that use go by news only: use that knows the answer has it too. For use that goes by news it holds with `=` for `m = (mean of θ given what was seen) / c`, with normal prior and noise (by hand), but then `m` has no bound and `short` asks for one. By hand again: cut the normal prior to the ball `|θ| ≤ c (1 - √(u D))` and act on the mean of THAT belief. It lies in the ball, and cutting a normal to a convex set doesn't raise its covariance, so both hold. Cutting only the act isn't enough where the ball doesn't hold the best one: there the error stays.
 * `h` ranges over finitely many cases, which a normal law doesn't.
 * The return is one hill in the act with a known bend `c`, the same all ways, and the act shows `θ ⬝ a` plus noise 1. `u` is fit to `T` and given.
 -/
