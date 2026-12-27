@@ -578,3 +578,45 @@ held at 900k, pay a turn 18.28
 700k stall of small: held 18.58 (+-0.06)
   direction 0, sign kept for: 1 turns -1.04 (+-0.12) | 5 turns -1.06 (+-0.15) | 25 turns -1.13 (+-0.16) | 100 turns -1.02 (+-0.13) | lasting -0.99 (+-0.22) [+ -0.20, - -1.77]
   direction 3, sign kept for: 1 turns -0.50 (+-0.09) | 5 turns -0.86 (+-0.13) | 25 turns -1.14 (+-0.12) | 100 turns -0.99 (+-0.13) | lasting -1.32 (+-0.32) [+ -2.51, - -0.14]
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.04 -0.05 -0.21 -0.17 -0.12 -0.38 -0.08 -0.02 -0.1  -0.21] right sign 9/11 corr 0.53 err 0.412 
+  solve from nothing g 0.990 ridge 1e-04 [ 0.08  0.18  0.3  -0.16  0.12  0.17 -0.19 -0.02 -0.01  0.1  -0.13] right sign 9/11 corr 0.34 err 0.440 | unexplained 0.1526, own +- [0.01 0.02 0.03 0.02 0.02 0.02 0.02 0.02 0.01 0.02 0.02]
+  solve on top of critic g 0.990 ridge 1e-02 [ 0.06  0.07 -0.   -0.23 -0.16 -0.11 -0.39 -0.09 -0.02 -0.09 -0.22] right sign 9/11 corr 0.55 err 0.402 | unexplained 0.9985, own +- [0.01 0.02 0.03 0.02 0.02 0.02 0.02 0.02 0.01 0.02 0.02]
+  solve from nothing g 0.999 ridge 1e-04 [ 0.12  0.25  0.43 -0.2   0.15  0.23 -0.25 -0.03 -0.02  0.17 -0.2 ] right sign 9/11 corr 0.32 err 0.417 | unexplained 0.2607, own +- [0.01 0.03 0.04 0.03 0.03 0.03 0.03 0.02 0.02 0.02 0.03]
+  solve from nothing g 1.000 ridge 1e-03 [ 2.25  4.97  9.04 -1.85  1.69  3.75 -3.27 -0.89  0.69  3.39 -3.  ] right sign 8/11 corr 0.37 err 3.150 | unexplained 22.1103, own +- [0.11 0.21 0.35 0.27 0.22 0.23 0.26 0.17 0.15 0.18 0.21]
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.09  0.13  0.11 -0.24 -0.13 -0.18 -0.25 -0.07 -0.07 -0.13 -0.17] right sign 10/11 corr 0.54 err 0.506 
+  solve from nothing g 0.990 ridge 1e-06 [ 0.06  0.12  0.19 -0.1   0.08  0.1  -0.11 -0.02  0.02  0.06 -0.07] right sign 6/11 corr 0.10 err 0.606 | unexplained 0.1263, own +- [0.01 0.01 0.02 0.02 0.02 0.02 0.02 0.01 0.01 0.01 0.02]
+  solve on top of critic g 0.990 ridge 1e-03 [ 0.08  0.13  0.12 -0.26 -0.11 -0.16 -0.27 -0.06 -0.08 -0.12 -0.18] right sign 10/11 corr 0.48 err 0.510 | unexplained 0.9714, own +- [0.01 0.01 0.02 0.02 0.01 0.01 0.02 0.01 0.01 0.01 0.01]
+  solve from nothing g 0.999 ridge 1e-06 [ 0.07  0.14  0.23 -0.13  0.12  0.14 -0.14 -0.03  0.02  0.09 -0.11] right sign 6/11 corr 0.02 err 0.601 | unexplained 0.2413, own +- [0.01 0.02 0.03 0.03 0.03 0.02 0.03 0.02 0.01 0.02 0.02]
+  solve from nothing g 1.000 ridge 1e-04 [ 0.54  1.46  3.33 -1.84  2.3   2.65 -1.91  0.22  0.15  2.68 -1.9 ] right sign 5/11 corr -0.22 err 2.005 | unexplained 18.2963, own +- [0.07 0.14 0.24 0.25 0.21 0.19 0.22 0.14 0.12 0.17 0.19]
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.04 -0.07 -0.2  -0.21 -0.1  -0.44 -0.08 -0.02 -0.05 -0.24] right sign 9/11 corr 0.44 err 0.406 
+  acts moved (own spreads)      [0.48 0.96 1.57 0.84 0.77 0.8  0.86 0.66 0.6  0.65 0.73]
+  shift of mean state foretold  [0.07 0.13 0.21 0.09 0.08 0.07 0.09 0.05 0.04 0.04 0.05]
+  shift of mean state real      [2.15 0.22 0.47 0.7  1.19 1.09 0.64 0.22 0.21 1.   0.77]
+  direction of shift, cosine    [-0.16  0.14 -0.41  0.87  0.24  0.39  0.1   0.56 -0.31 -0.05  0.45]
+  distance to lived states real [2.16 0.23 0.3  0.3  1.09 1.13 0.94 0.33 0.45 0.7  1.  ]
+  rank agreement: foretold shift with real shift -0.04, with distance -0.38, with loss of pay -0.38 | acts moved with distance -0.53, with loss -0.25
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.07  0.11  0.09 -0.26 -0.15 -0.15 -0.31 -0.06 -0.06 -0.11 -0.18] right sign 10/11 corr 0.48 err 0.510 
+  acts moved (own spreads)      [0.34 0.65 1.05 0.91 0.83 0.79 0.83 0.66 0.58 0.64 0.75]
+  shift of mean state foretold  [0.04 0.08 0.12 0.1  0.09 0.13 0.15 0.05 0.05 0.05 0.06]
+  shift of mean state real      [0.34 0.79 0.52 0.71 0.83 1.05 0.4  0.48 0.42 2.54 0.24]
+  direction of shift, cosine    [ 0.63 -0.15  0.77  0.78 -0.04  0.59  0.86 -0.42  0.85  0.23  0.51]
+  distance to lived states real [0.31 1.25 0.28 0.3  0.93 0.46 0.53 0.48 0.41 2.74 0.35]
+  rank agreement: foretold shift with real shift 0.16, with distance -0.13, with loss of pay 0.06 | acts moved with distance -0.30, with loss 0.05
+700k stall of price
+  direction 0 fresh sign: real -0.721 = price on old states -0.266, states move that by +0.044, value moves -0.264, critic mistaken on new turns -0.222 | sum -0.708
+  direction 3 fresh sign: real -0.582 = price on old states -0.176, states move that by +0.019, value moves -0.204, critic mistaken on new turns -0.196 | sum -0.558
+700k stall of small
+  direction 0 fresh sign: real -0.901 = price on old states -0.208, states move that by +0.021, value moves -0.310, critic mistaken on new turns -0.423 | sum -0.921
+  direction 3 fresh sign: real -0.658 = price on old states -0.152, states move that by +0.015, value moves -0.225, critic mistaken on new turns -0.292 | sum -0.653
