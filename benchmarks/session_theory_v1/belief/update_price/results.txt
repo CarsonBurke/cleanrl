@@ -620,3 +620,35 @@ held at 900k, pay a turn 18.28
 700k stall of small
   direction 0 fresh sign: real -0.901 = price on old states -0.208, states move that by +0.021, value moves -0.310, critic mistaken on new turns -0.423 | sum -0.921
   direction 3 fresh sign: real -0.658 = price on old states -0.152, states move that by +0.015, value moves -0.225, critic mistaken on new turns -0.292 | sum -0.653
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of price; heads 958 + 801
+  real                                [ 0.27  0.39  0.63 -0.28 -0.89  0.02 -0.91 -0.05 -0.02 -1.79 -0.31]
+  critic as it stood                 [ 0.05  0.04 -0.05 -0.21 -0.17 -0.12 -0.38 -0.08 -0.02 -0.1  -0.21] right sign 9/11 corr 0.53 err 0.412 
+  from nothing g 0.990 ridge 1e-04   [ 0.08  0.17  0.29 -0.15  0.12  0.17 -0.18 -0.02 -0.01  0.1  -0.13] right sign 9/11 corr 0.34 err 0.441 | mean pay 17.44, unexplained 0.1513 | without the two drops corr 0.90 err 0.217
+  on top of critic g 0.990 ridge 1e-01 [ 0.05  0.05 -0.04 -0.22 -0.17 -0.13 -0.37 -0.08 -0.02 -0.12 -0.2 ] right sign 9/11 corr 0.57 err 0.412 | mean pay 0.94, unexplained 0.9921 | without the two drops corr 0.88 err 0.238
+  from nothing g 0.999 ridge 1e-04   [ 0.12  0.24  0.42 -0.19  0.15  0.23 -0.25 -0.03 -0.02  0.17 -0.2 ] right sign 9/11 corr 0.32 err 0.418 | mean pay 17.40, unexplained 0.2592 | without the two drops corr 0.89 err 0.178
+  on top of critic g 0.999 ridge 1e-03 [ 0.11  0.16  0.16 -0.28 -0.13 -0.03 -0.48 -0.1  -0.01 -0.02 -0.31] right sign 10/11 corr 0.50 err 0.358 | mean pay 16.35, unexplained 0.8358 | without the two drops corr 0.96 err 0.156
+  from nothing g 1.000 ridge 1e-04   [ 0.12  0.25  0.44 -0.2   0.15  0.24 -0.25 -0.03 -0.02  0.18 -0.21] right sign 9/11 corr 0.32 err 0.415 | mean pay 17.38, unexplained 0.2769 | without the two drops corr 0.89 err 0.173
+       ridge 1e-06 unexplained 0.3081 [ 0.11  0.22  0.39 -0.2   0.15  0.21 -0.24 -0.04 -0.01  0.14 -0.18] corr 0.34 err 0.420
+       ridge 1e-04 unexplained 0.2769 [ 0.12  0.25  0.44 -0.2   0.15  0.24 -0.25 -0.03 -0.02  0.18 -0.21] corr 0.32 err 0.415
+       ridge 1e-02 unexplained 0.5670 [ 0.2   0.42  0.73 -0.16  0.12  0.3  -0.3  -0.06  0.02  0.31 -0.32] corr 0.35 err 0.399
+  on top of critic g 1.000 ridge 1e-03 [ 0.11  0.18  0.19 -0.28 -0.12 -0.02 -0.49 -0.11 -0.01 -0.01 -0.32] right sign 10/11 corr 0.50 err 0.354 | mean pay 18.06, unexplained 0.8123 | without the two drops corr 0.97 err 0.149
+       ridge 1e-06 unexplained 0.8918 [ 0.1   0.16  0.15 -0.29 -0.13 -0.02 -0.49 -0.1  -0.02 -0.03 -0.31] corr 0.50 err 0.358
+       ridge 1e-04 unexplained 0.8167 [ 0.1   0.16  0.16 -0.29 -0.13 -0.02 -0.49 -0.1  -0.03 -0.02 -0.31] corr 0.49 err 0.358
+       ridge 1e-02 unexplained 0.8788 [ 0.12  0.2   0.22 -0.28 -0.12 -0.02 -0.48 -0.11 -0.01 -0.   -0.32] corr 0.51 err 0.350
+  moments check [array([[ 0.9302, -0.2   , -0.9917]], dtype=float32), array([[0.0055, 0.01  , 0.0007]], dtype=float32)] [ 0.9303 -0.203  -0.9914] [0.0058 0.0104 0.0008]
+700k stall of small; heads 958 + 801
+  real                                [-0.1   0.31  0.53 -0.25 -1.64 -0.75 -0.69 -0.31 -0.24 -1.97 -0.16]
+  critic as it stood                 [ 0.09  0.13  0.11 -0.24 -0.13 -0.18 -0.25 -0.07 -0.07 -0.13 -0.17] right sign 10/11 corr 0.54 err 0.506 
+  from nothing g 0.990 ridge 1e-06   [ 0.06  0.12  0.19 -0.1   0.08  0.1  -0.11 -0.02  0.02  0.06 -0.07] right sign 6/11 corr 0.10 err 0.606 | mean pay 17.52, unexplained 0.1263 | without the two drops corr 0.59 err 0.324
+  on top of critic g 0.990 ridge 1e-02 [ 0.08  0.12  0.11 -0.26 -0.11 -0.17 -0.26 -0.07 -0.07 -0.13 -0.18] right sign 10/11 corr 0.50 err 0.509 | mean pay 0.91, unexplained 0.9696 | without the two drops corr 0.80 err 0.248
+  from nothing g 0.999 ridge 1e-06   [ 0.07  0.14  0.23 -0.13  0.12  0.14 -0.14 -0.03  0.02  0.09 -0.11] right sign 6/11 corr 0.02 err 0.601 | mean pay 17.57, unexplained 0.2413 | without the two drops corr 0.55 err 0.310
+  on top of critic g 0.999 ridge 1e-04 [ 0.1   0.16  0.18 -0.3  -0.08 -0.12 -0.31 -0.07 -0.07 -0.08 -0.22] right sign 10/11 corr 0.40 err 0.515 | mean pay 16.39, unexplained 0.6533 | without the two drops corr 0.76 err 0.247
+  from nothing g 1.000 ridge 1e-06   [ 0.07  0.14  0.23 -0.14  0.12  0.14 -0.15 -0.03  0.02  0.1  -0.11] right sign 6/11 corr 0.01 err 0.601 | mean pay 17.56, unexplained 0.2607 | without the two drops corr 0.54 err 0.309
+       ridge 1e-06 unexplained 0.2607 [ 0.07  0.14  0.23 -0.14  0.12  0.14 -0.15 -0.03  0.02  0.1  -0.11] corr 0.01 err 0.601
+       ridge 1e-04 unexplained 0.2782 [ 0.07  0.14  0.24 -0.13  0.12  0.16 -0.15 -0.02  0.01  0.13 -0.13] corr -0.03 err 0.602
+       ridge 1e-02 unexplained 0.5452 [ 0.07  0.15  0.26 -0.14  0.12  0.19 -0.19  0.   -0.01  0.18 -0.16] corr -0.08 err 0.599
+  on top of critic g 1.000 ridge 1e-04 [ 0.11  0.17  0.19 -0.3  -0.08 -0.12 -0.31 -0.07 -0.07 -0.08 -0.23] right sign 10/11 corr 0.38 err 0.516 | mean pay 18.11, unexplained 0.6286 | without the two drops corr 0.76 err 0.247
+       ridge 1e-06 unexplained 0.6515 [ 0.11  0.17  0.19 -0.31 -0.07 -0.12 -0.32 -0.08 -0.07 -0.09 -0.22] corr 0.39 err 0.515
+       ridge 1e-04 unexplained 0.6286 [ 0.11  0.17  0.19 -0.3  -0.08 -0.12 -0.31 -0.07 -0.07 -0.08 -0.23] corr 0.38 err 0.516
+       ridge 1e-02 unexplained 0.7618 [ 0.11  0.17  0.2  -0.31 -0.07 -0.11 -0.33 -0.07 -0.07 -0.07 -0.23] corr 0.37 err 0.516
