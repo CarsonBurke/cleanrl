@@ -1923,3 +1923,8 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * Slower than for acts alone by about `(2 M² + u) / σ²`, how strongly use answers the noise beside the noise. In a body without noise this says nothing: there the spread has to come from earlier departures by way of the body.
 * One turn, and only what is learned, for a next state linear in state and act. What a departure costs by way of later states, and the sum over a life, aren't here.
+
+**What departures can reach they teach, in a body without noise** (`BamdpReached`; no independent review yet). Let the next state be `A s + B a` with no noise at all, so that the only spread is what the agent drew, and use ANY function of the draws so far, with spread at most `m`. After `j` turns the state has spread in each way `P` of at least `gram j P`, with `gram (j + 1) P = (t / 2) gram j (Aᵀ P) + (u / 2) |Bᵀ P|²`, `t m ≤ u / 2` (`reached`). Where that is at least `γ |P|²` each way, `j + 1` turns take the doubt about state and act together down by at least `κ / D` on the scale `log X - 1 / X`, `κ ≤ u / 2`, `κ ≤ t γ / 2` (`learned`).
+
+* So small departures teach all that acts can move, whatever use does. A way acts can't move isn't taught by them, but there the agent has no say either.
+* `γ` falls like `(t / 2)ʲ`, so far reaches may be taught slowly where use answers strongly; whether they must be isn't shown. The next state is linear in state and act, looks count as with noise 1, and what departures cost by way of later states isn't here.
