@@ -1400,3 +1400,147 @@ small luck 1
   change 6   pay 17.89 = steady gait 18.01, lost to stumbles 0.12 | stumbles 23 in 64000 turns, 1.8% of turns, each 49 long, costs 326 | lives with none 3/16 | critic error: sd 7.23 steady, 22.14 in stumbles; the worst 1% of turns hold 95% of its square, 32% of them in stumbles
   change 3   pay 18.42 = steady gait 18.42, lost to stumbles 0.01 | stumbles 3 in 64000 turns, 0.1% of turns, each 32 long, costs 176 | lives with none 14/16 | critic error: sd 2.12 steady, 16.79 in stumbles; the worst 1% of turns hold 93% of its square, 9% of them in stumbles
   change 2   pay 19.13 = steady gait 19.14, lost to stumbles 0.01 | stumbles 3 in 64000 turns, 0.2% of turns, each 40 long, costs 258 | lives with none 14/16 | critic error: sd 2.73 steady, 17.70 in stumbles; the worst 1% of turns hold 95% of its square, 14% of them in stumbles
+
+== parts.py
+price luck 8 | sd over turns: pay 1.18, act part of critic 0.57, value 47.24, value less its next 6.62, d 6.56 | true [-0.025 -0.243  0.055  0.227 -0.254  0.119] | critic pull [ 0.05  -0.013  0.019  0.018 -0.009  0.027]
+  K  10: identity off by 1.3e-15 | share of the variance: pay -0.10, act part -0.03, value now -18.37, value K later -13.10, end -0.01 | sd alone: pay 0.10, act part 0.02, value now 0.59, value K later 0.56, end 0.00
+     box noise 0.174 miss 0.093 sign 75% | faded noise 0.130 miss 0.113 sign 70% | no value at all noise 0.100 miss 0.164 sign 45% | value as baseline only noise 0.504 miss 0.115 sign 49% | pay alone noise 0.104 miss 0.159 sign 44% | faded pay alone noise 0.057 miss 0.156 sign 48%
+  K  30: identity off by 1.3e-15 | share of the variance: pay +0.09, act part -0.08, value now -8.45, value K later -0.74, end -0.00 | sd alone: pay 0.31, act part 0.05, value now 0.59, value K later 0.57, end 0.01
+     box noise 0.350 miss 0.061 sign 71% | faded noise 0.198 miss 0.087 sign 74% | no value at all noise 0.296 miss 0.143 sign 52% | value as baseline only noise 0.327 miss 0.099 sign 54% | pay alone noise 0.310 miss 0.134 sign 50% | faded pay alone noise 0.158 miss 0.152 sign 47%
+  K 100: identity off by 1.3e-15 | share of the variance: pay +0.50, act part -0.10, value now -1.96, value K later +0.57, end -0.00 | sd alone: pay 1.01, act part 0.07, value now 0.59, value K later 0.38, end 0.01
+     box noise 0.784 miss 0.113 sign 61% | faded noise 0.462 miss 0.069 sign 71% | no value at all noise 0.984 miss 0.118 sign 61% | value as baseline only noise 0.506 miss 0.075 sign 69% | pay alone noise 1.013 miss 0.110 sign 62% | faded pay alone noise 0.526 miss 0.105 sign 58%
+small luck 8 | sd over turns: pay 1.13, act part of critic 0.55, value 44.68, value less its next 4.31, d 4.30 | true [-0.098 -0.066 -0.009  0.061 -0.138  0.015] | critic pull [ 0.013 -0.003  0.002 -0.    -0.004  0.011]
+  K  10: identity off by 1.2e-15 | share of the variance: pay +0.05, act part -0.08, value now -6.81, value K later -2.51, end +0.00 | sd alone: pay 0.10, act part 0.01, value now 0.48, value K later 0.58, end 0.00
+     box noise 0.253 miss 0.112 sign 48% | faded noise 0.161 miss 0.094 sign 50% | no value at all noise 0.095 miss 0.085 sign 35% | value as baseline only noise 0.391 miss 0.074 sign 66% | pay alone noise 0.098 miss 0.085 sign 40% | faded pay alone noise 0.054 miss 0.076 sign 39%
+  K  30: identity off by 4.4e-15 | share of the variance: pay +0.27, act part -0.03, value now -3.60, value K later +0.54, end -0.01 | sd alone: pay 0.29, act part 0.02, value now 0.48, value K later 0.51, end 0.00
+     box noise 0.366 miss 0.114 sign 50% | faded noise 0.236 miss 0.101 sign 51% | no value at all noise 0.288 miss 0.125 sign 34% | value as baseline only noise 0.210 miss 0.053 sign 62% | pay alone noise 0.294 miss 0.127 sign 39% | faded pay alone noise 0.150 miss 0.097 sign 38%
+  K 100: identity off by 5.3e-15 | share of the variance: pay +0.32, act part -0.01, value now -1.26, value K later +0.66, end -0.01 | sd alone: pay 0.95, act part 0.04, value now 0.48, value K later 0.46, end 0.01
+     box noise 0.967 miss 0.264 sign 50% | faded noise 0.546 miss 0.146 sign 48% | no value at all noise 0.941 miss 0.261 sign 42% | value as baseline only noise 0.556 miss 0.145 sign 46% | pay alone noise 0.948 miss 0.262 sign 42% | faded pay alone noise 0.489 miss 0.164 sign 44%
+price luck 9 | sd over turns: pay 1.28, act part of critic 0.59, value 55.62, value less its next 5.82, d 5.80 | true [ 0.084  0.164 -0.066 -0.141  0.066 -0.033] | critic pull [ 0.062 -0.01  -0.008 -0.016  0.016  0.01 ]
+  K  10: identity off by 7.1e-15 | share of the variance: pay +0.41, act part -0.06, value now -13.97, value K later -8.64, end -0.00 | sd alone: pay 0.20, act part 0.02, value now 1.22, value K later 1.31, end 0.00
+     box noise 0.372 miss 0.101 sign 75% | faded noise 0.183 miss 0.064 sign 74% | no value at all noise 0.199 miss 0.091 sign 46% | value as baseline only noise 1.023 miss 0.233 sign 51% | pay alone noise 0.203 miss 0.091 sign 46% | faded pay alone noise 0.112 miss 0.083 sign 47%
+  K  30: identity off by 7.1e-15 | share of the variance: pay +0.55, act part -0.03, value now -4.93, value K later +0.32, end -0.00 | sd alone: pay 0.65, act part 0.02, value now 1.22, value K later 1.36, end 0.01
+     box noise 0.842 miss 0.211 sign 59% | faded noise 0.481 miss 0.122 sign 71% | no value at all noise 0.638 miss 0.150 sign 53% | value as baseline only noise 0.599 miss 0.130 sign 66% | pay alone noise 0.648 miss 0.149 sign 53% | faded pay alone noise 0.325 miss 0.100 sign 51%
+  K 100: identity off by 3.6e-15 | share of the variance: pay +0.89, act part -0.05, value now -1.35, value K later +0.77, end +0.00 | sd alone: pay 2.26, act part 0.08, value now 1.22, value K later 1.32, end 0.02
+     box noise 2.370 miss 0.523 sign 61% | faded noise 1.261 miss 0.284 sign 64% | no value at all noise 2.209 miss 0.490 sign 57% | value as baseline only noise 1.087 miss 0.256 sign 67% | pay alone noise 2.265 miss 0.497 sign 57% | faded pay alone noise 1.124 miss 0.245 sign 54%
+small luck 9 | sd over turns: pay 0.92, act part of critic 0.46, value 30.51, value less its next 4.25, d 4.22 | true [-0.066  0.016  0.032 -0.02  -0.015 -0.064] | critic pull [ 0.024 -0.016 -0.004 -0.006  0.001 -0.002]
+  K  10: identity off by 5.6e-16 | share of the variance: pay +0.15, act part -0.02, value now -9.90, value K later -6.25, end -0.00 | sd alone: pay 0.05, act part 0.01, value now 0.32, value K later 0.34, end 0.00
+     box noise 0.122 miss 0.042 sign 52% | faded noise 0.078 miss 0.035 sign 47% | no value at all noise 0.049 miss 0.030 sign 51% | value as baseline only noise 0.276 miss 0.098 sign 44% | pay alone noise 0.049 miss 0.029 sign 54% | faded pay alone noise 0.026 miss 0.032 sign 53%
+  K  30: identity off by 8.9e-16 | share of the variance: pay +0.43, act part -0.03, value now -2.92, value K later +0.65, end +0.00 | sd alone: pay 0.17, act part 0.02, value now 0.32, value K later 0.35, end 0.00
+     box noise 0.256 miss 0.081 sign 54% | faded noise 0.142 miss 0.051 sign 53% | no value at all noise 0.175 miss 0.050 sign 50% | value as baseline only noise 0.159 miss 0.063 sign 43% | pay alone noise 0.175 miss 0.048 sign 53% | faded pay alone noise 0.083 miss 0.024 sign 53%
+  K 100: identity off by 2.7e-15 | share of the variance: pay +0.79, act part -0.04, value now -1.00, value K later +0.58, end +0.00 | sd alone: pay 0.65, act part 0.03, value now 0.32, value K later 0.25, end 0.00
+     box noise 0.610 miss 0.133 sign 55% | faded noise 0.362 miss 0.097 sign 51% | no value at all noise 0.640 miss 0.139 sign 57% | value as baseline only noise 0.395 miss 0.103 sign 51% | pay alone noise 0.645 miss 0.141 sign 58% | faded pay alone noise 0.319 miss 0.078 sign 59%
+
+== enough.py
+price old luck 0 | before: sd 5.35, usual 0.47, 99th in 100 16.8, worst 1% hold 90%, sd without them 1.67
+   50000 turns, 20000 updates: sd 6.10, usual 0.52, 99th in 100 20.6, worst 1% hold 87%, sd without them 2.19
+price few luck 0 | before: sd 5.35, usual 0.47, 99th in 100 16.8, worst 1% hold 90%, sd without them 1.67
+   12000 turns, 20000 updates: sd 14.10, usual 0.87, 99th in 100 51.2, worst 1% hold 88%, sd without them 4.87
+price many luck 0 | before: sd 5.35, usual 0.47, 99th in 100 16.8, worst 1% hold 90%, sd without them 1.67
+   180000 turns, 4000 updates: sd 4.90, usual 0.60, 99th in 100 16.7, worst 1% hold 84%, sd without them 1.96
+   on turns it was fitted to: sd 3.60, usual 0.60, 99th in 100 12.7, worst 1% hold 78%, sd without them 1.68
+price many luck 0 | before: sd 5.35, usual 0.47, 99th in 100 16.8, worst 1% hold 90%, sd without them 1.67
+   180000 turns, 20000 updates: sd 7.32, usual 0.56, 99th in 100 25.4, worst 1% hold 87%, sd without them 2.64
+   on turns it was fitted to: sd 4.03, usual 0.55, 99th in 100 14.1, worst 1% hold 79%, sd without them 1.85
+small old luck 0 | before: sd 5.35, usual 0.41, 99th in 100 11.1, worst 1% hold 96%, sd without them 1.13
+   50000 turns, 20000 updates: sd 5.72, usual 0.45, 99th in 100 13.6, worst 1% hold 94%, sd without them 1.40
+small few luck 0 | before: sd 5.35, usual 0.41, 99th in 100 11.1, worst 1% hold 96%, sd without them 1.13
+   12000 turns, 20000 updates: sd 9.46, usual 0.48, 99th in 100 31.4, worst 1% hold 91%, sd without them 2.88
+small many luck 0 | before: sd 5.35, usual 0.41, 99th in 100 11.1, worst 1% hold 96%, sd without them 1.13
+   180000 turns, 4000 updates: sd 4.42, usual 0.59, 99th in 100 14.7, worst 1% hold 86%, sd without them 1.68
+   on turns it was fitted to: sd 2.74, usual 0.58, 99th in 100 9.5, worst 1% hold 76%, sd without them 1.36
+small many luck 0 | before: sd 5.35, usual 0.41, 99th in 100 11.1, worst 1% hold 96%, sd without them 1.13
+   180000 turns, 20000 updates: sd 5.91, usual 0.50, 99th in 100 18.1, worst 1% hold 90%, sd without them 1.89
+   on turns it was fitted to: sd 3.34, usual 0.49, 99th in 100 9.7, worst 1% hold 83%, sd without them 1.38
+
+== blip.py
+price luck 0
+stalled critic | all turns: critic vs pay that followed, sd before the turn 42.2, after 42.2; followed pay itself sd 62.4
+   worst 1%: size of d 58.2 | critic off before 113.7, after 101.0 (root mean square); nearer after than before in 65% | signed along d: before +46.3, after +2.9
+   critic error around them, signed along d: -50:+20.9 -20:+26.5 -10:+35.6 -5:+38.5 -3:+39.6 -2:+42.0 -1:+44.9 0:+46.5 1:+2.9 2:+2.7 3:+3.4 5:+2.8 10:+3.9 20:+2.7 50:-0.8
+   d with itself 1,2,3,5,10 turns later: -0.05 +0.01 -0.01 -0.05 +0.01
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.89 0.93 0.85 0.90
+after 180,000 more turns | all turns: critic vs pay that followed, sd before the turn 41.6, after 41.6; followed pay itself sd 62.4
+   worst 1%: size of d 46.2 | critic off before 106.4, after 93.5 (root mean square); nearer after than before in 63% | signed along d: before +44.9, after +6.9
+   critic error around them, signed along d: -50:+28.0 -20:+42.8 -10:+45.2 -5:+43.2 -3:+43.8 -2:+42.0 -1:+44.1 0:+45.0 1:+6.9 2:+8.0 3:+6.9 5:+3.0 10:+1.0 20:+1.9 50:-1.9
+   d with itself 1,2,3,5,10 turns later: -0.03 +0.03 +0.06 -0.00 +0.01
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.90 1.10 1.27 1.30
+small luck 0
+stalled critic | all turns: critic vs pay that followed, sd before the turn 27.3, after 27.3; followed pay itself sd 37.3
+   worst 1%: size of d 31.6 | critic off before 84.0, after 77.1 (root mean square); nearer after than before in 62% | signed along d: before +30.9, after +9.2
+   critic error around them, signed along d: -50:+19.9 -20:+24.3 -10:+25.8 -5:+28.2 -3:+27.2 -2:+26.5 -1:+28.6 0:+30.9 1:+9.2 2:+11.0 3:+11.3 5:+11.3 10:+9.6 20:+4.8 50:+2.6
+   d with itself 1,2,3,5,10 turns later: -0.10 -0.07 +0.03 +0.02 -0.01
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.79 0.95 0.95 1.23
+after 180,000 more turns | all turns: critic vs pay that followed, sd before the turn 26.7, after 26.7; followed pay itself sd 37.3
+   worst 1%: size of d 32.3 | critic off before 71.4, after 64.6 (root mean square); nearer after than before in 61% | signed along d: before +28.6, after +3.5
+   critic error around them, signed along d: -50:+17.6 -20:+24.0 -10:+24.4 -5:+24.3 -3:+23.5 -2:+23.6 -1:+25.9 0:+28.8 1:+3.7 2:+6.2 3:+7.1 5:+7.3 10:+4.4 20:+1.1 50:+1.5
+   d with itself 1,2,3,5,10 turns later: -0.07 -0.08 -0.01 +0.02 +0.01
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.83 0.88 0.82 0.96
+price luck 1
+stalled critic | all turns: critic vs pay that followed, sd before the turn 37.8, after 37.9; followed pay itself sd 55.0
+   worst 1%: size of d 52.8 | critic off before 109.1, after 99.2 (root mean square); nearer after than before in 63% | signed along d: before +37.5, after +0.2
+   critic error around them, signed along d: -50:+23.5 -20:+26.8 -10:+30.2 -5:+32.2 -3:+31.2 -2:+33.7 -1:+35.4 0:+37.7 1:+0.3 2:+1.8 3:+1.6 5:+1.5 10:+4.0 20:+4.0 50:-0.2
+   d with itself 1,2,3,5,10 turns later: -0.06 +0.01 -0.04 -0.06 -0.02
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.90 0.88 0.76 0.88
+after 180,000 more turns | all turns: critic vs pay that followed, sd before the turn 36.9, after 36.9; followed pay itself sd 55.0
+   worst 1%: size of d 41.7 | critic off before 89.5, after 78.5 (root mean square); nearer after than before in 63% | signed along d: before +36.2, after +0.8
+   critic error around them, signed along d: -50:+25.6 -20:+32.2 -10:+31.6 -5:+33.3 -3:+31.6 -2:+33.8 -1:+35.3 0:+36.2 1:+0.8 2:+0.5 3:+1.8 5:+1.7 10:+0.0 20:+0.8 50:-0.5
+   d with itself 1,2,3,5,10 turns later: +0.02 -0.02 -0.03 +0.03 -0.01
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.98 1.02 1.09 1.23
+small luck 1
+stalled critic | all turns: critic vs pay that followed, sd before the turn 36.0, after 36.0; followed pay itself sd 55.0
+   worst 1%: size of d 43.8 | critic off before 131.2, after 123.3 (root mean square); nearer after than before in 61% | signed along d: before +33.8, after +7.1
+   critic error around them, signed along d: -50:+20.4 -20:+18.5 -10:+25.3 -5:+28.4 -3:+29.6 -2:+32.7 -1:+30.1 0:+34.1 1:+7.3 2:+9.3 3:+6.0 5:+6.4 10:+9.3 20:+4.6 50:+1.7
+   d with itself 1,2,3,5,10 turns later: -0.12 +0.12 -0.05 +0.00 +0.02
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 0.92 0.89 0.86 1.24
+after 180,000 more turns | all turns: critic vs pay that followed, sd before the turn 35.5, after 35.5; followed pay itself sd 55.0
+   worst 1%: size of d 36.9 | critic off before 114.2, after 105.5 (root mean square); nearer after than before in 61% | signed along d: before +39.8, after +10.8
+   critic error around them, signed along d: -50:+34.3 -20:+39.8 -10:+36.2 -5:+43.6 -3:+42.3 -2:+41.7 -1:+41.9 0:+40.3 1:+11.2 2:+10.0 3:+8.8 5:+6.6 10:+11.9 20:+4.3 50:+2.6
+   d with itself 1,2,3,5,10 turns later: +0.02 +0.04 +0.05 -0.01 -0.02
+   square of sums over 3,10,30,100 turns, against turns that have nothing to do with each other: 1.03 1.16 1.12 1.54
+
+== hair.py
+price luck 0 | 97 s
+ worst 1%: size of d 32.2 | true worth of the act taken against the critic: before the turn 152.0, after 138.8 (root mean square, each with about 24.9 of chance in it); along d: before +85.2, after +55.7, d itself +30.0
+    changed: nothing                      worth of start varies: square   -1077 +- 734 | spread of the pay from later chance 146.7 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square   -2322 +- 1205 | spread of the pay from later chance 160.0 | mean worth against unchanged -9.6
+    changed: state by .001 of its spread  worth of start varies: square    +127 +- 2214 | spread of the pay from later chance 152.4 | mean worth against unchanged -12.6
+    changed: state by .01                 worth of start varies: square   +1420 +- 1260 | spread of the pay from later chance 147.5 | mean worth against unchanged -4.5
+ other turns: size of d 0.9 | true worth of the act taken against the critic: before the turn 5.8, after 5.9 (root mean square, each with about 4.0 of chance in it); along d: before +1.2, after +0.6, d itself +0.6
+    changed: nothing                      worth of start varies: square     -33 +- 32 | spread of the pay from later chance 23.0 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square     -28 +- 74 | spread of the pay from later chance 24.7 | mean worth against unchanged -1.0
+    changed: state by .001 of its spread  worth of start varies: square      +4 +- 38 | spread of the pay from later chance 24.6 | mean worth against unchanged -1.5
+    changed: state by .01                 worth of start varies: square     +17 +- 19 | spread of the pay from later chance 20.7 | mean worth against unchanged +1.1
+small luck 0 | 97 s
+ worst 1%: size of d 88.7 | true worth of the act taken against the critic: before the turn 87.6, after 52.7 (root mean square, each with about 13.9 of chance in it); along d: before +21.8, after -19.4, d itself +41.1
+    changed: nothing                      worth of start varies: square    -102 +- 454 | spread of the pay from later chance 81.1 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square    +826 +- 1552 | spread of the pay from later chance 86.4 | mean worth against unchanged +1.9
+    changed: state by .001 of its spread  worth of start varies: square   +3113 +- 2020 | spread of the pay from later chance 64.7 | mean worth against unchanged +5.5
+    changed: state by .01                 worth of start varies: square   +3400 +- 2398 | spread of the pay from later chance 68.3 | mean worth against unchanged +3.4
+ other turns: size of d 1.8 | true worth of the act taken against the critic: before the turn 24.7, after 23.1 (root mean square, each with about 4.3 of chance in it); along d: before +7.1, after +6.1, d itself +0.9
+    changed: nothing                      worth of start varies: square     -64 +- 38 | spread of the pay from later chance 25.4 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square    -134 +- 148 | spread of the pay from later chance 38.3 | mean worth against unchanged -1.3
+    changed: state by .001 of its spread  worth of start varies: square    +118 +- 114 | spread of the pay from later chance 24.2 | mean worth against unchanged -1.7
+    changed: state by .01                 worth of start varies: square    -112 +- 83 | spread of the pay from later chance 45.4 | mean worth against unchanged -6.1
+price luck 1 | 97 s
+ worst 1%: size of d 43.6 | true worth of the act taken against the critic: before the turn 90.1, after 93.6 (root mean square, each with about 16.2 of chance in it); along d: before +34.4, after -4.1, d itself +38.8
+    changed: nothing                      worth of start varies: square    +186 +- 341 | spread of the pay from later chance 91.2 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square    +993 +- 751 | spread of the pay from later chance 92.9 | mean worth against unchanged +3.9
+    changed: state by .001 of its spread  worth of start varies: square   +1417 +- 1098 | spread of the pay from later chance 69.2 | mean worth against unchanged +8.2
+    changed: state by .01                 worth of start varies: square   +1248 +- 356 | spread of the pay from later chance 55.4 | mean worth against unchanged +26.3
+ other turns: size of d 3.5 | true worth of the act taken against the critic: before the turn 9.2, after 10.2 (root mean square, each with about 8.1 of chance in it); along d: before -3.9, after -5.7, d itself +1.6
+    changed: nothing                      worth of start varies: square     -53 +- 87 | spread of the pay from later chance 46.6 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square     +50 +- 84 | spread of the pay from later chance 30.4 | mean worth against unchanged +1.7
+    changed: state by .001 of its spread  worth of start varies: square     -47 +- 144 | spread of the pay from later chance 53.1 | mean worth against unchanged -1.7
+    changed: state by .01                 worth of start varies: square   +1071 +- 858 | spread of the pay from later chance 39.6 | mean worth against unchanged -7.5
+small luck 1 | 102 s
+ worst 1%: size of d 67.6 | true worth of the act taken against the critic: before the turn 77.1, after 39.8 (root mean square, each with about 11.8 of chance in it); along d: before +42.2, after +7.5, d itself +35.0
+    changed: nothing                      worth of start varies: square    -119 +- 615 | spread of the pay from later chance 67.4 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square    -541 +- 542 | spread of the pay from later chance 82.3 | mean worth against unchanged +1.1
+    changed: state by .001 of its spread  worth of start varies: square    -292 +- 358 | spread of the pay from later chance 99.6 | mean worth against unchanged -6.5
+    changed: state by .01                 worth of start varies: square   +1179 +- 963 | spread of the pay from later chance 73.9 | mean worth against unchanged +0.4
+ other turns: size of d 0.7 | true worth of the act taken against the critic: before the turn 4.6, after 4.8 (root mean square, each with about 4.3 of chance in it); along d: before +2.3, after +1.2, d itself +0.5
+    changed: nothing                      worth of start varies: square     +35 +- 22 | spread of the pay from later chance 23.7 | mean worth against unchanged +0.0
+    changed: act redrawn                  worth of start varies: square     +47 +- 36 | spread of the pay from later chance 20.3 | mean worth against unchanged +0.9
+    changed: state by .001 of its spread  worth of start varies: square     +31 +- 58 | spread of the pay from later chance 29.9 | mean worth against unchanged +0.6
+    changed: state by .01                 worth of start varies: square     +40 +- 42 | spread of the pay from later chance 24.4 | mean worth against unchanged -2.2
