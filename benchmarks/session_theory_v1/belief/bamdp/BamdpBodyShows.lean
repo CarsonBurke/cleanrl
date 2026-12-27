@@ -9,13 +9,13 @@ So far an act was all there was to learn about, so a departure in the act could 
 * `both`: let the state be its mean and a noise `e` of spread at least `σ²` each way, the act ANY function `g` of that state with spread at most `M²` each way, and a departure of spread `u`. Then `φ` has spread at least `κ` each way, for any `κ ≤ u / 2` with `κ (2 M² + u) ≤ u σ² / 2`.
 * `body`: the two together.
 
-**Reading.** Use can hide a way of the state only by an act that goes with it, and such a way has the act in it, which the departure shows. So departures are still paid by the doubt they take away, about the whole body, with `D` the ways of state and act together; how much slower goes by `(2 M² + u) / σ²`, how strongly use answers the state's noise beside that noise. Without a departure (`u = 0`) nothing is left: `κ = 0`.
+**Reading.** Use can hide a way of the state only by an act that goes with it, and such a way has the act in it, which the departure shows. So departures are still paid by the doubt they take away, about the whole body, with `D` the ways of state and act together; how much slower goes by `(2 M² + u) / σ²`, how strongly use answers the state's noise beside that noise. Without a departure (`u = 0`) the bound says nothing, and some use, such as acts linear in the state, does hide a way.
 
 ## Limits
 
 * One turn only: the sum over a life, as `BamdpPaidByDoubt.paid` has it, is not joined here.
 * The state must have spread of its own given what came before (`σ² > 0`). In a body without noise that has to come from earlier departures by way of the body, which isn't here.
-* This is about what is learned, for a next state linear in `φ`, `φ` known, noise 1 and normal. What a departure costs in a body, by way of the states after it, isn't here: `P` in `BamdpPaidByDoubt` is a price a turn.
+* This is about what is learned, for a next state linear in `φ`, `φ` known, noise 1 and normal (which goes with `φ` at most 1 long only but for a small chance, or with noise cut short). What a departure costs in a body, by way of the states after it, isn't here: `P` in `BamdpPaidByDoubt` is a price a turn.
 * `φ` at most 1 long: states must stay in bounds.
 -/
 
