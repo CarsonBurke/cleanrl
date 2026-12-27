@@ -301,3 +301,9 @@ held at 900k, pay a turn 18.28
   ascent    price picks act change 0.0050, foretells +0.010 | really earned at x1 -0.005 (+-0.004), x2 -0.033 (+-0.006)
   adam-like price picks act change 0.0200, foretells +0.017 | really earned at x1 +0.004 (+-0.005), x2 -0.027 (+-0.007)
   random    price picks act change 0.0000, foretells +0.000 | really earned at x1 +0.000 (+-0.000), x2 +0.000 (+-0.000)
+300k price  true pay a turn after 0,2,4.. updates [15.86 16.44 16.65 16.87 16.86 16.94 17.1 ] | foretold gain, summed +1.60, real +1.24 | act change [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03]
+300k double true pay a turn after 0,2,4.. updates [15.86 16.17 15.64 14.81 16.22 16.13 16.22] | foretold gain, summed +10.44, real +0.35 | act change [0.08, 0.12, 0.08, 0.16, 0.24, 0.24, 0.24, 0.24, 0.16, 0.24, 0.16, 0.12]
+300k small  true pay a turn after 0,2,4.. updates [15.86 16.06 16.16 16.43 16.29 16.57 16.63] | foretold gain, summed +0.66, real +0.76 | act change [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+700k price  true pay a turn after 0,2,4.. updates [17.74 18.42 18.68 18.7  18.48 18.49 18.66] | foretold gain, summed +1.01, real +0.92 | act change [0.08, 0.04, 0.03, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
+700k double true pay a turn after 0,2,4.. updates [17.74 17.74 18.75 18.82 18.6  19.   17.78] | foretold gain, summed +2.45, real +0.04 | act change [0.16, 0.12, 0.16, 0.12, 0.06, 0.06, 0.08, 0.04, 0.06, 0.04, 0.06, 0.16]
+700k small  true pay a turn after 0,2,4.. updates [17.74 18.12 18.27 18.44 18.61 18.33 18.59] | foretold gain, summed +0.55, real +0.85 | act change [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
