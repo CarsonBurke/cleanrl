@@ -5,8 +5,8 @@ import BamdpOffTheEdge
 
 `BamdpOffTheEdge` has one way to look and one use. Here the news of one way is used in many parts, `g k`, each with its own cost `b k` of an error and its own weight `w k`.
 
-* `kept_off`: spread moved by its slope in `log u`, `r` times as fast as use by its own. If looking pays when told on in full (`a < ∑ b w`), then always `u ≥ e^{-(r/4) ∑ w} m`, `m` the lesser of where `u` began and `(∑ b w - a) / (2 ∑ b w)`. `slope` gives the slope in `u`; that in `log u` is `u` times it.
-* `runs_in`: the same agent, one use, but its spread `s` moved by its slope in `s`, with `u = s²`. If `c + (b / (r a)) s²` begins below `a / (4 b)`, what is shown dies off at least as fast as `e^{-2 r a t}` and use never gets past `a / (4 b)`. This holds however much looking would pay.
+* `kept_off`: spread moved by its slope in `log u`, `r` times as fast as use by its own. If looking pays when told on in full (`a < ∑ b w`) and every use begins between 0 and 1, then always `u ≥ e^{-(r/4) ∑ w} m`, `m` the lesser of where `u` began and `(∑ b w - a) / (2 ∑ b w)`. `slope` gives the slope in `u`; that in `log u` is `u` times it.
+* `runs_in`: the same agent, one use, but its spread `s` moved by its slope in `s`, with `u = s²`. If `c + (b / (r a)) s²` begins below `a / (4 b)`, what is shown dies off at least as fast as `e^{-2 r a t}` and use never gets past `a / (4 b)`. This holds however much looking would pay, but the more it would, the shyer the start must be.
 
 **Why.** Per unit of what is shown, use closes its gap at a set pace. In `log u` the cost too bites in measure of what is shown, so as spread falls both slow down together and use still catches up: `log u - (r/4) ∑ w (1 - g)²` can only rise when `u` is small. In `s` the cost goes on biting while the news dries up, and the news left to come is finite.
 

@@ -11,13 +11,13 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 **Reading.** So noise of the order of the spread itself, `√u`, makes deep falls exponentially rare, and a smaller step makes them rarer: with step `η` both `k` and `s` go as `η`, and `θ` as `1 / η`. With a noise `s₀` that stays as spread shrinks the bound holds only while `u` is well above `η s₀² / (2 k₀)` (by hand); below, the log spread is nearly a free walk and may stay down for as long as one likes.
 
-What noise is it, for a Gaussian head? In one small case, batches of 256 acts, sd of the slope in log spread as a power of `u`: read from returns .03, as what else happens in the return doesn't shrink with the spread; read by the same formula from a worth of acts .51; through the worth's own slope in the act .51. So it isn't the formula but the rest of the return that does it. A worth of acts, given what was seen, takes that out.
+What noise is it, for a Gaussian head? Whatever in the signal doesn't shrink with THIS act's spread: the rest of the return, the draws of other acts, a baseline off for the state. In small cases (batches of 256) the noise in the slope went as `u` to the .03 read from returns. With one act, one state and the TRUE worth it went as `u` to the .51 by the same formula. With a second act of a set spread, .14 by the formula and .51 through the act. So the slope through the act of the true worth has none of it. A worth LEARNED need not help: fitted by least squares to the same returns, with the draw's square among what it is fitted on, it gives the very same slope as the returns.
 
 ## Limits
 
 * `pull` is asked for. For a flow `BamdpInRatio` has it; for steps of a size, with use moving and itself noisy, it isn't shown here. Fair two-way tosses only.
 * From a place well below `M` it bounds how much deeper it goes, not how long the way back is.
-* A learned worth of acts can be wrong, and wrong the same way in every draw. That is no noise, and isn't here.
+* A learned worth of acts can be wrong, and wrong the same way in every draw. That is no noise, and isn't here: `BamdpCriticDriesUp`.
 * Ways that share a use can still be lost with exact slopes: see THEORY.md.
 -/
 
