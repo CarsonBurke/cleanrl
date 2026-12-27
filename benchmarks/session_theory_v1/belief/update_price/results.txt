@@ -2991,3 +2991,28 @@ one free (a=1) and one paid (a=1/2) direction, errors of one row correlated by c
 untangled                | spread over best (free, paid): best write 1.036, 1.013 | average 1.144, 1.153 (foretold 1.125, 1.125) | last weights 8148.745, 45.568
 lightly tangled, uneven  | spread over best (free, paid): best write 1.035, 1.019 | average 1.139, 1.156 (foretold 1.125, 1.125) | last weights 9499.916, 39.672
 heavily tangled          | spread over best (free, paid): best write 1.009, 0.997 | average 1.318, 1.351 (foretold 1.347, 1.347) | last weights 3507.957, 20.335
+== lead.py
+body 0 | size of V 0.60 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.313 0.154 0.095 0.073 0.085 0.117 0.207 | best 0.073
+   leads       rms error 0.190 0.058 0.044 0.058 0.082 0.116 0.207 | best 0.044
+   exact lead  rms error 0.014 0.028 0.040 0.057 0.082 0.116 0.207 | best 0.014
+body 1 | size of V 0.47 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.412 0.181 0.101 0.069 0.075 0.101 0.180 | best 0.069
+   leads       rms error 0.245 0.063 0.040 0.050 0.071 0.100 0.180 | best 0.040
+   exact lead  rms error 0.013 0.025 0.035 0.050 0.071 0.100 0.180 | best 0.013
+body 2 | size of V 0.65 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.358 0.211 0.139 0.099 0.099 0.130 0.228 | best 0.099
+   leads       rms error 0.262 0.126 0.077 0.067 0.090 0.128 0.228 | best 0.067
+   exact lead  rms error 0.015 0.031 0.044 0.063 0.090 0.128 0.228 | best 0.015
+body 3 | size of V 1.14 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.346 0.159 0.098 0.084 0.104 0.144 0.258 | best 0.084
+   leads       rms error 0.178 0.054 0.053 0.072 0.102 0.144 0.258 | best 0.053
+   exact lead  rms error 0.018 0.036 0.051 0.072 0.101 0.144 0.258 | best 0.018
+body 4 | size of V 0.80 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.671 0.410 0.257 0.154 0.121 0.143 0.246 | best 0.121
+   leads       rms error 0.517 0.210 0.112 0.079 0.099 0.139 0.246 | best 0.079
+   exact lead  rms error 0.017 0.035 0.050 0.070 0.099 0.139 0.247 | best 0.017
+body 5 | size of V 0.76 | steps 0.000 0.001 0.002 0.004 0.008 0.016 0.050
+   trails      rms error 0.462 0.226 0.131 0.087 0.089 0.119 0.211 | best 0.087
+   leads       rms error 0.304 0.103 0.057 0.060 0.083 0.118 0.210 | best 0.057
+   exact lead  rms error 0.016 0.030 0.042 0.059 0.084 0.118 0.211 | best 0.016
