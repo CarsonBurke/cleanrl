@@ -99,7 +99,9 @@ does. Nothing is added to the objective: this is the fall in D from the write.
 
 Limits. It needs the spread to be a true one around the act, not only right on average. It is about the target read, not the
 told Q if the held value is wrong. It fails at a sharp threshold, where only finite differences are right:
-2 Cov(Y(a') − Y(a), Y(a)) = s(a')² − s(a)² − Var(Y(a') − Y(a)). It says nothing about what a reading here teaches elsewhere.
+2 Cov(Y(a') − Y(a), Y(a)) = s(a')² − s(a)² − Var(Y(a') − Y(a)). "The same place" means an exact return with the same
+turns left; HalfCheetah never returns exactly, so it says nothing yet about what a reading here teaches elsewhere. That is
+the belief's job, and it is unproved that it does it well. (Refereed.)
 
 With no noise a row's worth isn't a count to be bought up to √(κh). A row read exactly removes C Fᵀ(F C Fᵀ)⁺F C whatever its
 scale, and reading the same row again removes nothing.
