@@ -1138,3 +1138,99 @@ price states of last 50000, rate 3e-03, luck 0 | start 18.38 | life, by 1000 [ 2
   held rate by 1000 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03
 small states of last 50000, rate 3e-03, luck 0 | start 18.45 | life, by 1000 [ 0.88 -0.54 -0.55 -0.59 -0.57 -0.59 -0.61 -0.61 -0.61 -0.62] mean -0.44, last half -0.61 | end 1.56 | acts moved [0.39 0.43 0.43 0.52]
   held rate by 1000 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03 3.0e-03
+
+== point (jpt)
+price spread x1 luck 0 | new turns pay 18.24 | |slope| 12.76, refit jitter 0.54, news of A 6.37, of B 4.23 | news of A with news of B (no shared fit) 0.816 | with the slope itself 0.012 0.140
+   acts moved .01: old slope +0.216, against it +0.038 (+-0.069) | news of A +0.318, against it -0.123 (+-0.059) | news of B +0.373, against it -0.136 (+-0.069) | random +0.276, against it -0.163 (+-0.069)
+small spread x1 luck 0 | new turns pay 18.70 | |slope| 8.30, refit jitter 0.37, news of A 2.26, of B 3.19 | news of A with news of B (no shared fit) 0.816 | with the slope itself 0.189 -0.052
+   acts moved .01: old slope -0.306, against it -0.075 (+-0.084) | news of A +0.050, against it -0.136 (+-0.040) | news of B -0.047, against it -0.352 (+-0.062) | random -0.069, against it -0.085 (+-0.067)
+price spread x3 luck 0 | new turns pay 17.04 | |slope| 12.76, refit jitter 0.54, news of A 3.66, of B 3.86 | news of A with news of B (no shared fit) 0.736 | with the slope itself -0.428 -0.139
+   acts moved .01: old slope +0.216, against it +0.038 (+-0.069) | news of A +0.205, against it -0.029 (+-0.069) | news of B +0.207, against it -0.018 (+-0.050) | random +0.276, against it -0.163 (+-0.069)
+small spread x3 luck 0 | new turns pay 15.52 | |slope| 8.30, refit jitter 0.37, news of A 6.65, of B 8.98 | news of A with news of B (no shared fit) 0.825 | with the slope itself 0.098 0.261
+   acts moved .01: old slope -0.306, against it -0.075 (+-0.084) | news of A +0.020, against it -0.194 (+-0.047) | news of B -0.010, against it -0.130 (+-0.047) | random -0.069, against it -0.085 (+-0.067)
+price spread x1 luck 1 | new turns pay 18.56 | |slope| 10.78, refit jitter 0.51, news of A 3.86, of B 5.31 | news of A with news of B (no shared fit) 0.763 | with the slope itself 0.121 0.302
+   acts moved .01: old slope +0.106, against it -0.197 (+-0.076) | news of A +0.257, against it -0.396 (+-0.061) | news of B +0.356, against it -0.199 (+-0.054) | random +0.195, against it -0.132 (+-0.083)
+small spread x1 luck 1 | new turns pay 18.58 | |slope| 8.01, refit jitter 0.52, news of A 7.71, of B 1.32 | news of A with news of B (no shared fit) 0.391 | with the slope itself 0.390 -0.193
+   acts moved .01: old slope -0.087, against it +0.025 (+-0.063) | news of A +0.157, against it -0.029 (+-0.044) | news of B +0.107, against it +0.027 (+-0.037) | random -0.003, against it -0.031 (+-0.063)
+price spread x3 luck 1 | new turns pay 17.06 | |slope| 10.78, refit jitter 0.51, news of A 4.51, of B 6.28 | news of A with news of B (no shared fit) 0.799 | with the slope itself 0.470 0.308
+   acts moved .01: old slope +0.106, against it -0.197 (+-0.076) | news of A +0.113, against it -0.112 (+-0.103) | news of B +0.252, against it -0.238 (+-0.070) | random +0.195, against it -0.132 (+-0.083)
+small spread x3 luck 1 | new turns pay 15.50 | |slope| 8.01, refit jitter 0.52, news of A 7.63, of B 7.77 | news of A with news of B (no shared fit) 0.925 | with the slope itself 0.136 0.202
+   acts moved .01: old slope -0.087, against it +0.025 (+-0.063) | news of A +0.149, against it -0.011 (+-0.056) | news of B +0.127, against it -0.041 (+-0.058) | random -0.003, against it -0.031 (+-0.063)
+
+== point (jpt2)
+price spread x1 luck 0 | new turns pay 18.24 | |slope| 13.82, refit jitter 0.50, news of A 6.09, of B 3.68 | news of A with news of B (no shared fit) 0.809 | with the slope itself -0.138 -0.020
+   acts moved .01: old slope +0.236, against it -0.100 (+-0.081) | news of A +0.276, against it -0.094 (+-0.056) | news of B +0.341, against it -0.164 (+-0.058) | random +0.276, against it -0.163 (+-0.069)
+small spread x1 luck 0 | new turns pay 18.70 | |slope| 8.56, refit jitter 0.43, news of A 1.57, of B 2.85 | news of A with news of B (no shared fit) 0.725 | with the slope itself 0.131 -0.048
+   acts moved .01: old slope -0.134, against it -0.008 (+-0.038) | news of A -0.027, against it -0.076 (+-0.062) | news of B +0.061, against it -0.186 (+-0.037) | random -0.069, against it -0.085 (+-0.067)
+price spread x3 luck 0 | new turns pay 17.04 | |slope| 13.82, refit jitter 0.50, news of A 4.20, of B 4.42 | news of A with news of B (no shared fit) 0.780 | with the slope itself -0.638 -0.317
+   acts moved .01: old slope +0.236, against it -0.100 (+-0.081) | news of A +0.123, against it -0.042 (+-0.072) | news of B +0.261, against it -0.056 (+-0.059) | random +0.276, against it -0.163 (+-0.069)
+small spread x3 luck 0 | new turns pay 15.52 | |slope| 8.56, refit jitter 0.43, news of A 6.36, of B 8.51 | news of A with news of B (no shared fit) 0.789 | with the slope itself 0.086 0.310
+   acts moved .01: old slope -0.134, against it -0.008 (+-0.038) | news of A +0.039, against it -0.097 (+-0.048) | news of B +0.043, against it -0.133 (+-0.053) | random -0.069, against it -0.085 (+-0.067)
+price spread x1 luck 1 | new turns pay 18.56 | |slope| 11.22, refit jitter 0.71, news of A 3.54, of B 5.00 | news of A with news of B (no shared fit) 0.732 | with the slope itself 0.014 0.240
+   acts moved .01: old slope +0.150, against it -0.060 (+-0.082) | news of A +0.233, against it -0.330 (+-0.062) | news of B +0.328, against it -0.228 (+-0.061) | random +0.195, against it -0.132 (+-0.083)
+small spread x1 luck 1 | new turns pay 18.58 | |slope| 8.34, refit jitter 1.04, news of A 7.21, of B 2.11 | news of A with news of B (no shared fit) -0.115 | with the slope itself 0.427 -0.527
+   acts moved .01: old slope -0.100, against it +0.103 (+-0.063) | news of A +0.134, against it -0.049 (+-0.043) | news of B +0.060, against it -0.011 (+-0.039) | random -0.003, against it -0.031 (+-0.063)
+price spread x3 luck 1 | new turns pay 17.06 | |slope| 11.22, refit jitter 0.71, news of A 3.75, of B 5.87 | news of A with news of B (no shared fit) 0.728 | with the slope itself 0.483 0.284
+   acts moved .01: old slope +0.150, against it -0.060 (+-0.082) | news of A +0.153, against it -0.135 (+-0.074) | news of B +0.311, against it -0.283 (+-0.068) | random +0.195, against it -0.132 (+-0.083)
+small spread x3 luck 1 | new turns pay 15.50 | |slope| 8.34, refit jitter 1.04, news of A 7.24, of B 7.20 | news of A with news of B (no shared fit) 0.916 | with the slope itself 0.145 0.151
+   acts moved .01: old slope -0.100, against it +0.103 (+-0.063) | news of A +0.136, against it -0.114 (+-0.057) | news of B +0.138, against it -0.087 (+-0.063) | random -0.003, against it -0.031 (+-0.063)
+
+== point (jpt3)
+price spread x1 luck 2 | new turns pay 18.52 | |slope| 13.84, refit jitter 0.36, news of A 4.60, of B 5.92 | news of A with news of B (no shared fit) 0.456 | with the slope itself 0.388 0.270
+   old block news with news of A -0.165, of B 0.351
+   half pay along less against: slope before       +0.170 (+-0.034)  both ways, mean -0.057
+   half pay along less against: slope after A      +0.157 (+-0.036)  both ways, mean -0.021
+   half pay along less against: news of A          +0.092 (+-0.020)  both ways, mean -0.019
+   half pay along less against: news of B          +0.350 (+-0.037)  both ways, mean -0.004
+   half pay along less against: news of old block  +0.261 (+-0.025)  both ways, mean -0.103
+small spread x1 luck 2 | new turns pay 18.61 | |slope| 9.05, refit jitter 0.41, news of A 5.98, of B 3.79 | news of A with news of B (no shared fit) 0.819 | with the slope itself 0.507 0.353
+   old block news with news of A 0.021, of B -0.007
+   half pay along less against: slope before       +0.006 (+-0.023)  both ways, mean -0.097
+   half pay along less against: slope after A      -0.035 (+-0.026)  both ways, mean -0.069
+   half pay along less against: news of A          +0.053 (+-0.019)  both ways, mean -0.039
+   half pay along less against: news of B          +0.069 (+-0.029)  both ways, mean -0.045
+   half pay along less against: news of old block  +0.103 (+-0.045)  both ways, mean -0.230
+price spread x1 luck 3 | new turns pay 18.57 | |slope| 13.25, refit jitter 0.50, news of A 6.59, of B 5.41 | news of A with news of B (no shared fit) 0.661 | with the slope itself 0.052 0.591
+   old block news with news of A 0.687, of B 0.335
+   half pay along less against: slope before       +0.018 (+-0.051)  both ways, mean -0.051
+   half pay along less against: slope after A      +0.249 (+-0.046)  both ways, mean -0.120
+   half pay along less against: news of A          +0.272 (+-0.028)  both ways, mean +0.001
+   half pay along less against: news of B          +0.372 (+-0.061)  both ways, mean -0.052
+   half pay along less against: news of old block  +0.229 (+-0.027)  both ways, mean -0.038
+small spread x1 luck 3 | new turns pay 18.65 | |slope| 8.78, refit jitter 0.46, news of A 2.29, of B 14.39 | news of A with news of B (no shared fit) 0.626 | with the slope itself 0.583 0.287
+   old block news with news of A -0.532, of B -0.083
+   half pay along less against: slope before       -0.062 (+-0.036)  both ways, mean -0.032
+   half pay along less against: slope after A      -0.039 (+-0.019)  both ways, mean -0.009
+   half pay along less against: news of A          +0.027 (+-0.020)  both ways, mean +0.003
+   half pay along less against: news of B          +0.045 (+-0.024)  both ways, mean +0.000
+   half pay along less against: news of old block  +0.074 (+-0.026)  both ways, mean -0.047
+   half pay along less against: random 0           -0.150 (+-0.028)  both ways, mean -0.014
+   half pay along less against: random 1           +0.114 (+-0.073)  both ways, mean -0.138
+   half pay along less against: random 2           -0.024 (+-0.034)  both ways, mean +0.001
+   half pay along less against: random 3           -0.189 (+-0.024)  both ways, mean -0.010
+   half pay along less against: random 4           -0.097 (+-0.034)  both ways, mean -0.050
+   half pay along less against: random 0           +0.017 (+-0.039)  both ways, mean -0.075
+   half pay along less against: random 1           +0.009 (+-0.029)  both ways, mean -0.071
+   half pay along less against: random 2           +0.002 (+-0.052)  both ways, mean -0.141
+   half pay along less against: random 3           -0.070 (+-0.024)  both ways, mean -0.115
+   half pay along less against: random 4           -0.064 (+-0.023)  both ways, mean -0.075
+   half pay along less against: random 0           +0.106 (+-0.031)  both ways, mean -0.019
+   half pay along less against: random 1           +0.119 (+-0.102)  both ways, mean -0.190
+   half pay along less against: random 2           -0.125 (+-0.028)  both ways, mean +0.003
+   half pay along less against: random 3           -0.009 (+-0.051)  both ways, mean -0.082
+   half pay along less against: random 4           -0.259 (+-0.075)  both ways, mean -0.096
+   half pay along less against: random 0           +0.016 (+-0.027)  both ways, mean +0.004
+   half pay along less against: random 1           -0.011 (+-0.029)  both ways, mean +0.002
+   half pay along less against: random 2           -0.014 (+-0.016)  both ways, mean +0.040
+   half pay along less against: random 3           +0.102 (+-0.019)  both ways, mean -0.062
+   half pay along less against: random 4           -0.016 (+-0.030)  both ways, mean -0.028
+jpt
+  cos      mean +0.759 (+-0.056), above nought 8/8 {'1 price': [0.82, 0.76], '1 small': [0.82, 0.39], '3 price': [0.74, 0.8], '3 small': [0.82, 0.92]}
+  old slo  mean +0.017 (+-0.041), above nought 4/8 {'1 price': [0.09, 0.15], '1 small': [-0.12, -0.06], '3 price': [0.09, 0.15], '3 small': [-0.12, -0.06]}
+  news of  mean +0.148 (+-0.022), above nought 16/16 {'1 price': [0.22, 0.25, 0.33, 0.28], '1 small': [0.09, 0.15, 0.09, 0.04], '3 price': [0.12, 0.11, 0.11, 0.24], '3 small': [0.11, 0.06, 0.08, 0.08]}
+  random   mean +0.101 (+-0.035), above nought 8/8 {'1 price': [0.22, 0.16], '1 small': [0.01, 0.01], '3 price': [0.22, 0.16], '3 small': [0.01, 0.01]}
+jpt2
+  cos      mean +0.670 (+-0.114), above nought 7/8 {'1 price': [0.81, 0.73], '1 small': [0.72, -0.12], '3 price': [0.78, 0.73], '3 small': [0.79, 0.92]}
+  old slo  mean +0.027 (+-0.043), above nought 4/8 {'1 price': [0.17, 0.1], '1 small': [-0.06, -0.1], '3 price': [0.17, 0.1], '3 small': [-0.06, -0.1]}
+  news of  mean +0.147 (+-0.022), above nought 16/16 {'1 price': [0.18, 0.25, 0.28, 0.28], '1 small': [0.02, 0.12, 0.09, 0.04], '3 price': [0.08, 0.16, 0.14, 0.3], '3 small': [0.07, 0.09, 0.12, 0.11]}
+  random   mean +0.101 (+-0.035), above nought 8/8 {'1 price': [0.22, 0.16], '1 small': [0.01, 0.01], '3 price': [0.22, 0.16], '3 small': [0.01, 0.01]}
