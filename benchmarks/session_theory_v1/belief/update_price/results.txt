@@ -3706,3 +3706,52 @@ small | rows 50000, residual rms 1.28, weights 203526 | held spread 0.0936, its 
    bend x2.5,  700000 rows, prior variance x1   : spread asked for 0.0806, price 0.2474 a turn | share of the price by layer l0 0.02 l1 0.70 l2 0.27 l3 0.02
    bend x2.5,  700000 rows, prior variance x0.1 : spread asked for 0.0584, price 0.1597 a turn | share of the price by layer l0 0.02 l1 0.72 l2 0.24 l3 0.02
    bend x2.5,  700000 rows, prior variance x0.01: spread asked for 0.0369, price 0.0705 a turn | share of the price by layer l0 0.03 l1 0.64 l2 0.30 l3 0.03
+== real_prior.py
+birth weights rebuilt from the seed, correlation with the run at 100k and 700k turns: l0 0.77 0.62 l1 0.33 0.13 l2 0.28 0.08 l3 0.41 0.25
+price | rows used 2048, residual rms 1.34, held spread 0.0758 | net move from birth over birth size, by layer l0 2.88 l1 7.02 l2 6.80 l3 10.00
+   bend x1.0,   50000 rows, begun at x1      ( 13 rounds): spread asked for 3.5267, price 236.4279 a turn | prior over birth variance 1.1e+03 1.6e+04 4.7e+03 8.2e+02 | directions read 37 of 4864 415 of 131328 649 of 65792 188 of 1542
+   bend x1.0,   50000 rows, begun at x0.0001 ( 13 rounds): spread asked for 3.5265, price 236.4067 a turn | prior over birth variance 1.1e+03 1.6e+04 4.7e+03 8.2e+02 | directions read 37 of 4864 415 of 131328 649 of 65792 188 of 1542
+   bend x1.0,  700000 rows, begun at x1      ( 13 rounds): spread asked for 3.0115, price 173.0089 a turn | prior over birth variance 8.2e+02 1.2e+04 3.7e+03 7e+02 | directions read 49 of 4864 547 of 131328 825 of 65792 220 of 1542
+   bend x1.0,  700000 rows, begun at x0.0001 ( 14 rounds): spread asked for 3.0116, price 173.0193 a turn | prior over birth variance 8.2e+02 1.2e+04 3.7e+03 7e+02 | directions read 49 of 4864 547 of 131328 825 of 65792 220 of 1542
+   bend x2.5,   50000 rows, begun at x1      ( 13 rounds): spread asked for 3.1359, price 468.6495 a turn | prior over birth variance 8.9e+02 1.3e+04 3.9e+03 7.3e+02 | directions read 45 of 4864 507 of 131328 775 of 65792 212 of 1542
+   bend x2.5,   50000 rows, begun at x0.0001 ( 14 rounds): spread asked for 3.1360, price 468.6753 a turn | prior over birth variance 8.9e+02 1.3e+04 3.9e+03 7.3e+02 | directions read 45 of 4864 507 of 131328 775 of 65792 212 of 1542
+   bend x2.5,  700000 rows, begun at x1      ( 14 rounds): spread asked for 2.8127, price 377.6899 a turn | prior over birth variance 7.2e+02 1e+04 3.3e+03 6.6e+02 | directions read 56 of 4864 624 of 131328 917 of 65792 234 of 1542
+   bend x2.5,  700000 rows, begun at x0.0001 ( 14 rounds): spread asked for 2.8124, price 377.6295 a turn | prior over birth variance 7.2e+02 1e+04 3.3e+03 6.6e+02 | directions read 56 of 4864 624 of 131328 917 of 65792 234 of 1542
+small | rows used 2048, residual rms 1.28, held spread 0.0944 | net move from birth over birth size, by layer l0 2.88 l1 7.02 l2 6.80 l3 9.99
+   bend x1.0,   50000 rows, begun at x1      ( 13 rounds): spread asked for 3.2686, price 238.2950 a turn | prior over birth variance 1e+03 1.5e+04 4.5e+03 8e+02 | directions read 39 of 4864 441 of 131328 681 of 65792 194 of 1542
+   bend x1.0,   50000 rows, begun at x0.0001 ( 13 rounds): spread asked for 3.2684, price 238.2717 a turn | prior over birth variance 1e+03 1.5e+04 4.5e+03 8e+02 | directions read 39 of 4864 441 of 131328 681 of 65792 194 of 1542
+   bend x1.0,  700000 rows, begun at x1      ( 13 rounds): spread asked for 2.8029, price 176.2389 a turn | prior over birth variance 7.9e+02 1.1e+04 3.6e+03 6.9e+02 | directions read 51 of 4864 574 of 131328 853 of 65792 224 of 1542
+   bend x1.0,  700000 rows, begun at x0.0001 ( 14 rounds): spread asked for 2.8030, price 176.2502 a turn | prior over birth variance 8e+02 1.1e+04 3.6e+03 6.9e+02 | directions read 51 of 4864 574 of 131328 853 of 65792 224 of 1542
+   bend x2.5,   50000 rows, begun at x1      ( 13 rounds): spread asked for 2.9114, price 474.4529 a turn | prior over birth variance 8.5e+02 1.2e+04 3.8e+03 7.1e+02 | directions read 47 of 4864 536 of 131328 806 of 65792 217 of 1542
+   bend x2.5,   50000 rows, begun at x0.0001 ( 14 rounds): spread asked for 2.9115, price 474.4803 a turn | prior over birth variance 8.5e+02 1.2e+04 3.8e+03 7.1e+02 | directions read 47 of 4864 536 of 131328 806 of 65792 217 of 1542
+   bend x2.5,  700000 rows, begun at x1      ( 14 rounds): spread asked for 2.6386, price 391.6683 a turn | prior over birth variance 7e+02 1e+04 3.3e+03 6.5e+02 | directions read 57 of 4864 644 of 131328 934 of 65792 237 of 1542
+   bend x2.5,  700000 rows, begun at x0.0001 ( 14 rounds): spread asked for 2.6383, price 391.5977 a turn | prior over birth variance 7e+02 1e+04 3.3e+03 6.5e+02 | directions read 57 of 4864 644 of 131328 934 of 65792 237 of 1542
+birth weights rebuilt from the seed, correlation with the run at 100k and 700k turns: l0 0.77 0.62 l1 0.33 0.13 l2 0.28 0.08 l3 0.41 0.25
+price | rows used 6144, residual rms 1.34, held spread 0.0758 | net move from birth over birth size, by layer l0 2.88 l1 7.02 l2 6.80 l3 10.00
+   bend x1.0,   50000 rows, begun at x1      ( 12 rounds): spread asked for 1.7926, price 53.2054 a turn | prior over birth variance 6.5e+02 9.1e+03 2.7e+03 5.6e+02 | directions read 62 of 4864 713 of 131328 1109 of 65792 276 of 1542
+   bend x1.0,   50000 rows, begun at x0.0001 ( 13 rounds): spread asked for 1.7927, price 53.2082 a turn | prior over birth variance 6.5e+02 9.1e+03 2.7e+03 5.6e+02 | directions read 62 of 4864 713 of 131328 1109 of 65792 276 of 1542
+   bend x1.0,  700000 rows, begun at x1      ( 13 rounds): spread asked for 1.3900, price 31.4979 a turn | prior over birth variance 4.5e+02 6.1e+03 1.9e+03 4.5e+02 | directions read 89 of 4864 1064 of 131328 1563 of 65792 340 of 1542
+   bend x1.0,  700000 rows, begun at x0.0001 ( 13 rounds): spread asked for 1.3899, price 31.4949 a turn | prior over birth variance 4.5e+02 6.1e+03 1.9e+03 4.5e+02 | directions read 89 of 4864 1064 of 131328 1562 of 65792 340 of 1542
+   bend x2.5,   50000 rows, begun at x1      ( 12 rounds): spread asked for 1.4906, price 90.8367 a turn | prior over birth variance 5e+02 6.8e+03 2.1e+03 4.8e+02 | directions read 80 of 4864 948 of 131328 1419 of 65792 322 of 1542
+   bend x2.5,   50000 rows, begun at x0.0001 ( 13 rounds): spread asked for 1.4907, price 90.8421 a turn | prior over birth variance 5e+02 6.8e+03 2.1e+03 4.8e+02 | directions read 80 of 4864 948 of 131328 1419 of 65792 322 of 1542
+== real_evidence.py
+price | last 50000 rows, acts off the present mean by 0.153 rms, residual rms 0.93, held spread 0.0735
+   l0: |sum x d|^2 over chance +4.2 sd (chance share above it 0.00) | step variance read 9.60e-05 +- 2.3e-05, as acts off by 0.004, at most (2 sd) 0.005
+   l1: |sum x d|^2 over chance +7.5 sd (chance share above it 0.00) | step variance read 4.31e-06 +- 5.7e-07, as acts off by 0.005, at most (2 sd) 0.005
+   l2: |sum x d|^2 over chance +1.2 sd (chance share above it 0.12) | step variance read 3.05e-07 +- 2.5e-07, as acts off by 0.003, at most (2 sd) 0.004
+   l3: |sum x d|^2 over chance +16.7 sd (chance share above it 0.00) | step variance read 1.31e-07 +- 7.9e-09, as acts off by 0.002, at most (2 sd) 0.002
+small | last 50000 rows, acts off the present mean by 0.145 rms, residual rms 0.84, held spread 0.0914
+   l0: |sum x d|^2 over chance -1.5 sd (chance share above it 0.94) | step variance read -3.82e-05 +- 2.6e-05, as acts off by 0.000, at most (2 sd) 0.002
+   l1: |sum x d|^2 over chance +2.3 sd (chance share above it 0.00) | step variance read 1.40e-06 +- 6.2e-07, as acts off by 0.003, at most (2 sd) 0.004
+   l2: |sum x d|^2 over chance -0.8 sd (chance share above it 0.86) | step variance read -1.06e-06 +- 1.4e-06, as acts off by 0.000, at most (2 sd) 0.007
+   l3: |sum x d|^2 over chance +3.0 sd (chance share above it 0.00) | step variance read 4.22e-08 +- 1.4e-08, as acts off by 0.001, at most (2 sd) 0.002
+price | last 5000 rows, acts off the present mean by 0.079 rms, residual rms 1.36, held spread 0.0708
+   l0: |sum x d|^2 over chance +1.2 sd (chance share above it 0.16) | step variance read 1.64e-03 +- 1.4e-03, as acts off by 0.022, at most (2 sd) 0.037
+   l1: |sum x d|^2 over chance -1.4 sd (chance share above it 0.90) | step variance read -3.05e-04 +- 2.2e-04, as acts off by 0.000, at most (2 sd) 0.029
+   l2: |sum x d|^2 over chance +0.2 sd (chance share above it 0.43) | step variance read 1.86e-06 +- 1.2e-05, as acts off by 0.006, at most (2 sd) 0.024
+   l3: |sum x d|^2 over chance +8.3 sd (chance share above it 0.00) | step variance read 2.49e-06 +- 3.0e-07, as acts off by 0.011, at most (2 sd) 0.012
+small | last 5000 rows, acts off the present mean by 0.091 rms, residual rms 1.28, held spread 0.0905
+   l0: |sum x d|^2 over chance -0.5 sd (chance share above it 0.62) | step variance read -1.07e-03 +- 2.2e-03, as acts off by 0.000, at most (2 sd) 0.030
+   l1: |sum x d|^2 over chance -1.0 sd (chance share above it 0.74) | step variance read -9.44e-05 +- 9.3e-05, as acts off by 0.000, at most (2 sd) 0.024
+   l2: |sum x d|^2 over chance +0.2 sd (chance share above it 0.40) | step variance read 9.29e-07 +- 4.0e-06, as acts off by 0.005, at most (2 sd) 0.015
+   l3: |sum x d|^2 over chance -0.5 sd (chance share above it 0.43) | step variance read -8.78e-07 +- 1.8e-06, as acts off by 0.000, at most (2 sd) 0.010
