@@ -4788,3 +4788,170 @@ at 300,000 | surprise rms 4.13, mean +1.231, of which carried by the body over t
 at 700,000 | surprise rms 1.15, mean +1.044, of which carried by the body over turns (mean per body rms) 0.028
   size of mean slope: critic part 29.721, surprise part 6.812, sum (true) 35.337 | cosine critic-true 0.99
   one row: critic part 80.5, surprise part 440.3 | rows for parity: critic part 7, surprise part 4177
+== bend.py
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+ adam | D0 0.319 a unit length
+   length 0.125 acts moved 0.005 | first order +0.040, lived by critic +0.097, real +0.148 (+-0.049) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.92
+   length 0.250 acts moved 0.011 | first order +0.080, lived by critic +0.163, real +0.259 (+-0.050) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.97
+   length 0.500 acts moved 0.022 | first order +0.159, lived by critic +0.270, real +0.416 (+-0.049) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.91
+   length 1.000 acts moved 0.043 | first order +0.319, lived by critic +0.448, real +0.692 (+-0.043) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.53
+   length 1.500 acts moved 0.065 | first order +0.478, lived by critic +0.474, real +0.769 (+-0.044) | best length told by critic 76.85, by pay none | one body, 400 turns: sd of pay 0.61
+   length 2.000 acts moved 0.085 | first order +0.638, lived by critic +0.415, real +0.711 (+-0.043) | best length told by critic 2.86, by pay none | one body, 400 turns: sd of pay 0.56
+   length 3.000 acts moved 0.126 | first order +0.957, lived by critic +0.078, real +0.311 (+-0.040) | best length told by critic 1.63, by pay 2.22 | one body, 400 turns: sd of pay 0.27
+   length 4.000 acts moved 0.164 | first order +1.276, lived by critic -0.358, real -0.187 (+-0.042) | best length told by critic 1.56, by pay 1.74 | one body, 400 turns: sd of pay 0.46
+   length 6.000 acts moved 0.237 | first order +1.913, lived by critic -1.121, real -1.050 (+-0.041) | best length told by critic 1.89, by pay 1.94 | one body, 400 turns: sd of pay 0.32
+   best on the grid: length 1.5, real +0.769
+ grad | D0 0.326 a unit length
+   length 0.125 acts moved 0.005 | first order +0.041, lived by critic +0.123, real +0.223 (+-0.048) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.87
+   length 0.250 acts moved 0.010 | first order +0.081, lived by critic +0.179, real +0.312 (+-0.047) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.81
+   length 0.500 acts moved 0.020 | first order +0.163, lived by critic +0.277, real +0.516 (+-0.045) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.66
+   length 1.000 acts moved 0.041 | first order +0.326, lived by critic +0.198, real +0.468 (+-0.041) | best length told by critic 1.27, by pay none | one body, 400 turns: sd of pay 0.33
+   length 1.500 acts moved 0.061 | first order +0.489, lived by critic -0.065, real +0.170 (+-0.040) | best length told by critic 0.66, by pay 1.15 | one body, 400 turns: sd of pay 0.27
+   length 2.000 acts moved 0.082 | first order +0.652, lived by critic -0.398, real -0.218 (+-0.042) | best length told by critic 0.62, by pay 0.75 | one body, 400 turns: sd of pay 0.47
+   length 3.000 acts moved 0.121 | first order +0.978, lived by critic -1.021, real -0.930 (+-0.043) | best length told by critic 0.73, by pay 0.77 | one body, 400 turns: sd of pay 0.52
+   length 4.000 acts moved 0.155 | first order +1.304, lived by critic -1.517, real -1.403 (+-0.044) | best length told by critic 0.92, by pay 0.96 | one body, 400 turns: sd of pay 0.59
+   length 6.000 acts moved 0.208 | first order +1.956, lived by critic -2.074, real -1.910 (+-0.042) | best length told by critic 1.46, by pay 1.52 | one body, 400 turns: sd of pay 0.44
+   best on the grid: length 0.5, real +0.516
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+ adam | D0 0.399 a unit length
+   length 0.125 acts moved 0.006 | first order +0.050, lived by critic +0.060, real +0.055 (+-0.013) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.31
+   length 0.250 acts moved 0.011 | first order +0.100, lived by critic +0.124, real +0.133 (+-0.013) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.28
+   length 0.500 acts moved 0.022 | first order +0.199, lived by critic +0.202, real +0.201 (+-0.013) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.32
+   length 1.000 acts moved 0.043 | first order +0.399, lived by critic +0.237, real +0.170 (+-0.015) | best length told by critic 1.24, by pay 0.87 | one body, 400 turns: sd of pay 0.37
+   length 1.500 acts moved 0.064 | first order +0.598, lived by critic +0.168, real +0.063 (+-0.017) | best length told by critic 1.04, by pay 0.84 | one body, 400 turns: sd of pay 0.47
+   length 2.000 acts moved 0.084 | first order +0.797, lived by critic +0.004, real +0.107 (+-0.019) | best length told by critic 1.00, by pay 1.15 | one body, 400 turns: sd of pay 0.53
+   length 3.000 acts moved 0.123 | first order +1.196, lived by critic -0.521, real -0.570 (+-0.019) | best length told by critic 1.05, by pay 1.02 | one body, 400 turns: sd of pay 0.53
+   length 4.000 acts moved 0.159 | first order +1.595, lived by critic -0.883, real -1.074 (+-0.018) | best length told by critic 1.29, by pay 1.19 | one body, 400 turns: sd of pay 0.51
+   length 6.000 acts moved 0.223 | first order +2.392, lived by critic -1.966, real -2.458 (+-0.022) | best length told by critic 1.65, by pay 1.48 | one body, 400 turns: sd of pay 0.66
+   best on the grid: length 0.5, real +0.201
+ grad | D0 0.396 a unit length
+   length 0.125 acts moved 0.005 | first order +0.050, lived by critic +0.065, real +0.074 (+-0.013) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.30
+   length 0.250 acts moved 0.010 | first order +0.099, lived by critic +0.115, real +0.121 (+-0.014) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.35
+   length 0.500 acts moved 0.020 | first order +0.198, lived by critic +0.136, real +0.111 (+-0.014) | best length told by critic 0.79, by pay 0.57 | one body, 400 turns: sd of pay 0.36
+   length 1.000 acts moved 0.039 | first order +0.396, lived by critic -0.116, real -0.410 (+-0.027) | best length told by critic 0.39, by pay 0.25 | one body, 400 turns: sd of pay 0.81
+   length 1.500 acts moved 0.058 | first order +0.594, lived by critic -0.361, real -0.334 (+-0.017) | best length told by critic 0.47, by pay 0.48 | one body, 400 turns: sd of pay 0.47
+   length 2.000 acts moved 0.076 | first order +0.792, lived by critic -0.663, real -0.982 (+-0.018) | best length told by critic 0.54, by pay 0.45 | one body, 400 turns: sd of pay 0.50
+   length 3.000 acts moved 0.108 | first order +1.189, lived by critic -0.907, real -1.334 (+-0.015) | best length told by critic 0.85, by pay 0.71 | one body, 400 turns: sd of pay 0.39
+   length 4.000 acts moved 0.135 | first order +1.585, lived by critic -1.482, real -1.673 (+-0.013) | best length told by critic 1.03, by pay 0.97 | one body, 400 turns: sd of pay 0.30
+   length 6.000 acts moved 0.180 | first order +2.377, lived by critic -2.300, real -2.639 (+-0.012) | best length told by critic 1.52, by pay 1.42 | one body, 400 turns: sd of pay 0.24
+   best on the grid: length 0.25, real +0.121
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+ adam | D0 0.354 a unit length
+   length 0.125 acts moved 0.005 | first order +0.044, lived by critic +0.059, real +0.058 (+-0.005) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.17
+   length 0.250 acts moved 0.011 | first order +0.088, lived by critic +0.119, real +0.122 (+-0.002) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.04
+   length 0.500 acts moved 0.022 | first order +0.177, lived by critic +0.222, real +0.225 (+-0.003) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.08
+   length 1.000 acts moved 0.043 | first order +0.354, lived by critic +0.354, real +0.387 (+-0.006) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.20
+   length 1.500 acts moved 0.063 | first order +0.530, lived by critic +0.357, real +0.375 (+-0.010) | best length told by critic 2.30, by pay 2.57 | one body, 400 turns: sd of pay 0.33
+   length 2.000 acts moved 0.084 | first order +0.707, lived by critic +0.195, real +0.106 (+-0.018) | best length told by critic 1.38, by pay 1.18 | one body, 400 turns: sd of pay 0.57
+   length 3.000 acts moved 0.122 | first order +1.061, lived by critic -0.363, real -0.677 (+-0.024) | best length told by critic 1.12, by pay 0.92 | one body, 400 turns: sd of pay 0.76
+   length 4.000 acts moved 0.157 | first order +1.414, lived by critic -0.910, real -1.418 (+-0.024) | best length told by critic 1.22, by pay 1.00 | one body, 400 turns: sd of pay 0.77
+   length 6.000 acts moved 0.220 | first order +2.122, lived by critic -2.196, real -3.398 (+-0.031) | best length told by critic 1.47, by pay 1.15 | one body, 400 turns: sd of pay 0.99
+   best on the grid: length 1, real +0.387
+ grad | D0 0.449 a unit length
+   length 0.125 acts moved 0.005 | first order +0.056, lived by critic +0.080, real +0.094 (+-0.002) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.04
+   length 0.250 acts moved 0.010 | first order +0.112, lived by critic +0.157, real +0.177 (+-0.002) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.06
+   length 0.500 acts moved 0.020 | first order +0.224, lived by critic +0.275, real +0.317 (+-0.003) | best length told by critic none, by pay none | one body, 400 turns: sd of pay 0.10
+   length 1.000 acts moved 0.038 | first order +0.449, lived by critic +0.374, real +0.386 (+-0.006) | best length told by critic 2.98, by pay 3.56 | one body, 400 turns: sd of pay 0.20
+   length 1.500 acts moved 0.055 | first order +0.673, lived by critic +0.272, real +0.217 (+-0.007) | best length told by critic 1.26, by pay 1.11 | one body, 400 turns: sd of pay 0.23
+   length 2.000 acts moved 0.071 | first order +0.898, lived by critic +0.086, real +0.042 (+-0.006) | best length told by critic 1.11, by pay 1.05 | one body, 400 turns: sd of pay 0.18
+   length 3.000 acts moved 0.096 | first order +1.347, lived by critic -0.397, real -0.679 (+-0.014) | best length told by critic 1.16, by pay 1.00 | one body, 400 turns: sd of pay 0.45
+   length 4.000 acts moved 0.115 | first order +1.796, lived by critic -1.127, real -2.073 (+-0.023) | best length told by critic 1.23, by pay 0.93 | one body, 400 turns: sd of pay 0.73
+   length 6.000 acts moved 0.140 | first order +2.694, lived by critic -2.031, real -3.646 (+-0.030) | best length told by critic 1.71, by pay 1.27 | one body, 400 turns: sd of pay 0.96
+   best on the grid: length 1, real +0.386
+== short.py (jobs printed as 'x places' ran the old arm; 700 now is the last)
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  x places, rate 3e-04, step   10 | acts moved 0.173 | foretold on held path +0.48, on own path + level -1.15 | real -2.65 (+-0.03) | fallen 0.001
+  x places, rate 3e-04, step   30 | acts moved 0.156 | foretold on held path +0.55, on own path + level -2.20 | real -4.32 (+-0.03) | fallen 0.004
+  x places, rate 3e-04, step  100 | acts moved 0.173 | foretold on held path +0.58, on own path + level -1.23 | real -2.47 (+-0.04) | fallen 0.002
+  x places, rate 3e-04, step  300 | acts moved 0.189 | foretold on held path +0.59, on own path + level -1.22 | real -2.32 (+-0.04) | fallen 0.002
+  x places, rate 3e-04, step 1000 | acts moved 0.198 | foretold on held path +0.60, on own path + level -1.32 | real -2.12 (+-0.04) | fallen 0.004
+  x places, rate 3e-05, step   10 | acts moved 0.044 | foretold on held path +0.30, on own path + level +0.36 | real +0.41 (+-0.01) | fallen 0.000
+  x places, rate 3e-05, step   30 | acts moved 0.104 | foretold on held path +0.48, on own path + level +0.24 | real +0.19 (+-0.01) | fallen 0.000
+  x places, rate 3e-05, step  100 | acts moved 0.139 | foretold on held path +0.52, on own path + level -0.04 | real -0.45 (+-0.02) | fallen 0.000
+  x places, rate 3e-05, step  300 | acts moved 0.160 | foretold on held path +0.57, on own path + level -0.29 | real -1.01 (+-0.02) | fallen 0.001
+  x places, rate 3e-05, step 1000 | acts moved 0.174 | foretold on held path +0.59, on own path + level -0.16 | real -0.64 (+-0.02) | fallen 0.001
+  x places, rate 3e-06, step   10 | acts moved 0.005 | foretold on held path +0.04, on own path + level +0.05 | real +0.05 (+-0.00) | fallen 0.000
+  x places, rate 3e-06, step   30 | acts moved 0.013 | foretold on held path +0.11, on own path + level +0.15 | real +0.15 (+-0.00) | fallen 0.000
+  x places, rate 3e-06, step  100 | acts moved 0.041 | foretold on held path +0.29, on own path + level +0.36 | real +0.40 (+-0.01) | fallen 0.000
+  x places, rate 3e-06, step  300 | acts moved 0.093 | foretold on held path +0.47, on own path + level +0.38 | real +0.43 (+-0.01) | fallen 0.000
+  x places, rate 3e-06, step 1000 | acts moved 0.138 | foretold on held path +0.53, on own path + level +0.01 | real -0.38 (+-0.02) | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  x places, rate 3e-04, step   10 | acts moved 0.149 | foretold on held path +0.35, on own path + level +0.40 | real +0.35 (+-0.01) | fallen 0.000
+  x places, rate 3e-04, step   30 | acts moved 0.139 | foretold on held path +0.49, on own path + level +0.55 | real +0.54 (+-0.01) | fallen 0.000
+  x places, rate 3e-04, step  100 | acts moved 0.161 | foretold on held path +0.58, on own path + level +0.55 | real +0.42 (+-0.02) | fallen 0.000
+  x places, rate 3e-04, step  300 | acts moved 0.164 | foretold on held path +0.66, on own path + level +0.62 | real +0.51 (+-0.02) | fallen 0.000
+  x places, rate 3e-04, step 1000 | acts moved 0.182 | foretold on held path +0.77, on own path + level +0.69 | real +0.49 (+-0.02) | fallen 0.000
+  x places, rate 3e-05, step   10 | acts moved 0.040 | foretold on held path +0.20, on own path + level +0.25 | real +0.18 (+-0.02) | fallen 0.000
+  x places, rate 3e-05, step   30 | acts moved 0.072 | foretold on held path +0.31, on own path + level +0.39 | real +0.38 (+-0.01) | fallen 0.000
+  x places, rate 3e-05, step  100 | acts moved 0.109 | foretold on held path +0.43, on own path + level +0.50 | real +0.52 (+-0.01) | fallen 0.000
+  x places, rate 3e-05, step  300 | acts moved 0.134 | foretold on held path +0.53, on own path + level +0.59 | real +0.56 (+-0.01) | fallen 0.000
+  x places, rate 3e-05, step 1000 | acts moved 0.153 | foretold on held path +0.62, on own path + level +0.63 | real +0.51 (+-0.02) | fallen 0.000
+  x places, rate 3e-06, step   10 | acts moved 0.005 | foretold on held path +0.04, on own path + level +0.05 | real +0.04 (+-0.02) | fallen 0.000
+  x places, rate 3e-06, step   30 | acts moved 0.013 | foretold on held path +0.10, on own path + level +0.13 | real +0.13 (+-0.02) | fallen 0.001
+  x places, rate 3e-06, step  100 | acts moved 0.034 | foretold on held path +0.20, on own path + level +0.27 | real +0.25 (+-0.01) | fallen 0.000
+  x places, rate 3e-06, step  300 | acts moved 0.065 | foretold on held path +0.31, on own path + level +0.39 | real +0.37 (+-0.01) | fallen 0.000
+  x places, rate 3e-06, step 1000 | acts moved 0.107 | foretold on held path +0.43, on own path + level +0.50 | real +0.51 (+-0.01) | fallen 0.000
+at 300,000 turns | held weights pay 15.81 (+-0.01)
+  now places, rate 3e-04, step   10 | acts moved 0.154 | foretold on held path +0.26, on own path + level +0.50 | real +0.68 (+-0.01) | fallen 0.000
+  now places, rate 3e-04, step   30 | acts moved 0.221 | foretold on held path +0.02, on own path + level +0.26 | real +0.28 (+-0.02) | fallen 0.002
+  now places, rate 3e-04, step  100 | acts moved 0.227 | foretold on held path +0.39, on own path + level +0.89 | real +0.64 (+-0.02) | fallen 0.000
+  now places, rate 3e-04, step  300 | acts moved 0.232 | foretold on held path +0.43, on own path + level +1.07 | real +0.86 (+-0.01) | fallen 0.000
+  now places, rate 3e-04, step 1000 | acts moved 0.245 | foretold on held path +0.44, on own path + level +1.19 | real +0.84 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step   10 | acts moved 0.039 | foretold on held path +0.20, on own path + level +0.25 | real +0.19 (+-0.02) | fallen 0.000
+  now places, rate 3e-05, step   30 | acts moved 0.072 | foretold on held path +0.27, on own path + level +0.39 | real +0.35 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step  100 | acts moved 0.120 | foretold on held path +0.34, on own path + level +0.61 | real +0.51 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step  300 | acts moved 0.208 | foretold on held path +0.34, on own path + level +0.88 | real +0.69 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step 1000 | acts moved 0.222 | foretold on held path +0.40, on own path + level +1.07 | real +0.79 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step   10 | acts moved 0.004 | foretold on held path +0.04, on own path + level +0.05 | real +0.04 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step   30 | acts moved 0.012 | foretold on held path +0.09, on own path + level +0.14 | real +0.14 (+-0.02) | fallen 0.001
+  now places, rate 3e-06, step  100 | acts moved 0.033 | foretold on held path +0.19, on own path + level +0.27 | real +0.23 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step  300 | acts moved 0.064 | foretold on held path +0.27, on own path + level +0.41 | real +0.33 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step 1000 | acts moved 0.122 | foretold on held path +0.34, on own path + level +0.63 | real +0.54 (+-0.01) | fallen 0.000
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  old places, rate 3e-04, step   10 | acts moved 0.228 | foretold on held path +0.53, on own path + level +0.77 | real +0.95 (+-0.04) | fallen 0.002
+  old places, rate 3e-04, step   30 | acts moved 0.280 | foretold on held path +0.79, on own path + level +0.83 | real +0.75 (+-0.05) | fallen 0.009
+  old places, rate 3e-04, step  100 | acts moved 0.326 | foretold on held path +1.05, on own path + level +0.75 | real +0.38 (+-0.07) | fallen 0.032
+  old places, rate 3e-04, step  300 | acts moved 0.371 | foretold on held path +1.27, on own path + level +0.77 | real +0.17 (+-0.08) | fallen 0.048
+  old places, rate 3e-04, step 1000 | acts moved 0.398 | foretold on held path +1.49, on own path + level +0.94 | real +0.35 (+-0.08) | fallen 0.035
+  old places, rate 3e-05, step   10 | acts moved 0.057 | foretold on held path +0.23, on own path + level +0.50 | real +0.77 (+-0.04) | fallen 0.003
+  old places, rate 3e-05, step   30 | acts moved 0.116 | foretold on held path +0.38, on own path + level +0.56 | real +0.66 (+-0.06) | fallen 0.014
+  old places, rate 3e-05, step  100 | acts moved 0.193 | foretold on held path +0.60, on own path + level +0.82 | real +0.87 (+-0.04) | fallen 0.003
+  old places, rate 3e-05, step  300 | acts moved 0.261 | foretold on held path +0.84, on own path + level +0.85 | real +0.78 (+-0.05) | fallen 0.009
+  old places, rate 3e-05, step 1000 | acts moved 0.326 | foretold on held path +1.10, on own path + level +0.80 | real +0.44 (+-0.07) | fallen 0.033
+  old places, rate 3e-06, step   10 | acts moved 0.007 | foretold on held path +0.04, on own path + level +0.15 | real +0.24 (+-0.05) | fallen 0.005
+  old places, rate 3e-06, step   30 | acts moved 0.019 | foretold on held path +0.11, on own path + level +0.24 | real +0.38 (+-0.05) | fallen 0.007
+  old places, rate 3e-06, step  100 | acts moved 0.050 | foretold on held path +0.23, on own path + level +0.45 | real +0.66 (+-0.05) | fallen 0.006
+  old places, rate 3e-06, step  300 | acts moved 0.106 | foretold on held path +0.38, on own path + level +0.65 | real +0.80 (+-0.05) | fallen 0.006
+  old places, rate 3e-06, step 1000 | acts moved 0.190 | foretold on held path +0.60, on own path + level +0.82 | real +0.88 (+-0.04) | fallen 0.004
+at 100,000 turns | held weights pay 11.23 (+-0.04)
+  now places, rate 3e-04, step   10 | acts moved 0.219 | foretold on held path +0.47, on own path + level +0.82 | real +0.90 (+-0.05) | fallen 0.004
+  now places, rate 3e-04, step   30 | acts moved 0.271 | foretold on held path +0.63, on own path + level +0.93 | real +0.79 (+-0.05) | fallen 0.009
+  now places, rate 3e-04, step  100 | acts moved 0.314 | foretold on held path +0.73, on own path + level +1.18 | real +0.96 (+-0.04) | fallen 0.003
+  now places, rate 3e-04, step  300 | acts moved 0.343 | foretold on held path +0.88, on own path + level +1.24 | real +0.71 (+-0.05) | fallen 0.010
+  now places, rate 3e-04, step 1000 | acts moved 0.372 | foretold on held path +1.01, on own path + level +1.34 | real +0.47 (+-0.06) | fallen 0.022
+  now places, rate 3e-05, step   10 | acts moved 0.057 | foretold on held path +0.22, on own path + level +0.50 | real +0.77 (+-0.04) | fallen 0.001
+  now places, rate 3e-05, step   30 | acts moved 0.115 | foretold on held path +0.36, on own path + level +0.65 | real +0.77 (+-0.05) | fallen 0.007
+  now places, rate 3e-05, step  100 | acts moved 0.205 | foretold on held path +0.47, on own path + level +0.98 | real +1.04 (+-0.04) | fallen 0.005
+  now places, rate 3e-05, step  300 | acts moved 0.266 | foretold on held path +0.61, on own path + level +1.13 | real +1.03 (+-0.05) | fallen 0.003
+  now places, rate 3e-05, step 1000 | acts moved 0.309 | foretold on held path +0.78, on own path + level +1.25 | real +0.92 (+-0.05) | fallen 0.004
+  now places, rate 3e-06, step   10 | acts moved 0.007 | foretold on held path +0.04, on own path + level +0.14 | real +0.22 (+-0.05) | fallen 0.007
+  now places, rate 3e-06, step   30 | acts moved 0.018 | foretold on held path +0.11, on own path + level +0.21 | real +0.34 (+-0.05) | fallen 0.013
+  now places, rate 3e-06, step  100 | acts moved 0.051 | foretold on held path +0.22, on own path + level +0.49 | real +0.71 (+-0.05) | fallen 0.004
+  now places, rate 3e-06, step  300 | acts moved 0.109 | foretold on held path +0.34, on own path + level +0.68 | real +0.82 (+-0.05) | fallen 0.010
+  now places, rate 3e-06, step 1000 | acts moved 0.203 | foretold on held path +0.47, on own path + level +0.99 | real +1.02 (+-0.05) | fallen 0.005
+at 700,000 turns | held weights pay 17.68 (+-0.00)
+  now places, rate 3e-04, step   10 | acts moved 0.168 | foretold on held path +0.39, on own path + level +0.32 | real +0.15 (+-0.02) | fallen 0.000
+  now places, rate 3e-04, step   30 | acts moved 0.166 | foretold on held path +0.42, on own path + level +0.44 | real +0.48 (+-0.01) | fallen 0.000
+  now places, rate 3e-04, step  100 | acts moved 0.126 | foretold on held path +0.49, on own path + level +0.48 | real +0.29 (+-0.01) | fallen 0.000
+  now places, rate 3e-04, step  300 | acts moved 0.137 | foretold on held path +0.51, on own path + level +0.49 | real +0.28 (+-0.02) | fallen 0.000
+  now places, rate 3e-04, step 1000 | acts moved 0.148 | foretold on held path +0.51, on own path + level +0.53 | real +0.24 (+-0.02) | fallen 0.000
+  now places, rate 3e-05, step   10 | acts moved 0.037 | foretold on held path +0.27, on own path + level +0.33 | real +0.37 (+-0.00) | fallen 0.000
+  now places, rate 3e-05, step   30 | acts moved 0.074 | foretold on held path +0.40, on own path + level +0.29 | real +0.21 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step  100 | acts moved 0.107 | foretold on held path +0.45, on own path + level +0.46 | real +0.40 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step  300 | acts moved 0.121 | foretold on held path +0.49, on own path + level +0.50 | real +0.39 (+-0.01) | fallen 0.000
+  now places, rate 3e-05, step 1000 | acts moved 0.116 | foretold on held path +0.49, on own path + level +0.53 | real +0.37 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step   10 | acts moved 0.004 | foretold on held path +0.03, on own path + level +0.04 | real +0.05 (+-0.00) | fallen 0.000
+  now places, rate 3e-06, step   30 | acts moved 0.011 | foretold on held path +0.09, on own path + level +0.12 | real +0.13 (+-0.00) | fallen 0.000
+  now places, rate 3e-06, step  100 | acts moved 0.035 | foretold on held path +0.25, on own path + level +0.34 | real +0.37 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step  300 | acts moved 0.077 | foretold on held path +0.37, on own path + level +0.44 | real +0.48 (+-0.01) | fallen 0.000
+  now places, rate 3e-06, step 1000 | acts moved 0.108 | foretold on held path +0.44, on own path + level +0.46 | real +0.41 (+-0.01) | fallen 0.000
