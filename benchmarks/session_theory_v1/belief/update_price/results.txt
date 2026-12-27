@@ -4522,3 +4522,68 @@ at 700,000 turns, rate 3e-05
   after  300 updates | act part: size of change 0.021, share that is luck 0.30 | level: 2.703, 0.01
   after 1000 updates | act part: size of change 0.022, share that is luck 0.44 | level: 6.241, 0.00
   after 3000 updates | act part: size of change 0.026, share that is luck 0.48 | level: 15.979, 0.00
+== steer.py
+at 100,000 turns | act claim of the critic 0.548, slope of its level at landings, same units, a coordinate 0.827
+  over   50 updates: level changes by 1.39, of which an act can steer into 0.164 (all six coordinates); the critic's own act part changes by 0.067
+  over 1000 updates: level changes by 9.62, of which an act can steer into 0.248 (all six coordinates); the critic's own act part changes by 0.090
+  over 3000 updates: level changes by 28.04, of which an act can steer into 0.327 (all six coordinates); the critic's own act part changes by 0.114
+  best k directions keep, k=1 2 4 8 16 32: 0.17 0.32 0.47 0.63 0.80 0.94
+  directions from the first half, on the second half's changes, k=1 2 4 8 16 30: 0.06 0.20 0.27 0.37 0.45 0.54
+  same, on the second half's whole change: 0.07 0.20 0.26 0.31 0.46 0.59
+  for comparison, the level change itself: 0.37 0.50 0.67 0.81 0.92 0.98
+at 300,000 turns | act claim of the critic 0.583, slope of its level at landings, same units, a coordinate 0.790
+  over   50 updates: level changes by 1.19, of which an act can steer into 0.226 (all six coordinates); the critic's own act part changes by 0.089
+  over 1000 updates: level changes by 6.73, of which an act can steer into 0.256 (all six coordinates); the critic's own act part changes by 0.113
+  over 3000 updates: level changes by 19.56, of which an act can steer into 0.297 (all six coordinates); the critic's own act part changes by 0.099
+  best k directions keep, k=1 2 4 8 16 32: 0.28 0.46 0.61 0.76 0.89 0.97
+  directions from the first half, on the second half's changes, k=1 2 4 8 16 30: 0.20 0.39 0.47 0.57 0.68 0.74
+  same, on the second half's whole change: 0.14 0.20 0.23 0.25 0.57 0.68
+  for comparison, the level change itself: 0.52 0.66 0.78 0.89 0.96 0.99
+at 700,000 turns | act claim of the critic 0.357, slope of its level at landings, same units, a coordinate 0.263
+  over   50 updates: level changes by 0.47, of which an act can steer into 0.052 (all six coordinates); the critic's own act part changes by 0.024
+  over 1000 updates: level changes by 5.05, of which an act can steer into 0.057 (all six coordinates); the critic's own act part changes by 0.032
+  over 3000 updates: level changes by 15.04, of which an act can steer into 0.057 (all six coordinates); the critic's own act part changes by 0.034
+  best k directions keep, k=1 2 4 8 16 32: 0.36 0.47 0.62 0.77 0.90 0.97
+  directions from the first half, on the second half's changes, k=1 2 4 8 16 30: 0.28 0.31 0.44 0.57 0.68 0.76
+  same, on the second half's whole change: 0.12 0.15 0.31 0.37 0.48 0.65
+  for comparison, the level change itself: 0.81 0.88 0.96 0.99 1.00 1.00
+== solve.py
+at 100,000 turns | last layer read back, largest gap 1.8e-04
+  net       claim size 0.740 | gain, landing by net -0.108 (+-0.347) share 0.40 | by solve -0.150 (+-0.412) share 0.36
+  net+3000  claim size 0.778 | gain, landing by net -0.174 (+-0.380) share 0.36 | by solve -0.236 (+-0.456) share 0.30
+  solve     claim size 761.277 | gain, landing by net -579370.438 (+-427010.750) share 0.00 | by solve -579966.125 (+-427324.000) share -0.00
+  tied      claim size 0.995 | gain, landing by net -0.607 (+-0.622) share 0.19 | by solve -0.271 (+-0.513) share 0.36
+  half 1    claim size 1004.737 | gain, landing by net -1009598.375 (+-723027.188) share -0.00 | by solve -1010475.625 (+-723545.375) share -0.00
+  half 2    claim size 12490.929 | gain, landing by net -156024624.000 (+-122249704.000) share -0.00 | by solve -156033392.000 (+-122254352.000) share -0.00
+  two halves of the rows, solved apart: mean square gap / mean square claim 251.63; net against solve 1.00; net against 3,000 more updates 0.03
+  quiet pay at start 11.51 (+-0.03)
+  climb net       quiet pay after steps 3: 12.20  10: 12.16  30: 11.85  100: 11.61  300: 11.29
+  climb net+3000  quiet pay after steps 3: 12.10  10: 12.09  30: 11.75  100: 11.15  300: 11.55
+  climb solve     quiet pay after steps 3: 12.09  10: 12.20  30: 11.83  100: 11.77  300: 11.77
+  climb tied      quiet pay after steps 3: 12.08  10: 12.27  30: 11.79  100: 11.74  300: 11.44
+at 300,000 turns | last layer read back, largest gap 2.4e-04
+  net       claim size 0.622 | gain, landing by net +0.226 (+-0.032) share 0.79 | by solve +0.252 (+-0.036) share 0.83
+  net+3000  claim size 0.619 | gain, landing by net +0.237 (+-0.032) share 0.81 | by solve +0.269 (+-0.037) share 0.85
+  solve     claim size 0.802 | gain, landing by net +0.126 (+-0.039) share 0.60 | by solve +0.189 (+-0.047) share 0.65
+  tied      claim size 0.710 | gain, landing by net +0.173 (+-0.038) share 0.67 | by solve +0.217 (+-0.045) share 0.72
+  half 1    claim size 0.806 | gain, landing by net +0.034 (+-0.104) share 0.53 | by solve +0.060 (+-0.135) share 0.55
+  half 2    claim size 0.802 | gain, landing by net +0.082 (+-0.044) share 0.56 | by solve +0.142 (+-0.055) share 0.61
+  two halves of the rows, solved apart: mean square gap / mean square claim 0.32; net against solve 0.15; net against 3,000 more updates 0.03
+  quiet pay at start 16.25 (+-0.01)
+  climb net       quiet pay after steps 3: 15.97  10: 16.84  30: 16.76  100: 16.85  300: 16.92
+  climb net+3000  quiet pay after steps 3: 15.92  10: 16.73  30: 16.62  100: 16.83  300: 17.01
+  climb solve     quiet pay after steps 3: 16.20  10: 16.68  30: 16.69  100: 16.71  300: 16.72
+  climb tied      quiet pay after steps 3: 16.35  10: 16.80  30: 16.68  100: 16.74  300: 16.86
+at 700,000 turns | last layer read back, largest gap 2.4e-04
+  net       claim size 0.371 | gain, landing by net +0.166 (+-0.002) share 1.10 | by solve +0.155 (+-0.001) share 1.06
+  net+3000  claim size 0.368 | gain, landing by net +0.165 (+-0.002) share 1.11 | by solve +0.155 (+-0.001) share 1.07
+  solve     claim size 0.385 | gain, landing by net +0.166 (+-0.003) share 1.06 | by solve +0.155 (+-0.002) share 1.02
+  tied      claim size 0.370 | gain, landing by net +0.164 (+-0.002) share 1.10 | by solve +0.154 (+-0.001) share 1.06
+  half 1    claim size 0.416 | gain, landing by net +0.151 (+-0.003) share 0.94 | by solve +0.139 (+-0.002) share 0.90
+  half 2    claim size 0.382 | gain, landing by net +0.136 (+-0.003) share 0.97 | by solve +0.128 (+-0.002) share 0.94
+  two halves of the rows, solved apart: mean square gap / mean square claim 0.26; net against solve 0.05; net against 3,000 more updates 0.01
+  quiet pay at start 18.08 (+-0.00)
+  climb net       quiet pay after steps 3: 18.35  10: 16.59  30: 18.57  100: 18.70  300: 18.34
+  climb net+3000  quiet pay after steps 3: 17.92  10: 16.99  30: 17.43  100: 18.63  300: 18.53
+  climb solve     quiet pay after steps 3: 18.00  10: 17.43  30: 18.92  100: 18.64  300: 15.83
+  climb tied      quiet pay after steps 3: 18.31  10: 17.76  30: 18.48  100: 18.53  300: 18.93
