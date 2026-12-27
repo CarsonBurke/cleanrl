@@ -3144,3 +3144,25 @@ body 5 | best pay 1.544
    acts step 0.40 | 3000 turns: given up 0.0948 +- 0.0025, spread 0.051, stuck 0.02 | 30000 turns: given up 0.0215 +- 0.0013, spread 0.027, stuck 0.01
    acts step 0.80 | 3000 turns: given up 0.1220 +- 0.0051, spread 0.102, stuck 0.10 | 30000 turns: given up 0.0391 +- 0.0032, spread 0.063, stuck 0.03
    acts step 1.60 | 3000 turns: given up 0.2420 +- 0.0100, spread 0.200, stuck 0.42 | 30000 turns: given up 0.1145 +- 0.0067, spread 0.135, stuck 0.20
+== two_acts.py
+gap 0.25 | mean loss at 1,024 / 4,096 / 16,384 / 65,536 turns
+   constant 0.12 = 0.5 gap  37.0 49.9 61.6 72.8 +- 0.1 | median 34.1 -> 69.8 | power 0.12 | still on the worse act 0.000
+   constant 0.25 = 1.0 gap  24.8 31.3 37.1 42.7 +- 0.2 | median 20.6 -> 38.1 | power 0.10 | still on the worse act 0.000
+   constant 0.38 = 1.5 gap  21.2 26.2 30.6 34.5 +- 0.6 | median 15.1 -> 26.8 | power 0.09 | still on the worse act 0.000
+   constant 0.75 = 3.0 gap  23.6 38.6 59.7 89.8 +- 5.6 | median 8.9 -> 14.9 | power 0.29 (foretold 0.33) | still on the worse act 0.002
+   constant 1.50 = 6.0 gap  39.3 101.9 261.0 670.7 +- 20.3 | median 5.4 -> 9.0 | power 0.68 (foretold 0.67) | still on the worse act 0.028
+   fading 2 gap t^-1/4      33.3 50.1 71.1 99.6 +- 0.2 | median 28.3 -> 94.4 | power 0.24 | still on the worse act 0.000
+gap 0.50 | mean loss at 1,024 / 4,096 / 16,384 / 65,536 turns
+   constant 0.25 = 0.5 gap  25.1 30.9 36.5 42.1 +- 0.1 | median 23.4 -> 40.5 | power 0.10 | still on the worse act 0.000
+   constant 0.50 = 1.0 gap  15.7 18.6 21.4 24.2 +- 0.1 | median 13.4 -> 21.9 | power 0.09 | still on the worse act 0.000
+   constant 0.75 = 1.5 gap  13.6 15.9 17.9 19.8 +- 0.3 | median 9.6 -> 15.4 | power 0.07 | still on the worse act 0.000
+   constant 1.50 = 3.0 gap  21.3 32.9 53.4 92.9 +- 9.2 | median 5.5 -> 8.6 | power 0.40 (foretold 0.33) | still on the worse act 0.001
+   constant 3.00 = 6.0 gap  52.7 137.2 352.5 910.1 +- 33.9 | median 3.3 -> 5.1 | power 0.68 (foretold 0.67) | still on the worse act 0.019
+   fading 2 gap t^-1/4      19.7 27.0 36.9 50.8 +- 0.1 | median 16.2 -> 47.8 | power 0.23 | still on the worse act 0.000
+gap 1.00 | mean loss at 1,024 / 4,096 / 16,384 / 65,536 turns
+   constant 0.50 = 0.5 gap  15.6 18.4 21.2 24.0 +- 0.0 | median 14.5 -> 23.0 | power 0.09 | still on the worse act 0.000
+   constant 1.00 = 1.0 gap  9.8 11.2 12.5 13.9 +- 0.1 | median 8.1 -> 12.4 | power 0.08 | still on the worse act 0.000
+   constant 1.50 = 1.5 gap  9.2 10.3 11.3 12.2 +- 0.3 | median 5.7 -> 8.7 | power 0.06 | still on the worse act 0.000
+   constant 3.00 = 3.0 gap  21.9 34.6 51.5 73.8 +- 9.8 | median 3.2 -> 4.8 | power 0.26 (foretold 0.33) | still on the worse act 0.000
+   constant 6.00 = 6.0 gap  78.3 190.4 480.7 1203.5 +- 54.3 | median 1.7 -> 2.6 | power 0.66 (foretold 0.67) | still on the worse act 0.012
+   fading 2 gap t^-1/4      11.9 15.3 20.2 27.1 +- 0.1 | median 8.5 -> 24.2 | power 0.21 | still on the worse act 0.000
