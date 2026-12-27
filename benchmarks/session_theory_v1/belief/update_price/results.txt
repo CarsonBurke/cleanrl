@@ -372,3 +372,39 @@ held at 900k, pay a turn 18.28
    7000 updates: price [0.067, 0.084, 0.023] | mean mistake on own fresh turns +0.723, on the last stretch it was fitted on +0.741
   15000 updates: price [0.08, 0.106, 0.054] | mean mistake on own fresh turns +0.461, on the last stretch it was fitted on +0.492
   31000 updates: price [0.092, 0.126, 0.081] | mean mistake on own fresh turns +0.178, on the last stretch it was fitted on +0.220
+['held', '.99'] 700k stall of price; real gain at .3 .6 1.: [0.206, 0.433, 0.637]
+   1000 updates: price [0.045, 0.028, -0.1] | mean mistake on own fresh turns +0.804, on the last stretch it was fitted on +0.819
+   3000 updates: price [0.039, 0.017, -0.114] | mean mistake on own fresh turns +0.709, on the last stretch it was fitted on +0.733
+   7000 updates: price [0.064, 0.069, -0.031] | mean mistake on own fresh turns +0.549, on the last stretch it was fitted on +0.571
+  15000 updates: price [0.088, 0.105, 0.016] | mean mistake on own fresh turns +0.297, on the last stretch it was fitted on +0.366
+  31000 updates: price [0.139, 0.209, 0.19] | mean mistake on own fresh turns +0.044, on the last stretch it was fitted on +0.099
+['free', '.99'] 700k stall of price; real gain at .3 .6 1.: [0.206, 0.433, 0.637]
+   1000 updates: price [0.046, 0.029, -0.096] | mean mistake on own fresh turns +0.869, on the last stretch it was fitted on +0.883
+   3000 updates: price [0.036, 0.012, -0.121] | mean mistake on own fresh turns +0.875, on the last stretch it was fitted on +0.900
+   7000 updates: price [0.062, 0.062, -0.045] | mean mistake on own fresh turns +0.915, on the last stretch it was fitted on +0.942
+  15000 updates: price [0.086, 0.099, 0.003] | mean mistake on own fresh turns +0.942, on the last stretch it was fitted on +1.012
+  31000 updates: price [0.146, 0.223, 0.211] | mean mistake on own fresh turns +1.006, on the last stretch it was fitted on +1.069
+['free', '.997'] 700k stall of price; real gain at .3 .6 1.: [0.206, 0.433, 0.637]
+   1000 updates: price [0.049, 0.033, -0.092] | mean mistake on own fresh turns +0.737, on the last stretch it was fitted on +0.792
+   3000 updates: price [0.045, 0.026, -0.106] | mean mistake on own fresh turns +0.582, on the last stretch it was fitted on +0.709
+   7000 updates: price [0.076, 0.081, -0.032] | mean mistake on own fresh turns +0.335, on the last stretch it was fitted on +0.557
+  15000 updates: price [0.113, 0.133, 0.017] | mean mistake on own fresh turns -0.031, on the last stretch it was fitted on +0.337
+  31000 updates: price [0.203, 0.299, 0.263] | mean mistake on own fresh turns -0.289, on the last stretch it was fitted on +0.129
+['held', '.99'] 700k stall of small; real gain at .3 .6 1.: [0.091, 0.361, 0.512]
+   1000 updates: price [0.064, 0.082, 0.028] | mean mistake on own fresh turns +0.985, on the last stretch it was fitted on +0.998
+   3000 updates: price [0.069, 0.093, 0.043] | mean mistake on own fresh turns +0.893, on the last stretch it was fitted on +0.896
+   7000 updates: price [0.064, 0.075, 0.004] | mean mistake on own fresh turns +0.724, on the last stretch it was fitted on +0.735
+  15000 updates: price [0.09, 0.125, 0.084] | mean mistake on own fresh turns +0.463, on the last stretch it was fitted on +0.487
+  31000 updates: price [0.09, 0.123, 0.08] | mean mistake on own fresh turns +0.175, on the last stretch it was fitted on +0.208
+['free', '.99'] 700k stall of small; real gain at .3 .6 1.: [0.091, 0.361, 0.512]
+   1000 updates: price [0.063, 0.079, 0.026] | mean mistake on own fresh turns +1.046, on the last stretch it was fitted on +1.061
+   3000 updates: price [0.073, 0.098, 0.049] | mean mistake on own fresh turns +1.052, on the last stretch it was fitted on +1.055
+   7000 updates: price [0.065, 0.078, 0.008] | mean mistake on own fresh turns +1.078, on the last stretch it was fitted on +1.090
+  15000 updates: price [0.088, 0.122, 0.08] | mean mistake on own fresh turns +1.104, on the last stretch it was fitted on +1.128
+  31000 updates: price [0.095, 0.132, 0.089] | mean mistake on own fresh turns +1.182, on the last stretch it was fitted on +1.212
+['free', '.997'] 700k stall of small; real gain at .3 .6 1.: [0.091, 0.361, 0.512]
+   1000 updates: price [0.067, 0.085, 0.03] | mean mistake on own fresh turns +0.894, on the last stretch it was fitted on +0.950
+   3000 updates: price [0.078, 0.106, 0.055] | mean mistake on own fresh turns +0.719, on the last stretch it was fitted on +0.825
+   7000 updates: price [0.077, 0.092, 0.008] | mean mistake on own fresh turns +0.442, on the last stretch it was fitted on +0.648
+  15000 updates: price [0.107, 0.145, 0.081] | mean mistake on own fresh turns +0.059, on the last stretch it was fitted on +0.375
+  31000 updates: price [0.122, 0.169, 0.108] | mean mistake on own fresh turns -0.230, on the last stretch it was fitted on +0.153
