@@ -1961,3 +1961,8 @@ times what looking apart from use would leave (`any_use`), and so for the whole 
 
 * The mean over what may be hidden needn't be put in: over lives drawn from what may be, the mean of what follows on the same news is that mean. In one life there is one body, and then it can come only of what was lived before or looks alike.
 * Well known in substance, and it says what a worth must do, not that learning gets there. A worth that promises little and keeps it is a trap: the agent gets little, and nothing in its own life says so.
+
+**The trap is only at the edge** (`BamdpTrapAtEdge`, `BamdpOffTheEdge`; no independent review yet). Looks are worth nothing while news isn't used, and use is worth nothing while there are no looks. In the idealised loss, where departures can be made smaller in every way as well as larger, no slope in departures or use means the best there is (`no_trap`). The trap is where nothing is shown: there no small step helps, not in both at once either (`edge`), though looking may pay (`better`). And the slope doesn't lead there: with one way to look, if looking pays at all, following the slope in LOG spread and in use never lets what is shown fall below `e^{-r}` times the lesser of where it began and `(b - a) / (4 b)`, `r` being how fast the log spread moves beside the use (`kept_off`). What is lost to cost is the same spread that teaches the use.
+
+* So no floor and no bonus is called for in this small case, only a start that isn't blind, and spread moved in ratio, as a Gaussian head does. In plain steps it can reach nought.
+* The second part is for one way, one linear use and a noiseless flow. Noise in the slopes can still carry the spread down. A use slow beside the spread makes `e^{-r}` tiny, and the way back very long.
