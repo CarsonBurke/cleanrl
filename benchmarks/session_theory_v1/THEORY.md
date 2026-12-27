@@ -2814,6 +2814,25 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   at 155k). No life fell. Mean of the last five exams, three lives each: with telling 10,166, without 10,006; the lives of
   one rule lie further apart than that. R is about 1% of Q and equals what the rows' prices add up to, so the pieces fit
   together; the price itself is small, .01-.3 a row, because last-layer doubt over fixed features is small.
+- **No local form sees a far switch** (Astra, by hand). Two bumps of the act line with jointly normal heights, both away from the present act: every law of
+  derivatives at one act is blind to their correlation, yet the bend in the mean of E max is 2 phi(m) Phi(-m sqrt((1-rho)/(1+rho))). So a price made of bends
+  at one act cannot be repaired by more bends. For ONE more row the whole field moves by one normal Z times l(a), and the exact gain is
+  int_0^inf [Phi(-d+(h)) + Phi(-d-(h))] dh, d+-(h) = inf over +-l(a) > 0 of (h - Delta(a))/|l(a)|, Delta <= 0 the shortfall against the best act. Any one
+  act gives a lower bound by the usual positive part; adding acts up is wrong, since all on one side share a tail.
+- **Doubt of all weights can be had without a sketch** (Astra). A row's gradient in a layer is (what it reads) x (what it passes back), so gradient products
+  are exact and cheap, also after Bellman and act differences. For a table too long to factor, news of the rows to come has a two-sided bracket: with
+  K = XX', u = Xj, any z, y and p = X[j - X'((1+l)z + ly)], it lies (over l-1) between 2j.X'z - |z|^2 - (1+l)|X'z|^2 - l|Kz|^2 and
+  |p|^2 + (1+l)|X'z|^2 + l|y|^2. A sketch alone can report learning that never happens: rows e1, query e2, squeezed to one number.
+- **Doubt belongs to every weight, and then it is about the right size** (all_weights_doubt.py, exact_doubt.py; two plain TD7 lives kept at 30k, 100k and 300k
+  turns; exact gradient products on 15,000 lived rows). The slopes of the critic in the acts were followed to the next kept network and their mean square
+  change set against what the doubt said the rows between would resolve. With row noise measured from how whole episodes hang together, prior from weight
+  size, nothing fitted: 0.59, 1.05, 0.85, 1.45 times the foretold (30k and 100k, two lives). Doubt in the last layer alone: 130 to 420 times too small.
+  Leaving out the hang: 3 to 6 times too small. The foreseen climb by the end of a 400k life goes from about .1 a turn (last layer) to 12.6 and 7.9 at 30k,
+  12.0 and 11.6 at 100k; these lives really went from 4.1 and 6.7 to 14.8 and 14.4 at 300k. So the telling that was too weak to steer was weak because
+  nearly all the doubt had been left out. The slope is .2 to .3 of its own doubt there: the acts mostly follow noise.
+  A 4,096-number squeeze keeps 73 to 90 percent of the foreseen climb (with hang), 1,024 numbers about a quarter to two fifths.
+  Limits: two lives of one body; 15,000 rows stand for all; the slopes also move because policy, encoder and targets do, and because the learner lags, so
+  agreement in size is not proof that the doubt is a posterior; the climb formula assumes one local hill per joint.
 - **What one write is worth, with own later learning** (Astra, read by me, not machine-checked): A(z,d)=E[r−rho+H(Z⁰)−H(z)]+E[H(Z⁺)−H(Z⁰)], H the differential value of (obs, weights) for the learner as it is, Z⁺ and Z⁰ the state after the same act and landing with and without the part of the write that depends on the row. The second term pays for a row just as far as the learner uses it. It is a policy-improvement equation only where the full state comes back; a body with a gait is not enough when the memory never forgets.
 - **One life can read whether its writes are too long** (`rate.py`; written every turn, slope of the critic's value now along the move the weights made in the last `L` turns, 8,000 turns, two stalls). At a rate of 3e-6 it is above nought at every `L` from 10 to 4,000 (cosine .013 to .067, errors about .002), at 1e-5 and 3e-5 it is mixed, at 3e-4 below nought but for one reading of ten. This is by the critic's own word. Pay hardly differs by it: 18.4 to 19.3 over the last half, all four alike within the spread.
 - *Letting the agent set that length by the same slope failed* (`own_rate.py`). The rate as one more weight, sloped through all later weights: of six lives five broke down (two of them began at 3e-3, where the held rate breaks down too) and in the sixth the rate fell to nothing. I had scaled the rate's own moves by the root of their summed squares, with a width of 1 given by hand; such moves add up without bound (about `2√n` in the log) when their signs agree, as they do at first. So the scale of the step was only pushed up one floor. As pay didn't turn on the rate here, this isn't pursued.

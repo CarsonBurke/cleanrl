@@ -5973,3 +5973,107 @@ global_step=150000, eval_return=[8904, 12135, 10185, 10019, 11494, 11044]
   whole at 106000: miss 271, hang_together 12.1, slope_known_over_spread 5.22, bend_of_pay 7.19, valleys_of_pay 0.156, bend_of_telling 0.107, valleys_of_both 0.161, a_turn_teaches 0.0437
   pay at 146000: miss 276, hang_together 14, slope_known_over_spread 6.38, bend_of_pay 6.44, valleys_of_pay 0.183, bend_of_telling 0.027, valleys_of_both 0.185, a_turn_teaches 0.0255
   whole at 146000: miss 408, hang_together 15.5, slope_known_over_spread 4.76, bend_of_pay 7.05, valleys_of_pay 0.19, bend_of_telling 0.0566, valleys_of_both 0.192, a_turn_teaches 0.038
+== all_weights_doubt.py 30000 100000 300000 (job 48652)
+30000 life 0 pay 4.1 | last layer, by size d 1024: rise 0.00456 (all resolved 0.00495), slope known/spread 12.85 | hang 41.8: rise 0.113 (all resolved 0.127), slope known/spread 2.42 | prior share of slope doubt left 0.053
+30000 life 0 pay 4.1 | last layer, by movement d 1024: rise 0.00452 (all resolved 0.00491), slope known/spread 12.88 | hang 41.8: rise 0.1 (all resolved 0.114), slope known/spread 2.53 | prior share of slope doubt left 0.066
+30000 life 0 pay 4.1 | all weights, by size d 1024: rise 0.342 (all resolved 0.37), slope known/spread 2.16 | hang 25.9: rise 5.45 (all resolved 5.85), slope known/spread 0.47 | prior share of slope doubt left 0.072
+30000 life 0 pay 4.1 | all weights, by size d 2048: rise 0.748 (all resolved 0.807), slope known/spread 1.26 | hang 25.7: rise 8.4 (all resolved 9.19), slope known/spread 0.33 | prior share of slope doubt left 0.13
+30000 life 0 pay 4.1 | all weights, by size d 4096: rise 1.67 (all resolved 1.82), slope known/spread 0.78 | hang 29.1: rise 11.3 (all resolved 13), slope known/spread 0.25 | prior share of slope doubt left 0.2
+30000 life 0 pay 4.1 | all weights, by movement d 1024: rise 0.262 (all resolved 0.283), slope known/spread 2.19 | hang 28.5: rise 4.28 (all resolved 4.66), slope known/spread 0.48 | prior share of slope doubt left 0.14
+30000 life 0 pay 4.1 | all weights, by movement d 2048: rise 0.597 (all resolved 0.646), slope known/spread 1.35 | hang 26.9: rise 6.12 (all resolved 6.86), slope known/spread 0.36 | prior share of slope doubt left 0.23
+30000 life 0 pay 4.1 | all weights, by movement d 4096: rise 1.32 (all resolved 1.45), slope known/spread 0.83 | hang 28.7: rise 7.63 (all resolved 9.14), slope known/spread 0.30 | prior share of slope doubt left 0.33
+30000 life 1 pay 6.7 | last layer, by size d 1024: rise 0.00502 (all resolved 0.00541), slope known/spread 12.34 | hang 17.8: rise 0.0608 (all resolved 0.0674), slope known/spread 3.35 | prior share of slope doubt left 0.041
+30000 life 1 pay 6.7 | last layer, by movement d 1024: rise 0.00497 (all resolved 0.00536), slope known/spread 12.39 | hang 17.8: rise 0.0555 (all resolved 0.0619), slope known/spread 3.48 | prior share of slope doubt left 0.053
+30000 life 1 pay 6.7 | all weights, by size d 1024: rise 0.28 (all resolved 0.302), slope known/spread 2.59 | hang 18.8: rise 3.35 (all resolved 3.62), slope known/spread 0.66 | prior share of slope doubt left 0.082
+30000 life 1 pay 6.7 | all weights, by size d 2048: rise 0.677 (all resolved 0.73), slope known/spread 1.58 | hang 18.1: rise 5.44 (all resolved 5.99), slope known/spread 0.48 | prior share of slope doubt left 0.15
+30000 life 1 pay 6.7 | all weights, by size d 4096: rise 1.49 (all resolved 1.64), slope known/spread 0.93 | hang 17.8: rise 6.89 (all resolved 8.05), slope known/spread 0.39 | prior share of slope doubt left 0.22
+30000 life 1 pay 6.7 | all weights, by movement d 1024: rise 0.217 (all resolved 0.234), slope known/spread 2.49 | hang 18.6: rise 2.46 (all resolved 2.68), slope known/spread 0.67 | prior share of slope doubt left 0.14
+30000 life 1 pay 6.7 | all weights, by movement d 2048: rise 0.54 (all resolved 0.584), slope known/spread 1.55 | hang 17.9: rise 3.82 (all resolved 4.31), slope known/spread 0.50 | prior share of slope doubt left 0.25
+30000 life 1 pay 6.7 | all weights, by movement d 4096: rise 1.16 (all resolved 1.28), slope known/spread 0.97 | hang 17.5: rise 4.62 (all resolved 5.63), slope known/spread 0.43 | prior share of slope doubt left 0.34
+100000 life 0 pay 9.9 | last layer, by size d 1024: rise 0.00319 (all resolved 0.00435), slope known/spread 18.28 | hang 23.8: rise 0.0636 (all resolved 0.0883), slope known/spread 4.03 | prior share of slope doubt left 0.013
+100000 life 0 pay 9.9 | last layer, by movement d 1024: rise 0.00318 (all resolved 0.00433), slope known/spread 18.29 | hang 23.8: rise 0.0612 (all resolved 0.0858), slope known/spread 4.08 | prior share of slope doubt left 0.016
+100000 life 0 pay 9.9 | all weights, by size d 1024: rise 0.205 (all resolved 0.272), slope known/spread 3.34 | hang 18.3: rise 3.05 (all resolved 3.95), slope known/spread 0.79 | prior share of slope doubt left 0.0091
+100000 life 0 pay 9.9 | all weights, by size d 2048: rise 0.507 (all resolved 0.666), slope known/spread 1.91 | hang 18.6: rise 6.08 (all resolved 7.93), slope known/spread 0.48 | prior share of slope doubt left 0.021
+100000 life 0 pay 9.9 | all weights, by size d 4096: rise 1.34 (all resolved 1.79), slope known/spread 1.05 | hang 20.0: rise 9.41 (all resolved 13.5), slope known/spread 0.33 | prior share of slope doubt left 0.042
+100000 life 0 pay 9.9 | all weights, by movement d 1024: rise 0.182 (all resolved 0.242), slope known/spread 3.42 | hang 19.1: rise 2.83 (all resolved 3.68), slope known/spread 0.80 | prior share of slope doubt left 0.015
+100000 life 0 pay 9.9 | all weights, by movement d 2048: rise 0.457 (all resolved 0.602), slope known/spread 1.90 | hang 19.0: rise 5.47 (all resolved 7.23), slope known/spread 0.48 | prior share of slope doubt left 0.033
+100000 life 0 pay 9.9 | all weights, by movement d 4096: rise 1.19 (all resolved 1.6), slope known/spread 1.06 | hang 19.9: rise 8.09 (all resolved 11.8), slope known/spread 0.34 | prior share of slope doubt left 0.061
+100000 life 1 pay 8.7 | last layer, by size d 1024: rise 0.00419 (all resolved 0.00571), slope known/spread 18.25 | hang 11.1: rise 0.0386 (all resolved 0.0554), slope known/spread 5.69 | prior share of slope doubt left 0.0084
+100000 life 1 pay 8.7 | last layer, by movement d 1024: rise 0.00415 (all resolved 0.00567), slope known/spread 18.27 | hang 11.1: rise 0.0373 (all resolved 0.0539), slope known/spread 5.72 | prior share of slope doubt left 0.0097
+100000 life 1 pay 8.7 | all weights, by size d 1024: rise 0.275 (all resolved 0.364), slope known/spread 3.53 | hang 14.1: rise 3.16 (all resolved 4.09), slope known/spread 0.96 | prior share of slope doubt left 0.0099
+100000 life 1 pay 8.7 | all weights, by size d 2048: rise 0.677 (all resolved 0.891), slope known/spread 2.07 | hang 14.0: rise 6.12 (all resolved 7.98), slope known/spread 0.60 | prior share of slope doubt left 0.021
+100000 life 1 pay 8.7 | all weights, by size d 4096: rise 1.88 (all resolved 2.49), slope known/spread 1.09 | hang 13.8: rise 9.33 (all resolved 13.3), slope known/spread 0.40 | prior share of slope doubt left 0.038
+100000 life 1 pay 8.7 | all weights, by movement d 1024: rise 0.24 (all resolved 0.319), slope known/spread 3.54 | hang 14.3: rise 2.84 (all resolved 3.7), slope known/spread 0.96 | prior share of slope doubt left 0.015
+100000 life 1 pay 8.7 | all weights, by movement d 2048: rise 0.607 (all resolved 0.801), slope known/spread 2.07 | hang 14.1: rise 5.49 (all resolved 7.26), slope known/spread 0.60 | prior share of slope doubt left 0.031
+100000 life 1 pay 8.7 | all weights, by movement d 4096: rise 1.67 (all resolved 2.24), slope known/spread 1.11 | hang 13.8: rise 8.13 (all resolved 11.8), slope known/spread 0.42 | prior share of slope doubt left 0.055
+300000 life 0 pay 14.8 | last layer, by size d 1024: rise 0.00119 (all resolved 0.00384), slope known/spread 28.08 | hang 4.1: rise 0.00359 (all resolved 0.0132), slope known/spread 14.05 | prior share of slope doubt left 0.0016
+300000 life 0 pay 14.8 | last layer, by movement d 1024: rise 0.00119 (all resolved 0.00384), slope known/spread 28.09 | hang 4.1: rise 0.00355 (all resolved 0.0131), slope known/spread 14.07 | prior share of slope doubt left 0.0018
+300000 life 0 pay 14.8 | all weights, by size d 1024: rise 0.0331 (all resolved 0.13), slope known/spread 6.63 | hang 8.8: rise 0.281 (all resolved 1.07), slope known/spread 2.24 | prior share of slope doubt left 0.0011
+300000 life 0 pay 14.8 | all weights, by size d 2048: rise 0.0835 (all resolved 0.327), slope known/spread 3.81 | hang 8.8: rise 0.654 (all resolved 2.42), slope known/spread 1.32 | prior share of slope doubt left 0.0026
+300000 life 0 pay 14.8 | all weights, by size d 4096: rise 0.256 (all resolved 0.978), slope known/spread 1.96 | hang 8.9: rise 1.29 (all resolved 5.22), slope known/spread 0.78 | prior share of slope doubt left 0.0064
+300000 life 0 pay 14.8 | all weights, by movement d 1024: rise 0.0315 (all resolved 0.124), slope known/spread 6.51 | hang 8.8: rise 0.266 (all resolved 1.02), slope known/spread 2.20 | prior share of slope doubt left 0.0012
+300000 life 0 pay 14.8 | all weights, by movement d 2048: rise 0.0794 (all resolved 0.312), slope known/spread 3.75 | hang 8.8: rise 0.622 (all resolved 2.33), slope known/spread 1.30 | prior share of slope doubt left 0.003
+300000 life 0 pay 14.8 | all weights, by movement d 4096: rise 0.241 (all resolved 0.935), slope known/spread 1.96 | hang 8.9: rise 1.21 (all resolved 5), slope known/spread 0.78 | prior share of slope doubt left 0.0073
+300000 life 1 pay 14.4 | last layer, by size d 1024: rise 0.000466 (all resolved 0.00192), slope known/spread 31.07 | hang 6.7: rise 0.00299 (all resolved 0.0119), slope known/spread 12.08 | prior share of slope doubt left 0.0015
+300000 life 1 pay 14.4 | last layer, by movement d 1024: rise 0.000465 (all resolved 0.00192), slope known/spread 31.07 | hang 6.7: rise 0.00297 (all resolved 0.0118), slope known/spread 12.09 | prior share of slope doubt left 0.0016
+300000 life 1 pay 14.4 | all weights, by size d 1024: rise 0.0212 (all resolved 0.085), slope known/spread 6.93 | hang 17.4: rise 0.362 (all resolved 1.4), slope known/spread 1.67 | prior share of slope doubt left 0.0015
+300000 life 1 pay 14.4 | all weights, by size d 2048: rise 0.0567 (all resolved 0.227), slope known/spread 3.98 | hang 16.9: rise 0.808 (all resolved 3.03), slope known/spread 1.01 | prior share of slope doubt left 0.0032
+300000 life 1 pay 14.4 | all weights, by size d 4096: rise 0.187 (all resolved 0.716), slope known/spread 2.08 | hang 16.6: rise 1.43 (all resolved 6.04), slope known/spread 0.63 | prior share of slope doubt left 0.0069
+300000 life 1 pay 14.4 | all weights, by movement d 1024: rise 0.0202 (all resolved 0.0807), slope known/spread 6.80 | hang 17.5: rise 0.344 (all resolved 1.34), slope known/spread 1.64 | prior share of slope doubt left 0.0017
+300000 life 1 pay 14.4 | all weights, by movement d 2048: rise 0.0538 (all resolved 0.216), slope known/spread 3.93 | hang 17.0: rise 0.771 (all resolved 2.93), slope known/spread 1.00 | prior share of slope doubt left 0.0037
+300000 life 1 pay 14.4 | all weights, by movement d 4096: rise 0.177 (all resolved 0.687), slope known/spread 2.06 | hang 16.7: rise 1.34 (all resolved 5.8), slope known/spread 0.63 | prior share of slope doubt left 0.0079
+== exact_doubt.py 30000 100000 300000 (job 48653)
+30000 life 0 pay 4.1 | last layer, by size rows 15000: rise 0.00529 (all resolved 0.00573), known/spread 12.24, doubt left 0.0022, news/doubt 0.92 | moved/foretold 3.34e+03, by joint-place median 1.03e+03
+30000 life 0 pay 4.1 | last layer, by size hang 54.1 rows 15000: rise 0.142 (all resolved 0.162), known/spread 2.13, doubt left 0.067, news/doubt 0.87 | moved/foretold 133, by joint-place median 37.4
+30000 life 0 pay 4.1 | last layer, by size rows 5000: rise 0.00579 (all resolved 0.00628), known/spread 11.81, doubt left 0.0024, news/doubt 0.92 | moved/foretold 3.1e+03, by joint-place median 964
+30000 life 0 pay 4.1 | all weights, by size rows 15000: rise 3.31 (all resolved 6.38), known/spread 0.36, doubt left 0.08, news/doubt 0.46 | moved/foretold 3.34, by joint-place median 2.64
+30000 life 0 pay 4.1 | all weights, by size hang 32.6 rows 15000: rise 12.6 (all resolved 17.6), known/spread 0.20, doubt left 0.31, news/doubt 0.65 | moved/foretold 0.591, by joint-place median 0.863
+30000 life 0 pay 4.1 | all weights, by size rows 5000: rise 3.05 (all resolved 10.9), known/spread 0.27, doubt left 0.16, news/doubt 0.21 | moved/foretold 3.39, by joint-place median 3.55
+30000 life 0 pay 4.1 | all weights, by movement rows 15000: rise 2.33 (all resolved 4.46), known/spread 0.41, doubt left 0.13, news/doubt 0.47 | moved/foretold 5.28, by joint-place median 3.57
+30000 life 0 pay 4.1 | all weights, by movement hang 38.2 rows 15000: rise 8.39 (all resolved 12.4), known/spread 0.24, doubt left 0.51, news/doubt 0.62 | moved/foretold 1.17, by joint-place median 1.54
+30000 life 0 pay 4.1 | all weights, by movement rows 5000: rise 2.02 (all resolved 7.18), known/spread 0.33, doubt left 0.24, news/doubt 0.24 | moved/foretold 5.75, by joint-place median 4.93
+30000 life 1 pay 6.7 | last layer, by size rows 15000: rise 0.0056 (all resolved 0.00606), known/spread 11.72, doubt left 0.0035, news/doubt 0.92 | moved/foretold 3.54e+03, by joint-place median 1.38e+03
+30000 life 1 pay 6.7 | last layer, by size hang 26.1 rows 15000: rise 0.0878 (all resolved 0.0987), known/spread 2.78, doubt left 0.059, news/doubt 0.89 | moved/foretold 238, by joint-place median 89.4
+30000 life 1 pay 6.7 | last layer, by size rows 5000: rise 0.006 (all resolved 0.00649), known/spread 11.47, doubt left 0.0038, news/doubt 0.92 | moved/foretold 3.29e+03, by joint-place median 1.29e+03
+30000 life 1 pay 6.7 | all weights, by size rows 15000: rise 2.65 (all resolved 5.29), known/spread 0.46, doubt left 0.13, news/doubt 0.45 | moved/foretold 4.21, by joint-place median 7.7
+30000 life 1 pay 6.7 | all weights, by size hang 21.0 rows 15000: rise 7.92 (all resolved 11.8), known/spread 0.29, doubt left 0.37, news/doubt 0.61 | moved/foretold 1.05, by joint-place median 3.17
+30000 life 1 pay 6.7 | all weights, by size rows 5000: rise 2.34 (all resolved 8.78), known/spread 0.37, doubt left 0.24, news/doubt 0.21 | moved/foretold 4.55, by joint-place median 13.1
+30000 life 1 pay 6.7 | all weights, by movement rows 15000: rise 1.86 (all resolved 3.71), known/spread 0.52, doubt left 0.2, news/doubt 0.47 | moved/foretold 6.76, by joint-place median 9.69
+30000 life 1 pay 6.7 | all weights, by movement hang 21.3 rows 15000: rise 4.98 (all resolved 7.99), known/spread 0.34, doubt left 0.53, news/doubt 0.57 | moved/foretold 2.25, by joint-place median 4.14
+30000 life 1 pay 6.7 | all weights, by movement rows 5000: rise 1.43 (all resolved 5.7), known/spread 0.43, doubt left 0.34, news/doubt 0.21 | moved/foretold 8.55, by joint-place median 15.9
+100000 life 0 pay 9.9 | last layer, by size rows 15000: rise 0.00384 (all resolved 0.00515), known/spread 17.13, doubt left 0.0008, news/doubt 0.75 | moved/foretold 5.39e+03, by joint-place median 1.39e+03
+100000 life 0 pay 9.9 | last layer, by size hang 37.8 rows 15000: rise 0.0972 (all resolved 0.138), known/spread 3.12, doubt left 0.022, news/doubt 0.69 | moved/foretold 216, by joint-place median 50.2
+100000 life 0 pay 9.9 | last layer, by size rows 5000: rise 0.00438 (all resolved 0.00587), known/spread 16.30, doubt left 0.00089, news/doubt 0.75 | moved/foretold 4.83e+03, by joint-place median 1.24e+03
+100000 life 0 pay 9.9 | all weights, by size rows 15000: rise 3.65 (all resolved 11.5), known/spread 0.38, doubt left 0.038, news/doubt 0.24 | moved/foretold 3.27, by joint-place median 2.09
+100000 life 0 pay 9.9 | all weights, by size hang 21.8 rows 15000: rise 12 (all resolved 24.7), known/spread 0.22, doubt left 0.094, news/doubt 0.37 | moved/foretold 0.849, by joint-place median 0.619
+100000 life 0 pay 9.9 | all weights, by size rows 5000: rise 3.58 (all resolved 21.3), known/spread 0.26, doubt left 0.084, news/doubt 0.095 | moved/foretold 3.61, by joint-place median 2.74
+100000 life 0 pay 9.9 | all weights, by movement rows 15000: rise 2.94 (all resolved 9.45), known/spread 0.41, doubt left 0.05, news/doubt 0.24 | moved/foretold 4.39, by joint-place median 2.53
+100000 life 0 pay 9.9 | all weights, by movement hang 23.7 rows 15000: rise 10.4 (all resolved 21.3), known/spread 0.23, doubt left 0.13, news/doubt 0.38 | moved/foretold 1.05, by joint-place median 0.729
+100000 life 0 pay 9.9 | all weights, by movement rows 5000: rise 2.87 (all resolved 16.9), known/spread 0.29, doubt left 0.1, news/doubt 0.1 | moved/foretold 4.74, by joint-place median 3.08
+100000 life 1 pay 8.7 | last layer, by size rows 15000: rise 0.00564 (all resolved 0.00773), known/spread 17.44, doubt left 0.0013, news/doubt 0.74 | moved/foretold 5.37e+03, by joint-place median 1.61e+03
+100000 life 1 pay 8.7 | last layer, by size hang 23.2 rows 15000: rise 0.078 (all resolved 0.119), known/spread 3.91, doubt left 0.02, news/doubt 0.66 | moved/foretold 420, by joint-place median 83.4
+100000 life 1 pay 8.7 | last layer, by size rows 5000: rise 0.00657 (all resolved 0.00911), known/spread 16.55, doubt left 0.0015, news/doubt 0.73 | moved/foretold 4.96e+03, by joint-place median 1.46e+03
+100000 life 1 pay 8.7 | all weights, by size rows 15000: rise 3.93 (all resolved 12.2), known/spread 0.41, doubt left 0.031, news/doubt 0.28 | moved/foretold 6.09, by joint-place median 2.62
+100000 life 1 pay 8.7 | all weights, by size hang 15.7 rows 15000: rise 11.6 (all resolved 23.9), known/spread 0.26, doubt left 0.082, news/doubt 0.43 | moved/foretold 1.45, by joint-place median 0.979
+100000 life 1 pay 8.7 | all weights, by size rows 5000: rise 3.86 (all resolved 21.6), known/spread 0.29, doubt left 0.072, news/doubt 0.13 | moved/foretold 5.49, by joint-place median 3.62
+100000 life 1 pay 8.7 | all weights, by movement rows 15000: rise 3.3 (all resolved 10.4), known/spread 0.44, doubt left 0.042, news/doubt 0.28 | moved/foretold 7.34, by joint-place median 2.92
+100000 life 1 pay 8.7 | all weights, by movement hang 16.5 rows 15000: rise 10 (all resolved 21.1), known/spread 0.28, doubt left 0.12, news/doubt 0.43 | moved/foretold 1.75, by joint-place median 1.05
+100000 life 1 pay 8.7 | all weights, by movement rows 5000: rise 3.19 (all resolved 17.9), known/spread 0.32, doubt left 0.093, news/doubt 0.13 | moved/foretold 6.9, by joint-place median 3.98
+300000 life 0 pay 14.8 | last layer, by size rows 15000: rise 0.00132 (all resolved 0.00459), known/spread 26.65, doubt left 0.00045, news/doubt 0.25
+300000 life 0 pay 14.8 | last layer, by size hang 7.6 rows 15000: rise 0.00692 (all resolved 0.0269), known/spread 9.90, doubt left 0.0031, news/doubt 0.23
+300000 life 0 pay 14.8 | last layer, by size rows 5000: rise 0.00167 (all resolved 0.00622), known/spread 24.94, doubt left 0.00075, news/doubt 0.23
+300000 life 0 pay 14.8 | all weights, by size rows 15000: rise 0.639 (all resolved 7.17), known/spread 0.64, doubt left 0.01, news/doubt 0.061
+300000 life 0 pay 14.8 | all weights, by size hang 8.7 rows 15000: rise 1.77 (all resolved 12.7), known/spread 0.44, doubt left 0.019, news/doubt 0.096
+300000 life 0 pay 14.8 | all weights, by size rows 5000: rise 0.636 (all resolved 15.2), known/spread 0.42, doubt left 0.026, news/doubt 0.023
+300000 life 0 pay 14.8 | all weights, by movement rows 15000: rise 0.585 (all resolved 6.69), known/spread 0.65, doubt left 0.011, news/doubt 0.062
+300000 life 0 pay 14.8 | all weights, by movement hang 8.7 rows 15000: rise 1.63 (all resolved 11.9), known/spread 0.45, doubt left 0.021, news/doubt 0.097
+300000 life 0 pay 14.8 | all weights, by movement rows 5000: rise 0.579 (all resolved 14), known/spread 0.43, doubt left 0.028, news/doubt 0.024
+300000 life 1 pay 14.4 | last layer, by size rows 15000: rise 0.000567 (all resolved 0.00223), known/spread 29.59, doubt left 0.00024, news/doubt 0.25
+300000 life 1 pay 14.4 | last layer, by size hang 21.5 rows 15000: rise 0.00943 (all resolved 0.0385), known/spread 6.57, doubt left 0.0049, news/doubt 0.24
+300000 life 1 pay 14.4 | last layer, by size rows 5000: rise 0.000671 (all resolved 0.0027), known/spread 27.80, doubt left 0.00027, news/doubt 0.25
+300000 life 1 pay 14.4 | all weights, by size rows 15000: rise 0.487 (all resolved 6.43), known/spread 0.62, doubt left 0.0069, news/doubt 0.063
+300000 life 1 pay 14.4 | all weights, by size hang 18.9 rows 15000: rise 1.91 (all resolved 13.5), known/spread 0.38, doubt left 0.018, news/doubt 0.11
+300000 life 1 pay 14.4 | all weights, by size rows 5000: rise 0.454 (all resolved 14.7), known/spread 0.40, doubt left 0.022, news/doubt 0.021
+300000 life 1 pay 14.4 | all weights, by movement rows 15000: rise 0.444 (all resolved 6.01), known/spread 0.64, doubt left 0.0076, news/doubt 0.064
+300000 life 1 pay 14.4 | all weights, by movement hang 19.0 rows 15000: rise 1.77 (all resolved 12.7), known/spread 0.39, doubt left 0.02, news/doubt 0.11
+300000 life 1 pay 14.4 | all weights, by movement rows 5000: rise 0.409 (all resolved 13.5), known/spread 0.41, doubt left 0.023, news/doubt 0.022
