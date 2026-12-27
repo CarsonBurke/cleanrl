@@ -14,7 +14,7 @@ The worth of an act falls off as the square of how far it is from the best one. 
 
 **Why.** Spread buys sureness for good and is paid once; not knowing is paid each turn. An agent that pays as much for the one as it is losing by the other can't be far out on either, and needn't know how long it will live.
 
-**Reading.** No size of spread, floor, bonus, horizon or step rule: one belief, and acts drawn from it. Spread falls in ratio just as fast as evidence comes. This is Thompson's rule, and the root of the time is well known; the factor against any spreads at every length is what is shown here.
+**Reading.** A yardstick, not the agent. Drawing acts from belief is itself a rule put in by hand: the return doesn't ask for it, and it never asks whether looking pays. What it shows is that no size of spread, floor, bonus, horizon or step rule is needed to come within about twice of any set spreads, so an agent that goes by its return over its life has that much to be held to. Spread falls in ratio just as fast as evidence comes. This is Thompson's rule, and the root of the time is well known; the factor against any spreads at every length is what is shown here.
 
 In numbers a real agent of this kind (one act, bend and level known, exact belief on a grid, 3000 lives) lost 6.3, 11.1, 19.0 by 30, 100, 300 turns. The best of seven set spreads for each length, picked in hindsight, lost 6.3, 11.6, 20.1; no spread, 14.6, 39.0, 82.7.
 
