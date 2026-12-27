@@ -5876,3 +5876,8 @@ m 2.00 t 0.50 act 0.97 bend 0.1: 0.0599584 brute 0.0599584 | known slope 0.05995
 m -0.10 t 3.00 act -0.90 bend 0.7: 1.7617043 brute 1.7617042 | known slope 0.0065000, brute 0.0065000
 m 0.00 t 0.01 act 1.00 bend 2.0: 0.0000125 brute 0.0000125 | known slope 0.0000000, brute 0.0000000
 double: finite True True | worst negative gain times 400,000 rows: -1.7e-08
+
+== rest_of_climb.py
+two climbs, the first opens the second: worth of one turn of learning 4.527 +- 0.361 | rest of the climb 4.423
+  n x gain of one turn in today's pay 0.363
+the same with the second open from the start: 4.748 +- 0.034 | rest 4.725 | n x gain now 8.635
