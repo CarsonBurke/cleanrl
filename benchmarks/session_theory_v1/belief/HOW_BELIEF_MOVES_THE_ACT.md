@@ -35,6 +35,39 @@ shrinks C, hence all later e, through g(x,a). There is no bonus: the reason to d
 of the life costs less. For the scalar body this trade gives departures² of order 1/√t (Astra, being refereed) with
 no added noise.
 
+## The exact equation behind it (Astra; the identity checked by hand, the remainder not refereed)
+
+Let Q_θ be the value of acts for an agent told θ, with the same turns left; Q̄ its average over the belief, ā its best act.
+Let D = E V_θ − V_Bayes, all that not knowing will cost. For any body, pay, belief and finite life:
+
+    e = E max_a Q_θ(a) − max_a Q̄(a)
+    D(x, belief) = e + min over a of [ Q̄(ā) − Q̄(a) + E D(x', belief after the real write) ].
+
+Proof: E V_θ(x') splits by the tower into V_Bayes(x') + D(x'), so V_Bayes = max_a [Q̄(a) − E D(x')]. Subtract from
+E V_θ = E max_a Q_θ(a). ∎
+
+So not knowing is a loss with its own critic. Each turn costs e, departing from ā costs its value, and nothing else enters.
+The formula with G_a above is e to second order; Astra bounds the remainder by the third moment of the spread when the best
+act is unique, smooth and well curved. At a tie or a change of contact use the finite e, not its expansion.
+
+## How an agent could come by D from its own life (proposal)
+
+Suppose the belief stopped changing after this turn's write. Then what is left to pay is linear in C:
+
+    D ≲ tr[ W̄(x') C' ],   W̄(x) = W(x) + E W̄(x'),   W(x) = ½ G_a'(−Q_aa)^(−1) G_a,
+
+C' = C − C g'(v + g C g')^(−1) g C being the belief after the act's own write. W̄ is a plain sum along the life, so it
+obeys an ordinary Bellman equation and can be learnt from lived rows. It doesn't take the belief as an input, which gets
+round the fact that one life can't show the worth of beliefs it never held. The act then minimises
+
+    Q̄(ā) − Q̄(a) + tr[ W̄(x') C'(a) ].
+
+- In the scalar body with M = 0 this buys the same P² = κh as FLUID_PRICE.md: minimising (P − p) + κh/P.
+- It charges for later turns as if nothing more were learnt. So it overstates D and buys too much when ordinary living
+  teaches; that is the short-life loss to greedy measured there.
+- It needs C to be honest, W̄ to be squeezed to a workable size, and turns left (or the real end of life) to be known.
+- W̄ belongs to the way of living that made the rows; it doesn't see a way of living that needs other knowledge.
+
 ## What is not settled
 
 0. FLUID_PRICE.md now answers 1 in the smooth limit for one direction.
