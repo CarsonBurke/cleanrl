@@ -1943,3 +1943,54 @@ d 4 places 20: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sq
 d 4 places 20 carries b          | 87 +- 3, error over thought 0.9 | 264 +- 7, error over thought 1.0 | 547 +- 13, error over thought 1.1
 d 4 places 20 takes it for noise | 107 +- 4, error over thought 1.0 | 360 +- 13, error over thought 1.3 | 773 +- 41, error over thought 1.8
 d 4 places 20 blind              | 106 +- 4, error over thought 1.9 | 363 +- 19, error over thought 2.5 | 844 +- 87, error over thought 3.8
+
+== calm.py
+noise square 1 near: small steps only at least 2.00 sqrt N; floor 2 sqrt N (leading order)
+noise square 1 near, 1 far | N  1000 no length | loss 71 +- 3 = 2.26 sqrt N | bold steps (> .5) 2.7 a life
+noise square 1 near, 1 far | N  1000 knows N   | loss 60 +- 3 = 1.91 sqrt N | bold steps (> .5) 36.8 a life
+noise square 1 near, 1 far | N  4000 no length | loss 151 +- 7 = 2.39 sqrt N | bold steps (> .5) 2.7 a life
+noise square 1 near, 1 far | N  4000 knows N   | loss 125 +- 7 = 1.97 sqrt N | bold steps (> .5) 81.3 a life
+noise square 1 near, 1 far | N 16000 no length | loss 308 +- 13 = 2.43 sqrt N | bold steps (> .5) 2.7 a life
+noise square 1 near, 1 far | N 16000 knows N   | loss 247 +- 14 = 1.95 sqrt N | bold steps (> .5) 172.7 a life
+noise square 200 near: small steps only at least 25.24 sqrt N; floor 2 sqrt N (leading order)
+noise square 200 near, 1 far | N  1000 no length | loss 95 +- 7 = 3.00 sqrt N | bold steps (> .5) 9.0 a life
+noise square 200 near, 1 far | N  1000 knows N   | loss 62 +- 3 = 1.95 sqrt N | bold steps (> .5) 8.6 a life
+noise square 200 near, 1 far | N  4000 no length | loss 233 +- 16 = 3.68 sqrt N | bold steps (> .5) 15.2 a life
+noise square 200 near, 1 far | N  4000 knows N   | loss 125 +- 8 = 1.98 sqrt N | bold steps (> .5) 16.9 a life
+noise square 200 near, 1 far | N 16000 no length | loss 584 +- 44 = 4.62 sqrt N | bold steps (> .5) 28.8 a life
+noise square 200 near, 1 far | N 16000 knows N   | loss 248 +- 12 = 1.96 sqrt N | bold steps (> .5) 33.1 a life
+noise square 25 near: small steps only at least 9.02 sqrt N; floor 2 sqrt N (leading order)
+noise square 25 near, 1 far | N  1000 no length | loss 112 +- 6 = 3.53 sqrt N | bold steps (> .5) 12.6 a life
+noise square 25 near, 1 far | N  1000 knows N   | loss 64 +- 3 = 2.02 sqrt N | bold steps (> .5) 9.3 a life
+noise square 25 near, 1 far | N  4000 no length | loss 267 +- 14 = 4.21 sqrt N | bold steps (> .5) 21.1 a life
+noise square 25 near, 1 far | N  4000 knows N   | loss 118 +- 5 = 1.87 sqrt N | bold steps (> .5) 18.0 a life
+noise square 25 near, 1 far | N 16000 no length | loss 729 +- 32 = 5.76 sqrt N | bold steps (> .5) 31.0 a life
+noise square 25 near, 1 far | N 16000 knows N   | loss 256 +- 11 = 2.02 sqrt N | bold steps (> .5) 35.4 a life
+
+== left.py
+noise square 1 near: small steps only at least 2.00 sqrt N; floor 2 sqrt N (leading order)
+noise square 1 near, 1 far | N  1000 turns left | loss 69 +- 2 = 2.17 sqrt N | bold steps (> .5) 3.6 a life
+noise square 1 near, 1 far | N  4000 turns left | loss 131 +- 6 = 2.07 sqrt N | bold steps (> .5) 3.4 a life
+noise square 1 near, 1 far | N 16000 turns left | loss 258 +- 12 = 2.04 sqrt N | bold steps (> .5) 5.3 a life
+noise square 200 near: small steps only at least 25.24 sqrt N; floor 2 sqrt N (leading order)
+noise square 200 near, 1 far | N  1000 turns left | loss 70 +- 2 = 2.21 sqrt N | bold steps (> .5) 2.7 a life
+noise square 200 near, 1 far | N  4000 turns left | loss 131 +- 6 = 2.07 sqrt N | bold steps (> .5) 3.0 a life
+noise square 200 near, 1 far | N 16000 turns left | loss 260 +- 13 = 2.06 sqrt N | bold steps (> .5) 4.3 a life
+noise square 25 near: small steps only at least 9.02 sqrt N; floor 2 sqrt N (leading order)
+noise square 25 near, 1 far | N  1000 turns left | loss 70 +- 2 = 2.20 sqrt N | bold steps (> .5) 2.7 a life
+noise square 25 near, 1 far | N  4000 turns left | loss 131 +- 6 = 2.07 sqrt N | bold steps (> .5) 3.0 a life
+noise square 25 near, 1 far | N 16000 turns left | loss 260 +- 13 = 2.06 sqrt N | bold steps (> .5) 4.3 a life
+
+== left_d.py
+d 1 places 1: floor with one unknown error 2d(sqrt(N+1)-1) = [18, 61, 125], sqrt2 x 2d sqrt N = [28, 89, 179]
+d 1 places 1 N 100 turns-left rule | 24 +- 1, error over thought 1.0 | switches side at a place 1%
+d 1 places 1 N 1000 turns-left rule | 75 +- 3, error over thought 1.0 | switches side at a place 0%
+d 1 places 1 N 4000 turns-left rule | 150 +- 5, error over thought 1.0 | switches side at a place 0%
+d 4 places 1: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sqrt2 x 2d sqrt N = [113, 358, 716]
+d 4 places 1 N 100 turns-left rule | 87 +- 3, error over thought 0.9
+d 4 places 1 N 1000 turns-left rule | 271 +- 8, error over thought 1.0
+d 4 places 1 N 4000 turns-left rule | 531 +- 15, error over thought 0.9
+d 4 places 20: floor with one unknown error 2d(sqrt(N+1)-1) = [72, 245, 498], sqrt2 x 2d sqrt N = [113, 358, 716]
+d 4 places 20 N 100 turns-left rule | 92 +- 2, error over thought 1.0
+d 4 places 20 N 1000 turns-left rule | 271 +- 5, error over thought 0.9
+d 4 places 20 N 4000 turns-left rule | 545 +- 10, error over thought 0.9
