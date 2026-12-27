@@ -23,8 +23,8 @@ is about 1.2 MB, where the memories would take 280.
 Limits.
 * **One body is not the belief.** `z` is held while the weights move. Averaged over all bodies the belief allows, with normal surprises, that is the forecast's own
   slope (by hand; the passage from `at_birth` to that law isn't proved here). It is a yardstick, not a thing the agent has: in the one body lived in, other
-  acts would have met other surprises. Two turns, `x' = a B + noise`, `v = 1/4`, `a = 1/2`, nothing known: in the body `B = -2` these pulls have mean .75 and that
-  body's own slope is -.50 (reviewer, by hand and lived).
+  acts would have met other surprises. Two turns, `x' = a B + noise`, `v = 1/4`, `a = 1/2`, nothing known, pay as forecast: in the body `B = -2` these pulls have mean .75 and that
+  body's own slope is -.50 (reviewer, by hand and lived). With the pay that came it is -.25; but over longer lives that too can point the wrong way.
 * **Exact is not tame.** The pulls are a product of the slopes of single turns. In a small body that is contracting and well known the noise of one life's pull grows
   as the root of the turns; ill known, or near neutral, or expanding, it soon drowns the pull (reviewer). In a body that hits the ground expect the last.
 * Keys and acts must have slopes, so no corners. At `v = 0` a key wholly known has no width, and there the way back breaks.
