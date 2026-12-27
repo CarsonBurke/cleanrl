@@ -14,7 +14,8 @@ def life(rule,h,s,N,c=1.,ratio=1.):
             k=c*s/np.sqrt(t+1);S=np.array([k*np.sqrt(ratio),k/np.sqrt(ratio)])
         L+=dt*.5*(np.trace(P)+S.sum());A=A+.5*dt*info(S,h,s);t+=dt
     return L/np.sqrt(N)
-print('  h   s | joint draw | actor-only draw | best even spread | best ratio and size (ratio; asked for sqrt(1+h^2/4s^2))')
-for h,s in((0,1),(1,1),(4,1),(20,1),(2,.2)):
-    N=1e5;cs=np.geomspace(.25,12,28);ev=min(life('f',h,s,N,c) for c in cs);b=min((life('f',h,s,N,c,r),r) for c in cs[::2] for r in np.geomspace(1,30,16))
-    print('%4.1f %.1f | %.2f | %.2f | %.2f | %.2f (%.1f; %.1f)'%(h,s,life('joint',h,s,N),life('actor',h,s,N),ev,b[0],b[1],np.sqrt(1+h*h/4/s/s)),flush=True)
+if __name__=='__main__':
+    print('  h   s | joint draw | actor-only draw | best even spread | best ratio and size (ratio; asked for sqrt(1+h^2/4s^2))')
+    for h,s in((0,1),(1,1),(4,1),(20,1),(2,.2)):
+        N=1e5;cs=np.geomspace(.25,12,28);ev=min(life('f',h,s,N,c) for c in cs);b=min((life('f',h,s,N,c,r),r) for c in cs[::2] for r in np.geomspace(1,30,16))
+        print('%4.1f %.1f | %.2f | %.2f | %.2f | %.2f (%.1f; %.1f)'%(h,s,life('joint',h,s,N),life('actor',h,s,N),ev,b[0],b[1],np.sqrt(1+h*h/4/s/s)),flush=True)
