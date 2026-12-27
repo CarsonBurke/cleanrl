@@ -86,6 +86,24 @@ an ordinary critic whose cost is e plus the departure, on the rows lived, which 
 coordinates that move the act. With place alone it can't tell apart lives whose best act has drifted from their past acts.
 What one life can't supply is coverage of beliefs it never holds; the frozen form is a principled first guess there.
 
+## What one reading teaches about the act, from the critic's own uncertainty (Astra; core checked by hand)
+
+Let Y(a) be the one number read on landing, pay plus a held value of the next place. Given the past its mean is m(a) and
+its spread s(a), the uncertainty of the critic at that act. If Y is smooth in the act, differentiating E(Y − m)² gives
+
+    Cov(slope of Y in a, Y) = ½ ∇s²,   so the slope's best linear update is ∇s · (Y − m)/s,
+
+and that update has covariance ∇s ∇sᵀ. For a later choice at the same place with curvature H the reading is worth at least
+½ ∇sᵀ H⁻¹ ∇s, with equality for a Gaussian belief. So the spread itself teaches nothing about the act; its slope in the act
+does. Nothing is added to the objective: this is the fall in D from the write.
+
+Limits. It needs the spread to be a true one around the act, not only right on average. It is about the target read, not the
+told Q if the held value is wrong. It fails at a sharp threshold, where only finite differences are right:
+2 Cov(Y(a') − Y(a), Y(a)) = s(a')² − s(a)² − Var(Y(a') − Y(a)). It says nothing about what a reading here teaches elsewhere.
+
+With no noise a row's worth isn't a count to be bought up to √(κh). A row read exactly removes C Fᵀ(F C Fᵀ)⁺F C whatever its
+scale, and reading the same row again removes nothing.
+
 ## What is not settled
 
 0. FLUID_PRICE.md now answers 1 in the smooth limit for one direction.
