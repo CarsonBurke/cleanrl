@@ -86,7 +86,7 @@ an ordinary critic whose cost is e plus the departure, on the rows lived, which 
 coordinates that move the act. With place alone it can't tell apart lives whose best act has drifted from their past acts.
 What one life can't supply is coverage of beliefs it never holds; the frozen form is a principled first guess there.
 
-One improvement over the greedy life isn't enough either (Astra; the log n part followed by hand, the log log n value not
+One improvement over the greedy life isn't enough either (Astra; proofs/AstraLedge.md,
 refereed). A hidden ledge θ is uniform on [0,1]; act a pays a if a ≤ θ and costs 1 beyond it. Greedy stays at the highest
 act known safe and learns nothing. Acting greedily on the greedy life's exact D halves the unsure stretch or nearly so each
 turn, failing at least a quarter of the time, and loses order log n. The best loses order log log n, by creeping: most
@@ -99,12 +99,20 @@ agent acting greedily on it, c its cost a turn (e + departure), and ε = c + E D
 
     loss of π − best loss = [ D̂(start) − D(start) ] + E Σ ε.
 
-So a guess no higher than the truth at the start, plus small residuals along the agent's OWN life, is enough, with nothing
-asked elsewhere. A high guess gives no such safety even when it is exactly right on everything lived: on the ledge,
+with D̂ zero at the end of life and any change to the critic counted in ε. So, on average over a correct belief, a guess no
+higher than the truth at the start loses at most the summed residual, with nothing asked elsewhere. This guides design. It
+can't be checked from one life: there the residuals add up to the cost paid less the first guess, and nothing more. A high guess gives no such safety even when it is exactly right on everything lived: on the ledge,
 D̂ = h/2 everywhere agrees with its own life and never leaves the first step. e itself is a safe low guess where nothing is
 known, since later costs can't be negative. The frozen price is a high guess: good near a known body, not safe in general.
-Two cautions: fresh low guesses never yet corrected can also leave an agent at rest, with large residuals; and a net that
-moves its value at beliefs it hasn't met can lose the low guess.
+Low is not safe by itself: on the ledge, D̂ = e everywhere is a true low guess and loses 249 in 1,000 turns against 4.7 for
+the best. What is needed is both: values made consistent where the agent does live, and low guesses where a better way of
+living would leave it. A net that moves its value at beliefs it hasn't met can lose the second.
+
+| turns | best | one value, always greedy on it | one improvement over greedy | D̂ = e |
+|---|---|---|---|---|
+| 10 | 2.22 | 2.28 | 2.28 | 2.95 |
+| 100 | 3.79 | 4.06 | 4.71 | 25.3 |
+| 1,000 | 4.70 | 5.05 | 7.21 | 249 |
 
 ## What one reading teaches about the act, from the critic's own uncertainty (Astra; core checked by hand)
 
