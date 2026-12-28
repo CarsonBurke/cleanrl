@@ -8239,3 +8239,265 @@ summed error by 1,000 / 10,000 rows: kernel, all rows 243.7 / 788.4, 191.3 / 408
    net, half step: 1.71x / 3.34x the kernel with all rows, rows 5,000-10,000 -> undecided
    net, with 63 old rows: 1.64x / 2.56x the kernel with all rows, rows 5,000-10,000 -> undecided
 largest step / middle step by net: 5 5 4 8 7 3; 68 s, peak 6.1 GiB
+
+== rule_dir_worth.py (Neon; mlq 48833, 48834). The simulator check was loosened after 48830/48831 failed it: the GPU's low-precision products moved acts by up to .005
+== life 0: two unseen place sets (256 places x 4 draws each, H=200, G=0.99): ep10 (rule_0's own unseen next episode) and ep10_49 (eps 10..49, lived by later rules)
+   [ep10] base sim verify: step0 max|C-py|=2.95e-03, steps0..4 med|C-py|=2.89e-04, mean 200-step ret C=199.84 py=199.04; 12.6s
+   TRUTH QUALITY [life 0 | ep10 | feedback42 | eps=0.05]:
+      FULL (raw):    rms=  7.64 | signal_share=0.724 | half-half corr=0.957 | mean=-1.05
+      FULL (demean): rms=  8.18 | signal_share=0.957 | half-half corr=0.957
+      ODD  (slope):  rms=  8.03 | signal_share=0.981 | half-half corr=0.981
+      EVEN (curve):  rms=  0.00 | signal_share=-0.410 | half-half corr=0.581 | mean=-1.05
+   TRUTH QUALITY [life 0 | ep10 | feedback42 | eps=0.20]:
+      FULL (raw):    rms= 46.32 | signal_share=0.989 | half-half corr=0.997 | mean=-29.57
+      FULL (demean): rms= 35.79 | signal_share=0.997 | half-half corr=0.997
+      ODD  (slope):  rms= 31.70 | signal_share=0.998 | half-half corr=0.998
+      EVEN (curve):  rms= 33.77 | signal_share=0.981 | half-half corr=0.994 | mean=-29.57
+   TRUTH QUALITY [life 0 | ep10 | head257x6 | eps=0.05]:
+      FULL (raw):    rms= 10.61 | signal_share=0.963 | half-half corr=0.962 | mean=-2.12
+      FULL (demean): rms= 10.40 | signal_share=0.962 | half-half corr=0.962
+      ODD  (slope):  rms= 10.18 | signal_share=0.976 | half-half corr=0.976
+      EVEN (curve):  rms=  2.98 | signal_share=0.837 | half-half corr=0.724 | mean=-2.12
+   TRUTH QUALITY [life 0 | ep10 | head257x6 | eps=0.2]:
+      FULL (raw):    rms= 50.05 | signal_share=0.999 | half-half corr=0.997 | mean=-34.76
+      FULL (demean): rms= 36.01 | signal_share=0.997 | half-half corr=0.997
+      ODD  (slope):  rms= 31.43 | signal_share=0.998 | half-half corr=0.999
+      EVEN (curve):  rms= 38.95 | signal_share=0.999 | half-half corr=0.994 | mean=-34.76
+   [ep10] all ground truth done at 265.8s
+   [ep10_49] base sim verify: step0 max|C-py|=2.23e-03, steps0..4 med|C-py|=1.29e-04, mean 200-step ret C=232.93 py=233.35; 267.9s
+   TRUTH QUALITY [life 0 | ep10_49 | feedback42 | eps=0.05]:
+      FULL (raw):    rms=  6.53 | signal_share=0.937 | half-half corr=0.939 | mean=-1.34
+      FULL (demean): rms=  6.40 | signal_share=0.939 | half-half corr=0.939
+      ODD  (slope):  rms=  6.29 | signal_share=0.966 | half-half corr=0.967
+      EVEN (curve):  rms=  1.76 | signal_share=0.681 | half-half corr=0.532 | mean=-1.34
+   TRUTH QUALITY [life 0 | ep10_49 | feedback42 | eps=0.20]:
+      FULL (raw):    rms= 37.05 | signal_share=0.998 | half-half corr=0.998 | mean=-23.31
+      FULL (demean): rms= 28.81 | signal_share=0.998 | half-half corr=0.998
+      ODD  (slope):  rms= 24.95 | signal_share=0.998 | half-half corr=0.999
+      EVEN (curve):  rms= 27.39 | signal_share=0.999 | half-half corr=0.997 | mean=-23.31
+   TRUTH QUALITY [life 0 | ep10_49 | head257x6 | eps=0.05]:
+      FULL (raw):    rms=  7.81 | signal_share=0.937 | half-half corr=0.959 | mean=-1.43
+      FULL (demean): rms=  7.72 | signal_share=0.958 | half-half corr=0.959
+      ODD  (slope):  rms=  7.56 | signal_share=0.977 | half-half corr=0.977
+      EVEN (curve):  rms=  1.96 | signal_share=0.581 | half-half corr=0.667 | mean=-1.43
+   TRUTH QUALITY [life 0 | ep10_49 | head257x6 | eps=0.2]:
+      FULL (raw):    rms= 39.83 | signal_share=0.998 | half-half corr=0.997 | mean=-27.75
+      FULL (demean): rms= 28.57 | signal_share=0.997 | half-half corr=0.997
+      ODD  (slope):  rms= 24.49 | signal_share=0.998 | half-half corr=0.998
+      EVEN (curve):  rms= 31.40 | signal_share=0.998 | half-half corr=0.995 | mean=-27.75
+   [ep10_49] all ground truth done at 496.5s
+   Route C (varied-10k): 42D regressor sv min=0.0612 med=0.0796 max=0.1077 cond=1.8
+   Route C (varied-10k) state-residualized sv (n=7209): min=0.0585 med=0.0752 max=0.0955 (kept frac=0.879)
+   Route C (kept-nonoise-10k): 42D regressor sv min=0.3260 med=0.7721 max=3.0647 cond=9.4
+   Route C (kept-nonoise-10k) state-residualized sv (n=7209): min=0.2837 med=0.6280 max=1.1825 (kept frac=0.357)
+=== life 0 | ep10 | feedback42 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 50.78+-15.60 (fit 0.95 x-0.03) | r_odd -0.22+-0.17 | sgn 0.40 | odd_gain -1.90/+6.59 | top1  -5.91 | FULL mr 49.04+-15.03 g(>0) -1.41 -> FAIL [PRIMARY BET]
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.49+-0.20 (fit 0.92 x-0.61) | r_odd -0.31+-0.14 | sgn 0.40 | odd_gain -1.62/+6.59 | top1  -6.31 | FULL mr  1.48+-0.19 g(>0) -1.34 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.04+-0.02 (fit 0.91 x-5.34) | r_odd -0.31+-0.19 | sgn 0.37 | odd_gain -1.89/+6.59 | top1  -0.44 | FULL mr  1.03+-0.02 g(>0) -1.25 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.02+-0.01 (fit 0.89 x-10.71) | r_odd -0.27+-0.18 | sgn 0.37 | odd_gain -2.21/+6.59 | top1 -13.30 | FULL mr  1.02+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 0.99 x-3.23) | r_odd -0.02+-0.16 | sgn 0.40 | odd_gain -1.35/+6.59 | top1  +6.09 | FULL mr  1.01+-0.01 g(>0) -1.07 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.96+-0.46 (fit 1.00 x-0.02) | r_odd -0.06+-0.20 | sgn 0.43 | odd_gain -0.51/+6.59 | top1  +2.65 | FULL mr  1.94+-0.45 g(>0) -0.53 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  4.30+-0.97 (fit 0.89 x-0.22) | r_odd -0.36+-0.18 | sgn 0.57 | odd_gain -0.22/+6.59 | top1  -5.84 | FULL mr  4.18+-0.93 g(>0) -0.63 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.17+-0.11 (fit 0.97 x-0.70) | r_odd -0.22+-0.18 | sgn 0.50 | odd_gain -1.02/+6.59 | top1  -7.87 | FULL mr  1.17+-0.10 g(>0) -0.97 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.60 | odd_gain +0.00/+6.59 | top1  -0.44 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10 | feedback42 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 49.77+-16.20 (fit 0.96 x-0.03) | r_odd -0.21+-0.16 | sgn 0.43 | odd_gain -7.03/+26.32 | top1 -44.39 | FULL mr 39.73+-13.12 g(>0) -19.23 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.46+-0.17 (fit 0.93 x-0.55) | r_odd -0.28+-0.12 | sgn 0.43 | odd_gain -8.03/+26.32 | top1 -37.10 | FULL mr  1.36+-0.14 g(>0) -19.08 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.04+-0.02 (fit 0.86 x-6.98) | r_odd -0.41+-0.20 | sgn 0.40 | odd_gain -7.99/+26.32 | top1 -45.73 | FULL mr  1.03+-0.02 g(>0) -15.97 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.03+-0.01 (fit 0.87 x-8.98) | r_odd -0.29+-0.16 | sgn 0.40 | odd_gain -5.25/+26.32 | top1 -78.60 | FULL mr  1.01+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 0.98 x-4.46) | r_odd -0.07+-0.15 | sgn 0.43 | odd_gain -8.28/+26.32 | top1  +5.37 | FULL mr  1.01+-0.01 g(>0) -1.09 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.29+-0.32 (fit 0.99 x+0.15) | r_odd +0.05+-0.20 | sgn 0.43 | odd_gain +1.30/+26.32 | top1  -6.80 | FULL mr  1.28+-0.23 g(>0) -8.40 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  4.03+-1.21 (fit 0.94 x-0.15) | r_odd -0.27+-0.17 | sgn 0.50 | odd_gain +1.28/+26.32 | top1  -5.56 | FULL mr  3.40+-0.97 g(>0) -14.64 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.12+-0.13 (fit 0.99 x-0.31) | r_odd -0.12+-0.21 | sgn 0.47 | odd_gain +0.05/+26.32 | top1 -33.39 | FULL mr  1.10+-0.10 g(>0) -17.29 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.57 | odd_gain +0.00/+26.32 | top1 -45.73 | FULL mr  1.02+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10 | head257x6 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 30.82+-9.35 (fit 0.86 x-0.07) | r_odd -0.36+-0.13 | sgn 0.30 | odd_gain -3.76/+8.24 | top1 -12.43 | FULL mr 29.64+-8.74 g(>0) -3.03 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.30+-0.10 (fit 0.88 x-1.16) | r_odd -0.34+-0.14 | sgn 0.37 | odd_gain -3.59/+8.24 | top1 -12.00 | FULL mr  1.29+-0.09 g(>0) -2.85 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.05+-0.01 (fit 0.77 x-10.33) | r_odd -0.47+-0.13 | sgn 0.30 | odd_gain -4.60/+8.24 | top1 -12.00 | FULL mr  1.05+-0.01 g(>0) -3.36 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.00+-0.01 (fit 0.99 x-4.46) | r_odd -0.11+-0.21 | sgn 0.43 | odd_gain -2.17/+8.24 | top1  -1.10 | FULL mr  1.00+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 0.95 x-7.70) | r_odd -0.24+-0.18 | sgn 0.47 | odd_gain -1.72/+8.24 | top1  -7.91 | FULL mr  1.01+-0.01 g(>0) -1.21 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  0.84+-0.19 (fit 0.80 x+0.70) | r_odd +0.43+-0.16 | sgn 0.63 | odd_gain +3.76/+8.24 | top1  +4.97 | FULL mr  0.85+-0.18 g(>0) +0.51 -> UNDECIDED
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  2.20+-0.34 (fit 0.85 x-0.50) | r_odd -0.41+-0.15 | sgn 0.30 | odd_gain -4.65/+8.24 | top1  +2.18 | FULL mr  2.15+-0.33 g(>0) -3.31 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.01+-0.05 (fit 1.00 x+0.05) | r_odd -0.02+-0.20 | sgn 0.43 | odd_gain -0.55/+8.24 | top1  +6.87 | FULL mr  1.01+-0.05 g(>0) -1.34 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.57 | odd_gain +0.00/+8.24 | top1 +16.19 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10 | head257x6 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 43.60+-14.63 (fit 0.97 x-0.03) | r_odd -0.16+-0.14 | sgn 0.33 | odd_gain -6.49/+26.80 | top1 -43.91 | FULL mr 33.76+-10.71 g(>0) -21.00 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.26+-0.15 (fit 0.98 x-0.35) | r_odd -0.13+-0.16 | sgn 0.37 | odd_gain -7.06/+26.80 | top1 -26.58 | FULL mr  1.19+-0.11 g(>0) -21.32 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.03+-0.02 (fit 0.94 x-4.27) | r_odd -0.25+-0.15 | sgn 0.37 | odd_gain -8.77/+26.80 | top1 -26.58 | FULL mr  1.03+-0.01 g(>0) -21.39 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.01+-0.01 (fit 0.97 x-5.57) | r_odd -0.18+-0.20 | sgn 0.43 | odd_gain -9.05/+26.80 | top1 -29.28 | FULL mr  1.00+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.04+-0.02 (fit 0.89 x-6.53) | r_odd -0.34+-0.16 | sgn 0.43 | odd_gain -4.45/+26.80 | top1 -78.66 | FULL mr  1.02+-0.01 g(>0) -0.79 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  0.96+-0.22 (fit 0.88 x+0.55) | r_odd +0.34+-0.18 | sgn 0.67 | odd_gain +6.49/+26.80 | top1  -0.24 | FULL mr  1.04+-0.18 g(>0) -9.51 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  2.66+-0.51 (fit 0.85 x-0.41) | r_odd -0.40+-0.14 | sgn 0.43 | odd_gain -6.36/+26.80 | top1 -47.61 | FULL mr  2.27+-0.39 g(>0) -21.21 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.00+-0.06 (fit 1.00 x+0.41) | r_odd +0.05+-0.20 | sgn 0.40 | odd_gain -0.99/+26.80 | top1  +1.32 | FULL mr  1.01+-0.05 g(>0) -16.78 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.50 | odd_gain +0.00/+26.80 | top1 +14.58 | FULL mr  1.02+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10_49 | feedback42 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 80.75+-30.65 (fit 0.96 x-0.02) | r_odd -0.20+-0.18 | sgn 0.43 | odd_gain -0.95/+5.12 | top1  -6.59 | FULL mr 78.05+-29.19 g(>0) -1.11 -> FAIL [PRIMARY BET]
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.76+-0.36 (fit 0.89 x-0.54) | r_odd -0.35+-0.16 | sgn 0.37 | odd_gain -1.37/+5.12 | top1 -10.22 | FULL mr  1.73+-0.34 g(>0) -1.35 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.05+-0.03 (fit 0.90 x-4.37) | r_odd -0.32+-0.17 | sgn 0.40 | odd_gain -1.69/+5.12 | top1  +3.00 | FULL mr  1.05+-0.02 g(>0) -1.41 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.02+-0.02 (fit 0.95 x-5.65) | r_odd -0.17+-0.19 | sgn 0.40 | odd_gain -1.46/+5.12 | top1  -6.43 | FULL mr  1.02+-0.02 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.00+-0.01 (fit 1.00 x+0.80) | r_odd +0.11+-0.16 | sgn 0.37 | odd_gain -0.68/+5.12 | top1  +6.59 | FULL mr  1.00+-0.01 g(>0) -0.70 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  2.50+-0.65 (fit 1.00 x+0.00) | r_odd -0.03+-0.17 | sgn 0.47 | odd_gain -0.46/+5.12 | top1  +2.68 | FULL mr  2.47+-0.62 g(>0) -0.72 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  6.05+-1.28 (fit 0.89 x-0.17) | r_odd -0.36+-0.18 | sgn 0.53 | odd_gain -0.50/+5.12 | top1  -1.37 | FULL mr  5.89+-1.21 g(>0) -0.92 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.26+-0.12 (fit 0.96 x-0.60) | r_odd -0.23+-0.15 | sgn 0.47 | odd_gain -1.19/+5.12 | top1  -5.50 | FULL mr  1.25+-0.11 g(>0) -1.23 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.70 | odd_gain +0.00/+5.12 | top1  +3.00 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10_49 | feedback42 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 78.72+-26.79 (fit 0.96 x-0.02) | r_odd -0.21+-0.16 | sgn 0.43 | odd_gain -4.99/+20.50 | top1 -34.59 | FULL mr 60.01+-21.27 g(>0) -14.85 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.68+-0.25 (fit 0.92 x-0.46) | r_odd -0.31+-0.12 | sgn 0.37 | odd_gain -6.96/+20.50 | top1 -30.31 | FULL mr  1.51+-0.20 g(>0) -15.28 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.06+-0.03 (fit 0.87 x-5.33) | r_odd -0.40+-0.19 | sgn 0.40 | odd_gain -6.85/+20.50 | top1 -20.77 | FULL mr  1.04+-0.02 g(>0) -12.83 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.03+-0.02 (fit 0.91 x-5.76) | r_odd -0.20+-0.17 | sgn 0.47 | odd_gain -2.51/+20.50 | top1 -57.30 | FULL mr  1.00+-0.02 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 0.99 x-2.38) | r_odd -0.01+-0.15 | sgn 0.37 | odd_gain -5.85/+20.50 | top1  +7.32 | FULL mr  1.01+-0.01 g(>0) -0.74 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.47+-0.42 (fit 0.99 x+0.15) | r_odd +0.07+-0.20 | sgn 0.43 | odd_gain +1.63/+20.50 | top1  +2.94 | FULL mr  1.45+-0.30 g(>0) -6.81 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  5.67+-1.81 (fit 0.94 x-0.13) | r_odd -0.29+-0.17 | sgn 0.50 | odd_gain +0.75/+20.50 | top1  -1.70 | FULL mr  4.54+-1.44 g(>0) -11.74 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.17+-0.17 (fit 0.99 x-0.25) | r_odd -0.12+-0.21 | sgn 0.47 | odd_gain -0.57/+20.50 | top1 -26.92 | FULL mr  1.14+-0.13 g(>0) -13.86 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.63 | odd_gain +0.00/+20.50 | top1 -20.77 | FULL mr  1.02+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10_49 | head257x6 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 54.47+-16.00 (fit 0.80 x-0.07) | r_odd -0.44+-0.13 | sgn 0.30 | odd_gain -3.24/+6.40 | top1 -11.39 | FULL mr 52.22+-15.02 g(>0) -2.44 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.51+-0.15 (fit 0.82 x-1.06) | r_odd -0.42+-0.14 | sgn 0.37 | odd_gain -2.92/+6.40 | top1  -8.06 | FULL mr  1.48+-0.15 g(>0) -2.17 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.07+-0.02 (fit 0.71 x-8.56) | r_odd -0.53+-0.12 | sgn 0.30 | odd_gain -3.84/+6.40 | top1  -8.06 | FULL mr  1.07+-0.02 g(>0) -2.63 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.00+-0.01 (fit 1.00 x+0.30) | r_odd -0.00+-0.21 | sgn 0.43 | odd_gain -0.88/+6.40 | top1  +4.11 | FULL mr  1.00+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 0.99 x-2.19) | r_odd -0.10+-0.18 | sgn 0.47 | odd_gain -0.06/+6.40 | top1  -5.22 | FULL mr  1.01+-0.01 g(>0) -0.52 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.04+-0.26 (fit 0.84 x+0.48) | r_odd +0.39+-0.16 | sgn 0.63 | odd_gain +2.62/+6.40 | top1  +2.86 | FULL mr  1.05+-0.24 g(>0) +0.38 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  2.87+-0.50 (fit 0.86 x-0.36) | r_odd -0.40+-0.16 | sgn 0.30 | odd_gain -3.64/+6.40 | top1  +3.43 | FULL mr  2.80+-0.47 g(>0) -2.40 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.05+-0.07 (fit 1.00 x-0.43) | r_odd -0.10+-0.21 | sgn 0.43 | odd_gain -0.67/+6.40 | top1  +6.11 | FULL mr  1.05+-0.07 g(>0) -1.05 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.57 | odd_gain +0.00/+6.40 | top1  +9.56 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 0 | ep10_49 | head257x6 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 70.52+-25.86 (fit 0.97 x-0.02) | r_odd -0.17+-0.14 | sgn 0.33 | odd_gain -4.87/+20.26 | top1 -36.25 | FULL mr 52.55+-18.23 g(>0) -16.64 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.40+-0.21 (fit 0.98 x-0.31) | r_odd -0.15+-0.16 | sgn 0.37 | odd_gain -5.51/+20.26 | top1 -22.22 | FULL mr  1.29+-0.15 g(>0) -16.93 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.05+-0.02 (fit 0.92 x-3.61) | r_odd -0.27+-0.14 | sgn 0.37 | odd_gain -7.36/+20.26 | top1 -22.22 | FULL mr  1.04+-0.02 g(>0) -17.17 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.01+-0.02 (fit 0.98 x-3.07) | r_odd -0.13+-0.21 | sgn 0.37 | odd_gain -6.26/+20.26 | top1 -13.87 | FULL mr  1.00+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.04+-0.02 (fit 0.93 x-3.97) | r_odd -0.27+-0.16 | sgn 0.43 | odd_gain -1.56/+20.26 | top1 -58.56 | FULL mr  1.01+-0.02 g(>0) -0.28 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.17+-0.31 (fit 0.91 x+0.37) | r_odd +0.29+-0.19 | sgn 0.60 | odd_gain +3.86/+20.26 | top1  -3.36 | FULL mr  1.24+-0.23 g(>0) -7.98 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  3.42+-0.77 (fit 0.86 x-0.31) | r_odd -0.38+-0.13 | sgn 0.50 | odd_gain -4.72/+20.26 | top1 -34.32 | FULL mr  2.79+-0.57 g(>0) -16.74 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.02+-0.09 (fit 1.00 x+0.27) | r_odd +0.04+-0.20 | sgn 0.47 | odd_gain -0.56/+20.26 | top1  +3.10 | FULL mr  1.02+-0.07 g(>0) -13.42 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.57 | odd_gain +0.00/+20.26 | top1  +9.52 | FULL mr  1.02+-0.00 g(>0) +0.00 -> FAIL
+Done life 0 in 671.2s!
+== life 1: two unseen place sets (256 places x 4 draws each, H=200, G=0.99): ep10 (rule_0's own unseen next episode) and ep10_49 (eps 10..49, lived by later rules)
+   [ep10] base sim verify: step0 max|C-py|=1.27e-03, steps0..4 med|C-py|=2.71e-04, mean 200-step ret C=33.81 py=33.10; 11.7s
+   TRUTH QUALITY [life 1 | ep10 | feedback42 | eps=0.05]:
+      FULL (raw):    rms=  5.18 | signal_share=0.874 | half-half corr=0.986 | mean=-0.34
+      FULL (demean): rms=  5.33 | signal_share=0.986 | half-half corr=0.986
+      ODD  (slope):  rms=  5.27 | signal_share=0.994 | half-half corr=0.994
+      EVEN (curve):  rms=  0.00 | signal_share=-0.385 | half-half corr=0.723 | mean=-0.34
+   TRUTH QUALITY [life 1 | ep10 | feedback42 | eps=0.20]:
+      FULL (raw):    rms= 19.55 | signal_share=0.987 | half-half corr=0.998 | mean=-11.33
+      FULL (demean): rms= 16.01 | signal_share=0.998 | half-half corr=0.998
+      ODD  (slope):  rms= 15.02 | signal_share=0.999 | half-half corr=0.999
+      EVEN (curve):  rms= 12.52 | signal_share=0.970 | half-half corr=0.994 | mean=-11.33
+   TRUTH QUALITY [life 1 | ep10 | head257x6 | eps=0.05]:
+      FULL (raw):    rms=  9.66 | signal_share=0.996 | half-half corr=0.996 | mean=-1.20
+      FULL (demean): rms=  9.59 | signal_share=0.996 | half-half corr=0.996
+      ODD  (slope):  rms=  9.38 | signal_share=0.998 | half-half corr=0.998
+      EVEN (curve):  rms=  2.32 | signal_share=0.959 | half-half corr=0.954 | mean=-1.20
+   TRUTH QUALITY [life 1 | ep10 | head257x6 | eps=0.2]:
+      FULL (raw):    rms= 24.14 | signal_share=0.999 | half-half corr=0.999 | mean=-11.01
+      FULL (demean): rms= 21.49 | signal_share=0.999 | half-half corr=0.999
+      ODD  (slope):  rms= 20.29 | signal_share=1.000 | half-half corr=1.000
+      EVEN (curve):  rms= 13.08 | signal_share=0.999 | half-half corr=0.996 | mean=-11.01
+   [ep10] all ground truth done at 270.8s
+   [ep10_49] base sim verify: step0 max|C-py|=1.88e-03, steps0..4 med|C-py|=3.93e-04, mean 200-step ret C=88.24 py=88.80; 272.9s
+   TRUTH QUALITY [life 1 | ep10_49 | feedback42 | eps=0.05]:
+      FULL (raw):    rms=  3.12 | signal_share=0.690 | half-half corr=0.944 | mean=-1.02
+      FULL (demean): rms=  3.24 | signal_share=0.944 | half-half corr=0.944
+      ODD  (slope):  rms=  3.22 | signal_share=0.970 | half-half corr=0.970
+      EVEN (curve):  rms=  0.00 | signal_share=-0.187 | half-half corr=0.404 | mean=-1.02
+   TRUTH QUALITY [life 1 | ep10_49 | feedback42 | eps=0.20]:
+      FULL (raw):    rms= 11.08 | signal_share=0.970 | half-half corr=0.995 | mean=-3.56
+      FULL (demean): rms= 10.57 | signal_share=0.995 | half-half corr=0.995
+      ODD  (slope):  rms=  9.86 | signal_share=0.998 | half-half corr=0.998
+      EVEN (curve):  rms=  5.06 | signal_share=0.877 | half-half corr=0.978 | mean=-3.56
+   TRUTH QUALITY [life 1 | ep10_49 | head257x6 | eps=0.05]:
+      FULL (raw):    rms=  3.95 | signal_share=0.916 | half-half corr=0.953 | mean=-0.59
+      FULL (demean): rms=  3.95 | signal_share=0.947 | half-half corr=0.953
+      ODD  (slope):  rms=  3.91 | signal_share=0.971 | half-half corr=0.978
+      EVEN (curve):  rms=  0.59 | signal_share=0.262 | half-half corr=0.399 | mean=-0.59
+   TRUTH QUALITY [life 1 | ep10_49 | head257x6 | eps=0.2]:
+      FULL (raw):    rms= 10.05 | signal_share=0.983 | half-half corr=0.991 | mean=-1.02
+      FULL (demean): rms= 10.02 | signal_share=0.991 | half-half corr=0.991
+      ODD  (slope):  rms=  9.16 | signal_share=0.995 | half-half corr=0.995
+      EVEN (curve):  rms=  4.13 | signal_share=0.931 | half-half corr=0.977 | mean=-1.02
+   [ep10_49] all ground truth done at 519.5s
+   Route C (varied-10k): 42D regressor sv min=0.0593 med=0.0740 max=0.1032 cond=1.7
+   Route C (varied-10k) state-residualized sv (n=7209): min=0.0549 med=0.0681 max=0.0929 (kept frac=0.832)
+   Route C (kept-nonoise-10k): 42D regressor sv min=0.3146 med=1.0191 max=3.7898 cond=12.0
+   Route C (kept-nonoise-10k) state-residualized sv (n=7209): min=0.2653 med=0.6601 max=2.0016 (kept frac=0.290)
+=== life 1 | ep10 | feedback42 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2  6.86+-1.81 (fit 0.87 x-0.17) | r_odd -0.36+-0.11 | sgn 0.33 | odd_gain -1.72/+4.46 | top1  -3.95 | FULL mr  6.74+-1.76 g(>0) -1.03 -> FAIL [PRIMARY BET]
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.38+-0.12 (fit 0.91 x-0.79) | r_odd -0.30+-0.16 | sgn 0.40 | odd_gain -1.27/+4.46 | top1  -0.57 | FULL mr  1.37+-0.12 g(>0) -0.80 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.03+-0.01 (fit 0.83 x-12.35) | r_odd -0.41+-0.16 | sgn 0.37 | odd_gain -2.14/+4.46 | top1  -0.57 | FULL mr  1.03+-0.01 g(>0) -1.24 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.00+-0.02 (fit 1.00 x+1.15) | r_odd +0.07+-0.17 | sgn 0.47 | odd_gain -0.20/+4.46 | top1  +3.16 | FULL mr  1.00+-0.02 g(>0) +0.13 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.05+-0.06 (fit 0.99 x-0.65) | r_odd -0.09+-0.21 | sgn 0.47 | odd_gain -0.57/+4.46 | top1  -8.15 | FULL mr  1.05+-0.06 g(>0) -0.06 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.09+-0.09 (fit 1.00 x-0.07) | r_odd -0.02+-0.18 | sgn 0.37 | odd_gain -1.52/+4.46 | top1  -0.31 | FULL mr  1.09+-0.09 g(>0) -0.62 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  6.16+-1.93 (fit 0.96 x+0.08) | r_odd +0.20+-0.16 | sgn 0.57 | odd_gain +0.67/+4.46 | top1  +4.90 | FULL mr  6.06+-1.88 g(>0) +0.17 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  0.89+-0.07 (fit 0.81 x+2.77) | r_odd +0.44+-0.20 | sgn 0.70 | odd_gain +1.91/+4.46 | top1  +8.87 | FULL mr  0.89+-0.07 g(>0) +0.68 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.53 | odd_gain +0.00/+4.46 | top1  -0.31 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10 | feedback42 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 11.39+-2.79 (fit 0.87 x-0.12) | r_odd -0.36+-0.15 | sgn 0.40 | odd_gain -4.20/+12.92 | top1 -40.75 | FULL mr 10.21+-2.42 g(>0) -7.77 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.53+-0.19 (fit 0.94 x-0.46) | r_odd -0.24+-0.19 | sgn 0.47 | odd_gain -2.50/+12.92 | top1  -1.25 | FULL mr  1.47+-0.16 g(>0) -6.99 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.04+-0.01 (fit 0.86 x-8.15) | r_odd -0.37+-0.17 | sgn 0.33 | odd_gain -6.89/+12.92 | top1  -1.25 | FULL mr  1.03+-0.01 g(>0) -8.52 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.02+-0.03 (fit 1.00 x-0.23) | r_odd +0.00+-0.17 | sgn 0.53 | odd_gain +1.09/+12.92 | top1 -10.42 | FULL mr  1.01+-0.03 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.18+-0.08 (fit 0.92 x-1.22) | r_odd -0.27+-0.20 | sgn 0.43 | odd_gain -2.44/+12.92 | top1 -10.67 | FULL mr  1.18+-0.08 g(>0) +0.00 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.13+-0.10 (fit 1.00 x+0.01) | r_odd +0.01+-0.16 | sgn 0.43 | odd_gain -2.36/+12.92 | top1 -19.98 | FULL mr  1.12+-0.09 g(>0) -2.43 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2 11.77+-3.13 (fit 0.96 x+0.05) | r_odd +0.21+-0.19 | sgn 0.57 | odd_gain +1.52/+12.92 | top1  +8.42 | FULL mr 10.71+-2.71 g(>0) -4.75 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  0.86+-0.08 (fit 0.82 x+1.99) | r_odd +0.44+-0.18 | sgn 0.73 | odd_gain +4.97/+12.92 | top1  -3.83 | FULL mr  0.88+-0.07 g(>0) -1.91 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.53 | odd_gain +0.00/+12.92 | top1 -19.98 | FULL mr  1.01+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10 | head257x6 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2  1.91+-0.41 (fit 1.00 x+0.02) | r_odd -0.04+-0.22 | sgn 0.67 | odd_gain +0.74/+7.67 | top1 +11.77 | FULL mr  1.87+-0.39 g(>0) -0.23 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.09+-0.08 (fit 0.98 x-0.62) | r_odd -0.19+-0.21 | sgn 0.60 | odd_gain -0.40/+7.67 | top1 -12.39 | FULL mr  1.09+-0.08 g(>0) -0.70 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.00+-0.01 (fit 0.98 x+6.19) | r_odd +0.10+-0.17 | sgn 0.60 | odd_gain +0.94/+7.67 | top1  +0.08 | FULL mr  1.00+-0.01 g(>0) -0.13 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.02+-0.01 (fit 0.88 x-16.51) | r_odd -0.36+-0.16 | sgn 0.30 | odd_gain -1.52/+7.67 | top1  -9.01 | FULL mr  1.01+-0.01 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.01+-0.01 (fit 1.00 x-1.33) | r_odd -0.06+-0.15 | sgn 0.53 | odd_gain +1.15/+7.67 | top1  -1.25 | FULL mr  1.01+-0.01 g(>0) +0.15 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.01+-0.09 (fit 0.99 x+0.38) | r_odd +0.13+-0.20 | sgn 0.43 | odd_gain +0.52/+7.67 | top1 -16.17 | FULL mr  1.01+-0.08 g(>0) -0.34 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  3.12+-0.60 (fit 0.92 x-0.24) | r_odd -0.36+-0.14 | sgn 0.40 | odd_gain -3.59/+7.67 | top1 -12.39 | FULL mr  3.03+-0.55 g(>0) -1.94 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.04+-0.02 (fit 0.88 x-6.23) | r_odd -0.44+-0.16 | sgn 0.43 | odd_gain -3.36/+7.67 | top1 -13.33 | FULL mr  1.04+-0.02 g(>0) -2.28 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.60 | odd_gain +0.00/+7.67 | top1  +4.60 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10 | head257x6 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2  4.15+-0.84 (fit 1.00 x-0.00) | r_odd -0.07+-0.22 | sgn 0.53 | odd_gain +1.06/+16.63 | top1 +12.48 | FULL mr  3.80+-0.72 g(>0) -5.99 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.21+-0.13 (fit 0.99 x-0.27) | r_odd -0.17+-0.21 | sgn 0.47 | odd_gain -1.63/+16.63 | top1 -21.48 | FULL mr  1.19+-0.12 g(>0) -5.69 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  0.99+-0.01 (fit 0.96 x+5.21) | r_odd +0.17+-0.18 | sgn 0.60 | odd_gain +2.73/+16.63 | top1  +1.49 | FULL mr  0.99+-0.01 g(>0) -3.73 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.04+-0.03 (fit 0.95 x-3.48) | r_odd -0.23+-0.20 | sgn 0.43 | odd_gain -3.52/+16.63 | top1 -37.76 | FULL mr  1.03+-0.02 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.05+-0.03 (fit 0.94 x-2.97) | r_odd -0.23+-0.16 | sgn 0.37 | odd_gain -1.32/+16.63 | top1 -32.51 | FULL mr  1.08+-0.04 g(>0) +0.00 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.12+-0.18 (fit 0.99 x+0.18) | r_odd +0.11+-0.21 | sgn 0.60 | odd_gain +1.22/+16.63 | top1 -44.89 | FULL mr  1.11+-0.16 g(>0) -1.06 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  6.60+-1.67 (fit 0.97 x-0.07) | r_odd -0.23+-0.16 | sgn 0.33 | odd_gain -5.28/+16.63 | top1 -21.48 | FULL mr  6.08+-1.40 g(>0) -7.03 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.06+-0.04 (fit 0.93 x-2.51) | r_odd -0.35+-0.18 | sgn 0.30 | odd_gain -5.01/+16.63 | top1 -50.80 | FULL mr  1.06+-0.04 g(>0) -6.45 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.53 | odd_gain +0.00/+16.63 | top1 +12.07 | FULL mr  1.01+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10_49 | feedback42 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 14.77+-4.18 (fit 0.91 x-0.09) | r_odd -0.30+-0.23 | sgn 0.37 | odd_gain -1.04/+2.28 | top1  -9.94 | FULL mr 14.53+-4.07 g(>0) -1.03 -> FAIL [PRIMARY BET]
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.62+-0.28 (fit 0.97 x-0.29) | r_odd -0.17+-0.20 | sgn 0.43 | odd_gain -0.82/+2.28 | top1  +0.34 | FULL mr  1.61+-0.27 g(>0) -0.92 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.03+-0.02 (fit 0.96 x-3.77) | r_odd -0.19+-0.17 | sgn 0.40 | odd_gain -0.70/+2.28 | top1  +0.34 | FULL mr  1.02+-0.02 g(>0) -0.86 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.00+-0.03 (fit 1.00 x+0.29) | r_odd +0.08+-0.16 | sgn 0.50 | odd_gain +0.46/+2.28 | top1  -0.01 | FULL mr  1.00+-0.03 g(>0) -0.02 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.02+-0.07 (fit 1.00 x+0.28) | r_odd +0.12+-0.18 | sgn 0.43 | odd_gain +0.17/+2.28 | top1  -0.25 | FULL mr  1.04+-0.07 g(>0) -0.03 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.32+-0.18 (fit 0.98 x-0.28) | r_odd -0.12+-0.16 | sgn 0.40 | odd_gain -0.87/+2.28 | top1  -5.34 | FULL mr  1.32+-0.17 g(>0) -0.58 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2 14.49+-6.27 (fit 0.87 x+0.09) | r_odd +0.40+-0.18 | sgn 0.47 | odd_gain +0.76/+2.28 | top1  +7.63 | FULL mr 14.26+-6.08 g(>0) -0.09 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  0.87+-0.08 (fit 0.85 x+1.51) | r_odd +0.40+-0.16 | sgn 0.60 | odd_gain +1.06/+2.28 | top1  +2.66 | FULL mr  0.87+-0.08 g(>0) +0.08 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.37 | odd_gain +0.00/+2.28 | top1  -5.34 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10_49 | feedback42 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 23.03+-5.86 (fit 0.91 x-0.07) | r_odd -0.31+-0.25 | sgn 0.33 | odd_gain -3.28/+7.36 | top1 -29.64 | FULL mr 20.30+-4.45 g(>0) -3.42 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.87+-0.28 (fit 0.98 x-0.19) | r_odd -0.15+-0.21 | sgn 0.40 | odd_gain -2.61/+7.36 | top1  +6.23 | FULL mr  1.76+-0.23 g(>0) -3.20 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  1.02+-0.02 (fit 0.99 x-1.08) | r_odd -0.07+-0.16 | sgn 0.53 | odd_gain +0.05/+7.36 | top1  +6.23 | FULL mr  1.01+-0.02 g(>0) -1.56 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.04+-0.06 (fit 1.00 x-0.26) | r_odd -0.02+-0.17 | sgn 0.60 | odd_gain +1.65/+7.36 | top1 -12.85 | FULL mr  1.01+-0.05 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.17+-0.14 (fit 1.00 x-0.19) | r_odd -0.06+-0.18 | sgn 0.50 | odd_gain -0.73/+7.36 | top1 -12.64 | FULL mr  1.29+-0.16 g(>0) +0.00 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.52+-0.28 (fit 0.97 x-0.31) | r_odd -0.17+-0.12 | sgn 0.50 | odd_gain -1.06/+7.36 | top1 -16.63 | FULL mr  1.48+-0.22 g(>0) -1.17 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2 25.36+-11.29 (fit 0.88 x+0.07) | r_odd +0.37+-0.21 | sgn 0.57 | odd_gain +2.77/+7.36 | top1 +28.75 | FULL mr 22.55+-8.78 g(>0) -0.36 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  0.90+-0.12 (fit 0.90 x+0.94) | r_odd +0.32+-0.18 | sgn 0.60 | odd_gain +2.77/+7.36 | top1  -3.76 | FULL mr  0.91+-0.10 g(>0) -0.06 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.47 | odd_gain +0.00/+7.36 | top1 -16.63 | FULL mr  1.01+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10_49 | head257x6 | eps=0.05 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2  6.05+-1.48 (fit 0.99 x+0.04) | r_odd +0.03+-0.22 | sgn 0.57 | odd_gain +0.46/+3.17 | top1  +7.07 | FULL mr  5.96+-1.43 g(>0) -0.07 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.31+-0.22 (fit 1.00 x-0.14) | r_odd -0.13+-0.22 | sgn 0.57 | odd_gain +0.16/+3.17 | top1  -5.26 | FULL mr  1.30+-0.21 g(>0) -0.23 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  0.99+-0.02 (fit 0.99 x+2.33) | r_odd +0.08+-0.20 | sgn 0.50 | odd_gain +0.23/+3.17 | top1  +0.18 | FULL mr  0.99+-0.02 g(>0) -0.18 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.04+-0.02 (fit 0.90 x-6.32) | r_odd -0.33+-0.14 | sgn 0.40 | odd_gain -0.77/+3.17 | top1  -1.31 | FULL mr  1.03+-0.02 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  0.97+-0.03 (fit 0.97 x+1.88) | r_odd +0.17+-0.17 | sgn 0.63 | odd_gain +1.07/+3.17 | top1  -0.94 | FULL mr  0.98+-0.03 g(>0) +0.18 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  1.36+-0.23 (fit 1.00 x-0.06) | r_odd +0.00+-0.21 | sgn 0.47 | odd_gain -0.38/+3.17 | top1  -5.73 | FULL mr  1.36+-0.23 g(>0) -0.49 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2  9.82+-2.68 (fit 0.99 x-0.03) | r_odd -0.16+-0.20 | sgn 0.37 | odd_gain -1.03/+3.17 | top1  -5.26 | FULL mr  9.67+-2.59 g(>0) -0.65 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.07+-0.06 (fit 0.96 x-1.48) | r_odd -0.28+-0.19 | sgn 0.40 | odd_gain -0.81/+3.17 | top1  -6.84 | FULL mr  1.07+-0.06 g(>0) -0.67 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.57 | odd_gain +0.00/+3.17 | top1  +0.92 | FULL mr  1.00+-0.00 g(>0) +0.00 -> FAIL
+=== life 1 | ep10_49 | head257x6 | eps=0.2 ===
+    C  direct rows (varied, h=200)     ODD err^2/t^2 16.45+-6.17 (fit 1.00 x-0.00) | r_odd -0.06+-0.18 | sgn 0.53 | odd_gain +0.60/+7.54 | top1 +16.62 | FULL mr 14.07+-4.25 g(>0) -0.63 -> FAIL
+    C  direct rows (varied, h=20)      ODD err^2/t^2  1.79+-0.44 (fit 1.00 x-0.07) | r_odd -0.11+-0.17 | sgn 0.53 | odd_gain +0.12/+7.54 | top1 -14.57 | FULL mr  1.66+-0.33 g(>0) -0.58 -> FAIL
+    C  direct rows (varied, h=1)       ODD err^2/t^2  0.97+-0.03 (fit 0.94 x+2.94) | r_odd +0.22+-0.21 | sgn 0.47 | odd_gain +0.76/+7.54 | top1  +3.28 | FULL mr  0.97+-0.03 g(>0) +0.01 -> FAIL
+    A  TD7 critic (rows 1k..10k)       ODD err^2/t^2  1.13+-0.05 (fit 0.87 x-2.40) | r_odd -0.35+-0.16 | sgn 0.37 | odd_gain -2.37/+7.54 | top1 -10.17 | FULL mr  1.10+-0.04 g(>0) +0.00 -> FAIL
+    A  TD7 critic (last 1k)            ODD err^2/t^2  1.09+-0.07 (fit 0.98 x-0.83) | r_odd -0.14+-0.16 | sgn 0.57 | odd_gain -0.37/+7.54 | top1 -12.76 | FULL mr  1.25+-0.09 g(>0) +0.00 -> FAIL
+    B  Matern 1-step + TD7 V           ODD err^2/t^2  2.06+-0.51 (fit 0.99 x-0.08) | r_odd -0.05+-0.19 | sgn 0.33 | odd_gain -1.83/+7.54 | top1  +1.92 | FULL mr  1.95+-0.40 g(>0) +0.05 -> FAIL
+    C  direct rows (KEPT no-noise 200) ODD err^2/t^2 23.79+-7.94 (fit 0.99 x+0.02) | r_odd +0.08+-0.23 | sgn 0.47 | odd_gain -0.60/+7.54 | top1 -14.57 | FULL mr 20.30+-5.64 g(>0) -0.22 -> FAIL
+    C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.08+-0.12 (fit 0.99 x-0.32) | r_odd -0.13+-0.22 | sgn 0.50 | odd_gain -0.53/+7.54 | top1 -18.47 | FULL mr  1.07+-0.09 g(>0) -0.50 -> FAIL
+    constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.53 | odd_gain +0.00/+7.54 | top1  -1.24 | FULL mr  1.01+-0.00 g(>0) +0.00 -> FAIL
+Done life 1 in 691.1s!
