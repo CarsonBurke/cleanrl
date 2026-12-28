@@ -467,3 +467,12 @@ Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. 
 The weight is the ratio of two forecast scores of the same rows, under the prior and under the prior shifted to M + H(D_t − D_0)'M, C + H(D_t'CD_t − D_0'CD_0)H', H = CD_0(D_0'CD_0)†. Two rank-one writes a row; no critic, no visit weight, and it holds for acts without noise.
 
 - *It is exact on average over bodies and, I expect, of no use for one known body* (lead). A life has one body, and its rows do not average over the belief. The two laws part as the belief sharpens: for a fixed change of way the shift is a fixed number of units while the spread falls like 1/√n, so the ratio grows without limit. It says where a change of way *can* be read without trying it: within what is still unsure about the body.
+
+**The length of a step can come out of the objective** (example by Astra; checked by simulation, not refereed). A body has two unknown coefficients. A way with setting t in [0, 1] shows at every turn the same alignment error z = θ₀ + tθ₁, and each turn keeps a share exp(−z²/2) of the productive state. The pay at the end of N turns is (a + bt) times what is left, a, b > 0. If the belief has independent centred coefficients with variances p and v, the honest worth is
+
+    J(t) = (a + bt) / √(1 + N(p + vt²)),   best at t = min(1, b(1 + Np)/(aNv)).
+
+- A critic that puts in the mean alignment says a + bt and goes all the way to t = 1. The honest mean starts with the same slope if p = 0, bends down at once, and stops by itself. *No rate, no limit on the move and no price on doubt was put in.*
+- The scale is 1/√(Nv): the more turns the same unknown is met, and the less is known along the move, the shorter the step. With d independent such directions the root becomes det(I + N Cov z_t)^½. As rows along the move bring v down, the step grows.
+- The unknown is the *same* at every turn. The mean over bodies must be taken once over all N turns, not once a turn; averaging each turn on its own gives another law.
+- *What it does not show.* That our agents fail for this reason. It is one body law, chosen so that most settings are poor. The bend is a consequence of that belief, and other beliefs bend up or not at all. It also picks the best setting held for a whole stroke. An agent that may change it at once can try a t to learn θ₁, and only the worth with the belief in the state counts that.
