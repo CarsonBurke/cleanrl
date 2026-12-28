@@ -1,0 +1,59 @@
+# One life, an unknown law, and a total loss that stays bounded
+
+**Claim.** There is a body whose dynamics hold two unknown numbers w and where an agent with no added noise, bonus or schedule, living one life of any length T, loses in all at most a fixed amount against the best agent that was told w. The bound is the same for every w and T. Astra's theorem, refereed by check-rotation, who gave the proof of the bounded part below. By hand, not in Lean.
+
+## The body
+
+Each patch of ground i hides a fixed W_i = (U_i, V_i), uniform on the unit disc, drawn at birth and met once. With act a in [-1, 1] and h(a) = w0 + w1 a, 0 <= w0 +- w1 <= 1:
+
+    z = h(a) U_{i+1} + sqrt(1 - h(a)^2) V_{i+1}
+    x' = x/4 + a + U_i + z/4,        pay = -x'^2 - 2 a^2.
+
+The agent sees x' and z. The act steers the place and also which part of the next patch shows. For known w the best value is quadratic with four numbers, at every horizon, and the best act is explicit (`proofs/AstraFiniteRead.md`).
+
+z looks the same in law for every act and every w. What tells w is what z foretold: U_{i+1} is known exactly one turn later.
+
+## The agent
+
+It uses the best controller for its present estimate of w, one coefficient update a turn. The estimate is where the two results differ.
+
+| Estimate of w | Total loss against the agent told w |
+|---|---|
+| least squares of 4 z U on (1, a) | O(log T) |
+| any w that every completed pair still allows, chosen from completed pairs only | bounded, uniformly in w and T |
+
+The second uses that the unseen V must fit in the disc, so each completed pair says exactly
+
+    |h(a) - U z| <= sqrt((1 - U^2)(1 - z^2)).
+
+## Why the second is bounded
+
+- *Edge.* Let h = cos t, rho = 1 - |W|^2 (uniform on [0, 1]) and phi, t - phi the angles from W to the two directions. The lower end misses h by rho cos phi cos psi - sin phi sin psi + sqrt((sin^2 phi + rho cos^2 phi)(sin^2 psi + rho cos^2 psi)), psi = t - phi. If t <= sqrt(e), take rho <= e and |phi| <= sqrt(e); otherwise rho <= e and phi in the middle third of (0, t). Either way the miss is at most C e with chance at least c e^(3/2). The upper end has chance at least c e.
+- *Directions.* The allowed set is convex and holds w. If its diameter passes 2L it holds w + L v for some unit v. The acts vary by themselves, since the next act depends on the fresh z: their Gram grows linearly but for an exponentially small chance. So on a fixed share of turns the act sees v, and each such turn rules out w + L v with chance at least c L^(3/2), whatever went before. With a finite net of directions, P(diameter > 2L) <= C exp(-c n L^(3/2)) + C exp(-c n).
+- *Sum.* E diameter^2 <= C n^(-4/3), which can be summed. The loss of a turn is at most a constant times the squared error of w, with first and last turns included. For each w other than (1, 0) the rate is n^(-2). 4/3 can't be improved for "any allowed w" at w = (1, 0).
+
+The Bayes agent for any prior on w, told T, has average loss no larger over its prior. The agent acting on the posterior mean from completed pairs has the bound at every w.
+
+## Simulated
+
+2,000 lives (`bamdp/one_life_exact.c`), estimate = mean of the allowed set's corners. Total loss; the cost itself is about .27 a turn.
+
+| w | 256 turns | 1,024 | 4,096 | 16,384 |
+|---|---|---|---|---|
+| (.5, .45) | .054 | .063 | .066 | .066 |
+| (.5, -.45) | .060 | .072 | .074 | .075 |
+| (.2, .15) | .059 | .063 | .063 | .064 |
+| (.7, .02) | .121 | .140 | .145 | .147 |
+| (.8, .2) | .211 | .239 | .248 | .251 |
+
+The referee took the allowed w *farthest* from the truth: 2.0 at (1, 0) after 3,000 turns, the worst of five tried.
+
+Keeping only two numbers, the estimate moved just far enough to be allowed by each new pair, is far slower (`bamdp/one_life_two.c`): 2.4 at (.5, +-.45) after 16,384 turns and still rising.
+
+## What it doesn't give
+
+- **The constants are useless.** The log bound says nothing before about 10^14 turns. It proves a rate.
+- **Steering for knowledge hardly matters here.** An agent that knows w but ignores what its act will show loses at most 6e-5 a turn, in four w tried. So no unusual act appears.
+- **It lives on exact support**: no noise, a known disc, and chance right up to its edge. If the law is off by e, the allowed set can become empty; widening each interval by e keeps it valid but leaves an error of that order for ever. Least squares degrades gently.
+- **The form of the law is known.** Two unknown numbers in a known formula are far from HalfCheetah.
+- **New places do two jobs**: they centre the error, and they make the acts vary. On ground met again both can stop. Fresh places are enough, not necessary: independence can be weakened to conditional moments, and to a floor on the chance of coming near the disc's edge.
