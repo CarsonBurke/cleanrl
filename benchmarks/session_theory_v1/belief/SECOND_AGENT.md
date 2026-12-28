@@ -38,15 +38,15 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 - **A belief about the best way's worth alone fails too, already at the first slope** (Astra; checked by hand). Two turns, θ and Z independent standard normal and fixed for life. First pay −½a², landing Y = Z + (1 + λa)θ, last pay θb − ½b². Whether λ is +1 or −1, the told Q* is the same function of the body, −½a² + ½θ², and so is the whole worth of the resting way. The resting rows are the same too. Yet the best first act is worth −½a² + ½T(a), T = (1 + λa)²/[1 + (1 + λa)²], with slope +¼ or −¼ at rest. The sign of the best departure is decided by what an act makes the *landing* say about what matters later, which no belief on Q, of either kind, holds.
 - So the row to believe in is landing and pay together, with their covariance with the worth. Astra's second draft has this. Reading old rows again, as in the lead's, gives the worth of new ways but not what a new landing will *tell*, so it does not repair this one.
 
-**What has to be kept of a row.** (Astra; checked by number in `checks/news_by_channel.py`, not refereed.) Let Y be the row, landing and pay together, S its covariance before it is read, H the covariance of a later best act with it, K the bend there, all other rows held fixed. Its news for that use is
+**What has to be kept of a row.** (Astra; checked by number in `checks/news_by_channel.py`; refereed, repaired.) Let Y be the row, landing and pay together, S its covariance before it is read, H the covariance of a later best act with it, K the bend there, all other rows held fixed. Its news for that use is
 
     F = ½ tr K H S⁻¹ H'.
 
 - *Only H and S enter,* not the weights. The covariances among a fixed set of outputs (the rows' readings, their slopes in the act, the later best acts) update by themselves with each row, exactly. New features need new links.
-- *For one use, at most as many readings as act numbers matter:* six of HalfCheetah's eighteen. With Z = K^½HS^−½, keeping r readings loses half the sum of the squared singular values left out. Many uses can need all of them.
+- *For one use, as many mixtures of the row as there are act numbers are enough:* six of HalfCheetah's eighteen. With Z = K^½HS^−½, keeping r readings loses half the sum of the squared singular values left out. Many uses can need all of them.
 - *At rest, where H = 0, keep how H changes with the act.* Keeping only what has a price today can lose the whole decision.
-- **How much the landing tells against the pay cannot be had from counting 17 and 1.** The share can be anything from 0 to 1, and which is read first changes it: with pay = Z and landing = θ + Z, pay alone tells nothing of θ, the landing half, both all of it. It has to be measured under a law.
-- *The value equation does not tie worth to body by itself.* A row of it ties them along that row only. At rest with pay θa − ½a² it reads 0 = 0 whatever slope the worth is given. If the later act is wrong for the body, √(2F) is off by at most the root mean square of that error in K.
+- **How much the landing tells against the pay cannot be had from counting 17 and 1.** The share can be anything from 0 to 1, and which is read first changes it: with θ and Z independent of equal variance, pay = Z and landing = θ + Z, pay alone tells nothing of θ, the landing half, both all of it. It has to be measured under a law.
+- *The value equation does not tie worth to body by itself.* A row of it ties them along that row only. At rest with pay θa − ½a² it reads 0 = 0 whatever slope the worth is given. If a wrong later act â stands in for the body's own best act a*, the √(2F) computed with â is off by at most the root mean square of â − a*, measured in K.
 
 *What a move does, exactly, for a given body.* With P the way's landing operator, μ its visits, Rf the summed excess of f over its mean along the way, L = ∂_aP, b = u'd for a move d:
 
@@ -56,7 +56,7 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 
 L Rb is how the act changes what later turns gain from the move. It is not a function of (g, V, u, K). **It is the act slope of a second critic whose pay is b, so rows with varied acts can teach it without a model of the landing.** The second derivative along a move is then read from lived rows: on one small chain, from 1,000,000 rows with varied acts and no landing model, −.951 against a true −.942 (`checks/step_from_rows.py`).
 
-**Slope over bend is not yet the right step** (lead; exact critics, 400 random six-place chains a line, `checks/step_on_many_bodies.py`, not refereed). Median share of the best gain on the line, and how often the step loses pay, for the move d = u/K:
+**Slope over bend is not yet the right step** (lead; exact critics, 400 random six-place chains a line, `checks/step_on_many_bodies.py`; refereed, repaired). Median share of the best gain on the line, and how often the step loses pay, for the move d = u/K:
 
 | how sharply acts move landings | K alone | loses | both critics | loses |
 |---|---|---|---|---|
@@ -64,10 +64,12 @@ L Rb is how the act changes what later turns gain from the move. It is not a fun
 | 1.5 | .80 | 36% | .85 | 32% |
 | 4 | far below 0 | 82% | far below 0 | 67% |
 
-- *The bend is exact and does not save a step beyond where it holds.* Where acts move landings sharply the third and later terms rule, and in over half those chains the line bends upwards at the start, so the quadratic says to go on for ever.
+d is u/max(K, .3), and the step is capped at 3 where the bend is not downward. At strength 4 some place needs the floor in 84% of chains, and most losses with both critics (219 of 268) are capped steps. Where K ≥ .3 everywhere the losses are 9% and 16% at strength 1.5, and 28% and 31% at 4. For a random upward move they are 13% and 13%, and 46% and 41%.
+
+- *An exact bend is not enough.* Often it is not downward, and then slope over bend names no step at all. Where it is downward the step still loses in 50 of 174 chains at strength 4, since the line is not a parabola that far out. On these chains the second critic does not make the step safer once K is safely positive.
 - So "how far" is again a question of what is not known: how the slope and the bend change further on. A step fixed from one place's numbers cannot answer it, whichever numbers. An agent that moves a little, reads again and moves on does not need the whole answer at once, but then how much to move before reading again is the same question, smaller.
 
-**No facts from the way now held, however many, give a safe step** (Astra; checked by hand, not refereed). Acts in [−1, 1]², pay −½|a − r(cos x, sin x)|² with 0 < r < 1, landing 2·arctan(λa₁^k), k ≥ 3, way p_t = (t, 0). For every λ the best way's whole worth is the same, the held way's whole worth at t = 0 is the same, and so are all its slopes and bends, the resting rows, and all act derivatives of the landing there below order k. The gain is
+**For a move that helps at some places and hurts at others, no facts at the way now held give a safe length** (Astra; refereed, repaired: the first title said no facts at all do, which is false). Acts in [−1, 1]², pay −½|a − r(cos x, sin x)|² with 0 < r < 1, landing 2·arctan(λa₁^k), k ≥ 3, way p_t = (t, 0). For every λ the best way's whole worth is the same, the held way's whole worth at t = 0 is the same, and so are all its slopes and bends, the resting rows, and all act derivatives of the landing there below order k. The gain is
 
     rt[1 − (λt^k)²]/[1 + (λt^k)²] − ½t²,
 
@@ -75,17 +77,18 @@ with slope r and second derivative −1 for all λ. For λ = 0 the step r is bes
 
 - *What this rules out is one positive length good for every λ.* Under any fixed belief over finite λ, short enough steps still gain on average. With only E[λ²] known and z = t^k, the gain is at least rt(1 − z²E[λ²])/(1 + z²E[λ²]) − ½t². So a law on the unseen part does price the length.
 
-- *What the belief says instead.* With G(t) the slope of mean pay along the line, the mean gain of a step is ∫₀ᵗE[G(s) | rows]ds. A best step lies where that mean slope crosses 0 downwards, the largest such area if there are several, and not at slope over bend. This is for a way then kept; that later choices answer to what is read adds to it.
-- *It can be finite without a limit put in by hand.* If the law makes worth along the line a stationary Gaussian process whose covariance is smooth and whose slope dies out with distance, a positive slope read at 0 gives a mean gain that rises, peaks and falls back to 0. But the length at which it peaks is the law's. If the law over bodies does not say it, a chosen kernel would, and that is a setting again.
+- **Facts at the way held do give safe moves of another kind** (referee). For any two ways, exactly, g' − g = the mean of A_p(s, p'(s)) over the places the *new* way visits. So a move with A_p ≥ 0 at every place cannot lose, however the visits change. Here a = r(cos x, sin x) gains ½r² for every λ, while (t, 0) hurts where cos x < t/(2r). The trouble starts when shared weights force one move on all places, or when A_p is not known at places the new way will reach. A life has both troubles.
+- *What the belief says instead.* With G(t) the slope of mean pay along the line, the mean gain of a step is ∫₀ᵗE[G(s) | rows]ds. A best step lies where that mean slope crosses 0 downwards, the largest such area if there are several, or at the end of the allowed range, and not at slope over bend. This is for a way then kept; that later choices answer to what is read adds to it.
+- *It can be finite without a limit put in by hand.* If the law makes worth along the line a stationary Gaussian process whose covariance is smooth and whose slope dies out with distance, a positive slope read at 0 gives a mean gain that rises, peaks and falls back to 0. But the length at which it peaks is the law's: with a squared-exponential covariance it is one length scale, whatever the size of the slope read. If the law over bodies does not say it, a chosen kernel would, and that is a setting again.
 - *Reading more does not make steps shorter or longer in any fixed order.* It only makes the expected gain of the best choice no smaller.
 
 So every one of the open quantities, levels at near places, the worth of a better way, the step, comes back to one object: **how what happens at one place and act bears on others not yet lived, which is the law over bodies.** One life can test such a law on what it lives next. It cannot do without one.
 
 ## Which law can one life test? One about steps, and only across gaps it has crossed
 
-*Lead's idea; its strong form was broken by Astra. Both examples checked by number in `checks/law_on_steps.py`, not refereed.*
+*Lead's idea; its strong form was broken by Astra. Checked by number in `checks/law_on_steps.py` and `checks/past_the_edge.py`; refereed and repaired, except the part on short extensions.*
 
-**The idea.** The worth of a way is one number a life. A hidden shift U in it ("What no old row can see") is one draw, so how large such shifts tend to be is hardly learnt. How one step bears on another is shown at many rows. Worth, the best way and the gain of a change are functions of the step map, once objective and way are given. So put the belief on the body, landing and pay, and let the belief on worth follow from it with no scale of its own.
+**The idea.** What is drawn once in a life, such as a shift U shared by all places, shows its value if it is tried, but never how large such shifts tend to be. That is so for steps as for worth. What is drawn many times does show its scale: ties between rows, but also the gains of many comparable changes of the way. One step map feeds all of them, which is the reason to put the belief there, on landing and pay. The belief on worth then follows from it with no separate scale, but is graded on its own claims: each change of the way tests one.
 
 **What broke.** "100,000 rows are 100,000 tests of how steps are tied" is false.
 
@@ -93,13 +96,17 @@ So every one of the open quantities, levels at near places, the worth of a bette
 - *Even inside the band some of the law stays unknown for ever.* For a step with covariance η·exp(−α|h|)/(2α), ever denser rows fix η and never α: the KL between α = 1 and 3 stops at 1.45 however many rows, while between η = 1 and 1.3 it grows without end (23.7 at 1,500 rows).
 - *When a tie is learnt, exactly* (two laws under test, places chosen as one likes): the wrong one's odds go to 0 just when Σ(1 − ρ_i) diverges, ρ_i the overlap of the two forecasts of row i. A repeat of an exact row has ρ = 1 and adds nothing.
 
-**What survives, and is of use.** Just past the edge of what has been tried the width needs only the part that is learnt: at a gap h it is ηh to leading order, whatever α. At .01 the variances for α = 1 and 3 are .0099 and .0097, at 1 they are .43 and .17.
+**Short extensions are not safe either, in general** (Astra; checked by number). A first version said that just past the edge of what has been tried the width needs only what is learnt. That holds for the family above (at a gap .01 the variances for α = 1 and 3 are .0099 and .0097, at 1 they are .43 and .17) and fails for its near neighbour. Take the covariance η·exp(−α|h|)/(2α) + ρη(|h| − L)₊·exp(−α(|h| − L)). On a band of length L every ρ gives the same law. Yet the variance just past it is (1 − ρ²) times that of ρ = 0 at any gap however small, and the mean shifts too: the new part is tied to the *far end* of the band.
 
-- **So short extensions of the band can be priced honestly from the life itself, and long ones cannot.** Each extension, once made, grades the next. This is shown for this one family of laws.
-- That is a reason, from the belief, for an agent to widen what it does step by step. *But* a paying way behind a gap where the near side says nothing good would not be reached so, and only the law at birth can send an agent across.
+- *What makes short extensions honest* is that something fresh, of a size that has been read inside, comes in with every bit of new ground, whatever is known of the whole band. That is an assumption about the body, stronger than smoothness and not the same as it. Granted it, with p derivatives known at the edge, the variance grows as h^{2p+1}, and for a change at many places at once it needs the joint matrix of the fresh parts and not their single sizes.
+- *A very smooth law errs the other way:* it may claim to know all beyond the edge.
+- *For an average over places,* the honest upper width without knowing the ties is the average of the single widths, as if all errors were one. Dividing by √m is the optimistic end.
+- *Even then* a paying way behind a gap where the near side says nothing good would not be reached so.
 - An error in one fact used N times costs N times its size, so its variance grows as N² and not N.
 
 *The physics helps less than hoped.* If the whole step were affine in the torque, seven acts at a place would fix it for all acts. Only the acceleration is, between contacts: x'' = a + x² from rest already gives at²/2 + a²t⁶/120 + …
+
+*A grade that sees false certainty.* If a miss δ is shared by n rows and the law says independent errors of sd σ, the joint evidence against the law is nδ²/(2σ²), half the square of the widths by which the mean is off. At δ = .1σ and 1,000 rows that is 5 nats, and only .005 a row. So forecasts must be scored jointly over many rows. For acts never tried no score helps.
 
 *Also open:* small errors in steps can grow into large ones in worth, and in part U features with one-step forecasts within 10% of each other gave opposite signs for a change.
 
