@@ -1179,6 +1179,18 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
 - Every episode starts upright. These seven lives turn over, learn to run on the back, and do so for 90 episodes or more, though the same learner earns three to four times as much upright. None of the seven came back.
 - So the comparisons above, four lives each, mostly count who fell over early. "Above v5 on four of four" stands as a count and says little about the lesson. Among lives that end upright, v5 has 5356 / 5911 / 5747. With one turn and no discount there are 4083 to 6281 (four lives), and with stretches 2991 to 7666 (fifteen lives, middle one 5835). No ranking follows.
 - This is the case the whole work is about. The loss is some 4,000 a thousand turns for as long as the life lasts, and what is missing is knowledge the agent could get by acting: its critic says the back is best, from rows of its own clumsy upright turns. An agent that counts what it would learn, over the turns it has left, should pay a few poor episodes to find out. A better critic of the present rule cannot tell it that.
+- *What getting up would risk and win* (`price_of_getting_up.py`; saved lives only: the learning curves of the 22 lives that ended upright stand in for practice from nothing, against the mean curve of the seven on their back; those 22 are picked for having ended upright, so this prices success, not its chance):
+
+| switch at episode | won over the rest of 100 (middle life) | deepest loss on the way (middle) | chance of success that pays for the try |
+|---|---|---|---|
+| 10 | +218,000 | −5,700 | .03 |
+| 20 | +174,000 | −6,900 | .04 |
+| 40 | +95,000 | −9,000 | .09 |
+| 60 | +29,000 | −10,100 | .26 |
+| 80 | −5,900 | −10,800 | none |
+
+  So early in life a belief need only give a few per cent to the other way being good, and the case for trying fades with the turns left, without anyone setting a schedule.
+- *A mean learning curve is not enough to decide it* (Astra; checked by hand). A safe way pays 1. The other pays aθ − 2a² for a in [−1, 1], one try shows θ, six turns are left. Belief A has θ = ±2, belief B has θ = 0 with chance .75 and ±4 with chance .125 each. Mean, spread, and the mean pay after the try (0, then .5) are the same. Under A the best to be had is .5, so never try. Under B it is 2 with chance .25: trying is worth −1 + 5·.25 = +.25, so try. What counts is E(best pay once known − pay of the safe way)₊, the part of the outcomes one would keep. The agent's own past gains alone do not fix it. It needs a law that ties what one way taught to what another may still hold.
 
 **What this says about the agent.**
 
