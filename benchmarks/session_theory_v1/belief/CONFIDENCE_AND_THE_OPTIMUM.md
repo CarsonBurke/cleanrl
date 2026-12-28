@@ -62,8 +62,24 @@ which uses only the act taken and can be estimated from what it shows. So there 
 
 *Limit.* If the strength of the signal itself is wrong, rho = 1 is compatible with opposite conclusions about untried acts, and nothing on the led life bounds the loss.
 
+## 5. Many turns: the loss is at most the error in the confidence
+
+**Astra's result; steps rechecked and tested on small four-turn problems, review pending.** Class of `proofs/AstraErasePrice.md`: a fixed body theta seen through known linear noiseless displays, motion known and independent of it, a free compensator, and the same informed benchmark under every prior.
+
+Let the working belief be Gaussian with covariance C_q. Let the truth be Gaussian given hidden local scales lambda, with covariance C_lambda. Suppose that, as matrices over all directions jointly,
+
+    C_lambda >= alpha_lambda C_q  (0 <= alpha <= 1)   and   E_p (theta - m)(theta - m)' <= beta C_q  (beta >= 1).
+
+Then, for a life of any length,
+
+    (cost of acting on q) / (best cost) <= beta / E alpha.
+
+Beta is the price of being too sure, 1/alpha of being too unsure, and each is paid once and not per turn. If the truth is nowhere less uncertain than told, eta <= 0 and only beta is left. More generally, for any prior p that is Gaussian given lambda and any working q, eta <= U(C_q) - E U(C_lambda), with q free to learn local scales and change its motions as it goes.
+
+*Why ratios measured on one's own life aren't enough.* Both conditions cover directions never tried. The led life can measure beta along what it reads. Nothing it reads shows alpha at an untried act; that part is a physical assumption in the prior. In the example of section 3 it is alpha that fails.
+
 ## What this doesn't settle
 
 - For a 10,000-turn noise-free body the KL bound is empty: given the actual body the landing is a point. The identity in section 2 is the useful form, and a bound from the value's slope times the miss is the form to work out.
-- Section 4 is for one reading and one guess. Which laws make the first bracket small over many turns, for a body with contacts and an unknown signal strength, is open.
+- Section 4 is for one reading and one guess, and section 5 for motion that is known and doesn't depend on the unknown body. A body whose unknown part also steers it, as in locomotion, is open.
 - The local-amplitude belief under test gives a forecast at every history and act, so it does define a joint law of lives under any policy, though perhaps not the law of any fixed body. That needs exact agreement on repeats and forecasts that don't depend on the order of the same queries. Evidence from one life can't check either; Gaussian-process mixtures have both by construction.
