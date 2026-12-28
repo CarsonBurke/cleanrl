@@ -43,6 +43,25 @@ This uses the law of the agent's own tape and not of σ's, and it is sharp. One 
 
 These are facts about the true laws, not a way to compute g.
 
+## If the belief mends quickly, a try costs days and not a life
+
+(Astra; checked by hand, not yet refereed.) A body with fresh restarts. Let σ live its first n turns, up to a restart, and then compare going on as σ with going back to π from birth. H is what those n turns showed. d_b(H) is the pay still to come from σ less that from π, under law b, given H. Two things matter:
+
+- **mended:** ε = E_p[ max(d_p − d_q, 0) ] is small. After the n turns the belief no longer underrates σ against π.
+- **not too surprised:** no run of those n turns is more than e^K times as likely under the truth as under the belief.
+
+Let τ live those n turns and then take whichever way q prefers. If the agent does at least as well as τ under its own belief, up to δ, then with Δ the range of pay a turn
+
+    loss_p(π) − loss_p(σ)  ≤  ε + nΔ + e^K (δ + nΔ).
+
+*Why.* Under q, what τ can gain after the n turns is at most δ plus the n turns given up. Under the truth that gain is at most e^K times as large, what q still misjudges is ε, and the n turns are given up once more. ∎
+
+Life's length has gone, except through δ. Only one comparison is needed, at the moment of entering, and only the surprise of the first n turns counts, not that of the whole gait.
+
+**What has to be mended is the comparison of the two ways.** Good forecasts of σ's next steps need not give that.
+
+**An average is not enough.** If K is only the mean surprise (the KL), the bound is false. A first reading costs c and shows a good sign (1 a turn from then on, R in all) or a bad one (0), the safe way pays 0. The belief gives the good sign chance c/R, so it may as well decline. If its true chance is K/log(R/c), the KL is about K, one row mends everything, and the agent still loses about K R / log(R/c). What counts is how surprised the belief would be exactly where going on is worth it.
+
 ## The size of a try, from pay alone
 
 (Refereed; exact sums agree.) θ = ±1 is hidden, equally likely to the agent, s > 0. A first move x costs k x²/2 and shows a sign with mean θ x/√(s² + x²). A last act b in [−1, 1] shows a sign with mean θb and pays that sign less b²/2. Against an agent told θ the loss is exactly
