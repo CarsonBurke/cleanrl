@@ -8,7 +8,7 @@ Only the act is chosen. Everything our agents set by a rate is determined there 
 
 | what moves | in the optimal agent | in agents v1 to v6 |
 |---|---|---|
-| belief about the body | b' is Bayes' rule. For a model linear in its weights: weight change = P φ / (s² + φᵀPφ) × miss, with P the uncertainty left in the weights and s² the row noise. Each row counts once. | Adam at 1e-3, 8 batches of 256 old rows a turn, weight decay 1e-4 |
+| belief about the body | b' is Bayes' rule. For a model linear in its weights with jointly Gaussian weights and noise (otherwise this is only the best linear estimate): weight change = P φ / (s² + φᵀPφ) × miss, with P the uncertainty left in the weights and s² the row noise. Each row counts once. | Adam at 1e-3, 8 batches of 256 old rows a turn, weight decay 1e-4 |
 | worth of places | the solution of the equation for the present belief; nothing to tune, only solved more or less fully | Adam at 3e-4, 4 batches a turn |
 | average pay | part of the same solution | its own rate, 3e-3 |
 | rule | the act where the worth is highest. When a row changes the worth, that act moves by K⁻¹ × (change in the slope), K the bend of the worth in the act, up to a box face | Adam at 3e-4, 4 batches a turn, gradient clipped at .5 |
@@ -20,7 +20,7 @@ The formula for the rule is the first-order change of a maximum at an interior p
 
 **In the body, a prior.** For squared error and a model linear in its weights, start at zero and follow the gradient for a time t. Along a direction in which the rows have total strength λ, that learns the fraction 1 − exp(−tλ) of what the rows say. Bayes learns λ/(λ + s²/v), v the prior variance. With t = v/s² the first is never below the second and at most 1.30 times it, for every λ. So rate × number of steps is a prior variance over row noise, set without saying so. (A known result on early stopping and ridge. For Adam on a net it is only an analogy.)
 
-**In the rule, distrust of the worth.** If the worth were right, going straight to the best act would be best. In v5 a faster actor did worse (124,190 against 305,091 over a life). A small rate limits how far the rule runs on errors. The optimal agent needs no such limit, because an uncertain slope is already shrunk by the belief, and so is the move that follows from it.
+**In the rule, distrust of the worth.** If the worth were right, going straight to the best act would be best. In v5 a faster actor did worse (124,190 against 305,091 over a life). A small rate limits how far the rule runs on errors. The optimal agent needs no such limit. The part of its move that uses what it knows is already shrunk where the slope is uncertain. The part that serves learning can grow with uncertainty, so the whole move need not shrink (Astra).
 
 **In the worth, a compromise with a moving target.** The rate decides how late it follows.
 
@@ -33,6 +33,16 @@ The update by uncertainty was in our results for the belief from early on, and t
 - Bayes' update is optimal for the right family of bodies. Exact writes in the last layer alone made slopes worse (`WHAT_TEACHES_THE_SLOPES.md`), and solving the value head exactly gave no better direction (`WHY_IT_STALLS.md`). Exact updating of too small a memory is not optimal updating.
 - For a memory too small to hold the posterior, Bayes no longer fixes the write. The best write is then the one after which the rest of the life pays most. That is a choice, and the only place where a write is chosen.
 - Removing the rates does not supply the missing worth of memory (`WHAT_IS_MISSING.md`). It does supply what that needs: P says what a row is about to teach.
+
+## What a coarse uncertainty costs
+
+(Astra. Algebra checked by hand; `bamdp/coarse_gain.py` finds no violation in 20,000 random cases.) Unknown θ and row noise are jointly Gaussian, the wanted act is Bθ, the loss is ½|a − Bθ|² in a metric H, and the acts do not change what is read. Replace the prior covariance P once, at birth, by any P̃ with l P ≤ P̃ ≤ u P and l ≤ 1 ≤ u, for example one factor per layer, and write every row with the gain P̃ implies. The extra loss of a decision is then at most
+
+    (u − l)² / (4 l u) × the loss that even exact Bayes has there.
+
+Neither the number of weights nor the number of rows enters. A factor of 2 either way costs at most 56% more than Bayes' own loss, a factor of 10 at most 24.5 times it.
+
+It does not yet cover our case. Refactoring the uncertainty after each row is a new approximation every time, and in a life the acts do decide what is read.
 
 ## What follows for a network
 

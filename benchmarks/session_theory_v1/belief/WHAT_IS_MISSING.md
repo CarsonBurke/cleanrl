@@ -48,6 +48,32 @@ Two limits on that reading:
 2. Fitting forecasts better cannot supply this.
 3. The agents are weak at the contrast between acts at one place. v5 ranks places well (correlation about .9). For acts ±.1 around its own it has no skill, and for ±.5 a middling one (about .47, see point 5a of `WHY_IT_STALLS.md`).
 
-## What is open
+## An exact split by memory
 
-Do the lived rows already say which nearby acts are better? TD7 reaches about 10,000 with none of the missing parts. Its first 25,000 acts are random, so its tape is also richer. Either its critic ranks acts well, and then the first fault is in how we learn from rows (Neon), or it does not, and then ranking single changed acts is not what a climb needs and our reading of the stall is wrong. The same measurement on TD7's critic (`bamdp/hc_act_worth.py`) separates these. It changes the next design either way.
+(Astra; checked by hand.) Let Z be everything the agent carries: place, time, rows, weights. Let b be the law of the body given Z, whatever the agent itself says it is. Let c be the law after the next act and row but before anything is discarded, and b' the law given the memory actually kept. With the true optimal V and Q,
+
+    loss against Bayes = Σ E[ V(s, b) − Q(s, b, a) ] + Σ E[ V(s', c) − V(s', b') ].
+
+The first sum is acting worse than the memory allows, the second is erasing something that would have changed a later act. Both are at least zero, and the sum telescopes.
+
+**Agents v1 to v6 keep every row of their life, so they erase nothing. Their whole loss is in the first sum: they act worse than their own memory allows.** That includes failing to take acts for what those would teach. It does not say how much is misreading and how much is not looking. A memory of weights alone, writing each row once, would put loss in the second sum as well.
+
+## A prediction that failed
+
+The third point above suggested the stall comes from weak contrasts between acts. The same measurement on TD7's own critic after 100,000 turns, with TD7 earning 10.6 a turn (jobs 49201, 49207, 49208; one seed, 160 places, places taken from fresh episodes of the saved rule):
+
+| change of one joint | TD7, agreement at 20 / 50 turns | v5 |
+|---|---|---|
+| ±.1 | .15 / .11 | −.03 / +.09 |
+| ±.5 | .48 / .46 | .47 / .47 |
+
+TD7 ranks single acts about as well as v5 and earns more than twice as much. **So this skill at the end of a life does not explain the gap.** It could still differ on the way up, which was not measured: near a rule's own best act the slopes that remain are small and hard to read for anyone.
+
+## Tape or learner?
+
+TD7 differs from our agents both in its tape, whose first 25,000 acts are random, and in how it learns. Swapping the random start separates them. Written before the runs (100,000 turns, seed 1, mean return over the last 20,000 turns):
+
+- TD7 without the random start (1,000 random acts): above 7,000 means the learner matters most, below 5,500 the tape. Between is undecided. Lead's guess: above 7,000, 70% sure.
+- v4 and v5 with 25,000 random acts first: a gain of more than 1,500 on their last 20,000 turns (v4 4,860, v5 3,990) means the tape matters for them. Lead's guess: less than that, 65% sure.
+
+One life each, and lives with the same rules have differed by a factor of two over 20,000 turns, so only large differences count. A random start is not a proposal for the agent.

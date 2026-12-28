@@ -43,7 +43,7 @@ Continue only while h_j>0, setting
 
 **Theorem.** Rest is optimal exactly as long as the first nonpositive h has not occurred strictly earlier and h_n≥0. At the first equality rest still wins for that horizon. With one more turn it loses. At a first strict crossing, D_n>k, an arbitrarily small first move followed by the response in (5) beats rest. When a shorter life can beat rest, a longer life can at least wait and use that policy. These statements decide whether permanent rest is optimal. They do not specify the global policy far above onset.
 
-For any fixed n≥2 there is a unique g_c>0 for which D_n=k and h_j>0 for j<n. Indeed D₂=g/k. All coefficients in (4)–(5) are nonnegative and nondecreasing in g up to the first singularity, D_j is strictly increasing in g for j≥2, and as h_{j−1} falls to zero the term g C_{j−1} diverges. At fixed g>0, C_j increases by at least 1/k, so a sufficiently long finite life eventually crosses. With one turn left there is no learning to use.
+For any fixed n≥2 there is a unique g_c>0 for which D_n=k and h_j>0 for j<n. Indeed D₂=g/k. All coefficients in (4)–(5) except h_j = k − D_j, which falls, are nonnegative and nondecreasing in g up to the first singularity, D_j is strictly increasing in g for j≥2, and as h_{j−1} falls to zero the term g C_{j−1} diverges. At fixed g>0, C_j increases by at least 1/k, so a sufficiently long finite life eventually crosses. With one turn left there is no learning to use.
 
 **Proof.** Put F_j(x,m)=(A_j x²+2B_j xm+C_j m²)/2. This is a quadratic upper comparison, not a claim that the full value is quadratic. The variance shortfall is
 
@@ -135,7 +135,7 @@ At g=g_c the linear formula is singular. Here a³ ~ (c_n+B_{n−1})m₀/(2J₄).
 
 With one fixed unknown offset η in place of all ε_t, rest on turn one reads η. A nonzero command of size a on turn two reads θ exactly by subtraction. On turn three the command θ/k earns an expected incremental v/(2k) when m₀=0, while the preceding added expected cost is ka²/2. In this comparison the shared level cancels from total pay and the expected contribution of the small carried command is zero. Thus rest loses for n≥3 at every v>0. Arbitrarily small exact probes need not give an attained optimum on a continuous action set.
 
-With a common independent offset **plus** fresh variance σ², disclosing the offset for free can only help. In that more informative experiment apply (4) with g=v²/σ². If it permits no improvement over rest, neither does the original problem. This sufficient condition need not be sharp.
+With a common independent offset **plus** fresh independent N(0,σ²) errors, independent of the offset and of θ, disclosing the offset for free can only help. In that more informative experiment apply (4) with g=v²/σ². If it permits no improvement over rest, neither does the original problem. This sufficient condition need not be sharp.
 
 With one fixed smooth remainder depending on the command, a small difference can read θ plus the remainder's own slope. Neither the independent-noise formula nor the exact subtraction argument generally applies. In particular the identity (2) requires the right conditional residual law even if the simulator itself is deterministic.
 
