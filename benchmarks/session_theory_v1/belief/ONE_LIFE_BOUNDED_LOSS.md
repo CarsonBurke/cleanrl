@@ -50,7 +50,7 @@ The referee took the allowed w *farthest* from the truth: 2.0 at (1, 0) after 3,
 
 Keeping only two numbers, the estimate moved just far enough to be allowed by each new pair, is far slower (`bamdp/one_life_two.c`): 2.4 at (.5, +-.45) after 16,384 turns and still rising.
 
-**Four numbers are enough** (Astra, `proofs/AstraDiscCompressAlt.md`; not refereed yet). Every pair says w0 + w1 a <= R for its act. Keep one such limit for each sign of the act, and let the estimate be where the two lines cross. When a new pair rules that point out, it replaces the kept limit of its sign. The squared error is O((1 - w0)^2 / n^2), so the total loss is again bounded. Simulated (`bamdp/one_life_four.c`, 2,000 lives, 16,384 turns, flat at the end but for the starred ones):
+**Four numbers are enough** (Astra, `proofs/AstraDiscCompressAlt.md`; refereed by check-rotation). Every pair says w0 + w1 a <= R for its act. Keep one such limit for each sign of the act, and let the estimate be where the two lines cross. When a new pair rules that point out, it replaces the kept limit of its sign. The squared error is O((1 - w0)^2 / n^2), so the total loss is again bounded. Simulated (`bamdp/one_life_four.c`, 2,000 lives, 16,384 turns, flat at the end but for the starred ones):
 
 | w | all allowed w | four numbers | two numbers |
 |---|---|---|---|
@@ -61,7 +61,11 @@ Keeping only two numbers, the estimate moved just far enough to be allowed by ea
 | (.8, .2) | .251 | .049 | 1.70* |
 | (1, 0) | .91* | .021 | not run |
 
-The four-number estimate starts at w = (1, 0), the clearest body. That is why it wins when w0 is large and loses when it is small.
+The four-number estimate starts at w = (1, 0), the clearest body. That is probably why it wins when w0 is large and loses when it is small.
+
+The simulation takes the nearest allowed point where the proof clips the slope. The rate 1/n^2 and the bounded loss hold for both. The factor (1 - w0)^2 is uniform only for clipping, which is the safer read-out.
+
+**More than two unknown numbers** (check-rotation, by hand). For a law w . f(a) <= 1 with p unknown numbers, p kept limits, one for each of p narrow windows of acts, still give a squared error of order 1/n^2, if each window is visited with a fixed chance and near-tight rows come in proportion to the gap. This is a rate for the estimate, not for the loss. The windows are chosen by hand there, so it is no part of an agent. Open past two: taking every act, whether good acts visit enough different places by themselves, and whether fewer limits could do.
 
 ## What it doesn't give
 
