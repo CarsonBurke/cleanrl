@@ -72,6 +72,12 @@ Departures must now alternate to be read well, because the drift hides whatever 
 
 This is the opposite of "Holding a draw" above. Holding helps when one reading lumps many turns together. It hurts when each turn is read and the level drifts. The memory must track the level along with the target; one that takes the level as constant failed badly.
 
+## When the agent reads slopes instead of pay
+
+(Astra's proof, independently refereed: `proofs/AstraScaleDraw.md`; check: `bamdp/draw_check.py`.) Everything above is for an agent that learns from pay. Suppose instead it reads the slope of Q at the act it took, and that slope is read equally well at every act. Then departing teaches the actor nothing. With a known bend and best acts inside the limits, acting on a fresh draw costs exactly twice what acting on the mean does. At the limits it can cost far more.
+
+So the actor's own stored spread is not a reason to vary its acts. Any reason has to come from whatever produces the slope. That the spread should follow how poorly the body and value fits read the slope is a conjecture here, not a result.
+
 ## What this doesn't show
 
 - It is local. It prices the slope next to the present rule, and says nothing about a distant better rule.
