@@ -118,14 +118,15 @@ Fewer updates are worse in all three (the .99 entry for turns 60,000 to 70,000 i
 
 ## It is the networks
 
-(Neon, `/var/tmp/oab/neon/bisect_v5_td7.py`; 100,000 turns, seed 1.) Both lives use all of TD7's learning rules: discount .99, delayed copies, smaller of two critics, replay by size of miss, one critic update a turn.
+(Neon, `/var/tmp/oab/neon/bisect_v5_td7.py`; 100,000 turns, seed 1.) All three lives use TD7's learning rules: discount .99, delayed copies, smaller of two critics, replay by size of miss.
 
-| networks | mean return, episodes 1–10 | 11–20 | last printed* | job |
+| networks | critic / actor updates a turn | mean return in each block of 10,000 turns | last 20,000 | job |
 |---|---|---|---|---|
-| v5's | 1900 | 4664 | 5226 | 49257 |
-| TD7's, encoder included | 3143 | 9063 | 9584 | 49256 |
+| v5's | 1 / .5 | −177 1040 2455 3011 3597 4041 4539 4739 4906 5068 | 4,987 | 49257 |
+| v5's | 8 / 4 | 1001 3442 3965 4953 5315 5518 5797 5948 6059 6105 | 6,082 | 49258 |
+| TD7's, encoder included | 1 / .5 | −487 1631 3979 5480 6926 7962 8711 9086 8692 8913 | 8,803 | 49256 |
 
-*The log prints every fifth episode, so the columns are the first ten printed episodes (to turn 46,000), the next ten (to 96,000), and the last one.
+Eight times the updates help our networks early and still leave them 2,700 below.
 
 With TD7's networks the harness reproduces TD7 (9,331 and 9,815 in the last 10,000 turns of the two noisy TD7 lives). With ours, the same learning rules give v5's old level. One life each, but a factor of nearly two.
 
@@ -138,3 +139,18 @@ With TD7's networks the harness reproduces TD7 (9,331 and 9,815 in the last 10,0
 3. TD7's networks with v5's own learning rules (average pay, live targets, one critic, even replay, 8 / 4): above 7,500 (50% sure, a coin toss).
 
 If 1 and 2 both come out as guessed, the likely reading is that a worth which sees an act through what the act is foretold to do carries over from tried acts to untried ones. That reading would need its own test. Against it already: v4 judges acts through a learnt body and stalls, and TD7's skill at single acts was no better than v5's.
+
+Neon's guesses, also written before the runs: 1 below 7,500 (70%); 2 above 7,500 (65%); 3 below 6,000 or unstable (75%, against mine).
+
+This split is a diagnosis. TD7's encoder is not on the way to the optimum and will not be built in.
+
+## The update as an act
+
+(From a conversation the user shared; the checks are ours.) Let the agent choose its act *and* what it writes into its weights, both judged by the pay of the rest of life. This is the goal as already set, state (place, weights) and one objective. What follows from it:
+
+- **The worth of a write** is V(s', c) − V(s', b'), everything after it learnt on: the second sum of the split by memory above. It needs no learning rate and no separate objective for learning.
+- **With all rows kept and reading free, no write beats the exact belief.** Whatever is computed from the rows can still be computed later from b', so V(s', c) ≤ V(s', b'). Choosing the write matters only through limits of memory and of computing. Our agents keep every row, so their loss is in what they work out from the rows.
+- **Forecasts can be compared on one life, pay cannot.** The log score of what comes next adds up over life, and two whole ways of learning can be scored on the same rows, each learning as it goes. A mixture of them loses at most log(1/w) nats against any one of them. Pay under the way not lived is never seen. So a score can say which way of learning leans towards the real body, and cannot say what that is worth.
+- **Scoring each part by itself can miss.** Two changes may be useless alone and good together. Judged by the best way of going on, a first change that only pays with a second still gets its worth; judged by the present way of going on, it does not. For parts changed at the same moment only the joint change can be judged.
+
+Not taken over: reweighting ways of acting by the exponential of their return. That is not inference and does not say what an untaken act would have paid.

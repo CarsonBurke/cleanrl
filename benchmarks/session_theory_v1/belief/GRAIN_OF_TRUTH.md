@@ -61,6 +61,20 @@ So C is Δ times the expected time to find out, plus the rest of that episode. A
 
 σ is a device of the proof. Nothing here is to be built into the agent.
 
+## A promise that is being kept costs nothing
+
+(Astra; checked by hand, not yet refereed.) Δ E_r L above is too pessimistic. In the same restarting body the exact charge under r is **the expected pay of π's last L turns, minus what the test itself was paid in its L turns**. Days on which the test did well cost nothing, even if they never show which body it is.
+
+Let U be a ceiling on what any rule can earn in an episode, on every body in question, and B the width of the range of episode pay. If every run of episodes that has not yet contradicted p has paid within b *in total* of U per episode, then
+
+    C ≤ b + B,        however long it takes to tell p from r.
+
+The run of kept promises costs at most b, and the one episode that breaks the promise at most B. *What it does not cover:* bodies on which more can be earned than p promises. For exactly repeating episodes and one true body with best episode pay U_p,
+
+    C ≤ B + E_r[ m · max(U_θ − U_p, 0) ],        m = episodes before the first contradiction.
+
+So being unable to tell bodies apart costs only when the other body offers more than the promise that is being kept. In HalfCheetah no common ceiling is known, so there only the exact charge (last L turns against the test's pay) may be used.
+
 ## Many unknowns
 
 Rough orders only: life pay 10⁶, w ≈ ρ^d for d unknowns known to a relative width ρ, a misfit costing a share ρ² of pay, C fixed. Best bound as a share of life pay:
@@ -73,6 +87,24 @@ Rough orders only: life pay 10⁶, w ≈ ρ^d for d unknowns known to a relative
 | 100 | 92% | 99.6% |
 
 It says something for a handful of unknowns and nothing for a network's weights taken one by one. The number of unknowns enters only through surprise: if the true bodies are drawn from a law with at most twice the agent's density, w is ½ in any dimension, and the promise is then an average over that law. **So the bound rewards a belief that already leans towards real bodies, not one that is open to everything.**
+
+### When the unknowns act separately, their number need not multiply
+
+(Astra; checked by hand, not yet refereed.) The table charges w for getting *all* unknowns right at once. That is only needed if they matter jointly. Fix the two rules, learning included, and let G(θ) = J_θ(σ) − J_θ(π). Suppose G = Σ g_i(Z_i(θ)), with g_i ≥ −C_i, and the belief's marginal on each Z_i is at least w_i times the truth's. With w the **smallest** w_i,
+
+    loss_p(π)  ≤  loss_p(σ) + [ (1 − w) Σ C_i + δ ] / w,        δ = J_q(σ) − J_q(π).
+
+*Proof.* g_i + C_i ≥ 0, so E_q(g_i + C_i) ≥ w_i E_p(g_i + C_i) ≥ w E_p(g_i + C_i). Add up: E_q G ≥ w E_p G − (1 − w) Σ C_i, and E_q G = δ. ∎ The Z_i need not be independent, and the joint weight on the truth may be zero. If the split holds only up to an error e(θ), add |E_p e| + |E_q e| / w.
+
+In the table's rough terms, with C = 100 *for each* unknown, 10 unknowns now give about 2% of life instead of 34% or more, and 100 give about 9% instead of 92% or more.
+
+A second form needs no split. Against an agent told the body, the loss is a sum, over the places π walks, of what each act gives up there: never negative. If for each such term the belief's law of whatever the term depends on is at least w times the truth's, then
+
+    loss_p(π) ≤ [ D(q) + δ ] / w − D(p),        δ here the shortfall against the best rule under q,
+
+with D the worth of being told the body at birth. It is loose where D(q) is large.
+
+**The hard part is the premise.** It is about effects on pay *through the learner*: one shared memory, one body whose joints push on each other. Separate skills are free of the product even if all of them matter; a gait that works only when many things are right together is not. How far HalfCheetah is the one or the other is not known.
 
 ## What it says about the goal
 
