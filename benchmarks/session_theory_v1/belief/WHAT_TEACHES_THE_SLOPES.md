@@ -499,3 +499,20 @@ This settles what the correction box left open for the held way. Before any scor
 - *The act slopes disagree.* The slope direction of A, B and C has a cosine with LifeQ's of .005 to .042 on agent 1 and −.012 to .004 on agent 2 with 4,000 rows. The 16,000-row values are void. So at least one of them is of little use, and the gains above do not tell which.
 
 *Guesses scored.* Lead: pass 35% (it failed); A below C in 4/4 (right); φ above .9 in 3+/4 (wrong, 0/4 at 16,000 rows); B's unseen misses positively tied in 3+/4 (right, 4/4); long returns beat one-step targets on fixed features (wrong, much worse in most); held landings beat C in 3+/4 (wrong, 2/4) and LifeQ in 2+/4 (wrong, 0/4). Neon: fail 70% (right); A beats C (right); φ above .9 (wrong); anchored beats raw landings in 3+/4 (right, 3/4); anchored beats C (wrong, 2/4) and LifeQ in 1 or 2 (wrong, 0).
+
+### How noisy lived pay is on HalfCheetah (Neon, jobs 49361 and 49367)
+
+Saved rows only: four twin lives of the v5 agent, three windows of 16 episodes each. The twins share one stream of random departures, so they are not four independent answers. The departures were replayed from the generator and match the tape at the 192 coordinates that could be checked. A read is the departure's score times the pay of the next K turns, less a baseline fixed before the act. The test asks whether the slopes from two halves of a window agree better than with fresh departures drawn from the same law.
+
+| K | noise S, no baseline | mean by age | mean by age + LifeQ | windows above chance (18 linear inputs, last baseline) |
+|---|---|---|---|---|
+| 10 | 42 | 9.4 | 4.7 | 0 of 12 |
+| 100 | 411 | 86 | 49 | 2 of 12 |
+| 1,000 | 2,464 | 453 | 443 | 0 of 12 |
+
+- *Nothing can be read in 16 episodes*, not even from the next 10 turns, with departures of .1. The test itself works: on the motor cost alone, where S is .1, the halves agree at .6.
+- *The baseline that matters is the age of the episode.* LifeQ halves what is left at 10 turns and does nothing at 1,000.
+
+*What it means for the writer on lived pay alone.* With k joints, p unknowns, bend κ and departures of size σ, trying costs about kκσ²T/2 and not knowing about S²p/(2κσ²), up to logs. The best σ makes the sum S√(kpT), whatever the bend. For kp = 648 (18 inputs a joint) and a pay of about 5 a turn, the loss falls to a tenth of the pay after about 500 million turns at S = 443, and about 58,000 at S = 4.7. This is a rough count under the assumptions of that writer, not a bound on every agent. It says that the writer with the guarantee is of no use here as it stands. A critic is not a convenience. It replaces the pay of far turns, and with it nearly all the noise, at the price of its own error, which then has to be bounded.
+
+*Guesses.* Lead: no signal at 1,000 turns (right); a baseline cuts S less than 2 times at 1,000 turns and more than 5 times at 10 (right only if the first is counted from the mean by age and the second from no baseline). Neon expected a clear signal at 10 turns in at least 8 of 12 windows (wrong, 0).
