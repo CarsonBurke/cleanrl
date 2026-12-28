@@ -76,7 +76,7 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 | TD7's shape without | .083 | 1.21 | 7.2 | 5.9 |
 
 - **All three wrongly foretell low pay, and more rows of the poor life hardly mend it:** v5's shape promised 4.3 at turn 20,000 too. Its forecast of the pay is off by 57% although pay is almost exactly forward speed less a small cost of the act, which it foretells to 1% on its own rows.
-- **They are sure of it.** With the noise learnt from own rows, the squared miss is 270 to 920 times what the belief states, thousands of nats a turn. Read as a belief, such a net gives the better gait practically no weight, w ≈ 0, and none of the bounds with w promises anything.
+- **They are sure of it.** With the noise learnt from own rows, the squared miss is 270 to 920 times what the belief states. If a belief gives the true value weight w, its squared miss is at most (1 − w)/w times its variance (Astra). So a belief with these forecasts would give the truth a weight below about 1/270 to 1/920. **It does not show that the weight is nil:** the forecasts were frozen, and the misses of many rows may all come from one wrong thing that a single row would mend. They must not be added up as if each were fresh evidence. What counts is how fast the belief recovers once it meets such rows, which was not measured.
 - The lead's guess (error 3 to 6 times, pay at most 15% low) was far off. So was Neon's on size (4 to 8 times, 15 to 35% low), right in direction.
 - The shape that foretells own rows best foretells the better gait's pay worst. **Own rows did not show this.** TD7's kind of net leans more towards the real body off the path. Whether that is why it earns more is a guess.
 
@@ -91,6 +91,12 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 - **Even so, its body promises the good twins' way nearly twice its own pay**, step by step at their true places. So a false low promise for single steps does not explain why it stays stuck. In the harder case above it could: there v5's shape promises the better gait less (4.3) than the poor life already earns (4.9).
 - Guessing no change of place and the mean pay gives errors of 1.4 on the good twins' rows against the net's 1.0, so off the path the net is only a little better than knowing nothing.
 - The lead's guess (2 to 4 times, pay within 20%) was wrong again; Neon's (5 to 15 times, pay 40 to 70% low) was right.
+
+**Too sure or too unsure, which costs more?** (Astra; checked by hand.) The score of a forecast punishes too little doubt far more than too much. Pay has no such fixed preference. Example: pay x²/2 to see xθ + noise of variance 1, then guess θ at half the squared error. θ has variance v, the agent believes u. It buys x² = max(1 − 1/u, 0), and loses against the right doubt
+
+    v [t(u) − t(v)]²/2 + max(1 − v, 0) t(u),        t(u) = max(1 − 1/u, 0).
+
+With v = 1, too little doubt costs nothing and too much up to ½. With v large, extreme certainty costs about v/2, extreme doubt only 1/(2v). In this example too much doubt never costs more than 1, too little has no ceiling. But no fixed safety factor is right: not knowing the scale belongs in the belief itself.
 
 What follows for the design: a belief must know that it does not know a place it has not been to. One noise level learnt on the path and used everywhere cannot. And the shape of the body net decides what is promised off the path, so it is part of the belief and not a detail.
 
