@@ -322,3 +322,13 @@ however the acts were chosen and however few directions they read. At an exact s
 *Counterexample with nothing uncertain.* One state for T turns, pay −½(a − 1)². The family is Q = h_t v + ua − a²/2 − ½, h_t the share of turns left, and it holds the truth at v = 0, u = 1. Start at 0. The act is 0, so the row's feature for u is 0; the solve puts the miss into v and leaves u = 0; the next act is 0 again. The lived rows are read ever better, and the life loses T/2.
 
 So value rows alone can leave an agent stuck though the law of the body is given. What the rows must be tied to is the *slope of worth in the act*. Either acts differ, or the slope is read from what is known of the pay and the landing. An honest agent told this body would do the second at once.
+
+**Charging only what the present act needs** (Astra; checked by hand, not refereed). Let W_i = K_i⁻¹ᐟ²B_iL be what the act at row i reads from the weights, so its true gap is at most ½|W_i(w_i − w*)|². Let F be the solved equations with their starting term, A_sec their mean slope between w* and w_i, D_i = Λ + Σ_past xx', and λ_i the smallest ‖R D_i^½‖² among R with R A_sec = W_i, infinite if there is none. Then on every tape
+
+    gap_i ≤ (λ_i/2) · ( |F(w_i)| + |start(w*)| + |Σ_past x·miss| )²,   lengths in D_i⁻¹,
+
+and with misses of light tails (scale σ) the last length squared is at most σ²[log det(D_i/Λ) + 2 log(1/β)] at all times at once with chance 1 − β, however the acts were chosen.
+
+- λ_i is the number that matters: **how well the tape reads what this act is about to use.** Two things make it large. The acts' directions were not lived (the counterexample above, λ infinite), or V = x − γy nearly cancels a direction that x reads well.
+- *It answers the doubt about the belief, in the simplest case.* Let the lived signal along one direction fade as x_i = 1/√i, so the tape knows only log i about it. If the act's need fades alike, W_i = 1/√i, then Σλ_i grows like log log T: next to nothing is lost. If the need stays, W_i = 1, it is about T/log T. A belief that settles stops teaching its own worth, and as long as acts stop needing that worth equally fast, one life is enough.
+- Not shown: that need and signal do fade alike on a given body, or that A_sec stays well behaved with a network's features.
