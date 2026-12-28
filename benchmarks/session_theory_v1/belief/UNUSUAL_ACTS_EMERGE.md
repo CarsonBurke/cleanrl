@@ -112,7 +112,23 @@ Start from the simplest agent that reads its belief: greedy, u = E rho. It uses 
 - **How much later acts use what is learnt sets the threshold.** If they follow u = lambda m, the worth of a small first step is u^2 times -1 + (2 lambda - lambda^2) k sum_{j<=h-2} (1 + k lambda^2)^j. At lambda = 0 it is -1 whatever the life: the habit that ignores its belief.
 - **At exactly zero the slope is zero by symmetry**; the worth curves upward instead. A step either way pays, but a pure slope step from exactly zero stays.
 
-**What this leaves open.** The improvement uses the value at beliefs the greedy life never reaches: there E rho stays 0. Two critics, or two actors, that agree along that life and differ elsewhere can't be told apart by it, neither by return nor by forecasting. Something must carry the value of knowing to a belief not yet held. It can be the known form of the value in the belief, or other ties the same life has already learnt and used.
+**What this leaves open.** The improvement uses the value at beliefs the greedy life never reaches: there E rho stays 0. Two critics, or two actors, that agree along that life and differ elsewhere can't be told apart by it, neither by return nor by forecasting. Something must carry the value of knowing to a belief not yet held. The next section shows one way.
+
+## Carrying the worth of knowing from one tie to another
+
+*(Astra, by hand; the example and the Gaussian identity checked in `bamdp/transfer_check.py`; review pending.)*
+
+**It can work exactly.** Let the ties be independent with one known law, each met at known times, each read only by its own departures, pay adding up over them, and the actor greedy on each. Then the value is a sum of one shared function of a tie's belief and its visits left, and what is lived on one tie is evidence about all.
+
+Example: rho = +delta or -delta, + with chance (1 + delta)/2, L visits each. A greedy agent whose first reveal is negative is left at E rho = 0 and never tries that tie again. But other ties, still unrevealed after two visits, live on from exactly the belief that one more departure would give, or its mirror image. Their later pay averages to the worth of knowing at the stranded tie: 1.135 +- .002 lived against 1.138 needed (delta = .7, L = 6). One improvement then departs there, with no noise and no bonus.
+
+**When it fails.** If every tie starts at E rho = 0, none is ever tried and there is nothing to carry over. With ties that depend on each other the sum breaks at two places. In general the lived beliefs must cover those a departure could lead to. A critic linear in fixed features needs only their *mean* covered in feature space. Sharing weights alone guarantees none of this.
+
+**What a critic must get right for a Gaussian tie.** Let the belief be a mean m and variance P. A departure moves d of the variance into the mean, and for any smooth value U
+
+    worth of the reading = integral over s from 0 to d of E[ U_mm / 2 - U_P ] at mean m + sqrt(s) Z, variance P - s.
+
+So the critic must read the variance as well as the mean: the bend in m alone is not enough. U = m^2 + P and U = m^2 bend alike, yet the reading is worth 0 under the first and d under the second. Nor is the greedy agent's value quadratic in m, already with two visits left: U_2 = 2m^2 + P^2 m^2/(v + P m^2), v being the variance of the habit's own landing.
 
 ## What it doesn't show
 
