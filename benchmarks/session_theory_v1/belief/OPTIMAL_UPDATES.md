@@ -156,3 +156,12 @@ For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small err
 - A slower *actor* also settles it (in this example the edge lies between .1 and .3 of the critic's rate), but that is a rate to choose, and the belief's write needs none.
 - "Jump to the best act of the mean worth" is optimal for an honest belief. For a critic still partly fitted, the same jump can be what drives it away. Scaling each weight on its own, as Adam does, does not undo a correlation between weights.
 - At ρ = 1 the rows cannot part place from act and no write helps; only a better assumption or other rows do.
+
+**When the way changes, the old worth can be carried over instead of learnt again** (Astra; checked by hand, not refereed). For one body let P_p be the law from one place-and-act to the next under way p, and G_p = (I − γP_p)⁻¹, a finite sum if time is in the state. Then Q_p = G_p r, and exactly
+
+    Q_q = (I + A) Q_p,   A = γ G_q (P_q − P_p).
+
+- *Body known, pay unknown:* the same map carries the belief's mean and its spread. No new fit of the pay is needed. For a small change G_p may stand in for G_q; the correction is then the old critic's own contrasts summed over the visits, where those visits are known.
+- *Body unknown, belief not in the state:* the mean needs one more term, E[(A − EA)(Q_p − EQ_p)], and that can be all there is. Let θ = ±1 be fair, the place shown be X = θ, and the last act b earn θb − b²/2. With the belief held at its start, every place shows slope 0 at b = 0; yet b = tX earns t − t²/2.
+- *Belief in the state:* there is **no** such extra term. The identity holds with the belief's own one-step law. And where each act is already best at its full state, a small change of way does not move the worth to first order. That is a reason to want one critic over place and belief: near the best way its target barely moves with the actor. A shared actor whose slopes only cancel on average does not have this.
+- The identity is about values. It does not say how the weights of a network should move.
