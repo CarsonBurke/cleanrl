@@ -46,9 +46,9 @@ If q is updated by exact Bayes from a wrong prior with the right row laws, that 
 
 ## When an error shows only later: each row is paid for once
 
-(Astra; checked by hand by the lead, not yet refereed.) Condition 2 can ask for the error to show in *any* later row, not in this one. P is the true law of the whole tape and Q the law the agent claims, both under the same agent as it really lives and learns. H_t is the tape up to turn t.
+(Astra; refereed.) Condition 2 can ask for the error to show in *any* later row, not in this one. P is the true law of the whole tape and Q the law the agent claims, Q being one coherent law of all rows, both under the same agent as it really lives and learns (same acts given the tape, coins included). H_t is the tape up to turn t.
 
-**Condition 2'.** The error of the comparison is a difference between two forecasts of one thing the rest of the tape shows: for some function ψ_t of the later rows, E_P[D(p_t) − D(q_t) | H_t] is at most E_P[ψ_t | H_t] − E_Q[ψ_t | H_t] + η_t d_t. η_t is the part that never shows.
+**Condition 2'.** The error of the comparison is a difference between two forecasts of one thing the rest of the tape shows: for some function ψ_t of the later rows, named beforehand and of bounded swing, E_P[D(p_t) − D(q_t) | H_t] is at most E_P[ψ_t | H_t] − E_Q[ψ_t | H_t] + η_t d_t. η_t is the part that never shows.
 
 At row j collect everything earlier turns still wait to learn from it: B_j(y) = E_Q[ Σ over t ≤ j of ψ_t | H_j, row j = y ], and let osc be its largest minus its smallest value. If E_P Σ osc(B_j)² ≤ G² E_P Σ d_t², then with condition 1
 
@@ -56,15 +56,19 @@ At row j collect everything earlier turns still wait to learn from it: B_j(y) = 
 
 *Why.* Going along the true tape, each forecast of ψ_t moves from E_Q[ψ_t | H_t] to ψ_t itself one row at a time. Swapping the sums, the whole visible error is exactly Σ_j E_P[(P_j − Q_j) B_j]. A row's share is at most √(KL_j/2) × osc(B_j) (Pinsker), then Cauchy over rows, then the worst d. ∎
 
-G says how much one row can still tell about earlier turns. It is constant if a row's news fades fast enough, and **it cannot be left out**: T turns, no news until a sign S = ±1 is shown at the end, when S Σa − Σa²/2 is paid. The agent believes S has mean 0, the truth is m. Then G² = 4T, KL is about m²/2, and the bound gives T m²/2, the exact loss. One late bit can be worth a whole life.
+G says how much one row can still tell about earlier turns. It is constant if the swing of ψ_t is in proportion to d_t and a row's news fades fast enough, and **it cannot be left out**: T turns, no news until a sign S = ±1 is shown at the end, when S Σa − Σa²/2 is paid. The agent believes S has mean 0, the truth is m. Then G² = 4T, KL is about m²/2, and the bound gives about T m²/2, the exact loss to leading order in m. One late bit can be worth a whole life.
+
+*Where it is sharp and the earlier condition gave infinity.* In the fee case above, let a second yes/no row be shown even without the fee, and take ψ = ½ if the two rows agree, else 0. Then G = .5, κ = .06, KL = .0316: bound .0329, true loss .0325 (referee).
+
+*What it measures against.* If p is a prior, the loss is against the best learner and averaged over that prior. If p is one body, it is against an agent told the body, and KL(P‖Q) can still be finite on a noisy body.
 
 **Two prices for not knowing.** If the agent's claimed law gives the truth weight w, KL(P‖Q) ≤ log(1/w). So with ε = η = 0
 
     loss ≤ G² log(1/w) / (4κ).
 
-An error the agent's own later rows will show is paid at log(1/w), which grows only in proportion to the number of unknowns. An error they never show can cost as much as 1/w (`GRAIN_OF_TRUTH.md`). The gap between the two is what the missing link from taken to untaken acts is worth.
+With G and κ fixed, errors the agent's own later rows show are paid at log(1/w), which grows only in proportion to the number of unknowns. G need not stay fixed: it can grow with life or with the unknowns, as in the example above. An error they never show can cost (1 − w)/w times the price of a try, even for an exact maximiser with a cheap test, and most of a life where there is no cheap test (`GRAIN_OF_TRUTH.md`).
 
-*Limits.* The blind habit still fails: nothing about the untaken act is ever shown, so all of it is η. Condition 2' has not been shown for any body with real dynamics, and G is not known for HalfCheetah. ε still hides computing the worth.
+*Limits.* Condition 2' alone says little: wherever P and Q differ later on, some ψ_t can usually be scaled to fit. All the content is in G being small. The blind habit still fails: nothing about the untaken act is ever shown, so all of it is η. Condition 2' has not been shown for any body with real dynamics, and G is not known for HalfCheetah. ε still hides computing the worth.
 
 ## A ceiling on what leaving out later learning costs
 

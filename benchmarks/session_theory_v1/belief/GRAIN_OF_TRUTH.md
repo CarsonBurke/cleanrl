@@ -20,7 +20,7 @@ The rule σ is only used in the proof. The agent does not look for it, and need 
 
 ## Maximising is more than is needed
 
-(Astra; checked by hand, not yet refereed.) For any two rules π and σ, exactly,
+(Astra; refereed.) For any two rules π and σ, exactly,
 
     loss_p(π) = loss_p(σ) + [ (1 − w) (J_r(π) − J_r(σ)) + J_q(σ) − J_q(π) ] / w.
 
@@ -28,7 +28,7 @@ So δ need not be the shortfall against the best rule. **It is enough that the a
 
 *Which errors are divided by w.* Let w_τ be the weight on the truth at that moment. If the agent wrongly prefers its own way by at most w_τ b, that costs at most the mean of b under the truth, with no division. A wrong level common to both ways cancels. An error about the truth's own component is not amplified. An error about how the two ways compare if the truth is something else is divided by w.
 
-*What cannot be avoided.* One turn, a safe act paying 0 on both bodies, another paying 1 under p and 0 under r. An agent that rates both at 0 stays safe, foretells all its rows perfectly, is wrong by only w, and loses 1. **No test on the agent's own rows can find this.** The worth of σ's way is about acts not taken, and it has to come from something that ties them to acts taken. This is the same missing link as in `WHAT_IS_MISSING.md`, now with its size: it must be right to within about the weight the belief gives to the truth.
+*What cannot be avoided.* One turn, a safe act paying 0 on both bodies, another paying 1 under p and 0 under r. An agent that rates both at 0 stays safe, foretells all its rows perfectly, is wrong by only w, and loses 1. **No test on the agent's own rows can find this.** The worth of σ's way is about acts not taken, and it has to come from something that ties them to acts taken. This is the same missing link as in `WHAT_IS_MISSING.md`, now with its size: it must be right to within w times what the try would gain under the truth.
 
 ## When it has not
 
@@ -51,29 +51,29 @@ In the second kind of case the earlier bound (`LOSS_FROM_BELIEF.md`) gave 6,795.
 
 ## C in a body that restarts
 
-(Astra; checked by hand, not yet refereed.) Let every episode of H turns start afresh from the same law, given the one fixed body, with nothing about the body worn or changed across episodes. Pay per turn lies in a range of width Δ, life is T turns. The tester σ lives by a rule α that is within ε of the best under the truth, until some sign says the truth is something else. At the next restart it goes on as the agent π **from π's own birth memory**, for the turns that are left. Let L be the turns used up to that restart, L = T if no sign ever comes. Then
+(Astra; refereed.) Let every episode of H turns start afresh from the same law, given the one fixed body, with nothing about the body worn or changed across episodes. Pay per turn lies in a range of width Δ on every body in question, the true one included, life is T turns. The tester σ lives by a rule α that is within ε of the best under the truth, until some sign says the truth is something else. At the next restart it goes on as the agent π **from π's own birth memory** (its clock at birth and fresh coins included, so it behaves as if all T turns lay ahead), for the turns that are left. Let L be the turns used up to that restart, L = T if no sign ever comes. Then
 
     loss_p(π)  ≤  ε + Δ E_p(T − L) + ((1 − w)/w) Δ E_r L + [ J_q(σ) − J_q(π) ] / w.
 
 *Proof.* Under the truth σ falls short of α only after a false sign, by at most Δ(T − L). If the truth is something else, restarts are fresh, so the resumed life has exactly the law of the first T − L turns of π, however π learns. What σ lacks is π's last L turns, at most Δ L. ∎
 
-So C is Δ times the expected time to find out, plus the rest of that episode. A fall that ruins the whole test episode is included. That the test may have spoilt what the learner knows is no objection either, since σ starts again from birth and loses only time. If each episode still in doubt has a chance of at least α₀ to disprove, E_r L is at most H/α₀. If some wrong bodies are never disproved, L is T there and the bound can be as large as life.
+So C is Δ times the expected time to find out, plus the rest of that episode. A fall that ruins the whole test episode is included. That the test may have spoilt what the learner knows is no objection either, since σ starts again from birth and loses only time. If on each wrong body every episode still in doubt has a chance of at least α₀ to disprove, whatever came before, E_r L is at most H/α₀. If some wrong bodies are never disproved, L is T there and the bound can be as large as life.
 
 σ is a device of the proof. Nothing here is to be built into the agent.
 
-## A promise that is being kept costs nothing
+## A promise that is being kept costs little
 
-(Astra; checked by hand, not yet refereed.) Δ E_r L above is too pessimistic. In the same restarting body the exact charge under r is **the expected pay of π's last L turns, minus what the test itself was paid in its L turns**. Days on which the test did well cost nothing, even if they never show which body it is.
+(Astra; refereed.) Δ E_r L above is too pessimistic. In the same restarting body the exact charge under r is **the expected pay of π's last L turns, minus what the test itself was paid in its L turns**. Days on which the test did well cost nothing, even if they never show which body it is.
 
-Let U be a ceiling on what any rule can earn in an episode, on every body in question, and B the width of the range of episode pay. If every run of episodes that has not yet contradicted p has paid within b *in total* of U per episode, then
+Let T be a whole number of episodes (otherwise add at most ΔH: π's last L turns may join the rich end of one episode to a part of the next). Let U be a ceiling on what any rule can earn in an episode, on every body in question, and B the width of the range of episode pay, whose top is at least U. If on all these bodies every run of episodes that has not yet contradicted p has paid within b *in total* of U per episode, then
 
     C ≤ b + B,        however long it takes to tell p from r.
 
-The run of kept promises costs at most b, and the one episode that breaks the promise at most B. *What it does not cover:* bodies on which more can be earned than p promises. For exactly repeating episodes and one true body with best episode pay U_p,
+The run of kept promises costs at most b, and the one episode that breaks the promise at most B. *What it does not cover:* noisy episode pay, where shortfalls add up and b grows with the number of episodes; the charge for false alarms, Δ E_p(T − L), which stays; and bodies on which more can be earned than p promises. For exactly repeating episodes and one true body with best episode pay U_p,
 
     C ≤ B + E_r[ m · max(U_θ − U_p, 0) ],        m = episodes before the first contradiction.
 
-So being unable to tell bodies apart costs only when the other body offers more than the promise that is being kept. In HalfCheetah no common ceiling is known, so there only the exact charge (last L turns against the test's pay) may be used.
+So, beyond one broken episode, being unable to tell bodies apart costs only when the other body offers more than the promise that is being kept. In HalfCheetah no common ceiling is known, so there only the exact charge (last L turns against the test's pay) may be used.
 
 ## Many unknowns
 
@@ -90,15 +90,15 @@ It says something for a handful of unknowns and nothing for a network's weights 
 
 ### When the unknowns act separately, their number need not multiply
 
-(Astra; checked by hand, not yet refereed.) The table charges w for getting *all* unknowns right at once. That is only needed if they matter jointly. Fix the two rules, learning included, and let G(θ) = J_θ(σ) − J_θ(π). Suppose G = Σ g_i(Z_i(θ)), with g_i ≥ −C_i, and the belief's marginal on each Z_i is at least w_i times the truth's. With w the **smallest** w_i,
+(Astra; refereed, and no violation in 20,000 random correlated laws.) The table charges w for getting *all* unknowns right at once. That is only needed if they matter jointly. Fix the two rules, learning included, and let G(θ) = J_θ(σ) − J_θ(π). Suppose G = Σ g_i(Z_i(θ)), with g_i ≥ −C_i, and the belief's marginal on each Z_i is at least w_i times the truth's. With w the **smallest** w_i,
 
     loss_p(π)  ≤  loss_p(σ) + [ (1 − w) Σ C_i + δ ] / w,        δ = J_q(σ) − J_q(π).
 
 *Proof.* g_i + C_i ≥ 0, so E_q(g_i + C_i) ≥ w_i E_p(g_i + C_i) ≥ w E_p(g_i + C_i). Add up: E_q G ≥ w E_p G − (1 − w) Σ C_i, and E_q G = δ. ∎ The Z_i need not be independent, and the joint weight on the truth may be zero. If the split holds only up to an error e(θ), add |E_p e| + |E_q e| / w.
 
-In the table's rough terms, with C = 100 *for each* unknown, 10 unknowns now give about 2% of life instead of 34% or more, and 100 give about 9% instead of 92% or more.
+In the table's rough terms (ρ² the total share lost to misfit), with C = 100 *for each* unknown, 10 unknowns now give about 2% of life instead of 34% or more, and 100 give about 8% instead of 92% or more.
 
-A second form needs no split. Against an agent told the body, the loss is a sum, over the places π walks, of what each act gives up there: never negative. If for each such term the belief's law of whatever the term depends on is at least w times the truth's, then
+A second form needs no split. Against an agent told the body, the loss is a sum, over the places π walks, of what each act gives up there: never negative. If for each such term the belief's law of whatever the term depends on, the lived history included since where π walks depends on the body, is at least w times the truth's, then
 
     loss_p(π) ≤ [ D(q) + δ ] / w − D(p),        δ here the shortfall against the best rule under q,
 
