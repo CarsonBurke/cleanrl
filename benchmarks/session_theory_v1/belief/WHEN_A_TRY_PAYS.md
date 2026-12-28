@@ -160,7 +160,7 @@ Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* the bracket is known by tu
 
 exact for every h, with no slopes and nothing dropped. **In words: weigh each turn's surprise in worth by how far the belief has moved since now.** What moved the belief and what pay turned out to be are tied through the body, and this reads the tie.
 
-**The same by slopes,** using Gaussian landings and the *mean* slope of [pay + h] over the landing, h's change through the next memory included. Two pairings are right: the belief's covariance *at that turn* with worth under the belief, or *today's* covariance with worth for a known body, averaged over bodies. Today's covariance with worth under the belief, which the lead first wrote here, counts the same knowledge twice. If θ is landed on exactly and paid at each of T turns, that gives T(T + 1)/2 for a true T.
+**The same by slopes,** using Gaussian landings and the *mean* slope of [pay + h] over the landing, h's change through the next memory included. Three pairings are right: the belief's covariance *at that turn* with worth under the belief; *today's* covariance with worth for a known body, averaged over bodies; and today's covariance with worth under the belief if its slope is taken in the place only, *the next belief held still* (`ONE_CRITIC.md`). Today's covariance with the whole slope under the belief, which the lead first wrote here, counts the same knowledge twice. If θ is landed on exactly and paid at each of T turns, that gives T(T + 1)/2 for a true T.
 
 **What must not be dropped or claimed.**
 

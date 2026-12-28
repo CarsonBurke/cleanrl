@@ -1,6 +1,6 @@
 # One critic over place and belief
 
-(Astra; main steps checked by hand and on a two-turn case, not yet refereed.) `WHEN_A_TRY_PAYS.md` split an act's worth into an ordinary part and a part for what it teaches. Here both come out of one value function, with nothing added.
+(Astra, `proofs/AstraBeliefBend.md`; main steps checked by hand and on a two-turn case, not yet refereed.) `WHEN_A_TRY_PAYS.md` split an act's worth into an ordinary part and a part for what it teaches. Here both come out of one value function, with nothing added.
 
 **Setting.** The body is linear in unknown weights θ, which the belief holds as N(m, C). An act a at place x shows a row Y = b + Aθ + noise of variance R, where A and b depend on x and a, and the next place is F(a, Y). The row takes the belief to
 
