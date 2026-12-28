@@ -20,12 +20,19 @@ Let z = (place, belief, turns left), z' = F(z, a, chance), the write included. W
 
 *Why.* Bend gives Q(b) − Q(a) ≤ |Q_a less push|²/(2κ) and |b − a| ≤ √(2/κ)·√(Q(b) − Q(a)). So the root losses X obey X ≤ w + MX. An act changes later turns only, so M is strictly triangular and the sum ends. ∎
 
+**No bend in the act is needed.** Two weaker conditions do the same work, Δ_i = Q_i(b_i) − Q_i(a_i):
+
+- √Δ_i ≤ α_i × |slope less push| . Bending down by κ gives α = 1/√(2κ). A flat top or several equal tops are fine.
+- The gap between W and Q at the act taken, as a function of z, bends up by at most L_j and the act stays allowed nearby. The gap is never negative, so its slope obeys |H_j|² ≤ 2 L_j Δ_j.
+
+Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the first fails, at a false top, add the root of the missing part (Δ_i − α_i²|slope|²)₊ to w_i. That is what a false top costs, and no slope shows it.
+
 **In words: an agent whose every act has nearly zero slope under the full objective, its own learning included, loses little against the best way near its own.** The loss goes with the *square* of the slope that is left.
 
 ## What it says about the agent we want
 
 - **State (place, weights and their uncertainty), slope taken through the write.** This is the governing idea, now with a bound. An actor that treats its belief as fixed has the learning part of the slope still standing, in w.
-- **One critic is enough, with no second or third one.** The learning part is what comes back when the critic at the next (place, belief) is differentiated through the belief's own update. For a body linear in its weights, hold the row's standardised surprise e fixed and let the act move
+- **One critic is enough, with no second or third one.** The learning part is what comes back when the critic at the next (place, belief) is differentiated through the belief's own update. For a body linear in its weights, hold the row's standard-normal source of chance fixed and let the act move (e the surprise Y − b − Am)
 
       the landing by  b_dot + A_dot M,    the mean by  C' A_dot' S⁻¹ e,    the uncertainty by  −T_dot.
 
@@ -36,7 +43,7 @@ Let z = (place, belief, turns left), z' = F(z, a, chance), the write included. W
 ## What it does not say
 
 - η: a distant better way is outside it, always. No slope on own rows shows one.
-- **Q must bend down between a and b.** With contacts that is a real assumption, not a detail.
+- **No false tops between a and b,** or their cost added. With contacts that is a real assumption, not a detail, and so is a bounded bend of the gap in z.
 - M can grow badly over 1,000 turns. It is a sum along the walk again. Only the part of a later mistake that can reach back to this act counts, which may be far less than the bound.
 - Everything is under the agent's belief. What the belief gets wrong is charged elsewhere (`KNOWN_OR_WORKED_OUT.md`).
 - One tape gives draws of f and not its mean.
