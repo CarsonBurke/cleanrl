@@ -442,3 +442,17 @@ Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. 
 - *The usual solve*, t = M_f'(x + Dt), removes the third term and leaves (α + t)'q_n. So a right belief does not in general justify putting its mean one-turn matrix into the two-pay identity. What is left is 0 if D'C(x + Dt) = 0, and is at most √[(x + Dt)'CD(D'CD)†D'C(x + Dt)] · √tr(Σ_ff Cov(v_n)).
 - *The other choice*, t = −α, removes the covariance instead. What remains is l'v̄_n for the **one direction** l = M_f'(x − Dα) + α, and that can be read from lived sums of pay, l'G†E[φ₀ Σ_{j<n} pay_j]. So an honest reading needs a long label in one direction only and no critic in any target. If l = 0 two pays are enough.
 - *Limits.* These are means over the belief, not over repeated starts in one body. Starts that earlier learning picked are not independent of the body.
+
+**The worth of a whole move, not of its slope** (Astra; checked by number on a small random body, not refereed). Job 49314 suggests that what our critics miss is how worth bends along a move. The bend comes from the changed visits. For the way at t (0 the old one, 1 the moved one) let r_t, P_t be its pay and landing law, L_t = I − γP_t, h_t its worth, d_t its discounted visits from common starts ν, and G = d_1/d_0 − 1. Then exactly, for every test v,
+
+    d_0[G L_1 v] = γ d_0 (P_1 − P_0) v,
+    J_1 − J_0 = d_0[(1 + G)(r_1 − r_0 + γ(P_1 − P_0) h_0)].
+
+- *One solve, at the old visits, with the new way's law on the left.* With G = φ'u it is A_1'u = b, A_1 = d_0 φ(φ − γP_1φ)', b = γ d_0(P_1 − P_0)φ. No path is generated. The slope reading has L_0 there, and that is what makes it miss the bend. The second derivative at 0 is d_0[b₂ + 2g a], a = r' + γP'h_0, b₂ = r'' + γP''h_0, g = d_0'/d_0.
+- *Two errors that multiply.* For any v and Ĝ let F = νv + d_0[(1 + Ĝ)(r_1 − L_1 v) − r_0]. Then
+
+      F − (J_1 − J_0) = d_0[(Ĝ − G) L_1 (h_1 − v)].
+
+  So v should approach the *new* way's worth.
+- *No rate.* If F is larger than a proven bound on its error, the whole move pays, however long. A bare Newton step has no such proof.
+- *Limits.* The state must be sufficient, with the belief's own write in it if the body is hidden: one averaged body put in throughout is in general biased. The old visits must cover the new ones, or the features must be closed on the tests that matter. An error in the one-turn law enters to first order, d_0[(1 + Ĝ)(Δr_1 + γΔP_1 v) − Δr_0], and nothing multiplies it down.
