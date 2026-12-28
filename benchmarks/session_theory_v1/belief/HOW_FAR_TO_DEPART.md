@@ -1,6 +1,6 @@
 # How far to depart from the habitual act
 
-**By hand, small numeric checks, no independent review yet.** One turn, one act direction, and a frozen worth w of each unit of remaining slope variance. It is not an agent.
+**By hand, small numeric checks, independently reviewed; the repairs are under Limits.** One turn, one act direction, and a frozen worth w of each unit of remaining slope variance. It is not an agent.
 
 **This is a check, not a part to build.** Unusual acts should come out of the agent's one choice, least charge + E D(next belief), with a belief that remembers what was already done. Repeating an act leaves that belief almost as it was, so it buys nothing. An act unlike the remembered ones can change it, and is chosen when that is worth its charge. An agent should show the sizes below in this small case without containing them. The case is also only local: it treats small changes around one habit, and says nothing about wholly different behaviour over many turns or episodes, which the same choice must also produce.
 
@@ -26,6 +26,9 @@ In both cases one row is not worth any departure once q >= 2 w s^2 / h: while th
 
 ## Limits
 
+- *Unknown slope along the habit.* The formulas need H = 0 or the on-graph slope known. Otherwise a departure also reads x + Hr, which adds about r^2 H' Var(F_x) H to the noise. That does not shrink relative to s r^2, so even a tiny departure then teaches only part of eta.
+- *Scope of the decomposition.* It is exact for beliefs stationary in (x, r). For one stationary in (x, a) it needs affine pi. "Exactly half" holds on average for any fixed past.
+- *Matérn denominator.* With only f(x, pi(x)) known it should be S^2 q + A(1 - S^2), S = (1 + k|r|) exp(-k|r|). The form above agrees for small r and is conservative further out; the cube-root limit stands. With several on-graph rows the threshold is shown only for small r.
 - "On-graph rows teach eta nothing" holds only until the first departure. After Y = X + r eta, the graph error X and eta have covariance -q r s/(q + r^2 s), and an on-graph reading of X then teaches eta. The belief must keep that term, and must not reset it when the policy moves.
 - Two departures that share one graph error can be worth taking where one is not, so the threshold is for a single row.
 - At q = 0 the best departure may not exist: smaller is always better.
