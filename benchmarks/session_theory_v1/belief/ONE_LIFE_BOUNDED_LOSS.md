@@ -455,3 +455,19 @@ The section above breaks when the best act is at a limit: the gain m is then in 
 * If no shared weights fit all places, a write from the last row alone jumps from one demand to the next. Averaging the writes over places, each read under the present rule, keeps the average of the promised gains and settles on a compromise.
 * The target's path length counts, not its squares: a target that keeps drifting fast enough gives unbounded loss.
 * The proof is for a raw output linear in the weights. In a network it needs the straight-line forecast of the raw output at the target to miss by little compared with the gain, and there are small examples where it gets stuck.
+
+## A write with no rate and no bend
+
+(Astra's proof; independently refereed, repairs included. Full notes: `proofs/AstraScaleFit.md`, `proofs/AstraTurningLimit.md`, `proofs/AstraFaceEvidence.md`; checks: `bamdp/sf_check.py`, `bamdp/scale_fit.py`, `bamdp/hold_face.py`.)
+
+The write above needs K, which no set of rows can bound. This one needs neither K nor a rate. For each joint, look for weights w and one scale λ ≥ 0 that best explain all slopes read so far as
+
+    slope read = λ × (act the weights want − act taken) = Jw − λa,
+
+by plain least squares, and act by clip(Jw/λ). If the act is at a limit and the slope points further out, the row gets no vote.
+
+*What it gives.* Take any fixed weights whose raw outputs stay within the limits at the places visited. Judge each place by the learner's own Q as it was then. What those weights would have added there, summed over the life, is at most the sum of leverage × slope² over twice the bend. With a bend bounded away from zero and a settled set of features this grows like log T. If one set of weights explains every slope exactly, there are at most d + 1 corrections per joint in the whole life. Scaling all pay changes no act. Noise inside the limits averages out.
+
+*What it doesn't give.* It counts the places this learner visited. Other weights would have led elsewhere, and that part can be as large as the life: there is a body where the learner stands still, reads every slope exactly and loses half a unit a turn. It assumes fixed features and one fixed best set of weights. Slopes read under an older memory keep their vote; reading them again has an exact price, given in the note.
+
+**A limit for every such writer.** Take any deterministic rule that leaves the weights alone when its acts are already best. Then there is a slowly moving problem on which its loss has no bound, though the movement has a finite sum of p-th powers for every p > 1. So for these rules the length of the target's path is what counts.
