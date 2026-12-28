@@ -213,3 +213,10 @@ at most the product of two root-mean-squares summed over the later visits: the s
 | best b in [−1, 1], pays bY | E abs(αX + βa) − E abs(α) − ka²/2 | possibly a whole function |
 
 So no fixed summary is right for every body, and the correlation of act with place on the tape is not one: it belongs to the experiment and not to the belief. If later acts still learn from Y, the summary must also be enough to update itself; answering today's contrast is not enough.
+
+**What a lossy memory costs has two parts** (Astra; checked by hand, not refereed). Let Z be the full next state, C the code the agent keeps of it (place and time included), H the true later worth, h = E_μ[H | C] over the reference visits μ. A given change of acts shifts the law of the next state by ν, with density s against μ.
+
+1. *Pricing a given change wrongly.* Exactly ν(H − h) = E_μ Cov(s, H | C), at most the rms of what C does not tell about s times the rms of what it does not tell about H. A critic with ĥ in place of h adds ν(h − ĥ). Any part of ν where μ never goes is not covered. So C needs to be right only for the shifts the agent will compare, not for all of the later worth.
+2. *Not being able to choose differently.* Even with perfect prices given C, the agent loses E[max_a Q(Z, a) | C] − max_a E[Q(Z, a) | C] at each choice. Let a fair sign θ be shown and then forgotten, and the last act earn aθ − a²/2. The first part is 0 there, and the loss is 1/2.
+
+A memory judged by the first part alone can look perfect and still lose.
