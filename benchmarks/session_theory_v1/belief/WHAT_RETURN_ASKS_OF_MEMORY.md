@@ -22,6 +22,30 @@ If the write replaces c- by c+, the whole excess over the best life is
 
 one term a write, each already counting everything it changes later. A write may be worth making because it corrects a wrong memory: a term can be negative.
 
+## What one lived row can say (Astra; the reading of it is mine; review pending)
+
+Finite set of bodies, c interior. For the act just issued let A(y, body) be the chance of row y, pay included, q = Ac the memory's own forecast, and s_y the gradient of log q_y in c along the simplex. Let I = E_c[s s^T]. Then for every b
+
+    E_b s = I (b - c).
+
+So a statistic of the row whose mean is M(b - c) for every b exists exactly when M ignores every direction the row can't read (ker I inside ker M). The one of least covariance at b = c is M I^+ s_y. If M asks for more, that part can't be got from this row by any rule.
+
+**Plain surprise already has the right resting points.** Averaged over b, the log-likelihood gradient s rests only where b - c is unread by the row. If M = V''(c) obeys the condition, return is indifferent there too. So wherever one row could teach what return wants, honest forecasting of the row teaches it. Two limits:
+
+- V''(c) then only sets *priorities*, for a memory or writer too small to be right everywhere. Forecasting alone may spend that capacity on things no act depends on.
+- The exact Bayes write from c is Cov(c) s_y: the same score with another gain. What a memory holds should move by that write. What has to be *learnt* is the likelihood and prior behind it, over many rows.
+
+These are statements about averages at a comparable situation. One life visits each memory once, so they apply to it only through a likelihood shared between rows.
+
+## An intermediate score
+
+For a fixed potential Phi with Phi(end) = 0, pay so far + Phi(c_k) telescopes: over a whole life it is received return minus Phi(c_0), whatever Phi is. If the sum is cut short and closed with the memory's *own* value, it can be flattered.
+
+- *No learning left does not make it safe* (Astra). Hidden fair theta in {0,1}, act a = c now, pay -(a - theta)^2 much later. After the act nothing can be changed, so nothing is left to learn or decide. Claiming c = 1 raises the memory's own score by 1/4 and lowers the return received by 1/4.
+- *Coherence and good forecasts do not either.* First show a fair coin unrelated to theta. A memory that holds "the coin is theta" averages to its old value and forecasts the coin perfectly. It claims 0 where the honest value is -1/4, and receives -1/2.
+
+What is wrong in the second case is the *link* from what is seen now to what is met later. Only later outcomes or the prior can grade a link. The cut score is honest if it is closed with the value under the correct posterior, V(b_k): its mean is then R(b,c) + E L(b_k, c_k). If also E L_k <= rho L_0 with rho < 1, the honest memory leads by at least (1 - rho) L_0.
+
 ## What it doesn't settle
 
 - R averages over the bodies b allows. One life in one body gives a single noisy sample of it, at the end. How an agent gets the credit of each write from one life is open.
