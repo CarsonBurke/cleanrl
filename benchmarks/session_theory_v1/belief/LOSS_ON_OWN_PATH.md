@@ -29,6 +29,18 @@ Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the fi
 
 **In words: an agent whose every act has nearly zero slope under the full objective, its own learning included, loses little against the best way near its own.** The loss goes with the *square* of the slope that is left.
 
+## How it grows with the length of life
+
+Read each act as the rule's own act plus a small change, act = π(z) + u, later turns going on by π. Everything above stays exact, with F_z replaced by the closed loop F_z + F_a π_z, and H by the slope in z of W(z) − Q(z, π(z)), which is never negative. So what matters is how the *self-correcting* walk passes on a nudge, not the bare body.
+
+Let 1/√(2μ) stand for α, L bound the bend of that gap, a first nudge be at most b and shrink by ρ each turn. With γ = b√(L/μ), if ρ + γ < 1,
+
+    loss  ≤  η + [ (1 − ρ) / (1 − ρ − γ) ]² ‖w‖²,
+
+with no N in it. If nudges are gone after k turns, the same holds with factor 1/(1 − kγ) in place of the bracket, for kγ < 1.
+
+**Forgetting nudges is not enough by itself.** Mistakes can be relayed: this act is a bit wrong because the next one is, and so on. *Example:* z next = a, the agent always plays 0, Q_i = (q_i + Lz)a − κa²/2 with q_i = v_i + (L/κ)q_{i+1}. Every nudge is gone after one turn, and the bound is met with equality all along the life. So γ, how much a nudge now changes the *loss* of later acts, has to be small too. It is not measured for HalfCheetah.
+
 ## What it says about the agent we want
 
 - **State (place, weights and their uncertainty), slope taken through the write.** This is the governing idea, now with a bound. An actor that treats its belief as fixed has the learning part of the slope still standing, in w.
@@ -44,6 +56,6 @@ Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the fi
 
 - η: a distant better way is outside it, always. No slope on own rows shows one.
 - **No false tops between a and b,** or their cost added. With contacts that is a real assumption, not a detail, and so is a bounded bend of the gap in z.
-- M can grow badly over 1,000 turns. It is a sum along the walk again. Only the part of a later mistake that can reach back to this act counts, which may be far less than the bound.
+- M can grow badly over 1,000 turns if the walk does not correct itself, or if ρ + γ is 1 or more.
 - Everything is under the agent's belief. What the belief gets wrong is charged elsewhere (`KNOWN_OR_WORKED_OUT.md`).
 - One tape gives draws of f and not its mean.
