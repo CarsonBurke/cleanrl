@@ -349,12 +349,13 @@ Only single steps enter here. Then for any number of turns N, exactly,
 
 - **The noise need not grow with the horizon.** One reading has spread at most sd(ṙ) + range(pay)·‖g‖, whatever N. A sum of N pays would have the noise of all of them.
 - With λ = μ the way's own long-run visits, g is how the visits answer a *lasting* change, and the mean pay's slope is E_μ[ṙ + g(Z₀)(pay₀ − mean of the N pays)].
-- **When it works:** for pay tests of any shape, exactly when d can be written as such a g of finite size. If the change sits on something that never fades, the noise grows like N². Smooth landings alone do not promise it. This is about what the change moves, not about the critic.
+- **When it works:** for pay tests of any shape, exactly when d can be written as such a g of finite size. If the change sits on something that never fades, the noise can grow like N². Smooth landings alone do not promise it. This is about what the change moves, not about the critic.
 - The size ‖g‖ is thus the price of knowing a claim: about (range(pay)·‖g‖/claim)² lived rows, if rows were independent.
-- Not free: g has to be found from the rows too, and with the same linear features for g and for worth this gives the same number as solving the way's own equation. What is new is the account of the noise. It prices a given change and does not choose one.
+- Not free: g has to be found from the rows too, and with the same linear features for g and for worth this gives the same number as solving the way's own equation with pay₀ − pay_{N−1} in the place of the pay. What is new is the account of the noise. It prices a given change and does not choose one.
 - **With both a rough worth and a rough g the errors multiply.** For any fixed v standing for h and any ĝ standing for g, read
 
       μ(ṙ + Ṗv) + E_λ ĝ(Z₀)[pay₀ − pay_{N−1} + v(Z₁) − v(Z₀)].
 
   Its error is exactly E_λ (ĝ − g)(I − P)(h − v), plus what is wrong in the one-step slopes of the body. It vanishes if either is right. With v = 0 it is at most range(pay)·‖ĝ − g‖, for any horizon.
 - *Cautions.* Overlapping readings from one tape are not independent, so the row count above is a lower guide. Rows that chose v and ĝ do not judge them fairly. A clock in the state, a memory that never forgets, or one fixed start in a sure body can leave no g at all. The reading is at its best for changes pooled over the places of a steady gait.
+- *Overlapping readings, when the gait forgets* (Astra; sum checked by hand). Let ρ(j), falling, bound the correlation of anything past with anything j turns later, S = Σρ(j) finite, and L = ‖ṙ + g·pay‖ + ‖g‖·max|pay|. Then the mean of m readings from consecutive starts has variance at most (3 + 12S)L²/m, for every horizon. So overlap costs a factor of the forgetting time, not of N. A sure body need not forget in this sense, so on HalfCheetah it has to be measured.
