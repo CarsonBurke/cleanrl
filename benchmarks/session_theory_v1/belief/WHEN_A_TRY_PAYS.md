@@ -23,6 +23,20 @@ If V_n lies between l and u on every path, the worth Z of having found out satis
 
 *Check* (two unknowns, second act chosen by the first answer, 4 million draws): Z = .2420 ± .0002, bounds .2175 and .2722.
 
+## For one actual body: only surprise about the difference in pay counts
+
+(Astra; checked by hand, not yet refereed.) The earlier mending bound (`KNOWN_OR_WORKED_OUT.md`) compares the laws of whole tapes. For one exact body that ratio need not exist, and for our nets it is 10⁵ nats. It is not needed. Let D = L + R, L Gaussian under the belief as above and R the rest. The body is the actual one. After the n turns the mean of L has moved from μ to μ* and its variance has fallen by a > 0. Put
+
+    z = (μ* − μ) / √a,        Φ̄(z) = chance that a standard normal exceeds z.
+
+Then, with δ the agent's shortfall under its own belief, C_q and C_p the cost of the n turns under belief and truth, W = E_q √(max(a − A, 0)/(2π)) for paths that resolve a different amount A (W = 0 if all resolve the same),
+
+    J(σ) − J(π)  ≤  −C_p + max(D_true − μ*, 0) + [ δ + C_q + E_q max(−R, 0) + W ] / Φ̄(z).
+
+*Why.* B(μ, a) is the mean of max(μ + √a N, 0), N standard normal. That is at least max(μ*, 0) times the chance that N ≥ z. So if the agent rightly by its own lights declined, B(μ, a) was no more than the cost, and the promise it would have found, μ*, is at most the cost over Φ̄(z). ∎
+
+**z is one number: how many of its own standard deviations the belief's view of the difference in pay would jump.** Misses about everything else, however large, do not enter. If the scale of the belief is itself unknown and shared, Φ̄ becomes a Student tail and falls much more slowly. A belief too sure about the difference in pay still fails: 1/Φ̄(z) is 6 at z = 1, 740 at 3 and 3.5 million at 5.
+
 ## Which doubt a try resolves: line and leftover
 
 Let the body be f = Xβ + g, a line plus an unknown function g with prior variance K, both learnt jointly from the rows W. For any linear reading L of the body
