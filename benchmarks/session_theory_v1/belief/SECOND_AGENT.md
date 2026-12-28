@@ -172,7 +172,7 @@ Then over any number of episodes
 
 ## Can the agent's own rows bring the slope error down?
 
-*Astra's results; refereed, repaired. Checked by hand and by exact sums (`checks/harm_on_two_walks.py`, `checks/slope_read_every_turn.py`); the free-level comparison and the reading for real bodies are the lead's.*
+*Astra's results; refereed, repaired. Full proofs in `proofs/RESTART_BOUND.md`. Checked by hand and by exact sums (`checks/harm_on_two_walks.py`, `checks/slope_read_every_turn.py`); the free-level comparison and the reading for real bodies are the lead's.*
 
 **Where a write's harm is paid.** Take λ = 1. Write number t is made after a row of age i; it is tested at age j = H−1−i. Let the shortfall be A(σ) − A(new) and the harm −A(new), both in the old worth and both with their sign, so gains count as negative harm. The loss of whole episodes splits exactly into the first gap, plus, for each write (in the last episode only the third part),
 
@@ -186,13 +186,14 @@ For λ < 1 and writes safe everywhere, with δ_t the largest over ages of the sh
 
 **When the tape is enough.** Premises: Gaussian prior and row noise; the slope of the held way's worth linear in one unknown θ shared by the whole life, as when landings are known and pay is linear in θ; that worth bends down by at least κ in the act for every θ in play; the act is the top of the mean worth in the box; G_t holds the rows read up to write t. Then the slope error at each place is linear in θ − m_t, m_t the exact posterior mean. Let Ω_t be the three walks' measure together, mass at most H, and A_t(θ) the squared slope rows summed over it. Let G_t be the same sum over all rows lived, noise s². If
 
-    A_t(θ) ≼ H c G_t/(t + 1)   for every θ still in play,
+    A_t(θ) ≼ H c (G_t + s²C₀⁻¹)/(t + 1)   for every θ still in play,
 
-then the expected charge at write t is at most H c s² d_t/(2κ(t + 1)), where d_t = tr[(G_t + s²C₀⁻¹)⁻¹G_t] ≤ rank G_t. On average over bodies drawn from the belief, with d the largest d_t,
+C₀ the prior's covariance, which stands in for rows not yet seen, then the expected charge at write t is at most H c s² d/(2κ(t + 1)), d the number of unknowns in θ. On average over bodies drawn from the belief,
 
     loss ≤ HR + (H c s² d/2κ)(1 + log T).
 
-- *d is what the rows have had to settle about θ, not the size of the net.*
+- *If the rows alone cover the tests,* with no help from the prior, d can be the largest tr[(G_t + s²C₀⁻¹)⁻¹G_t] ≤ rank G_t: what the rows have had to settle, not the size of the net. That fails at the start of life.
+- *A second closure* needs no rate for G_t: if what is tested at each write is covered by the rows of the next H turns, the squared errors sum to a log determinant (`proofs/RESTART_BOUND.md`, (11′)).
 - *Compare before averaging.* σ's places depend on θ itself. A row picked by the body in d dimensions reads d times what an independent row reads. Averaging over bodies first would miss that factor.
 - *Visit ratios are not what is needed.* x⁺ = a with ways 0 and ε never share a place, however near they are. What must carry over is what the rows say of θ.
 - *θ has to be about the body.* The worth of the way changes at each write, so a posterior on the last critic, carried over, does not meet the premise.
