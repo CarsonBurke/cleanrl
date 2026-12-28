@@ -507,3 +507,14 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 - A HalfCheetah row has 17 landing numbers and a pay. A learner that reads the whole landing can use up to 18 linear readings a row, one that reads the miss alone one. That is an upper limit on the factor and not a measured one: the directions may matter unequally or not at all.
 - *This is not a verdict on every critic update.* The gradient of a critic at the row's own place and act, and of its value at the landing, depends on the landing too. Such a write is more than a fixed gain on a scalar. Training again on the same rows brings no new independent miss.
 - *Without Gaussian rows:* if g is Gaussian with whitened covariance F and a reading Y carries I nats about it, the gain is at most λ_max(F)·I, and for d equal directions at most a share 1 − exp(−2I/d) of ½ tr F.
+
+**The honest worth of carrying on, without a simulation** (Astra; checked by simulation, not refereed). This is the v̄_n that *The honest worth of an act from two place values* needs. Write D'Θ, discount included, as its mean [b, A] plus a centred Gaussian error with row covariance S = D'CD and column covariance [σ, s'; s, T] (first entry the pay). From v_0 = p_0 = 0,
+
+    v_{j+1} = b + A v_j + S p_j,
+    p_{j+1} = s + A'p_j + T v_j.
+
+- v_n is the belief's mean worth to first order in the covariance (and part of the higher orders). The second vector p carries how the error already met is tied to the one still to come, because it is the same body at every turn. Setting S p to 0 gives the usual answer, the worth of the mean body.
+- *Cost* O(r²) a turn, two vectors of r numbers. If the block matrix [A, S; T, A'] is stable the endless version is one linear solve, and a row's rank-one write changes it by rank two at most: O(r²) a row.
+- *Check* (r = 4, a million bodies): at 20 turns the mean body misses the honest worth by .0155, .063 and .305 as the covariance goes 1 : 4 : 16; the pair misses by .0003 (all simulation error), .0045 and .128. So it removes nearly all of the bias when doubt is small, 93% in the middle, 58% when the spread of the worth itself has become large. It is an approximation and *fails when doubt times turns is large*.
+- *An endless honest worth may not exist.* With pay 1 a turn and a Gaussian gain γZ the terms grow like (2k − 1)!!(γ² Var Z)^k and the sum diverges for every γ > 0. A Gaussian belief always leaves some chance of a body that blows up. So the life must be finite, or the belief must know that the body is stable.
+- It is the worth of a way that does not learn from what it meets.
