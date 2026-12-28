@@ -988,15 +988,17 @@ Notes on the runs of the faded signs two passages above:
 
 What remains is whether the fitted mean of A^p is right at the places the agent's own acts lead to, which can be measured, and how to let p learn.
 
-**A draw held until it is refuted or comes back to where it began** (Astra; checked by hand; not refereed). Sure physics, no resets, an exact belief as in the count of d, the same best mean pay ρ at all places. Draw at place x and follow that draw's best way until its own equation fails on a lived row, or until the first return to x; then draw anew. No duration is set. On the one-act body this is a fresh draw each turn, on the two-step body it finishes what it began.
+**A draw held until it is refuted or comes back to where it began** (Astra; checked by hand; refereed). Sure physics, no resets, an exact belief as in the count of d, the same best mean pay ρ at all places. Draw at place x and follow that draw's best way until its own equation fails on a lived row, or until the first return to x; then draw anew. No duration is set. On the one-act body this is a fresh draw each turn, on the two-step body it finishes what it began.
 
     E[ Tρ − Σ pay ]  ≤  H·B·(d + 1),
 
-B the range of pay a turn, H a bound on the turns to a refutation or a return, used in the proof only. *Why:* on a loop that closes unrefuted, the loss is the number of turns times ρ_true − ρ_draw, which is not negative there. A refuted block costs at most HB beyond H(ρ_true − ρ_draw), and adds a row outside the span of all before, so there are at most d of them, and one unfinished block. At each start ρ_true − ρ_draw has mean 0.
+B the range of pay a turn, over all bodies in the belief, d the rank of the joint table of (ρ, Q, V) as above, H a bound on the turns to a refutation or a return. H is not used by the agent, but it is a real premise: it must hold for the best way of *every* draw from *every* place where a draw is made. *Why:* on a loop that closes unrefuted, the loss is the number of turns times ρ_true − ρ_draw, which is not negative there. A refuted block costs at most HB beyond H(ρ_true − ρ_draw), and adds a row outside the span of all before, so there are at most d of them, and one unfinished block. At each start ρ_true − ρ_draw has mean 0.
+
+*Where H fails* (the referee). A draw's best way may run into a loop that does not hold x. If x is a place one leaves for good, it never returns. Put such a place before the one-act body. A draw "bad" made there waits for ever and is never refuted, so in the good body it loses 1 a turn to the end: at least p(1 − p)(T − 1) in the mean, 90 at p = .1 and T = 1,000. No bound free of T holds then.
 
 It asks for exact returns and exact equalities. A body like HalfCheetah may never return exactly, and a net that is only near would be refuted at every turn. So it answers the question for small sure bodies, not for ours. It is not Bayes-optimal either.
 
-**The worth of learning still to come, one turn at a time** (Astra; checked by hand; not refereed). Let p be a way that learns, B its memory, b the true law given the past, π_B the way with its weights frozen as they are now, and U_n(x, b; π) the mean pay of a frozen way over n turns. Write the worth of p as
+**The worth of learning still to come, one turn at a time** (Astra; checked by hand; refereed). Let p be a way that learns, B its memory, b the true law given the past, π_B the way with its weights frozen as they are now, and U_n(x, b; π) the mean pay of a frozen way over n turns. Write the worth of p as
 
     V_n(x, B)  =  U_n(x, b; π_B)  +  N_n(x, B),
 
@@ -1007,32 +1009,66 @@ the worth if learning stopped now, plus the worth of the learning still to come.
 Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is worth E[pay + U_{n−1}(x', b'; π_B)] + E[D + N_{n−1}(x', B')]: what it brings by itself, and what its row will do for the way.
 
 - *Both sides of D use the new law b' at the lived landing.* Lead had split it otherwise and called the change of a frozen way's worth zero in the mean. That holds at a landing fixed beforehand, not at the lived one, since the landing itself is news. Let θ = ±1 be a fair sign, x' = θ, then pay θx'. The worth at the lived place moves from 0 to 1 for sure, and nothing was gained by learning: U had it already, and D = 0.
-- D is at least 0 only if the new frozen way is better than the old one under b' from x', as when it is an exact best answer in a class that holds the old one. A write by descent has no such promise.
+- D is at least 0 only if the new frozen way is better than the old one under b' from x', as when it is an exact best answer, for b' and from x', in a class that holds the old one. A write by descent has no such promise.
 - The agent's own code gives both ways, π_B and π_{B'}. It does not give the worth of either: a critic must, and its error enters D.
 - *D for a write that moves the frozen way's settings by d* (Astra; checked by hand). With g the slope and K > 0 the bend (minus the second derivative) of U(x', b'; π) in the settings, at the old ones,
 
       D  =  |g|²/2 in the metric K⁻¹  −  |d − K⁻¹g|²/2 in the metric K  +  a third-order rest.
 
-  The first term is all there is to gain, the second what the write leaves lying. The best write is d = K⁻¹g, and no rate enters. If the old way was best before the row, the write is the best answer, the slope is linear in the unknowns with matrix L, and place and K are fixed beforehand, then the mean of D is tr(K⁻¹ L T L')/2, T the covariance the row takes off the belief. If the landing picks K and L they must stay inside the mean: in one small example it is three times the split product.
-- *D alone overprices news.* Three turns, θ unknown, seen for sure at turn 2 for nothing. Seeing it at turn 1 already gives a mean D of t/2, and N at the next place falls by just as much. The act of looking early is worth 0. So the act's price needs both D and the next N: the second says what would have been learnt anyway.
-- *N in full, for one simple class* (Astra; checked by hand and by a small simulation). Let the decisions to come be a'Lθ − a'Ka/2 with K and L given beforehand, and the way always act on its mean m_j of θ. With B_j = L'K⁻¹L how much turn j uses θ, and C_j the covariance left then,
+  The first term is all there is to gain, the second what the write leaves lying. The best write is d = K⁻¹g, and no rate enters. If the old way was best before the row, the write is the best answer, the slope is linear in the unknowns with matrix L, and place and K are fixed beforehand, then the mean of D is tr(K⁻¹ L T L')/2, T the covariance the row takes off the belief. If the landing picks K and L they must stay inside the mean: if K⁻¹ and L T L' are both nonzero only at one landing of chance 1/3, it is three times the split product.
+- *D alone overprices news.* Three turns, θ unknown with variance t, used only at turn 3 (pay aθ − a²/2) and seen for sure at turn 2 for nothing. Seeing it at turn 1 already gives a mean D of t/2, and N at the next place falls by just as much. The act of looking early is worth 0. So the act's price needs both D and the next N: the second says what would have been learnt anyway.
+- *N in full, for one simple class* (Astra; checked by hand and by a small simulation). Let the decisions to come be a'Lθ − a'Ka/2 with K and L given beforehand, so that no act moves the places to come, and the way always act on its mean m_j of θ. With B_j = L'K⁻¹L how much turn j uses θ, and C_j the covariance left then,
 
       N_i  =  ½ Σ_{j≥i} B_j : (C_i − E C_j).
 
   It is the mistakes of the later turns that learning will take away, and equals the earlier "price of news by one's own later mistakes". For one unknown, use b each turn, I of information each turn and n uses left it is (bC/2)[n − Σ_{l<n} 1/(1 + lIC)]. The number of uses left enters because it is a fact of the case; no horizon is set. There is no general law of the form constant/n.
 - *Can N be learnt in one life?* B need not come back. What must be shared is the law of readings and uses. If some summary of (place, B) fixes both the mean of D and the law of the next summary, then N is a function of the summary. The spread of the next forecast is not such a summary: a reading of the same spread may show what later acts need, worth ½, or a nuisance, worth 0. The summary must know what the later acts will use.
+- *U and N must be the worth of one and the same rule* (the referee). Let Ŵ(x, B) be any claim, and TŴ the best act's mean of pay + Ŵ at the next place and memory. An agent that takes the best act by Ŵ earns in the mean exactly
 
-**A lived label for the worth of learning** (Astra; identity and recursion checked by hand; not refereed). Let π_i be the way as it stood at turn i. At each later place x_j that was truly reached, let a = π_j(x_j) be the act taken and u = π_i(x_j) what the old way would have done there. With Q̄_j the present mean worth of π_j,
+      Ŵ(start)  +  E Σ (TŴ − Ŵ)      along its own walk.
+
+  - If Ŵ = U + N of one fixed learning rule, no term is below 0 and the floor holds, also when that rule is older and worse than what the agent now does. So it is no fault that the agent runs a better rule than the one N was learnt from. That *is* the improvement step. What is lost is only what further rounds would add.
+  - That can be everything. A life of "wait until known" has N = 0 at every turn it lives. In the two-step body no such life ever shows the worth of a try, and 49.1 of 49.1 is lost (p = .1, n = 1,000). The two rounds need V at place 1, where that life never goes.
+  - If U is taken of the present rule and N from the life of an older one, the floor is gone. What the better rule already does is counted again as still to be learnt. Example: at a place z the old rule acts badly and its first row mends that, U = 0 and N = 9. The new rule acts well there at once, U = 9 and N = 0. The mixed claim is 18. Against a sure 12 the agent goes to z and gets 9, where the old rule would have had 12. The loss is at most the sum of (Ŵ − TŴ) where that is positive.
+  - Taken whole, the running code is one rule, its critic's weights being part of its memory, and its labels are then labels of that rule. But a label from an early turn belongs to an early memory. To use it later one needs a summary that knows how good the way has become.
+
+**A lived label for the worth of learning** (Astra; identity and recursion checked by hand, the identity also by exact sums on 20 small cases; refereed). The identity is exact. The label without C is a good price only in smooth bodies with a way that is already the best answer. Let π_i be the way as it stood at turn i. At each later place x_j that was truly reached, let a = π_j(x_j) be the act taken and u = π_i(x_j) what the old way would have done there. With Q̄_j the present mean worth of π_j frozen as it is at turn j, V^π in C the worth of the frozen way π with the turns left, and E_j the mean under the true law then,
 
     N_i  =  E_i Σ_{j≥i} [ Q̄_j(x_j, a) − Q̄_j(x_j, u) + C_ij ],
     C_ij  =  E_j[(P_a − P_u)(V^{π_i} − V^{π_j})].
 
 - In words: at each place the agent has reached, ask what its old self would have done, and price the difference with what it knows now. Only the present critic is needed, not the worth of every old way. All of it is read on lived places.
-- If the act is linear in the memory's mean m_j and Q̄_j bends as K_j, the sum is ½ Σ_{j≥i} |m_j − m_i|² in the metric B_j = L'K_jL. One pass backwards gives it for every i at once. With d = m_{i+1} − m_i,
+- If the act is linear in the memory's mean m_j, Q̄_j bends as K_j and π_j's act is the top of Q̄_j, the sum is ½ Σ_{j≥i} |m_j − m_i|² in the metric B_j = L'K_jL. One pass backwards gives it for every i at once. With d = m_{i+1} − m_i,
 
       Z_i = Z_{i+1} + d'b_{i+1} + ½d'A_{i+1}d,    b_i = b_{i+1} + A_{i+1}d,    A_i = B_i + A_{i+1}.
 
-- *What is left out is C.* It is the part where old and new acts lead to different places and the two ways are worth different amounts there. For smooth bodies and small doubt of size t it is of order t^{3/2} against t. Contacts can make it as large as the rest: in a two-turn example with a jump the label gives twice the true N.
+- *What is left out is C.* It is the part where old and new acts lead to different places and the two ways are worth different amounts there. For smooth bodies, a fixed number of turns, small doubt of variance t, and ways that are the best answer to within √t, it is at most of order t^{3/2} against t. The last premise is needed. If the way misses a part of the slope that does not shrink with t, as after a write by descent or in too small a class, C is of the same order as the label. In a smooth two-turn example the label gives N(1 + 1.5t) for a way that is best, and 4/3 of N at any small t for one that ignores a slope of ½.
+- *How large C is when acts move the place* (the referee; exact sums, N = label + C):
+
+| body | N | label | C |
+|---|---|---|---|
+| one act, tried once, p .1, n 100 | 89.1 | 89.1 | 0 |
+| two-step, tried once, p .1, n 24 | 9.90 | 9.45 | .45 |
+| walk to one of two ends 10 away, 200 turns | 95.5 | 105.0 | −9.5 |
+| the same, 20 turns | 5.5 | 15.0 | −9.5 |
+| 2^m bodies, m = 2, 48 turns | 26.6 | 21.5 | 5.1 |
+| 2^m bodies, m = 4, 192 turns | 131.4 | 82.8 | 48.6 |
+| climb: 10 right acts in a row earn 1 | .5 | 5.0 | −4.5 |
+| cliff: 10 wrong acts in a row cost 1 | .5 | 0 | .5 |
+
+  In the last two the first turn shows which act is right, and the old way is right half the time. Climb k steps and the label is k times N, since each step is charged with the whole prize. On the cliff the label is 0: one wrong act is mended by the new way, and only the old way kept up would fall. So the label can be wrong by any factor, both ways. Where each slip is paid for at once it is right. For a body that falls when many small wrongs add up it is the cliff that matters.
+- *A sum with no C.* From the recursion of the last passage, N_i = E_i Σ_{j≥i} D_j, D_j the worth of π_{j+1} less that of π_j, both frozen, from the place reached and under the law held after row j. This is exact in any body (by hand). It needs a critic that prices a way kept up, for two neighbouring ways at a time. That is what the label had saved.
+- *With the critic fitted on the same rows.* The label is right in the mean if Q̄_j is the true mean worth. It then measures how far the memory has moved, and takes every move for a gain: if a is the top of Q̄_j, no term is ever below 0. For moving means m_j the truth is |m_i − θ|² − |m_j − θ|², the label |m_j − m_i|². They agree in the mean only if what m_j still misses is unrelated to the way it moved. One unknown, one use a turn, 200 uses from turn 100:
+
+| memory | true N | label |
+|---|---|---|
+| exact mean of the belief | .45 | .45 |
+| plain mean of all rows | .46 | .45 |
+| steps of fixed size .1 | .03 | 10.0 |
+| prior 100 times too strong | 12.5 | 3.0 |
+
+  So a net that keeps moving under a fixed step would be told that it learns, for ever. And for two acts of equal worth, a critic of plain means and an old self that keeps to the first, the label adds up to 35 over 1,000 uses (noise 1) where the truth is 0. As a target it can be used only with a memory whose moves are known to be repairs. The later rows can test that: do they fall nearer to m_j than to m_i, by as much as the label says?
+- *An act not taken* (the referee). By itself the average of these labels over i says nothing about it. One life runs along one curve of (doubt left, turns left). Any function that is 0 on that curve can be added to a fitted N without changing one label, and an act that teaches more or less than usual leads off the curve. In the one-unknown example two functions that agree on every lived turn give .8 and 3.8 after one double reading. What can speak of such an act is (1) D for its row, worked out from the law of the body and the agent's own write, and (2) N as a known form in a summary, as the closed N above, where the lived labels only set a few constants. Acts that taught different amounts at like turns help with (2).
 - It is a label from one life, not repeated trials at the same B. What carries over must still come from a shared law, as above. And it prices with the critic, whose error enters.
 - *The same sum as a one-turn critic* (Astra). Let w be an old self kept as a separate input: Z(H, w) = ½|m − w|² in the metric B + E Z(H', w). It is exactly quadratic in w, as the agent's future takes no note of w. So one function with three outputs (A, b, Z) learnt from single turns does the work of the backward pass. After a write d the next value is Z + d'b + ½d'Ad at the new H'. The cross term d'b may be dropped only for a reason: for posterior means b is the mean of (uses to come) × (θ − m), the tie between where one will go and what one does not know.
 - *Its noise.* For fixed uses and Gaussian readings the label has mean tr G/2 and variance tr G²/2, so its spread is at most √2 times its mean. That is far quieter than the pay to come. But a thousand uses of one fact told once are still one sample.
