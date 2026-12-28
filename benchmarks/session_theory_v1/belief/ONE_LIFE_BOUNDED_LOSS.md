@@ -281,3 +281,17 @@ D pi_t is how the act answers to the belief and db_t is *what is left at t* of t
 Where the best act jumps, the worth is not second order: for pay a theta with |a| <= 1 and mean 0 it is sqrt(2v/pi). And all this prices *more information at the same places*. An act that also moves the body has the rest of its worth elsewhere.
 
 **One thing is needed everywhere.** The actor's residual, the worth of a row and the witness condition all rest on how the return answers to a small change of an act. The belief and the rule supply the rest in closed form. On HalfCheetah that slope is the unsolved part.
+
+## How wrong the return's slope in an act can be when carried back along the lived path (Astra; checked by hand)
+
+Let g_t, h_t be the slopes of the turn's cost in the place and in the act, A_t, B_t those of the next place, all with the rule's own feedback inside. The true slopes are p_t = g_t + A_t' p_(t+1) and q_t = h_t + B_t' p_(t+1). Take *any* fitted p^ and forecast derivatives g^, h^, A^, B^. Let r_t = g^_t + A^_t' p^_(t+1) - p^_t be what is left of its own consistency, and
+
+    E_t = (g^ - g) + (A^ - A)' p^_(t+1) - r_t,      e_t = (h^ - h) + (B^ - B)' p^_(t+1).
+
+Then exactly
+
+    q^_t - q_t = e_t + sum over j > t of (A_(j-1) ... A_(t+1) B_t)' E_j.
+
+So a later mistake counts only as far as *this act's own push* is still alive when it is made. If those pushes fade so that their sizes add up to at most K, mistakes in the pay's slope are multiplied by about K, and mistakes in the body's tangent by about K times the size of p^, which is itself about K. A large tangent across the act and the value slope does no harm.
+
+**Why this can see what fitting a value can't.** Let y' = rho y + a, with the rule a = 0 keeping y at 0 and cost b + y. Then V = v + c y fits every return and every consistency equation on the lived rows for *every* c, since y is always 0. The slope's equation is c = 1 + rho c, settled by one row, given rho. That is the catch as well: rows at y = 0 don't show rho either. The slope comes from what the forecast knows about the body near the path, which some earlier rows or the prior must have supplied.
