@@ -336,3 +336,24 @@ From the identity Q_b(a) = E_b Q_theta(a) - E[D(next) | a], consider the agent t
 *It isn't always a fixed amount* (Astra; I had guessed it was). At birth fix pairs theta_t, eta_t ~ N(0, 1/t). Turn t shows Y = theta_t/sqrt(t) + a eta_t and theta_(t-1), and pays -(a - 1/sqrt(t))^2 - (b - sin theta_(t-1))^2. All is smooth and evenly bent, and every variance that matters falls like 1/t. Yet with u = sqrt(t) a, ignoring learning picks u = 1 while the best is near .68. That costs about .08/t each turn, log T in all, against an unavoidable loss of about .42/t a turn. The reading turns from one unknown to the other over acts only 1/sqrt(t) apart.
 
 *Limits.* The agent here averages the told agent's values exactly, which no agent has. A critic learnt from its own life estimates something else, and that error comes on top.
+
+## Judge the agent as it will go on learning, and nothing is left out (Astra; checked by hand)
+
+Let pi be one fixed way of going on from any history: how it acts *and how it writes and uses what it sees*, the same in every body. Let Q^pi_theta(h, a) be the return in body theta of taking a after history h and then going on as pi. Then
+
+    E_b Q^pi_theta(h, a) = Q^pi_b(h, a),   exactly.
+
+Averaged over the belief, the plain value of a learning agent already holds all that its lesson will earn it. The term D of the last section is there only because that agent's values were the *told* agent's, who has nothing to learn.
+
+**Improving on it.** Let pi+ take the best act for Q^pi_b at every history, and let d = V*_b - V^pi_b >= 0 be what pi falls short of Bayes. Then pi+ is nowhere worse than pi, and at each turn
+
+    Q*_b(a*) - Q*_b(a+)  <=  E[ d(next) | a* ] - E[ d(next) | a+ ].
+
+At most T such passes reach the Bayes agent. A rule that can't be improved at *any* history is the Bayes agent. So its fixed point ignores no learning.
+
+**Three ways this goes wrong.**
+1. *Judging only along its own path.* In the hidden-flaw body the agent that rests, and would go on resting whatever it saw, finds every single other act a loss. On its own path it is its own best improvement, for ever. What frees it is a critic that knows what it would do *after* a row it has never had.
+2. *Judging today's rule frozen.* If the continuation is today's rule with today's weights, held still whatever comes, a trial is priced as if it would change nothing. In that body it stays at rest. Price the same trial with the weights the row would leave, and it moves. No improvement guarantee holds for swapping one frozen rule for the next.
+3. *One body, one life.* The average is over bodies. Lived returns come from one, and are paid only for the acts taken. A critic fitted to them is right neither about the average nor, by any guarantee, about acts not taken.
+
+**What this asks of an agent.** The critic must be read at the place *and at the weights the row would leave*, as was agreed from the start. The belief can supply the average over this turn's landing (the one-landing slope above). What the critic says at weights never yet held has to be right by its form, since no lived row checks it.
