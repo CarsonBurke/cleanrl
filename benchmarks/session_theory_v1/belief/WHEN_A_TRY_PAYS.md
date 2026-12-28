@@ -146,6 +146,28 @@ So lived rows fix L only as far as the belief gets the body's slopes right. In `
 
 **What I take from this:** following slopes along one path is exact mathematics and a poor way to build the agent here. It needs slopes the belief gets only partly right, it multiplies them over a thousand turns, and it can miss contacts altogether.
 
+### The same price from value functions, without following slopes along a path
+
+(Astra; main identity checked by hand, not yet refereed.) Start from a fixed place and memory. Let Y be a reading of the body, separate from later chance once the body is given, and f(Y) any function of it with mean 0 and variance 1. Along the walk to come let m_i be the belief's mean of f(Y) after i turns, m₀ = 0. For any fixed worth of places h, 0 at the end, put
+
+    k_i = m_{i+1} [pay_i + h_{i+1} − h_i].
+
+Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* m_{i+1} may be replaced by f(Y) inside the mean, and the brackets then add up to pay less h at the start, which is fixed. So the slope of this sum in ψ is Cov(g, f(Y)), g the slope of *mean* pay. Given the history, the mean of k_i is
+
+    m_i × (h's ordinary miss)  +  Cov_i( f(Y), pay_i + h_{i+1} ).
+
+The second part is a one-step read of the belief at the place in hand. **So how much a reading tells about the way of acting is itself an ordinary value function, of that covariance.** With K fixed, the worth of Y is ½ Σ_j |K^−½ Cov(g, f_j)|² over a full set of such f_j. The straight one alone gives a lower bound, exact when the mean of g is linear in Y.
+
+If l is a fitted value of the k's, with one-step misses e, the error in Cov(g, f(Y)) is exactly how the change of rule moves the places visited, applied to e. It grows with **how long the walk remembers a nudge**, not with products of slopes. For a rule without chance in a body without chance that need not be finite in general, and noise must not be added to make it so.
+
+**What this suggests (the lead's reading, not proved).** If the body is linear in unknown weights with features φ and landings Y = φ(z)'θ + noise, then to first order Cov_i(Y, pay_i + h_{i+1}) is φ(z)'C φ(z_i) times the slope of [pay + h] in the landing. The sum over later turns then has one part that does not depend on Y,
+
+    Ψ(x) = E Σ φ(z_i) ⊗ slope of [pay + h] at landing i,
+
+a vector-valued worth of places that could be learnt from lived rows as h is. It would answer for every candidate row at once: *where later pay will lean on what is not yet known.*
+
+**Limits.** All means are under the belief, and one life has one body, so rows as they came do not average over θ. Landing slopes must again be right, though only one step at a time. The belief must be honest away from the path, which none we measured was.
+
 ## Which doubt a try resolves: line and leftover
 
 Let the body be f = Xβ + g, a line plus an unknown function g with prior variance K, both learnt jointly from the rows W. For any linear reading L of the body
