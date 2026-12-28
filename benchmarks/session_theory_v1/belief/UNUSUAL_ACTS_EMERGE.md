@@ -184,3 +184,13 @@ Now let every row also give m readings of the hidden direction (d numbers), each
 and it can be reached if the rows can cover all directions evenly. In a 60-degree cone the change is sharp for large d: no way of choosing or using the rows hits reliably before they have recovered a quarter of the direction's squared length. In small d it is wide: at 42 numbers and that point, half the tries hit. How evenly the rows cover the directions counts for more than how many numbers each holds. Placing every row along the present best guess was far worse than spreading them (.008 against .167 recovered).
 
 **It doesn't explain why our HalfCheetah agents stay at the habit.** It would need one hidden direction, a cliff around the good stroke, that same direction showing in ordinary landings, and noise that is fresh each time. The simulator has no noise. What we call noise there is the part of a fixed law our forecast can't express, and it comes back the same at the same place and act. Proof: `proofs/AstraReadStrength.md`; checks: `bamdp/read_strength_check.py`.
+
+## Where local slopes and draws from memory fall short
+
+(Astra's proofs, independently refereed, repairs included: `proofs/AstraChangedRule.md`, with `AstraStrokeSum.md`, `AstraStrokeRay.md`, `AstraStrokePrecision.md`. The bodies are built for the purpose. They show what can happen, not what is usual.)
+
+**A better rule that no local slope shows.** There is a body whose acts only pay through the product of k acts in a row. In a life of k+1 to 2k−1 turns, the agent's exact objective, future learning included, gains nothing from any small change of a resting rule: every derivative of the gain is zero. One larger change still gains. In longer lives with exact readings a tiny change is enough, so what lasts in general is a barrier set by the precision of the readings. Scoring one given change is cheap. Nothing here says which change to score.
+
+**Draws from memory with many unknowns.** Let d unknown signs be seen only through one summed return, each hidden by a fixed quantity that responds to the same act. An agent that acts on full-size draws loses of order d·min(N, d) over N tries; the best agent loses at most of order d. The best agent uses two sizes of act, and the fixed quantity cancels between them. At one size it can't be separated from the sign. A smaller fixed size doesn't help. Draws centred on the memory's mean and scaled down change size as the memory learns, and are not covered.
+
+This doesn't conflict with `HOW_MUCH_TO_VARY.md`, where the noise is fresh each turn and one size is enough.
