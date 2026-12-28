@@ -133,6 +133,10 @@ So the return can't teach what a better memory is worth by comparing memories, i
 
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
 
+## What HalfCheetah says about the two-act difference
+
+Everything above needs the difference in value between two acts. After 10,000 lived rows neither the ordinary critic nor the belief's landing scored by a learnt value of places can tell two far acts apart, in two lives (THEORY.md, acts_worth). Handing over the true landing hardly helps, so the weak part is the value of places away from the lived path, not the belief about the body. That was the present value only, without any worth of learning. Until this difference can be learnt, no form of critic above can be put to use.
+
 ## Without a bound today
 
 The tangent (Gauss-Newton) write of a nonlinear net, which can land short of the truth and still call itself certain: with a landing tanh w, held w = 1 and true w = 2, one step misses 2 and leaves no uncertainty. The row must be solved for fully before it is counted once, and inner steps are not new evidence; the local reading; one update a row for a nonlinear critic; a quadratic Q.
