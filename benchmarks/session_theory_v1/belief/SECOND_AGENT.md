@@ -909,6 +909,19 @@ Notes on the runs of the faded signs two passages above:
 - If V̂ solves it only at the places lived so far, the first part is free at each new place, and no count d_V + d_body holds. Astra gives a body known in full, three turns, two weights in V, and N overclaiming episodes for any N. With d ≥ 6 bounded weights the total loss can grow faster than √N. That sequence is one a refit of the rows may follow, not one of draws from an exact belief. If the row residual is L-Lipschitz in the weights, |weights| ≤ B, and all past rows are met exactly, then at most (1 + 2BHL/u)^d episodes of H turns overclaim by more than u.
 - So a fit to lived rows is not yet a belief. What is missing is that the claim must be coherent where the agent has not been. `one_belief_v5.py` logs the three parts on new rows.
 
+**The best way's equation fitted on another way's rows does not carry over, measured** (Neon, jobs 49389 to 49393; rule and guesses fixed beforehand). v4's fit on the first 16,000, 50,000 and 90,000 turns of four saved v5 lives; its mean way then acted in the simulator for 5 episodes, as a measurement only.
+
+| turns fitted | the life's own return then | promise | paid |
+|---|---|---|---|
+| 16,000 | 2,540 / 3,772 / 1,360 / 3,267 | 3,435 / 4,916 / 1,873 / 3,492 | −595 / −600 / −599 / −599 |
+| 50,000 | 4,484 / 4,636 / 1,730 / 4,606 | 4,836 / 4,838 / 2,200 / 4,763 | −599 / −405 / −599 / −598 |
+| 90,000 | 5,323 / 5,777 / 1,829 / 5,583 | 5,653 / 5,967 / 2,378 / 6,299 | −594 / −528 / −599 / −598 |
+
+- Below the life it was fitted to in 12 of 12, with 67 to 100% of acts at corners. The miss is nearly the same at every turn.
+- Three rounds of adding 5 lived episodes and refitting halve the gap in 0 of 4 at 90,000 and 50,000 turns and 2 of 4 at 16,000, mostly by a lower promise and not by more pay. Both pass rules fail.
+- Guesses. Lead: below v5 in 4/4 (right), promise above pay in 4/4 (right), gap halved in 3+/4 (wrong, 0/4), beats v5 in 2+/4 (wrong, 0/4). Neon: Pass A and B both fail (right), gap halved in only 1 or 2 of 4 (wrong, 0/4), v5 beaten in 0 or 1 of 4 (right).
+- This is one class (a free act slope). It says nothing yet on the class tied by the body.
+
 
 **What this says about the agent.**
 
