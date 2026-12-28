@@ -73,6 +73,22 @@ It covers the whole later life in two cases only: d is a whole plan and g its re
 
 What survives: under an honest belief the coefficient on the body's surprise, d (theta - m), can't be tied to history. Only the part that depends on d alone can.
 
+**What first derivatives give, and the one thing they need** (Astra; summed exactly on a two-turn body in `bamdp/first_order_check.py`). Take any function f of the body, M_t its mean under the belief and G_t its covariance with the return still to come. With the rule held fixed as a function of what will be seen,
+
+    G_t = E[ (M_t+1 - M_t)(r_t + V_t+1 - c) + G_t+1 | history ],   c any number known before the row.
+
+So G is learnt from signed surprise times a one-step value error, with no product over the whole tail. An error in V before the row cancels; an error after it doesn't. At the best rule G is the slope of the value as the belief tilts toward f. The bend, which is what makes a row about f worth reading, is at smooth interior acts
+
+    d^2 V = E sum over turns of (d act / d tilt) . (d G / d act),
+
+later learning included. This is ONE_ACTOR.md's formula, since d G / d act is the tilt of Q's act slope. No squared surprise is needed, and no sight of the true body.
+
+*The slope in the act can't be skipped.* A last pay of 2 d theta - d^2 and one of theta^2 have the same G for f = theta, 2 m P, at every m and P. The first has bend 2 P^2, the second none. Surprises at the acts taken give G. They don't give how G changes with the act.
+
+*Where that slope could come from* (my reading, not tested). For the part of G that this turn's landing carries, G(f, a) = Cov(f, pay + V(landing under a)), so its change with the act is the belief's covariance between f and the landings of two acts, weighted by what the value does between them. The first is the memory's own forecast. The second is a value of places, learnt from places really reached. Neither needs chance in the act. Two warnings: V must be right at landings the untried act would reach, and the belief is too sure of small act differences and honest only of large ones, so it should enter as a difference between two acts and not as a derivative. At switches and at the edge of the act box the smooth formula fails anyway. The part of G carried by later turns through the changed belief isn't covered.
+
+*A correction to the form above.* A best over present acts of scores linear in the belief can bend in at most as many directions as there are actuators. The exact value can bend while the present best act never changes, because later acts do. The planes it is the maximum of belong to whole ways of going on, not to present acts.
+
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
 
 ## Without a bound today
