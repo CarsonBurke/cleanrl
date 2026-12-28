@@ -1136,7 +1136,7 @@ So old rows need no reweighting, and the full gradient of the squared miss is fa
 - *Two other guesses failed.* (1) That descent is merely slow on single turns: the exact solve has no such trouble and does no better. (2) That misses are differences of a place's error and so cancel in a sum: given that choice, the evidence puts its size at .015 against .14 of plain noise.
 - *Every fit is still far too sure.* The exact belief promises .08 to .33 with a stated error of .003 to .007, five to thirty times the truth. It stays inside the bound that whole-pass pay sets, J' ≤ √(E s² · Var(G)/H), which is .45 to 1.7 here and too loose to help.
 
-**The same in an agent that learns at every turn.** Sending the slope of the summed miss through both ends fails when the rule moves: 16 lives stayed at −550 to 100 a thousand turns (`one_life_windows_v1`, `v2`; stopped at 12,000 to 36,000 turns). The worth stayed small and acts not yet lived were overrated; v1 also valued the landing at the rule's mean act, which is never lived. The causal form works (`one_life_windows_v3`): with A = q − E_p q at the present rule p,
+**The same in an agent that learns at every turn.** Sending the slope of the summed miss through both ends failed in both forms tried: 12 lives stayed at about −550 to 100 a thousand turns (`one_life_windows_v1`, `v2`; stopped at 12,000 to 36,000 turns). The worth stayed small and acts not yet lived were overrated; v1 also valued the landing at the rule's mean act, which is never lived. v2 took the landing from four drawn acts inside the square, which also charges for their spread (Astra), so the direction of the lesson is not shown to be the only cause. The causal form works (`one_life_windows_v3`): with A = q − E_p q at the present rule p,
 
   q(s_j, a_j) ← Σ_{k=j..e} (r_k − ρ) − Σ_{k=j+1..e} A(s_k, a_k) + E_p q(s'_e, ·),   the right side held still.
 
@@ -1148,7 +1148,7 @@ In a sure body this is exact at the true q for any lived acts, so old rows need 
 | 32 turns, g = .99 | 931 / 419 | 2597 / 2082 | 3983 / 2845 | 4975 / 3913 | 5734 / 5173 | 6449 / 6069 |
 | 32 turns, g = 1 | 501 / 705 | 2000 / 171 | 2548 / 308 | 4359 / 1262 | 5264 / 1611 | 6376 / 2897 |
 
-It starts slower and ends higher in three of four; without a discount one life fell and stayed low. Two lives do not settle it.
+It starts slower and ends higher in three of four; without a discount one life fell and stayed low. Two lives do not settle it. The length 32, g = .99 and the noise of .1 are set by hand; the length and a stand-in for g should follow from the critic's own error, which is open.
 
 **What this says about the agent.**
 

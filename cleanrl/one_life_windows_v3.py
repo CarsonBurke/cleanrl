@@ -5,7 +5,7 @@ For the present rule p = m + noise, in a body without luck, any lived stretch fr
 Later acts were not p's; each is taken back at its own price, so old rows need no weights. The right side stands still while the left one learns (v5's lesson is a
 stretch of one turn). A stretch ends at an episode's end. With g < 1 the same with powers of g.
 
-Why. v1 and v2 sent the slope of the summed miss through both ends; under a rule that moves, 16 lives stayed at -550..100: worth stayed small and acts not yet lived were
+Why. v1 and v2 sent the slope of the summed miss through both ends; under a rule that moves, 12 lives stayed at -550..100: worth stayed small and acts not yet lived were
 overrated. The causal form keeps v5's direction (a landing teaches the turns before it), but one lesson carries news up to ``window`` turns back instead of one.
 """
 import sys
