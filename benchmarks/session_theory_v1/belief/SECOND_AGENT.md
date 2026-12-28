@@ -715,6 +715,36 @@ Moving the mean inside shifts it by at most v/K_jj. So the loss of a turn is at 
 
 *Size on HalfCheetah.* The noise of the reads makes all of this moot at 1,000 turns: by the count S√(kpT) the loss would fall to a tenth of the pay after about 500 million turns (`WHAT_TEACHES_THE_SLOPES.md`, "How noisy lived pay is on HalfCheetah"). The far part of the pay has to come from a critic, and its error has to be bounded.
 
+**One belief over the worth and the way, written from single rows** (Astra's identity, lead's test; not refereed). Lived pay to the end is too noisy and a critic that writes its own guesses as labels is not safe. In sure physics there is a third way. Let the told worth of the best later way be V*(x) = φ(x)'w + ½|L(x)θ|², and Q*(x, z) = φ'w + z'Lθ − ½|z|². With x' the landing really seen, the row
+
+    pay + ½|z|²  =  (φ(x) − φ(x'))'w  +  z'L(x)θ  −  ½|L(x')θ|²  +  pay noise
+
+holds *exactly at the truth*. V* stays unknown on both sides, so no guess is ever written as a label. No model of the body, no lived return, no coin, no γ and no held episode enter. Place and act may depend on the past in any way.
+
+*Written jointly* (Astra). Free the last square as unknowns θθ' and give the nuisance c = (w, θθ') no prior at all. With U the act parts, D the nuisance parts of the rows and P = I − DD⁺, let A = A₀ + U'PU and m = A⁻¹(A₀m₀ + U'Py). Then exactly
+
+    |m − θ|² in A + the residual + |m − m₀|² in A₀  =  |θ − m₀|² in A₀ + |Pε|²,
+
+ε what the row misses. Any height or ramp of V* that the features hold drops out, however large. Where rows cannot tell a level from an act slope, the precision A does not grow, so the write shows its own blindness. The loss with departures r = tr LA⁻¹L' is then of order √T if A grows on average at least like r², which is a condition to be measured and can fail.
+
+*A form that scales* (lead). Take ½|L(x')θ|² straight at the held m, and add its second-order variance to the row's noise. The unknowns are then only (θ, w), and each row is one Kalman step. For a network this is a Gauss-Newton step on pay + V(x') − Q(x, z) with the slope taken through *both* sides.
+
+*Run* (`checks/joint_write_of_worth_and_way.py`; 60 lives of 30,000 turns, two joints, one set of weights for all ages, a ramp of 5 a turn, pay noise .3, written every turn, departures of variance r). Median pay lost, with the squared error of m over its stated value in brackets:
+
+| episode length, trouble | joint, θθ' freed | straight at m | own guess as label, its variance as noise | never learning |
+|---|---|---|---|---|
+| 20 | 72 (.8) | 49 (.9) | 28,000 | 14,000 |
+| 200 | 171 (1.0) | 108 (1.0) | 123,000 | 13,000 |
+| 1,000 | 272 (.9) | 125 (.9) | 140,000 | 13,000 |
+| 1,000, features miss by .1 | 458 (5) | 224 (6) | 133,000 | 12,500 |
+| 1,000, features miss by .3 | 2,090 (34) | 1,100 (54) | 137,000 | 12,000 |
+| 1,000, landing noise .1 | 2,310 (190) | 516 (110) | 115,000 | 12,800 |
+
+- *Why the usual target fails here.* The label rests on the held critic. Its error is shared by all rows, is never written again, and with shared weights and no discount feeds itself. Giving the row the critic's variance as noise is not enough with shared weights. With separate weights for each age, where the last age anchors the rest, it was: about 3,300 lost against 27,000 (`checks/learn_backward_from_what_is_settled.py`), though there too it ended far too sure.
+- *Sure physics matters.* With noise in the landing, V*(x') scatters around its mean and that scatter is tied to the row's own φ(x'). The write then leans and becomes too sure. A second landing from the same place and act would cure it, but one life has none.
+- *The features matter.* A miss makes it too sure and the loss grows in proportion to time.
+- *Limits.* The body was built so that Q* is in the class. Q* is quadratic in the act with a known bend, and there are 9 unknowns. For HalfCheetah none of this is known to hold. The departure rule is the one of before, not shown to be best.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
