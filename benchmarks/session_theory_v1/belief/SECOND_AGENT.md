@@ -850,6 +850,19 @@ So W has the least variance, in sure physics too. The whole running sum, which i
 - Every act of the whole life sat at a corner of the box. The belief began at bend 0, whose best act is a corner. There a² = 1 always, so the rows carry nothing about the bend, and it stayed 0. The departures drew the slopes only and took the bend as known. This is the binary-command case Astra had warned of. A belief must draw all it is unsure of. `one_belief_v2.py` draws slopes and bend together. That was not enough: still all acts at corners up to 45,000 turns, where it was stopped. The prior width of the bend was a separate number set by evidence. With no rows on the bend the evidence put it at 0, and not knowing became being sure. In `one_belief_v3.py` slopes and bend, both pay per act, share one width.
 - The residual was .33 a turn while the return was near −550, against about 5,000 for v5 late in life. This fits the theorem (loss ≤ 2A + C·E/4) only because C, the coverage constant, is huge there. Small residuals on one's own rows promise little about ways not tried.
 
+**A fresh draw every turn can stall, however good the belief** (Astra; exact sums in `checks/fresh_draws_each_turn_can_stall.py`; not refereed). Two bodies, sure physics, an exact belief. At place 0 one waits for 0 or goes to place 1 for 0. At place 1 one returns for −½ or finishes, for +1 in the good body (prior chance p) and −1 in the bad one. Until one finishes the two bodies look the same. An agent that draws a body anew each turn and acts best for it must draw "good" twice in a row to learn anything, so it pays ½ for each lone advance and rarely finishes. All one can ever learn is the entropy of p. Expected loss over 1/(4p²) turns:
+
+| p | turns | drawn each turn | drawn at place 0 and held | √(turns × entropy) |
+|---|---|---|---|---|
+| .1 | 24 | 2.1 | 1.3 | 2.8 |
+| .01 | 2,500 | 22 | 1.5 | 12 |
+| .003 | 27,777 | 74 | 1.5 | 24 |
+
+- So no bound of the form √(turns × what the prior can learn) holds for fresh draws, even with bounded worths and a walk that forgets fast.
+- *Fresh draws, with a premise* (Astra). E loss ≤ D√(d c q T I/2), D the range of the worths, d the rank, I what the whole life tells of the worth, and c the ratio of what decides between acts to what the agent's next q turns show of it. In the example c grows without limit. Nothing in the fit says c is finite.
+- *One draw held over a natural episode.* With n true resets, E loss ≤ D_ep√(n d_ep I/2), D_ep the range of an episode's return, with no such c. The price is d_ep, the rank of the table of episode returns by way and body, which can be huge. The episode comes from the world; no duration is set. This is a bound for drawing from the belief, not the Bayes-optimal way.
+- The one-belief runs v1 to v3 draw anew each turn, so they have this fault.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
