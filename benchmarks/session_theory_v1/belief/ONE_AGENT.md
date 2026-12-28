@@ -11,21 +11,35 @@ q quadratic in the act, g the best pay a turn. In a sure world this is exact at 
 - **No separate actor.** The command is the top of q under the belief. So no actor rate and no lag.
 - **No discount.** g is one more unknown.
 - **All weights are the belief,** features too. Each row is conditioned on, not stepped towards.
-- **Pay telescopes:** over a stretch of life, total pay is n·g less the losses, less one span of V. So least loss is most pay, with nothing added.
+- **Pay telescopes:** over a stretch of life, total pay is n·g less the losses, less one span of V. So least loss is most pay, with nothing added, *if V is bounded*.
 
 ## The hole both found
 
-At the top of q the loss has no first derivative in the weights. **An agent that always takes its best command learns nothing directly about where the top is.** Only what ties one act or place to another can teach it. The theorem (OPTIMAL_UPDATES.md, "What later learning is worth, to first order") says the objective itself pays for departures d of the size of the uncertainty, at a cost ½|d|² in K. What the agent gives up at a turn is, to first order,
+At the top of q the loss has no first derivative in the weights. **An agent that always takes its best command learns nothing directly about where the top is.** Only what ties one act or place to another can teach it. Exactly (Astra): with P the joint covariance, v = ∇[g + V(s) − V(s')], S the variance of the miss, J the derivative in the weights of q's slope at the top, F the act numbers not at a limit, a row moves the top at any place by
+
+    K_FF⁻¹ J_F P v · miss/S,
+
+so by nothing exactly when J_F P v = 0: when the belief sees no link between how good places are and which acts are best. A shared trunk allows a link and does not promise one. And there is a law under which it never comes: if the belief is unchanged by flipping the sign of every act slope, an agent that always takes its mean act 0 learns how big the slopes are and never which way they point.
+
+The theorem (OPTIMAL_UPDATES.md, "What later learning is worth, to first order") says the objective itself pays for departures d of the size of the uncertainty, at a cost ½|d|² in K. What the agent gives up at a turn is, to first order,
 
     ½ [ P:B + |d − Dμ|²_K ],     D = ∂(top of q)/∂w,  B = D'KD,
 
 with P the weights' covariance and Dμ the shift to the top under the present mean. The first part is the price of not knowing.
 
-*One reading, not yet attacked (lead).* Command the top under weights drawn once from the belief. Then d − Dμ has covariance DPD', and the second part equals the first on average: the departure costs exactly as much again as not knowing already costs, shrinks with it, and has no size to set. It is not the best departure, and a draw is a device and not the optimum: it departs also where nothing can be learnt. No claim is made about what it gains.
+*One reading, attacked (lead's; Astra's answer).* Command the top under weights drawn once from the belief. The theorem prices this; it does not choose it. At a place, with z the numbers of q, m their mean, D(z, z') what the top under z' gives up when z is true, z' a separate draw:
+
+    E D(z, z') = E D(z, m) + E D(m, z').
+
+What not knowing costs anyway, plus what the mean belief thinks the drawn act gives up. For one common bend and an inner top the two are equal.
+
+- *It can pay for nothing for ever.* Every place has its own hidden sign, seen once and never needed again. Best is the act 0 at cost ½; a draw costs 1 at every turn.
+- *At an act limit the second part can be any multiple of the first.* Pay slope 1 with chance 1 − p, else 0, bend ε small: the mean act costs pε/2, a draw p(1 − p).
+- **So a draw is a patch.** It has a natural size and no aim. The objective pays for a departure only where what it shows is used later, and we have no cheap way to read that.
 
 ## Other dangers
 
-- *A false second solution.* World x' = x + u, pay −(x² + u²). V = −1.618x², u = −.618x solves the rows. So does V = +.618x², u = +1.618x, which runs away while promising more, with K > 0 too. What is known of pay (a bound, a true end) has to be in the law.
+- *A false second solution.* World x' = x + u, pay −(x² + u²). V = −1.618x², u = −.618x solves the rows. So does V = +.618x², u = +1.618x, which runs away while promising more, with K > 0 too. **A bound on pay is not enough** (Astra): x' = x + a − ½, pay −a². True best is a = 0, pay 0. But also exactly pay = −¼ + x − x' − (a − ½)², which commands a = ½ and earns −¼, a level well inside the range of pays. Its V = x grows without end along its own way. What excludes such answers is that V stays bounded, or that what is left of V divided by the turns goes to 0, along *every* way that matters, or a true end or restart inside the equation. Then all solutions give the same best level and every greedy way reaches it.
 - *A wrongly high top* where no act was tried spreads through the rows. The agent then goes there and is refuted, one row a turn. Whether that is fast enough is unknown.
 - *One quadratic a place* cannot hold two good acts, and a level with one gait's V cannot show another gait.
 - *Landing news* is dropped by treating the landing as unrelated to V and q.
