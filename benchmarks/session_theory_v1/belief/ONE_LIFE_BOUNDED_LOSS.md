@@ -327,7 +327,7 @@ has average exactly dJ. *Why:* moving every landing by f. + u turns the Gaussian
 
 The landing part is now the body's slope in the act under the belief *after* the row, and no slope of S or K is needed. Where S gets small the first form's spread blows up (4.8 to 452 in the referee's test, against a steady 1.45). The lesson part can't be bounded in general: near an act that shows nothing, its true size grows as one over the noise. One row's reading is then about 1.2 to 1.5 times as noisy as it is large.
 
-*What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic, belief, noise size and any scales must be those from before the act; teaching them this row afterwards, for the next turn, is fine. Using the row again later, with a critic that has learnt from it, is not. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left.
+*What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic, belief, noise size and any scales must be those from before the act; teaching them this row afterwards, for the next turn, is fine. Using the row again later, with a critic that has learnt from it, is not. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left, and that is a different approximation in each form. In the steadier form F_Y is read after the write, so its landing part already holds the pull between landing and lesson: for Y = aθ, θ standard normal, F = YM, that part alone averages the whole derivative, 1, all of it from that pull (Astra).
 
 ## What it costs to act as if this turn taught nothing
 
@@ -385,7 +385,7 @@ So the known actor tells how the acts would change, and not what the changed act
 
 ## When good single acts are enough
 
-(Astra's theorem, proof rechecked by hand; the last two paragraphs are mine and have had no second reader.)
+(Astra's theorem; independently refereed with the last paragraphs, repairs included. Full notes: `proofs/AstraContinuationReach.md`, `proofs/AstraCoupledInformation.md`, `proofs/AstraSharedBend.md`; check: `bamdp/reach_check.py`.)
 
 The worry was that an agent can judge every single act rightly and still be stuck, because a better act pays only if later acts change as well. Here is how strong that link must be before it matters.
 
@@ -393,7 +393,9 @@ Let y be everything that decides the future: the place and what the agent holds 
 
 * Q^π bends down by at least κ in the act,
 * √m changes by at most L per unit of y,
-* changing the acts by some root mean square amount moves the places visited by at most G times that amount.
+* changing the acts by some root mean square amount moves y, place and memory together, by at most G times that amount. If only places obey this, use the version with B below.
+
+The bend and the act distances are taken along the best rule's life, not the agent's; the √m condition links the two lives. Time and the belief about the body are part of y.
 
 Put α = L G √(2/κ). If α < 1/2,
 
@@ -401,12 +403,14 @@ Put α = L G √(2/κ). If α < 1/2,
 
 Proof. Along the best rule's life let q = √m and j = √(max Q^π − Q^π(its act)). The bend gives |its act − π's act| ≤ √(2/κ)(q + j). So ‖q‖ ≤ M + α(‖q‖ + ‖j‖). By the performance difference identity the loss is ‖q‖² − ‖j‖². With s = ‖q‖ + ‖j‖ this is (2‖q‖ − s)s ≤ 2Ms − (1 − 2α)s² ≤ M²/(1 − 2α).
 
-The 1/2 is sharp. Take x' = ρx + Da, a in [−1,1], pay κ[(δ + c max(x,0))a − a²/2] and the rule that always rests. Then α = cD/(1 − ρ). At δ = 1 − 2α the bound is met exactly. Above 1/2 with δ = 0 no single act ever pays, and the loss still grows with every turn.
+The 1/2 is sharp. Take x' = ρx + Da, a in [−1,1], pay κ[(δ + c max(x,0))a − a²/2] and the rule that always rests. Then α = cD/(1 − ρ). At δ = 1 − 2α the bound is approached per turn as the life grows long. Above 1/2 with δ = 0, no single act pays anywhere on the agent's own life, yet over a long life the loss grows in proportion to its length.
 
 So an agent that judges single acts well along its own life is safe when acts move the places gently and the worth of a better act does not vary fast from place to place. Otherwise it is not.
 
-**Only the laws of places matter, not the paths.** The proof compares E m on the two lives turn by turn. So G may be read as: the distance between the *distributions* of places at turn t (Wasserstein-2), summed in squares over turns, against the change of acts. Two paths of a body with foot strikes part by a factor of 1.4 to 1.6 a turn on HalfCheetah, which makes G useless when read along paths. The distributions can still move smoothly.
+**Only the laws of places matter, not the paths.** The proof compares E m on the two lives turn by turn. So G may be read as: the distance between the *distributions* of places at turn t (Wasserstein-2), summed in squares over turns, against the change of acts. Two paths of a body with foot strikes part by a factor of 1.4 to 1.6 a turn on HalfCheetah, which makes G useless when read along paths. The distributions may move more smoothly if the start or the body is spread out. On HalfCheetah the pay averaged over 4,000 starts does have a steady slope along one change of rule from 1% to 5% of the way; that is an average over starts, not one life, and no proof that G is small.
 
-**Memory does not fade like a place does.** A held weight keeps whatever was written, so no contraction bounds the distance between two memories. Split y into place and memory. If √m changes by at most L_b per unit of memory and B² = L_b² Σ E|memory on one life − memory on the other|², the same proof gives loss ≤ (M + B)²/(1 − 2α). Two repairs by Astra: place and memory must be compared jointly at each turn, since each may be distributed alike on both lives while their pairing differs; and B stays bounded only if the squared distances have a finite sum. A distance falling like 1/√t gives log T. If the agent's life never shows something that the better life does, B grows with every turn. That is where failing to learn enters this bound.
+**Memory does not fade like a place does.** A held weight keeps whatever was written, so no contraction bounds the distance between two memories. Split y into place and memory. If √m changes by at most L_b per unit of memory and B² = L_b² Σ E|memory on one life − memory on the other|², the same proof gives loss ≤ (M + B)²/(1 − 2α). Two repairs by Astra: place and memory must be compared jointly at each turn, since each may be distributed alike on both lives while their pairing differs; and B stays bounded only if the squared distances have a finite sum. A distance falling like 1/√t gives log T. B can grow with every turn if the agent's life never shows something that changes what a better act is worth. That is where failing to learn enters this bound; the bound grows, the loss itself need not. This counts exact posterior means: a fitted memory adds its own error.
 
-**The same term counted in information** (Astra). Let Z be what decides good acts, and let each memory hold its mean of Z given its own life. Put both lives on the same body and let H be the two histories together. Then the expected squared distance between the memories is at most twice the sum of what each life's uncertainty about Z would drop by if it were also shown the other life. Exact landings are fine. If each memory at turn t holds everything both lives had shown up to turn t − k, then the sum over the whole life is at most k E|Z − first guess|². So what costs is how long a piece of knowledge stays missing, not only how large it is.
+**The same term counted in information** (Astra). Let Z be what decides good acts, and let each memory hold its mean of Z given its own life. Put both lives on the same body and let H be the two histories together. Then the expected squared distance between the memories is at most twice the sum of what each life's uncertainty about Z would drop by if it were also shown the other life. Exact landings are fine. This prices the memories on one and the same body; matching places by a different pairing adds its own cost, for what one knows can sit in a different place. That cost is real even when places are distributed alike and nothing is unknown (`proofs/AstraContinuationReach.md`, a rotated circle). If each memory at turn t holds everything both lives had shown up to turn t − k, then the sum over the whole life is at most k E|Z − first guess|². So what costs is how long a piece of knowledge stays missing, not only how large it is.
+
+**What a drifting rule shows without trying** (Astra, `proofs/AstraSharedBend.md`). One shared weight moves many acts at once. If the weights drift slowly beside the time the body needs to settle, the pay the agent receives anyway shows how the average pay bends along that drift, including the pull between earlier and later acts, which no single changed act can show. It needs a settled, repeating motion and a drift that keeps to one direction long enough. Writing every turn is not sufficient by itself, and it does not move an agent that rests exactly.
