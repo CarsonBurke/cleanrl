@@ -43,24 +43,24 @@ This uses the law of the agent's own tape and not of σ's, and it is sharp. One 
 
 These are facts about the true laws, not a way to compute g.
 
-## If the belief mends quickly, a try costs days and not a life
+## If the belief mends quickly and is not too surprised, a try costs days and not a life
 
-(Astra; checked by hand, not yet refereed.) A body with fresh restarts. Let σ live its first n turns, up to a restart, and then compare going on as σ with going back to π from birth. H is what those n turns showed. d_b(H) is the pay still to come from σ less that from π, under law b, given H. Two things matter:
+(Astra; refereed.) A body with fresh restarts. Let σ live its first n turns, n fixed beforehand and ending at a restart, and then compare going on as σ with going back to π from birth. H is what those n turns showed. d_b(H) is the pay still to come from σ less that from π, under law b, given H. Two things matter:
 
 - **mended:** ε = E_p[ max(d_p − d_q, 0) ] is small. After the n turns the belief no longer underrates σ against π.
-- **not too surprised:** no run of those n turns is more than e^K times as likely under the truth as under the belief.
+- **not too surprised:** no run of those n turns after which q prefers σ is more than e^K times as likely under the truth as under the belief, except runs of total chance β under the truth. If the belief gives the truth weight w, e^K ≤ 1/w and β = 0.
 
 Let τ live those n turns and then take whichever way q prefers. If the agent does at least as well as τ under its own belief, up to δ, then with Δ the range of pay a turn
 
-    loss_p(π) − loss_p(σ)  ≤  ε + nΔ + e^K (δ + nΔ).
+    loss_p(π) − loss_p(σ)  ≤  ε + nΔ + e^K (δ + nΔ) + β (T − n) Δ.
 
 *Why.* Under q, what τ can gain after the n turns is at most δ plus the n turns given up. Under the truth that gain is at most e^K times as large, what q still misjudges is ε, and the n turns are given up once more. ∎
 
-Life's length has gone, except through δ. Only one comparison is needed, at the moment of entering, and only the surprise of the first n turns counts, not that of the whole gait.
+For fixed n and K, life's length enters only through δ, ε and β. All three can grow with it: ε is a difference of pay over the rest of life, and β must be about 1/T. With Gaussian rows some β is always needed, because the ratio has no ceiling, and a noiseless body can give a run no chance at all. Two comparisons are needed, the agent against τ on entering and q's own after the n turns, and only the surprise of the first n turns counts, not that of the whole gait.
 
 **What has to be mended is the comparison of the two ways.** Good forecasts of σ's next steps need not give that.
 
-**An average is not enough.** If K is only the mean surprise (the KL), the bound is false. A first reading costs c and shows a good sign (1 a turn from then on, R in all) or a bad one (0), the safe way pays 0. The belief gives the good sign chance c/R, so it may as well decline. If its true chance is K/log(R/c), the KL is about K, one row mends everything, and the agent still loses about K R / log(R/c). What counts is how surprised the belief would be exactly where going on is worth it.
+**An average is not enough.** If K is only the mean surprise (the KL), the bound is false. A first reading costs c and shows a good sign (1 a turn from then on, R in all) or a bad one (0), the safe way pays 0. The belief gives the good sign chance c/R, so it may as well decline. If its true chance is K/log(R/c), the KL is at most about K, one row mends everything, and the agent still loses K R / log(R/c) − c. What counts is how surprised the belief would be exactly where going on is worth it.
 
 ## The size of a try, from pay alone
 
@@ -95,7 +95,7 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 | TD7's shape without | .083 | 1.21 | 7.2 | 5.9 |
 
 - **All three wrongly foretell low pay, and more rows of the poor life hardly mend it:** v5's shape promised 4.3 at turn 20,000 too. Its forecast of the pay is off by 57% although pay is almost exactly forward speed less a small cost of the act, which it foretells to 1% on its own rows.
-- **They are sure of it.** With the noise learnt from own rows, the squared miss is 270 to 920 times what the belief states. If a belief gives the true value weight w, its squared miss is at most (1 − w)/w times its variance (Astra). So a belief with these forecasts would give the truth a weight below about 1/270 to 1/920. **It does not show that the weight is nil:** the forecasts were frozen, and the misses of many rows may all come from one wrong thing that a single row would mend. They must not be added up as if each were fresh evidence. What counts is how fast the belief recovers once it meets such rows, which was not measured.
+- **They are sure of it.** With the noise learnt from own rows, the squared miss is 270 to 920 times what the belief states. A belief that gives the true value weight w has a squared miss of at most (1 − w)/w times its variance (Astra; refereed). So a belief with these forecasts gives a weight below about 1/270 to 1/920 to all values as far off as the true one. **It does not show that the weight is nil:** this is a net's stated noise at turn 90,000 and not a doubt about the body, the forecasts were frozen, and the misses of many rows may all come from one wrong thing that a single row would mend. They must not be added up as if each were fresh evidence. What counts is how fast the belief recovers once it meets such rows, which was not measured.
 - The lead's guess (error 3 to 6 times, pay at most 15% low) was far off. So was Neon's on size (4 to 8 times, 15 to 35% low), right in direction.
 - The shape that foretells own rows best foretells the better gait's pay worst. **Own rows did not show this.** TD7's kind of net leans more towards the real body off the path. Whether that is why it earns more is a guess.
 
@@ -111,12 +111,12 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 - Guessing no change of place and the mean pay gives errors of 1.4 on the good twins' rows against the net's 1.0, so off the path the net is only a little better than knowing nothing.
 - The lead's guess (2 to 4 times, pay within 20%) was wrong again; Neon's (5 to 15 times, pay 40 to 70% low) was right.
 
-**Too sure or too unsure, which costs more?** (Astra; checked by hand.) The score of a forecast punishes too little doubt far more than too much. Pay has no such fixed preference. Example: pay x²/2 to see xθ + noise of variance 1, then guess θ at half the squared error. θ has variance v, the agent believes u. It buys x² = max(1 − 1/u, 0), and loses against the right doubt
+**Too sure or too unsure, which costs more?** (Astra; refereed.) The score of a forecast punishes too little doubt far more than too much. Pay can go either way. Example: pay x²/2 to see xθ + noise of variance 1, then guess θ at half the squared error. θ has variance v, the agent believes u. It buys x² = max(1 − 1/u, 0), and loses against the right doubt
 
     v [t(u) − t(v)]²/2 + max(1 − v, 0) t(u),        t(u) = max(1 − 1/u, 0).
 
-With v = 1, too little doubt costs nothing and too much up to ½. With v large, extreme certainty costs about v/2, extreme doubt only 1/(2v). In this example too much doubt never costs more than 1, too little has no ceiling. But no fixed safety factor is right: not knowing the scale belongs in the belief itself.
+With v = 1, too little doubt costs nothing and too much up to ½. With v large, any certainty u ≤ 1 costs about v/2, since the agent then buys nothing, extreme doubt only 1/(2v). In this example too much doubt never costs more than 1, too little has no ceiling. No one safety factor is right for all v. This suggests, and does not prove, that not knowing the scale belongs in the belief itself.
 
-What follows for the design: a belief must know that it does not know a place it has not been to. One noise level learnt on the path and used everywhere cannot. And the shape of the body net decides what is promised off the path, so it is part of the belief and not a detail.
+What we take from the measurements for the design (a judgement, not a proof): a belief must know that it does not know a place it has not been to. One noise level learnt on the path and used everywhere cannot. And the shape of the body net decides what is promised off the path, so it is part of the belief and not a detail.
 
 *Limits.* Bad forecasts can also mean that the net misread rows that did tell; only another learner on the same rows could show that, and the plain TD7 shape did better on them. One poor tape, two better lives, one learning run per net. The rows are far from the poor life (speeds of 10 against at most 7), so this is a hard case. True places were supplied, so this says nothing about a promise over many steps.
