@@ -165,3 +165,16 @@ For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small err
 - *Body unknown, belief not in the state:* the mean needs one more term, E[(A − EA)(Q_p − EQ_p)], and that can be all there is. Let θ = ±1 be fair, the place shown be X = θ, and the last act b earn θb − b²/2. With the belief held at its start, every place shows slope 0 at b = 0; yet b = tX earns t − t²/2.
 - *Belief in the state:* there is **no** such extra term. The identity holds with the belief's own one-step law. And where each act is already best at its full state, a small change of way does not move the worth to first order. That is a reason to want one critic over place and belief: near the best way its target barely moves with the actor. A shared actor whose slopes only cancel on average does not have this.
 - The identity is about values. It does not say how the weights of a network should move.
+
+**Over many turns, three exact solves feed the actor back differently** (Astra; checked by hand, not refereed). X holds the critic's gradients at the rows, Y those at the next place under the critic's own best act, V = X − γY, W the rows' weights, r the pay. Take a smooth fixed point at which the actor is best at *each* place inside the limits. Then moving the actor does not change Yθ to first order. If each round solves fully, a small error in the critic's weights is multiplied by:
+
+| solve | equation | multiplier |
+|---|---|---|
+| fit a held target | Xθ⁺ ≈ r + γYθ | γ(X'WX)⁻¹X'WY |
+| the present way's own equation | X'W(Vθ⁺ − r) = 0 | **0**, if X'WV can be inverted |
+| Gaussian write, fixed prior of precision Λ | least squares in Vθ⁺ − r | (Λ + V'WV)⁻¹(dV)'We, e the miss left over |
+
+- The first needs a condition on the rows, for example that γYz is smaller than Xz over the rows for every direction z. A full spread of rows is not enough. This is the kind our agents use, and they do not even solve it fully.
+- The second has no first-order feedback from the actor at all, so nearby errors die out faster than any fixed rate.
+- The third has feedback only through the miss it leaves. A fixed Gaussian prior on one way's weights is not one prior on bodies, which is where that comes from.
+- All three statements are local. They do not say that the fixed point is good, that it is reached from far away, or that it holds for one shared actor whose slopes only cancel on average.
