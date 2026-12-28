@@ -56,9 +56,30 @@ For one row with loading v and variance S, let d = Pv/√S: the row takes dd' of
 - *They can differ entirely.* If the same fact is told again before any act can use it, the first telling has the whole share and nothing is lost without it. **Only the second is what an act is worth for its news.** A later reading can also turn d towards what matters more, so a trace factor on the share is not a substitute.
 - *What this leaves out:* a different act also changes the places and rows that follow. And d has no summary in a few numbers that serves every use.
 
+## When the objective itself leaves the top
+
+*Astra's closed form, the lead's consequence; checked by number in `checks/leaving_the_top.py`, not refereed.* Take one row, all others held fixed. For a later use j let P_j be the covariance from every other row before j, M_j = P_jB_jP_j, S_j = R + v'P_jv, R the variance of the reading. In units of pay the row brings exactly
+
+    F = Σ_j γ^j v'M_jv / (2S_j).
+
+The act moves v, by U = ∂v/∂a, which at an inner top is K times the slope of the top in the weights. So two cases:
+
+- *The greedy row already says something about the top* (D_jP_jv ≠ 0). Then news has in general a slope at the greedy act, while the cost has none. If that slope is not 0, the greedy act is not best: a small enough departure pays.
+- *It says nothing* (D_jP_jv = 0 for all j). Then news has slope 0 and bend Σγ^j U'M_jU/S_j. **The greedy act stops being best, even locally, as soon as this bend exceeds K in some direction.**
+
+With one act number, a level g independent of the top θ, pay g + Kθa − ½Ka², C the variance of θ, S₀ that of the greedy row and n later uses that teach nothing themselves, this reads
+
+    n (KC)² > S₀.
+
+KC is twice what not knowing the top costs a turn. So the objective leaves its best act when that cost, over the square root of the uses left, stands out from what is unknown about the level. No spread, bonus or schedule is put in, and near the end of a life it stops by itself.
+
+- **In a sure world a level once known makes news almost free.** As S₀ → 0 the news of a departure does not shrink with the departure: with K = C = 1 and level variance 1e-8, an act .001 off costs 5e-7 and brings .495 a later use. So at a place that comes back, resting at the top for ever is never best. What makes departures dear on HalfCheetah would be places that do not come back exactly, and what is unknown about their levels.
+- *Limits.* Only this row's own effect, with a quadratic later loss. Dropped: that another act leads to other places, other later rows and other later uses, and that behaviour answers to the news. With an exact row, the tiny departure is only as good as the assumed smoothness near the top: an error of the quadratic form counts as R, and it must be small against the square of the departure's effect. At a motor limit a departure has a first-order cost too.
+- *This says when, from the memory's own write.* It is a condition and not yet a rule for the act in a body with many places.
+
 ## Other dangers
 
-- **The rows cannot tell a higher g from a larger loss.** A gait that repeats one cycle at pay r fits its rows exactly with g = r + c and loss c a turn, for every c ≥ 0. On a repeated gait they fix only g less the mean loss. How much better the best way is, and where, comes from the law and from acts that differ. So optimism is free until an act refutes it.
+- **The rows cannot tell a higher g from a larger loss.** A gait that repeats one cycle at pay r fits its rows exactly with g = r + c and loss c a turn, for every c ≥ 0. On a repeated gait they fix only g less the mean loss. How much better the best way is, and where, comes from the law and from acts that differ. A repeat of the row adds nothing on it (Astra): the belief along the line of answers that fit stays the prior on that line. So optimism is free until an act refutes it.
 - *A false second solution.* World x' = x + u, pay −(x² + u²). V = −1.618x², u = −.618x solves the rows. So does V = +.618x², u = +1.618x, which runs away while promising more, with K > 0 too. **A bound on pay is not enough** (Astra): x' = x + a − ½, pay −a². True best is a = 0, pay 0. But also exactly pay = −¼ + x − x' − (a − ½)², which commands a = ½ and earns −¼, a level well inside the range of pays. Its V = x grows without end along its own way. What excludes such answers is that V stays bounded, or that what is left of V divided by the turns goes to 0, along *every* way that matters, or a true end or restart inside the equation. Then all solutions give the same best level and every greedy way reaches it.
 - *A wrongly high top* where no act was tried spreads through the rows. The agent then goes there and is refuted, one row a turn. Whether that is fast enough is unknown.
 - *One quadratic a place* cannot hold two good acts, and a level with one gait's V cannot show another gait.
