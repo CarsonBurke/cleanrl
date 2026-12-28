@@ -414,3 +414,24 @@ So an agent that judges single acts well along its own life is safe when acts mo
 **The same term counted in information** (Astra). Let Z be what decides good acts, and let each memory hold its mean of Z given its own life. Put both lives on the same body and let H be the two histories together. Then the expected squared distance between the memories is at most twice the sum of what each life's uncertainty about Z would drop by if it were also shown the other life. Exact landings are fine. This prices the memories on one and the same body; matching places by a different pairing adds its own cost, for what one knows can sit in a different place. That cost is real even when places are distributed alike and nothing is unknown (`proofs/AstraContinuationReach.md`, a rotated circle). If each memory at turn t holds everything both lives had shown up to turn t − k, then the sum over the whole life is at most k E|Z − first guess|². So what costs is how long a piece of knowledge stays missing, not only how large it is.
 
 **What a drifting rule shows without trying** (Astra, `proofs/AstraSharedBend.md`). One shared weight moves many acts at once. If the weights drift slowly beside the time the body needs to settle, the pay the agent receives anyway shows how the average pay bends along that drift, including the pull between earlier and later acts, which no single changed act can show. It needs a settled, repeating motion and a drift that keeps to one direction long enough. Writing every turn is not sufficient by itself, and it does not move an agent that rests exactly.
+
+## When writing every turn has bounded loss
+
+(Astra's theorem; independently refereed, repairs included. Full note: `proofs/AstraEveryTurn.md`; check: `bamdp/every_check.py`.)
+
+The section above turns M², the sum of what the best single act would add on the agent's own life, into a loss against Bayes. This one bounds M² for a learner that writes after every row.
+
+Let z be the actor's weights, u_t weights that would give the best act at turn t (the agent need not know them), m_t what that act would add, and g_t the read from the new row. The write is z ← z + g_t/V. Suppose
+
+* **the read** points toward u_t by at least m_t on average, and its mean square is at most V m_t;
+* **the bend**: the squared miss in the act is at most 2 m_t/κ;
+* **what is seen**: over stretches of bounded length, the acts asked for on the agent's own life test every part of the error in the weights;
+* **the target** moves by a finite sum of squares S² over the life.
+
+Then M² ≤ V R², where R grows with the first distance |z − u| and with S and not with the length of life. With α < 1/2 and B as above, loss ≤ (√V R + B)²/(1 − 2α). If the target stands still, the third premise isn't needed.
+
+*Why:* each write brings z nearer to u_t by at least m_t/V in squared distance. So what is lost on acts is paid out of a distance that only the movement of the target can refill.
+
+The read may be wrong on many turns: only the sums over the life enter. Its total bias and its total noise beyond V m_t must be finite. A noise floor that stays costs a fixed amount every turn with a constant step. It costs log T with steps that shrink like 1/t, if the target is fixed and every row covers it.
+
+**What this does not settle.** All the premises hold together on one small body whose law is known but for one number. On HalfCheetah none is shown. The hardest is the read: it must be right about the agent's own future, and its noise must vanish as the gain does. The reads tried so far from old rows did not rank changes of the rule. Best acts at their limits break the premise outright and need their own accounting. And a learner that counts its own later writes can look better act by act and still lose more over its life; α passes 1/2 there.
