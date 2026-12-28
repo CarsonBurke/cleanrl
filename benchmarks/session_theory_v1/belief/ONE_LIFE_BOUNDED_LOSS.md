@@ -497,11 +497,14 @@ The fit then also reads K, which is the number the actor's write needs in place 
 | rows, act noise | body error | no body | body only | body + free correction |
 |---|---|---|---|---|
 | 300, .1 | none | .39 | .06 | .09 |
-| 300, .1 | 30% | .39 | .36 | .26 |
+| 300, .1 | 30% | .39 | .39 | .29 |
 | 1,000, .1 | none | .17 | .02 | .02 |
-| 1,000, .1 | 30% | .17 | .40 | .14 |
-| 10,000, .1 | 30% | .04 | .44 | .04 |
+| 1,000, .1 | 30% | .17 | .40 | .15 |
+| 10,000, .1 | 30% | .04 | .46 | .06 |
+| 10,000, .3 | 30% | .010 | .43 | .041 |
 
-The combined fit is close to the better of the two in every case tried, and nobody has to say how far to trust the body. The features here can express the truth exactly. On a real body D can also absorb errors of h, and that isn't tested.
+The combined fit is never far behind the better of the two while rows are few, and nobody has to say how far to trust the body. With many rows and a wrong body it keeps a leftover error: up to four times the no-body fit in the last line, though a tenth of the body-only one. The correction is read at the act that was issued, and the wrong body still places the mean landing. (An earlier version of this table gave the wrong body the true mean landing and looked slightly better.)
+
+*What the rows must hold* (Astra). The average pay and h can be read only through what is left of their columns after the bend and correction columns are projected out. If D can fit each place separately and b is never zero there, D can absorb any error of h while the fit looks perfect. Rows at b = 0 that cover the places anchor h. Rows near the current rule need a size or smoothness limit on D. Rows from far-off rules can do if they share features and overlap. The likelihood gives no warning when a part of D lines up exactly with h. The features here can express the truth exactly; on a real body this isn't tested.
 
 **What it costs to read the bend.** Its error falls as sd(e)/(σ²√n) for act noise σ, against sd(e)/(σ√n) for a slope. At σ = .1 and 3,000 rows it is only read well if the row's leftover error is small, far below 1 in units of pay.

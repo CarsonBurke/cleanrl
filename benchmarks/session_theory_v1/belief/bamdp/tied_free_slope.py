@@ -19,13 +19,14 @@ def one(seed,N,sd,off,noise=.1):
         if t%50:s[t]=A@s[t-1]+B@(-G@s[t-1]+ex[t-1])
     a=-s@G.T+ex;s1=s@A.T+a@B.T;y=-(s**2).sum(1)-c*(a**2).sum(1)+noise*r.standard_normal(N);b=a+s@K.T
     L=2*(c*K-B.T@P@F);Bh=B+off*np.linalg.norm(B)/np.sqrt(B.size)*r.standard_normal(B.shape)
+    Fh=np.linalg.lstsq(s,s1-a@Bh.T,rcond=None)[0].T-Bh@K   # mean landing from the same wrong B, the rest of the body refitted
     one_=np.ones((N,1));dv=feat(s)-feat(s1);quad=np.stack([(.5 if i==j else 1.)*b[:,i]*b[:,j] for i,j in zip(*ju)],1)
     lin=(b[:,:,None]*s[:,None,:]).reshape(N,-1);out=[]
     w=np.linalg.lstsq(np.hstack([one_,dv,quad,lin]),y,rcond=None)[0];Lf=w[-n*m:].reshape(m,n);out.append(Lf)
     X=np.hstack([one_,dv+dfeat(s1,b@Bh.T),quad]);z=y+2*c*(a*b).sum(1)
     def tied(w):
         H=np.zeros((n,n));H[iu]=w[1:1+len(iu[0])];H=(H+H.T)/2
-        return 2*c*K+2*Bh.T@H@F
+        return 2*c*K+2*Bh.T@H@Fh
     out.append(tied(np.linalg.lstsq(X,z,rcond=None)[0]))
     # both: D ~ N(0, tau^2), flat prior on the rest, noise profiled; tau by restricted likelihood
     q,_=np.linalg.qr(X);Z=lin-q@(q.T@lin);zz=z-q@(q.T@z);U,sv,Vt=np.linalg.svd(Z,full_matrices=False);u=U.T@zz;rest=zz@zz-u@u;dof=N-X.shape[1];best=None
