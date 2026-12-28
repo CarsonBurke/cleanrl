@@ -67,6 +67,18 @@ L Rb is how the act changes what later turns gain from the move. It is not a fun
 - *The bend is exact and does not save a step beyond where it holds.* Where acts move landings sharply the third and later terms rule, and in over half those chains the line bends upwards at the start, so the quadratic says to go on for ever.
 - So "how far" is again a question of what is not known: how the slope and the bend change further on. A step fixed from one place's numbers cannot answer it, whichever numbers. An agent that moves a little, reads again and moves on does not need the whole answer at once, but then how much to move before reading again is the same question, smaller.
 
+**No facts from the way now held, however many, give a safe step** (Astra; checked by hand, not refereed). Acts in [−1, 1]², pay −½|a − r(cos x, sin x)|² with 0 < r < 1, landing 2·arctan(λa₁^k), k ≥ 3, way p_t = (t, 0). For every λ the best way's whole worth is the same, the held way's whole worth at t = 0 is the same, and so are all its slopes and bends, the resting rows, and all act derivatives of the landing there below order k. The gain is
+
+    rt[1 − (λt^k)²]/[1 + (λt^k)²] − ½t²,
+
+with slope r and second derivative −1 for all λ. For λ = 0 the step r is best. For large λ it loses, and every paying step is shorter than λ^(−1/k). What is missing is how the *places visited* change with the way, further out.
+
+- *What the belief says instead.* With G(t) the slope of mean pay along the line, the mean gain of a step is ∫₀ᵗE[G(s) | rows]ds. A best step lies where that mean slope crosses 0 downwards, the largest such area if there are several, and not at slope over bend. This is for a way then kept; that later choices answer to what is read adds to it.
+- *It can be finite without a limit put in by hand.* If the law makes worth along the line a stationary process, a slope read at 0 gives a mean gain that rises, peaks and falls back to 0. But the length at which it peaks is the law's. If the law over bodies does not say it, a chosen kernel would, and that is a setting again.
+- *Reading more does not make steps shorter or longer in any fixed order.* It only makes the expected gain of the best choice no smaller.
+
+So every one of the open quantities, levels at near places, the worth of a better way, the step, comes back to one object: **how what happens at one place and act bears on others not yet lived, which is the law over bodies.** One life can test such a law on what it lives next. It cannot do without one.
+
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
 ---
