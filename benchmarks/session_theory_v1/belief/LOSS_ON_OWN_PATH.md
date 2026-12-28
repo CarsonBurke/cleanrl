@@ -60,6 +60,18 @@ Even with no relays one shift reaches every later act, and the plain sum g_i Σ_
 
 **That part cannot be paid for out of the uncertainty removed.** The lead hoped so, since only so much can be removed in a life. *Counterexample:* θ ~ N(0, 1). The first act shows (a + 1/N)θ + noise. Then N times Y_j = θ/N² + noise is seen and bN²Y_j − b²/2 is paid. The first act's own pay is set so that its worth is quadratic with bend 1. The agent always plays 0. Then its slope on turn 1 is 0, all leftover slopes squared sum to about 1/(2N), the uncertainty removed goes like 1/N², and the loss is about ½ for every N. What the first act could have taught is tiny, and it would have been used N times.
 
+### The statement that does not grow with life
+
+(Astra; checked by hand, not yet refereed.) Let π be the agent's own way of going on, a its first act, b the Bayes-optimal one, D(b) what the best later way gains from what b teaches, against the best later way without it. If under π the act a is within δ of b, and after b the agent's later acts fall short of the best by at most ε D(b), then
+
+    loss  =  Q^π(b) − Q^π(a) + (shortfall of π after b)  ≤  δ + ε D(b).
+
+For quadratic later tasks on rows the acts do not steer, later acts that miss the best *response* by a share e of it give ε = e². **An agent that uses 95% of what it knows loses a quarter of a percent of what the lesson is worth,** and no count of turns enters.
+
+Two catches. D(b) is the worth of the lesson before its cost, which can be far more than the net gain. And the share has to hold **after the act not taken**, at beliefs the agent has not had. Being right on the lived branch is not enough: in the family above with later acts (1 − e)m and a limit on a, the act 0 is truly best under the agent's own way of going on, and the loss still outgrows the leftover slopes without bound as N grows.
+
+So the thing to ask of an agent is **a rule and a critic that answer rightly to beliefs it has not had yet**, and not only small slopes where it has been. That is a matter of their form, as own rows cannot show it.
+
 ## What it says about the agent we want
 
 - **State (place, weights and their uncertainty), slope taken through the write.** This is the governing idea, now with a bound. An actor that treats its belief as fixed has the learning part of the slope still standing, in w.
