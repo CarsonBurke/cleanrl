@@ -14,6 +14,12 @@
 
 So the critic must see the mean *and* the spread of the belief, in the directions that matter later. How small r is for HalfCheetah is not known.
 
+**But not all of it for each act.** The count above is for one code that must answer for every act. If the memory can be asked about the act in hand, the same example needs two numbers, u'm and u'Cu. More generally, let the last choice be between fixed ways whose differences in pay are linear, Lθ, and let act a show the row Y first. Then all that enters for a is the mean Lm and the covariance of how that mean would move,
+
+    L C_θY C_YY⁻¹ C_Yθ L'.
+
+With two ways that is two numbers, however large the body: **what the difference in pay looks like now, and how much this act would move that view.** The memory must still hold how the act's row goes together with later pay, and which L matters after long steering is not known.
+
 ## What lived rows teach it
 
 Let H be any critic with worth 0 at the end of life, g its best act, x = (place, code, time). At each lived row i write
