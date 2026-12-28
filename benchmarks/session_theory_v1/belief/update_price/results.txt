@@ -8501,3 +8501,389 @@ Done life 0 in 671.2s!
     C  direct rows (KEPT no-noise 20)  ODD err^2/t^2  1.08+-0.12 (fit 0.99 x-0.32) | r_odd -0.13+-0.22 | sgn 0.50 | odd_gain -0.53/+7.54 | top1 -18.47 | FULL mr  1.07+-0.09 g(>0) -0.50 -> FAIL
     constant (LOO mean; odd=0)         ODD err^2/t^2  1.00+-0.00 (fit 1.00 x+0.00) | r_odd +0.00+-0.00 | sgn 0.53 | odd_gain +0.00/+7.54 | top1  -1.24 | FULL mr  1.01+-0.00 g(>0) +0.00 -> FAIL
 Done life 1 in 691.1s!
+== lived_slope.py 0 (job 48845)
+== life 0: landing off the rows' by 2e-04, pay by 1e-05; lived acts on the box's edge 0.33; 1 s
+   true derivatives, step 1e-5 against 1e-4: relative gap by row, middle 2.4e-04, over .1 in 0.016 of rows; 3 s
+   turns with a new touch of the ground 0.21; turns whose slope over .05 differs from the slope at the point by over half: in the place 0.79, in the act 0.02 (of turns with a new touch 0.06, of the others 0.01)
+   belief's slopes against its own differences: off by at most 4e-05; pay law index 1.5. Squared error over true square, last 1,000 rows, slope at the point | over .05: landing by place 1.00 | 1.02, landing by act 0.40 | 0.32, pay by place 1.30 | 2.73, pay by act 0.27 | 0.22; 65 s
+   check, H 1: slope by the backward pass against the simulator's own difference over whole stretches: correlation 1.0000, middle relative gap nan, sums 377.5 377.5
+   check, H 5: slope by the backward pass against the simulator's own difference over whole stretches: correlation 1.0000, middle relative gap 4.2e-06, sums 1492 1492
+   check, H 20: slope by the backward pass against the simulator's own difference over whole stretches: correlation 0.7584, middle relative gap 1.9e-04, sums 2.104e+06 5.092e+05
+   |p| in spreads, A, k turns before the end, middle / rms / largest: 1: 1.5 3.9 20; 5: 4.1 40 2e+02; 20: 4.3 4e+05 2.5e+06; 50: 66 1.2e+12 1.1e+13; 100: 1.2e+05 1.3e+22 9.3e+22; 200: 2.3e+24 3.8e+40 2.9e+41
+   |p| in spreads, Aw, k turns before the end, middle / rms / largest: 1: 1.7 2 5.4; 5: 3.5 7.5 30; 20: 3.5 1.6e+03 8.9e+03; 50: 1.3e+02 4.1e+06 2.3e+07; 100: 2.3e+04 1e+12 6.9e+12; 200: 5.7e+14 1.1e+23 8e+23
+   |p| in spreads, B, k turns before the end, middle / rms / largest: 1: 2.9 2.5 3.2; 5: 4.8 7.9 34; 20: 5 1.4e+02 1e+03; 50: 6.5 2.1e+04 1e+05; 100: 42 1.2e+07 8.8e+07; 200: 6.6e+06 1e+12 6.9e+12
+   push of an act, true, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 2.3 / 2.8 / 0.00; 2: 2.1 / 7.2 / 0.62; 3: 1.9 / 12 / 0.58; 5: 1.8 / 37 / 0.54; 10: 6 / 4.8e+02 / 0.46; 20: 70 / 4.7e+04 / 0.44; 50: 2.9e+05 / 1.2e+11 / 0.43; 100: 9.2e+12 / 1.6e+21 / 0.43; 200: 7.9e+21 / 4.3e+39 / 0.40
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.377, and the discount gives .99
+      one turn more than doubles it in 0.138 of turns (first 20 ahead): with a new touch 0.453, without 0.056; more than halves it 0.042; middle factor with a new touch 1.76, without 0.87
+   push of an act, true, over .05, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 2.3 / 2.8 / 0.00; 2: 2 / 6.6 / 0.64; 3: 1.8 / 9.2 / 0.61; 5: 1.8 / 18 / 0.56; 10: 4 / 85 / 0.46; 20: 20 / 1.5e+03 / 0.43; 50: 1.4e+03 / 4.4e+06 / 0.43; 100: 2.4e+06 / 7.1e+11 / 0.43; 200: 3.6e+12 / 7.4e+22 / 0.41
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.157, and the discount gives .99
+      one turn more than doubles it in 0.113 of turns (first 20 ahead): with a new touch 0.382, without 0.042; more than halves it 0.046; middle factor with a new touch 1.57, without 0.86
+   push of an act, belief, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 2.1 / 2.4 / 0.00; 2: 1.9 / 4.1 / 0.62; 3: 1.6 / 4.8 / 0.65; 5: 1.4 / 6.3 / 0.59; 10: 1.8 / 16 / 0.51; 20: 3.3 / 95 / 0.47; 50: 34 / 8.7e+03 / 0.45; 100: 3.7e+03 / 3.9e+06 / 0.46; 200: 7.3e+04 / 1.8e+12 / 0.46
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.092, and the discount gives .99
+      one turn more than doubles it in 0.064 of turns (first 20 ahead): with a new touch 0.139, without 0.044; more than halves it 0.035; middle factor with a new touch 1.21, without 0.88
+   belief's error in the act slope by H, split exactly: squared error over true square | middle size over middle true size | size in the summed weight gradient over the true one's; each: whole, from the pay's slope, from the landing's
+      H 1: whole 0.0818, pay slope 0.0818, landing slope 0 | middle turn's size 0.11, 0.11, 0 | in the summed gradient 0.12, 0.12, 0
+      H 5: whole 0.992, pay slope 0.293, landing slope 0.422 | middle turn's size 0.25, 0.22, 0.068 | in the summed gradient 1.1, 0.61, 0.58
+      H 20: whole 1, pay slope 0.319, landing slope 0.264 | middle turn's size 0.83, 0.43, 0.53 | in the summed gradient 1, 0.55, 0.48
+      H 50: whole 1, pay slope 0.0285, landing slope 1.19 | middle turn's size 1, 0.4, 0.66 | in the summed gradient 1, 0.17, 1.1
+      H 200: whole 1, pay slope 3.2, landing slope 7.78 | middle turn's size 1, 1.3, 0.91 | in the summed gradient 1, 1.8, 2.8
+   cosines in the weights (and of the act changes at the 10,000 places), by H: A with B | A with Aw | A with C | B with C | A 200 with A
+      H 1: 0.99 (1.00) | 1.00 (1.00) | -0.44 (-0.64) | -0.43 (-0.64) | -0.07 (-0.18)
+      H 5: -0.06 (-0.13) | 0.01 (0.16) | 0.05 (0.29) | -0.70 (-0.87) | 0.05 (0.29)
+      H 20: -0.41 (-0.74) | 0.18 (-0.21) | 0.55 (0.82) | -0.30 (-0.52) | 0.02 (-0.07)
+      H 50: 0.10 (-0.03) | -0.06 (0.32) | -0.51 (-0.88) | 0.37 (0.30) | -0.02 (-0.04)
+      H 200: -0.26 (-0.68) | -0.36 (-0.45) | -0.01 (-0.02) | -0.32 (-0.35) | 1.00 (1.00)
+   direction from the first half of the rows against the second half, cosine | share of the direction's own slope held by the heaviest 1% of rows | by rows with a new touch
+      A 1: 0.41 | 0.10 | 0.28; Aw 1: 0.42 | 0.10 | 0.28; B 1: 0.38 | 0.10 | 0.28; A 1 all: 0.21 | 0.07 | nan; B 1 all: 0.21 | 0.07 | nan; A 5: -0.19 | 0.76 | 0.19; Aw 5: 0.48 | 0.20 | 0.42; B 5: 0.54 | 0.18 | 0.37; A 5 all: 0.03 | 0.68 | nan; B 5 all: -0.13 | 0.13 | nan; A 20: -0.23 | 0.94 | 0.62; Aw 20: 0.05 | 0.80 | 0.26; B 20: 0.14 | 0.45 | 0.39; A 20 all: -0.04 | 0.98 | nan; B 20 all: 0.03 | 0.79 | nan; A 50: 0.36 | 0.99 | 0.18; Aw 50: -0.10 | 0.99 | 0.30; B 50: 0.09 | 0.82 | 0.33; A 50 all: -0.02 | 1.00 | nan; B 50 all: -0.08 | 0.97 | nan; A 200: 0.03 | 1.00 | 0.13; Aw 200: -0.06 | 1.00 | 0.04; B 200: -0.24 | 0.91 | 0.17; A 200 all: -0.03 | 1.00 | nan; B 200 all: 0.07 | 1.00 | nan; C: 0.65 | 0.19 | 0.39; C all: 0.09 | 0.12 | nan
+   return of the rule as it is: next episode 199.84, episodes 10-49 232.93; 99 s
+   unit, spread of random head shifts at .05: next episode 10.31, episodes 10-49 7.64, mean 8.97
+   1 of 43 directions; 105 s
+   11 of 43 directions; 158 s
+   21 of 43 directions; 209 s
+   31 of 43 directions; 264 s
+   41 of 43 directions; 316 s
+PRESET TABLE: slope part S in worth +- SE, (in units of random shifts) | next episode | episodes 10-49 | bend part | less C's, paired
+ size 0.05
+   A 1          +6.42 +- 0.81 (+0.72) above 2 SE  |  +9.27 +- 1.33 |  +3.58 +- 0.92 |  -3.47 | +12.76 +- 1.13
+   Aw 1         +7.64 +- 0.84 (+0.85) above 2 SE  | +11.20 +- 1.29 |  +4.07 +- 1.07 |  -4.40 | +13.97 +- 1.17
+   B 1          +5.07 +- 0.70 (+0.56) above 2 SE  |  +7.19 +- 1.08 |  +2.94 +- 0.89 |  -2.84 | +11.40 +- 1.07
+   A 1 all      +2.45 +- 0.82 (+0.27) above 2 SE  |  +3.61 +- 1.43 |  +1.30 +- 0.82 |  -0.77 |  +3.49 +- 1.09
+   B 1 all      +2.67 +- 0.75 (+0.30) above 2 SE  |  +4.25 +- 1.15 |  +1.10 +- 0.97 |  +0.32 |  +3.71 +- 1.36
+   A 5          -5.20 +- 0.66 (-0.58) below -2 SE |  -7.22 +- 1.09 |  -3.19 +- 0.76 |  -0.17 |  +1.13 +- 0.73
+   Aw 5         +7.27 +- 0.91 (+0.81) above 2 SE  |  +9.82 +- 1.58 |  +4.73 +- 0.93 |  -4.82 | +13.61 +- 1.31
+   B 5          +6.50 +- 0.90 (+0.72) above 2 SE  |  +8.46 +- 1.48 |  +4.54 +- 1.02 |  -4.46 | +12.84 +- 1.18
+   A 5 all     +18.56 +- 1.11 (+2.07) above 2 SE  | +22.39 +- 2.00 | +14.73 +- 0.95 |  -5.14 | +19.60 +- 1.19
+   B 5 all     +11.24 +- 0.83 (+1.25) above 2 SE  | +12.79 +- 1.33 |  +9.69 +- 0.98 |  -0.87 | +12.28 +- 0.92
+   A 20         -0.56 +- 0.69 (-0.06)             |  -3.28 +- 1.16 |  +2.17 +- 0.75 |  -1.90 |  +5.78 +- 0.76
+   Aw 20        -4.66 +- 1.05 (-0.52) below -2 SE |  -4.47 +- 1.99 |  -4.85 +- 0.64 |  -2.55 |  +1.67 +- 1.38
+   B 20         -4.06 +- 0.99 (-0.45) below -2 SE |  -3.36 +- 1.81 |  -4.76 +- 0.78 |  +0.61 |  +2.28 +- 1.22
+   A 20 all    -16.14 +- 0.76 (-1.80) below -2 SE | -19.56 +- 1.13 | -12.72 +- 1.01 |  -6.62 | -15.10 +- 1.13
+   B 20 all     +1.02 +- 0.52 (+0.11)             |  +1.53 +- 0.80 |  +0.51 +- 0.68 |  +0.21 |  +2.06 +- 1.04
+   A 50         +6.33 +- 0.88 (+0.71) above 2 SE  |  +8.36 +- 1.37 |  +4.29 +- 1.10 |  -3.67 | +12.66 +- 1.29
+   Aw 50        -7.87 +- 1.41 (-0.88) below -2 SE |  -6.38 +- 2.66 |  -9.36 +- 0.93 |  -2.94 |  -1.53 +- 1.76
+   B 50         +5.96 +- 0.55 (+0.66) above 2 SE  |  +7.01 +- 0.82 |  +4.92 +- 0.72 |  +0.52 | +12.30 +- 0.76
+   A 50 all    +15.76 +- 1.28 (+1.76) above 2 SE  | +16.35 +- 2.30 | +15.17 +- 1.14 |  -5.08 | +16.80 +- 1.13
+   B 50 all    +16.58 +- 1.05 (+1.85) above 2 SE  | +18.64 +- 1.81 | +14.52 +- 1.08 |  -4.72 | +17.62 +- 1.09
+   A 200        -8.51 +- 1.03 (-0.95) below -2 SE |  -8.92 +- 1.92 |  -8.10 +- 0.73 |  +0.08 |  -2.17 +- 1.39
+   Aw 200       +7.23 +- 1.09 (+0.81) above 2 SE  |  +6.62 +- 1.91 |  +7.84 +- 1.04 |  -2.54 | +13.56 +- 0.96
+   B 200        +3.39 +- 0.90 (+0.38) above 2 SE  |  +4.44 +- 1.56 |  +2.34 +- 0.89 |  +1.36 |  +9.73 +- 1.11
+   A 200 all   +17.03 +- 0.92 (+1.90) above 2 SE  | +18.88 +- 1.49 | +15.18 +- 1.08 |  -3.65 | +18.07 +- 1.10
+   B 200 all   +22.61 +- 1.03 (+2.52) above 2 SE  | +26.55 +- 1.75 | +18.66 +- 1.10 |  -7.04 | +23.64 +- 1.37
+   C            -6.34 +- 0.55 (-0.71) below -2 SE |  -8.90 +- 0.86 |  -3.77 +- 0.70 |  -3.17 |  +0.00 +- 0.00
+   C all        -1.04 +- 0.88 (-0.12)             |  -4.19 +- 1.55 |  +2.12 +- 0.85 |  -2.73 |  +0.00 +- 0.00
+ size 0.02
+   A 1          +1.90 +- 0.56 (+0.53) above 2 SE  |  +2.58 +- 0.67 |  +1.21 +- 0.90 |  -0.37 |  +3.98 +- 1.00
+   Aw 1         +1.79 +- 0.81 (+0.50) above 2 SE  |  +2.26 +- 1.38 |  +1.32 +- 0.84 |  +0.29 |  +3.87 +- 1.24
+   B 1          +0.56 +- 0.69 (+0.16)             |  +0.46 +- 1.18 |  +0.66 +- 0.71 |  -0.43 |  +2.65 +- 1.13
+   A 5          -1.97 +- 0.61 (-0.55) below -2 SE |  -2.11 +- 0.88 |  -1.84 +- 0.85 |  -0.45 |  +0.11 +- 0.90
+   Aw 5         +2.24 +- 0.92 (+0.62) above 2 SE  |  +2.55 +- 1.67 |  +1.93 +- 0.76 |  +0.56 |  +4.33 +- 1.21
+   B 5          +2.48 +- 0.68 (+0.69) above 2 SE  |  +2.88 +- 1.18 |  +2.08 +- 0.69 |  -0.68 |  +4.57 +- 1.05
+   A 20         +0.20 +- 0.72 (+0.05)             |  -0.25 +- 1.32 |  +0.65 +- 0.59 |  +0.10 |  +2.28 +- 0.98
+   Aw 20        -2.05 +- 0.95 (-0.57) below -2 SE |  -1.17 +- 1.79 |  -2.94 +- 0.63 |  -0.52 |  +0.03 +- 1.38
+   B 20         -1.79 +- 0.56 (-0.50) below -2 SE |  -1.34 +- 0.96 |  -2.23 +- 0.57 |  +0.76 |  +0.30 +- 0.92
+   A 50         +2.24 +- 0.58 (+0.62) above 2 SE  |  +3.17 +- 0.89 |  +1.30 +- 0.74 |  -0.20 |  +4.32 +- 1.05
+   Aw 50        -4.20 +- 0.86 (-1.17) below -2 SE |  -3.29 +- 1.52 |  -5.12 +- 0.79 |  -0.13 |  -2.12 +- 1.27
+   B 50         +2.86 +- 0.53 (+0.80) above 2 SE  |  +3.56 +- 0.75 |  +2.15 +- 0.74 |  +0.37 |  +4.94 +- 0.87
+   A 200        -4.39 +- 0.78 (-1.22) below -2 SE |  -4.00 +- 1.35 |  -4.77 +- 0.77 |  +0.47 |  -2.30 +- 1.01
+   Aw 200       +4.63 +- 0.80 (+1.29) above 2 SE  |  +4.31 +- 1.48 |  +4.95 +- 0.60 |  +0.66 |  +6.72 +- 1.14
+   B 200        +2.38 +- 0.57 (+0.66) above 2 SE  |  +3.25 +- 0.93 |  +1.51 +- 0.67 |  +2.06 |  +4.47 +- 1.04
+   C            -2.09 +- 0.77 (-0.58) below -2 SE |  -3.51 +- 1.40 |  -0.67 +- 0.66 |  -0.13 |  +0.00 +- 0.00
+done; 326 s
+== lived_slope.py 1 (job 48846)
+== life 1: landing off the rows' by 2e-04, pay by 6e-06; lived acts on the box's edge 0.23; 1 s
+   true derivatives, step 1e-5 against 1e-4: relative gap by row, middle 9.1e-06, over .1 in 0.021 of rows; 3 s
+   turns with a new touch of the ground 0.45; turns whose slope over .05 differs from the slope at the point by over half: in the place 0.66, in the act 0.05 (of turns with a new touch 0.09, of the others 0.02)
+   belief's slopes against its own differences: off by at most 1e-05; pay law index 1.5. Squared error over true square, last 1,000 rows, slope at the point | over .05: landing by place 1.00 | 0.94, landing by act 0.69 | 0.51, pay by place 0.98 | 0.58, pay by act 0.11 | 0.08; 69 s
+   check, H 1: slope by the backward pass against the simulator's own difference over whole stretches: correlation 0.9999, middle relative gap 2.9e-10, sums 1033 1033
+   check, H 5: slope by the backward pass against the simulator's own difference over whole stretches: correlation -0.9892, middle relative gap 1.5e-05, sums 1.117e+05 -4.004e+04
+   check, H 20: slope by the backward pass against the simulator's own difference over whole stretches: correlation 0.3054, middle relative gap 8.8e-02, sums 7.393e+08 -7.702e+05
+   |p| in spreads, A, k turns before the end, middle / rms / largest: 1: 1.2 6.7 50; 5: 22 6.6e+02 5.3e+03; 20: 4.8e+04 2.9e+09 2.6e+10; 50: 7.1e+10 1.2e+19 1.1e+20; 100: 5.7e+21 9.1e+28 8.1e+29; 200: 3e+43 8.4e+50 6.6e+51
+   |p| in spreads, Aw, k turns before the end, middle / rms / largest: 1: 1.2 1.6 4.2; 5: 11 27 1.6e+02; 20: 2.3e+03 6.6e+04 5.7e+05; 50: 3.1e+07 4.9e+10 4.3e+11; 100: 2.9e+14 1.4e+18 7.9e+18; 200: 7.9e+28 7e+32 3.9e+33
+   |p| in spreads, B, k turns before the end, middle / rms / largest: 1: 1.1 1.2 2.1; 5: 4.2 5 10; 20: 22 48 1.9e+02; 50: 1.8e+02 1.1e+03 5.5e+03; 100: 1.9e+03 5.7e+04 2.8e+05; 200: 1.5e+05 1e+07 6.5e+07
+   push of an act, true, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 3.2 / 4.9 / 0.00; 2: 4.3 / 19 / 0.37; 3: 6.1 / 44 / 0.26; 5: 14 / 2.6e+02 / 0.11; 10: 1.8e+02 / 8.2e+03 / 0.01; 20: 2.6e+04 / 4e+06 / 0.00; 50: 8.4e+10 / 1e+15 / 0.00; 100: 3e+21 / 1.5e+27 / 0.00; 200: 5e+44 / 4.3e+49 / 0.00
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.634, and the discount gives .99
+      one turn more than doubles it in 0.271 of turns (first 20 ahead): with a new touch 0.435, without 0.134; more than halves it 0.016; middle factor with a new touch 1.73, without 1.06
+   push of an act, true, over .05, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 3.2 / 4.8 / 0.00; 2: 4.6 / 13 / 0.31; 3: 6.7 / 23 / 0.22; 5: 13 / 55 / 0.08; 10: 84 / 4.9e+02 / 0.01; 20: 2.7e+03 / 4.2e+04 / 0.00; 50: 6.4e+07 / 4.4e+09 / 0.00; 100: 8.8e+14 / 1.4e+18 / 0.00; 200: 4.5e+29 / 3.5e+32 / 0.00
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.393, and the discount gives .99
+      one turn more than doubles it in 0.241 of turns (first 20 ahead): with a new touch 0.423, without 0.089; more than halves it 0.021; middle factor with a new touch 1.77, without 1.02
+   push of an act, belief, turns ahead: middle / 90th percentile / share smaller than at 1 turn: 1: 3.2 / 3.5 / 0.00; 2: 3.4 / 6.1 / 0.40; 3: 3.5 / 7.3 / 0.38; 5: 4.1 / 9 / 0.29; 10: 6.5 / 19 / 0.19; 20: 12 / 58 / 0.07; 50: 74 / 8.7e+02 / 0.01; 100: 1.4e+03 / 5.9e+04 / 0.01; 200: 7.2e+05 / 2.5e+07 / 0.00
+      stays under half its start from turn: middle None, 90th None; under a tenth: middle None, 90th None (None: not within 200); growth a turn between 20 and 100 ahead 1.061, and the discount gives .99
+      one turn more than doubles it in 0.080 of turns (first 20 ahead): with a new touch 0.130, without 0.039; more than halves it 0.021; middle factor with a new touch 1.13, without 0.96
+   belief's error in the act slope by H, split exactly: squared error over true square | middle size over middle true size | size in the summed weight gradient over the true one's; each: whole, from the pay's slope, from the landing's
+      H 1: whole 0.0727, pay slope 0.0727, landing slope 0 | middle turn's size 0.11, 0.11, 0 | in the summed gradient 0.049, 0.049, 0
+      H 5: whole 1, pay slope 4.08, landing slope 1.07 | middle turn's size 0.8, 0.32, 0.59 | in the summed gradient 1, 2.1, 1.1
+      H 20: whole 1, pay slope 0.59, landing slope 0.151 | middle turn's size 1, 0.27, 0.85 | in the summed gradient 1, 0.74, 0.4
+      H 50: whole 1, pay slope 0.0161, landing slope 0.764 | middle turn's size 1, 0.29, 0.72 | in the summed gradient 1, 0.13, 0.87
+      H 200: whole 1, pay slope 0.0165, landing slope 0.76 | middle turn's size 1, 0.16, 0.56 | in the summed gradient 1, 0.13, 0.87
+   cosines in the weights (and of the act changes at the 10,000 places), by H: A with B | A with Aw | A with C | B with C | A 200 with A
+      H 1: 1.00 (1.00) | 1.00 (1.00) | -0.29 (-0.55) | -0.30 (-0.57) | -0.29 (-0.59)
+      H 5: 0.30 (0.61) | -0.76 (-0.63) | -0.44 (-0.74) | -0.39 (-0.71) | -0.09 (-0.56)
+      H 20: 0.29 (0.78) | 0.27 (0.48) | -0.21 (-0.66) | -0.36 (-0.66) | -0.93 (-0.96)
+      H 50: 0.01 (-0.12) | 0.14 (0.00) | -0.19 (-0.42) | 0.28 (0.74) | -0.08 (-0.30)
+      H 200: -0.35 (-0.70) | -0.19 (-0.32) | 0.05 (0.54) | -0.30 (-0.81) | 1.00 (1.00)
+   direction from the first half of the rows against the second half, cosine | share of the direction's own slope held by the heaviest 1% of rows | by rows with a new touch
+      A 1: 1.00 | 0.03 | 0.42; Aw 1: 1.00 | 0.03 | 0.42; B 1: 1.00 | 0.03 | 0.43; A 1 all: 0.49 | 0.05 | nan; B 1 all: 0.48 | 0.05 | nan; A 5: -0.13 | 0.97 | 0.98; Aw 5: -0.05 | 0.46 | 0.66; B 5: 0.92 | 0.07 | 0.47; A 5 all: -0.10 | 0.96 | nan; B 5 all: 0.25 | 0.20 | nan; A 20: 0.13 | 0.98 | 0.97; Aw 20: -0.05 | 0.78 | 0.84; B 20: 0.13 | 0.18 | 0.51; A 20 all: -0.17 | 1.00 | nan; B 20 all: -0.19 | 0.93 | nan; A 50: -0.06 | 0.99 | 0.10; Aw 50: 0.02 | 0.73 | 0.22; B 50: -0.25 | 0.69 | 0.27; A 50 all: 0.16 | 1.00 | nan; B 50 all: -0.03 | 1.00 | nan; A 200: 0.34 | 1.00 | 0.98; Aw 200: -0.11 | 1.00 | 0.03; B 200: 0.13 | 0.40 | 0.55; A 200 all: -0.05 | 1.00 | nan; B 200 all: -0.11 | 1.00 | nan; C: 0.89 | 0.06 | 0.36; C all: 0.01 | 0.06 | nan
+   return of the rule as it is: next episode 33.81, episodes 10-49 88.24; 85 s
+   unit, spread of random head shifts at .05: next episode 9.45, episodes 10-49 3.96, mean 6.71
+   1 of 43 directions; 91 s
+   11 of 43 directions; 147 s
+   21 of 43 directions; 200 s
+   31 of 43 directions; 263 s
+   41 of 43 directions; 318 s
+PRESET TABLE: slope part S in worth +- SE, (in units of random shifts) | next episode | episodes 10-49 | bend part | less C's, paired
+ size 0.05
+   A 1          +3.64 +- 0.40 (+0.54) above 2 SE  |  +7.29 +- 0.56 |  -0.02 +- 0.56 |  +0.26 |  -0.09 +- 0.54
+   Aw 1         +3.74 +- 0.39 (+0.56) above 2 SE  |  +7.26 +- 0.58 |  +0.22 +- 0.51 |  +0.21 |  +0.02 +- 0.54
+   B 1          +3.54 +- 0.39 (+0.53) above 2 SE  |  +7.23 +- 0.51 |  -0.15 +- 0.58 |  -0.15 |  -0.18 +- 0.56
+   A 1 all      +4.13 +- 0.36 (+0.62) above 2 SE  |  +5.86 +- 0.45 |  +2.40 +- 0.57 |  +0.02 |  +9.51 +- 0.61
+   B 1 all      +3.78 +- 0.35 (+0.56) above 2 SE  |  +5.89 +- 0.52 |  +1.67 +- 0.47 |  +0.02 |  +9.16 +- 0.63
+   A 5          -3.53 +- 0.35 (-0.53) below -2 SE |  -2.29 +- 0.31 |  -4.77 +- 0.63 |  -0.09 |  -7.25 +- 0.56
+   Aw 5         +6.31 +- 0.36 (+0.94) above 2 SE  |  +8.40 +- 0.51 |  +4.22 +- 0.50 |  +0.05 |  +2.59 +- 0.43
+   B 5          +3.75 +- 0.57 (+0.56) above 2 SE  |  +8.49 +- 0.86 |  -0.98 +- 0.74 |  -0.30 |  +0.03 +- 0.68
+   A 5 all      -3.08 +- 0.34 (-0.46) below -2 SE |  -1.77 +- 0.34 |  -4.39 +- 0.60 |  -0.27 |  +2.30 +- 0.46
+   B 5 all      +4.15 +- 0.32 (+0.62) above 2 SE  |  +5.66 +- 0.38 |  +2.64 +- 0.51 |  +0.12 |  +9.53 +- 0.54
+   A 20         -0.49 +- 0.46 (-0.07)             |  +2.76 +- 0.61 |  -3.74 +- 0.69 |  -0.04 |  -4.21 +- 0.64
+   Aw 20        -4.02 +- 0.37 (-0.60) below -2 SE |  -4.02 +- 0.26 |  -4.01 +- 0.68 |  -0.52 |  -7.74 +- 0.52
+   B 20         +4.04 +- 0.53 (+0.60) above 2 SE  |  +8.95 +- 0.82 |  -0.88 +- 0.68 |  -0.48 |  +0.32 +- 0.64
+   A 20 all     -0.45 +- 0.48 (-0.07)             |  +2.92 +- 0.65 |  -3.81 +- 0.70 |  -0.36 |  +4.94 +- 0.76
+   B 20 all     -2.17 +- 0.26 (-0.32) below -2 SE |  -3.25 +- 0.38 |  -1.08 +- 0.37 |  +0.08 |  +3.21 +- 0.50
+   A 50         +3.71 +- 0.41 (+0.55) above 2 SE  |  +8.09 +- 0.53 |  -0.68 +- 0.63 |  +0.18 |  -0.02 +- 0.55
+   Aw 50        -6.24 +- 0.34 (-0.93) below -2 SE |  -7.50 +- 0.51 |  -4.98 +- 0.46 |  -0.06 |  -9.96 +- 0.55
+   B 50         +7.40 +- 0.56 (+1.10) above 2 SE  | +10.01 +- 0.95 |  +4.80 +- 0.59 |  -0.99 |  +3.68 +- 0.53
+   A 50 all     +3.15 +- 0.49 (+0.47) above 2 SE  |  +7.33 +- 0.53 |  -1.02 +- 0.81 |  +0.06 |  +8.54 +- 0.75
+   B 50 all     -3.66 +- 0.39 (-0.55) below -2 SE |  -6.17 +- 0.65 |  -1.14 +- 0.42 |  -0.87 |  +1.73 +- 0.38
+   A 200        -1.42 +- 0.50 (-0.21) below -2 SE |  -4.64 +- 0.85 |  +1.79 +- 0.51 |  -0.02 |  -5.15 +- 0.61
+   Aw 200       +6.31 +- 0.32 (+0.94) above 2 SE  |  +9.16 +- 0.45 |  +3.46 +- 0.45 |  -0.22 |  +2.59 +- 0.41
+   B 200        -3.88 +- 0.28 (-0.58) below -2 SE |  -3.22 +- 0.24 |  -4.55 +- 0.51 |  -0.34 |  -7.61 +- 0.55
+   A 200 all    -1.42 +- 0.50 (-0.21) below -2 SE |  -4.64 +- 0.85 |  +1.79 +- 0.51 |  -0.02 |  +3.96 +- 0.36
+   B 200 all    +2.53 +- 0.24 (+0.38) above 2 SE  |  +3.32 +- 0.32 |  +1.74 +- 0.36 |  -0.11 |  +7.91 +- 0.40
+   C            +3.72 +- 0.33 (+0.56) above 2 SE  |  +3.13 +- 0.34 |  +4.32 +- 0.56 |  -0.29 |  +0.00 +- 0.00
+   C all        -5.38 +- 0.38 (-0.80) below -2 SE |  -8.49 +- 0.66 |  -2.27 +- 0.40 |  -0.36 |  +0.00 +- 0.00
+ size 0.02
+   A 1          +1.73 +- 0.22 (+0.64) above 2 SE  |  +3.39 +- 0.24 |  +0.06 +- 0.38 |  +0.23 |  +0.02 +- 0.36
+   Aw 1         +1.56 +- 0.27 (+0.58) above 2 SE  |  +3.21 +- 0.40 |  -0.09 +- 0.38 |  -0.12 |  -0.15 +- 0.36
+   B 1          +1.42 +- 0.27 (+0.53) above 2 SE  |  +2.60 +- 0.37 |  +0.24 +- 0.39 |  -0.36 |  -0.29 +- 0.34
+   A 5          -1.38 +- 0.23 (-0.51) below -2 SE |  -0.96 +- 0.19 |  -1.80 +- 0.42 |  -0.45 |  -3.08 +- 0.37
+   Aw 5         +2.79 +- 0.25 (+1.04) above 2 SE  |  +3.58 +- 0.29 |  +2.00 +- 0.40 |  -0.29 |  +1.08 +- 0.34
+   B 5          +1.76 +- 0.33 (+0.65) above 2 SE  |  +3.74 +- 0.42 |  -0.23 +- 0.51 |  -0.06 |  +0.05 +- 0.41
+   A 20         +0.09 +- 0.31 (+0.03)             |  +1.43 +- 0.30 |  -1.25 +- 0.54 |  -0.47 |  -1.61 +- 0.42
+   Aw 20        -1.84 +- 0.24 (-0.69) below -2 SE |  -1.76 +- 0.28 |  -1.92 +- 0.39 |  -0.74 |  -3.55 +- 0.33
+   B 20         +1.92 +- 0.31 (+0.72) above 2 SE  |  +4.24 +- 0.40 |  -0.40 +- 0.47 |  -0.31 |  +0.21 +- 0.42
+   A 50         +1.35 +- 0.30 (+0.50) above 2 SE  |  +3.13 +- 0.44 |  -0.43 +- 0.40 |  -0.53 |  -0.35 +- 0.35
+   Aw 50        -2.66 +- 0.23 (-0.99) below -2 SE |  -3.42 +- 0.16 |  -1.89 +- 0.42 |  -0.60 |  -4.36 +- 0.39
+   B 50         +2.94 +- 0.25 (+1.10) above 2 SE  |  +4.01 +- 0.37 |  +1.87 +- 0.34 |  -0.81 |  +1.23 +- 0.30
+   A 200        -1.00 +- 0.25 (-0.37) below -2 SE |  -2.76 +- 0.30 |  +0.75 +- 0.39 |  -0.58 |  -2.71 +- 0.39
+   Aw 200       +2.60 +- 0.26 (+0.97) above 2 SE  |  +3.39 +- 0.37 |  +1.81 +- 0.38 |  +0.01 |  +0.90 +- 0.37
+   B 200        -2.12 +- 0.27 (-0.79) below -2 SE |  -1.36 +- 0.27 |  -2.88 +- 0.48 |  -0.46 |  -3.83 +- 0.42
+   C            +1.70 +- 0.27 (+0.64) above 2 SE  |  +1.57 +- 0.25 |  +1.84 +- 0.47 |  -0.76 |  +0.00 +- 0.00
+done; 330 s
+== lived_slope.py read
+A: above 2 SE in both lives at H = [1, 50] ; by life [[1, 50], [1, 50]]
+Aw: above 2 SE in both lives at H = [1, 5, 200] ; by life [[1, 5, 200], [1, 5, 200]]
+B: above 2 SE in both lives at H = [1, 5, 50] ; by life [[1, 5, 50, 200], [1, 5, 20, 50]]
+C above 2 SE by life [False, True]
+VERDICT A: holds | B: worth building on, H = [5, 50]
+random shifts, life 0: spread 8.85, middle SE 0.79, above 2 SE 0.48, beyond 2 SE either way 0.97, above 2 SE and at least C 0.48
+random shifts, life 1: spread 6.51, middle SE 0.44, above 2 SE 0.47, beyond 2 SE either way 0.93, above 2 SE and at least C 0.28
+A's bar: a random shift per life passes both lives with chance 0.23; at least one of five unrelated ones 0.72
+B's bar: a random shift per life passes both lives with chance 0.14; at least one of five unrelated ones 0.52
+A: worth in this spread, by life and H [[0.73, -0.59, -0.06, 0.71, -0.96], [0.56, -0.54, -0.07, 0.57, -0.22]], mean 0.01; above 0 in 4 of 10
+Aw: worth in this spread, by life and H [[0.86, 0.82, -0.53, -0.89, 0.82], [0.57, 0.97, -0.62, -0.96, 0.97]], mean 0.20; above 0 in 6 of 10
+B: worth in this spread, by life and H [[0.57, 0.73, -0.46, 0.67, 0.38], [0.54, 0.58, 0.62, 1.14, -0.6]], mean 0.42; above 0 in 8 of 10
+C: [-0.72, 0.57]
+
+
+#### better_rule_worth.py, better_act_worth.py, value_memory_worth.py: does the way to a later, better rule start uphill, and who sees it?
+
+--- better_rule_worth 0 (job 48853)
+{'pi': (350220,), 'w16': (350220,), 'w50': (350220,)} rules kept: 16
+pi's acts against those lived: off by 2.4e-06
+one lived turn again: place off by 3.7e-03, or by the next block of the row 2.6e+01, pay by 2.2e-05
+
+== life 0, places pi, w = w16: pi's own pay over 300 turns 693.8; 35s
+   w for k turns, then pi:        k=1: -3.96±11.54  k=2: -18.96±6.62  k=5: -9.43±13.37  k=10: +23.63±11.86  k=20: +43.89±16.76  k=50: +77.63±21.94  k=100: +128.62±23.12  k=200: +232.39±23.39
+   worth of one act of w, by when: 1-2: -14.997  2-5: +3.175  5-10: +6.612  10-20: +2.026  20-50: +1.125  50-100: +1.020  100-200: +1.038  (first: -3.959)
+   pi + e(w - pi), 200 turns:     e=0.05: +68.16±7.39  e=0.1: +96.63±9.09  e=0.25: +146.16±15.79  e=0.5: +220.93±25.72  e=0.75: +233.54±26.11  e=1: +232.39
+   the same, one turn:            e=0.1: +3.507±8.434  e=0.25: +2.472±6.960  e=0.5: -8.225±6.299  e=1: -3.959
+   R = 200 S_1 / S_200 = -3.41 (S_1 alone: ±9.93)
+
+== life 0, places pi, w = w50: pi's own pay over 300 turns 693.8; 69s
+   w for k turns, then pi:        k=1: -1.55±5.84  k=2: -0.62±9.54  k=5: +15.00±8.56  k=10: +43.79±17.12  k=20: +71.47±18.00  k=50: +238.18±18.57  k=100: +542.09±17.55  k=200: +1117.33±17.91
+   worth of one act of w, by when: 1-2: +0.934  2-5: +5.207  5-10: +5.757  10-20: +2.768  20-50: +5.557  50-100: +6.078  100-200: +5.752  (first: -1.551)
+   pi + e(w - pi), 200 turns:     e=0.05: +98.66±7.41  e=0.1: +171.02±11.09  e=0.25: +290.01±16.78  e=0.5: +449.03±8.58  e=0.75: +801.22±17.46  e=1: +1117.33
+   the same, one turn:            e=0.1: -6.790±8.275  e=0.25: -3.969±5.720  e=0.5: +3.502±7.564  e=1: -1.551
+   R = 200 S_1 / S_200 = -0.28 (S_1 alone: ±1.04)
+
+== life 0, places w, w = w16: pi's own pay over 300 turns 808.2; 100s
+   w for k turns, then pi:        k=1: +2.76±11.56  k=2: +13.53±6.18  k=5: -0.56±5.62  k=10: +14.49±7.71  k=20: +32.73±4.17  k=50: +53.88±5.51  k=100: +111.19±4.88  k=200: +202.52±4.29
+   worth of one act of w, by when: 1-2: +10.771  2-5: -4.698  5-10: +3.010  10-20: +1.824  20-50: +0.705  50-100: +1.146  100-200: +0.913  (first: +2.761)
+   pi + e(w - pi), 200 turns:     e=0.05: +51.03±6.98  e=0.1: +78.68±5.37  e=0.25: +127.35±4.50  e=0.5: +185.99±5.01  e=0.75: +199.00±4.16  e=1: +202.52
+   the same, one turn:            e=0.1: +4.696±6.059  e=0.25: +3.724±10.952  e=0.5: -0.192±7.792  e=1: +2.761
+   R = 200 S_1 / S_200 = +2.73 (S_1 alone: ±11.42)
+
+== life 0, places w, w = w50: pi's own pay over 300 turns 808.2; 131s
+   w for k turns, then pi:        k=1: +6.82±5.35  k=2: +13.64±4.95  k=5: +30.62±7.77  k=10: +68.50±9.59  k=20: +122.82±5.58  k=50: +311.70±11.44  k=100: +594.40±8.07  k=200: +1176.42±6.58
+   worth of one act of w, by when: 1-2: +6.823  2-5: +5.660  5-10: +7.576  10-20: +5.431  20-50: +6.296  50-100: +5.654  100-200: +5.820  (first: +6.820)
+   pi + e(w - pi), 200 turns:     e=0.05: +81.07±7.13  e=0.1: +145.94±5.55  e=0.25: +256.90±4.70  e=0.5: +442.94±4.46  e=0.75: +828.07±6.10  e=1: +1176.42
+   the same, one turn:            e=0.1: -0.239±8.935  e=0.25: +7.565±10.326  e=0.5: +8.164±7.518  e=1: +6.820
+   R = 200 S_1 / S_200 = +1.16 (S_1 alone: ±0.91)
+
+PRESET, life 0: S_200 1117.3±17.9 clear; R -0.28 -> N or reach; at places w: R_w 1.16; 131s
+
+--- better_rule_worth 1 (job 48854)
+{'pi': (350220,), 'w16': (350220,), 'w50': (350220,)} rules kept: 16
+pi's acts against those lived: off by 2.4e-06
+one lived turn again: place off by 4.3e-05, or by the next block of the row 2.4e+01, pay by 2.2e-06
+
+== life 1, places pi, w = w16: pi's own pay over 300 turns 138.1; 37s
+   w for k turns, then pi:        k=1: -1.83±4.49  k=2: -9.04±2.09  k=5: -29.08±6.71  k=10: -108.44±20.23  k=20: -166.30±30.95  k=50: -154.36±41.76  k=100: -136.96±58.63  k=200: -98.50±93.89
+   worth of one act of w, by when: 1-2: -7.202  2-5: -6.680  5-10: -15.873  10-20: -5.786  20-50: +0.398  50-100: +0.348  100-200: +0.385  (first: -1.834)
+   pi + e(w - pi), 200 turns:     e=0.05: +16.27±2.33  e=0.1: +31.78±2.40  e=0.25: +25.98±5.51  e=0.5: -85.84±16.99  e=0.75: -41.17±60.28  e=1: -98.50
+   the same, one turn:            e=0.1: +0.134±2.326  e=0.25: +0.365±1.791  e=0.5: -0.091±1.758  e=1: -1.834
+   R = 200 S_1 / S_200 = +3.72 (S_1 alone: ±9.11)
+
+== life 1, places pi, w = w50: pi's own pay over 300 turns 138.1; 73s
+   w for k turns, then pi:        k=1: -9.99±3.69  k=2: -10.09±3.12  k=5: -18.01±4.83  k=10: -25.92±8.38  k=20: -14.00±10.22  k=50: +98.67±18.06  k=100: +434.70±25.33  k=200: +1191.77±24.73
+   worth of one act of w, by when: 1-2: -0.104  2-5: -2.641  5-10: -1.581  10-20: +1.192  20-50: +3.756  50-100: +6.721  100-200: +7.571  (first: -9.988)
+   pi + e(w - pi), 200 turns:     e=0.05: +59.43±3.06  e=0.1: +55.83±3.47  e=0.25: +15.37±8.26  e=0.5: +136.99±46.17  e=0.75: +641.84±26.70  e=1: +1191.77
+   the same, one turn:            e=0.1: +1.095±2.536  e=0.25: -2.421±3.446  e=0.5: -3.574±2.623  e=1: -9.988
+   R = 200 S_1 / S_200 = -1.68 (S_1 alone: ±0.62)
+
+== life 1, places w, w = w16: pi's own pay over 300 turns 187.8; 109s
+   w for k turns, then pi:        k=1: -8.20±5.45  k=2: -17.46±5.83  k=5: -19.68±8.71  k=10: -5.16±4.84  k=20: +43.36±4.35  k=50: +134.54±3.53  k=100: +259.55±4.09  k=200: +514.64±4.91
+   worth of one act of w, by when: 1-2: -9.265  2-5: -0.740  5-10: +2.904  10-20: +4.852  20-50: +3.040  50-100: +2.500  100-200: +2.551  (first: -8.200)
+   pi + e(w - pi), 200 turns:     e=0.05: +2.70±4.05  e=0.1: +6.70±4.16  e=0.25: +4.74±3.65  e=0.5: +118.69±7.67  e=0.75: +369.37±3.83  e=1: +514.64
+   the same, one turn:            e=0.1: -5.483±4.233  e=0.25: +1.432±3.782  e=0.5: -3.883±5.371  e=1: -8.200
+   R = 200 S_1 / S_200 = -3.19 (S_1 alone: ±2.12)
+
+== life 1, places w, w = w50: pi's own pay over 300 turns 187.8; 145s
+   w for k turns, then pi:        k=1: +7.93±5.08  k=2: +10.92±4.20  k=5: +36.47±3.64  k=10: +80.74±5.12  k=20: +147.59±7.00  k=50: +379.33±7.31  k=100: +752.63±5.68  k=200: +1502.21±5.94
+   worth of one act of w, by when: 1-2: +2.987  2-5: +8.517  5-10: +8.853  10-20: +6.685  20-50: +7.725  50-100: +7.466  100-200: +7.496  (first: +7.934)
+   pi + e(w - pi), 200 turns:     e=0.05: +31.50±5.31  e=0.1: +49.80±5.54  e=0.25: +107.25±5.42  e=0.5: +474.72±4.19  e=0.75: +937.70±6.59  e=1: +1502.21
+   the same, one turn:            e=0.1: -0.710±6.660  e=0.25: +2.325±3.839  e=0.5: +7.776±4.537  e=1: +7.934
+   R = 200 S_1 / S_200 = +1.06 (S_1 alone: ±0.68)
+
+PRESET, life 1: S_200 1191.8±24.7 clear; R -1.68 -> N or reach; at places w: R_w 1.06; 145s
+
+--- better_act_worth 0 (job 48855)
+{'pi': (350220,), 'w50': (350220,)} rules kept: 16
+pi's acts against those lived: off by 2.4e-06
+one lived turn again: place off by 3.7e-03, or by the next block of the row 2.6e+01, pay by 2.2e-05
+== life 0: rms of w - pi 0.721; the critic says: one act of w -1.20+-0.03, its slope toward w -0.61+-0.03 a turn; cosine of its slope with w - pi -0.174
+   all of w for 200 turns: +1121.8+-17.3; 62s
+   e = 0.01: slope J'(0) +2107+-157, a turn +10.54; both ways' mean gain +1.2+-4.8; as share of the whole gain for 0.01 of the way: +0.019
+   e = 0.02: slope J'(0) +2005+-169, a turn +10.03; both ways' mean gain +3.0+-4.7; as share of the whole gain for 0.02 of the way: +0.036
+   e = 0.05: slope J'(0) +1920+-65, a turn +9.60; both ways' mean gain +9.1+-5.1; as share of the whole gain for 0.05 of the way: +0.086
+   one act of w, then pi: +4.05+-2.52 (whole change, a turn: +5.61); discounted +2.19+-1.23, the critic said -1.20
+   places by the critic's claim, fifths: claimed -3.0 -1.6 -1.0 -0.5 +0.1; true +0.9+-2.1 -0.4+-2.4 +1.8+-2.0 +4.6+-1.5 +4.0+-1.5
+
+PRESET, life 0: slope share +0.089 (>= .05), +11.9 SE -> single acts pay; critic's slope over the true one -0.06 -> at fault; 90s
+
+--- better_act_worth 1 (job 48856)
+{'pi': (350220,), 'w50': (350220,)} rules kept: 16
+pi's acts against those lived: off by 2.4e-06
+one lived turn again: place off by 4.3e-05, or by the next block of the row 2.4e+01, pay by 2.2e-06
+== life 1: rms of w - pi 1.143; the critic says: one act of w -2.71+-0.25, its slope toward w -1.98+-0.27 a turn; cosine of its slope with w - pi -0.435
+   all of w for 200 turns: +1192.4+-24.7; 62s
+   e = 0.01: slope J'(0) +1122+-58, a turn +5.61; both ways' mean gain +1.8+-1.0; as share of the whole gain for 0.01 of the way: +0.009
+   e = 0.02: slope J'(0) +1076+-35, a turn +5.38; both ways' mean gain +6.8+-1.2; as share of the whole gain for 0.02 of the way: +0.018
+   e = 0.05: slope J'(0) +894+-23, a turn +4.47; both ways' mean gain +15.9+-1.7; as share of the whole gain for 0.05 of the way: +0.037
+   one act of w, then pi: -5.44+-1.73 (whole change, a turn: +5.96); discounted -3.14+-1.29, the critic said -2.71
+   places by the critic's claim, fifths: claimed -5.1 -3.7 -2.6 -1.7 -0.5; true -5.7+-1.0 -6.4+-1.1 -4.2+-0.9 -1.4+-0.9 +1.9+-0.9
+
+PRESET, life 1: slope share +0.045 (>= .05), +31.2 SE -> not shown; critic's slope over the true one -0.37 -> at fault; 92s
+
+--- value_memory_worth 0 (job 48857)
+== life 0: value_memory_worth | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=4.1175e-01; 1.2s
+   likelihood step 0: -0.2396; 2s
+   likelihood step 20: -1.4421; 4s
+   likelihood step 40: -1.8805; 6s
+   likelihood step 60: -2.1050; 7s
+   likelihood step 80: -2.2264; 9s
+   likelihood step 100: -2.2906; 11s
+   likelihood step 120: -2.3287; 12s
+   lengths, place alone: [17.1, 2.4, 9.0, 17.4, 37.1, 10.4, 18.8, 51.9, 23.2, 58.4, 54.9, 45.7, 61.1, 63.1, 55.1, 56.0, 58.2] 
+   lengths, place and act: [10.7, 2.0, 10.7, 60.0, 10.2, 9.0, 67.6, 20.8, 5.4, 37.9, 38.2, 11.3, 37.1, 48.8, 20.5, 32.2, 103.8, 5.4, 6.7, 3.4, 4.8, 6.3, 3.7] 
+   sizes (constant, place, place and act), misfit, against the pays' variance: [1655.619, 1.346, 1.445, 0.0]
+   unseen episode 10: pay foretold through the value, squared error over variance 4.988
+   its return as lived (mean 246.9): this value says 24.3, correlation 0.14; TD7's critic says 70.2, correlation 0.89
+   toward the rule of row 50,000, at episode 10's places: slope +0.32+-0.03 a turn (true, undiscounted, from better_act_worth.py; TD7's critic says -.61 / -1.98), cosine +0.093
+   cosine of its actor gradient with TD7's +0.022; 15s
+   calibrated all shift scales at 15.2s
+
+=== life 0 | ep10 | base 200-step ret = 199.84 (block-SE (10 blocks)) ===
+   -- value_memory --
+      eps=0.02: +v   +3.86+-1.47 | -v   -5.79+-2.20 | SLOPE   +4.82+-1.05 (+1.14+-0.25 rand_rms, z=+4.61) | even  -0.97+-1.55
+      eps=0.05: +v   +6.97+-1.95 | -v  -10.49+-3.34 | SLOPE   +8.73+-1.80 (+0.96+-0.20 rand_rms, z=+4.85) | even  -1.76+-2.06 -> >+2SE
+      eps=0.10: +v  +10.24+-1.55 | -v  -18.62+-2.70 | SLOPE  +14.43+-1.57 (+0.79+-0.09 rand_rms, z=+9.18) | even  -4.19+-1.54
+      +v peak along (0.02, 0.05, 0.10): eps=0.10 (gain=+10.24; curve: 0.02:+3.86, 0.05:+6.97, 0.10:+10.24)
+   -- later_rule_50 --
+      eps=0.02: +v   +8.38+-2.70 | -v   -3.22+-2.49 | SLOPE   +5.80+-0.99 (+1.38+-0.23 rand_rms, z=+5.87) | even  +2.58+-2.41
+      eps=0.05: +v  +16.34+-1.86 | -v  -18.16+-2.46 | SLOPE  +17.25+-1.54 (+1.89+-0.17 rand_rms, z=+11.22) | even  -0.91+-1.55 -> >+2SE
+      eps=0.10: +v  +26.18+-1.91 | -v  -32.46+-2.98 | SLOPE  +29.32+-1.56 (+1.60+-0.09 rand_rms, z=+18.75) | even  -3.14+-1.95
+      +v peak along (0.02, 0.05, 0.10): eps=0.10 (gain=+26.18; curve: 0.02:+8.38, 0.05:+16.34, 0.10:+26.18)
+
+=== life 0 | ep10_49 | base 200-step ret = 232.93 (ep-SE (40 eps)) ===
+   -- value_memory --
+      eps=0.02: +v   +6.02+-1.88 | -v   -3.99+-1.35 | SLOPE   +5.00+-0.75 (+1.99+-0.30 rand_rms, z=+6.67) | even  +1.02+-1.46
+      eps=0.05: +v  +11.37+-2.11 | -v   -7.85+-1.56 | SLOPE   +9.61+-0.90 (+1.66+-0.16 rand_rms, z=+10.62) | even  +1.76+-1.62 -> >+2SE
+      eps=0.10: +v   +9.67+-2.14 | -v  -15.31+-1.92 | SLOPE  +12.49+-1.24 (+1.07+-0.11 rand_rms, z=+10.07) | even  -2.82+-1.61
+      +v peak along (0.02, 0.05, 0.10): eps=0.05 (gain=+11.37; curve: 0.02:+6.02, 0.05:+11.37, 0.10:+9.67)
+   -- later_rule_50 --
+      eps=0.02: +v   +8.19+-1.80 | -v   -7.00+-1.38 | SLOPE   +7.59+-0.82 (+3.02+-0.32 rand_rms, z=+9.31) | even  +0.60+-1.38
+      eps=0.05: +v  +18.07+-2.06 | -v  -16.18+-1.67 | SLOPE  +17.12+-1.07 (+2.96+-0.18 rand_rms, z=+16.07) | even  +0.94+-1.54 -> >+2SE
+      eps=0.10: +v  +32.83+-1.91 | -v  -34.24+-2.24 | SLOPE  +33.54+-1.48 (+2.86+-0.13 rand_rms, z=+22.68) | even  -0.71+-1.47
+      +v peak along (0.02, 0.05, 0.10): eps=0.10 (gain=+32.83; curve: 0.02:+8.19, 0.05:+18.07, 0.10:+32.83)
+
+PRESET, life 0: +0.96 random shifts -> between; 58s
+
+--- value_memory_worth 1 (job 48858)
+== life 1: value_memory_worth | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=5.0742e-01; 1.2s
+   likelihood step 0: -0.1321; 2s
+   likelihood step 20: -1.4574; 4s
+   likelihood step 40: -2.0478; 6s
+   likelihood step 60: -2.3161; 7s
+   likelihood step 80: -2.4680; 9s
+   likelihood step 100: -2.5551; 11s
+   likelihood step 120: -2.6064; 12s
+   lengths, place alone: [52.6, 9.8, 14.2, 22.6, 35.3, 8.9, 17.7, 61.2, 36.1, 87.0, 98.1, 55.0, 70.7, 88.3, 71.9, 57.4, 87.7] 
+   lengths, place and act: [87.7, 37.1, 27.5, 57.6, 12.6, 16.2, 26.5, 67.6, 8.8, 139.9, 63.0, 25.8, 53.6, 90.4, 22.8, 35.4, 94.8, 14.6, 6.3, 3.2, 7.4, 6.8, 4.2] 
+   sizes (constant, place, place and act), misfit, against the pays' variance: [5436.386, 1.067, 1.493, 0.0]
+   unseen episode 10: pay foretold through the value, squared error over variance 1.941
+   its return as lived (mean 39.7): this value says -25.1, correlation 0.51; TD7's critic says 40.9, correlation 0.49
+   toward the rule of row 50,000, at episode 10's places: slope +0.39+-0.03 a turn (true, undiscounted, from better_act_worth.py; TD7's critic says -.61 / -1.98), cosine +0.263
+   cosine of its actor gradient with TD7's -0.139; 15s
+   calibrated all shift scales at 15.2s
+
+=== life 1 | ep10 | base 200-step ret = 33.81 (block-SE (10 blocks)) ===
+   -- value_memory --
+      eps=0.02: +v   -2.02+-0.70 | -v   +1.85+-0.67 | SLOPE   -1.94+-0.54 (-0.44+-0.12 rand_rms, z=-3.56) | even  -0.08+-0.42
+      eps=0.05: +v   -4.92+-0.79 | -v   +4.18+-0.88 | SLOPE   -4.55+-0.76 (-0.46+-0.08 rand_rms, z=-5.97) | even  -0.37+-0.35 -> <-2SE (WRONG SIGN!)
+      eps=0.10: +v  -11.64+-1.49 | -v   +6.57+-1.21 | SLOPE   -9.11+-1.27 (-0.54+-0.08 rand_rms, z=-7.19) | even  -2.54+-0.49
+      +v peak along (0.02, 0.05, 0.10): eps=0.02 (gain=-2.02; curve: 0.02:-2.02, 0.05:-4.92, 0.10:-11.64)
+   -- later_rule_50 --
+      eps=0.02: +v   +3.32+-0.64 | -v   -3.24+-0.51 | SLOPE   +3.28+-0.17 (+0.75+-0.04 rand_rms, z=+19.24) | even  +0.04+-0.56
+      eps=0.05: +v   +8.39+-0.66 | -v   -8.07+-0.44 | SLOPE   +8.23+-0.33 (+0.83+-0.03 rand_rms, z=+24.99) | even  +0.16+-0.46 -> >+2SE
+      eps=0.10: +v  +16.52+-1.12 | -v  -14.90+-1.42 | SLOPE  +15.71+-1.18 (+0.93+-0.07 rand_rms, z=+13.30) | even  +0.81+-0.48
+      +v peak along (0.02, 0.05, 0.10): eps=0.10 (gain=+16.52; curve: 0.02:+3.32, 0.05:+8.39, 0.10:+16.52)
+
+=== life 1 | ep10_49 | base 200-step ret = 88.24 (ep-SE (40 eps)) ===
+   -- value_memory --
+      eps=0.02: +v   +1.01+-0.77 | -v   -1.30+-0.80 | SLOPE   +1.15+-0.44 (+0.74+-0.28 rand_rms, z=+2.61) | even  -0.14+-0.65
+      eps=0.05: +v   +0.87+-0.85 | -v   -1.76+-1.00 | SLOPE   +1.31+-0.42 (+0.34+-0.11 rand_rms, z=+3.12) | even  -0.44+-0.83 -> >+2SE
+      eps=0.10: +v   -0.04+-1.09 | -v   -2.78+-0.99 | SLOPE   +1.37+-0.67 (+0.20+-0.10 rand_rms, z=+2.05) | even  -1.41+-0.80
+      +v peak along (0.02, 0.05, 0.10): eps=0.02 (gain=+1.01; curve: 0.02:+1.01, 0.05:+0.87, 0.10:-0.04)
+   -- later_rule_50 --
+      eps=0.02: +v   +0.49+-0.85 | -v   -1.11+-0.89 | SLOPE   +0.80+-0.43 (+0.51+-0.27 rand_rms, z=+1.87) | even  -0.31+-0.75
+      eps=0.05: +v   +2.95+-0.88 | -v   -3.25+-0.88 | SLOPE   +3.10+-0.42 (+0.81+-0.11 rand_rms, z=+7.40) | even  -0.15+-0.78 -> >+2SE
+      eps=0.10: +v   +5.59+-1.05 | -v   -5.82+-0.99 | SLOPE   +5.70+-0.59 (+0.85+-0.09 rand_rms, z=+9.62) | even  -0.11+-0.83
+      +v peak along (0.02, 0.05, 0.10): eps=0.10 (gain=+5.59; curve: 0.02:+0.49, 0.05:+2.95, 0.10:+5.59)
+
+PRESET, life 1: -0.46 random shifts -> below .5; 62s
+
+Read: better_rule_worth's bar (R) is undecided in truth: S_1's noise is as large as the whole change's worth a turn, so R's sign means nothing in life 0. The whole change is worth +1,117 / +1,192 over 200 turns. Small shares of it pay in both lives; in life 1 the way flattens at 10-25% and full acts of w cost for the first 20 turns before they pay.
+better_act_worth: slope toward w +10.0 / +5.4 a turn, steady from 1 to 5% of the way; life 1 misses my 5% bar by a hair (4.5%). One full act of w alone: +4.0+-2.5 / -5.4+-1.7. TD7's critic: -.6 / -2.0 for the slope, wrong sign; for full acts in life 1 it orders places rightly.
+value_memory_worth: FAILS (+.96 / -.46 random changes; bar 1.5 in both, below .5 in either fails). Likelihood set the misfit to nought, and the pay of the next episode was foretold 5 / 1.9 times worse than by its mean.
+And the instrument is weak: the way to w is itself worth only 1.9 / .8 random changes of the same size. One direction a life can't tell methods apart, nor does "the way to w is uphill" say much. Hence slope_bank.py.
