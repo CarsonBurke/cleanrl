@@ -226,7 +226,7 @@ With Phi the Bayes value, U is D, the return still to be lost for not knowing. W
     in the act:                c_a + B' p_next
     in (place, weights):       c_z + A' p_next - p.
 
-The worth of learning enters by the weight part of p. No bonus or price is added.
+The worth of learning enters by the weight part of p_next, read at the weights after the write; it needs a critic that is bent in the weights. No bonus or price is added.
 
 **What stays open.**
 1. *Reach.* If the only rule that pays its way lies across a hill of J, the agent sits at a point of zero slope and the bound says nothing. A gradient agent has no more reach than its steps give it.
@@ -245,6 +245,8 @@ provided every direction the rows leave empty (N v = 0) is one the write doesn't
 
 **The catch.** Weights that keep changing don't make the equations informative. If a turn only *adds* something to a weight, that weight's slope is carried over unchanged, X = 1 - 1 = 0, and its level is never seen: two lives with opposite end pays give the same equations throughout. What makes X differ from 0 is a write that *shrinks* the effect of the old weight.
 
-**For the one-row write it is there by construction.** z moves to z - P(z - theta), with P the projection on what the row shows, so a small change of z is carried on as I - P. For a constant slope the equation is X = P: each row informs the weight slope in exactly the directions it writes. The worth of a write is then determined where earlier rows wrote the same directions, and undetermined where a row writes something new. That is where only the prior can speak. (My step, for a slope constant over the life and leaving out the place's part; not refereed.)
+**Withdrawn.** An earlier version said the one-row write determines the worth of a write exactly in the directions earlier rows wrote. That held only for a slope constant over the life, the law held fixed, and the act and place left out. And a constant slope can't carry the worth of learning at all: the belief's mean moves by zero on average, so p . (move) averages to zero.
+
+**Where the worth of learning sits.** Take theta ~ N(z, C), one act that reads theta exactly, then the pay 2 d theta - d^2 with d chosen after. The value before reading is z^2 + C. Its slope in z at z = 0 is zero, yet the reading is worth C. So the worth is in how the slope *changes* with the weights: to leading order half the bend of the value in the weights times the variance the row takes away. In the objective above it enters because p_next is read at the weights *after* the write, and so moves together with what the row showed. A critic that is straight in the weights gives learning no worth, however well it is fitted. The belief gives how far a row will move the weights; the bend, which says how later acts answer to that move, must come from somewhere else.
 
 **Not covered.** The slope of the *Bayes* value in the weights has a further term, from the judging belief changing with them. One backward pass through the lived turns misses it. A body without noise doesn't remove that: the agent is still unsure of the law.
