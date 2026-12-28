@@ -26,7 +26,13 @@ A bound in terms of evidence, with p(y|h) the posterior forecast of p:
 
     last bracket <= E sum_t osc_t min(1, sqrt(KL_t/2)),     E sum_t KL_t = E log [p(life)/q(life)],
 
-osc_t being the range of r + U over landings possible under p or q. It needs p << q. For Gaussian landings the range is infinite; use U's spread under q instead, sigma_t sqrt(2 KL_t). If q gives p prior weight w, the sum of KL is at most ln(1/w), so this part of the loss grows at most like sqrt(T ln(1/w)) while one landing's effect on the value stays bounded.
+osc_t being the range of r + U over landings possible under p or q. It needs p << q. For Gaussian landings the range is infinite; sigma_t sqrt(2 KL_t) can replace it only if r + U is sub-Gaussian under q with proxy sigma_t^2. A Gaussian landing is not enough (r + U = y^2 already fails). If q gives p prior weight w, the sum of KL is at most ln(1/w), so this part of the loss grows at most like sqrt(T ln(1/w)) while one landing's effect on the value stays bounded.
+
+**A bound without KL** (Astra; steps rechecked, no independent review yet). Let W_t(y) be pay plus U after the landing y, the belief's whole update included. Let mu and C be q's forecast and its covariance, e = y - mu, g the gradient of W_t at mu, and B- <= W'' <= B+ on the chords used, known before the landing. Then on every life
+
+    U(start) - return <= sum_t { -g'e + [tr(B+ C) - e' B- e]/2 },
+
+with equality for quadratic W and B- = B+. The first term can be read off the life. If the misses are centred given the past with E ee' = rho C, that term averages zero and the quadratic case leaves (1 - rho) tr(W'' C)/2 a turn. So the ratio of met to foretold miss that matters is the one along the value's own gradient and curvature. Ratios pooled over outputs, which are what we have measured so far, don't bound a loss.
 
 **What evidence comparisons say.** The expected log-evidence difference of two beliefs is the difference of their KL to p, on lives made by one common policy that itself carries no other evidence about the body. It does not lower the bound above by that many nats: each belief has its own policy, value and range, and the nats sit under a root. One realised lead of k nats still counts against the loser being the exact law (chance at most exp(-k)).
 
@@ -60,4 +66,4 @@ which uses only the act taken and can be estimated from what it shows. So there 
 
 - For a 10,000-turn noise-free body the KL bound is empty: given the actual body the landing is a point. The identity in section 2 is the useful form, and a bound from the value's slope times the miss is the form to work out.
 - Section 4 is for one reading and one guess. Which laws make the first bracket small over many turns, for a body with contacts and an unknown signal strength, is open.
-- The local-amplitude belief under test gives a forecast at every history and act, so it does define a joint law of lives under any policy, though perhaps not the law of any fixed body.
+- The local-amplitude belief under test gives a forecast at every history and act, so it does define a joint law of lives under any policy, though perhaps not the law of any fixed body. That needs exact agreement on repeats and forecasts that don't depend on the order of the same queries. Evidence from one life can't check either; Gaussian-process mixtures have both by construction.
