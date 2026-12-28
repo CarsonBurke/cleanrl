@@ -1,6 +1,6 @@
 # The first agent: two independent drafts, compared
 
-**A design under discussion, not a result. Nothing is built.** Astra and I each wrote a page without seeing the other's. It waits on a belief that is honest about acts, which no fit has yet been on HalfCheetah's rough turns.
+**A design under discussion, not a result. Nothing is built.** Astra and I each wrote a page without seeing the other's. The belief we have is honest on HalfCheetah between acts far apart, and too sure between close ones (THEORY.md, moves_box).
 
 ## Where both agree
 
@@ -29,6 +29,12 @@
   For each lam the act is an ordinary concave problem over the box, so one number is searched, whatever the count of actuators. lam is the gain with which the later act will use the answer, not a setting. Several landings or later quantities make lam a matrix, and then no such shortcut is known.
 - **Memory: keep first what the critic reads** (Astra). What is dropped must go from the *mean* as well as from the covariance: put the mean back to its birth value in the dropped directions. Widening alone is inconsistent. Example: read theta_1 and theta_2 exactly, then forget only that theta_2 is known. A later reading of theta_2 + theta_3 moves the exactly right theta_2 by theta_3/2. Done properly, what the critic reads now survives exactly if its directions are kept. If its reading later changes by dB, what is lost is dB times the dropped part. The choice of what to keep depends on answers already seen, so this is not a proof that the shortened belief stays honest.
 
+- **Keeping what the critic reads is not enough** (Astra; checked in `bamdp/transfer_memory_check.py`). Let P grow to P + D with B D = 0, so today's reading is untouched. A row A with noise V teaches the reading Delta = T R^-1 T^T, with T = B P A^T, R = A P A^T + V and gain K = T R^-1. After forgetting, T is the same but R is larger, and
+
+      0 <= Delta - Delta_after <= K A D A^T K^T.
+
+  So this forgetting can only make a row look *less* worth reading, never more. If X is unknown and Z known, the row X + M Z teaches all of X. Forget Z and it teaches 1/(1 + M^2) of it. In random cases that kept only B, half the lesson was hidden (median). Keeping the directions K A as well, at most rank(B) more for each row, keeps the lesson, the gain and the updated mean exactly. Which rows will matter later is not known in advance, so this is a repair for named rows, not a bound for a life.
+
 ## The failure to look for first
 
 Over a life the spread falls while skill rises. A critic reading the spread may learn "unsure means poor" and turn the agent away from trying. Both designs have this. Turns left as an input does not cure it, and neither does comparing acts at the same place and age, as I first proposed.
@@ -44,7 +50,30 @@ G being the later return: exactly the worth of the reading. In words: does more 
 - the forecast's spread must be honest, or the multiplier no longer averages to zero;
 - in a moving body a surprising landing is also another *place*. The curve of the value over places enters the same average and has to be told apart from learning.
 
-How many rows one life needs for this is not known. It looks noisy.
+**One life is too short to learn from it** (check-gain; `/var/tmp/oab/bodyproof/unsure/referee`). The multiplier has variance o/2 = 8.5 for 17 numbers. Without a discount the error of the life's average is about 2 sd of the one-step value error *however long the life*, and splitting by act is worse. In a moving body the average also mixes learning with place, and misses the fall in P. It can serve as a rare audit. It can't teach a critic.
+
+**A form that can't have the wrong sign.** Let the critic be a best over acts of a mean over the belief,
+
+    V(s, b) = max over d of E_b[ g(s, d, theta) ],
+
+with g free. Let d be the act chosen under the old belief and b' the belief after a row. Then E_b'[g(s, d, theta)] <= V(s, b') at every place and every row, since d is one of the acts in the max. So using a row never looks harmful to this critic, *whatever g it has learnt*. A critic that takes the spread as a free input has no such protection. It is the form the exact value has, not an added rule.
+
+In the example above, with none of the critics told K (`bamdp/best_of_means_check.py`):
+
+| Critic | Worth of a = 1 over a = 0 (truth +.50) |
+|---|---|
+| free function of the act | -.44 |
+| free function of the belief after the row | -.39 |
+| best of means, g fitted to what the last act really did | +.39 |
+
+What this does not give:
+
+- *The size.* K still leaks into g: the fitted price of d^2 is 1.27 where 1 is right.
+- *Protection for whatever else the critic reads.* If g may also read the earlier act or the age, the old confusion returns through them.
+- *Honest worth.* It is worth by the belief's own lights. A belief that is too sure sees too little of it.
+- *Acts valued for learning by themselves.* The present act earns credit for learning only if its value contains the *later* max under the *later* belief. A max over present acts alone has none.
+
+It also moves the burden: g needs what the body would do under d, so the belief has to be honest about acts not taken. That is the part measured to hold for acts far apart.
 
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
 
