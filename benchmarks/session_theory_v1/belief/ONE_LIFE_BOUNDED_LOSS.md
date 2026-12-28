@@ -234,3 +234,17 @@ The worth of learning enters by the weight part of p. No bonus or price is added
 3. *True derivatives.* A and B are the body's own. The agent has its forecast's.
 4. *Smoothness.* Where the best act jumps with the belief, or one row settles a fact outright, the derivative needn't exist. The identity still holds.
 5. The memory must carry what decisions need. What it drops goes into l.
+
+### Can the weight part of the critic's slope be learnt in one life? (Astra; checked by hand)
+
+From returns its error stays about one noise size however long the life. By consistency from turn to turn it can do better, on two conditions. Suppose the slope needed is p_t = B(z_t) beta with **one shared** beta. Each lived turn gives an equation X_s beta = c_z,s with X_s = B(z_s) - A_s' B(z_(s+1)). Let N = sum X_s' X_s, let E be the summed squared error of these equations (wrong derivatives included), and let L beta be the part of the slope the present write asks for. Then least squares misses L beta by at most
+
+    sqrt( |L N^+ L'| E ),
+
+provided every direction the rows leave empty (N v = 0) is one the write doesn't ask for (L v = 0); otherwise that part isn't determined at all. No chance is assumed in the errors, and the bound can't be improved for errors of that total size. If |L N^+ L'| falls like 1/t and E stays finite, the error falls like 1/sqrt(t).
+
+**The catch.** Weights that keep changing don't make the equations informative. If a turn only *adds* something to a weight, that weight's slope is carried over unchanged, X = 1 - 1 = 0, and its level is never seen: two lives with opposite end pays give the same equations throughout. What makes X differ from 0 is a write that *shrinks* the effect of the old weight.
+
+**For the one-row write it is there by construction.** z moves to z - P(z - theta), with P the projection on what the row shows, so a small change of z is carried on as I - P. For a constant slope the equation is X = P: each row informs the weight slope in exactly the directions it writes. The worth of a write is then determined where earlier rows wrote the same directions, and undetermined where a row writes something new. That is where only the prior can speak. (My step, for a slope constant over the life and leaving out the place's part; not refereed.)
+
+**Not covered.** The slope of the *Bayes* value in the weights has a further term, from the judging belief changing with them. One backward pass through the lived turns misses it. A body without noise doesn't remove that: the agent is still unsure of the law.
