@@ -909,6 +909,16 @@ Notes on the runs of the faded signs two passages above:
 - If V̂ solves it only at the places lived so far, the first part is free at each new place, and no count d_V + d_body holds. Astra gives a body known in full, three turns, two weights in V, and N overclaiming episodes for any N. With d ≥ 6 bounded weights the total loss can grow faster than √N. That sequence is one a refit of the rows may follow, not one of draws from an exact belief. If the row residual is L-Lipschitz in the weights, |weights| ≤ B, and all past rows are met exactly, then at most (1 + 2BHL/u)^d episodes of H turns overclaim by more than u.
 - So a fit to lived rows is not yet a belief. What is missing is that the claim must be coherent where the agent has not been. `one_belief_v5.py` logs the three parts on new rows.
 
+**No weighting of the rows is right by itself** (Astra; checked by hand). Lead had asked for *the* weighting of rows that keeps slow parts of V. Write the true worth of the held way p as φw + e, with e what the features miss. With the body tied in, the row of an old act a at x is
+
+    y  =  ρ + d(φw + e) + η,     d = at x, less at x', less at p's one-step landing, plus at a's one-step landing,
+
+η the body's errors at p less those at a. So the rows' covariance is d C_e d' + C_η + cross terms, and the implied fit weighs by its inverse. C_e is the law of the misses of V, across places. Sure physics alone does not give it.
+
+- On the held way's own walk, with misses independent between places and a known end, this comes to the sum of squares of all suffix sums. That is the φ = 0 fit tried before. With landings of the held way that lie off an old walk, which is the common case, the rows no longer join up, and the same law gives plain equal weights.
+- The square of whole-episode sums grades a claim but cannot give the weights: two equal and opposite misses in one episode cost nothing.
+- The first of the three parts, V's failure of its own equation, is known *before* the act at a new place. It uses only one-step reads there. It is a tie the read of V must obey, not a new row of evidence, and must not be counted as one.
+
 **The best way's equation fitted on another way's rows does not carry over, measured** (Neon, jobs 49389 to 49393; rule and guesses fixed beforehand). v4's fit on the first 16,000, 50,000 and 90,000 turns of four saved v5 lives; its mean way then acted in the simulator for 5 episodes, as a measurement only.
 
 | turns fitted | the life's own return then | promise | paid |
