@@ -229,3 +229,12 @@ A memory judged by the first part alone can look perfect and still lose.
 - **One correction with the stored inverse goes one order further.** Let u = γĀ⁻¹X'W[Q_θ̄(p) − Q_θ̄(p̄)] and M = γĀ⁻¹X'W(Y_p − Ȳ). Then θ_p = θ̄ + (I − M)⁻¹u, and θ̄ + u misses by at most ‖M‖‖u‖/(1 − ‖M‖) when ‖M‖ < 1: third order near the best acts, given a bounded inverse and smooth features. ‖M‖ can be computed, so the agent can tell when the old solve no longer serves.
 - *Cost:* u needs only the change of Q at the rows' next places, no new solve, but it is still a sum over the rows.
 - *Not covered:* features that move. In a network they do, and that brings a first-order error of its own. Nothing here says the solution itself is good where the rows read A badly.
+
+**When the rows read the solve badly: two causes** (Astra; checked by hand, not refereed).
+
+1. *The test is blind though the rows are not.* Change the 1.6 example: the last feature and pay are 1.25 − ε − (.75 − ε)a², the first feature is 1 and pays −.25 + ε, the last act was recorded at 1 and is best at 0. Then X = (1, .5), V = (−.25 + ε, .5), so X'V = ε while V'V ≥ .25. At ε = 0 the projected equation X'(Vθ − r) = 0 says nothing, yet the two rows give θ = 1 exactly. With a stored next act off by d the projected answer is ε/[ε + (.75 − ε)d²], so any small d can ruin it, even with slope 0 at the best act. Using V as the test cures this here, because both rows are exact.
+2. *The rows really do not say.* If Vz = 0 and l'z ≠ 0, θ and θ + z agree on every row and differ on the slope l'θ. Only a prior can fill this, and the doubt that remains should be kept.
+
+*For a body with sure physics (lead).* The Gaussian write feeds the actor back only through (dV)'We, e the miss left over. If the rows are exact and the family can fit them, e = 0 and that feedback is gone too, without the blind spot of case 1. So on HalfCheetah the write on V has the better claim in principle, as far as the critic can really fit its rows. With chance in the landing this argument fails.
+
+**Which contrasts have to be right together.** For a fixed way with law P and a wanted read LQ, the smallest set of linear reads that repeated backups keep closed, for any pay, is the span of L, LP, LP², … to the horizon. It can be one direction, if an act's effect dies in a turn. It can be as many as the turns left, if the effect keeps moving to new places. So the slope at the present act alone is not in general a cheaper thing to learn.
