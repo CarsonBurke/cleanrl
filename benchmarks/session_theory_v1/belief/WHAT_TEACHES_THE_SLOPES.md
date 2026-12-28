@@ -341,3 +341,23 @@ Errors of the true worth are .002 to .013 up to t = .75, up to .02 at 1 and .025
 - *What this says about our question.* On the line between two checkpoints the net move is about the right length in five of six, though the claim is up to four times the truth. So a **net** move that is too long or too short does not explain the slow climb there. The checkpoints are 4 or 10 episodes apart, and the test does not say whether the overclaim slows the climb in other ways: by direction, by scatter between steps, or by how fast the critic moves on. Next is the direction: how much a move of the same size could have gained.
 
 Guesses beforehand. Lead: true peak at t ≤ 1.25 in 4+ (60%, right, six); claim still rising at 1.5 in 4+ (65%, wrong, none); shortfall growing more than 2.5 times from .5 to 1 in 4+ (60%, wrong, one). Neon: 5–6 (right); 4–5 (wrong); 5 (wrong).
+
+**Would the true uphill direction have done better than the life's own move?** (job 49322, part S; not refereed)
+
+From each older actor, move the acts by the same root-mean-square size four ways: along the life's own net move to the later checkpoint, along the true slope of worth (plain, and natural, i.e. scaled by the inverse Fisher matrix), and along the older critic's slope. The true slope is read from about 4.9M simulated rows an agent, which no life has. Each entry is the best true gain over step sizes ¼, ½, 1, 2, 4; "×" is against the life's move.
+
+| agent | life | true natural | true plain | cos(true natural, life) | split-half cos, natural |
+|---|---|---|---|---|---|
+| v4 15→19 | .342 | .371 (1.08×) | .048 (.14×) | .19 | .85 |
+| v4 29→39 | .541 | .175 (.32×) | .019 (.03×) | .24 | .90 |
+| nudge1 15→19 | .160 | .403 (2.52×) | .399 (2.49×) | .33 | .53 |
+| nudge1 29→39 | .098 | .117 (1.19×) | .151 (1.53×) | .22 | .34 |
+| nudge2 15→19 | .057 | .133 (2.31×) | .049 (.85×) | .26 | .57 |
+| nudge2 29→39 | .123 | .146 (1.19×) | .073 (.60×) | .25 | .74 |
+
+- *One straight move of this size along the true slope is not a large improvement on what the life did.* It never reaches 3×, and natural is level (1.1–1.2×) in three, better in two, worse in one. The best step is at most the life's own size in every row: worth turns over quickly along the slope.
+- *This does not say the direction is unimportant.* The life's move is a sum of many steps, each at a new actor; the slope is one step. A path that re-reads the true slope as it goes was not tried and could go much further. Nor is the slope the best move of its size where worth bends.
+- *Low cosine is not a fault by itself.* The life's move has cosine .19–.33 with the natural slope and still gains as much in most rows.
+- The older critic's slope does worse than the better true slope in 6/6, but the older actor already sits near that critic's top, so what is left there is mostly residue. It is no test of the critic's direction.
+- The natural direction is only half read in three agents (split-half .34–.57), so its entries there are probably too low.
+- Guesses made before the run. Lead: true ≥3× in four or more (55%), wrong, 0/6; cosine under .3 in five or more (65%), right; nudge2 climbs 2× or more (55%), one of two. Neon: ≥3× in 4–5 (65%), wrong; natural beats plain in 5–6 (80%), right; cosine (75%), right; nudge2 2/2 (70%), wrong; old critic loses 6/6 (85%), right; split-half over .65 in 5–6 (70%), right for plain, wrong for natural (3/6).
