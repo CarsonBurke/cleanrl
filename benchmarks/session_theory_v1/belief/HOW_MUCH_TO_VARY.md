@@ -1,0 +1,66 @@
+# How much an agent should vary its acts, from its own memory
+
+Status: proved for the models stated, and independently refereed with the repairs included. Numbers: `bamdp/vary_check.py` (linear reading, small steps, one direction for the settled case); `bamdp/vary_ref_honest.py` and `bamdp/vary_ref_settled.py` are the referee's runs for the honest reading.
+
+## The question
+
+An agent that always takes the act its memory thinks best learns little about the acts next to it. How far should it depart from that act, and when should it stop? Nothing here is added to the pay. The answer comes from the summed pay of one life.
+
+## The model
+
+The best act z moves a little each turn, by independent steps with covariance W, because the rest of the agent is still learning. Pay falls short of the best by ½(a−z)ᵀK(a−z). The memory holds z as a Gaussian with mean m and covariance P. The act is a = m + x, where x may depend on everything read so far. The turn then gives one reading
+
+    y = xᵀK(z − m) + noise of variance s².
+
+So a departure of zero teaches nothing. This is the usual second-order expansion with the level of pay removed and the square of the memory's own error dropped from the reading. K, W and s are known.
+
+Measure acts in units where K is the identity (x → K^½ x). The expected shortfall in a turn is ½(tr P + |x|²), exactly, for every way of acting. A reading adds xxᵀ/s² to the inverse of P.
+
+## A lower bound for every way of acting
+
+After the reading let P become P⁺, and next turn P' = P⁺ + W. Then |x|² = s² tr(P⁺⁻¹ − P⁻¹) exactly. Departures are paid for in precision, one for one. Turns are numbered 0 to T−1 and P is the memory before that turn's reading. The bounds drop tr P₀ and s² tr P_{T−1}⁻¹, both nonnegative. P₀ must be positive definite; W may be singular and need not commute with P.
+
+**Moving target.** Since P⁺⁻¹ = (P' − W)⁻¹ ⪰ P'⁻¹ + P'⁻¹WP'⁻¹, summing over T turns telescopes to
+
+    sum of (tr P + |x|²)  ≥  sum over turns 1..T−1 of [ tr P + s² tr(W P⁻²) ]  −  s² tr P₀⁻¹.
+
+Each bracket is at least (3/2) Σᵢ (2 s² wᵢ)^⅓, with wᵢ the eigenvalues of W. (Pair the eigenvalues, largest with largest, then minimise each term.) The minimum has pᵢ³ = 2 s² wᵢ, and there the departures have variance pᵢ/2.
+
+**Settled target (W = 0).** P never grows, so per direction the sum is at least T p + s²/p − s²/p₀ ≥ 2 s √T − s²/p₀. In d directions the sum is at least 2ds√T − s² tr P₀⁻¹, for any P₀. It says little for directions already known better than s/√T. In one direction the bound is approached by departing hard at the start until p = s/√T, then not at all. In d directions that takes d bursts along different directions, one a turn; waiting adds about p₀d²/2 for equal variances p₀. Such a burst is large, about s√T in squared size, and may leave the region where the expansion is valid.
+
+## Acting on a draw from memory
+
+Let x be a draw with covariance cP: the act that one draw from the memory would call best, with its spread scaled by √c. For small steps, meaning w well below s and p below s in units of pay:
+
+| | best c | shortfall at the best c | shortfall at c = 1 |
+|---|---|---|---|
+| moving target | 1/2 | the lower bound | 1.06 × the bound |
+| settled target | 1 | 1.41 × the bound | 1.41 × the bound |
+
+For the moving target the steady state is P³ = s²W/c, so the cost is proportional to (1+c)/c^⅓. For the settled target p falls as s/√(2ct), so the cost is proportional to (1+c)/√c.
+
+So in this linear model and at small steps, a plain draw from the memory, c = 1, is within 6% of the best possible for a steadily moving target, and within 42% for a settled one. At w = 0.1 s the 6% becomes 23%. Each direction settles in about s²/(3c pᵢ²) turns, so slowly moving directions take longest. No setting depends on the length of the life. In both cases the spread of the acts levels itself: it shrinks as 1/√t in variance when the target rests, and stays at the level the movement calls for when it doesn't.
+
+## Holding a draw
+
+Suppose one noisy reading covers L turns, and a change of weights shifts pay by the same slope g on each. A draw held for all L turns moves the reading by L g x. Fresh draws each turn move it by g times a sum of L independent terms. The information about g is L² x²/s² against L x²/s², for the same pay lost. So draws belong in the weights and should last at least as long as one reading covers. This assumes the slope is shared. With slopes g_t the ratio is (Σg_t)²/Σg_t², anywhere from 0 to L, so a slope that changes sign can lose everything. If pay can be read turn by turn with independent noise, the advantage goes. Holding also tries only one direction every L turns.
+
+## With the honest reading
+
+Now let the turn give the pay itself, y = level − ½|a−z|² + Gaussian noise of variance s² (K = I), with the level known or not. (Referee's result.) For any rule that uses the past, the expected sum of |a−z|² is at least
+
+- settled target: √(2d²s²T + s⁴(tr P₀⁻¹)²) − s² tr P₀⁻¹, about √2 · d s √T;
+- moving target: (T−1) Σᵢ (s²wᵢ)^⅓ − ⅓ s² tr P₀⁻¹.
+
+*Proof.* The slope of the reading in z is a − z, so a turn's information about z has trace |a−z|²/s²: twice that turn's shortfall over s², counting the squared error and the mean's own movement together. Let R_t = E(a−z)(a−z)ᵀ. The Bayesian Cramér–Rao recursion C' = (C⁻¹ + R_t/s²)⁻¹ + W from C₀ = P₀ gives R_t ⪰ C_t. Settled: tr C ≥ d²/tr C⁻¹, and tr C⁻¹ grows by tr R_t/s² a turn. Moving: telescoping bounds Σ tr R_t below by Σ tr C_t and by s² Σ tr(W C_t⁻²) − s² tr P₀⁻¹; take 2/3 of the first and 1/3 of the second. An unknown level only lowers the information. ∎
+
+These are 0.71 and 0.53 of the linear model's floors, and the linear floors can indeed be beaten: a memory that keeps the true lopsided posterior reached 0.76 of the moving one. Against the honest floors, a plain draw with the Gaussian memory costs a factor of about 2, moving or settled, at small steps and up to end terms. That joins a proved floor to a small-step cost formula.
+
+A Gaussian memory that ignores the squared error can run away when the level is known: 4 of 20,000 settled lives did from p₀ = s, none from p₀ ≤ 0.3 s. If the level changes from place to place with variance v, s² becomes roughly s² + v.
+
+## What this doesn't show
+
+- It is local. It prices the slope next to the present rule, and says nothing about a distant better rule.
+- Places don't change with the acts here.
+- A bounded factor in W or s costs a bounded factor: at c = 1, a factor of 4 either way costs at most about 1.6 times. Zero against nonzero does not. A memory that thinks W = 0 when the target moves stops departing, and its shortfall grows without limit. One that thinks W > 0 when the target rests pays a fixed amount every turn. Too small a P₀ on a resting target can waste most of a short life.
+- The noise is fresh each turn. When what hides the answer is itself a fixed function of the act, one size of departure can't separate the two.
