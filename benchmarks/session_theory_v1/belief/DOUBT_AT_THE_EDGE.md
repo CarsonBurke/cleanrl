@@ -117,7 +117,7 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 
 *Limits.* Five related lives, one body, two better gaits to compare with, and averages over lives are ruled by the worst ones.
 
-## Measured: what a belief says far ahead shows its honesty, what it says of the next row does not
+## Measured: scored far ahead, own life prefers the more honest belief; scored on the next rows it need not
 
 (Neon, job 49288, guesses written first.) No region is hidden here. Each belief is frozen at turn t of a life, having learnt from 8,192 rows before t, and foretells rows a while later at their true places, one step at a time. "Improving" is v4 and three twins, though one of those stops improving after turn 20,000; "stuck" is the twin that never got past 1.8 a turn.
 
@@ -133,13 +133,15 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 | | 10,000 | 1 of 4 | −9.9 / **−22.4** / −19.7 | 12 / 2.4 / .7 | .96 |
 | | 40,000 | 4 of 4 | 51.4 / −3.4 / **−10.3** | 36 / 5.5 / .9 | 1.02 |
 
-- **Forty thousand turns ahead line + function wins in all 12 improving cases, and it is honest there:** misses as large as stated, the episode's pay .9 to 2.3 of its own standard deviations off. The last layer is 36 to 81 off.
-- **So a life does hold the evidence for an honest belief, if the belief is scored on what it said long before.** At turn 40,000 the next hundred rows prefer all weights 4 times of 4, the rows 40,000 later the other 4 of 4.
-- The stuck life prefers line + function when frozen at 10,000 and 20,000, at every distance, and all weights when frozen at 40,000. That it has nothing to teach is not what was found.
-- Early on, line + function wins even on the next rows, so the change with distance is clean only from 20,000 on.
+- **Forty thousand turns ahead line + function wins in all 12 improving cases.** The function alone wins all 12 too, about 1 nat behind, so most of the gain is from a function that fades and not from the line.
+- **It is nearly honest there from 40,000 on, and too sure before:** z has root mean square 2.5, 1.6 and .9 by freeze (1 is honest), and it promises too little in 10 cases of 12. The last layer is 36 to 81 off.
+- **So a life does hold evidence for the more honest belief, if a belief is scored on what it said long before.** Frozen at 40,000, with the net the same throughout, line + function wins 0, 0, 1 and 4 of 4 as the distance grows from 100 to 40,000.
+- z of the episode's pay, unlike the step score, puts line + function first at every freeze already 100 turns on.
+- The stuck life prefers line + function when frozen at 10,000 and 20,000 and all weights at 40,000, at every distance. Distance never changes its order.
+- From freeze 10,000 to 40,000 the near score of all weights improves by 10.6 nats and that of line + function by 2.7. An early net is poor and early leaps are large; this job cannot tell the two apart.
 
-*Guesses.* The lead's: the order flips by 10,000 turns in improving lives (held frozen at 10,000, mostly at 20,000, failed at 40,000), not in the stuck one (failed), z of line + function 2 to 4 at 40,000 (it did better but for one). Neon's: no flip at short distances (failed at 10,000, in part at 20,000), flips at long ones from 10,000 and 20,000 (held), few flips from 40,000 (held at 10,000 turns, failed at 40,000), stuck life does not flip at 20,000 (failed).
+*Guesses.* The lead's: the order changes by 10,000 turns in improving lives (held at 10,000 and mostly at 20,000, failed at 40,000), not in the stuck one (its order never changed with distance, though line + function led in it twice), z of line + function 2 to 4 at 40,000 (lower but for the first freeze). Neon's: no change at short distances (failed at 10,000, in part at 20,000, held at 40,000), changes at long ones from 10,000 and 20,000 (held), few from 40,000 (held 10,000 turns on, failed 40,000 on), none in the stuck life (held at 40,000, failed at 20,000).
 
-**It is a sign, not yet a bound** (Astra). Foretelling single steps at the true places is not the promise a fixed body makes about a whole walk. *Example:* two signs are shown, paid 1 if equal, against a safe .75. They are independent; the belief says they are the same. Frozen at the start and told only the place, it foretells each sign perfectly. Its promise is 1 and the truth ½. What bounds the loss is the score of each step given all answers so far, summed along *both* ways compared. A life has the rows of one of them.
+**It is a sign, not yet a bound** (Astra). Foretelling single steps at the true places is not the promise a fixed body makes about a whole walk. *Example:* two signs are shown, paid 1 if equal, against a safe .75. They are independent; the belief says they are the same. Frozen at the start and told only the place, it gives each sign its right chances. Its promise is 1 and the truth ½. (z of the pay would catch this, the step scores do not.) What bounds the loss is the score of each step given all answers so far, summed along *both* ways compared. A life has the rows of one of them.
 
-*Limits.* Five related lives on one body, one learning run each. Later rows come from the agent's own later gaits, not from an unrelated one: at a better gait from another life z was 3.5 and 6.1.
+*Limits.* Five related lives on one body, one learning run each, with overlapping freezes: the 12 cases are nearer to four. "100 turns on" is 200 rows starting there. Later rows come from the agent's own later gaits, not from an unrelated one: at a better gait from another life z was 3.5 and 6.1.

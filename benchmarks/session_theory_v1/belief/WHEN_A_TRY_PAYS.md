@@ -152,7 +152,7 @@ So lived rows fix L only as far as the belief gets the body's slopes right. In `
 
     k_i = m_{i+1} [pay_i + h_{i+1} − h_i].
 
-Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* the bracket is known by turn i + 1, so m_{i+1} may be replaced by f(Y) inside the mean, and the brackets add up to pay less h at the start. If the start, the belief there and Y do not depend on ψ, the slope of the sum in ψ is Cov(g, f(Y)), g the slope of *mean* pay. With K fixed and no limits, the worth of Y is ½ Σ_j |K^−½ Cov(g, f_j)|² over a full orthonormal set of f_j. The straight one alone gives a lower bound, exact when the mean of g is linear in Y.
+Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* the bracket is known by turn i + 1, so m_{i+1} may be replaced by f(Y) inside the mean, and the brackets add up to pay less h at the start. If the start, the belief there and Y do not depend on ψ, and the acts are part of what the memory holds, the slope of the sum in ψ is Cov(g, f(Y)), g the slope of *mean* pay. With K fixed and no limits, the worth of Y is ½ Σ_j |K^−½ Cov(g, f_j)|² over a full orthonormal set of f_j. The straight one alone gives a lower bound, exact when the mean of g is linear in Y.
 
 **All candidate rows at once.** If Y = φ(z)'θ + noise, then Cov(Y, J) = φ(z)' Cov(θ, J), and with μ_i the belief's mean of θ after i turns
 
@@ -164,10 +164,11 @@ exact for every h, with no slopes and nothing dropped. **In words: weigh each tu
 
 **What must not be dropped or claimed.**
 
-- With h frozen, its miss is 0 at today's ψ, but the miss's *slope* in ψ is not. Turn 1 lands on θ, turn 2 pays ψθ, ψ₀ = 0: h = 0 is exact, every one-step covariance is 0, and Cov(g, θ) = 1. That is "what I learn on the way tells me how to act".
+- *For the slope forms:* with h frozen, its miss is 0 at today's ψ, but the miss's *slope* in ψ is not. Turn 1 lands on θ, turn 2 pays ψθ, ψ₀ = 0: h = 0 is exact, every one-step covariance is 0, and Cov(g, θ) = 1. That is "what I learn on the way tells me how to act".
 - One life has one body, so its rows alone show no covariance with θ. The means must come from the belief, or one must accept the slope at one body, which is right if J is linear in θ.
-- Errors of a fitted value come in through how a change of rule moves the places visited. With no chance in body or rule, as here, that move is again a product of slopes along the walk. Noise must not be added to make it look better.
+- Errors of a fitted value come in through how a change of rule moves the places visited. With no chance in the body, and little in the rule, that move is again close to a product of slopes along the walk. Noise must not be added to make it look better.
 - The walk in J does not know Y. After a real reading the rule reacts to it even at the same ψ, and that is not in this price.
+- A row that is also the next place moves the start, which this price alone does not cover. `ONE_CRITIC.md` does.
 - There is one number per unknown weight, and one per weight and setting for the slope.
 
 ## Which doubt a try resolves: line and leftover
