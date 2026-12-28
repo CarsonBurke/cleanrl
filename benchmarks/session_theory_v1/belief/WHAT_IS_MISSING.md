@@ -1,5 +1,7 @@
 # What the one-life agent lacks to be OABAMDP
 
+**Correction, read first.** Four v5 lives that differ by one part in a million in one learning rate ended at 5,314, 5,736, 1,811 and 5,832 (`KNOWN_OR_WORKED_OUT.md`). Comparisons below that rest on one life against one life are therefore open unless the gap is much larger than that. Still standing: TD7's networks far above ours, because several TD7 lives end between 8,800 and 10,000 and none of ours has passed 7,300. Open again: whether fewer updates hurt, what eight times the updates give, and how much of the gap the trained codes close (7,039 is above all v5 lives so far, but it is one life).
+
 Three views (lead, Astra, Neon), written before the next design. The numbers are from the 100,000-turn lives in `WHY_IT_STALLS.md`, one seed each.
 
 ## The exact split of the loss
@@ -101,7 +103,7 @@ TD7 needs neither the random start nor act noise to reach about 9,700. v4 gains 
 
 Only errors in the direction the rule really moves, and towards the better rule it misses, count. A common level cancels. Skill at single random acts appears nowhere, which agrees with the measurement above.
 
-## Fewer updates? No
+## Fewer updates? Not shown to help
 
 TD7 takes one critic update a turn and half an actor update, ours 8 and 4. Written before the runs: a last-20,000 mean 1,500 or more above the same agent at 8 / 4 would make the number of updates a main cause; lead's guess was no, 60% sure. 100,000-turn lives, seed 1, mean return per 10,000 turns. Lives that could no longer reach the bar were stopped.
 
@@ -126,7 +128,7 @@ Fewer updates are worse in all three (the .99 entry for turns 60,000 to 70,000 i
 | v5's | 8 / 4 | 1001 3442 3965 4953 5315 5518 5797 5948 6059 6105 | 6,082 | 49258 |
 | TD7's, encoder included | 1 / .5 | −487 1631 3979 5480 6926 7962 8711 9086 8692 8913 | 8,803 | 49256 |
 
-Eight times the updates help our networks early and still leave them 2,700 below.
+With eight times the updates our networks are still 2,700 below. What the updates themselves add cannot be read from one life each.
 
 With TD7's networks the harness reproduces TD7 (9,331 and 9,815 in the last 10,000 turns of the two noisy TD7 lives). With ours, the same learning rules give v5's old level. One life each, but a factor of nearly two.
 
@@ -150,8 +152,8 @@ Neon's guesses, also written before the runs: 1 below 7,500 (70%); 2 above 7,500
 | 2. v5's networks with the trained codes added | −192 196 2436 3485 4508 5050 5669 6172 6852 7227 | 7,039 | 49269 |
 
 - 1 says little. The actor sat at the limits of its acts with no gradient from the start. That is a broken life, not a measure of what training the encoder gives, though both guesses count as met.
-- 2 missed the lead's and Neon's 7,500. The codes add 2,050 at equal updates, about 54% of the gap to TD7's networks, and the life was still climbing. The rest of the gap is unexplained.
-- So the trained codes help our networks a good deal. Why they help is not shown.
+- 2 missed the lead's and Neon's 7,500. It ended 2,050 above the life without the codes and was still climbing. Given the spread between twins this suggests that the codes help and does not measure by how much.
+- Why they would help is not shown.
 
 This split is a diagnosis. TD7's encoder is not on the way to the optimum and will not be built in.
 
