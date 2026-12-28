@@ -24,3 +24,12 @@ for d in dirs:
     up = (np.cos(r["S"][:, 1].numpy()) >= 0).reshape(-1, 1000); R = r["R"].numpy().reshape(-1, 1000)
     top = np.sort(R[up])[::-1]
     print(f"{d.split('/')[-1][9:-11]:32s} back {R[50:][~up[50:]].mean():5.2f} |", " ".join(f"{top[:w].mean():5.2f}" for w in (30, 100, 300, 1000)))
+
+print("\nlongest loop of distinct upright turns that could out-pay the back; and best 1,000 upright turns, best first, against the back, both at g = .99")
+g = .99**np.arange(1000)
+for d in dirs:
+    r = torch.load(d+"/life_rows.pt", map_location="cpu", weights_only=False)
+    up = (np.cos(r["S"][:, 1].numpy()) >= 0).reshape(-1, 1000); R = r["R"].numpy().reshape(-1, 1000)
+    top = np.sort(R[up])[::-1]; back = R[50:][~up[50:]].mean()
+    n = int((np.cumsum(top)/np.arange(1, len(top)+1) > back).sum())
+    print(f"{d.split('/')[-1][9:-11]:32s} loop {n:4d} | {(g*top[:1000]).sum():6.1f} against {(g*back).sum():6.1f}")
