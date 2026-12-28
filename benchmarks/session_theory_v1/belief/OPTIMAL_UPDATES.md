@@ -767,3 +767,9 @@ For Gaussian levels of covariance H and a prior C on g, the covariance left is U
 
   The credit formula is its steady state, for |ρ| < 1, γ < 1 and Gaussian levels, after the start has worn off. At γ = 1 use the recursion itself.
 - **Where the chain fails: a place seen again.** Places A, B, A with levels a fixed function: the third level *is* the first, and the chain still gives it variance 1 − ρ². In general a chain that leaves variance v where the old levels would leave v* loses ½log(v/v*) of forecast score at that row, without limit for an exact repeat. A gait comes back near its old places all the time, so on HalfCheetah this is the main case and not the exception: what comes back belongs in φ(z)'w, and only what does not belongs in the chain.
+- **When the way moves, the old rows say something else** (Astra; checked by hand). Rows stacked, X of rows x_i', V the covariance of the level misses, Λ the prior's precision, P = (Λ + X'V⁻¹X)⁻¹, m the mean. A small move of π changes X by dX and
+
+      dm = P[dX'V⁻¹(y − Xm) − X'V⁻¹dX m],   dP = −P[dX'V⁻¹X + X'V⁻¹dX]P.
+
+  - Without rereading rows this is possible only along directions of change known while the rows came in, by keeping their products too. For any other direction it is not: a row with x = 0 and pay y ≠ 0 leaves no mark on w, yet dx = ±1 moves the mean either way. So an agent whose actor moves must keep its rows, or lose something. For one life of 100,000 rows that is small.
+  - It moves the algebra and not the body: one belief over bodies does not in general give the same prior on w and the same V for each π.
