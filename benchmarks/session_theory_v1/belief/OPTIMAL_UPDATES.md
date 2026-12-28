@@ -274,3 +274,14 @@ Limits of this second form:
 The best act is taken *after* the landing, so its worth enters linearly through T and one landing per row is enough: no double draw, however the acts were chosen. One tape gives a noisy sample of this equation. It still takes rows that part the contrasts that matter, noise that averages out, a family that fits, and the right one of several roots. The w fitted on the same rows cannot be put in w*'s place in the line above.
 
 **Two different things, then.** With the prior on bodies given, the best worth over (place, belief) is one fixed function: finding w is *working out*, not finding out. What is found out about the body lives in the carried belief, written once per row. So the remark above on "one fixed prior on w" is about a starting point for the working out. Such a prior need not give the right chances for pay and landing, and it does not carry what a landing tells about other acts. Dropping the way takes away one moving target; it does not replace the belief about the body.
+
+**Acts at their limits** (Astra; checked by hand, not yet refereed). At the next place of row i let H_i(u) be the most of a'B_iu − ½a'K_ia over the box. For a bend k on each motor alone, with s = b'u, it is Σ [s² − (|s| − k)₊²]/(2k), and the act is clip(s/k). With l_i = γLDx_i the greedy critic solves u = a₀ + Σ l_i H_i(u). Let v be the exact worth of the way now greedy at u:
+
+    J(u)(v − u) = a₀ + Σ l_i H_i(u) − u,   J(u) = I − Σ l_i ∇H_i(u)'.
+
+Then for any solution u*, however many limits are met or left on the way,
+
+    J(u)(u* − v) = Σ l_i [H_i(u*) − H_i(u) − ∇H_i(u)'(u* − u)],   each bracket between 0 and ½|B_i(u* − u)|² in K_i⁻¹.
+
+- So the error still squares at each step, with no smoothing and no margin from the limits needed. J may still be singular.
+- *Price:* no fixed list of running sums answers this for every u, since each row's switching point matters. The rows' (l_i, B_i, K_i) have to be kept. D and A do not change when a limit is met.
