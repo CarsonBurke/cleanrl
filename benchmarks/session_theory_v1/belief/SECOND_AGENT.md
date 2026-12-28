@@ -988,6 +988,14 @@ Notes on the runs of the faded signs two passages above:
 
 What remains is whether the fitted mean of A^p is right at the places the agent's own acts lead to, which can be measured, and how to let p learn.
 
+**A draw held until it is refuted or comes back to where it began** (Astra; checked by hand; not refereed). Sure physics, no resets, an exact belief as in the count of d, the same best mean pay ρ at all places. Draw at place x and follow that draw's best way until its own equation fails on a lived row, or until the first return to x; then draw anew. No duration is set. On the one-act body this is a fresh draw each turn, on the two-step body it finishes what it began.
+
+    E[ Tρ − Σ pay ]  ≤  H·B·(d + 1),
+
+B the range of pay a turn, H a bound on the turns to a refutation or a return, used in the proof only. *Why:* on a loop that closes unrefuted, the loss is the number of turns times ρ_true − ρ_draw, which is not negative there. A refuted block costs at most HB beyond H(ρ_true − ρ_draw), and adds a row outside the span of all before, so there are at most d of them, and one unfinished block. At each start ρ_true − ρ_draw has mean 0.
+
+It asks for exact returns and exact equalities. A body like HalfCheetah may never return exactly, and a net that is only near would be refuted at every turn. So it answers the question for small sure bodies, not for ours. It is not Bayes-optimal either.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
