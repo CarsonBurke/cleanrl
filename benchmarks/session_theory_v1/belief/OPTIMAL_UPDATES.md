@@ -585,13 +585,13 @@ Take a body whose landings have no noise, as in HalfCheetah given place and act,
 - *Check* (`checks/bounded_body_operator.py`; r = 3, a million bodies): at 20 turns −1.636, 3.217, −.361 (± at most .006), formula −1.639, 3.222, −.362. Law of h and the write checked on a 2 by 2 ball drawn by rejection.
 - *When is this the right support?* When the features of real places fill a ball or an ellipsoid (a constant feature apart; the map may also shift the others). In general the right size of a coefficient vector is sup_s |φ(s)'v|, and the ball is neither enough nor needed: with one-hot places, "both places go to the first" is a real body of Euclidean norm √2, while −I has norm 1 and is impossible.
 
-**When the features miss something, the miss is not noise** (Astra; checked by hand, not refereed)
+**When the features miss something, the miss is not noise** (Astra; refereed, repaired)
 
 Let the landing be M'x + e(z), e one fixed unknown function of place and act z, the world itself without noise.
 
 - *The write,* for any prior: condition on F(z_i) = Y_i. A repeat of the same z then says nothing new.
 - *Calling e noise makes a belief sure of the wrong thing.* Place A shows θ + e, place B pays θ; θ and e are independent, standard, fixed for life. After n visits to A, all showing y, the right belief about B has mean y/2 and variance ½, for every n. With e called fresh noise it has mean ny/(n+1) and variance 1/(n+1), while its true mean square error is (1 + n²)/(n + 1)². The true error grows to about √n of its stated widths. At A itself the same belief may be too wide.
-- *What more rows can cure.* For a fixed comparison J and m_i = E[J | H_i],
+- *What more rows can cure.* For a fixed way, a fixed comparison J of finite variance and m_i = E[J | H_i],
 
       Var(J | H_n) = E_n Σ_{i≥n} (m_{i+1} − m_i)² + E_n Var(J | H_∞).
 
@@ -600,34 +600,35 @@ Let the landing be M'x + e(z), e one fixed unknown function of place and act z, 
 
       J − E h̃₀(s₀) = E_true Σ γ^i [pay_i + γh̃_{i+1}(s_{i+1}) − h̃_i(s_i)],
 
-  and if h̃ = φ'v solves the mean body's own equations, each bracket has mean e_pay(z) + γe_φ(z)'v_{i+1}. So on a walk that was lived the way it is judged, the miss is read off directly.
+  and if h̃ = φ'v solves the mean body's own equations, each bracket has mean e_pay(z) + γe_φ(z)'v_{i+1}. So on a walk that was lived the way it is judged, the miss is read off directly, one draw a walk (averaged over the act for a random way). The rows give only the sum M'x + e; how it splits is part of the prior.
 - *A walk not lived cannot be read by putting in the mean miss,* because the places it visits depend on the same e. x' = θx, θ = ±1 with equal chance, start 1, pay x₂ at the end: the mean body gives 0, and every body gives 1.
-- Only the write by a formula needs a kernel. Which places count as alike is part of the law, to be scored on the same physical rows, and is not ours to set.
+- A Gaussian write by formula needs a kernel; conditioning itself does not. Which places count as alike is part of the law, to be scored on the same physical rows, and is not ours to set.
 
-**Features that miss nothing** (Astra; checked by hand, not refereed)
+**Features that miss nothing** (Astra; refereed, repaired)
 
 - *They exist, with nothing installed.* Take a place as its own point mass. Every body then moves mixtures linearly, keeps chance, and never enlarges a value. For one body, one way and one pay r, the smallest closed set of tests is the closed span of r, Pr, P²r, …
 - *They teach nothing by themselves:* a row at one place says nothing about another. What carries a row to unvisited places is the joint law over bodies, and nothing else.
-- *No fixed kernel escapes this.* For any kernel of bounded size on infinitely many places, with some function in its space that tells two places apart, there is a sure body that takes that function out of the space: let blocks of n places go to the two in a pattern of signs, and the norm it would need is at least of order √n for every n. Closure needs something true about the body, not a richer kernel.
+- *No space of a fixed bounded kernel is closed under every body.* For any kernel of bounded size on infinitely many places, with some function in its space that tells two places apart, there is a sure body that takes that function out of the space: let blocks of n places go to the two in a pattern of signs, and the norm it would need is at least of order √n for every n. Closure needs something true about the body, not a richer kernel. (That body is as rough as one likes; this does not show that a kernel fails on smooth ones.)
 - *So the work is in the law over bodies.* A network's weights with their prior are one such law, its features learnt with the body. What it lacks is an honest account of what the weights leave open.
 
-**What later learning is worth, to first order** (Astra; the premise on rank is the lead's; checked by hand, not refereed)
+**What later learning is worth, to first order** (Astra; the premise on rank is the lead's; refereed, repaired)
 
-All that is unknown is fixed for life: θ = m + √t ξ, Cov ξ = P. Rows are noiseless and linear, the life finite, the best acts inner and smooth. U_i, Q_i are the best worths of an agent *told* θ. At the nominal best act K_i = −Q_aa, L_i = Q_aθ, B_i = L_i'K_i⁻¹L_i. Along the nominal way P₀ = P and P_{i+1} = P_i − P_iA_i'(A_iP_iA_i')†A_iP_i, A_i what turn i shows. Then
+All that is unknown is fixed for life: θ = m + √t ξ, ξ Gaussian with covariance P. Rows are noiseless and linear in θ, and the life is finite. The told best act is unique, inner, with K_i ≥ κ > 0. U, Q are three times smooth near the nominal way and grow at most polynomially in θ. The rank of the rows *taken together* (of A_iP_i) is constant for all ways near the nominal one. U_i, Q_i are the best worths of an agent *told* θ. At the nominal best act K_i = −Q_aa, L_i = Q_aθ, B_i = L_i'K_i⁻¹L_i. Along the nominal way P₀ = P and P_{i+1} = P_i − P_iA_i'(A_iP_iA_i')†A_iP_i, A_i what turn i shows. Then
 
     V*(x, b) = U₀(x, m) + (t/2)[ P:U₀,θθ − E Σ γ^i P_i:B_i ] + O(t^{3/2}).
 
 - *Why.* For any way, worth given θ is U₀(x, θ) less the sum of what each act gives up against the told best, which is ½|a − a*_θ|² in K_i. The best an unsure agent can do at turn i is to leave ½ t P_i:B_i.
 - *The gain from answering to what the life shows,* against an actor that puts m into the told policy for ever, is (t/2) E Σ γ^i (P − P_i):B_i. First order in the uncertainty, not second.
 - *It counts uncertainty about the best act, not about pay.* An unknown level of pay can be wholly learnable and worth nothing.
-- *With fresh noise the order changes.* θ₁, θ₂ independent, variances tp and tq, a landing shows θ₁ + θ₂, the last act pays aθ₁ − a²/2: worth tp²/[2(p + q)]. With noise of variance R > 0 it is t²p²/[2(R + t(p + q))], second order. So calling a fixed miss noise makes learning look worthless exactly where it is not.
-- *Not linear in P,* as the example shows, since P_i is not. A critic of it needs (place, P). For a *given* removal of uncertainty, a matrix critic on place alone prices all its later uses to this order.
+- *Why Gaussian:* θ₁ = ±√t and θ₂ = ±2√t fair coins, a row showing their sum gives θ₁ away: gain t/2, where the formula gives t/10. For other laws P_i must be the true conditional covariance.
+- *With fresh noise the order changes.* θ₁, θ₂ independent, variances tp and tq, a landing shows θ₁ + θ₂, the last act pays aθ₁ − a²/2: worth tp²/[2(p + q)]. With noise of variance R > 0 it is t²p²/[2(R + t(p + q))], second order. So calling a fixed miss noise misprices learning. At a fixed size R it lowers the order, and learning looks worthless where it is not. At the miss's own size tq one row is priced right, and n repeats are priced tp²/[2(p + q/n)], more than they are worth: they are worth no more than one.
+- *Not linear in P,* as the example shows, since P_i is not. A critic of it needs (place, P). Given what every turn of the life removes, a matrix critic on place alone prices all the later uses to this order.
 - **A premise that matters: the rank of what a turn shows must not jump near the nominal way.** Let turn 1 pay −a₁²/2 and show a₁θ, and turn 2 pay a₂θ − a₂²/2, θ of mean 0 and variance t. The nominal act 0 shows nothing, and the formula gives the lesson no worth. Any a₁ ≠ 0 shows θ, so the best worth is t/2, first order, approached as a₁ → 0. In a world without noise, an agent that repeats itself exactly can lose first-order worth that departures as small as one likes would give. With noise R the gain is ½(√t − √(R/t))² when t² > R, and nothing below that. So the departure comes out of the objective, with its size, and vanishes when it is not worth it.
 - **When the rank can jump, departures are paid for in the same coin** (Astra; checked by hand). Let μ_i, P_i be the mean and covariance of ξ given the actual past, and d_i the act less the nominal act at the actual place, divided by √t. What a way gives up against the told best is, to first order, t/2 times
 
       E Σ γ^i [ P_i:B_i + |d_i − K_i⁻¹L_iμ_i|²_{K_i} ].
 
-  The first-order worth is the lower envelope of this whole sum over the joint laws that ways can reach. It is not the envelope of P_i alone, which would take information as free. With constant ranks it is the formula above.
+  The first-order loss is t/2 times the limit, as t → 0, of the infimum of this whole sum over ways: its lower envelope over *limits* of the joint laws of place, d_i, μ_i and P_i that ways reach. No single way need attain it, and the error is o(t). The worth is the mean told worth less this loss. It is not the envelope of P_i alone, which would take information as free. With constant ranks it is the formula above.
   - *Example.* θ₀, θ₁, θ₂ independent, variance t. First x = θ₀ is seen. An act a costs a²/2 and shows aθ₁ + xθ₂. The last act pays cθ₁ − c²/2. With X = x/√t the gain is (t/2)(1 − |X|)₊², on average (t/2)(.25). The nominal act gives 0, and taking information as free would give all of t/2.
   - So a departure of the size of the uncertainty itself, √t, is part of the first-order answer. The term P_i:B_i asks for news, the second asks to act on the present mean, and the balance has no weight to set.
 
