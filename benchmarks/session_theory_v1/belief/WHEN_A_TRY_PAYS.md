@@ -108,6 +108,12 @@ Suppose the slope at ψ₀(y) is L(y)(θ − m), pay is quadratic in ψ with fix
 
 The a part is the price with the place held fixed. The rest is what the moving place adds, and it can be everything: with L(Y) = Y = θ standard normal and K = 1, the fixed read gives 0 and the truth is 1.5. If L changes by at most c for each unit of landing, the square roots of the true and the fixed price differ by at most c √([tr S tr G'G + 2 tr(S G'G)]/2).
 
+**This is not yet what memory is worth.** In that example the place itself tells θ, so a rule that sees only the place, once trained for it, earns the whole 1.5. Let X be the place and Z whatever else is remembered. The best rule of X and Z beats the best rule of X alone, under the belief at the start of life and for slope a(X) + L(X)θ, by exactly
+
+    ½ E tr K⁻¹ L(X) Cov(E[θ | X, Z] given X) L(X)'.
+
+Only what the record tells *beyond the place* counts: the same place met with different pasts.
+
 **What is still missing for a gait:** whether the learnt h is right at those landings, and whether it gives the right L, that is, how the slope of later pay in the way of acting depends on what is unknown about the body.
 
 ## Which doubt a try resolves: line and leftover
