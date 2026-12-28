@@ -476,21 +476,51 @@ with φ̄_i the belief's mean of φ and S̄_i² = s² + the larger of Var(m ± �
 
 (`checks/news_at_a_motor_limit.py`.) Past the limit this is still a waste, and it does not fade: the rule goes on losing about s√(|θ|T/(2κ)) there, .86 s√T on average over the check's bodies. The optimum for an announced end has no √T term on such bodies, on average over them, so settling there should come sooner than this rule allows.
 
-*The belief's own mean has the same bound* (Astra; checked by hand, not yet refereed). On the tape it lives, run the writer above as a shadow, fed the same reads. The shadow's error adds up as before, whichever centre made the acts. Given v, the belief's mean clipped to the feasible range earns the most expected pay this turn, so it loses no more than the shadow's centre would under the same belief. This does not say it beats the writer when each lives its own tape.
+*The belief's own mean has the same bound* (Astra; refereed). On the tape it lives, run the writer above as a shadow, fed the same reads. The shadow's error adds up as before, whichever centre made the acts, because each read has mean θ about any centre. Given v, the belief's mean clipped to the feasible range earns the most expected pay this turn, so it loses no more than the shadow's centre would under the same belief. The formula is the same, with φ̄_i and S̄_i met on its own tape. This does not say it beats the writer when each lives its own tape.
 
-**Spend on trying what not knowing still costs** (Astra; checked by hand, not yet refereed). Let one context with d act directions come back every turn. Scale acts by K^½ and count in units of half the read's noise s. Let B be the precision of what is known about the best act. A departure of size x along v costs x and gives B + x vv'. Not knowing costs tr B⁻¹ a turn. The rule is
+**Spend on trying what not knowing still costs** (Astra; refereed). Let one context with d act directions come back every turn. Scale acts by K^½ and count pay in units of s/2, with s the read's noise. Let B be s times the precision of what is known about the best act. A departure of squared length sx along v costs x and is counted as giving B + x vv'. Not knowing costs tr B⁻¹ a turn. All that follows is about this ledger; what it leaves out is said at the end. The rule is
 
     x = tr B⁻¹,   along the direction least known.
 
-So each turn the agent spends on trying exactly what it now expects to lose by not knowing. For every start B₀ > 0 and every number of turns n, its total is at most 4 times that of the best plan told n. As n grows the ratio goes to √2, and no rule that is not told n can have a lower limit.
+So each turn the agent spends on trying exactly what it now expects to lose by not knowing. For every start B₀ > 0 and every number of turns n, its total is at most 4 times that of the best plan told n, also if plans may look at outcomes, since in the ledger outcomes do not change B and the bounds below hold on every path. As n grows the ratio goes to √2, and no rule that is not told n can stay below √2 for good.
 
-*Proof of the 4.* Let b_1 ≤ … ≤ b_d be the start eigenvalues, r = √n, D = Σ(r − b_j)₊, R* = Σ 1/max(r, b_j) and T = Σ_{i≤n}Σ_{j≥i}1/b_j. Any plan pays at least D + nR* (let it buy everything first), and at least T (i − 1 purchases leave tr B⁻¹ ≥ Σ_{j≥i}1/b_j). The rule pays 2Σx. Take a purchase x that raises the least eigenvalue m. If m ≥ r, x ≤ R*. If m < r and x ≤ r, the part below r is charged to D, and the part above is at most xm/r ≤ R*. If m < r < x, all purchases before were larger than r too and went to other directions. Those now add at most R* to x, and the rest Σ_{j≥i}1/b_j. So Σx ≤ D + nR* + T, at most twice the best.
+*Proof of the 4.* Let b_1 ≤ … ≤ b_d be the start eigenvalues, r = √n, D = Σ(r − b_j)₊, R* = Σ 1/max(r, b_j) and T = Σ_{i≤n}Σ_{j≥i}1/b_j. Any plan pays at least D + nR* (let it buy everything first, then share the purchases out best over the eigenvalues), and at least T (each purchase has rank one, so after i − 1 of them the j-th least eigenvalue is at most b_{j+i−1}, and tr B⁻¹ ≥ Σ_{j≥i}1/b_j, which is 0 for i > d). The rule pays 2Σx. The rule keeps the eigenvectors of B₀, and x never rises. Take a purchase x that raises the least eigenvalue m; ties may be broken in any way. If m ≥ r, x ≤ R*. If m < r and x ≤ r, the part below r is charged to D, and the part above is at most xm/r ≤ R*. If m < r < x, all purchases before were larger than r too. Each lifted its direction above r > m, so none was bought twice, and at turn i the i − 1 least directions have been bought. Those now add at most R* to x, and the rest Σ_{j≥i}1/b_j. So Σx ≤ D + nR* + T, at most twice the best.
 
-In exact runs with d from 1 to 60 and starts from 10⁻⁵ to 10⁴ the ratio to that lower bound was never above 2.9, and 1.41 to 1.42 after 100,000 turns from even starts of 1 (`checks/spend_what_you_still_lose.py`). From nearly unknown or very uneven starts it is still about 2 there.
+*Proof of the √2.* Under the rule the eigenvalues even out, so β = tr B grows by d²/β a turn, β ≈ d√(2n), and the total is 2β. The best plan told n pays about 2d√n. For any rule not told n let a = limsup E tr B_n/√n. As tr B⁻¹ ≥ d²/tr B, and by Jensen, not knowing has cost at least about 2d²√n/a by turn n. At the turns where E tr B_n is near a√n the total is then at least about (a + 2d²/a)√n ≥ 2√2·d√n. If a is 0 or without limit the ratio is unbounded.
 
-*It cannot hold for every sequence of places* (Astra). Let k turns come where a read is cheap, then k³ turns that each matter 1/k as much and teach 1/k as much. A plan told the length k spends about √k, so a rule within a fixed factor at turn k has spent only order √k. Over the long life it then pays order k^1.5, where a plan told of it pays about 2k. The cheap chance has passed. So without a known length, what is needed is that chances to learn come back at a like price. Episodes of one task from like starts may give that. It is not shown for places that shift as the agent learns.
+In exact runs with d from 1 to 60 and starts from 10⁻⁵ to 10⁴ the ratio to that lower bound was never above 2.9, and 1.41 to 1.42 after 100,000 turns from even starts of 1 (`checks/spend_what_you_still_lose.py`). From most nearly unknown or very uneven starts it is still about 2 there. With b small the first purchase is 1/b, which can be far more than the whole life needs, or than motor limits allow; the 4 holds because the first turn costs 1/b anyway.
 
-*What is not covered:* s, K and the level known, no motor limit in the d-direction form, and acts that do not steer. The balance is a rule with a proven factor, not something derived as the Bayes optimum.
+*It cannot hold for every sequence of places* (Astra). Let k turns come where a read is cheap, then k³ turns that each matter 1/k as much and teach 1/k as much for the same cost. A plan told the length k spends about √k, so a rule within a fixed factor at turn k has spent only order √k. Over the long life it then pays order k^1.5, where a plan told of it pays about 2k. The cheap chance has passed. So without a known length something more must be assumed. That chances to learn come back at a like price would remove this example. Episodes of one task from like starts may give that. It is not shown for places that shift as the agent learns.
+
+*What the ledger leaves out: what the mean act itself teaches.* It counts only departures from today's best guess.
+
+- *Level known.* Then an act teaches by its distance from 0, not from the guess, and the ledger is far too dear. The rule with the exact belief then lost .61, .39, .24 and .18 times s√T at T = 100, 1,000, 10,000 and 40,000 (one place, κ = s = 1, best act about 1 ± 1), while the ledger says 1.33 to 1.41. The rule still works, but the best plan does better than the ledger's best, and no factor 4 against it is shown.
+- *Level unknown.* This is the case the ledger is about. An act then teaches by its distance from the centre of all acts so far. The guess wanders, and that teaches for nothing, by an amount of the same order √n as what is bought. In one place the rule with the exact belief lost 1.19, 1.21, 1.24 and 1.24 times s√T, not 1.41; leaving out chance in the precision, the count is √(3/2) = 1.22. So √2 is the least limit in the ledger, not in the body. Against an announced end the leading loss of the Bayes optimum is still s√T there. That the ledger's best is a lower bound for real plans at every finite n is not shown, so neither is the 4.
+
+*Also not covered:* s and K are taken as known, there is no motor limit in the d-direction form, and acts do not steer. The balance is a rule with a proven factor in its ledger, not something derived as the Bayes optimum.
+
+**The same rule with shared weights and changing places** (Astra; checked by hand, not yet refereed). Row i has L_i = K_i^½J_i with k act directions, noise s_i, and belief precision Λ_i on the weights. Not knowing costs r_i = tr L_iΛ_i⁻¹L_i' this turn. The agent departs by a size with |z_i|² = r_i, along the act direction least known at that place, and Λ gains L_i'z_iz_i'L_i/s_i².
+
+All of this passage is in the ledger of the last one: only departures from today's best guess count as reads. News that comes free as the guess wanders is left out. So "best" below is the best in the ledger, not the best for the body.
+
+*How far from the best it was can be read afterwards,* for any places given in advance. Let C be the last covariance, M = ΣL_i'L_i, M_{>j} the part of it after row j, U = tr CM, B = tr CMCΛ_start, and G the largest over j of ‖L_jCM_{>j}CL_j'‖/s_j². Then every plan, also one told all, costs at least 2tU − t²B for each t with t²G ≤ 1. So the rule's ratio is at most 2(Σr_i/U)·max(1, √G). *Proof.* tr LΛ⁻¹L' ≥ 2 tr LZ − tr Z'ΛZ for any Z. Take Z = tCL_i' and collect each of the plan's purchases. Its negative coefficient is at most t²G, which the price of that purchase covers.
+
+*If chances come back* there is a bound beforehand. Suppose that in every block of m turns aI ≼ ΣL_i'L_i ≼ bI and s₋ ≤ s_i ≤ s₊. With R₀ = tr Λ_start⁻¹, at every number of turns the cost is at most
+
+    (4 + 8k²) b R₀  +  (16/√3) k m (b/a)² (s₊/s₋) × (the best plan's cost).
+
+The rule does not need m, a or b. The start charge cannot be dropped: two rows that take turns for ever, one teaching little and one mattering much, already break any fixed factor at turn two if the start is unknown enough.
+
+*On HalfCheetah places.* Two saved lives of 40,000 turns, places taken as given, equal bend and noise everywhere, six act directions (`checks/certificate_on_visited_places.py`):
+
+| features | start precision | cost over best, at most: life 1 | life 2 | rows shuffled |
+|---|---|---|---|---|
+| linear, 18 | 1 | 2.4 | 2.6 | 2.3, 2.7 |
+| linear, 18 | .01 | 7.1 | 7.4 | |
+| random tanh, 49 | 1 | 1.8 | 2.1 | 1.9, 2.0 |
+| random tanh, 49 | .01 | 5.4 | 5.7 | |
+
+So on these tapes chances to learn came back about as well as in random order, and what the rule wastes is mainly its start. This says nothing about how much pay such an agent would get: the places are those another agent went to, and its departures would have changed them.
 
 **What this says about the agent.**
 
