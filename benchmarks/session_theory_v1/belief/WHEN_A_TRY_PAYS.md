@@ -73,7 +73,15 @@ The stuck twin may be in such a valley, may rightly have stopped, or may be fals
 
 ## How many episodes would pay alone need?
 
-(Astra; checked by hand, not yet refereed.) Two ways of living differ in episode pay by ±Δ, the sign unknown, and an episode's pay varies by s for other reasons. If only the pay is read, then after N episodes the best possible judge, free to live any way in between, errs with chance at least Φ(−√N Δ/(2s)), both signs being equally likely. With 100 episodes, being right 95 times in 100 needs Δ ≥ .33 s, and Δ = .1 s needs 1,083 episodes. If the start is always the same and nothing varies, two episodes can do. If one ordinary row shows the sign, a reader who knows the link needs one row. So a belief about the body is needed for speed in some cases, and where nothing at the habit tells the ways apart it is needed at all.
+(Astra; checked by hand and refereed.) Two ways of living differ in episode pay by ±Δ, the sign unknown and both signs equally likely. An episode's pay varies by s for other reasons, Gaussian and separate from episode to episode, and only episode pay is read. The best possible judge after N episodes, free to live any way in between, errs with at least this chance:
+
+| | pays differ around a known middle | the habit's pay is known (usual after a long life) |
+|---|---|---|
+| least chance of error | Φ(−√N Δ/(2s)) | Φ(−√N Δ/s) |
+| Δ needed to be right 95 in 100, N = 100 | .33 s | .16 s |
+| N needed at Δ = .1 s | 1,083 | 271 |
+
+If the start is always the same and nothing varies, one or two episodes do. If one ordinary row shows the sign, a reader who knows the link needs one row. So a belief about the body can buy speed. Where nothing at the habit tells the ways apart, living σ still settles it at the price above, and the belief is needed to judge *beforehand* that the try is worth it.
 
 ## Which doubt a try resolves: line and leftover
 
