@@ -563,7 +563,7 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 - *Unknown features are part of the unknown body.* The coherent belief is over features and body together, and worth is averaged over both. Taking the best-scoring features as known can leave an error of the first order: two feature maps that forecast every old row alike, with opposite slopes at an act never tried, score the same, while the honest slope there is 0 and either choice says ±1. A network runs this risk, since its features are chosen by its rows. How large the error is there has not been measured.
 - *One belief for all ways* exists in a finite linear form exactly when the outputs (pay, γφ_π(landing)) of all of them lie in one finite span, and E[Y* | s, a] is itself linear in the inputs: Y_π = L_π'Y* gives M_π = M*L_π, Σ_π = L_π'Σ*L_π, C unchanged. Features η(s) ⊗ (1, a) with acts linear in ξ(s) do it, if pay is linear in (1, a) too. A known cost in |a|² must be added by hand or given its own features, a ⊗ a in the inputs and ξ ⊗ ξ in the outputs. Acts clipped at their limits in general do not. A belief over the raw landing always serves every way, but worth is then not a linear read of it.
 
-**A belief that cannot blow up and still has the closed form** (Astra; checked by simulation, not refereed)
+**A belief with bounded support that still has the closed form** (Astra; checked by simulation; refereed, repaired)
 
 Take a body whose landings have no noise, as in HalfCheetah given place and act, and which is linear in the features. Let the belief be uniform on an ellipsoid: Θ = M + C^½ U Σ^½, U uniform in the unit ball of its m free numbers. C and Σ are now shapes, not covariances (the covariance is theirs divided by m + 2).
 
@@ -571,19 +571,19 @@ Take a body whose landings have no noise, as in HalfCheetah given place and act,
 
       M ← M + CX e'/S,   C ← (1 − h)(C − CXX'C/S),   m ← m − k.
 
-  A section of a ball is a smaller ball. S = 0 means the row says nothing new. The density of a row before it is seen goes as (1 − h)^((m−k)/2).
+  A section of a ball is a smaller ball. S = 0 with e = 0 says nothing new; S = 0 with e ≠ 0 refutes the features. After d independent rows S is always 0, so a noiseless closed body is then fully known: with 257 features, 257 independent rows settle the belief or refute it. The density of a row before it is seen goes as (1 − h)^((m−k)/2).
 - *It can be proved wrong by a row,* which a Gaussian cannot: h > 1 means no body in the ellipsoid gives that landing.
 - *Uncertainty left depends on what was seen,* not only on where: a surprising row (h near 1) leaves a small ball. In a Gaussian belief of known noise the write of C does not see Y at all.
 - *Worth, all orders:* the formula above with the shapes for S and Σ, and the j-th term divided by (m+2)(m+4)…(m+2j+2). Nothing else changes, nor does the cost.
 - *Check* (`checks/bounded_body_belief.py`; r = 3, m = 12, two million bodies): at 20 turns, simulated .3333, .0367, .5931 (± at most .0007), formula .3330, .0365, .5928. With a wider ellipsoid that holds unstable bodies, −4.26, 8.82, 3.35 (± at most .13) against −4.40, 9.00, 3.36. The write and the law of h agree with kept draws.
-- *Limits.* The mean worth is bounded only if every body in the ellipsoid is itself possible. One small enough for that may leave out the true body, and the uniform weight is an assumption, not a finding. With noise the write is no longer closed. With features that are not closed, h > 1 will come: the honest reading then is that the features are wrong, not that the ball should be widened by hand.
+- *Limits.* For any finite life the mean worth is finite and bounded. It stays within N times the largest pay only if every body in the ellipsoid is itself possible. One small enough for that may leave out the true body, and the uniform weight is an assumption, not a finding. With noise the write is no longer closed. With features that are not closed, h > 1 will come: the honest reading then is that the features are wrong, not that the ball should be widened by hand.
 
-**The same with every contraction in the belief** (Astra; checked by simulation, not refereed). The ellipsoid above can leave out possible bodies without need. Let U instead be uniform over *all* d by k matrices of operator norm at most 1: every linear map that keeps the unit ball inside itself.
+**The same with every contraction in the belief** (Astra; checked by simulation; refereed, repaired). The ellipsoid above can leave out possible bodies without need. Let U instead be uniform over *all* d by k matrices of operator norm at most 1. The body itself is a contraction only for suitable M, C and Σ.
 
 - *Write,* exact row after row: M as above, C ← C − CXX'C/S, Σ ← Σ − ee'/S, d ← d − 1. A row's density goes as (1 − h)^((d−1)/2). Here the news shrinks the shape of the *landings* along the miss it showed, not the whole ball.
-- *Worth, all orders:* the j-th term divided by m(m+2)…(m+2j), m = d + k + 1 at the present d. This holds for the products along one way. It is not a rule for all moments of U.
+- *Worth, all orders:* the j-th term divided by m(m+2)…(m+2j), m = d + k + 1 at the present d. This holds for the products along one way. It is not a rule for all moments of U: in the expansion of tr((OB)^2l) only hook shapes appear, and the mean over O keeps only even rows, which leaves the single row.
 - *Check* (`checks/bounded_body_operator.py`; r = 3, a million bodies): at 20 turns −1.636, 3.217, −.361 (± at most .006), formula −1.639, 3.222, −.362. Law of h and the write checked on a 2 by 2 ball drawn by rejection.
-- *When is this the right support?* When the features of real places fill a ball or an ellipsoid. In general the right size of a coefficient vector is sup_s |φ(s)'v|, and the ball is neither enough nor needed: with one-hot places, "both places go to the first" is a real body of Euclidean norm √2, while −I has norm 1 and is impossible.
+- *When is this the right support?* When the features of real places fill a ball or an ellipsoid (a constant feature apart; the map may also shift the others). In general the right size of a coefficient vector is sup_s |φ(s)'v|, and the ball is neither enough nor needed: with one-hot places, "both places go to the first" is a real body of Euclidean norm √2, while −I has norm 1 and is impossible.
 
 **When the features miss something, the miss is not noise** (Astra; checked by hand, not refereed)
 
