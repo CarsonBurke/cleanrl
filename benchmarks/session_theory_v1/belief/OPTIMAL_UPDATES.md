@@ -203,3 +203,13 @@ Only the gains on what the acts read matter, not how many rows are held. *Exampl
 at most the product of two root-mean-squares summed over the later visits: the slopes still standing, and the act changes. It goes to zero as the slopes do. The other feedback runs through the target's *value*, γ(X'WX)⁻¹X'WY, and stays.
 
 *Example with nothing unknown, a perfect actor and every place visited.* The first state has feature 1, pays −1 and leads to a last state with feature 2 − 1.5a², which is also its pay. Q = θ·feature is exact at θ = 1. The old row there has a = 1. Refitting fully to the held target gives θ⁺ = (−1 + 2θ + .25)/1.25, so an error grows 1.6 times each round. Solving the present way's own equation does not have this feedback. What the held-target fit would need is that the critic's family can express, over the rows, the backup of every contrast that matters.
+
+**How little of the belief has to be carried depends on what comes later** (Astra; checked by hand, not refereed). The two-turn body with unknown carry: the first act a costs ka²/2, then Y = αX + βa is seen, X = ±1 known. The worth of a against 0 is, given the belief:
+
+| last turn | contrast | has to be carried |
+|---|---|---|
+| a set act p pays pY | p·E[β]·a − ka²/2 | one number, E[β] |
+| free act b, pays bY − hb²/2 | X·a·E[αβ]/h + a²(E[β²]/h − k)/2 | two numbers |
+| best b in [−1, 1], pays bY | E abs(αX + βa) − E abs(α) − ka²/2 | possibly a whole function |
+
+So no fixed summary is right for every body, and the correlation of act with place on the tape is not one: it belongs to the experiment and not to the belief. If later acts still learn from Y, the summary must also be enough to update itself; answering today's contrast is not enough.
