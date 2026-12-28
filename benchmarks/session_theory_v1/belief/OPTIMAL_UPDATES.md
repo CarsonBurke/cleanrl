@@ -735,3 +735,4 @@ For Gaussian levels of covariance H and a prior C on g, the covariance left is U
 - *Check* (`checks/slope_rate.py`): that law times 1.0 to 4.8 over m = 1, 6, γ = 0 to 1, n = 50, 1000. At γ = .99, n = 1000 and six act numbers the variance is 25 times less than s²/n.
 - *With d separate groups of n/d places the rate holds for each group.* So how much is shared between places decides the speed, and that is again the law.
 - *As the acts spread less, V → 0,* the variance in g's own units grows as V⁻¹.
+- *Proof in short.* Rotate time so that the precision is τ⁻²I + s⁻²Σ λ_j z_j z_j', z_j independent standard normal, λ_j the falling eigenvalues of B⁻ᵀB⁻¹, within fixed factors of n²/[j + n(1 − γ)]². Above: keep only the first k = max(2m + 2, n(1 − γ)) terms, each at least λ_k, and E[(Σ z z')⁻¹] = I/(k − m − 1). Below: drop the span of the first m/2 of the z_j and use Jensen on the rest, whose λ sum to at most a constant times n²/[m + n(1 − γ)]. Needs n ≥ 2m + 2.
