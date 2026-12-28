@@ -30,7 +30,7 @@ Finite set of bodies, c interior. For the act just issued let A(y, body) be the 
 
 So a statistic of the row whose mean is M(b - c) for every b exists exactly when M ignores every direction the row can't read (ker I inside ker M). The one of least covariance at b = c is M I^+ s_y. If M asks for more, that part can't be got from this row by any rule.
 
-**When plain surprise is enough** (the replacement is not yet reviewed). An earlier version said that plain surprise has honest resting points wherever one row can teach what return wants. That is false (Astra): hidden bit, b = P(theta = 1), act a in [-1/2, 1/2], landing and pay y = 4(theta - 1/2)a^3 - 3a^4. The best act is a = b - 1/2 and V(b) = (b - 1/2)^4. The memory c = 1/2 chooses a = 0, which reveals nothing, and there I = V'' = 0. Neither surprise nor the gradient of return moves it, yet it loses (b - 1/2)^4. It rests at a wrong place because its own choice hides the evidence.
+**When plain surprise is enough**. An earlier version said that plain surprise has honest resting points wherever one row can teach what return wants. That is false (Astra): hidden bit, b = P(theta = 1), act a in [-1/2, 1/2], landing and pay y = 4(theta - 1/2)a^3 - 3a^4. The best act is a = b - 1/2 and V(b) = (b - 1/2)^4. The memory c = 1/2 chooses a = 0, which reveals nothing, and there I = V'' = 0. Neither surprise nor the gradient of return moves it, yet it loses (b - 1/2)^4. It rests at a wrong place because its own choice hides the evidence. That point is unstable, since any other c reveals theta at once. A lasting case: a safe act pays .6 and shows nothing, so V(p) = max(p, .6), and every c < .6 rests; at b = .9 it loses .3.
 
 What does hold keeps the row law A of the act really issued fixed along the whole segment c_t = c + t(b - c):
 
@@ -39,7 +39,7 @@ What does hold keeps the row law A of the act really issued fixed along the whol
 
       alpha KL(Ab || Ac) <= L(b,c) <= beta KL(Ab || Ac).
 
-  A limited writer fitted by plain surprise then loses at most beta/alpha times what the best writer of its class loses, and at most (beta - alpha) times its smallest mean KL more than it. This is on a common set of rows and says nothing about acts never seen.
+  A limited writer fitted by plain surprise then loses at most beta/alpha times what the best writer of its class loses, and at most (beta - alpha) times its smallest mean KL more than it. This needs one common source of rows, not each writer's own acts, and the same alpha and beta throughout. It says nothing about acts never seen. With finitely many acts, rows and turns it is empty (alpha = 0, beta infinite at a kink); it has content for smooth decisions.
 
 The exact Bayes write from c is Cov(c) s_y: the same score with another gain. What a memory holds should move by that write. What has to be *learnt* is the likelihood and prior behind it, over many rows.
 
@@ -60,11 +60,11 @@ What is wrong in the second case is the *link* from what is seen now to what is 
 
 and the memory that scores best loses at most F_k(c) - F_k(b). No fixed k removes it. No rule using only the k rows can avoid it in general: two beliefs may give those rows the same law and want different later acts. If the potential is itself learnt, two more leaks open. The sum rewards a gloomy birth memory (a low Phi(c_0)), unless birth is scored as a write from a fixed blank state. And learnt values can be exactly calibrated for a bad writer and still prefer it: only credit over the whole life corrects that.
 
-**Every surprise in the promise is graded when it comes** (Astra; identity checked on 300 cases, review pending). Hold fixed the rule for the rest of life. Let B and C be the true and held laws of the body, R the final pay, M_j = E_C[R | first j rows], which is pay so far plus the value told, and L_j = E_C[dB/dC | first j rows]. Then
+**Every surprise in the promise is graded when it comes** (Astra; reviewed, checked on 300 cases). Hold fixed the rule for the rest of life. Let B and C be the true and held laws of the body, R the final pay, M_j = E_C[R | first j rows], which is pay so far plus the value told, and L_j = E_C[dB/dC | first j rows]. Then
 
     E_B R - E_C R = sum_{i<=k} E_C[ dL_i dM_i ]  +  E_C[ (dB/dC - L_k)(R - M_k) ].
 
-The sum is the mean of the value surprises already met. The rest is unread, and at most sqrt( E_C Var_C(dB/dC | rows) . E_C Var_C(R | rows) ). So a wrong promise about the *led* life is charged once, by the end. The value of an act never taken need not be charged at all.
+The sum is the mean of the value surprises already met. The rest is unread, and at most sqrt( E_C Var_C(dB/dC | rows) . E_C Var_C(R | rows) ). So a wrong promise about the *led* life is exposed by the end, if the rows by then settle R. Exposed is not repaired: that is the write's job, and it may come too late. The value of an act never taken need not be charged at all.
 
 **When pay is a known function of the next move.** Freeze the actor after k turns. Let its loop contract at rate lambda, pay have slope S along it, and every body either belief allows have slope at most M and agree with the k rows. If delta_k is the largest distance from a later place to a remembered row, then
 
