@@ -494,16 +494,22 @@ The fit then also reads K, which is the number the actor's write needs in place 
 
 **When the learnt body is wrong.** The act slope can be read from the same rows with no body model at all, by fitting average pay, h, the slope q(s) at the current mean act and the bend together: r = average pay + h(s) − h(s') + q(s)·b − ½ b'Kb (Astra). That needs many rows when b is small. The body gives the slope from few rows, but its errors never average out. So use the body's slope as the first guess and add a free correction D(s)·b to the row, with the size of D set by the likelihood of the rows. Relative error of the slope, median of 20 random small bodies, rows from an older rule, pay noise .1 (`bamdp/tied_free_slope.py`):
 
-| rows, act noise | body error | no body | body only | body + free correction |
-|---|---|---|---|---|
-| 300, .1 | none | .39 | .06 | .09 |
-| 300, .1 | 30% | .39 | .39 | .29 |
-| 1,000, .1 | none | .17 | .02 | .02 |
-| 1,000, .1 | 30% | .17 | .40 | .15 |
-| 10,000, .1 | 30% | .04 | .46 | .06 |
-| 10,000, .3 | 30% | .010 | .43 | .041 |
+| rows, act noise | body error | no body | body only | body + correction, slopes at the act issued | body + correction, slopes at the current mean act |
+|---|---|---|---|---|---|
+| 300, .1 | none | .39 | .06 | .09 | .09 |
+| 300, .1 | 30% | .39 | .36 | .29 | .27 |
+| 1,000, .1 | none | .17 | .02 | .02 | .02 |
+| 1,000, .1 | 30% | .17 | .40 | .15 | .14 |
+| 10,000, .1 | 30% | .04 | .46 | .06 | .04 |
+| 10,000, .3 | 30% | .010 | .43 | .041 | .010 |
 
-The combined fit is never far behind the better of the two while rows are few, and nobody has to say how far to trust the body. With many rows and a wrong body it keeps a leftover error: up to four times the no-body fit in the last line, though a tenth of the body-only one. The correction is read at the act that was issued, and the wrong body still places the mean landing. (An earlier version of this table gave the wrong body the true mean landing and looked slightly better.)
+Take the slopes at the current mean act m and its predicted landing ŝ, the same in the row as when the slope is read out (Astra):
+
+    r − ρ_a(m)·b = average pay + h(s) − h(s') + ∇h(ŝ)·B b − ½ b'Kb + D(s)·b.
+
+The bend now enters with a minus. In a linear body this is the no-body fit in other coordinates, so as the limit on D is lifted the answer becomes the no-body one, and a wrong landing prediction only makes D larger. With slopes at the issued act a leftover error stays however many rows there are.
+
+The combined fit is close to the better of the two, or better than both, in the cases with a wrong body. With an exact body and 300 rows it gives up a little (.09 against .06). Nobody has to say how far to trust the body.
 
 *What the rows must hold* (Astra). The average pay and h can be read only through what is left of their columns after the bend and correction columns are projected out. If D can fit each place separately and b is never zero there, D can absorb any error of h while the fit looks perfect. Rows at b = 0 that cover the places anchor h. Rows near the current rule need a size or smoothness limit on D. Rows from far-off rules can do if they share features and overlap. The likelihood gives no warning when a part of D lines up exactly with h. The features here can express the truth exactly; on a real body this isn't tested.
 
