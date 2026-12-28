@@ -798,9 +798,26 @@ So in the equation Σ(s_j + W_j)δ_j = 0 for the act slopes, any miss in the lev
 | 1,000, 3 | 578 (240) | 678 (11) | 222 (.7) |
 
 - With no miss the least-squares fit is better, as it uses more of each row.
+- **Correction: richer critic features beat this cure.** The memory W was given 24 random waves of the place which the critic did not have. Give them to the critic too, and plain least squares loses 65 / 44 / 41 / 51 on the four lines with a miss, against 109 / 90 / 83 / 222 for the faded signs in the table and 88 / 79 / 80 / 99 with faded signs and the richer critic. Its stated spread is still too small (squared error 2 to 30 times the stated). So features come first. The faded signs guard against what is still missing, at a price in noise.
+- *No separate fit of W is needed* (Astra; argument `balance`). Take the level from Φ'δ = 0 and the slopes from s'δ = 0, with Φ the level features and D their one-turn drops. Taking the level out turns s into z = s + ΦB, B = −(D'Φ)⁻¹D's, so D'z = 0 exactly. With the richer Φ it loses 82 / 71 / 86 / 110, squared error .9 to 1.7 times the stated. With the critic's own poor Φ it loses 204 / 159 / 147 / 567: it works only as well as Φ holds W.
+
+**A level miss of any fixed size costs no horizon** (Astra; checked by hand and in `checks/level_miss_costs_no_horizon.py`; not refereed). Let the place be a sufficient state, e_i(x) any fixed level miss with |e| ≤ M and e = 0 at the end, z_i = s_i + W_i with the exact W, W_i = E[z_{i−1} | x_i]. Then
+
+    Σ z_i(e_i − e_{i+1})  =  Σ s_i e_i  +  Σ (W_i − z_{i−1}) e_i.
+
+The first sum is a martingale forwards in time. The second is one backwards in time, as the past and the future are independent given the present state. And ΣE|W_i − z_{i−1}|² = I − E|z_last|² ≤ I. So the miss has mean zero in the slope equation and size at most 2M√I, with I = ΣE|s|², however long the episode and however slow the mixing. With a learnt W there is a further term Σ r_i e_i, r the misfit of W: a product of two misses, which can persist.
+
+- The check takes a walk between walls, 10 to 1,000 turns, moves with chance 1, .1 and .01. Size over M√I is .1 to 2.0 with W. The same-turn sign has a lean of 5.2 on the longest and grows with H.
+- The *whole* running sum of signs in place of W gives Σ s_i e_i alone, size M√I: for a level miss it is never worse than this bound. What it pays for is fresh noise in the rows, H/2 times over. In sure physics there is no fresh noise, only misses, so W's advantage there rests on the misses of slope and bend, which this bound does not cover.
+
 - W learnt by regressing the whole running sum of signs on the place blows up from H = 200 on: that sum is a long random walk seen in few episodes.
 - W is learnt on 27 random features of a place with three numbers, and the best way is in the class. A miss in the *way* itself is a different matter: it costs what it costs, see above.
 - That two fits disagree does not by itself say how large the next departures should be (Astra). A lean once known belongs in the mean act.
+
+**First HalfCheetah run of the one belief: it failed, and why** (`cleanrl/one_belief_v1.py`, 100,000 turns, one life). Returns stayed between −350 and −670 throughout. The same fit on a saved good life explains the next 5,000 rows to .21 a turn (pay spread 1.23) at 90,000 rows, .29 at 50,000, .43 at 16,000. So on rows that contain running it can hold the worth. Live, it never made such rows.
+
+- Every act of the whole life sat at a corner of the box. The belief began at bend 0, whose best act is a corner. There a² = 1 always, so the rows carry nothing about the bend, and it stayed 0. The departures drew the slopes only and took the bend as known. This is the binary-command case Astra had warned of. A belief must draw all it is unsure of. `one_belief_v2.py` draws slopes and bend together.
+- The residual was .33 a turn while the return was near −550, against about 5,000 for v5 late in life. This fits the theorem (loss ≤ 2A + C·E/4) only because C, the coverage constant, is huge there. Small residuals on one's own rows promise little about ways not tried.
 
 **What this says about the agent.**
 
