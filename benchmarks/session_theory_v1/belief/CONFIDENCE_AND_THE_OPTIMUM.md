@@ -1,44 +1,45 @@
 # When does confidence learned from surprises give near-optimal acting?
 
-**By hand, no independent review yet.** p is the exact law of the body and life (the prior of the BAMDP). q is the law the agent believes, prior and update together. V_p(pi), V_q(pi) are the expected return of a policy under each. The agent plays pi_q, the best policy for q. All policies depend on the lived history only.
+**By hand, independently reviewed and repaired; the identities were also checked on 100 random three-turn problems.** p is the exact law of the body and life (the prior of the BAMDP). q is the law the agent believes, prior and update together. V_p(pi), V_q(pi) are the expected return of a policy under each, over T turns. pi_p and pi_q are the best policies for p and q, and the agent plays pi_q. All policies depend on the lived history only.
 
-## 1. The two ways to lose
+## 1. Two sources of loss
 
-Let eta = V_p* - V_q*, how much the agent underrates the best life open to it (negative if it overrates it). Since V_q* = V_q(pi_q), exactly
+With eta = V_p* - V_q*, exactly
 
     V_p* - V_p(pi_q) = eta + [V_q(pi_q) - V_p(pi_q)].
 
-The second bracket concerns only the life the agent leads. The first concerns lives it may never lead.
+(If the agent only nearly plays pi_q, add V_q* - V_q(pi).) Also, since V_q* >= V_q(pi_p),
 
-## 2. Surprise pays for the second
+    V_p* - V_p(pi_q) <= [V_p - V_q](pi_p) + [V_q - V_p](pi_q).
 
-Let U be the q-value of continuing with pi_q, let h be a history just before a landing and y the landing with its pay. By telescoping,
+The last bracket concerns the life the agent leads. The first concerns the best life, which it may never lead. If eta <= 0, only the led life is left. Small brackets are enough for near-optimality but not needed: lowering every pay forecast by 1 makes both of size T and costs nothing. What matters for a choice is differences between acts at the same history, where shared errors cancel.
 
-    V_q(pi_q) - V_p(pi_q) = E_p sum_t { E_q[r + U | h_t] - E_p[r + U | h_t] }
-                         <= E_p sum_t osc_t sqrt( KL_t / 2 ),
+## 2. The life it leads: total value surprise
 
-with osc_t the range of r + U over landings at h_t and KL_t = KL( p(y | h_t) || q(y | h_t) ). Let G_t be that oscillation; Cauchy-Schwarz gives at most sqrt( E sum G_t^2 ) sqrt( E sum KL_t / 2 ). And
+Let U be the q-value of continuing with pi_q. On every single life, by telescoping,
 
-    E_p sum_t KL_t = E_p log [ p(life) / q(life) ],
+    U(start) - return = - sum_t [ r_t + U(h_{t+1}) - U(h_t) ].
 
-the expected total one-step-ahead log evidence that q gives away to the exact law. p is unknown, so this can't be computed. But for two candidate beliefs on the same lives the difference of this sum is exactly the expected difference of their log evidence. So a belief that lets surprises change its confidence, and so gains evidence on the life it leads, lowers this bound by just that many nats.
+So what the agent overrated in its own life is exactly minus the sum of its value surprises. This is finite, needs no p, and can be read off a life if U really is q's value for the policy played. In expectation over lives from p with pi_q it is the last bracket above.
 
-This is why one-step-ahead evidence, and not return, should set the confidence. It is a proper score: its expectation is best only at the exact law. If return could set it, a flattering belief would be favoured.
+A bound in terms of evidence, with p(y|h) the posterior forecast of p:
 
-## 3. Surprise can't pay for the first
+    last bracket <= E sum_t osc_t min(1, sqrt(KL_t/2)),     E sum_t KL_t = E log [p(life)/q(life)],
 
-With KL = 0 on the agent's own life, the loss is exactly eta. Astra's example attains it: every surprise raises the agent's uncertainty, it buys a paid reading at c a, all its forecasts about its own choices are right, and a free act would have told as much. There eta = c a, which is all of the loss.
+osc_t being the range of r + U over landings possible under p or q. It needs p << q. For Gaussian landings the range is infinite; use U's spread under q instead, sigma_t sqrt(2 KL_t). If q gives p prior weight w, the sum of KL is at most ln(1/w), so this part of the loss grows at most like sqrt(T ln(1/w)) while one landing's effect on the value stays bounded.
 
-So near-optimality needs both:
+**What evidence comparisons say.** The expected log-evidence difference of two beliefs is the difference of their KL to p, on lives made by one common policy that itself carries no other evidence about the body. It does not lower the bound above by that many nats: each belief has its own policy, value and range, and the nats sit under a root. One realised lead of k nats still counts against the loser being the exact law (chance at most exp(-k)).
 
-1. small evidence loss on the life led, which surprises can teach; and
-2. eta small or negative: the agent must not underrate what untried acts could bring.
+One-step-ahead evidence is a proper score on the histories visited, and says nothing off them. Confidence should be set by it and not by forecast return, which a flattering belief would raise.
 
-If eta <= 0 the whole loss is bounded by section 2. A belief that overrates untried acts either is right to try them or is surprised when it does, and then pays through 1.
+## 3. The life it doesn't lead
+
+With perfect forecasts of its own life the loss is exactly eta. Astra's example attains it: the agent's forecasts about its own choices are all right, yet it takes a costly reading when a free act would have told strictly more. Then eta = c a per group, which is all of the loss. Its uncertainty does move with the size of each surprise there, up for large ones and down for small ones, and that doesn't help.
+
+Nothing measured on the led life bounds this part. It has to come from the prior over untried acts, or from trying them.
 
 ## What this doesn't settle
 
-- The bound can be empty for a long life. It is useful only if osc_t is small compared with the return, or KL_t falls along the life.
-- Densities must exist against each other. In a noise-free body a wrong q can have infinite KL, for instance a q that is certain and wrong. That is a real warning, not a technicality.
-- Condition 2 is not a rule to install. It must come from the prior over untried acts. Which laws give it, for a body with contacts, is open.
-- The local-amplitude belief under test is not one joint law. As a sequence of one-step forecasts along a life it does define a q for section 2. What it says about untried acts, needed for V_q* and pi_q, is not consistent.
+- For a 10,000-turn noise-free body the KL bound is empty: given the actual body the landing is a point. The identity in section 2 is the useful form, and a bound from the value's slope times the miss is the form to work out.
+- Which laws make the first bracket small, for a body with contacts, is open.
+- The local-amplitude belief under test gives a forecast at every history and act, so it does define a joint law of lives under any policy, though perhaps not the law of any fixed body.
