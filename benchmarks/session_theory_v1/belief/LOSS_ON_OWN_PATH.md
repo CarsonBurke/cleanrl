@@ -113,3 +113,17 @@ So what one would like from an agent is **a rule and a critic that answer rightl
 - M can grow badly over 1,000 turns, through the belief if not through the walk.
 - Everything is under the agent's belief. What the belief gets wrong is charged elsewhere (`KNOWN_OR_WORKED_OUT.md`).
 - One tape gives draws of f and not its mean.
+
+## Errors that average out, and those that don't
+
+(Astra, [proof](proofs/AstraPooledSlope.md); square and visit identity rederived by hand, not yet refereed.) The bounds above add up squared slopes place by place. On a walking body those slopes are nearly all chance ([WHAT_TEACHES_THE_SLOPES](WHAT_TEACHES_THE_SLOPES.md), last section), so such a sum would be hopeless to measure. What a lasting change of the agent can and cannot mend come apart:
+
+- Let c be the size of the slope of **whole-life pay in the agent's own settings**, measured with the summed bend, and r² what no setting can mend: the smallest summed bend-weighted gap between the best acts and any act the settings can reach. With α < 1 the share of the mistakes that steering feeds back,
+
+      √(2 loss) ≤ [αc + √(c² + (1−α²) r²)] / (1−α²).
+
+  No single place's slope has to be known, only their sum through the settings. This wants the best act inside its limits and the worth quadratic in the act; elsewhere there are remainders.
+- The feedback has a plain meaning. The slope of pay in a setting is the summed act slope, minus **how much the change alters visits to places the agent already gets wrong**. Near the best that is second order.
+- r² is not noise in the readings. Two places that want +1 and −1 from one shared act have c = 0 and lose ½ every turn. A small r needs an actor that can tell places and beliefs apart.
+- Chance only enters through the summed reading. For one unrestricted unknown law, a mean over later pay is known no better than the sum, over the turns not yet known, of the squared jump each turn makes in the forecast; pooling places that share a law is what lowers it, and a known body removes its share. "The effect squared over the scatter of pay" is **not** a limit: some known patterns of pay give away the sign at once (this corrects the lead).
+- "The agent's settings" include how it goes on learning. A slope of pay with later writes left out is not this c.

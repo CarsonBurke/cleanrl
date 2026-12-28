@@ -545,27 +545,3 @@ partial slope of expected pay in place at fixed posterior is zero.
 Yet the two mean pays are ∓a. The missing derivative is the covariance
 with Z differentiated in place at fixed judging law. No clipping or
 normalisation of a zero observed covariance can recover it.
-
-## 7. Two later additions (Astra; rederived by hand by the lead)
-
-**No derivative of the belief in the row's own directions.** With U from
-(3), Λ=UᵀCU and N=I−Λ, let F(y,z) be the pay at whitened answer y plus
-V(place at y, m+CUz, P), with C and the issued act held fixed. Shifting
-the prior mean to m+CUv makes the whitened answer z−Nv and the next mean
-m+CUz with z~N(v,I), so Q(m+CUv)=E F(z−Nv,z). Differentiating at v=0,
-with f=F(z,z) and g,H_y the first and second derivatives of F in y,
-
-    p_Q=E[z f−N g],
-    (B+W)_Q=E[(zzᵀ−I)f−z gᵀN−N g zᵀ+N H_y N].
-
-For an exact read N=0 and both are averages of the lived row with
-polynomial weights, valid even if a later best act jumps. Kinks in the
-place need their own justification when N is not 0.
-
-**Late life without comparing unplayed acts.** Let a maximise the kept
-terms Q₀, with Q₀(a)−Q₀(b)≥κ|a−b|²/2, let the omitted term lie in
-[0, d r(b)²/2] with r=√tr T, and let r(b)≤r(a)+L|b−a|. If dL²<κ the
-current loss is at most d tr T(a)/[2(1−dL²/κ)], by maximising
-d(r+Lx)²/2−κx²/2 over x. Along a life these sum through Σ tr T≤tr C.
-With F_a=[A_a C^½, R^½] of full row rank one may take
-L=‖C‖ Lip(A)/σ_min(F_a).

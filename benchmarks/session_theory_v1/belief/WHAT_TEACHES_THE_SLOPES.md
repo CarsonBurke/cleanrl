@@ -57,20 +57,20 @@ whose slope at rest is +2 and whose peak is .75 at u = 1/4. The second term is l
 
 ## Does any critic know the long-run slope of an act? (job 49292, script by Neon)
 
-Six frozen agents (three lives, episodes 19 and 39). The yardstick is the measured change of pay over the next 200 turns when one act is moved a little, averaged over 16 draws of the act noise, and compared with the act slope each critic gives. The critics are the agent's own, a worth critic differentiated through the body, a Q taught by lived rows, and a critic taught the slope recursion with three bodies, the last being the **true** one-step slopes.
+Six frozen agents (three lives, episodes 19 and 39). The yardstick is the measured change of pay over the next 200 turns when one act is moved a little, averaged over 16 draws of the act noise (pay discounted at .99, act moved .05 each way, 96 places an agent), and compared with the act slope each critic gives. The critics are the agent's own, a worth critic differentiated through the body, a Q taught by lived rows, and a critic taught the slope recursion with three bodies, the last being the **true** one-step slopes.
 
-| averaged over the six agents | best of all critics | what a perfect critic would score |
+| averaged over the six agents | best of nine critic rows | what a perfect critic would score |
 |---|---|---|
-| cosine, 200 turns | .013 | about .3, very uncertain |
-| cosine, 20 turns | .061 | about .7 |
+| cosine, 200 turns | .013 (worth differentiated through the body) | about .3; the data allow 0 to .5 |
+| cosine, 20 turns | .061 (recursion, line and function) | about .7 (.6 to .8) |
 
-The last column is what noise in the yardstick allows, from its two halves (they correlate −.08 to .19 at 200 turns, .19 to .48 at 20).
+The best of nine is biased upwards. The last column is what noise in the yardstick allows, from its two halves (they correlate −.08 to .19 at 200 turns, .19 to .48 at 20).
 
 - No critic shows any knowledge of the 200-turn slope. The yardstick is too noisy there to say more, or to rank them. Single values run from −.20 to +.20 with no pattern across agents.
-- At 20 turns the yardstick is good enough and the scores are still near 0. These critics were taught a longer reach, so this is a mismatch of question as well as a miss.
-- Giving the recursion the true one-step slopes does not help. The slopes of the walk, multiplied turn by turn, reach a median of 10³ to 10⁷ after 20 turns and 10⁷ to 10¹⁶ after 50. Even over 5 turns the exact product agrees with the measured change at only −.04 to .35.
-- **One act's long-run effect is tiny beside chance.** If the reliability is about .1 at 16 draws, about 150 paired draws *from the same place* would be needed for a reliability of one half. A life meets each place once.
+- At 20 turns the yardstick is good enough and the scores are still near 0. These critics were taught a longer reach, so this is a mismatch of question as well as a miss. The recursions score .07 to .17 on one life (v4) and about 0 on its twins; one life cannot say why.
+- Giving the recursion the true one-step slopes does not help. The slopes of the walk, multiplied turn by turn, reach a median of about 10³ to 3·10⁷ after 20 turns and 2·10⁷ to 6·10¹⁶ after 50, discount included. Even over 5 turns the exact product (8 other draws) agrees with the measured change at only −.04 to .35, although the yardstick is reliable there.
+- **One act's long-run effect is tiny beside chance.** If the reliability is about .1 at 16 draws, about 150 paired draws *from the same place* would be needed for one half. The data allow anything from about 50 up, and do not show that the reliability is above zero. A life meets each place once.
 
-Guesses beforehand: that the recursion with fitted slopes would beat the differentiated worth, and that true slopes would reach .7 (lead). Both failed. That the recursion would not blow up (Neon, 65%): it stayed bounded, though with true slopes it grew to four times the size of the others.
+Guesses beforehand: that the recursion with fitted slopes would beat the differentiated worth, and that true slopes would reach .7 (lead). Both failed. That the recursion would blow up in two to four of the six (Neon, 65%) failed too: it stayed bounded in all six, though with true slopes it grew fourfold between 2,000 and 12,000 updates.
 
 What follows is narrower than "critics are useless": the same lives do improve. A step of the actor adds up many places, and that sum may be right on average where each part is mostly noise. It has to be measured as such.
