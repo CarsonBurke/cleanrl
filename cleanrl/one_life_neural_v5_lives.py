@@ -171,6 +171,7 @@ template <int N> INL void send(const weight_t* m, float (&w)[ROUND][K], int j, i
 }
 template <int N> INL void times(const float* x, const float (&w)[ROUND][K], float (&a)[R][K], int j, int s) {
   constexpr int EACH = each_(N);
+  if (s < teams_(N))
 #pragma unroll
   for (int c = 0; c < ROUND; c += 4)
     if (j * ROUND + c < EACH)
@@ -582,7 +583,7 @@ class FlatNet:
         self.group, self.updates, self.most = self.nets // self.lead[0], updates, updates * (turns + 8)
         linears = [m for m in modules[0].net if isinstance(m, nn.Linear)]
         NI, H, NO, L = self.NI, self.H, self.NO, self.L = linears[0].in_features, linears[0].out_features, linears[-1].out_features, len(linears) - 1
-        assert H in (128, 256) and NI <= 64 and NO <= 32 and batch % 8 == 0 and all(m.in_features == m.out_features == H for m in linears[1:-1])
+        assert H in (128, 256) and NI <= 64 and NO <= 32 and batch % 32 == 0 and all(m.in_features == m.out_features == H for m in linears[1:-1])
         zeros = lambda *n, **k: torch.zeros(self.nets, *n, device=params[0][0].device, **k)
         sizes = [p.numel() for p in params[0]]
         self.P = zeros(-(-sum(sizes) // 4) * 4)  # to an even float4
@@ -709,7 +710,8 @@ class Agent:
         self.variants, self.A, args = variants, act_dim, variants[0]
         self.args = args  # for what the lives have in common
         same = ("total_timesteps", "batch_size", "q_width", "act_width", "env_id", "compile")
-        assert all(getattr(v, k) == getattr(args, k) for v in variants for k in same), f"lives side by side must share {same}"
+        if any(getattr(v, k) != getattr(args, k) for v in variants for k in same):
+            raise ValueError(f"lives side by side must share {same}")
         O, A, T, B, D = obs_dim, act_dim, args.total_timesteps, args.batch_size, len(variants)
         zeros = lambda *n, **k: torch.zeros(*n, device=device, **k)
         each = lambda f, **k: torch.tensor([f(v) for v in variants], device=device, **k)
@@ -886,7 +888,14 @@ def expand(args):
     names = [(v.exp_name, v.seed) for v in lives]
     if len({*names}) < len(names):
         raise ValueError("lives side by side need an exp_name or a seed of their own")
-    return [v if "save_dir" in c or not args.lives else replace(v, save_dir=f"{v.save_dir}_{v.exp_name}") for v, c in zip(lives, changes)]
+    lives = [v if "save_dir" in c or not args.lives else replace(v, save_dir=f"{v.save_dir}_{v.exp_name}") for v, c in zip(lives, changes)]
+    if len({folder(v) for v in lives}) < len(lives):
+        raise ValueError("lives side by side need a save_dir of their own")
+    return lives
+
+
+def folder(args):
+    return f"{args.save_dir}_s{args.seed}_std{args.act_std}"
 
 
 class Record:
@@ -899,7 +908,7 @@ class Record:
         a = self.args
         self.writer = SummaryWriter(f"runs/{a.env_id}__{a.exp_name}__s{a.seed}__{int(time.time())}")
         self.writer.add_text("hyperparameters", "|param|value|\n|-|-|\n" + "\n".join(f"|{k}|{v}|" for k, v in vars(a).items()))
-        self.dir = f"{a.save_dir}_s{a.seed}_std{a.act_std}"
+        self.dir = folder(a)
         os.makedirs(self.dir, exist_ok=True)
         self.returns, self.before = [], None
 
@@ -930,7 +939,7 @@ class Record:
         for phase, x in timing.items():
             log(f"timing/{phase}_s", x["total_s"], t)
         print(
-            f"{self.tag}ep {ep:2d} (t={t:5d}) | ret={ret:+7.1f} | rho={rho:+.2f} (real {pay:+.2f}) | std_q={m[2]:6.2f} td={m[0]:5.2f} "
+            f"{self.tag}ep {ep:2d} (t={t:5d}) | ret={ret:+.1f} | rho={rho:+.2f} (real {pay:+.2f}) | std_q={m[2]:6.2f} td={m[0]:5.2f} "
             f"| move={move:.3f} lim={limit:.2f} | {passed:.1f}s ({sps} SPS)",
             flush=True,
         )
@@ -956,11 +965,11 @@ class Record:
 
 
 def main():
-    args = tyro.cli(Args)
+    variants = expand(tyro.cli(Args))
+    args = variants[0]  # for what the lives have in common
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required")
     configure_runtime(cudnn_deterministic=True, matmul_precision="highest", allow_tf32=False)
-    variants = expand(args)
     D, T = len(variants), args.total_timesteps
     if args.env_id != "HalfCheetah-v4":
         raise ValueError("HalfCheetah-v4 only (no early termination; s' bootstraps every physical step)")
