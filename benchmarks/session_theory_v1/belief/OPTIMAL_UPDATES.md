@@ -603,3 +603,10 @@ Let the landing be M'x + e(z), e one fixed unknown function of place and act z, 
   and if h̃ = φ'v solves the mean body's own equations, each bracket has mean e_pay(z) + γe_φ(z)'v_{i+1}. So on a walk that was lived the way it is judged, the miss is read off directly.
 - *A walk not lived cannot be read by putting in the mean miss,* because the places it visits depend on the same e. x' = θx, θ = ±1 with equal chance, start 1, pay x₂ at the end: the mean body gives 0, and every body gives 1.
 - Only the write by a formula needs a kernel. Which places count as alike is part of the law, to be scored on the same physical rows, and is not ours to set.
+
+**Features that miss nothing** (Astra; checked by hand, not refereed)
+
+- *They exist, with nothing installed.* Take a place as its own point mass. Every body then moves mixtures linearly, keeps chance, and never enlarges a value. For one body, one way and one pay r, the smallest closed set of tests is the closed span of r, Pr, P²r, …
+- *They teach nothing by themselves:* a row at one place says nothing about another. What carries a row to unvisited places is the joint law over bodies, and nothing else.
+- *No fixed kernel escapes this.* For any kernel of bounded size on infinitely many places, with some function in its space that tells two places apart, there is a sure body that takes that function out of the space: let blocks of n places go to the two in a pattern of signs, and the norm it would need is at least of order √n for every n. Closure needs something true about the body, not a richer kernel.
+- *So the work is in the law over bodies.* A network's weights with their prior are one such law, its features learnt with the body. What it lacks is an honest account of what the weights leave open.
