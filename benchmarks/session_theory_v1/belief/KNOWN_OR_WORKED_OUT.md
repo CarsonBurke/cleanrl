@@ -80,6 +80,18 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 - The lead's guess (error 3 to 6 times, pay at most 15% low) was far off. So was Neon's on size (4 to 8 times, 15 to 35% low), right in direction.
 - The shape that foretells own rows best foretells the better gait's pay worst. **Own rows did not show this.** TD7's kind of net leans more towards the real body off the path. Whether that is why it earns more is a guess.
 
+**The twins, a nearer case** (Neon, job 49283). Same learner on both sides. The body of the stuck twin (life 3, 1.7 a turn) and those of the two good ones (lives 2 and 4, about 5.9), at turn 90,000:
+
+| learnt on | foretelling | error against own rows | squared miss over stated | pay promised | true pay |
+|---|---|---|---|---|---|
+| stuck twin | good twins | 10 times | 330 and 380 | 3.4 and 2.9 | 5.9 and 5.7 |
+| good twins | stuck twin | 5 and 6 times | 9 and 26 | 1.7 and 1.5 | 1.8 |
+
+- The way out is foretold far worse than the way back. The stuck twin is just as sure where it is wrong.
+- **Even so, its body promises the good twins' way nearly twice its own pay**, step by step at their true places. So a false low promise for single steps does not explain why it stays stuck. In the harder case above it could: there v5's shape promises the better gait less (4.3) than the poor life already earns (4.9).
+- Guessing no change of place and the mean pay gives errors of 1.4 on the good twins' rows against the net's 1.0, so off the path the net is only a little better than knowing nothing.
+- The lead's guess (2 to 4 times, pay within 20%) was wrong again; Neon's (5 to 15 times, pay 40 to 70% low) was right.
+
 What follows for the design: a belief must know that it does not know a place it has not been to. One noise level learnt on the path and used everywhere cannot. And the shape of the body net decides what is promised off the path, so it is part of the belief and not a detail.
 
-*Limits.* Bad forecasts can also mean that the net misread rows that did tell; only another learner on the same rows could show that, and the plain TD7 shape did better on them. One poor tape, two better lives, one learning run per net. The rows are far from the poor life (speeds of 10 against at most 7), so this is a hard case; twins of one learner are next. True places were supplied, so this says nothing about a promise over many steps.
+*Limits.* Bad forecasts can also mean that the net misread rows that did tell; only another learner on the same rows could show that, and the plain TD7 shape did better on them. One poor tape, two better lives, one learning run per net. The rows are far from the poor life (speeds of 10 against at most 7), so this is a hard case. True places were supplied, so this says nothing about a promise over many steps.
