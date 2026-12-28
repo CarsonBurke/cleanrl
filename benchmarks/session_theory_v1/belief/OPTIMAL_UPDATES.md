@@ -722,3 +722,16 @@ holds *exactly* at every row for the true Q of π. Each row is one exact linear 
   - **But the slope at the present way can be read on the present walk.** J' = Σ over places the present way visits of ∂π Q^π(s, π(s)). A walk lived with π gives those places, and Q^π gives the slopes. So for an agent whose walk is its present way, a right Q^π and its own places are enough for the first-order step. What is missing is only other ways' places and other starts, and the bend.
   - *What the rows of one walk leave open.* Let g be a change of Q that every row allows, h_i its mean over π's acts at place i, b_i = g(s_i, a_i) − h_i its part special to the act taken. Then h_i = γ^{n−i}h_n − Σ_{j≥i} γ^{j−i}b_j. A wrong tail fades with distance, but a new unknown b can enter at each row. On a walk with no spread in the acts and a true end, all levels are fixed exactly, also at γ = 1, and *nothing is learnt about the slopes in the act*. What teaches the slopes is that the acts vary, together with what ties places together.
   - *What must be stored.* With Q linear in whitened Gaussian weights: the mean and the projector on what is still open, one rank-one write a row. The uncertainty of the lived slope is |P l|². One last question needs two numbers. To go on updating even one question exactly, a rich span of dimension d with r still open needs at least r(d − r) numbers: no small exact summary exists without more structure.
+
+**How fast can one walk teach the slopes in the act?** (Astra; the law checked by simulation, not refereed). n different places on one walk, true end, one present way, acts leaving its mean by independent e_i of covariance V, given and not chosen. Q at place i is h_i + e_i'L_i g less a known bend; the levels h_i are unknown, the slope numbers g shared. The rows then say exactly
+
+    y = Bh + Dg,   B = I − γ·shift,   D_i = e_i'L_i.
+
+For Gaussian levels of covariance H and a prior C on g, the covariance left is U = (C⁻¹ + D'B⁻ᵀH⁻¹B⁻¹D)⁻¹.
+
+- *The noise is what is not known of the levels,* not anything in the world. If places tie the levels down, the slopes come quickly. If the levels can imitate Dg, they do not come at all.
+- *Later departures help the earlier rows.* With independent levels of variance s², a departure at place j enters every earlier equation, and its evidence counts 1 + γ² + … + γ^{2j} times. If instead each *pay* carried its own fixed error, the factor would be gone.
+- *The rate.* With m act numbers sharing one slope over all n places and little known before, the variance of the slope (V = 1) is s²[(1 − γ)/n + m/n²] up to a fixed factor, and not s²/n.
+- *Check* (`checks/slope_rate.py`): that law times 1.0 to 4.8 over m = 1, 6, γ = 0 to 1, n = 50, 1000. At γ = .99, n = 1000 and six act numbers the variance is 25 times less than s²/n.
+- *With d separate groups of n/d places the rate holds for each group.* So how much is shared between places decides the speed, and that is again the law.
+- *As the acts spread less, V → 0,* the variance in g's own units grows as V⁻¹.
