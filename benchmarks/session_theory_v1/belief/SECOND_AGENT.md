@@ -960,6 +960,15 @@ Notes on the runs of the faded signs two passages above:
 - In both examples the objective itself decides, with no duration. With n turns left at place 0 and chance p of the good body, trying once and then going on as the news says is worth p·⌊n/2⌋ − (1 − p) in the two-step body, and pn − (1 − p) in the one-act body, against 0 for waiting. Try if that is positive, at once, and finish what was begun: a try broken off costs ½ and tells nothing.
 - So how long to persist depends on the pay still to be had and on the place, not on a clock or on the draw. Where the Bayes act is strictly best, any law that mixes unequal acts is already worse. This is a closed result for these two bodies only.
 
+**Hold one way as the measure, and improve on it place by place** (Astra; checked by hand; not refereed). Let p be a fixed way, V^p its told worth, A^p(x, a) what act a at x gives above p's act when p is followed after. For any acts of the agent the true gain over p is exactly the sum of A^p along the agent's *own* walk.
+
+- *No step size is needed for this.* At each actual place let the agent take the act with the greatest mean of A^p given all it has seen. That mean is at least 0, since p's own act gives 0. So the expected total gain over p is at least 0, for any body and any steering, as long as p stays the same and the mean is the true mean of the belief. Doubt enters through the mean alone; shrinking it a second time would be wrong. It is not Bayes-optimal, as it does not count what an act teaches.
+- If the mean of A^p is g'd − d'Kd/2 in the departure d from p, the act is K⁻¹g, brought into the box in the metric of K.
+- *A lasting change of shared weights is another matter.* Two turns, old acts 0, next place x = a, pays ga − a²/2 and −c x³b − b²/2. On the old places every one-step law is the same for all c, with no doubt of any slope. One weight moves both acts, a = b = t. The old places claim gt − t²; the truth is gt − t² − ct⁴. As c grows, the best t goes to 0, and any fixed step loses. So no step size for a shared write follows from the doubt of the slopes. It depends on how the gain carries over to places that the change itself reaches.
+- *The promise of such a way in full.* With the fit frozen, the promise less the pay is the sum on the new walk of the same three misses as above, all seen on arrival. A promise made in advance from old places has a fourth: the told gain summed over old places less that over new ones.
+
+What remains is whether the fitted mean of A^p is right at the places the agent's own acts lead to. That can be measured.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
