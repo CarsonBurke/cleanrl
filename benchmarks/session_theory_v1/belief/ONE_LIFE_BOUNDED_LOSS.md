@@ -478,4 +478,16 @@ A value fitted by Bellman residuals on rows with noisy acts is biased even in a 
 
     r − ρ_a·b = average pay + h(s) − [h(s') − ∇h(s')·B b]
 
-removes that bias to first order, by the same step that lets rows from older rules speak about the current one. What is left grows like |b|². In a small linear body with the true slopes the relative error of h fell from .0136 to .0011 at noise .1, from .055 to .014 at .2, and only from .30 to .21 at .4 (`bamdp/corrected_no_double_sample.py`). It isn't tested with learnt slopes yet, or on HalfCheetah.
+removes that bias to first order, by the same step that lets rows from older rules speak about the current one. What is left has one sign, not a random one: with slopes taken at the act that was issued it is +½ b'Kb, where K is the bend of pay plus next value in the act. So add it to the row as one more unknown, 21 numbers for six joints:
+
+    r − ρ_a·b = average pay + h(s) − [h(s') − ∇h(s')·B b] + ½ b'Kb.
+
+In a body where K is the same everywhere and pay and h are quadratic, this is exact at any size of b. Checked with the true slopes and pay noise .1 (`bamdp/corrected_no_double_sample.py`), relative error of h:
+
+| act noise | raw row | first order | with the bend | error of the bend read |
+|---|---|---|---|---|
+| .1 | .0134 | .0037 | .0034 | 3% |
+| .2 | .062 | .017 | .002 | 1% |
+| .4 | .30 | .20 | .002 | .2% |
+
+The fit then also reads K, which is the number the actor's write needs in place of a step size. On a real body K changes from place to place, so one K is an average and not a bound. None of this is tested with learnt slopes or on HalfCheetah yet.
