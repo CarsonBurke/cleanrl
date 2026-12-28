@@ -2,7 +2,7 @@
 
 Measurements on the 100,000-turn lives of v4 (body plus h) and v5 (one net q(s,a), act noise .1), seed 1, one life each. TD7 reaches about 10,000 a thousand turns in the same number of turns; these reach 4,000 to 5,100. The simulator is used for measuring only.
 
-**1. It knows places, not acts.** On the path of the frozen v5 rule, q(s, m(s)) follows the true later pay with correlation .86 to .92, though 1.2 to 8 times too small. For acts it knows nothing near its habit. At 160 recent places one joint was moved by ±.1 for one turn, and the frozen rule then went on. The model's word on that change has correlation −.10 to +.08 with the true change of pay, at every horizon from 1 to 200 turns, and the sign agrees in 45 to 52 of 100 cases (`bamdp/hc_act_worth.py`). The actor has already climbed q, so what is left of q's slope is expected to be small. The true slope there is not small.
+**1. It knows places, not acts.** On the path of the frozen v5 rule, q(s, m(s)) follows the true later pay with correlation .86 to .92, though 1.2 to 8 times too small. For acts it knows nothing near its habit. At 160 recent places one joint was moved by ±.1 for one turn, and the frozen rule then went on. The model's word on that change has correlation −.10 to +.08 with the true change of pay, at every horizon from 1 to 200 turns, and the sign agrees in 45 to 52 of 100 cases (`bamdp/hc_act_worth.py`). For v4 without noise at episode 49 the correlation lies between −.27 and +.10 and the sign agrees in 26 to 50 of 100. The actor has already climbed q, so what is left of q's slope is expected to be small. The true slope there is not small.
 
 **2. Its own direction of improvement brings nothing.** One write of .05 rms along q's slope changes a 250-turn return by −5 ± 7 at episode 29 and −0.3 ± 3.6 at episode 49. Random writes of the same size change it by 10 to 25 either way. So better rules lie close by (`bamdp/hc_stall.py`).
 
@@ -14,6 +14,21 @@ Measurements on the 100,000-turn lives of v4 (body plus h) and v5 (one net q(s,a
 
 ## What this says about the goal
 
-The best agent for a whole life loses nothing in two ways: it uses all its rows say, and it takes acts that will tell it what is worth knowing. All versions so far fail at the first. They follow the point estimate of a contrast on which the rows say almost nothing, as if it were known. The mean of an honest belief about such a contrast is near zero, so an agent following it would stand still there. What is left is then exactly what a belief is for: how uncertain the contrast is, and what later pay would gain from settling it.
+An agent can fall short of the best one for a whole life in two ways: by not using what its rows say, and by not taking acts that would tell it what is worth knowing. These versions fail at least at the first. They follow a point estimate of a contrast as if it were known, and that estimate is uninformative.
+
+This doesn't say what an honest belief would hold. The rows may carry a real answer that the nets misread, or they may say almost nothing. A correlation of 0 between a net's contrast and the truth, on one body, fits both (Astra). Nor is the size 44 a measure of uncertainty. Telling the two cases apart is the next question: only in the second does the worth of a lesson have to carry the agent.
+
+## Does the objective itself prefer a lasting change of the rule? (Astra; the best size checked by hand)
+
+Let g be the lasting slope of mean pay along one given change of the rule, with variance v left after what ordinary rows will teach. Let W be the later uses of g over their bend, c the cost and i the information of a unit profile of changes over turns. Then the best squared size of that profile is
+
+    (sqrt(W i / c) − 1/v)₊ / i,
+
+zero when g is well known or has few later uses. Whether a lasting change informs more than fresh changes each turn depends on the body's response:
+
+- If the effect fades as λ^j and the readings carry fresh noise, a lasting change of the same size gives (1+λ)/(1−λ) times the information per turn. For negative λ that is less, not more.
+- If the noise runs through the same fading filter, both give exactly the same.
+
+So the scrambling of single acts does not by itself favour lasting changes, and no trial length should be built in.
 
 One life of each agent, few checkpoints. The horizons are for a rule without noise.
