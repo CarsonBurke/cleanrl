@@ -555,7 +555,7 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 
 - A Gaussian belief over B breaks this whatever its size: a Gaussian number cannot stay within bounds. The huge moments come from that law and not from the honest mean.
 - *What is allowed:* landings whose mean features lie in the closed convex hull of the features places can have. That is support for the belief, from what a landing is. *What is not:* cutting off large values, taking a median (another objective), or multiplying in "the tape stayed bounded", which the rows' own likelihood already holds.
-- *The price.* A belief with that support has no closed form like the one above. Where physics gives a map from free coordinates to valid landings, the write can stay exact in those coordinates, but worth is then no longer linear in the features. This is the real gap between the exact linear answer and HalfCheetah.
+- *The price.* A belief with exactly that support has no closed form known to us (a smaller bounded one has, next section). Where physics gives a map from free coordinates to valid landings, the write can stay exact in those coordinates, but worth is then no longer linear in the features. This is the real gap between the exact linear answer and HalfCheetah.
 - *Repair to "All rows together" above:* where one setting serves several uses, dropping a use need not lower the budget, as two uses may have cancelled. Then the change of task must be counted.
 
 **Which features?** (Astra; checked by hand, not refereed)
@@ -563,3 +563,18 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 - *Forecast scores of different features cannot be compared.* Shrink a feature by ε and its log density rises by −log ε with nothing better forecast. Score the same physical landing for all, change of variables included.
 - *Unknown features are part of the unknown body.* The coherent belief is over features and body together, and worth is averaged over both. Taking the best-scoring features as known can leave an error of the first order: two feature maps that forecast every old row alike, with opposite slopes at an act never tried, score the same, while the honest slope there is 0 and either choice says ±1. This is the network's position: its features are chosen by its rows.
 - *One belief for all ways* exists in the linear form exactly when the outputs (pay, γφ_π(landing)) of all of them lie in one finite span: Y_π = L_π'Y* gives M_π = M*L_π, Σ_π = L_π'Σ*L_π, C unchanged. Features η(s) ⊗ (1, a) with acts linear in ξ(s) do it. Acts clipped at their limits in general do not. A belief over the raw landing always serves every way, but worth is then not a linear read of it.
+
+**A belief that cannot blow up and still has the closed form** (Astra; checked by simulation, not refereed)
+
+Take a body whose landings have no noise, as in HalfCheetah given place and act, and which is linear in the features. Let the belief be uniform on an ellipsoid: Θ = M + C^½ U Σ^½, U uniform in the unit ball of its m free numbers. C and Σ are now shapes, not covariances (the covariance is theirs divided by m + 2).
+
+- *The write stays exact.* For a row X → Y with k outputs, S = X'CX, e = Y − M'X, h = e'Σ⁻¹e/S:
+
+      M ← M + CX e'/S,   C ← (1 − h)(C − CXX'C/S),   m ← m − k.
+
+  A section of a ball is a smaller ball. S = 0 means the row says nothing new. The density of a row before it is seen goes as (1 − h)^((m−k)/2).
+- *It can be proved wrong by a row,* which a Gaussian cannot: h > 1 means no body in the ellipsoid gives that landing.
+- *Uncertainty left depends on what was seen,* not only on where: a surprising row (h near 1) leaves a small ball. In a Gaussian belief of known noise the write of C does not see Y at all.
+- *Worth, all orders:* the formula above with the shapes for S and Σ, and the j-th term divided by (m+2)(m+4)…(m+2j+2). Nothing else changes, nor does the cost.
+- *Check* (`checks/bounded_body_belief.py`; r = 3, m = 12, two million bodies): at 20 turns, simulated .3333, .0367, .5931 (± at most .0007), formula .3330, .0365, .5928. With a wider ellipsoid that holds unstable bodies, −4.26, 8.82, 3.35 (± at most .13) against −4.40, 9.00, 3.36. The write and the law of h agree with kept draws.
+- *Limits.* The mean worth is bounded only if every body in the ellipsoid is itself possible. One small enough for that may leave out the true body, and the uniform weight is an assumption, not a finding. With noise the write is no longer closed. With features that are not closed, h > 1 will come: the honest reading then is that the features are wrong, not that the ball should be widened by hand.
