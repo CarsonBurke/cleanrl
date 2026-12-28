@@ -174,3 +174,13 @@ If the law also shows a small smooth signal of where the cone is, about as many 
 ## No fixed list of moments is enough for every body (Astra, refereed)
 
 Two bodies can agree in the forecast of every single act, in all covariances between acts and in all third moments, and still have opposite best first acts (-.90 and +.90) with two turns left. For every fixed list of moments there is a body that defeats it. The body is chosen after the list; no one body defeats all lists. In the example the harm is small: missing the difference costs about .1% of the value. It refutes a general claim and doesn't show that such links matter in practice. Proof: `proofs/AstraActLinks.md`.
+
+## How clearly must ordinary rows show where the good stroke is? (Astra, refereed)
+
+Now let every row also give m readings of the hidden direction (d numbers), each at most S strong against fresh Gaussian noise sigma. A stroke pays only inside a cone that a blind try hits with chance p, and shows nothing outside. Put B = m S^2/sigma^2, the information in a row. Whatever the agent chooses to read, the time to its first hit is at least of order
+
+    max{ 1, d/m, (d/B) log(1 + B/(dp)) },
+
+and it can be reached if the rows can cover all directions evenly. In a 60-degree cone the change is sharp for large d: no way of choosing or using the rows hits reliably before they have recovered a quarter of the direction's squared length. In small d it is wide: at 42 numbers and that point, half the tries hit. How evenly the rows cover the directions counts for more than how many numbers each holds. Placing every row along the present best guess was far worse than spreading them (.008 against .167 recovered).
+
+**It doesn't explain why our HalfCheetah agents stay at the habit.** It would need one hidden direction, a cliff around the good stroke, that same direction showing in ordinary landings, and noise that is fresh each time. The simulator has no noise. What we call noise there is the part of a fixed law our forecast can't express, and it comes back the same at the same place and act. Proof: `proofs/AstraReadStrength.md`; checks: `bamdp/read_strength_check.py`.
