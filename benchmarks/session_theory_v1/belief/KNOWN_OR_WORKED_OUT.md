@@ -29,6 +29,20 @@ So if M_σ ≤ λ M_π, what σ's walk would show against the belief is at most 
 
 The second term stays even if every forecast is exactly right. One landing θ paying −θ², truth 0, belief centred at 0 with variance 1: no miss, and the belief is 1 too low.
 
+## The same for any kind of body
+
+(Astra; checked by hand, not yet refereed.) Let f(θ) be functions with mean 0 under q, and the truth p = q (1 + v·f). For a rule ν let m_ν = E_q[f | the whole tape] and M_ν = E_q[m_ν m_ν']. The ratio of the two laws of the tape is 1 + v·m_ν, so exactly, for any steering and any way of learning,
+
+    χ²(true law of the tape ‖ claimed law)  =  v' M_ν v.
+
+Let g = E_q[ f · (J_θ(σ) − J_θ(π)) ]. What the belief gets wrong about σ against π is exactly v·g, and
+
+    | v·g |  ≤  Γ √χ²_π,        Γ² = g' M_π† g   (infinite if g is outside the range of M_π).
+
+This uses the agent's own tape only, and it is sharp. **Only one direction has to be visible: the one in which σ and π differ in pay.** Everything else about the body may stay unknown. The tape statistic that shows it best is ψ = g' M_π† m_π. With finitely many bodies and no noise it exists exactly when all bodies that give the agent the same tape also agree on J(σ) − J(π). No statistic of the agent's own rows can check that. It has to come from how the body is built.
+
+These are facts about the true laws, not a way to compute g.
+
 ## The size of a try, from pay alone
 
 θ = ±1 is hidden, equally likely to the agent. A first move x costs k x²/2 and shows a sign with mean θ x/√(s² + x²). A last act b in [−1, 1] shows a sign with mean θb and pays that sign less b²/2. Against an agent told θ the loss is exactly
