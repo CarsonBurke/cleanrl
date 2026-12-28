@@ -56,3 +56,11 @@ H' being the part of H the next row would not have told. Both parts are at least
 - Means over rows are under the belief at the lived place. They are one-step Gaussian averages, in closed form only for simple V. Rows of one life stand in for them only in part.
 - Ψ has one number per unknown weight, D one per pair. D is only read as D : T_dot = 2 tr(A_dot C' D G), so only D times the columns of G is needed, one for each number in a row (18). How to carry it cheaply is open.
 - Agents v1 to v6 have none of the three rows: their critic is the worth of the *present* way over places alone. Their actor climbs the first line of the slope only.
+
+## What form can hold it
+
+(Astra; formulas checked by hand, not yet refereed.)
+
+- **One case closes.** Place moves as Fx + Ba + Lθ + noise, any other rows are linear in θ, neither loading depends on place or act, pay is quadratic and bends down in the act, no limits. Then V is quadratic in (place, mean) plus one number that depends on C alone. The agent steers but has no say in what it learns.
+- **As soon as the act decides what is learnt, no fixed finite list of belief features will do** with weights that depend on place. Two cases show it. (1) Place moves to (x + θ)a and must reach 1 at cost da²/2: with t = x + m, l = C + d, V = −½ + t²/[2(l + t²)], a different curve in m for each x. (2) An act shows aθ + noise s at cost k(x)a²/2, before max_b(bθ − b²/2): V = m²/2 + (C − s√k(x))₊²/(2C), with a kink at a different C for each x. The last term is all that learning is worth. A nonlinear formula can still be short, as these two are.
+- **Three functions of place, (h, Ψ, D), do not fix V near a belief even to second order.** V_mm is missing, or V_C, since D only holds V_mm − 2V_C. *Example:* a last pay of E[θ²] − C₀ has h = Ψ = D = 0 at (0, C₀), like no pay at all, and V_mm = 2. The lead had proposed those three as an agent. For one row at a fixed task the missing part averages out; where it depends on where the row lands it need not.
