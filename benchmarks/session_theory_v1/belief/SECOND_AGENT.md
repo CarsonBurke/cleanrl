@@ -48,6 +48,19 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 - **How much the landing tells against the pay cannot be had from counting 17 and 1.** The share can be anything from 0 to 1, and which is read first changes it: with θ and Z independent of equal variance, pay = Z and landing = θ + Z, pay alone tells nothing of θ, the landing half, both all of it. It has to be measured under a law.
 - *The value equation does not tie worth to body by itself.* A row of it ties them along that row only. At rest with pay θa − ½a² it reads 0 = 0 whatever slope the worth is given. If a wrong later act â stands in for the body's own best act a*, the √(2F) computed with â is off by at most the root mean square of â − a*, measured in K.
 
+**What the best way's equation fixes on a narrow band of acts** (Astra; example checked by hand, not refereed). Let pay and landing be known exactly at every place for all acts within a band around m(s), and q be one concave quadratic.
+
+- *Given V, all else follows.* For each s, Y_s(a) = pay + V(landing) must be a concave quadratic on the band. Its continuation to the whole motor box is then unique, and max Q_s − V(s) must be one constant, g. So the size of the loss is not free, as the lead had guessed. On a finite tape with misses it is only loosely held, since reading a bend from a band of width ε multiplies errors by 1/ε².
+- **V itself can stay open, and with it the direction of the best act.** Places and acts in [−1, 1], m = 0, band |a| < .2, landing 2a there, pay −½(a − x/2)². For every |β| < ¼ this fits all rows exactly, with the bend known and tops inside the box:
+
+      V = βx,   g = 2β²,   loss = ½(a − x/2 − 2β)².
+
+  The best act at x = 0 is 2β, of either sign. Each β is true of some bounded body that is the same on the band and differs outside it.
+- *The way held is pinned there:* g = 0 and V = −x²/8, and its gain over itself for acts in the band. It says truly what is so now and not which far way is better.
+- *What removes the freedom:* that all the best acts lie inside the band, with bounded V and one common recurrent set of places. Or knowledge of the body outside it.
+
+So good forecasts of pay on lived rows cannot vouch for the best way's equation, by proof and not only by suspicion.
+
 *What a move does, exactly, for a given body.* With P the way's landing operator, μ its visits, Rf the summed excess of f over its mean along the way, L = ∂_aP, b = u'd for a move d:
 
     slope of g:        μ[b]
