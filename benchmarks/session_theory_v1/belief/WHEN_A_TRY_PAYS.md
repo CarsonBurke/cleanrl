@@ -134,6 +134,18 @@ The last sum is what a wrong worth of places costs; with p = H_x worked backward
 
 So lived rows fix L only as far as the belief gets the body's slopes right. In `../THEORY.md`, slopes of a learnt landing agreed with the true ones at cosine .43 to .70 only.
 
+### What remains unknown on an exact tape is slopes, and one path does not show their worth
+
+(Astra, `proofs/AstraMixedSlope.md`; main steps checked by hand, not yet refereed.)
+
+- **Every body still possible repeats the old life exactly,** if rows are exact, as HalfCheetah's are, and the same rule runs from the same start. So nothing is uncertain about the lived walk. What is uncertain is how it would have changed: the body's slopes at the lived places. The learnt function's covariance with a new row is 0 at each lived place, and its slope there need not be.
+- **For a body linear in its unknowns, the slope g of the lived stretch's pay in the rule's settings is a polynomial in them,** with at most one factor a turn. The worth of a reading Y then has an exact finite formula. One derivative at the mean body gives it exactly only if the uncertain slopes at different turns are independent and Y bears on one of them. With g = Z₁Z₂ and Y = (Z₁ + Z₂)/√2 that derivative is 0 and the worth is ¼. The bound for the general case grows with the product of the slopes along the walk.
+- **Contacts can hide the whole of it.** For pay max(ψ − Z, 0) at ψ = 0 the slope in ψ jumps as Z passes 0. Its derivative in Z is 0 almost everywhere, while the true link is −1/√(2π).
+- **It prices the lived stretch again, not the next one.** If the rule moves the place to x = ψ, where pay is xM(ρX + √(1 − ρ²)Z) − x²/2, no lived row tells ρ = 0 from ρ = 1, and having read X is worth ρ²M²/2. That link must come from the belief.
+- **Many readings before one choice** are worth the sum of the variance each takes off, given those before it. An exact repeat adds 0. When the choice itself changes from turn to turn, adding up full future worths is not valid.
+
+**What I take from this:** following slopes along one path is exact mathematics and a poor way to build the agent here. It needs slopes the belief gets only partly right, it multiplies them over a thousand turns, and it can miss contacts altogether.
+
 ## Which doubt a try resolves: line and leftover
 
 Let the body be f = Xβ + g, a line plus an unknown function g with prior variance K, both learnt jointly from the rows W. For any linear reading L of the body
