@@ -2,7 +2,8 @@
 
 A stuck life is replayed exactly from its seed. For ``donor_episodes`` whole episodes from episode ``donor_from`` on, the acts issued are a saved donor rule's, with the life's
 own size of noise. The life's learner is left as it is and learns every turn from the rows really lived, before, during and after. Then it acts alone to the end of the life.
-What it earns alone afterwards, less what the untouched life earns, is what those rows were worth to this learner. Up to the fork a life must repeat the saved one to the bit.
+Or (``reborn``) nobody steps in, and at the fork the nets named start again from newborn weights while every row lived is kept: is a life held where it is by its weights or by
+its rows? What it earns alone afterwards, less what the untouched life earns, is what those rows were worth to this learner. Up to the fork a life must repeat the saved one to the bit.
 
 --learner v5: one_life_neural_v5_lives; --learner windows: one_life_windows_v5 (carry, window).
 """
@@ -33,6 +34,9 @@ class Args(windows.Args):
     """turns of each of those episodes, from its start, that the donor acts"""
     donor_std: float = -1.0
     """noise of the donor's acts; below 0: the life's own"""
+    reborn: str = ""
+    """both, actor or worth: what starts again at the end of episode donor_from - 1, its Adam too"""
+    reborn_seed: int = 1
 
 
 class Donor:
@@ -68,8 +72,30 @@ def handed(parent):
             start = sum(self.columns)
             self.reached = self.inbox[:, start : start + self.columns[0]]  # where the next act is taken
 
+        @torch.no_grad()
+        def bear(self, d, v):
+            """New weights and an empty Adam for life d. Between two turns' graphs, in place."""
+            torch.cuda.synchronize()
+            torch.manual_seed(v.reborn_seed)
+            O, A = self.columns[:2]
+            new = base.WorthNet(O, A, v.q_width), base.ActorNet(O, A, v.act_width)
+            for name, flat, old, net in zip(("worth", "actor"), (self.worth, self.actor), self.modules[d], new):
+                if v.reborn in ("both", name):
+                    for p, q in zip(old.parameters(), net.parameters()):
+                        p.copy_(q)
+                    flat.sync()
+                    mine = slice(d * flat.group, (d + 1) * flat.group)
+                    for x in (flat.M, flat.V, flat.steps):
+                        x[mine] = 0
+            if v.reborn != "actor":
+                self.rho[d] = 0
+            torch.cuda.synchronize()
+
         def act(self):
             acts, (ep, turn) = super().act(), divmod(self.turn_count, EPISODE)
+            for d, v in enumerate(self.variants):
+                if v.reborn and (ep, turn) == (v.donor_from, 0):
+                    self.bear(d, v)
             for d, (v, donor) in enumerate(zip(self.variants, self.donors)):
                 if donor and 0 <= ep - v.donor_from < v.donor_episodes and turn < v.donor_turns:
                     acts[d] = donor(self.reached[d])
