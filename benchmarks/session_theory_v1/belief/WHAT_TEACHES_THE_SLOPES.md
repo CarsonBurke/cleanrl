@@ -479,18 +479,20 @@ Can a net whose worth V is learnt together with the act part explain the pay of 
 
 ### The held way refitted with a solver that finds the ramp (jobs 49353 to 49357)
 
-This settles what the correction box left open for the held way. Before any score was read, the solver had to find a planted ramp of +96.4 in V on the real rows. In the setting used by arm A (φ = 0, act part with a term in |e|²) it came within .3 to 3.3% on all four agents; in two other settings the worst were 11% and 19%. The rule was fixed beforehand: arm A (white misses) or B (φ by evidence) must get the held gain over 100 turns of the next episode, centred, below 50% in at least 3 of 4 agents and below LifeQ in at least 2 of 4.
+> **Correction: the 16,000-row results of arms A, B and C are void.** Neon found it in its own code (jobs 49358, 49360). At that size only, the search over φ and the act part's prior ran in FP32. A residual lost all its digits and was held at a floor, equally at every setting, so the search always chose φ = 0 with no act part and a far too small ridge. In exact arithmetic, on the one agent checked, φ = 1 fits better than φ = 0 by about 15,000 in twice the log chance. The fixed rule was set on these rows, so **it has no verdict yet**. One exact rerun with the same rule and guesses decides it. The 4,000-row fits and both "V only" arms used FP64 and stand. At 4,000 rows A was below 50% in 1 of 4 and below LifeQ in 1 of 4, B in 1 and 2 of 4, so both miss the rule there, and B chose φ = 1 in 4 of 4. Below, everything on A, B and C at 16,000 rows, with the guesses scored on it, is struck until the rerun. The text also swapped two names: A (φ = 0) has misses that add up along the row, C (φ = 1) has white misses.
+
+This settles what the correction box left open for the held way. Before any score was read, the solver had to find a planted ramp of +96.4 in V on the real rows. In the setting used by arm A (φ = 0, act part with a term in |e|²) it came within .3 to 3.3% on all four agents; in two other settings the worst were 11% and 19%. The rule was fixed beforehand: arm A (φ = 0) or B (φ by evidence) must get the held gain over 100 turns of the next episode, centred, below 50% in at least 3 of 4 agents and below LifeQ in at least 2 of 4.
 
 | error, 16,000 rows | agent 1, ep 19 | agent 1, ep 39 | agent 2, ep 19 | agent 2, ep 39 | below 50% | below LifeQ |
 |---|---|---|---|---|---|---|
 | LifeQ | 25.6 | 22.9 | 68.4 | 57.1 | | |
-| A, φ = 0 | 37.2 | 49.3 | 69.1 | 32.0 | 3 | 1 |
-| B, φ by evidence | 39.6 | 53.9 | 69.3 | 37.2 | 2 | 1 |
-| C, φ = 1 | 43.5 | 61.4 | 78.7 | 57.4 | 1 | 0 |
+| A, φ = 0 (void) | 37.2 | 49.3 | 69.1 | 32.0 | 3 | 1 |
+| B, φ by evidence (void) | 39.6 | 53.9 | 69.3 | 37.2 | 2 | 1 |
+| C, φ = 1 (void) | 43.5 | 61.4 | 78.7 | 57.4 | 1 | 0 |
 | V only, held landings from a learnt body | 39.2 | 73.8 | 73.2 | 67.6 | 1 | 0 |
 | V only, anchored landings | 40.7 | 62.7 | 71.2 | 59.6 | 1 | 0 |
 
-**It fails**, narrowly in one place (69.1 against 68.4) and clearly by the count. With 4,000 rows A and B fail too. By the rule we stop fitting a free V to the held equation on this agent's rows.
+(Void, see the correction.) It failed, narrowly in one place (69.1 against 68.4) and clearly by the count. With 4,000 rows A and B fail too, and that stands.
 
 - *What it is not.* Not the optimiser of before: the ramp was found. It is still one kind of agent, two lives, one network size, 16 episodes.
 - *V stays too flat.* In arms A, B and C the fitted V rises by 4 to 21 over the first 100 turns, where the rows of the next episode ask for about 44 to 145. Leaving out the act part gives rises of −44 to +338 with φ = 0, with errors of 396 to 2,858%.
