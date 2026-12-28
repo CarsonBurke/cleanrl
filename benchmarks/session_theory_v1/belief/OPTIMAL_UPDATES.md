@@ -61,24 +61,26 @@ All three bars are crossed, so this version is dropped. It does not refute updat
 
 So the claim "an optimal agent has no learning rates" stands as theory, and we have no cheap net that lives up to it.
 
-## If the rule can be rewritten freely each turn, its old weights are worth nothing
+## If the rule can be rewritten freely each turn, its old weights are only a store for work already done
 
-(Astra; checked by hand, not yet refereed.) Let each turn set the actor's weights to any v, act by π(z; v), and set them anew next turn. Going backwards from the last turn, the most that can still be earned depends on z = (place, belief) and **not on the old weights**. So:
+(Astra; refereed.) Let each turn set the actor's weights to any v, act by π(z; v), and set them anew next turn. Going backwards from the last turn, the most that can still be earned depends on z = (place, belief) and **not on the old weights**. So, if the write is free, every turn can reach the same acts and working out has no limit:
 
-- **There is no best update of the actor apart from the best act now.** A write is worth Q(z, π(z; v)), nothing more. Its bend is that of this one act seen through the weights, at most 6 directions here, and nothing is summed over places still to come. The lead expected such a sum. It belongs to another case, below.
-- **The actor's weights are a store for work already done,** not part of the state. The body's weights and their uncertainty are.
+- **There is no best update of the actor apart from the best act now.** A write is worth Q(z, π(z; v)), nothing more. Its bend is that of this one act seen through the weights, at most 6 directions here where the slope in the act is zero, and nothing is summed over places still to come. The lead expected such a sum. It belongs to another case, below.
+- The actor's weights are not part of the state. The body's weights and their uncertainty are.
 - A limit on the act, or a net whose act no longer moves with its weights there, still costs.
 
 **If a write must last,** because later turns cannot redo it or can only do so by a set rule, later turns do enter. Let the pay of the whole life be J0 + f'd − d'Kd/2 in the present write d₀ and later ones d_F. A write that is never revised uses its own bend K₀₀. With later writes free to make up for it, the best present one is
 
     d₀ = K_eff⁻¹ f_eff,   K_eff = K₀₀ − K₀F K_FF⁻¹ K_F0,   f_eff = f₀ − K₀F K_FF⁻¹ f_F.
 
+K_FF must bend the right way. If later writes follow a set rule d_F = Bd₀ instead, K = K₀₀ + K₀F B + B'K_F0 + B'K_FF B and f = f₀ + B'f_F. If they answer to news, read d_F as rules.
+
 K⁻¹ × the *change* in slope, as above, supposes the old slope was already zero and the surface quadratic.
 
-**One slope never tells the size of the step.** For Q = ua − ka²/2 at a = 0 the slope is u for every k and the best move u/k. So the step must come from Q itself, as a function of the act, and not from a slope with a rate beside it. That is the sense in which a learning rate is not optimal: it stands in for a bend nobody looked at.
+**One slope never tells the size of the step.** For Q = ua − ka²/2 at a = 0 the slope is u for every k and the best move u/k. So the step has to come from Q, or its slope, *as a function of the act*. For an actor whose worth is right, a learning rate stands in for a bend nobody looked at. In our agents it also stands in for doubt about the slope: with a noisy slope the best step is smaller than u/k.
 
-**For a write that lasts, near the best rule, the sum over later places is right after all** (Astra; checked by hand, not yet refereed). Let the rule be the best one at each state it can meet, and d any small smooth change of its weights and later writes. With R_i d the change this makes to act i at the *same* state, counting how much of it survives later writes, and K_i the bend of the best worth in that act, the loss is to second order
+**For a write that lasts, near the best rule, the sum over later places is right after all** (Astra; refereed). Let the rule be the best one at every state the *changed* walk can meet, worth be smooth, and d any small smooth change of its weights and later writes. With R_i d the change this makes to act i at the *same* state, counting how much of it survives later writes, and K_i the bend of the best worth in that act, the loss is to second order
 
     ½ E Σ |R_i d|² in the measure K_i.
 
-*Why.* The loss is the sum of the gaps in worth along the changed life. Each gap is 0 with slope 0 before the change, so that the change also moves the walk enters only at third order. ∎ Only acts that no later write can put right are charged. Away from the best rule, or with an act pushed into a limit, this need not hold.
+*Why.* The loss is the sum of the gaps in worth along the changed life. Each gap is 0 with slope 0 before the change, so that the change also moves the walk enters only at third order. ∎ Only acts that no later write can put right are charged. Away from the best rule, or with an act pushed into a limit, this need not hold. Being best only at the places met is not enough: let a cost a²/2 and move the place to a, then −(c − place)²/2 be paid. With c = 0 kept, shifting a by d loses d², twice what the sum says.

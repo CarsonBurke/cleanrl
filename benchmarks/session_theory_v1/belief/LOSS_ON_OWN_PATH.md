@@ -34,11 +34,11 @@ Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the fi
 
 **It is silent on failing to look at all.** Turn 1 shows Y = aθ + noise at cost ka²/2, turn 2 pays cθ − c²/2, all variances 1. At a = 0 every slope is 0, yet for k = .5 the best a is .64 and the loss .043. Worth bends *up* at 0 there: a false top. And f counts learning only as far as the agent's later acts already answer to it. If they ignore the belief, that worth sits in TH and in the later losses.
 
-**The bend sees what the slope does not** (Astra; checked by hand). If a row at rest shows nothing about θ and an act of size t in direction u shows A_u θ t + noise of variance R, landing unchanged, the worth of acts bends at rest by
+**The bend sees what the slope does not** (Astra; checked by hand). If a row at rest shows nothing about θ and an act of size t in direction u shows A_u θ t + noise of variance R, the landing depending on neither act nor answer, the worth of acts bends at rest by
 
     pay's own bend  +  D_next : [C A_u' R⁻¹ A_u C],      D from `ONE_CRITIC.md`.
 
-In the example, with variances v and s², that is λ = v²/s² − k. **Rest is a false top exactly when λ > 0,** and the loss is then (√(v²/s²) − √k)² s²/(2v) = .043. So the bound can take the bend in as well: where √Δ_i ≤ α |slope| + β × (upward bend) + e_i, add β × (upward bend) to w_i and charge only e_i as unseen. The price is one more thing no own row shows: at the only belief ever held here, every later gap and its slope is 0 and only its second derivative is not. With contacts, a better act a finite step away can stay hidden though every derivative is known.
+In the example, with variances v and s², that is λ = v²/s² − k. **Here rest is a false top exactly when λ > 0.** (In general λ > 0 proves it is no top, and λ ≤ 0 does not prove it is one.) The loss is then (√(v²/s²) − √k)² s²/(2v) = .043. So the bound can take the bend in as well: where √Δ_i ≤ α |slope| + β × (upward bend) + e_i, add β × (upward bend) to w_i and charge only e_i as unseen. The price is one more thing no own row shows: at the only belief ever held here, every later gap and its slope is 0 and only its second derivative is not. With contacts, a better act a finite step away can stay hidden though every derivative is known.
 
 ## How it grows with the length of life
 
@@ -56,33 +56,44 @@ If nudges are gone after k turns, the same holds, again for a known body, with f
 
 ### Through the belief
 
-(The counterexample is Astra's, the bound the lead's; numbers checked, not yet refereed.) Leave out the place and suppose a nudge to the belief is carried on whole. Then M_ij ≤ g_i h_j for all later j: g_i is how far act i can shift what will be believed, h_j how much the loss of act j answers to that. Exactly,
+(The counterexample is Astra's, the bound the lead's; refereed.) Leave out the place and suppose a nudge to the belief is carried on whole. Then M_ij ≤ g_i h_j for all later j: g_i is how far act i can shift what will be believed, h_j how much the loss of act j answers to that. Exactly,
 
-    (I − M)⁻¹ at (i, j)  =  g_i h_j Π_{i<k<j} (1 + g_k h_k)      when M_ij = g_i h_j.
+    (I − M)⁻¹ at (i, j)  =  g_i h_j Π_{i<k<j} (1 + g_k h_k)      for j > i, when M_ij = g_i h_j.
 
-So the relays multiply by at most exp(Σ g_k h_k). **They die out only as acts stop being able to shift the belief.** If g_k h_k falls like c/k, as it would when uncertainty falls like 1/k, the factor grows like N^c and not like (1 + γ)^N. If the sum is finite, relays cost a fixed factor.
+So the relays multiply by at most exp(Σ g_k h_k). They die out as acts stop being able to shift the belief, or as later losses stop answering to it. How fast depends on what limits a row:
 
-Even with no relays one shift reaches every later act, and the plain sum g_i Σ_j h_j w_j is left: up to √N times the size of w.
+- Where row noise does, g falls like the uncertainty. If that is 1/k and h stays level, the factor grows like N^c and not like (1 + γ)^N.
+- **In a nearly exact body, as here, g falls like the root of the uncertainty.** The factor then grows like exp(2c√N), about 10¹³ for c = .5 and 1,000 turns. Directions not yet tried don't fall at all.
 
-**That part cannot be paid for out of the uncertainty removed.** The lead hoped so, since only so much can be removed in a life. *Counterexample:* θ ~ N(0, 1). The first act shows (a + 1/N)θ + noise. Then N times Y_j = θ/N² + noise is seen and bN²Y_j − b²/2 is paid. The first act's own pay is set so that its worth is quadratic with bend 1. The agent always plays 0. Then its slope on turn 1 is 0, all leftover slopes squared sum to about 1/(2N), the uncertainty removed goes like 1/N², and the loss is about ½ for every N. What the first act could have taught is tiny, and it would have been used N times.
+Even with no relays one shift reaches every later act, and the plain sum g_i Σ_j h_j w_j is left: up to √N times the size of w for one early shift, and up to order N if every act shifts the belief alike.
 
-### The statement that does not grow with life
+**That part cannot be paid for out of the uncertainty removed on the lived path.** The lead hoped so, since only so much can be removed in a life. *Counterexample:* θ ~ N(0, 1). The first act shows (a + 1/N)θ + noise. Then N times Y_j = θ/N² + noise is seen and bN²Y_j − b²/2 is paid. The first act's own pay is set so that its worth is quadratic with bend 1. The agent always plays 0. Then its slope on turn 1 is 0, all leftover slopes squared sum to about 1/(2N), the uncertainty removed goes like 1/N², and the loss is about ½ for every N. What the act taken taught is tiny. The best act, near 1, would have removed half of all the uncertainty, and that would have been used N times.
 
-(Astra; checked by hand, not yet refereed.) Let π be the agent's own way of going on, a its first act, b the Bayes-optimal one, D(b) what the best later way gains from what b teaches, against the best later way without it. If under π the act a is within δ of b, and after b the agent's later acts fall short of the best by at most ε D(b), then
+### A statement that does not grow with life, for a given worth of the lesson
+
+(Astra; refereed.) Let π be the agent's own way of going on, a its first act, b the Bayes-optimal one, D(b) what the best later way gains from what b teaches, against the best later way without it. If under π the act a is within δ of b, and after b the agent's later acts fall short of the best by at most ε D(b), then
 
     loss  =  Q^π(b) − Q^π(a) + (shortfall of π after b)  ≤  δ + ε D(b).
 
-For quadratic later tasks on rows the acts do not steer, later acts that miss the best *response* by a share e of it give ε = e². **An agent that uses 95% of what it knows loses a quarter of a percent of what the lesson is worth,** and no count of turns enters.
+For quadratic later tasks on rows the acts do not steer, later acts that miss the best *response to this lesson* by a share e, and nothing else, give ε = e². **An agent whose later acts make 95% of the best response loses a quarter of a percent of the lesson's worth before its cost.** (Throwing away 5% of the information loses 5% instead.)
+
+**That can still be nearly everything there was to gain,** since D(b) may itself grow with life. In the family above, with its first pay kept and e = .05:
+
+| turns | D(b) | .0025 × D(b) | net gain of the best way | share of it lost by the best first act for such an agent |
+|---|---|---|---|---|
+| 100 | 25 | .06 | .50 | under 1% |
+| 1,000 | 250 | .63 | .50 | about 45% |
+| 10,000 | 2,500 | 6.3 | .50 | about 92% |
 
 **When acts steer, a share held at every turn is not yet a share of the whole.** Let β be the best way that goes on without the lesson, d_π and d_β the gaps in worth of the two at a state, F the gap between the best way and β. If d_π ≤ e² d_β at every turn of the agent's walk after b, then
 
     shortfall  ≤  e² D / (1 − ρ),      whenever  E_π Σ (next F under π − next F under β)  ≤  ρ E_π Σ d_β,   ρ < 1.
 
-The term is 0 if both walks meet the same tasks. It is needed: *example,* N signs are told at once, each turn asks for a fresh one at stake s, and s falls to 0 for good if the act is 0. Without the lesson the best is to act 0, lose 1 and be done. An agent that answers (1 − e) of each sign loses e² a turn and keeps the stakes alive, N e² in all. Using the lesson well led to more places where it was needed. ρ is not measured for HalfCheetah.
+The term is 0 if both walks meet the same tasks. It is needed: *example,* N signs are told at once, each turn asks for a fresh one, loses s(sign − act)², and s falls to 0 for good if the act is 0. Without the lesson the best is to act 0, lose 1 and be done. An agent that answers (1 − e) of each sign loses e² a turn and keeps the stakes alive, N e² in all. Using the lesson well led to more places where it was needed. ρ is not measured for HalfCheetah.
 
-Two catches. D(b) is the worth of the lesson before its cost, which can be far more than the net gain. And the share has to hold **after the act not taken**, at beliefs the agent has not had. Being right on the lived branch is not enough: in the family above with later acts (1 − e)m and a limit on a, the act 0 is truly best under the agent's own way of going on, and the loss still outgrows the leftover slopes without bound as N grows.
+The share also has to hold **after the act not taken**, at beliefs the agent has not had.
 
-So the thing to ask of an agent is **a rule and a critic that answer rightly to beliefs it has not had yet**, and not only small slopes where it has been. That is a matter of their form, as own rows cannot show it.
+So what one would like from an agent is **a rule and a critic that answer rightly to beliefs it has not had yet**, and not only small slopes where it has been. With a small δ that is sufficient; it is not shown to be necessary. Own rows can refute it and cannot certify it, so much rests on the form.
 
 ## What it says about the agent we want
 
