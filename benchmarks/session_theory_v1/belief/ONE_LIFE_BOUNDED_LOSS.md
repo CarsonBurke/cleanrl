@@ -312,3 +312,13 @@ Today's belief is theta ~ N(m, C). The act a gives the landing Y = f(a) + A(a)(t
 Everything to the left of the colons comes from the belief in closed form. The rest is the value's slopes and bends. Nothing is added to the return.
 
 *Two checks.* theta standard normal in 2D, Y = cos(a) theta_1 + sin(a) theta_2, no noise. If the last pay is theta_1^2, which no later act can change, then V = M_1^2 + P_11 and the two parts of term 4 cancel: the lesson is worth nothing. If it is max over d of 2 d theta_1 - d^2, then V = M_1^2, and term 4, -sin(2a), is the whole answer. So the bend in the mean alone misprices learning; what the held variance does to the value must come off.
+
+### The same derivative from one real landing (Astra)
+
+With S of full rank, take the landing that really came, e = Y - f(a), and u = 1/2 S. S^-1 e. Then
+
+    F_a + (f. + u) . F_Y + (K. e + K u) . F_M - T. : F_P
+
+has average exactly dJ. *Why:* moving every landing by f. + u turns the Gaussian for a into the Gaussian for a + da, since E[u e' + e u'] = S. ; M and P follow through the write. So one turn's own surprise carries the whole derivative, the worth of learning included. It needs no second derivatives and no landing that didn't happen. Checked on a two-number landing with a three-number belief and a made-up F (`bamdp/one_row_slope_check.py`).
+
+*What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic F must be fixed before the row is seen; one already taught on this very landing gives a biased slope. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left.
