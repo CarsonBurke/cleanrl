@@ -459,3 +459,11 @@ Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. 
 - *Nor is the bend cheaper.* Reading J'' with errors that multiply needs four functions: h, h', and the first and second change of the visits. With L = I − γP, a(v) = r' + γP'v, b(v) = r'' + γP''v, u for h', ĝ and k̂ for the changes, it is d[b(v) + 2γP'u + 2ĝ(a(v) − Lu) + k̂(r − Lv)] (checked by number). The whole move needs two, v and Ĝ.
 - *Acts at their limits* need no special care in the whole-move equation, as it uses the acts really issued. A slope-and-bend formula must add a jump at every place where an act meets its limit.
 - *Limits.* The state must be sufficient, with the belief's own write in it if the body is hidden: one averaged body put in throughout is in general biased. The old visits must cover the new ones, or the features must be closed on the tests that matter. An error in the one-turn law enters to first order, d_0[(1 + Ĝ)(Δr_1 + γΔP_1 v) − Δr_0], and nothing multiplies it down.
+
+**A changed way read as a changed body** (Astra; checked by simulation, not refereed). In the same linear Gaussian setting, with features closed under every way considered, E_{π_t} X = D_t φ, a way's worth depends on way and body only through Z_t = D_t'Θ, by one function F. So the old way in a body drawn from the law of Z_t is worth what the new way is worth in ours. With L_t the ratio of the two laws of Z and rows lived by the *old* way,
+
+    J_b(π_t) − J_b(π_0) = E_{b, old} Σ γⁱ pay_i [E_b(L_t | rows through i) − 1].
+
+The weight is the ratio of two forecast scores of the same rows, under the prior and under the prior shifted to M + H(D_t − D_0)'M, C + H(D_t'CD_t − D_0'CD_0)H', H = CD_0(D_0'CD_0)†. Two rank-one writes a row; no critic, no visit weight, and it holds for acts without noise.
+
+- *It is exact on average over bodies and, I expect, of no use for one known body* (lead). A life has one body, and its rows do not average over the belief. The two laws part as the belief sharpens: for a fixed change of way the shift is a fixed number of units while the spread falls like 1/√n, so the ratio grows without limit. It says where a change of way *can* be read without trying it: within what is still unsure about the body.
