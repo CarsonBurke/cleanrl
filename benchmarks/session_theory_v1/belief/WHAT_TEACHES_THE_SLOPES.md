@@ -419,14 +419,16 @@ The agent the proofs describe, read once from each tape: features x = χ(s, a), 
 
 | agent | true | life's critic | claim | its own sd | widths off |
 |---|---|---|---|---|---|
-| v4 15→19 | +.163 | +.479 | −.524 | .645 | 1.1 |
-| v4 29→39 | +.577 | +.632 | +.831 | .423 | .6 |
+| v4 15→19 | +.163 | +.479 | −.524 | .318 | 2.2 |
+| v4 29→39 | +.577 | +.632 | +.831 | .269 | .9 |
 | nudge1 15→19 | +.125 | +.194 | explodes, radius 1.14 | – | – |
-| nudge1 29→39 | +.090 | +.191 | +.073 | not computed (printed 0) | – |
-| nudge2 15→19 | +.047 | +.200 | +.107 | .126 | .5 |
-| nudge2 29→39 | +.117 | +.193 | +.128 | .046 | .2 |
+| nudge1 29→39 | +.090 | +.191 | +.073 | .057 | .3 |
+| nudge2 15→19 | +.047 | +.200 | +.107 | .028 | 2.2 |
+| nudge2 29→39 | +.117 | +.193 | +.128 | .026 | .4 |
 
-- *Where its sd could be computed it is honest in 4/4,* against 7–18 widths off for the linear belief with independent noise. Four cases from two lives are few, and the scale of the sd rests on the kernel.
+The widths are from job 49326, which takes the variance as one square and not as a difference; the first run's (.645, .423, 0, .126, .046) were wrong.
+
+- *It is much nearer to honest:* .3 to 2.2 widths off in the five cases with an sd, two of them above 2, against 7–18 for the linear belief with independent noise. Two above 2 in five hints it is still somewhat too sure. The cases come from three lives, and the scale of the sd rests on the kernel.
 - *In three of four v5 cases its claim is nearer the truth than the life's own critic,* missing by .01–.06 against .08–.15. In v4 it is further off both times.
 - *It is not a repair.* In one case the mean body blows up. The kernel is a measuring device: it installs smoothness by hand.
 - Guesses. Lead: landing share above .5 in 5+ (60%), right on the raw landing (5/6), wrong on the critic's features (0/6); nearer than the older features' plug-in in 4+ (60%), right, 4/6; nearer than the critic in 3+ (30%), right, 3/6; forecasts within 10% in 4+ (55%), right; where they differ more the newer wins, no case. Neon: within 10% in 5–6 (75%), right; newer wins later 5–6 (80%), wrong, 3/6; pay share 6/6 (85%), wrong, 4/6; landing features 5–6 (75%), wrong; kernel 4–5 (65%) right, 3/6 (45%) right, radius ≥ 1 in 2–3 (60%) right.
