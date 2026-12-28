@@ -332,3 +332,23 @@ and with misses of light tails (scale σ) the last length squared is at most σ�
 - λ_i is the number that matters: **how well the tape reads what this act is about to use.** Two things make it large. The acts' directions were not lived (the counterexample above, λ infinite), or V = x − γy nearly cancels a direction that x reads well.
 - *It answers the doubt about the belief, in the simplest case.* Let the lived signal along one direction fade as x_i = 1/√i, so the tape knows only log i about it. If the act's need fades alike, W_i = 1/√i, then Σλ_i grows like log log T: next to nothing is lost. If the need stays, W_i = 1, it is about T/log T. A belief that settles stops teaching its own worth, and as long as acts stop needing that worth equally fast, one life is enough.
 - Not shown: that need and signal do fade alike on a given body, or that A_sec stays well behaved with a network's features.
+
+## The effect of an act over many turns from two pays
+
+(Astra; proof checked by hand, identity by number on a 12-state body. Not yet refereed.)
+
+Let P be the one-step law of the way that goes on afterwards, the same at every turn, on states that are enough (place and carried belief). Starting from places μ, one act is changed in a given direction. It changes the pay of that turn by ṙ and the law of the next state by d = μṖ, which one step of a smooth sure body gives as h ↦ E_μ ∇h(landing)·Bu. Let g solve, over lived starts λ,
+
+    E_λ g(Z₀)[h(Z₀) − h(Z₁)] = d h     for every test function h that matters.
+
+Only single steps enter here. Then for any number of turns N, exactly,
+
+    slope of the N-turn pay = μṙ + E_λ g(Z₀)[pay₀ − pay_{N−1}].
+
+*Why.* The change of later pay is d h for h = Σ_{j≤N−2} P^j r. Put this h in the equation: h − Ph telescopes to r − P^{N−1}r. ∎
+
+- **The noise need not grow with the horizon.** One reading has spread at most sd(ṙ) + range(pay)·‖g‖, whatever N. A sum of N pays would have the noise of all of them.
+- With λ = μ the way's own long-run visits, g is how the visits answer a *lasting* change, and the mean pay's slope is E_μ[ṙ + g(Z₀)(pay₀ − mean of the N pays)].
+- **When it works:** for pay tests of any shape, exactly when d can be written as such a g of finite size. If the change sits on something that never fades, the noise grows like N². Smooth landings alone do not promise it. This is about what the change moves, not about the critic.
+- The size ‖g‖ is thus the price of knowing a claim: about (range(pay)·‖g‖/claim)² lived rows, if rows were independent.
+- Not free: g has to be found from the rows too, and with the same linear features for g and for worth this gives the same number as solving the way's own equation. What is new is the account of the noise. It prices a given change and does not choose one.
