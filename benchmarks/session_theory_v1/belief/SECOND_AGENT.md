@@ -1110,6 +1110,26 @@ So a promise can fail in four ways: a wrong slope in the act, a miss e that grow
 
   The direction is right in all eight (three are within two standard errors of nothing). The promise is 2 to 14 times too large. The grade agrees with the truth within noise in seven of eight. And the bend is as large as the slope already at rms .03, which is .27 nats of change a turn under this noise. So the loss of a small step is a right direction, an inflated promise and an unseen bend together. The free critic's promises grow faster than in line with the step, so it sees no bend at all.
 
+**One equation for any lived row, and what weighting of its misses does.** In a sure body the held way's worth V and centred act part A (E_p A(x, ·) = 0) satisfy, with no discount,
+
+  r − ρ + V(x') − V(x) − A(x, a) = 0   for every act a, whoever chose it.
+
+So old rows need no reweighting, and the full gradient of the squared miss is fair, as there is no luck in the landing. The true pair makes every weighting of the misses zero. Which weighting a finite fit should use is then a question of what the fit gets wrong.
+
+- *Tried* (measurement only; 17 passes of the held way with noise .1 to fit, 3 unseen to choose when to stop, 40 new ones to judge; a step of rms .02 along the fitted slope; true slope per turn):
+
+| fit | life 0 | life 1 | life 2 | life 3 |
+|---|---|---|---|---|
+| nets, miss of single turns | .008 ± .015 | .008 ± .005 | .005 ± .004 | −.001 ± .009 |
+| nets, miss summed over 32 turns | .023 ± .009 | .031 ± .006 | .030 ± .008 | .026 ± .012 |
+| the same with weight decay | .032 ± .005 | .040 ± .004 | .021 ± .004 | .057 ± .005 |
+| nets, one turn, landing held fixed | −.016 ± .059 | .025 ± .006 | .020 ± .005 | −.034 ± .018 |
+| Gaussian process, single turns, solved exactly | .017 ± .006 | .006 ± .006 | .003 ± .005 | .036 ± .187 |
+
+  The sum over 32 turns helps on all four lives. Sums over the whole pass did not learn (17 rows of evidence).
+- *Why is open.* Two guesses failed. (1) That descent is merely slow on single turns: the exact solve has no such trouble and does no better. (2) That misses are differences of a place's error and so cancel in a sum: given that choice, the evidence puts its size at .015 against .14 of plain noise.
+- *Every fit is still far too sure.* The exact belief promises .08 to .33 with a stated error of .003 to .007, five to thirty times the truth. It stays inside the bound that whole-pass pay sets, J' ≤ √(E s² · Var(G)/H), which is .45 to 1.7 here and too loose to help.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
