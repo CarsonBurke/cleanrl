@@ -1,5 +1,7 @@
 # The first agent: two independent drafts, compared
 
+*Later design: [ONE_AGENT.md](ONE_AGENT.md).*
+
 **A design under discussion, not a result. Nothing is built.** Astra and I each wrote a page without seeing the other's. The belief we have is honest on HalfCheetah between acts far apart, and too sure between close ones (THEORY.md, moves_box).
 
 ## Where both agree

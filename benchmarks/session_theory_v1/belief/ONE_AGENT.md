@@ -6,16 +6,21 @@
 
     pay = g + V(s) − V(s') − loss(s, a),     loss(s, a) = max_a' q(s, a') − q(s, a) ≥ 0,
 
-q quadratic in the act, g the best pay a turn. In a sure world this is exact at every row, for any act, any actor and any age of row, because V and the loss belong to the *best* way and that is one fixed fact about the body.
+q quadratic in the act, the top taken inside the motor box, g the best pay a turn. For a life never reset, in a sure world where every place can be reached from every other in bounded time and a bounded V exists, the true V, loss and g fit every row, for any act and any age of row. Limits of that:
+
+- *A quadratic q is only an approximation of it*, so with one the rows are no longer exact.
+- *V need not be unique.* Two places, each with a loop that pays 1, and crossing pays 0 either way: every V(A) − V(B) in [−1, 1] fits all rows, with different losses.
+- *Resets.* If each row uses the last real landing, V and g are those of a life never reset, and that g is not the best pay a turn of the real one. They differ by at most about span(V)/1000 a turn plus the effect of the last turns. The exact form needs the time left in V.
+- That HalfCheetah has such reach and a bounded V is likely and not shown.
 
 - **No separate actor.** The command is the top of q under the belief. So no actor rate and no lag.
 - **No discount.** g is one more unknown.
 - **All weights are the belief,** features too. Each row is conditioned on, not stepped towards.
-- **Pay telescopes:** over a stretch of life, total pay is n·g less the losses, less one span of V. So least loss is most pay, with nothing added, *if V is bounded*.
+- **Pay telescopes:** between two resets, pay is n·g less the losses, plus V(start) − V(end). So least loss is most pay up to one span of V per reset, with nothing added, *if V is bounded*.
 
 ## The hole both found
 
-At the top of q the loss has no first derivative in the weights. **An agent that always takes its best command learns nothing directly about where the top is.** Only what ties one act or place to another can teach it. Exactly (Astra): with P the joint covariance, v = ∇[g + V(s) − V(s')], S the variance of the miss, J the derivative in the weights of q's slope at the top, F the act numbers not at a limit, a row moves the top at any place by
+At the top of q the loss has no first derivative in the weights. **An agent that always takes its best command learns nothing to first order from that row about where the top is.** Checked on one place with pay g − ½(a − θ)², both unknown: after 200 rows the top had not moved from 0 (truth .7), its variance was still 1, and g had settled wrongly at .755 (truth 1). Three things can still teach: ties between the top and V or g through shared weights; old rows read again once the top has moved, since an old act is then no longer the top; and the *size* of the loss, which a linear write drops (with g known, one exact row gives |a − θ|). For the first, exactly (Astra): with P the joint covariance, v = ∇[g + V(s) − V(s')], S the variance of the miss, J the derivative in the weights of q's slope at the top, F the act numbers not at a limit, a row moves the top at any place by
 
     K_FF⁻¹ J_F P v · miss/S,
 
@@ -35,16 +40,46 @@ What not knowing costs anyway, plus what the mean belief thinks the drawn act gi
 
 - *It can pay for nothing for ever.* Every place has its own hidden sign, seen once and never needed again. Best is the act 0 at cost ½; a draw costs 1 at every turn.
 - *At an act limit the second part can be any multiple of the first.* Pay slope 1 with chance 1 − p, else 0, bend ε small: the mean act costs pε/2, a draw p(1 − p).
+- *When it can pay.* To first order a drawing agent loses ΣP_i:B_i along its own walk and a greedy one half that along its own. So a draw pays only if it cuts that sum by more than half. Where rows teach the same either way it only costs.
 - **So a draw is a patch.** It has a natural size and no aim. The objective pays for a departure only where what it shows is used later, and we have no cheap way to read that.
+
+## What a row's news is worth later
+
+For one row with loading v and variance S, let d = Pv/√S: the row takes dd' off the covariance. Let b(x, d) = |D(x)d|²_K. Two different questions (Astra; checked by hand, the second also by number in `checks/row_marginal.py`):
+
+- *Its share of all that is learnt.* u₀ = 0, u_n(x, d) = b(x, d) + γE[u_{n−1}(x⁺, d) | x], the same d at every step. A number and not a matrix, learnt by one-step targets on lived rows, for any d, because the walk does not depend on which old row is being priced. For any fitted û with residual e = b + γEû(x⁺) − û, the error is EΣγ^j e_j along the walk plus the end term. Without a discount, for one settled gait, u_N = Nρ_d + h_d − (the mean of h_d after N turns).
+- *What is lost if that row alone goes unread.* The covariance without it is P + dd'. After a later reading A, with S = APA' + R, K = PA'S⁺ and y = Ad, it is P⁺ + d⁺d⁺' with
+
+      d⁺ = (d − Ky)/√(1 + y'S⁺y),   or 0 if y is outside the range of S.
+
+  So d is carried along with the write and the same b is summed. Exact for linear Gaussian readings on a common later schedule.
+- *They can differ entirely.* If the same fact is told again before any act can use it, the first telling has the whole share and nothing is lost without it. **Only the second is what an act is worth for its news.** A later reading can also turn d towards what matters more, so a trace factor on the share is not a substitute.
+- *What this leaves out:* a different act also changes the places and rows that follow. And d has no summary in a few numbers that serves every use.
 
 ## Other dangers
 
+- **The rows cannot tell a higher g from a larger loss.** A gait that repeats one cycle at pay r fits its rows exactly with g = r + c and loss c a turn, for every c ≥ 0. On a repeated gait they fix only g less the mean loss. How much better the best way is, and where, comes from the law and from acts that differ. So optimism is free until an act refutes it.
 - *A false second solution.* World x' = x + u, pay −(x² + u²). V = −1.618x², u = −.618x solves the rows. So does V = +.618x², u = +1.618x, which runs away while promising more, with K > 0 too. **A bound on pay is not enough** (Astra): x' = x + a − ½, pay −a². True best is a = 0, pay 0. But also exactly pay = −¼ + x − x' − (a − ½)², which commands a = ½ and earns −¼, a level well inside the range of pays. Its V = x grows without end along its own way. What excludes such answers is that V stays bounded, or that what is left of V divided by the turns goes to 0, along *every* way that matters, or a true end or restart inside the equation. Then all solutions give the same best level and every greedy way reaches it.
 - *A wrongly high top* where no act was tried spreads through the rows. The agent then goes there and is refuted, one row a turn. Whether that is fast enough is unknown.
 - *One quadratic a place* cannot hold two good acts, and a level with one gait's V cannot show another gait.
 - *Landing news* is dropped by treating the landing as unrelated to V and q.
 
+## What is known already
+
+| part | known as |
+|---|---|
+| Gaussian filter on the weights of Q*, best-act equation, sure worlds first | [KTD-Q](https://arxiv.org/pdf/1406.3270), the closest |
+| Q = V less a quadratic, the top read off, no actor | [NAF](https://arxiv.org/abs/1603.00748) |
+| g learnt beside Q, no discount | [differential Q-learning](https://arxiv.org/abs/2006.16318), R-learning |
+| a greedy choice settling on a wrong answer | [incomplete learning](https://www0.gsb.columbia.edu/faculty/azeevi/PAPERS/incomplete-learning_FINAL.pdf) |
+| both sides of the row move | residual gradients, advantage learning |
+| acting on one draw | Thompson sampling, PSRL, randomized value functions |
+
+From search summaries and memory, not from reading the papers. The parts are known. What may be new is their union with fixed unknown levels, and the price P:B read from the same weights.
+
 ## The test that could kill it
+
+What the referee expects to break first, a judgement: writes that are too sure, because the quadratic is wrong at far acts and each row is taken as exact; then g and the losses rising together; then a stall at the top. So before any life, report on saved tapes the size of the misses against what was claimed (y'G⁻¹y/n), g less the mean loss against real pay, and the share of commands at the motor limits.
 
 From saved tapes: read the rows by this law, take the command it moves to at the older actor's places, and measure in the simulator whether a move that way pays, against the life's own move of the same size.
 
