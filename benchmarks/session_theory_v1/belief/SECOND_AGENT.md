@@ -835,11 +835,19 @@ A mean does not average out, so it grows with the number of episodes. Regressing
 - The check takes a walk between walls, 10 to 1,000 turns, moves with chance 1, .1 and .01. Size over M√I is .1 to 2.0 with W. The same-turn sign has a lean of 5.2 on the longest and grows with H.
 - The *whole* running sum of signs in place of W gives Σ s_i e_i alone, size M√I: for a level miss it is never worse than this bound, though W can be well below it (.1 to .9 with the smooth miss here). It is also the more robust one: it needs no sufficient state, no fixed way and no W, only an e_i fixed before coin i. What it pays for is fresh noise in the rows, H/2 times over. In sure physics there is no fresh noise, only misses, so W's advantage there rests on the misses of slope and bend, which this bound does not cover. For those see next.
 
-**Against slope misses the faded signs are the best choice** (Astra; checked by hand and in `checks/faded_signs_are_best_for_slope_misses.py`; not refereed). Take z_i = s_i + u_i, u_i any function of the past. To cancel every fixed level miss in the mean one needs exactly E[u_i | x_i] = W_i. Let ν_i be a fixed miss of the present place, act and landing with mean zero over the act, such as a slope miss or a centred bend miss. With h_i = u_i − W_i,
+**Against slope misses alone the faded signs are the best choice** (Astra; checked in `checks/faded_signs_are_best_for_slope_misses.py`; refereed). As in the last passage the way is fixed and the place is a sufficient state. Take z_i = s_i + u_i, u_i any function of the past. To cancel *every* fixed level miss in the mean one needs exactly E[u_i | x_i] = W_i. If only some level misses have to cancel, more choices are open. Let ν_i be a fixed miss of the present place, act and landing with mean zero over the act, such as a slope miss or a centred bend miss. With h_i = u_i − W_i,
 
     Var Σ (s_i + u_i)ν_i  =  Var Σ (s_i + W_i)ν_i  +  Σ E[h_i² ν_i²].
 
-So W has the least variance, in sure physics too. The whole running sum, which is lived pay with the fit as its baseline, pays extra for every earlier sign the place no longer shows. In the check that is 5,084 against 411 over 100 turns of fast mixing. For a level miss alone there is no single winner: a miss that is constant until the end costs W M² and the whole sum HM², one that flips each turn costs them (4H − 3)M² and HM². The memory must be of the full state, age and the law of the acts. The mean part of a wrong bend is not covered.
+The price is a plain sum because h_i has mean 0 given x_i and all that follows, and ν_i has mean 0 given all that came before. So among these sums W has the least variance, in sure physics too. They all have the same mean pull on the slope, so the comparison is fair. How the turns' own signs s_i are weighed against each other is left as it was, and is not shown to be best. The whole running sum, which is lived pay with the fit as its baseline, pays extra for every earlier sign the place no longer shows. In the check that is 5,084 against 411 over 100 turns of fast mixing. For a level miss alone there is no single winner: where acts do not move the place (W = 0), a miss that is constant until the end costs W M² and the whole sum HM², and one that flips each turn costs them (4H − 3)M² and HM². The memory must be of the full state, age and the law of the acts. The mean part of a wrong bend is not covered.
+
+*Both kinds of miss at once* (Astra's section 7; refereed). Then W is in general not the best. Let R_i be the sum of z_jδ_j so far, and p_{H+1} = 1. Going backwards with the law of the rows, A, B, C are the means of p_{i+1}, p_{i+1}δ_i and p_{i+1}δ_i² given x_i, p_i = A − B²/C, and the best addition to W_i is
+
+    h_i = −(B/C)(R_i − E[R_i | x_i]).
+
+It uses the chance part of the sum so far to cancel what is to come. For centred misses B = 0 and W is best again. The referee summed over all histories of four small bodies with misses of any kind. The rule met the least variance over all balanced sums to four digits: .26, .39, .59, .36, against .59, .58, .80, .52 for W and 1.4 to 3.2 for the whole sum. It needs the law of the misses, which the agent does not have. So this is a yardstick, not a rule to run.
+
+Notes on the runs of the faded signs two passages above:
 
 - W learnt by regressing the whole running sum of signs on the place blows up from H = 200 on: that sum is a long random walk seen in few episodes.
 - W is learnt on 27 random features of a place with three numbers, and the best way is in the class. A miss in the *way* itself is a different matter: it costs what it costs, see above.
@@ -850,7 +858,7 @@ So W has the least variance, in sure physics too. The whole running sum, which i
 - Every act of the whole life sat at a corner of the box. The belief began at bend 0, whose best act is a corner. There a² = 1 always, so the rows carry nothing about the bend, and it stayed 0. The departures drew the slopes only and took the bend as known. This is the binary-command case Astra had warned of. A belief must draw all it is unsure of. `one_belief_v2.py` draws slopes and bend together. That was not enough: still all acts at corners up to 45,000 turns, where it was stopped. The prior width of the bend was a separate number set by evidence. With no rows on the bend the evidence put it at 0, and not knowing became being sure. In `one_belief_v3.py` slopes and bend, both pay per act, share one width.
 - The residual was .33 a turn while the return was near −550, against about 5,000 for v5 late in life. This fits the theorem (loss ≤ 2A + C·E/4) only because C, the coverage constant, is huge there. Small residuals on one's own rows promise little about ways not tried.
 
-**A fresh draw every turn can stall, however good the belief** (Astra; exact sums in `checks/fresh_draws_each_turn_can_stall.py`; not refereed). Two bodies, sure physics, an exact belief. At place 0 one waits for 0 or goes to place 1 for 0. At place 1 one returns for −½ or finishes, for +1 in the good body (prior chance p) and −1 in the bad one. Until one finishes the two bodies look the same. An agent that draws a body anew each turn and acts best for it must draw "good" twice in a row to learn anything, so it pays ½ for each lone advance and rarely finishes. All one can ever learn is the entropy of p. Expected loss over 1/(4p²) turns:
+**A fresh draw every turn can stall, however good the belief** (Astra; exact sums in `checks/fresh_draws_each_turn_can_stall.py`; refereed). Two bodies, sure physics, an exact belief. At place 0 one waits for 0 or goes to place 1 for 0. At place 1 one returns for −½ or finishes, for +1 in the good body (prior chance p) and −1 in the bad one. Until one finishes the two bodies look the same. An agent that draws a body anew each turn and acts best for it must draw "good" twice in a row to learn anything, so it pays ½ for each lone advance and rarely finishes. All one can ever learn is the entropy of p. Expected loss over 1/(4p²) turns:
 
 | p | turns | drawn each turn | drawn at place 0 and held | √(turns × entropy) |
 |---|---|---|---|---|
@@ -859,9 +867,23 @@ So W has the least variance, in sure physics too. The whole running sum, which i
 | .003 | 27,777 | 74 | 1.5 | 24 |
 
 - So no bound of the form √(turns × what the prior can learn) holds for fresh draws, even with bounded worths and a walk that forgets fast.
-- *Fresh draws, with a premise* (Astra). E loss ≤ D√(d c q T I/2), D the range of the worths, d the rank, I what the whole life tells of the worth, and c the ratio of what decides between acts to what the agent's next q turns show of it. In the example c grows without limit. Nothing in the fit says c is finite.
-- *One draw held over a natural episode.* With n true resets, E loss ≤ D_ep√(n d_ep I/2), D_ep the range of an episode's return, with no such c. The price is d_ep, the rank of the table of episode returns by way and body, which can be huge. The episode comes from the world; no duration is set. This is a bound for drawing from the belief, not the Bayes-optimal way.
-- The one-belief runs v1 to v3 draw anew each turn, so they have this fault.
+- *Fresh draws, with a premise* (Astra). E loss ≤ D√(d c q T I/2), D the range of the told worths at a place, d the rank of their table by act and body, and I what the life and the q turns after it tell of the body, in nats. The premise on c: at each turn, the variance over the belief of the told worth of the act drawn is on average at most c D²/2 times what the agent's own next q turns tell. Each row is counted in at most q windows, which gives the q. In the example c grows without limit as p falls. Nothing in the fit says c is finite.
+- *One draw held over a natural episode.* With n true resets, E loss ≤ D_ep√(n d_ep I/2), D_ep the range of an episode's return, with no such c, since the episode's own pay reads the worth of the way followed. The price is d_ep, the rank of the table of episode returns by way and body, which can be huge. This is a bound for drawing from the belief, not the Bayes-optimal way. It needs:
+  - an exact belief, and one body for the whole life. If the body drifts, I grows with the life.
+  - starts that no earlier act can change, and episode lengths that the acts do not set. (In the example above the acts do set the length, so there the bound does not apply as it stands. The table is an exact sum and does not need it.)
+  - a finite I. The number of ways may be infinite if the rank is finite. But in sure physics without pay noise, a body with real-valued unknowns can tell infinitely many nats, and then this bound and the one before say nothing. For finitely many ways, what the rows tell of the best way alone can stand in for I. It is at most the log of their number. Otherwise a coarser target is needed, or pay noise.
+- *Holding is not better in general* (the referee). Its loss carries the whole length of an episode. Take one place, H turns an episode, and each turn the same two acts: 0, or +1 in the good body and −1 in the bad. Expected loss over 200 episodes:
+
+| p | H | drawn each turn | held for the episode | held until news or reset |
+|---|---|---|---|---|
+| .5 | 1 | 1.0 | 1.0 | 1.0 |
+| .5 | 20 | 1.0 | 20 | 10.5 |
+| .5 | 1,000 | 1.0 | 1,000 | 500 |
+| .1 | 1,000 | 1.8 | 1,800 | 900 |
+
+  Here a fresh draw soon tries the act and learns all. A held "bad" draw waits out the episode and learns nothing. So a fresh draw fails where news needs several acts in a row that agree, and a held one where a single act would do and the episode is long. Drawing again when the belief changes mends only half of the second. HalfCheetah episodes are 1,000 turns, so holding for an episode is not a safe cure there. Neither rule weighs what an act would teach against what it costs. That is what is missing.
+- The per-episode draw is posterior sampling as in Osband, Russo and Van Roy (2013), and the bounds follow the information ratio of Russo and Van Roy (2016) (both cited from memory).
+- The one-belief runs v1 to v3 draw anew each turn, so they are open to this fault. That it is what held them back is not shown.
 
 **What this says about the agent.**
 
