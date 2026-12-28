@@ -1,6 +1,6 @@
 # Unusual acts emerge from remembering, with nothing added
 
-**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). Independent review pending.**
+**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). The recursion, its growth with the life left, strict departure under uncertainty and the limit are proved in Lean (`bamdp/BamdpAstraTie.lean`), given the belief's moments before and after a reveal. That this body yields those moments is by hand. Independent review pending.**
 
 The question is the user's: does an agent that remembers what it did, and wants only a high return, come to do quite different things by itself?
 
@@ -30,9 +30,33 @@ For rho = +1 or -1, equally likely, a greedy agent never moves: E rho = 0. The o
 
 There is one objective, the return. No bonus, noise, schedule or trial rule appears anywhere.
 
+## With an approximate memory
+
+*(Astra, by hand; checked by brute force in `bamdp/forget_check.py`; review pending.)*
+
+**What an error costs, exactly.** Let b be what a perfect memory would believe on the life actually led, p = r_h(b) and m its mean of rho. For any memory and any actor whatever, the loss beyond the best agent is
+
+    E sum [ (q - p)^2 + 4 q |m| (1 if the act goes against m, else 0) ],
+
+q being the size of the departure taken. Trying a bit too much or too little costs little; going the wrong way costs in proportion.
+
+**Two numbers are nearly enough.** Let the memory keep any code of the past, and act by the code's own honest E rho and E rho^2: go the way the mean points, with size sqrt(E rho^2). That is the best act's limit for a long life. Its loss against being told rho is at most
+
+    2 (loss of the best agent)  +  2 E sum [ (m - m')^2 + (sqrt(E rho^2) - sqrt(E' rho^2))^2 ],
+
+primes for the code's values. With nothing forgotten it is within a factor 2 for every prior and every length of life. In 60 random cases the worst factor was 1.61. A memory with **three states** (leaning one way, the other, or neither) had a median of 1.31 and a worst of 1.61.
+
+**A memory may be honest and still never try.** Give the agent two places and a memory that can't hold what the first shows. The best agent *for that memory* never departs, since it could not use the answer. Its belief is then never wrong along its life, and it loses 1/4. So if acting and remembering are both learnt from return, "don't try" and "don't store" hold each other in place. What was seen has to be written because it is evidence, before any use for it shows up in return.
+
+**Forgetting makes it try again.** If the memory survives each turn with chance z, and a loss of it is noticed, then
+
+    r_1 = |m|,     r_{h+1} = (1-z)|m| + z [ r_h + ( E[r_h(next)^2] - r_h^2 )/2 ].
+
+After a wipe an unsure agent departs again. This is the best that memory can do, and it costs in proportion to the length of life; keeping the answer doesn't.
+
 ## What it doesn't show
 
 - The tie is one number, the same at every place. If it varies with the place, one departure teaches less.
 - A departure costs a^2 and nothing afterwards. A body that can fall adds a cost this body lacks.
-- The memory is exact Bayes. What an approximate memory keeps of this is open.
+- The approximate memories above hold honest averages of what they stand for. A learnt memory need not.
 - The agent must hold the tie as uncertain. Section "One body can teach the link" of `WHAT_A_PRIOR_MUST_SHARE.md` says what that means; none of our HalfCheetah beliefs does it yet.
