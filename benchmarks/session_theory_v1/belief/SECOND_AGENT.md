@@ -36,6 +36,9 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 - *Watching the slope as the way moves does not save it.* (k, λ) = (1, 0) and (3, 2) have the same u_t(x) at every place and every t, and opposite bends of g, −1 and +1. The slope moves alike; the places visited do not. The slope of the whole pay, averaged over each way's *own* places, does tell them apart.
 - **So the lead's draft loses something for good if it holds only the worth of the way held.** One landing row at an act other than 0 shows λ here. The belief has to be on the body, landing and pay together, or on enough of how worth answers to a move, which is the same knowledge in other words.
 
+- **A belief about the best way's worth alone fails too, already at the first slope** (Astra; checked by hand). Two turns, θ and Z independent standard normal and fixed for life. First pay −½a², landing Y = Z + (1 + λa)θ, last pay θb − ½b². Whether λ is +1 or −1, the told Q* is the same function of the body, −½a² + ½θ², and so is the whole worth of the resting way. The resting rows are the same too. Yet the best first act is worth −½a² + ½T(a), T = (1 + λa)²/[1 + (1 + λa)²], with slope +¼ or −¼ at rest. The sign of the best departure is decided by what an act makes the *landing* say about what matters later, which no belief on Q, of either kind, holds.
+- So the row to believe in is landing and pay together, with their covariance with the worth. This is what both drafts lacked at first and Astra's second has.
+
 *What a move does, exactly, for a given body.* With P the way's landing operator, μ its visits, Rf the summed excess of f over its mean along the way, L = ∂_aP, b = u'd for a move d:
 
     slope of g:        μ[b]
