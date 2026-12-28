@@ -1081,7 +1081,7 @@ So a promise can fail in four ways: a wrong slope in the act, a miss e that grow
 
 - *Which one it is* (measurement only; four saved lives at 50,000 turns, five episodes a step, g = .99; per turn). A Newton step of 1/8:
 
-| life | critic | promised | true | wrong slope in the act | drift | rest |
+| life | critic | promised | true | wrong contrast between acts | drift | rest |
 |---|---|---|---|---|---|---|
 | 0 | free q | +.82 | −.84 | 1.38 | .36 | −.08 |
 | 1 | free q | +.60 | −.20 | .79 | .01 | 0 |
@@ -1092,9 +1092,23 @@ So a promise can fail in four ways: a wrong slope in the act, a miss e that grow
 | 2 | tied to a body | +.14 | −.07 | .11 | 0 | .10 |
 | 3 | tied to a body | +.30 | −2.78 | −.10 | .89 | 2.10 |
 
-  The free critic's error is nearly all in the act's slope (for it, a growing own miss of the held way cannot be told from a slope miss here). The body-tied critic gets the next turn about right. Its error is that its worth stops meeting its own equation as soon as the walk moves. The discount matters only where the walk falls. Fitting the same critics at average pay (g = 1) is worse: levels of 7.0 against a true 4.7, and promises up to 116 a turn.
+  The free critic's error is nearly all in the contrast between the new act and the held one: its slope, its bend, or both (for it, a growing own miss of the held way cannot be told from these here). The body-tied critic gets the next turn about right. Its error is that its worth stops meeting its own equation as soon as the walk moves. The discount matters only where the walk falls. Fitting the same critics at average pay (g = 1) is worse: levels of 7.0 against a true 4.7, and promises up to 116 a turn.
 - *No test from held rows is general.* Let x' = a and pay = g₀a + cx, held at a = 0 from x = 0. Every c gives the same held rows and the same law at every visited place, yet a constant step t earns (g₀ + c)t. A habit without variation cannot be graded.
 - *With real variation it can.* If the acts have a known law with score s for the move, and the visits' first change is w·μ, then w solves E w(x)[f(x) − f(x')] = E s f(x') for every f, and the first-order gain is E(s + w)δ, plus (1 − g)E w h under a discount, where δ is the held way's lived one-turn miss. A critic error enters only through what w fails to balance. The move must not be chosen on the rows that grade it.
+- *Tried on the same lives* (measurement only). The held way now acts with its noise of .1; the critic saw only the first 50,000 turns; the grade uses 20 new episodes of the held way; the truth is half the difference between a step of rms .03 along the critic's slope and the same step backwards, 20 episodes each. "Bend" is what both steps lose on average. Per turn:
+
+| life | critic | promised | true slope | graded, (s + w)δ | bend |
+|---|---|---|---|---|---|
+| 0 | free | .47 | .09 ± .04 | .12 ± .10 | −.13 |
+| 1 | free | .47 | .03 ± .01 | .13 ± .11 | −.03 |
+| 2 | free | .18 | .08 ± .00 | .10 ± .02 | −.03 |
+| 3 | free | .53 | .10 ± .07 | .08 ± .04 | −.08 |
+| 0 | body | .95 | .44 ± .12 | .38 ± .16 | −.41 |
+| 1 | body | .65 | .17 ± .13 | .13 ± .09 | −.17 |
+| 2 | body | .23 | .08 ± .01 | .11 ± .01 | −.04 |
+| 3 | body | .34 | .05 ± .14 | .18 ± .04 | −.24 |
+
+  The direction is right in all eight (three are within two standard errors of nothing). The promise is 2 to 14 times too large. The grade agrees with the truth within noise in seven of eight. And the bend is as large as the slope already at rms .03, which is .27 nats of change a turn under this noise. So the loss of a small step is a right direction, an inflated promise and an unseen bend together. The free critic's promises grow faster than in line with the step, so it sees no bend at all.
 
 **What this says about the agent.**
 
