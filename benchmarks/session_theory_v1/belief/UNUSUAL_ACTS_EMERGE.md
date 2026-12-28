@@ -1,8 +1,8 @@
 # When unusual acts emerge from return alone
 
-**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). The recursion, its growth with the life left, strict departure under uncertainty and the limit are proved in Lean (`bamdp/BamdpAstraTie.lean`), given the belief's moments before and after a reveal. That this body yields those moments is by hand. Independently reviewed; the smooth-body section is not yet.**
+**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). The recursion, its growth with the life left, strict departure under uncertainty and the limit are proved in Lean (`bamdp/BamdpAstraTie.lean`), given the belief's moments before and after a reveal. That this body yields those moments is by hand. Independently reviewed.**
 
-In short: on a body where a departure shows its effect sharply, every unsure agent departs. On a smooth body it may take a strong enough tie or a long enough life, and even then the way there may not start with small steps.
+In short: on a body where a departure shows its effect sharply, every unsure agent departs. On a smooth body it takes a strong enough tie or a long enough life. Small steps then usually pay as soon as any do, with exceptions given below.
 
 The question is the user's: does an agent that remembers what it did, and wants only a high return, come to do quite different things by itself?
 
@@ -60,7 +60,7 @@ After a wipe an unsure agent departs again. This is the best that memory can do,
 
 ## On a smooth body the first step may not pay
 
-*(Astra, `proofs/AstraSmoothTie.md`; thresholds confirmed by brute force in `bamdp/smooth_check.py`; review pending.)*
+*(Astra, `proofs/AstraSmoothTie.md`; thresholds confirmed by brute force in `bamdp/smooth_check.py`; reviewed.)*
 
 In the body above a departure is either revealed sharply or not at all, so tiny ones already teach something in proportion to their size. A smooth body is less generous.
 
@@ -70,13 +70,16 @@ In the body above a departure is either revealed sharply or not at all, so tiny 
 
 C_h grows like sqrt(2h), so a tie of any strength pays once the life is long enough. For sigma = 1/2 the brute-force agent stays home at .98 of the threshold delta and departs at 1.02 of it, for 2, 3, 5 and 8 places.
 
-**The habit can be a strict local best while something far off is much better.** Example: the first act s costs s^2 and lands at z, uniform but tilted by gamma S s^2 for a hidden fair sign S. The second act v then pays 2Sv - v^2 for W turns. The value of s over the habit is exactly
+**Here small steps are enough.** Whenever any way of departing pays in this body, arbitrarily small departures already do. Below the threshold the habit is best outright. Just above it the value of a first step u starts upward at order u^2, and once the later places alone would pay, at order |u|.
 
-    -s^2 + W gamma^2 s^4 / 3.
+**Two ways the habit can still be a trap**, a strict local best while a larger act is much better:
 
-Small steps lose whatever W is. The full step wins once W gamma^2 > 3, by as much as W allows. This holds with perfect memory and a perfect value. It needs the later value to be smooth in the belief: if the later choice is a sharp switch, the gain starts at s^2 and may pay at once.
+1. *The unknown shows only at second order in the act.* The first act s costs s^2 and lands at z, uniform but tilted by gamma S s^2 for a hidden fair sign S. A second act v, chosen once and for all, then pays 2Sv - v^2 for W turns. The value of s over the habit is exactly -s^2 + W gamma^2 s^4 / 3. Small steps lose and the full step wins once W gamma^2 > 3. The trap shrinks with life: the smallest paying step is sqrt(3/W)/gamma, which is .017 for W = 10,000 and gamma = 1. An unknown *slope* in the act shows at first order and gives no such trap.
+2. *The tie is rare but strong.* Let rho be 0 except with chance w, when it is +1 or -1, and let G have standard deviation 1. Small steps pay only from about 1/(2 w^2) places. One plain full-size trial pays much sooner: for w = .01, from 4,454 places at the latest against 5,004; for w = .001, from 59,234 against 500,003 (`bamdp/rare_check.py`).
 
-**So the objective is not the obstacle; following its slope can be.** An actor that only climbs from where it stands won't find such acts. It has to compare acts far from its habit, by the value its belief gives them. Quite different acts, not slightly different ones, are then what the objective asks for.
+**In many directions** (leading order, by hand, not checked numerically) one direction that pays is enough to leave the habit, so more directions do not make traps by themselves. Spreading the same uncertainty over d independent directions multiplies the life needed by about d^2, 36 for six acts. Ties that correlate only at r between places multiply it by about 1/r^2.
+
+**What this asks of an actor.** The slopes above are of the value *with the best life to follow*. The value of the habit itself is another thing: if later acts don't yet use what is learnt, a small departure is worth just -u^2, for any body and any length of life. "Don't try" and "don't use" then hold each other in place, as "don't try" and "don't store" do. That is the more general obstacle for an actor learning from its own present behaviour. Acts and their later use have to change together. An actor that compares far acts is needed only in the two cases above.
 
 ## What it doesn't show
 
@@ -84,4 +87,4 @@ Small steps lose whatever W is. The full step wins once W gamma^2 > 3, by as muc
 - A departure costs a^2 and nothing afterwards. A body that can fall adds a cost this body lacks.
 - The approximate memories above hold honest averages of what they stand for. A learnt memory need not.
 - The agent must hold the tie as uncertain. Section "One body can teach the link" of `WHAT_A_PRIOR_MUST_SHARE.md` says what that means; none of our HalfCheetah beliefs does it yet.
-- Which case HalfCheetah is in: whether its departures start to pay from small steps or only from large ones.
+- Which case HalfCheetah is in.

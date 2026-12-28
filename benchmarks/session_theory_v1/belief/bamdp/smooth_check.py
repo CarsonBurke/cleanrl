@@ -9,7 +9,7 @@ print("latched body: Q error %.1e"%e)
 from scipy.interpolate import CubicSpline
 sg=.5; J=1/sg**2; x=np.linspace(-4,4,321); dx=x[1]-x[0]; phi=lambda t:np.exp(-t*t/2/sg**2)/np.sqrt(2*np.pi)/sg; L=np.linspace(0,10,201); U=np.concatenate([[0],np.geomspace(.03,1,36)])
 def step(Vn,d):
-    m=d*np.tanh(L/2); best=np.full(len(L),-9.); arg=np.zeros(len(L)); p=1/(1+np.exp(-L)); S=CubicSpline(L,Vn,bc_type=((1,0.),(1,0.)))
+    m=d*np.tanh(L/2); best=np.full(len(L),-9.); arg=np.zeros(len(L)); p=1/(1+np.exp(-L)); S=CubicSpline(L,Vn,bc_type=('not-a-knot',(1,0.)))
     for u in U:
         A=(1+d)/2*phi(x-u)+(1-d)/2*phi(x+u); B=(1-d)/2*phi(x-u)+(1+d)/2*phi(x+u); v=S(np.minimum(abs(L[:,None]+np.log(A/B)),10))
         q=2*abs(m)*u-u*u+((p[:,None]*A+(1-p)[:,None]*B)*v).sum(1)*dx; b=q>best+1e-11; best[b]=q[b]; arg[b]=u
