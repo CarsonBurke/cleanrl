@@ -183,3 +183,11 @@ For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small err
 **A fixed prior on one way's weights can be unstable even with well-spread rows** (Astra; checked by hand). One weight θ, prior precision 1, rows of precision 1, γ = 1. Two states have Q = θ. The first pays s and leads to a last act worth aθ − ka²/2, the second pays −s and ends. With p = θ/k the refit is θ⁺ = [(1−p)(s − kp²/2) − s]/[2 + (1−p)²], whose slope at 0 is −s/(3k): as large as one likes, of either sign. For s < −3k no smaller step settles it. The cause is the miss the fit cannot remove, times the change of the rows with p.
 
 **What to take from it.** Asking for the worth of a new way is not a new observation. The rows should be read once, into a belief about the *body* (pay and landing), and the worth of any way follows from that. A belief held directly on the weights of one way's worth reads the same rows again under each new way as if they said something new. In the two-turn body, a prior on what the last act earns, Y = αX + βa, read once, gives (u, v) = p(α, β) for every p, and if its mean already carries X rightly there is no leak at all.
+
+**What the honest write costs, and what a cheap one loses** (Astra; checked by hand). For a fixed way, v = x − γy takes one backward pass with the target left attached. Keeping the spread C right as well costs of the order d² per row for d weights, or n² for each new row and n³ from scratch when n rows are held. If the way changes, every v changes and the saving is gone; with the evidence kept about the body, only the readout changes.
+
+Suppose the old mean is kept but its spread C is replaced by C̃. Let the next rows V have true spread S = VCV' + R, let G = CV'S⁻¹ be the right gain and G̃ the one used, and let the best act be Bθ with loss ½|·|²_H. The extra pay lost is on average
+
+    ½ ‖H^½ B (G̃ − G) S^½‖²_F.
+
+Only the gains on what the acts read matter, not how many rows are held. *Example.* θ₁ is already known exactly, θ₂ has variance 1, and the spread is reset to the identity. One exact row of θ₁ + θ₂ then moves θ₂ by half of what it should, a loss of 1/8 at every later use. Using an optimiser's scale in place of C has the same danger: that scale is not evidence.
