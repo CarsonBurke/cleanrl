@@ -101,6 +101,17 @@ TD7 needs neither the random start nor act noise to reach about 9,700. v4 gains 
 
 Only errors in the direction the rule really moves, and towards the better rule it misses, count. A common level cancels. Skill at single random acts appears nowhere, which agrees with the measurement above.
 
-## Fewer updates?
+## Fewer updates? No
 
-TD7 takes one critic update a turn and half an actor update. Ours take 8 and 4. More learning on fixed rows collapsed v4 and v5 (`WHY_IT_STALLS.md`, point 4). Four lives, 100,000 turns, seed 1: v5 with 1 / 1 and 2 / 1 updates, v5 at discount .99 with 1 / 1, v4 with 2 / 1 / 1. Written before the runs: a last-20,000 mean above that of the same agent at 8 / 4 by 1,500 or more would make the number of updates a main cause. Lead's guess: no, 60% sure. Fewer updates also run faster, so a tie is a gain.
+TD7 takes one critic update a turn and half an actor update, ours 8 and 4. Written before the runs: a last-20,000 mean 1,500 or more above the same agent at 8 / 4 would make the number of updates a main cause; lead's guess was no, 60% sure. 100,000-turn lives, seed 1, mean return per 10,000 turns. Lives that could no longer reach the bar were stopped.
+
+| agent, updates a turn | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v5, 1 / 1 (49228, stopped) | 1201 | 1494 | 1205 | −63 | | | | | | |
+| v5, 8 / 4 | 983 | 1573 | 2554 | 3313 | 3397 | 3355 | 3655 | 3691 | 3982 | 4005 |
+| v5 at discount .99, 1 / 1 (49231, stopped) | 1089 | 2337 | 2934 | 2999 | 3562 | 3815 | 3959 | | | |
+| v5 at discount .99, 8 / 4 | 2836 | 4281 | 3484 | 4612 | 4491 | 5370 | 5601 | 5758 | 5922 | 5874 |
+| v4, 2 / 1 / 1 (49230) | 708 | 1499 | 1729 | 1844 | 1909 | 1959 | 1997 | 2035 | 2063 | 2096 |
+| v4, 8 / 4 / 4 | 126 | 1312 | 2385 | 3237 | 3772 | 4066 | 4480 | 4645 | 4815 | 4901 |
+
+Fewer updates are worse in all three (the .99 entry for turns 60,000 to 70,000 is a part block). TD7 gets twice our pay from an eighth of our critic updates, so each of its updates achieves far more. Why is the question of the bisection now running (Neon). Read from the code: `td7_consequenceq_v1` has one critic, not two, so the smaller of two critics is not needed in that form, and an earlier six-seed comparison found TD7 slightly better when it learns every other turn instead of in bursts between episodes, so a rule held still is not the cause.
