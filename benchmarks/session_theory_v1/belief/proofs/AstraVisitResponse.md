@@ -1,7 +1,6 @@
 # Reading the effect of a lasting change from one-step rows
 
-By Astra. Refereed up to section 5; the last paragraph of section 3 is the
-referee's. The second read in section 4 and section 6 came later and are not refereed.
+By Astra. Refereed; the last paragraph of section 3 is the referee's.
 
 A change of a whole rule can have a well-defined average effect even
 when multiplying the derivatives of one path is unusable. The question

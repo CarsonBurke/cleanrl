@@ -99,9 +99,9 @@ Standard errors for one agent and one step run from .006 to .075. They cover fre
 
 Guesses beforehand. Lead: own critic pays at .01 and .03 in at least four of six (65%, right); true slopes no better (65%, right); Q by lived rows worse (55%, not decided); next turn's pay helps short and costs over 200 turns (60%; the cost is seen in five of six at .03 and .10, the early help hardly). Neon: own critic pays on three or four, less on the stuck life (65%, it paid a little on all six); true slopes near zero or below in four of six (70%, right); next turn's pay costs in five or six (75%, right at .03 and .10).
 
-## Where the actor's movement is not wasted (job 49295, script by Neon)
+## Is the actor's movement wasted by noise in the updates? (job 49295, script by Neon)
 
-The same six agents, tape frozen. (A) Each critic is fitted on for 4,000 updates, twice, with other draws of the rows. (B) The critic is frozen and the life's own actor rule runs for one episode's worth of updates (4,000), twice. Not yet refereed. The optimisers' moments were not saved and were rebuilt over 200 updates with the weights held.
+The same six agents, tape frozen. (A) Each critic is fitted on for 4,000 updates, twice, with other draws of the rows. (B) The critic is frozen and the life's own actor rule runs for one episode's worth of updates (4,000), twice. The optimisers' moments were not saved and were rebuilt over 200 updates with the weights held.
 
 | | v4 ep19 | v4 ep39 | nudge1 ep19 | nudge1 ep39 | nudge2 ep19 | nudge2 ep39 |
 |---|---|---|---|---|---|---|
@@ -111,9 +111,9 @@ The same six agents, tape frozen. (A) Each critic is fitted on for 4,000 updates
 | B: act change from the draws alone | .031 | .025 | .017 | .021 | .025 | .029 |
 | B: pay gained a turn, mean of the two runs, walk | +.31 | +.01 | −.01 | .00 | +.03 | −.02 |
 
-- **The actor's small batches are not the waste.** They move the acts by .02 to .03 in an episode, a third of what the two runs share.
-- **Nor, mostly, is the critic's fitting noise.** Given one tape, two fits point much the same way. The mean of 20 fits gains +.005 to +.009 a turn more at the sizes that pay, and +.05 at .10, where every step is already too long. By the argument in [OPTIMAL_UPDATES](OPTIMAL_UPDATES.md) this agreement shows only that the computing is done, not that the critic is right.
-- **One episode of the life's rule on a frozen critic already goes to the end of what that critic is worth**: .06 to .13 of movement, and no clear gain left except in the youngest agent, where it gained +.3 a turn with no new row.
-- So the lives' small gain over ten episodes is not explained by noise in either update. Ten steps of about .07 in unrelated directions would add up to about the .2 to .37 seen. Whether successive steps are in fact unrelated, and why gains of about .05 a step do not add up, is the next measurement.
+- **The actor's small batches are the smaller part.** They move one run's acts by .024 to .044 an episode, 12 to 25% of its squared movement (the table gives half the difference of two runs). Averaging two runs gains about +.02 a turn from the walk, in all six.
+- **Fitting noise is small in four agents and not in two** (.53). Both fits start from the same saved weights, so error already in them does not show here. From the walk, the mean of 20 fits of one run gains +.005 to +.009 a turn more at the sizes that pay, and +.05 at .10, where most steps are already too long. Agreement does not show that the critic is right ([OPTIMAL_UPDATES](OPTIMAL_UPDATES.md)).
+- **One episode of the life's rule on a frozen critic moves the acts .06 to .13**, about as far as the sizes where straight steps stopped paying in most agents. From the walk it gains +.31 in the youngest agent, with no new row, +.03 in nudge2 at 19, and nothing clear in the other four. In nudge1 at 39 a straight step of the same size along the same critic gains +.09 where the rule gains nothing, so the rule can also miss what the critic offers. Whether more updates would gain more was not run.
+- So fresh draws in either update, with the tape and the other part frozen, do not look large enough to explain the lives' small gain. Noise from the rows themselves and from the two updates acting on each other was not tested. Ten steps of the size seen here would add up to the .20 to .37 seen if they were unrelated, but shorter aligned steps would fit too.
 
 Guesses beforehand. Lead: draws agree below .5 on most (60%, wrong, none did); the mean of fits pays more at .10 in at least four of six (70%, right, five); wander above the shared part (50%, wrong, none). Neon: wander below the shared part in at least five (75%, right); a frozen critic is climbed too far and loses in four to six (75%, not so, about two or three); mean critic's climb pays more in at least four (65%, four of six by one count, two by the other, and worse from resets).
