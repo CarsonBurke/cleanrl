@@ -8,7 +8,7 @@ Only the act is chosen. Everything our agents set by a rate is determined there 
 
 | what moves | in the optimal agent | in agents v1 to v6 |
 |---|---|---|
-| belief about the body | b' is Bayes' rule. For a model linear in its weights with jointly Gaussian weights and noise (otherwise this is only the best linear estimate): weight change = P φ / (s² + φᵀPφ) × miss, with P the uncertainty left in the weights and s² the row noise. Each row counts once. | Adam at 1e-3, 8 batches of 256 old rows a turn, weight decay 1e-4 |
+| belief about the body | b' is Bayes' rule. For a model linear in its weights with Gaussian weights and Gaussian noise independent of them given the past (without Gaussianity this is only the best linear estimate): weight change = P φ / (s² + φᵀPφ) × miss, with P the uncertainty left in the weights and s² the row noise. Each row counts once. | Adam at 1e-3, 8 batches of 256 old rows a turn, weight decay 1e-4 |
 | worth of places | the solution of the equation for the present belief; nothing to tune, only solved more or less fully | Adam at 3e-4, 4 batches a turn |
 | average pay | part of the same solution | its own rate, 3e-3 |
 | rule | the act where the worth is highest. When a row changes the worth, that act moves by K⁻¹ × (change in the slope), K the bend of the worth in the act, up to a box face | Adam at 3e-4, 4 batches a turn, gradient clipped at .5 |
@@ -36,7 +36,7 @@ The update by uncertainty was in our results for the belief from early on, and t
 
 ## What a coarse uncertainty costs
 
-(Astra. Algebra checked by hand; `bamdp/coarse_gain.py` finds no violation in 20,000 random cases.) Unknown θ and row noise are jointly Gaussian, the wanted act is Bθ, the loss is ½|a − Bθ|² in a metric H, and the acts do not change what is read. Replace the prior covariance P once, at birth, by any P̃ with l P ≤ P̃ ≤ u P and l ≤ 1 ≤ u, for example one factor per layer, and write every row with the gain P̃ implies. The extra loss of a decision is then at most
+(Astra. Algebra checked by hand; `bamdp/coarse_gain.py` finds no violation in 20,000 random cases.) Unknown θ and row noise are Gaussian and independent of each other, the wanted act is Bθ, the loss is ½|a − Bθ|² in a metric H, and the acts do not change what is read. Replace the prior covariance P once, at birth, by any P̃ with l P ≤ P̃ ≤ u P and l ≤ 1 ≤ u, for example one factor per layer, and write every row with the gain P̃ implies. The extra loss of a decision is then at most
 
     (u − l)² / (4 l u) × the loss that even exact Bayes has there.
 
