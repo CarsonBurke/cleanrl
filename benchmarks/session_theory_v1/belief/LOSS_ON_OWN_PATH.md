@@ -68,6 +68,12 @@ Even with no relays one shift reaches every later act, and the plain sum g_i Σ_
 
 For quadratic later tasks on rows the acts do not steer, later acts that miss the best *response* by a share e of it give ε = e². **An agent that uses 95% of what it knows loses a quarter of a percent of what the lesson is worth,** and no count of turns enters.
 
+**When acts steer, a share held at every turn is not yet a share of the whole.** Let β be the best way that goes on without the lesson, d_π and d_β the gaps in worth of the two at a state, F the gap between the best way and β. If d_π ≤ e² d_β at every turn of the agent's walk after b, then
+
+    shortfall  ≤  e² D / (1 − ρ),      whenever  E_π Σ (next F under π − next F under β)  ≤  ρ E_π Σ d_β,   ρ < 1.
+
+The term is 0 if both walks meet the same tasks. It is needed: *example,* N signs are told at once, each turn asks for a fresh one at stake s, and s falls to 0 for good if the act is 0. Without the lesson the best is to act 0, lose 1 and be done. An agent that answers (1 − e) of each sign loses e² a turn and keeps the stakes alive, N e² in all. Using the lesson well led to more places where it was needed. ρ is not measured for HalfCheetah.
+
 Two catches. D(b) is the worth of the lesson before its cost, which can be far more than the net gain. And the share has to hold **after the act not taken**, at beliefs the agent has not had. Being right on the lived branch is not enough: in the family above with later acts (1 − e)m and a limit on a, the act 0 is truly best under the agent's own way of going on, and the loss still outgrows the leftover slopes without bound as N grows.
 
 So the thing to ask of an agent is **a rule and a critic that answer rightly to beliefs it has not had yet**, and not only small slopes where it has been. That is a matter of their form, as own rows cannot show it.
