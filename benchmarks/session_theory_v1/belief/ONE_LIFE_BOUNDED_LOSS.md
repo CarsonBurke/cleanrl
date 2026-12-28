@@ -382,3 +382,29 @@ So either the old critic or the old paths may be used without error, but not bot
 **But Q must see the memory.** A first act a = +-1 lands at x = theta a, with theta a fair sign; the last act d earns theta d. Both first acts lead to the same places equally often. At x = 1 the best last act is +1 after a = +1 and -1 after a = -1. No Q(place, act) can hold both, even fitted on every place and every act. What differs is what the agent knows, and the place doesn't show it.
 
 So the known actor tells how the acts would change, and not what the changed acts are worth *given what was learnt*. The critic has to read place and memory, as the user's picture has it, and this adds something to be learnt. It can't be derived from the rest.
+
+## When good single acts are enough
+
+(Astra's theorem, proof rechecked by hand; the last two paragraphs are mine and have had no second reader.)
+
+The worry was that an agent can judge every single act rightly and still be stuck, because a better act pays only if later acts change as well. Here is how strong that link must be before it matters.
+
+Let y be everything that decides the future: the place and what the agent holds in memory. Let m(y) = max over acts of Q^π(y,a) − Q^π(y,π(y)): what the best single act would add if the agent then went on as it does. Let M² be the expected sum of m along the agent's own life. Suppose
+
+* Q^π bends down by at least κ in the act,
+* √m changes by at most L per unit of y,
+* changing the acts by some root mean square amount moves the places visited by at most G times that amount.
+
+Put α = L G √(2/κ). If α < 1/2,
+
+    loss against Bayes ≤ M² / (1 − 2α).
+
+Proof. Along the best rule's life let q = √m and j = √(max Q^π − Q^π(its act)). The bend gives |its act − π's act| ≤ √(2/κ)(q + j). So ‖q‖ ≤ M + α(‖q‖ + ‖j‖). By the performance difference identity the loss is ‖q‖² − ‖j‖². With s = ‖q‖ + ‖j‖ this is (2‖q‖ − s)s ≤ 2Ms − (1 − 2α)s² ≤ M²/(1 − 2α).
+
+The 1/2 is sharp. Take x' = ρx + Da, a in [−1,1], pay κ[(δ + c max(x,0))a − a²/2] and the rule that always rests. Then α = cD/(1 − ρ). At δ = 1 − 2α the bound is met exactly. Above 1/2 with δ = 0 no single act ever pays, and the loss still grows with every turn.
+
+So an agent that judges single acts well along its own life is safe when acts move the places gently and the worth of a better act does not vary fast from place to place. Otherwise it is not.
+
+**Only the laws of places matter, not the paths.** The proof compares E m on the two lives turn by turn. So G may be read as: the distance between the *distributions* of places at turn t (Wasserstein-2), summed in squares over turns, against the change of acts. Two paths of a body with foot strikes part by a factor of 1.4 to 1.6 a turn on HalfCheetah, which makes G useless when read along paths. The distributions can still move smoothly.
+
+**Memory does not fade like a place does.** A held weight keeps whatever was written, so no contraction bounds the distance between two memories. Split y into place and memory. If √m changes by at most L_b per unit of memory and B² = L_b² Σ E|memory on one life − memory on the other|², the same proof gives loss ≤ (M + B)²/(1 − 2α). B stays bounded if both lives home in on the same true weights fast enough. If the agent's life never shows something that the better life does, B grows with every turn. That is where failing to learn enters this bound.
