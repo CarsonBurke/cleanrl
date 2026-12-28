@@ -57,6 +57,12 @@ Here D = L + R, L Gaussian under the belief with mean μ, R the rest; δ is π's
 
 If going on costs more than that, staying is optimal (in the example: at a cost of .25 instead of .06). It is sharp over all laws of the answers.
 
+*A right critic does not cure it.* (Astra; checked by hand, not yet refereed.) With two places, even the exact worth of the first act, everything later done optimally, has a strict peak at the habit: a small first reading leaves the view so close to −1 that anything gained later is exponentially small, while its cost is not. Sharing one rule over all places leaves the valley too: J(t) = B(−1, sin² t) − .06 sin² t falls at first and turns positive only past one threshold. **Climbing the slope in the acts can fail with a perfect belief and a perfect critic.**
+
+*One direction has no false peaks.* Live by σ for the whole rest of life with chance α, remembering which way one is on, and by π otherwise. The pay is then exactly (1 − α) J(π) + α J(σ), so the slope at α = 0 is J(σ) − J(π), however small α is. If no such direction gains, π is the best there is. Changing each act by itself with chance α puts only a chance of about αⁿ on doing the whole thing, which is why its slope sees nothing. This is the same objective looked at along whole ways of living. It still needs the worth of σ, which it does not supply.
+
+*What the belief must hold for that worth.* Let D be −1 + Σ[ρX_j + √(1 − ρ²) Z_j]/√d, Z_j further unknown numbers. For ρ = 0 and ρ = 1 all rows at the habit have the same law, even if D is told at the end, and so has every single reading a change could give. Yet changing is worth .023 at ρ = 1 and nothing at ρ = 0. **What decides is how the answers of a change go together with the pay of what comes later.** Rows lived at the habit can say this only through a law of the body shared between places.
+
 The stuck twin may be either case. Nothing measured so far tells which.
 
 ## Which doubt a try resolves: line and leftover
