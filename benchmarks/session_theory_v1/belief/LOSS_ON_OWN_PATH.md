@@ -42,11 +42,23 @@ Let 1/√(2μ) stand for α, L bound the bend of that gap, a first nudge be at m
 
     loss  ≤  η + [ (1 − ρ) / (1 − ρ − γ) ]² ‖w‖²,
 
-with no N in it. **This holds for a known body only.** A belief about a fixed body never forgets a nudge: its mean carries it on whole, so ρ is 1 in that direction, and the factor on a root loss is (1 + γ)^(N−1), about 20,000 for γ = .01 and 1,000 turns. For the belief what has to be small is the nudge itself, which shrinks as the uncertainty does, times its effect on later losses, summed over the life. That version is not worked out.
+with no N in it. **This holds for a known body only.** A belief about a fixed body never forgets a nudge: its mean carries it on whole, so ρ is 1 in that direction, and the factor on a root loss is (1 + γ)^(N−1), about 20,000 for γ = .01 and 1,000 turns. For the belief what has to be small is the nudge itself, which shrinks as the uncertainty does, times its effect on later losses, summed over the life (next section).
 
 If nudges are gone after k turns, the same holds, again for a known body, with factor 1/(1 − kγ) in place of the bracket, for kγ < 1.
 
 **Forgetting nudges is not enough by itself.** Mistakes can be relayed: this act is a bit wrong because the next one is, and so on. *Example:* z next = a, the agent always plays 0, Q_i = (q_i + Lz)a − κa²/2 with q_i = v_i + (L/κ)q_{i+1}. Every nudge is gone after one turn, and the bound is met with equality all along the life. So γ, how much a nudge now changes the *loss* of later acts, has to be small too. It is not measured for HalfCheetah.
+
+### Through the belief
+
+(The counterexample is Astra's, the bound the lead's; numbers checked, not yet refereed.) Leave out the place and suppose a nudge to the belief is carried on whole. Then M_ij ≤ g_i h_j for all later j: g_i is how far act i can shift what will be believed, h_j how much the loss of act j answers to that. Exactly,
+
+    (I − M)⁻¹ at (i, j)  =  g_i h_j Π_{i<k<j} (1 + g_k h_k)      when M_ij = g_i h_j.
+
+So the relays multiply by at most exp(Σ g_k h_k). **They die out only as acts stop being able to shift the belief.** If g_k h_k falls like c/k, as it would when uncertainty falls like 1/k, the factor grows like N^c and not like (1 + γ)^N. If the sum is finite, relays cost a fixed factor.
+
+Even with no relays one shift reaches every later act, and the plain sum g_i Σ_j h_j w_j is left: up to √N times the size of w.
+
+**That part cannot be paid for out of the uncertainty removed.** The lead hoped so, since only so much can be removed in a life. *Counterexample:* θ ~ N(0, 1). The first act shows (a + 1/N)θ + noise. Then N times Y_j = θ/N² + noise is seen and bN²Y_j − b²/2 is paid. The first act's own pay is set so that its worth is quadratic with bend 1. The agent always plays 0. Then its slope on turn 1 is 0, all leftover slopes squared sum to about 1/(2N), the uncertainty removed goes like 1/N², and the loss is about ½ for every N. What the first act could have taught is tiny, and it would have been used N times.
 
 ## What it says about the agent we want
 
