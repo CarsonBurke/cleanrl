@@ -34,6 +34,12 @@ Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the fi
 
 **It is silent on failing to look at all.** Turn 1 shows Y = aθ + noise at cost ka²/2, turn 2 pays cθ − c²/2, all variances 1. At a = 0 every slope is 0, yet for k = .5 the best a is .64 and the loss .043. Worth bends *up* at 0 there: a false top. And f counts learning only as far as the agent's later acts already answer to it. If they ignore the belief, that worth sits in TH and in the later losses.
 
+**The bend sees what the slope does not** (Astra; checked by hand). If a row at rest shows nothing about θ and an act of size t in direction u shows A_u θ t + noise of variance R, landing unchanged, the worth of acts bends at rest by
+
+    pay's own bend  +  D_next : [C A_u' R⁻¹ A_u C],      D from `ONE_CRITIC.md`.
+
+In the example, with variances v and s², that is λ = v²/s² − k. **Rest is a false top exactly when λ > 0,** and the loss is then (√(v²/s²) − √k)² s²/(2v) = .043. So the bound can take the bend in as well: where √Δ_i ≤ α |slope| + β × (upward bend) + e_i, add β × (upward bend) to w_i and charge only e_i as unseen. The price is one more thing no own row shows: at the only belief ever held here, every later gap and its slope is 0 and only its second derivative is not. With contacts, a better act a finite step away can stay hidden though every derivative is known.
+
 ## How it grows with the length of life
 
 Read each act as the rule's own act plus a small change, act = π(z) + u, later turns going on by π. Everything above stays exact, with F_z replaced by the closed loop F_z + F_a π_z, the pay slope in z by r_z + r_a π_z, and H by the slope in z of W(z) − Q(z, π(z)), which is never negative. f is then another slope: later turns answer the nudge by π. If the actor's weights change by updates of their own, they belong in z. So what matters is how the *self-correcting* walk passes on a nudge, not the bare body.
