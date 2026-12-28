@@ -148,7 +148,7 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 
 ## Measured: does scoring far ahead make a belief honest by itself? In part.
 
-(Neon, job 49289, guesses written first.) One belief now holds all three candidates, line, fading function and all weights of the net, and own rows set their shares. A sets them by the usual evidence. B sets them by what earlier versions of the belief, frozen at a fifth, two, three and four fifths of the past, said about all later rows of that past. Nothing after the freeze is used.
+(Neon, job 49289, guesses written first.) One belief now holds all three candidates, line, fading function and all weights of the net, and own rows set their shares. A sets them by the usual evidence. B sets them by what earlier versions of the belief, frozen at a fifth, two, three and four fifths of the past, said about 2,000 to 4,000 later rows spread evenly over that past. Nothing after the freeze is used.
 
 | 12 improving cases, rows this much later | B beats A | miss over stated A / B | mean size of z of pay A / B |
 |---|---|---|---|
@@ -165,9 +165,9 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 | 40,000 | 3.4 / 3.7 | 10.4 / 10.4 |
 | 90,000 | 3.6 / 3.6 | **8.1** / 9.8 |
 
-- **On its own later life the far score helps, reliably.** It takes nearly all weight off the net's part for pay.
-- **At a gait from another life it helps only where the life had itself improved.** The second pair starts from the stuck life, whose past holds no leap to learn from, and there B does nothing or harm.
-- **It does not do the job alone.** Without the line B beats A in 5 cases of 12 and promises the better gaits' pay 16 to 74% too low. Even with it B is less honest far ahead than line + function without the net's part (miss over stated 1.68 against about 1, on the same freezes and distance).
+- **On its own later life the far score helps, mostly early.** The gain at 40,000 rows is 3 to 19 nats a turn when frozen at 10,000, about 2 to 6 at 20,000 and −1.7 to 1.1 at 40,000. In the improving lives it takes nearly all weight off the net's part for pay, not always for landings.
+- **At a gait from another life it helps only where the life had itself improved.** The second pair starts from the stuck life. Frozen at 20,000 B still helps there a little; at 40,000 it does nothing or harm, at 90,000 harm. On the first pair at 90,000 z and the promise are a little better and the step score a little worse (41.5 against 37.7). This is one pair of each kind.
+- **It does not do the job alone.** Without the line B beats A in 5 cases of 12 and promises the better gaits' pay 16 to 74% too low. Even with it B is less honest far ahead than line + function without the net's part (miss over stated 1.68 against about 1, mean size of z 2.9 against 1.5, from job 49288 on the same freezes and distance; in score they are close, −8.0 and −8.8).
 - So a far score is better than a near one, and the form still matters. What a life has not met, no score of that life can teach.
 
-*Guesses.* The lead's: B wins at least 9 of 12 far ahead (held, 11); z at better gaits about halved (held in two of six, failed over all); without the line B still beats A (failed, 5 of 12) and promises too little (held). Neon's: the usual evidence gives most weight to the net (failed: 72 to 90% went to the line for landings), 9 to 12 of 12 (held), z at least halved for the first pair at 90,000 (failed), little gain for the second (held), without the line at least 8 of 12 (failed).
+*Guesses.* The lead's: B wins at least 9 of 12 far ahead (held, 11); z at better gaits about halved (held in two of six, failed over all); without the line B still beats A (failed, 5 of 12) and promises too little (held). Neon's: the usual evidence gives most weight to the net (failed: 72 to 90% went to the line for landings), 9 to 12 of 12 (held), z at least halved and misses cut threefold for the first pair at 90,000 (both failed), little gain for the second (held), without the line at least 8 of 12 (failed).
