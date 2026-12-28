@@ -1073,6 +1073,29 @@ Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is wor
 - *The same sum as a one-turn critic* (Astra). Let w be an old self kept as a separate input: Z(H, w) = ½|m − w|² in the metric B + E Z(H', w). It is exactly quadratic in w, as the agent's future takes no note of w. So one function with three outputs (A, b, Z) learnt from single turns does the work of the backward pass. After a write d the next value is Z + d'b + ½d'Ad at the new H'. The cross term d'b may be dropped only for a reason: for posterior means b is the mean of (uses to come) × (θ − m), the tie between where one will go and what one does not know.
 - *Its noise.* For fixed uses and Gaussian readings the label has mean tr G/2 and variance tr G²/2, so its spread is at most √2 times its mean. That is far quieter than the pay to come. But a thousand uses of one fact told once are still one sample.
 
+**Why a small step from a good held way loses what the critic promised** (identities by hand; not refereed). Freeze a worth h of the held way p and a level ρ. Let q_h(x, a) = pay + g·h(landing), and let e(x) be the held way's own one-turn miss, q_h(x, p) − h(x) − ρ. For a moved way p_t with visits μ_t,
+
+  pay(p_t) − pay(p) = μ_t[q_h(p_t) − q_h(p)] + (μ_t − μ)e + (1 − g)(μ_t − μ)h + ends.
+
+So a promise can fail in four ways: a wrong slope in the act, a miss e that grows along the new visits, a drift to worse places which a discount does not charge, and the ends. A level miss that is the same everywhere cancels.
+
+- *Which one it is* (measurement only; four saved lives at 50,000 turns, five episodes a step, g = .99; per turn). A Newton step of 1/8:
+
+| life | critic | promised | true | wrong slope in the act | drift | rest |
+|---|---|---|---|---|---|---|
+| 0 | free q | +.82 | −.84 | 1.38 | .36 | −.08 |
+| 1 | free q | +.60 | −.20 | .79 | .01 | 0 |
+| 2 | free q | +.11 | −.05 | .16 | 0 | 0 |
+| 3 | free q | +.92 | −.39 | 1.31 | −.01 | 0 |
+| 0 | tied to a body | +.85 | −.21 | −.32 | −.01 | 1.40 |
+| 1 | tied to a body | +.78 | −.26 | −.10 | 0 | 1.15 |
+| 2 | tied to a body | +.14 | −.07 | .11 | 0 | .10 |
+| 3 | tied to a body | +.30 | −2.78 | −.10 | .89 | 2.10 |
+
+  The free critic's error is nearly all in the act's slope (for it, a growing own miss of the held way cannot be told from a slope miss here). The body-tied critic gets the next turn about right. Its error is that its worth stops meeting its own equation as soon as the walk moves. The discount matters only where the walk falls. Fitting the same critics at average pay (g = 1) is worse: levels of 7.0 against a true 4.7, and promises up to 116 a turn.
+- *No test from held rows is general.* Let x' = a and pay = g₀a + cx, held at a = 0 from x = 0. Every c gives the same held rows and the same law at every visited place, yet a constant step t earns (g₀ + c)t. A habit without variation cannot be graded.
+- *With real variation it can.* If the acts have a known law with score s for the move, and the visits' first change is w·μ, then w solves E w(x)[f(x) − f(x')] = E s f(x') for every f, and the first-order gain is E(s + w)δ, plus (1 − g)E w h under a discount, where δ is the held way's lived one-turn miss. A critic error enters only through what w fails to balance. The move must not be chosen on the rows that grade it.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
