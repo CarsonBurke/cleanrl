@@ -28,3 +28,18 @@ tell("claims fall with turns left, waiting carried back  ", [life(U[::-1] + 0 * 
 for _ in range(2000):  # any claim that rises strictly with turns left: tried at once whenever claimed above 0
     c = np.sort(r.normal(size=N + 1)) * 5
     assert (c[1:] > carried_back(c)[1:]).tolist() == (c[1:] > 0).tolist() if c[0] <= 0 else True
+
+# Astra's three ways in which carrying back is not enough.
+def waits(T, d):  # one table kept for life, waiting claimed d too high on every turn
+    V = np.zeros(N + 1); W = np.zeros(N + 1)
+    for k in range(1, N + 1): W[k] = V[k - 1] + d; V[k] = max(T[k], W[k])
+    return W
+T = .01 * U
+tell("claims squeezed to a hundredth, waiting .001 too high", [life(T, waits(T, .001))])
+tell("claims not squeezed, waiting .001 too high          ", [life(U, waits(U, .001))])
+M, los, sd = 4000, [], 0
+for _ in range(4000):  # errors of mean 0 and vanishing size, kept in the table and carried back exactly
+    j = np.arange(1, M + 1); spike = r.random(M) < 1 / M
+    c = j / M + np.where(spike, 2, -2 / (M - 1)); s = np.flatnonzero(spike)
+    los.append(1 - j[s[-1]] / M if len(s) else 0.)
+print(f"rare kept errors of sd {2 * M**-.5:.3f}, mean 0: mean loss {np.mean(los):.3f} of 1; in the limit {1 - 2 / np.e:.3f}")
