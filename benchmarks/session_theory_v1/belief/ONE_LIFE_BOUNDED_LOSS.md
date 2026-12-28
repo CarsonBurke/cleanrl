@@ -107,3 +107,36 @@ Losses summed over a life in a three-number body with a drifting place (`bamdp/m
 **What noise changes.** Fitting each row in full also fits its noise, so the loss grows with the life. (With noise the one-row agent also came to weights under which its aim no longer hit, so its 58 mixes both faults.) The Bayes write takes smaller steps as it grows surer. That levelling is what noise asks for, and without noise the one-row write does without it.
 
 **What it doesn't cover.** The condition is strong. It fails when a better act exists whose worth no row near the habit shows: the agent forecasts its own act perfectly every turn and loses 1.75 a turn for ever in the last check. It asks for a known target; when the best return isn't known, the error at the *better act not taken* enters the loss as well, and the proof has no hold on it. HalfCheetah's return is of that second kind. A network's landing is also not linear in its weights.
+
+## Why the best agent tries acts it doesn't rate, and a certificate that its loss is bounded (Astra)
+
+Places may move and laws may be of any kind. Q_theta is the told agent's value of an act (told the law, best from then on), V_b the Bayes value at belief b, and D(b) = E_b max_a Q_theta(a) - V_b >= 0 the return still to be lost for not knowing. All depend on the place and the turns left too.
+
+**No optimism, exactly.** For every act a,
+
+    Q_b(a) = E_b Q_theta(a) - E[ D(next) | a ],
+
+because the Bayes agent goes on from the next belief, losing D(next) against the told one. So Bayes rates every act at or *below* what a told continuation would give. For the act it picks, V_b = Q_b(a), hence
+
+    E_b[ max Q_theta - Q_theta(a) ] = D(now) - E[ D(next) | a ].
+
+What it gives up now is exactly what it takes off its future loss. That is the whole reason it tries anything unusual: no bonus, no raised forecast.
+
+**Certificate.** Let Z be any square-summable fact about the law (a vector, or a whole field) and M_t = E[Z | history]. Suppose that at every history *some* rule W reaches, its act has
+
+    E_b[ max Q_theta - Q_theta(a) ]  <=  C E[ |M_next - M|^2 | a ] + l_t.
+
+Then the Bayes agent's loss over the whole life is at most C E|Z - M_0|^2 + E sum l_t.
+
+*Proof.* Against the told agent, a rule's loss is the sum of its acts' gaps in Q_theta. The moves of M are uncorrelated, so their expected squares add up to at most E|Z - M_0|^2. That bounds W, and the Bayes agent does no worse than W. QED.
+
+W is only a witness in the proof. The agent needn't know it, and nothing is installed.
+
+**Strokes of many turns.** The condition need not hold turn by turn. Cut W's life into blocks that end at times it can tell from what it has seen, and ask only that the expected loss over a block is at most C times the expected squared move of M over that block, plus l. The same sum closes. So a run-up that teaches nothing, or the return from a fall, can be paid for by what the stroke shows at its end.
+
+**What it covers.**
+- The hidden flaw (`UNUSUAL_ACTS_EMERGE.md`): Z = theta = +-1. The act 1/2 loses 13/16 and settles Z, so C = 13/16, which is the exact loss.
+- Two facts that pay only together: two fair signs, an act that shows each and pays 0, and 1 a turn for matching both. Z = the pair. Each showing act loses 1 and moves M by 1, so the loss is at most 2 for any life. A one-step price of knowledge sees no worth in either act; this certificate does, because it counts what is learnt and not only what is learnt *that pays at once*.
+- x' = theta a with pay x' - a^2/2, theta = +-1: resting forecasts itself perfectly, and the pay is evenly bent for either law, yet all the gain is hidden. So a bent pay alone doesn't make mistakes show. But a = 1 loses a fixed amount and settles theta, so the Bayes loss is bounded.
+
+**What it doesn't give.** It bounds the *exact* Bayes agent, or any rule shown to meet the condition itself. For a rough agent the acts' gaps under the exact belief (`THEORY.md`) still have to be added. It needs one C for all beliefs met. Where the size of the needed act is itself unknown (`ACTS_THAT_KEEP_A_SKILL.md`) none exists, and the loss there does grow as log T. And for HalfCheetah no witness is known: it would take a stroke whose cost is within a fixed factor of what it teaches about the law. The method is close to the ratio of squared loss to knowledge gained used for bandits; here loss enters unsquared, which is why the bound doesn't grow.
