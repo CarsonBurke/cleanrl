@@ -601,6 +601,40 @@ In 240 lives of 10,000 turns the bound on the error held in every one, also with
 - *What it still needs.* The reading must be of the told worth of the act: pay, plus what the best way would earn from the landing. Where an act only counts at once, pay will do.
 - *With lived pay in its place* ξ_i also holds ς_i times the later losses of the episode. Their mean given the body is half the difference d_i they make between the two signs, and that is not 0. Such a drift moves the error by at most √(Σd_i²)/S in Λ. If d_i is no more than the later losses, this closes only when the start is already good: H√(kΓβ₀) well below 1, with Γ the log det. Otherwise the argument is circular. This is the open step.
 
+**The same writer on lived pay alone** (Astra; checked by hand, not yet refereed). The circle above can be broken by an energy term that the self-normalised bound throws away. Hold m and Λ fixed within an episode of H turns. At its end make one ridge update with the rows
+
+    X_i = √r_i b_i'/S,    R_i = ς_i [pay lived from i to the end + Σ_{j>i} r_j/2 − B_i]/S,    m⁺ = m + (Λ + X'X)⁻¹X'R.
+
+Let z = X(m − θ), ε = z + R and W = |m − θ|² in Λ. Then exactly
+
+    W⁺ − W  =  −Σz_i² + 2Σz_iε_i + |X'R|² in (Λ⁺)⁻¹.
+
+If |R_i| ≤ Q, the last term adds up to at most HQ² log det(Λ_end Λ_start⁻¹). Let d_i be the mean of ε_i given the body and the past: the trace that sign i leaves on later losses. If
+
+    Σ E|z_id_i| ≤ γ Σ E z_i²   with γ < ½,
+
+then Σ E z_i² is at most (W₀ + that bound)/(1 − 2γ), and so E max W is bounded by logs. The expected pay lost is at most ½(1 + E max W) times the bound on Σr_i for any places: of order √T up to logs. Nothing has to be small at the start for this step.
+
+*What γ asks.* Told the body, the loss must be the quadratic of before. Then with e = m − θ and H_j = L_j'L_j,
+
+    d_i = −e'F_ie/(2S),    F_i = Σ_{j>i} E_i[ς_i H_j].
+
+So it is not steering that harms, but only a sign that changes how much later errors cost. If Σ E F_i'F_i ≼ a² Σ E r_jb_jb_j' and |e| ≤ D, then γ = Da/2 will do.
+
+*Run on a body where acts pay only by moving the place* (x⁺ = Ax + B Rot(x)a + noise, B unknown, pay c'x⁺ − ½|a|²; 600 lives, `checks/lived_pay_runnable_writer.py`). No critic and no belief over bodies:
+
+| H | size of B | turns | real pay lost | with no trying | γ measured |
+|---|---|---|---|---|---|
+| 5 | 1 | 1,000 | 286 | 877 | .01 ± .03 |
+| 5 | 1 | 10,000 | 1,007 | 9,024 | .01 ± .02 |
+| 20 | 1 | 10,000 | 1,402 | 7,837 | .06 ± .11 |
+| 20 | 3 | 1,000 | 4,837 | 6,005 | −.02 ± .05 |
+| 20 | 3 | 10,000 | 20,350 | 59,861 | −.02 ± .04 |
+
+- *What was given.* The form of the body and of the features, A, c, the bend, a scale S, and a ball known to hold θ. Without the ball the first try blew up: a wild m makes the pay of its own acts the noise of its next reads. So |R| ≤ Q is a real premise. It is where a safe start enters.
+- *What it costs.* With the exact belief from all landings, the referee's run on a like body lost 171 in 10,000 turns at H = 5. The set-ups differ, but reading only signed episode pay is clearly dear.
+- *Not covered.* Features learnt from the same pay, a best act that is not linear in θ, two gaits, and motor limits.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
