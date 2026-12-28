@@ -9,6 +9,7 @@ for p in sorted(glob.glob(L+"one_life_handover_v1_handover_*_s1_std0.1/life_rows
     p=os.path.dirname(p)[:-len("_s1_std0.1")]; name=p.split("_v1_handover_")[1]; r,b,R=get(p); q,b0,R0=get(L+ref[name.split("_")[0]])
     a=r["args"]; F=a["donor_from"]; E=F+a["donor_episodes"]
     same=torch.equal(r["S"][:F*1000],q["S"][:F*1000]) and torch.equal(r["A"][:F*1000],q["A"][:F*1000])
+    c=np.cos(r["S"][80000:,1].numpy()); print(f"{name:14s} last 20 episodes: within 60 degrees of level {(c>.5).mean():.2f}, tilted 60 to 90 {((c>=0)&(c<=.5)).mean():.2f}")  # not past 90 degrees is not yet running
     n=100-20; d=R-R0; c=np.cumsum(d[F:])
     print(f"{name:14s} same before fork {same} | donor pay {R[F:E].mean():5.0f} back {b[F:E].mean():.2f} | alone: next5 {R[E:E+5].mean():5.0f} ({R0[E:E+5].mean():5.0f}) last20 {R[n:].mean():5.0f} ({R0[n:].mean():5.0f}) back {b[n:].mean():.2f} ({b0[n:].mean():.2f}) | upright eps alone {(b[E:]<.5).sum()}/{100-E} (ref {(b0[E:]<.5).sum()}) | back share by 5s:"," ".join(f"{b[i:i+5].mean():.2f}" for i in range(E,96,5)))
     print(f"{'':14s} life pay less the untouched life, fork to end {d[F:].sum():8.0f} = donor block {d[F:E].sum():7.0f} + alone {d[E:].sum():8.0f}; lowest running sum {c.min():6.0f}")
