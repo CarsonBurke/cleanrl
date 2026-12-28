@@ -361,3 +361,23 @@ From each older actor, move the acts by the same root-mean-square size four ways
 - The older critic's slope does worse than the better true slope in 6/6, but the older actor already sits near that critic's top, so what is left there is mostly residue. It is no test of the critic's direction.
 - The natural direction is only half read in three agents (split-half .34–.57), so its entries there are probably too low.
 - Guesses made before the run. Lead: true ≥3× in four or more (55%), wrong, 0/6; cosine under .3 in five or more (65%), right; nudge2 climbs 2× or more (55%), one of two. Neon: ≥3× in 4–5 (65%), wrong; natural beats plain in 5–6 (80%), right; cosine (75%), right; nudge2 2/2 (70%), wrong; old critic loses 6/6 (85%), right; split-half over .65 in 5–6 (70%), right for plain, wrong for natural (3/6).
+
+**The closed linear belief, tried on six real lives** (job 49324, part T; not refereed)
+
+The agent the proofs describe, read once from each tape: features x = χ(s, a), landing Y = (pay, γφ_π(s')) with π the later actor, Gaussian belief, independent row noise of fitted size, 200 turns. *Plug-in* uses the mean body. *Pair* adds what the uncertainty is worth. All rows to date; features are the older critic's own (257–258).
+
+| agent | true gain | life's critic | plug-in | pair less plug-in | plug-in, 1024 random features |
+|---|---|---|---|---|---|
+| v4 15→19 | +.163 | +.479 | −.296 | .000 | −.152 |
+| v4 29→39 | +.577 | +.632 | −.218 | .000 | −1.107 |
+| nudge1 15→19 | +.125 | +.194 | −.155 | .000 | −47,723 |
+| nudge1 29→39 | +.090 | +.191 | −.130 | .000 | −.582 |
+| nudge2 15→19 | +.047 | +.200 | −.092 | .000 | +.048 |
+| nudge2 29→39 | +.117 | +.193 | −.071 | .000 | +.063 |
+
+- *On the critic's features the claim has the wrong sign in 6/6, and the belief makes nothing of it:* the part it adds for its own uncertainty is under .0005, against errors of .14 to .80. This belief is sure and wrong. More rows do not cure it: median error .53 at 4k rows, .25 at 16k and .25 at all.
+- *So here the uncertainty that matters is not the one this belief holds.* It holds "which linear body", which 16k rows settle for 257 features. It takes for granted that the features are closed.
+- *A likely fault, not yet tested:* the row likelihood calls what the features miss independent noise, which averages away with rows. HalfCheetah's landing has no noise given place and act. The miss is a fixed function of the place, comes back at every visit, and belongs in the belief.
+- Random features do well on nudge2 and badly elsewhere. On nudge1 the mean body itself blows up (radius above 1), so bounding the belief's support matters in practice.
+- The radius of 1.000 in v4 is only the constant feature at γ = 1.
+- Guesses. Lead: plug-in nearer truth than the critic in 3+ (45%), wrong, 1/6; pair nearer than plug-in in 4+ (55%), 5/6 by amounts under .0005, so empty; random worse in 4+ (60%), wrong, 3/6; a radius ≥ 1 in 2+ (50%), only by the v4 constant. Neon: 2–3/6 (55%), wrong; pair 2–3/6 because of explosions (60%), wrong; random worse in 4/6 (65%), wrong; radius ≥ 1 in 4–6 (80%), wrong on these features.
