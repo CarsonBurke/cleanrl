@@ -136,3 +136,19 @@ So the critic must read the variance as well as the mean: the bend in m alone is
 - The approximate memories above hold honest averages of what they stand for. A learnt memory need not.
 - The agent must hold the tie as uncertain. Section "One body can teach the link" of `WHAT_A_PRIOR_MUST_SHARE.md` says what that means; none of our HalfCheetah beliefs does it yet.
 - Which case HalfCheetah is in.
+
+## A flaw every small act hides, in a body with nothing random (Astra)
+
+theta = +-1 is fair and U uniform on [-1, 1], both fixed at birth. An act a in [-1, 1] shows and pays
+
+    x' = theta a^5 + e U a^3,        pay = x' - c a^2,        e = c = 1/4.
+
+No noise, no fresh ground, one smooth law. Resting at a = 0 is a strict local best in **every** body the belief allows, and the best act of all on average. Told theta, the best act is a = theta at every turn, paying at least 1/2 in the worst body.
+
+**The best agent that reads its belief takes |a| = 1/2 first and a = theta ever after, for any life of two turns or more.** It loses 13/16 once against the told agent, however long the life. An agent acting on the mean loses about 3/4 a turn for ever.
+
+*Why 1/2.* What an act shows is y = e U + theta a^2, an interval of width 2e about either +a^2 or -a^2. With s = a^2/e <= 1 it tells theta with chance s. If it doesn't, the sign stays fair, |y| <= e, and the best next pay is 0. So the first two turns pay at most -c e s + s(1 - c + e(1 - s)), which rises up to s = 1. Beyond it the first turn only costs more. At s = 1 every bound is met. With theta a^7 in place of theta a^5 the same proof gives |a| = e^(1/4).
+
+The size 1/2 isn't in the body's description and nobody set it: it is the smallest act that is sure to show the sign. All smaller steps look bad in every body, so no slope at the habit points that way. Checked on grids for 1 to 1,000 turns (`bamdp/hidden_flaw_check.py`).
+
+*Limits.* One act dimension, two hidden numbers in a known law, and the exact belief. In particular the value at an act never tried comes from the known form of the law.
