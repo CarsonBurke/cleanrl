@@ -81,16 +81,27 @@ with slope r and second derivative −1 for all λ. For λ = 0 the step r is bes
 
 So every one of the open quantities, levels at near places, the worth of a better way, the step, comes back to one object: **how what happens at one place and act bears on others not yet lived, which is the law over bodies.** One life can test such a law on what it lives next. It cannot do without one.
 
-## Which law can one life test? The one about steps, not the one about worth
+## Which law can one life test? One about steps, and only across gaps it has crossed
 
-*Lead's; an argument, not a proof, not refereed.*
+*Lead's idea; its strong form was broken by Astra. Both examples checked by number in `checks/law_on_steps.py`, not refereed.*
 
-- The worth of a way is one number a life, or a few. A hidden shift U in it (ONE_AGENT.md, "What no old row can see") is one draw. However long the life, how large such shifts tend to be is hardly learnt.
-- How one step at one place and act bears on another is shown again at every row. A life of 100,000 turns holds that many chances to forecast a landing and a pay before seeing them, at places and acts more or less far from those lived. So how fast the ties fade, and how much is shared, can be learnt and refuted within the life, for steps.
-- Worth, the best way and the gain of a change are all functions of the step map. So a law on steps gives a law on them, U and its size included, and it is the only one of the two that the life can grade.
-- **So the belief belongs on the body, landing and pay, and the belief on worth should follow from it and not have a scale of its own.** A critic is then a cheap way to work out what the body implies. Its misses are misses of computing, and not evidence about how large the unknown is.
+**The idea.** The worth of a way is one number a life. A hidden shift U in it ("What no old row can see") is one draw, so how large such shifts tend to be is hardly learnt. How one step bears on another is shown at many rows. Worth, the best way and the gain of a change are functions of the step map, once objective and way are given. So put the belief on the body, landing and pay, and let the belief on worth follow from it with no scale of its own.
 
-*What this does not give.* (1) Rows grade the law only at gaps the life has crossed. Forecasts at acts further out than any tried stay ungraded, until departures are made. (2) Small errors in steps can grow into large ones in worth, and the learnt bodies here did blow up. A law can be well graded on steps and useless on worth. (3) Part U: features with one-step forecasts within 10% of each other gave opposite signs for a change. So the grade must be on how sure the forecast was at each gap, jointly over rows, and not on its mean error. Whether that is enough is open.
+**What broke.** "100,000 rows are 100,000 tests of how steps are tied" is false.
+
+- *Across a gap no row has crossed, nothing is graded.* F_c(a) = √(1 − c²)Σ_j c^jX(a − j), X a smooth stationary Gaussian field with links ending at .25. On acts within a band of width .2 all c have one and the same law, derivatives of every order included. Yet F_c(1) = cF_c(0) + rest, with c anywhere from −1 to 1. The band does not even show the sign. Smooth and stationary together license nothing there, and the U of such a step law is as unseen as before.
+- *Even inside the band some of the law stays unknown for ever.* For a step with covariance η·exp(−α|h|)/(2α), ever denser rows fix η and never α: the KL between α = 1 and 3 stops at 1.45 however many rows, while between η = 1 and 1.3 it grows without end (23.7 at 1,500 rows).
+- *When a tie is learnt, exactly* (two laws under test, places chosen as one likes): the wrong one's odds go to 0 just when Σ(1 − ρ_i) diverges, ρ_i the overlap of the two forecasts of row i. A repeat of an exact row has ρ = 1 and adds nothing.
+
+**What survives, and is of use.** Just past the edge of what has been tried the width needs only the part that is learnt: at a gap h it is ηh to leading order, whatever α. At .01 the variances for α = 1 and 3 are .0099 and .0097, at 1 they are .43 and .17.
+
+- **So short extensions of the band can be priced honestly from the life itself, and long ones cannot.** Each extension, once made, grades the next. This is shown for this one family of laws.
+- That is a reason, from the belief, for an agent to widen what it does step by step. *But* a paying way behind a gap where the near side says nothing good would not be reached so, and only the law at birth can send an agent across.
+- An error in one fact used N times costs N times its size, so its variance grows as N² and not N.
+
+*The physics helps less than hoped.* If the whole step were affine in the torque, seven acts at a place would fix it for all acts. Only the acceleration is, between contacts: x'' = a + x² from rest already gives at²/2 + a²t⁶/120 + …
+
+*Also open:* small errors in steps can grow into large ones in worth, and in part U features with one-step forecasts within 10% of each other gave opposite signs for a change.
 
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
