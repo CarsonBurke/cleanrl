@@ -54,7 +54,18 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
     change of u:       −Kd + L Rb
     second derivative of g: μ[d'Kd + 2d'(change of u)].
 
-L Rb is how the act changes what later turns gain from the move. It is not a function of (g, V, u, K). **It is the act slope of a second critic whose pay is b, so rows with varied acts can teach it without a model of the landing.** So how far to move is itself learnable from lived rows, in principle.
+L Rb is how the act changes what later turns gain from the move. It is not a function of (g, V, u, K). **It is the act slope of a second critic whose pay is b, so rows with varied acts can teach it without a model of the landing.** The second derivative along a move is then read from lived rows: on one small chain, from 1,000,000 rows with varied acts and no landing model, −.951 against a true −.942 (`checks/step_from_rows.py`).
+
+**Slope over bend is not yet the right step** (lead; exact critics, 400 random six-place chains a line, `checks/step_on_many_bodies.py`, not refereed). Median share of the best gain on the line, and how often the step loses pay, for the move d = u/K:
+
+| how sharply acts move landings | K alone | loses | both critics | loses |
+|---|---|---|---|---|
+| .5 | 1.00 | 0% | .99 | 1% |
+| 1.5 | .80 | 36% | .85 | 32% |
+| 4 | far below 0 | 82% | far below 0 | 67% |
+
+- *The bend is exact and does not save a step beyond where it holds.* Where acts move landings sharply the third and later terms rule, and in over half those chains the line bends upwards at the start, so the quadratic says to go on for ever.
+- So "how far" is again a question of what is not known: how the slope and the bend change further on. A step fixed from one place's numbers cannot answer it, whichever numbers. An agent that moves a little, reads again and moves on does not need the whole answer at once, but then how much to move before reading again is the same question, smaller.
 
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
