@@ -58,6 +58,20 @@ These are 0.71 and 0.53 of the linear model's floors, and the linear floors can 
 
 A Gaussian memory that ignores the squared error can run away when the level is known: 4 of 20,000 settled lives did from p₀ = s, none from p₀ ≤ 0.3 s. If the level changes from place to place with variance v, s² becomes roughly s² + v.
 
+## When the level of pay drifts too
+
+(Astra's proof, independently refereed: `proofs/AstraLevelPrice.md`.) Let the hidden level take an independent step of variance r² each turn. Then the linear model's floors are exact again for the honest reading, to leading order, with s² replaced by v = s² + r²/4: twice the shortfall sums to 2d√(vT) for a settled target in a long life, and to (3/2) Σᵢ (2 v wᵢ)^⅓ a turn for a slowly moving one. The advantage a known level gave is gone.
+
+Departures must now alternate to be read well, because the drift hides whatever changes slowly. Costs against the moving floor, one direction, by simulation (ρ is 0 for a fixed level and 1 when drift is all the noise):
+
+| Departure | ρ = 0.1 | ρ = 0.5 | ρ = 1 |
+|---|---|---|---|
+| fresh draw each turn | 1.10 | 1.22 | 1.33 |
+| one draw, sign flipped each turn for 10 turns | 1.08 | 1.10 | 1.10 |
+| one draw held for 10 turns | 1.45 | 2.33 | 2.86 |
+
+This is the opposite of "Holding a draw" above. Holding helps when one reading lumps many turns together. It hurts when each turn is read and the level drifts. The memory must track the level along with the target; one that takes the level as constant failed badly.
+
 ## What this doesn't show
 
 - It is local. It prices the slope next to the present rule, and says nothing about a distant better rule.
