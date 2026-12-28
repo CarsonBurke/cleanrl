@@ -321,21 +321,33 @@ With S of full rank, take the landing that really came, e = Y - f(a), and u = 1/
 
 has average exactly dJ. *Why:* moving every landing by f. + u turns the Gaussian for a into the Gaussian for a + da, since E[u e' + e u'] = S. ; M and P follow through the write. So one turn's own surprise carries the whole derivative, the worth of learning included. It needs no second derivatives and no landing that didn't happen. Checked on a two-number landing with a three-number belief and a made-up F (`bamdp/one_row_slope_check.py`).
 
-*What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic F must be fixed before the row is seen; one already taught on this very landing gives a biased slope. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left.
+**A steadier form** (referee, same average, for noise that doesn't depend on the act):
+
+    F_a + [ f. + A. (M - m) ] . F_Y + [ P A.' S^-1 e ] . F_M - T. : F_P.
+
+The landing part is now the body's slope in the act under the belief *after* the row, and no slope of S or K is needed. Where S gets small the first form's spread blows up (4.8 to 452 in the referee's test, against a steady 1.45). The lesson part can't be bounded in general: near an act that shows nothing, its true size grows as one over the noise. One row's reading is then about 1.2 to 1.5 times as noisy as it is large.
+
+*What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic, belief, noise size and any scales must be those from before the act; teaching them this row afterwards, for the next turn, is fine. Using the row again later, with a critic that has learnt from it, is not. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left.
 
 ## What it costs to act as if this turn taught nothing
 
-From the identity Q_b(a) = E_b Q_theta(a) - E[D(next) | a], consider the agent that always takes the act with the best E_b Q_theta(a), the told values averaged over the exact belief, and leaves D out. It still learns from every row. Let w_t be the *range over acts* of E[D(next) | a]: how much the worth of one turn's lesson can differ from act to act. Then
+Let V be the Bayes value, b the belief before the row, x' and b' the place and belief after it. Consider the agent that takes the act with the best E[ pay + V(x', b) | a ]. It expects the landing but prices it with its belief held still. It still writes every row. Put
 
-    its loss <= the Bayes agent's loss + E sum_t w_t.
+    L(a) = E[ V(x', b') - V(x', b) | a ],
 
-*Proof.* Let a1 be its act and a* the Bayes act. Q_b(a*) - Q_b(a1) = [E_b Q_theta(a*) - E_b Q_theta(a1)] + [E D(next | a1) - E D(next | a*)]. The first bracket is at most 0 by the choice of a1, the second at most w_t. Sum the gaps over the life (`THEORY.md`, wrong prior, rough memory and imperfect rule). QED. No smoothness, bend or Gaussian belief is used.
+the worth of what the turn teaches. Then
 
-**So leaving out the worth of learning is cheap exactly where every act teaches about the same.** Where one row's worth is O(1/t) whatever the act, the extra loss is O(log T), the order of the unavoidable loss in many smooth bodies. Where a habit hides something, one other act can be worth a fixed amount at every turn, w_t doesn't fall, and the loss can grow like T.
+    its loss <= the Bayes agent's loss + E sum_t (range of L over acts).
+
+*Proof.* Q_b(a) = E[pay + V(x', b)] + L(a). The first part is largest at the agent's act, so its gap is at most the range of L. Sum the gaps over the life (`THEORY.md`, wrong prior, rough memory and imperfect rule). QED. No smoothness, bend or Gaussian belief is used.
+
+**So leaving out the worth of learning is cheap where every act teaches about the same.** The bound is one-sided: it says when learning's worth can be left out, not where it is needed. Where a habit hides something, L differs by a fixed amount at every turn and the loss can grow like T. Ordinary acts can also differ enough to cost a steady share of the unavoidable loss, as in the pairs body below.
+
+*Withdrawn* (the referee broke it): the first version took the agent that averages the *told* values and read the range of E[D(next) | a] as the worth of the lesson. The inequality is true, but that range also counts where the act takes the body. Example: each round stay safe for .5, or enter a new patch and guess its fair hidden sign for +1 or -1. No act teaches anything useful, yet the told average prefers entering, earns 0 and loses .5 a round for ever.
 
 *It isn't always a fixed amount* (Astra; I had guessed it was). At birth fix pairs theta_t, eta_t ~ N(0, 1/t). Turn t shows Y = theta_t/sqrt(t) + a eta_t and theta_(t-1), and pays -(a - 1/sqrt(t))^2 - (b - sin theta_(t-1))^2. All is smooth and evenly bent, and every variance that matters falls like 1/t. Yet with u = sqrt(t) a, ignoring learning picks u = 1 while the best is near .68. That costs about .08/t each turn, log T in all, against an unavoidable loss of about .42/t a turn. The reading turns from one unknown to the other over acts only 1/sqrt(t) apart.
 
-*Limits.* The agent here averages the told agent's values exactly, which no agent has. A critic learnt from its own life estimates something else, and that error comes on top.
+*Limits.* V here is the exact Bayes value. A critic learnt from its own life has errors that come on top.
 
 ## Judge the agent as it will go on learning, and nothing is left out (Astra; checked by hand)
 
@@ -343,7 +355,7 @@ Let pi be one fixed way of going on from any history: how it acts *and how it wr
 
     E_b Q^pi_theta(h, a) = Q^pi_b(h, a),   exactly.
 
-Averaged over the belief, the plain value of a learning agent already holds all that its lesson will earn it. The term D of the last section is there only because that agent's values were the *told* agent's, who has nothing to learn.
+Averaged over the belief, the plain value of a learning agent already holds all that its lesson will earn it. A term for being unsure is needed only beside the *told* agent's values, who has nothing to learn.
 
 **Improving on it.** Let pi+ take the best act for Q^pi_b at every history, and let d = V*_b - V^pi_b >= 0 be what pi falls short of Bayes. Then pi+ is nowhere worse than pi, and at each turn
 
