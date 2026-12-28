@@ -83,6 +83,33 @@ The stuck twin may be in such a valley, may rightly have stopped, or may be fals
 
 If the start is always the same and nothing varies, one or two episodes do. If one ordinary row shows the sign, a reader who knows the link needs one row. So a belief about the body can buy speed. Where nothing at the habit tells the ways apart, living σ still settles it at the price above, and the belief is needed to judge *beforehand* that the try is worth it.
 
+## A smooth family of ways instead of two
+
+(Astra; checked by hand, not yet refereed.) The ways an agent can live are the settings ψ of one actor, not a list. Let j_Y(ψ) be the mean pay of ψ after a row Y, ψ₀ the best setting before it, g_Y the slope of j_Y at ψ₀. Learning is worth E max j_Y − j(ψ₀).
+
+- **Pay quadratic in ψ, no limits on ψ, bend −K_Y with K_Y > 0:** worth exactly ½ E[g_Y' K_Y⁻¹ g_Y]. If K is fixed and the slope is Aθ + b, that is ½ tr K⁻¹ A C_θY C_YY⁻¹ C_Yθ A'.
+- **Otherwise, within a factor.** Let ψ lie in a convex set, and let the bend along every ray from ψ₀ in it stay between λK and ΛK, 0 < λ ≤ 1 ≤ Λ. With F(g) = the most of g'd − d'Kd/2 over allowed moves d, the worth lies between E F(g_Y)/Λ and E F(g_Y)/λ. *Why:* the move that attains F, shrunk by Λ, is allowed and earns at least F/Λ; the best move, shrunk by λ, is one F may use. ∎
+
+**Here small looks do not stall.** In the first case worth is in proportion to the variance resolved, so ten small looks are worth as much as one that resolves the same. The stall above comes from ways that are separate, with something worse between them, or from limits on ψ.
+
+**What breaks it is not knowing the bend.** Let |ψ| ≤ 1 and J = −(1 + Mθ)ψ²/2, θ standard normal. The best setting is 0 before, and the slope there is 0 whatever is learnt. Yet learning θ is worth E max(−(1 + Mθ), 0)/2, as large as M makes it. So slopes and their uncertainty are enough up to Λ/λ where the bend is known to within that factor. **A leap is worth something extra exactly where the belief leaves open that what looks like a top is a dip.** Whether that is so for a real gait is not known.
+
+### When the row is also the next place
+
+(Astra; checked by hand, not yet refereed.) In walking, the row Y an act shows is where it lands. Let ψ₀(y) be the way of going on from landing y that the *old* memory would choose, j_y(ψ) the mean pay of ψ from y given the row, and h any learnt worth of places. The present act's worth, if one of the family is then kept, is exactly
+
+    E[pay + h(Y)]  +  E[j_Y(ψ₀(Y)) − h(Y)]  +  E[max_ψ j_Y(ψ) − j_Y(ψ₀(Y))].
+
+The first part is what an ordinary critic reads. The second is h's own misses under the old way of going on, of either sign. The third is what learning from this act is worth. It is never negative and needs no bonus added.
+
+Suppose the slope at ψ₀(y) is L(y)(θ − m), pay is quadratic in ψ with fixed bend −K, and no limit is met. Write Y = y₀ + S^½ ξ, G = C_θY S^−½. The third part is ½ E|K^−½ L(Y) G ξ|². If L is affine in the landing, so that component i of L(Y)Gξ is a_i'ξ + ξ'B_i ξ, it is
+
+    ½ Σ_ij (K⁻¹)_ij [ a_i'a_j + 2 tr(B_i B_j) + tr B_i tr B_j ].
+
+The a part is the price with the place held fixed. The rest is what the moving place adds, and it can be everything: with L(Y) = Y = θ standard normal and K = 1, the fixed read gives 0 and the truth is 1.5. If L changes by at most c for each unit of landing, the square roots of the true and the fixed price differ by at most c √([tr S tr G'G + 2 tr(S G'G)]/2).
+
+**What is still missing for a gait:** whether the learnt h is right at those landings, and whether it gives the right L, that is, how the slope of later pay in the way of acting depends on what is unknown about the body.
+
 ## Which doubt a try resolves: line and leftover
 
 Let the body be f = Xβ + g, a line plus an unknown function g with prior variance K, both learnt jointly from the rows W. For any linear reading L of the body

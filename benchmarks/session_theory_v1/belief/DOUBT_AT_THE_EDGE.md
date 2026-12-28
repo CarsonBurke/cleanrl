@@ -74,3 +74,26 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 - The other side of that: **where the agent widens its life by small steps, its stated doubt is honest.** It fails on a leap. Shown for one life and for speed only.
 
 *Limits.* Two pairs of tapes, one net shape, one learning run each. Halfcheetah's pay is nearly linear in speed, so a straight line is favoured here; that is a fact about this body and not a principle.
+
+## Measured: a line plus an unknown function, all beliefs on the same rows
+
+(Neon, job 49286, guesses written first.) Every belief learns from the same 8,192 rows of the poor life (the net from all 90,000) and foretells the better gait's true places one step at a time. The function has a Matérn kernel that dies off with distance; sizes and lengths are set by own rows only. z is how many of the belief's own standard deviations the true pay lies from its promise, summed over one episode.
+
+| belief | v4 → TD7: own next rows, nats a turn (lower is better) | miss over stated | pay promised (true 10.0) | z | stuck → good twin: own next rows | miss over stated | pay promised (true 5.8) | z |
+|---|---|---|---|---|---|---|---|---|
+| net, one noise level | −28.0 | 923 | 4.3 | | −23.2 | 357 | 3.1 | |
+| exact last layer | −28.4 | 443 | 4.3 | 111 | −22.6 | 181 | 3.0 | 51 |
+| line | −7.8 | 12.8 | 9.6 | 13.9 | −7.2 | 14.2 | 5.0 | 18.9 |
+| function | −30.4 | 5.6 | 6.1 | 6.5 | −29.3 | 4.5 | 1.9 | 8.0 |
+| **line + function** | −30.6 | 4.8 | 8.9 | **3.5** | −29.6 | 4.9 | 3.6 | **6.1** |
+| all weights of the net | **−36.6** | 19 | 5.5 | 14.8 | **−32.6** | 8.4 | 2.1 | 12.5 |
+
+- **Line + function has the smallest z in both pairs,** 8 to 30 times smaller than the last layer's. The same order holds for the difference in pay between the better gait and the present one.
+- **It is still not enough.** The price in `WHEN_A_TRY_PAYS.md` goes with 1/Φ̄(z): about 4,300 at 3.5 and 2 billion at 6.1. So the bound says nothing useful for either pair.
+- **What the untested suggestion above got wrong:** the promise is not simply the line's. In the second pair the function took over part of what the line would have explained, and the promise fell from 5.0 to 3.6.
+- **Own next rows pick the wrong belief.** They prefer all weights of the net, by 3 to 6 nats a turn, and that one is 2 to 4 times further out in z. How well a belief foretells the next step of its own life does not say how honest it is after a leap.
+- **Being told is quick.** After 100 rows of the better gait every belief but the line and the net's last layer has the episode's pay within about 11%. The surprise of the first 1,000 rows is still 121,000 and 43,800 nats for line + function.
+
+*Guesses for line + function:* promise within 15% (held in the first pair, −11%; failed in the second, −38%), miss over stated below 5 (held, barely), z below 4 (held, then failed), own rows foretold worse than by the net (wrong both times), surprise 3,000 to 30,000 nats (wrong both times).
+
+*Limits.* Two pairs, one learning run each. Pay is read at the better gait's saved places, not at places the belief would have foretold for it. HalfCheetah's pay is nearly linear in speed, which favours a line. An exact kernel on 8,192 rows is a reference, not something to run every turn.
