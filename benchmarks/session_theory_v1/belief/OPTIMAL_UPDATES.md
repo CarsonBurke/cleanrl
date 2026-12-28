@@ -76,3 +76,9 @@ So the claim "an optimal agent has no learning rates" stands as theory, and we h
 K⁻¹ × the *change* in slope, as above, supposes the old slope was already zero and the surface quadratic.
 
 **One slope never tells the size of the step.** For Q = ua − ka²/2 at a = 0 the slope is u for every k and the best move u/k. So the step must come from Q itself, as a function of the act, and not from a slope with a rate beside it. That is the sense in which a learning rate is not optimal: it stands in for a bend nobody looked at.
+
+**For a write that lasts, near the best rule, the sum over later places is right after all** (Astra; checked by hand, not yet refereed). Let the rule be the best one at each state it can meet, and d any small smooth change of its weights and later writes. With R_i d the change this makes to act i at the *same* state, counting how much of it survives later writes, and K_i the bend of the best worth in that act, the loss is to second order
+
+    ½ E Σ |R_i d|² in the measure K_i.
+
+*Why.* The loss is the sum of the gaps in worth along the changed life. Each gap is 0 with slope 0 before the change, so that the change also moves the walk enters only at third order. ∎ Only acts that no later write can put right are charged. Away from the best rule, or with an act pushed into a limit, this need not hold.
