@@ -30,10 +30,18 @@ Finite set of bodies, c interior. For the act just issued let A(y, body) be the 
 
 So a statistic of the row whose mean is M(b - c) for every b exists exactly when M ignores every direction the row can't read (ker I inside ker M). The one of least covariance at b = c is M I^+ s_y. If M asks for more, that part can't be got from this row by any rule.
 
-**Plain surprise already has the right resting points.** Averaged over b, the log-likelihood gradient s rests only where b - c is unread by the row. If M = V''(c) obeys the condition, return is indifferent there too. So wherever one row could teach what return wants, honest forecasting of the row teaches it. Two limits:
+**When plain surprise is enough.** An earlier version said that plain surprise has honest resting points wherever one row can teach what return wants. That is false (Astra): hidden bit, b = P(theta = 1), act a in [-1/2, 1/2], landing and pay y = 4(theta - 1/2)a^3 - 3a^4. The best act is a = b - 1/2 and V(b) = (b - 1/2)^4. The memory c = 1/2 chooses a = 0, which reveals nothing, and there I = V'' = 0. Neither surprise nor the gradient of return moves it, yet it loses (b - 1/2)^4. It rests at a wrong place because its own choice hides the evidence.
 
-- V''(c) then only sets *priorities*, for a memory or writer too small to be right everywhere. Forecasting alone may spend that capacity on things no act depends on.
-- The exact Bayes write from c is Cov(c) s_y: the same score with another gain. What a memory holds should move by that write. What has to be *learnt* is the likelihood and prior behind it, over many rows.
+What does hold keeps the row law A of the act really issued fixed along the whole segment c_t = c + t(b - c):
+
+- If Ab = Ac, nothing in the row can tell b from c, and return is indifferent exactly when (b - c)^T V''(c_t)(b - c) = 0 all along the segment (V twice differentiable; at a switch of act count the finite jump).
+- Let I_A be the Fisher information of the row, and suppose alpha I_A <= V'' <= beta I_A along the segment. Then
+
+      alpha KL(Ab || Ac) <= L(b,c) <= beta KL(Ab || Ac).
+
+  A limited writer fitted by plain surprise then loses at most beta/alpha times what the best writer of its class loses, and at most (beta - alpha) times its smallest mean KL more than it. This is on a common set of rows and says nothing about acts never seen.
+
+The exact Bayes write from c is Cov(c) s_y: the same score with another gain. What a memory holds should move by that write. What has to be *learnt* is the likelihood and prior behind it, over many rows.
 
 These are statements about averages at a comparable situation. One life visits each memory once, so they apply to it only through a likelihood shared between rows.
 
