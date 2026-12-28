@@ -125,6 +125,19 @@ weights that sum to nothing and flow into each place as much as out of it. That 
 - *If both stretches visit the same places equally often* the tops cancel too, and the contrast is linear in the numbers of q even at motor limits. If not, the difference of the tops stays, and it may be the whole answer.
 - *An honest belief uses all of this by itself.* Reading contrasts by hand is a compression that drops what level laws and shared weights add, and must not be counted as extra evidence.
 
+## How near places are tied, from the body and not from a smoothness setting
+
+*Astra's; one small body checked by number in `checks/near_places.py`, not refereed.* Sure body, a fixed smooth way, rows x₀…x_N, every allowed body landing where the lived rows did. With c_i the slope of the pay and A_i that of the landing, both in the place and with the way closed,
+
+    p_i = c_i + γA_i'p_{i+1},     V(x₀ + d) − V(x₀) = p₀'d + rest,   |rest| ≤ L|d|²/2 if |V''| ≤ L.
+
+So what is unknown about the difference of two near places is √(d'Cov(p₀)d), up to E[L²]^½|d|²/2. If the one-step slopes hang on shared θ with covariance P, the same backward pass gives J_i = ∂p_i/∂θ and the width is |P^½J₀'d| to first order. There is no length scale to set.
+
+- *It ties differences and not levels.* A constant is not seen by slopes.
+- **It needs a belief on one-step slopes shared across places, and one life does not supply that by itself.** Rest at x = 0 with x' = αx: the rows are the same for every α, yet a place .1 away is worth .06 or .45 (α = −.8 or .8, γ = .97, pay x). What was a smoothness setting becomes the law over bodies, which is where it belongs, but it does not go away.
+- *Long products of A_i may grow.* Even with bounded pay p can grow like 2^N. The learnt bodies here did blow up over long walks, so on HalfCheetah this is a real obstacle and not a remark.
+- *These are slopes of V for the way lived.* In our equation V is that of the best way, and the exact recursion there adds the slope of the loss along the lived way, ∇ℓ(x, π(x)). It vanishes at the true best act and not at the top of our own mean.
+
 ## A belief with only local links is sure of averages before it has seen anything
 
 *Lead's; by hand, not refereed.* What a new way gains is an average over the places it visits of what the acts gain there. Take a zero-mean belief about those gains whose links die out with distance. Over m places far apart its sd for the average falls as 1/√m. So before any row it is already nearly sure that the average is 0, and rows elsewhere hardly change that. Real gains share causes across places, the same legs and the same motors, so their errors do not average away.
