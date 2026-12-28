@@ -541,9 +541,9 @@ p the number of weights. *Proof.* Rows with r_i ≥ s_i lower R by at least r_i/
 
 So on these tapes the rule was never far from the best in the ledger, and the numbers do not tell the lived order from a random one. They are upper limits, so they cannot show that the two are equally good. From start precision .01 the first 100 rows take about 70 in 100 of all that is spent with linear features and 47 with tanh, so there the start is the main cost. From start precision 1 they take 3 to 5 in 100. This says nothing about how much pay such an agent would get: the places are those another agent went to, and its departures would have changed them.
 
-**When acts move the places: a bound on real pay lost, for any places** (Astra; checked by hand, not yet refereed). Here nothing is compared in a ledger. The loss is against an agent told the body, over the real life, whatever places its own acts take it to.
+**When acts move the places: a bound on real pay lost, wherever the acts lead, for a narrow class of bodies** (Astra; refereed). Here nothing is compared in a ledger. The loss is against an agent told the body, over the real life, whatever places its own acts take it to. The proof is right. The premises are the hard part, and few bodies meet them all (see *Which bodies meet the premises* below).
 
-Let one unknown θ hold what matters. Premise 1: told the body, the worth of act a at the place lived is a constant less ½|K_i^½a − L_iθ|², with ‖L_i‖ ≤ M and k act directions. So the best act is linear in θ, and is within the limits. Let C_i be the covariance of θ under the *exact* belief, r_i = tr L_iC_iL_i'. The agent takes the belief's mean act and departs from it by ±√r_i along the least known direction v_i, the sign by a coin. Then the expected loss is exactly E Σ r_i, half from not knowing and half from trying. Premise 2: by some later time, at most q turns on, the rows hold a number Z_i with
+Let one unknown θ hold what matters. Premise 1: told the body, the worth of act a at the place lived is some number V*(place, θ) less ½|K_i^½a − L_iθ|², with later turns counted in, ‖L_i‖ ≤ M at every place it may reach, and k act directions. So the best act is linear in θ, the bend K_i does not depend on θ, and there are no motor limits in reach. Let C_i be the covariance of θ under the *exact* belief, r_i = tr L_iC_iL_i'. The agent takes the belief's mean act and departs from it by ±√r_i along the least known direction v_i, the sign by a coin. Then the expected loss is exactly E Σ r_i, half from not knowing and half from trying, because the told worths telescope along the life really lived. Premise 2: by some later time, at most q turns on, the rows hold a number Z_i with
 
     Cov_i(θ, Z_i) = √r_i C_iL_i'v_i   and   Var_i Z_i ≤ S_i² + r_ih_i,   h_i = v_i'L_iC_iL_i'v_i.
 
@@ -551,17 +551,25 @@ Then for every λ > 0 (it is only in the proof)
 
     pay lost  ≤  2qkM² tr C₀ + 2kλM²T + 2√(q k log det(I + C₀/λ) · E Σ S_i²).
 
-With S bounded and λ ~ 1/√T this is of order √T up to a log, for any sequence of places, steered or not. The Bayes-optimal agent earns no more than the one told, so this bounds the loss against it too.
+S_i² may depend on the past, but must be known before act i. With S bounded and λ ~ 1/√T this is of order √T up to a log, for any sequence of places, steered or not. The Bayes-optimal agent earns no more than the one told, so this bounds the loss against it too.
 
-*Proof.* A linear guess of θ from Z_i shows E_iC_{i+q} ≼ C_i − r_i C_ib_ib_i'C_i/(S_i² + r_ih_i), b_i = L_i'v_i. As v_i is a top direction, h_i ≥ r_i/k. Where r_ih_i ≥ S_i², the trace falls by at least r_i/(2kM²) on average. Elsewhere, if r_i > 2kλM², log det(I + C/λ) falls by at least r_i²/(4kS_i²). Both can only fall on average, so each fall is counted at most q times. Add up, with Cauchy for the second group, and charge the small r_i directly.
+*Proof.* The exact belief at i + q knows Z_i and more, and on average no guess of θ beats it. So a linear guess of θ from Z_i shows, whatever else made C fall, E_iC_{i+q} ≼ C_i − r_i C_ib_ib_i'C_i/(S_i² + r_ih_i), b_i = L_i'v_i. As v_i is a top direction, h_i ≥ r_i/k. Where r_ih_i ≥ S_i², the trace falls by at least r_i/(2kM²) on average. Elsewhere, if r_i > 2kλM², log det(I + C/λ) falls by at least r_i²/(4kS_i²). Both can only fall on average, so each fall is counted at most q times. Add up, with Cauchy for the second group, and charge the small r_i directly.
 
-**Lived pay is such a reading, with no worth learnt** (Astra; checked by hand, not yet refereed). Suppose also, premise 3, that under the belief at each turn the third central moments of θ are 0, as for a Gaussian. Let ℓ_j be the real loss of turn j. Then E_jℓ_j = r_j and E_j[θℓ_j] = m_jr_j: how much is lost says nothing on average about θ. Take
+**Lived pay is such a reading, with no worth learnt** (Astra; refereed). Suppose also, premise 3, that under the belief at each turn, on every history that can come up, the third central moments of θ are 0, as for a Gaussian. Let ℓ_j be the real loss of turn j. Then E_jℓ_j = r_j and E_j[θℓ_j] = m_jr_j: how much is lost says nothing on average about θ. Take
 
     Z_i = ς_i [pay lived from i to the end of the episode + Σ_{j>i} r_j − B_i],
 
-with ς_i the coin and B_i any number fixed before the act. The pay lived is the told worth of act i less the later real losses. In the covariance with θ these can be exchanged for the r_j, which cancel. What is left is √r_iC_iL_i'v_i. So premise 2 holds with q = H. No learnt body, no critic, no held way and no mixed term is needed for the bound.
+with ς_i the coin and B_i any number fixed before the act. The pay lived is the told worth of act i less the later real losses. In the covariance with θ these can be exchanged for the r_j, which cancel. This is allowed although ς_i moves everything after it: ς_i is part of the history before act j, so take the mean given that history first, where ℓ_j − r_j has mean 0 and no covariance with θ. What is left is √r_iC_iL_i'v_i. So premise 2 holds with q = H. No critic, no held way and no mixed term enters the bound. But Z_i is a device of the proof. The agent acts on the exact belief about θ from all its rows, and for that it must know the law of the body up to θ.
 
-*Check* (`checks/spend_while_acts_move_places.py`: premises 1 and 2 hold with q = 1, a new level every turn, 16 unknowns, 2 act directions):
+*Which bodies meet the premises* (the referee).
+
+- *The class is not empty.* Let x⁺ = Ax + B·Rot(x)a + w with B unknown, Rot(x) a known turn of the act that depends on the place, pay c'x⁺ − ½|a|², and episodes of H turns. Told B, the worth is linear in x, the best act is Rot(x)'B'λ_t, and the belief from all landings is exactly Gaussian. Acts pay only through later places, and they move the places. With H = 5 and four unknowns the rule's real pay lost was 37, 73 and 171 after 100, 1,000 and 10,000 turns, equal to the sum of told losses and, within error, to Σr (38, 75, 174). The bound gives 2,700, 7,900 and 26,000. Without trying it lost 45,000. Cov(θ, Z) at the first act was 6.31 and 6.08 where 6.31 and 6.11 are claimed.
+- *It is narrow.* If pay and landing are linear in θ with Gaussian noise, premise 3 holds. But then what knowing θ is worth at a place, ½|L(x)θ|², is part of V*. If the acts could lead to places where it is larger, the told worth of an act would hold a term quadratic in θ, and premise 1 fails unless something cancels it. So the acts may move the places, but not towards places where knowing θ pays more. In the body above |L(x)θ|² is the same everywhere.
+- *The other way out breaks premise 3.* With pay −½|a − L(x)θ|² premise 1 holds for any known steering. But the pay seen is then quadratic in θ, and the belief is skewed. With one weight, episodes of 3 turns and the exact belief, Cov(θ, Z) was .52, .44 and .61 of a claimed 1.00 at pay noise .3, 1 and 3; the skew accounts for the gap.
+- *Premise 3 is close to saying Gaussian.* With one weight and reads linear in θ with Gaussian noise, a third moment of 0 after every outcome forces an exactly Gaussian belief. That belief has no bounds, so with real motor limits the told best act is out of reach with some chance and premise 1 fails. Strictly, then, no body with motor limits and such reads is covered.
+- *It bears some skew.* If Cov_i(θ, Z_i) = √r_iC_ib_i + e_i, with e_i at most half of the first part both in plain length and in the metric (λI + C_i)⁻¹, the proof goes through with the first term of the bound 4 times and the last 2 times as large. That e_i is that small has to be shown for a given body. A like allowance for premise 1 is not worked out.
+
+*Check* (`checks/spend_while_acts_move_places.py`: one-turn reads, q = 1, a new level every turn, 16 unknowns, 2 act directions). "Lost" is against the best act *for that turn's pay*. In the steered rows the best pay of a turn, ½|Lθ|², differs from place to place, so an agent told θ would also steer towards better places. That is not counted, premise 1 does not hold for the whole life, and these rows test the bound on Σr, not the real pay lost:
 
 | places | turns | lost | sum of r | bound | lost with no trying |
 |---|---|---|---|---|---|
@@ -571,9 +579,27 @@ with ς_i the coin and B_i any number fixed before the act. The pay lived is the
 | least known, from the belief | 10,000 | 324 | 323 | 3,164 | 11,289 |
 
 - *The log is not slack of the proof.* One weight, start precision 1, L_i² = ρ(1 + ρ²)^i with ρ = ½√(log T/T): then r_i = ρ at every turn, and the rule pays ½√(T log T).
-- *What carries the weight now.* The best act must be linear in the unknowns, on features fixed before the turn, and the told worth must bend at most as K says and truly be quadratic at the acts tried. A body with two gaits breaks this.
-- *The belief must be exact.* m_i and C_i are those of the true posterior given everything seen. The theorem says what such an agent loses, not how to compute it. A network's weights are not shown to give it.
-- *The bound can be large.* S_i is the scatter of a whole episode's pay about B_i, and q = H enters under the root. A good B_i and a belief that uses each row as it comes make the real loss smaller. The bound does not show by how much.
+- *What carries the weight now.* The best act must be linear in the unknowns, on features fixed before the turn, and the told worth must be exactly quadratic in the act with bend K, which must be known. A body with two gaits breaks this. Early on r_i can be large, and then the acts tried are far out, where this is least likely to hold.
+- *The belief must be exact.* m_i and C_i are those of the true posterior given everything seen. The theorem says what such an agent loses, not how to compute it. This is where the law of the body comes in again, which the lived pay seemed to make needless. A network's weights are not shown to give it.
+- *The bound can be large.* S_i is the scatter of a whole episode's pay about B_i, and q = H enters under the root. It can be bounded: if each turn's pay is within ±ρ and |B_i| ≤ Hρ, then S_i ≤ 5Hρ, as the later r_j sum to at most 2Hρ on average from any turn on. That makes the root term of order H^1.5·ρ√(kΓT), with Γ the log det. (Pay with bounds again cannot go with an exactly Gaussian belief.) A good B_i and a belief that uses each row as it comes make the real loss smaller. The bound does not show by how much.
+
+**A writer that can be run, for any places** (lead; not yet refereed). The bounds above ask for the exact belief. Tracking only means and covariances is not a safe stand-in (Astra). Let θ = (0, ±1/√p) with chance p and (±1/√(1−p), 0) otherwise, signs fair, and read θ₁ exactly. If it is not 0, the next place reads θ₂; if it is 0, nothing does. The linear filter then reports a variance of θ₂ that averages p, while its squared error averages 1. What was seen chose what is seen next.
+
+The coin alone repairs this. Use only signed reads
+
+    y_i = ς_i(reading − B_i) = √r_i b_i'θ + ξ_i,   b_i = L_i'v_i,
+    Λ_{i+1} = Λ_i + r_ib_ib_i'/S²,   m = the ridge mean,   r_i = tr L_iΛ_i⁻¹L_i'.
+
+Given the *body* and the past, ξ_i has mean 0 by the coin, whatever the level at that place is and however it depends on past errors. Let its tails be no heavier than a normal's with scale S, and let the bend be known. The self-normalised bound of linear bandits (Abbasi-Yadkori et al., 2011) then holds for places chosen in any way from the past. With chance 1 − δ, at all turns,
+
+    |θ − m_i| in Λ_i  ≤  √β_i = |θ − m₀| in Λ₀ + √(log det(Λ_iΛ₀⁻¹) + 2 log(1/δ)).
+
+If told the body the loss of a turn is ½|a − L_iθ|², its mean over the coin is ½|L_i(m_i − θ)|² + r_i/2 ≤ (1 + β_i)r_i/2. With the bound on Σr_i for any places shown above, the loss is of order S·p√(kT) up to logs. No prior over bodies has to be right, no moments have to vanish, and places need not come back. The price against the exact belief is a factor of up to about √p.
+
+In 240 lives of 10,000 turns the bound on the error held in every one, also with places aimed at the *true* error and a level that flips with its sign. The loss was 10 to 65 times below the bound on it (`checks/runnable_writer_any_places.py`).
+
+- *What it still needs.* The reading must be of the told worth of the act: pay, plus what the best way would earn from the landing. Where an act only counts at once, pay will do.
+- *With lived pay in its place* ξ_i also holds ς_i times the later losses of the episode. Their mean given the body is half the difference d_i they make between the two signs, and that is not 0. Such a drift moves the error by at most √(Σd_i²)/S in Λ. If d_i is no more than the later losses, this closes only when the start is already good: H√(kΓβ₀) well below 1, with Γ the log det. Otherwise the argument is circular. This is the open step.
 
 **What this says about the agent.**
 
