@@ -444,7 +444,7 @@ No learnt body. Q^π under a kernel on raw places and acts, one fixed set of act
 | nudge2 15→19 | +.052 ± .003 | +.200 | +.064 | −.007 | −.010 | .003 | 14.9 |
 | nudge2 29→39 | +.116 ± .003 | +.193 | +.104 | +.085 | +.076 | .003 | 10.0 |
 
-Length scales from one-step forecasts. With those most likely under the pay rows themselves the claims at all rows are +.096, +.046, −.018, +.066, and 4.5 to 16.6 widths off.
+"All" is 20k rows for the two at 19 and the last 24k of 40k for the two at 39. Length scales from one-step forecasts. With those most likely under the pay rows themselves the claims at all rows are +.096, +.046, −.018, +.066, and 4.5 to 16.6 widths off.
 
 - *Nearer the truth than the life's critic in 4/4,* at every size and with both sets of length scales, but the sign is wrong in one from 16k rows on.
 - **Its certainty is false, and it gets worse with rows.** Within two of its own widths at 16k: 1/4 and 0/4. From 4k to all rows the claim falls in 3/4 with one set and in 4/4 with the other, and ends further from the truth in 2/4 and 4/4.
