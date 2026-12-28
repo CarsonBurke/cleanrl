@@ -95,6 +95,28 @@ So L is the sum of two-act gaps along the *old* plan. Each is at least zero, so 
 
 *Where this leaves the critic.* Every exact route so far ends at the same object: the difference between two acts in a value that reads the belief after the row. No shortcut around it has a known sign. If the value is that of the agent's own present rule, its own learning included, choosing the better act by it improves the rule wherever the error in the difference is smaller than the difference. So what remains is how well one life can teach that difference.
 
+**A small critic that holds the worth of learning** (Astra's closure; my check on a body outside its proof, `bamdp/closure_check.py`). The step that makes it work is to keep two things apart: the belief b that *judges*, and what the agent *holds*, xi: its place and all its weights and memory, as this row will leave them. Let J(xi, theta) be the return in body theta of the present rule started from xi, its own later learning included. Let f be some numbers of the body, mean mu and covariance P under b, and
+
+    V(xi) = E_b J(xi, theta),    G(xi) = Cov_b(f, J(xi, theta)).
+
+If changing what is held changes J by something of the form l(xi) + h(xi)^T f(theta), whatever J itself is, then the score of an act, up to a number common to all acts, is exactly
+
+    E[ pay + V(xi_a) - V(xi_0) + (mu_Y - mu)^T P^+ (G(xi_a) - G(xi_0)) ],
+
+with xi_0 any fixed state, xi_a the state the row leaves, and mu_Y the mean of f after the row. No small step, no derivative of a covariance. Outside this class the error in comparing two acts is at most the rms of what the form leaves out, under each act's own law of row and body. It holds exactly, over any number of later turns, when place, memory, actor and write evolve affinely and pay is quadratic. Then only f = theta is needed.
+
+*Outside the proof.* A body y = a theta + noise with theta unknown, pay -(y - 1)^2, the exact write, and a fixed rule that goes on learning. The gain multiplies the act, so the class above doesn't hold. Loss from choosing the present act by each score, against the exact one:
+
+| Turns left | f = theta | f = theta and theta^2 | later learning ignored |
+|---|---|---|---|
+| 1 | .000 | .000 | up to .116 |
+| 5 | up to .063 | up to .015 | up to 2.41 |
+| 30 | up to .203 | up to .203 | up to 21.4 |
+
+Four beliefs each, from "sign unknown" to fairly sure. Unsure of the sign and with 30 turns left, the exact choice is a large act (size 1.5) and the closed score also takes a large one (1.1), where ignoring learning takes none. The score itself is off by up to .6 of its spread over acts, so it ranks acts far better than it prices them.
+
+*What this doesn't show.* J was computed from the known law, not learnt. It is one number of one body, with one rule and an honest belief. From one life only the true body's J(xi, theta) is lived. G along the life can be learnt from signed surprise, but G at the states other acts would leave needs what is held to vary in ways the belief's mean doesn't already give. If the agent holds nothing but that mean, the two can't be told apart.
+
 *A correction to the form above.* A best over present acts of scores linear in the belief can bend in at most as many directions as there are actuators. The exact value can bend while the present best act never changes, because later acts do. The planes it is the maximum of belong to whole ways of going on, not to present acts.
 
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
