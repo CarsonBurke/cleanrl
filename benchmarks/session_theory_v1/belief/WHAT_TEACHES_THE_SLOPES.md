@@ -458,6 +458,8 @@ No learnt body. Q^π under a kernel on raw places and acts, one fixed set of act
 
 **Two equations fitted to one life's rows** (jobs 49330 and 49331, part W, scripts by Neon; no simulator; refereed, repaired)
 
+> **Correction: the held way's rows below cannot be read as a failure of its equation.** The optimiser used (Adam, then L-BFGS) does not find slow parts of V. On made-up rows whose true V rises by 96 over 100 turns it returned −29 to +13, with exact pay too, and with no act part at all. Solving the last layer exactly inside the fit gives 93 to 96 on the same rows (jobs 49336 and 49338). The refit with that solver follows. The finding that the best way's equation passes with V = 0 does not depend on it.
+
 Can a net whose worth V is learnt together with the act part explain the pay of the next episode? *Best way:* pay = g + V(s) − V(s') − loss(s, a), the loss reaching 0 at some act in the box. *Way now held:* pay = g + V(s) − V(s') + u(s)'e − ½e'Ke, e = a − p(s). Four v5 lives (nudge1 at episodes 19 and 39, nudge2 at 19 and 39), 16k rows each; the held way's fit still moved with longer training and a weaker prior. Share of the next episode's pay variance left:
 
 | | one turn | sums of 100 turns |
