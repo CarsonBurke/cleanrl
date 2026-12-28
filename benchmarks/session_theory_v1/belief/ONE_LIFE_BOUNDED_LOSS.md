@@ -369,3 +369,16 @@ At most T such passes reach the Bayes agent. A rule that can't be improved at *a
 3. *One body, one life.* The average is over bodies. Lived returns come from one, and are paid only for the acts taken. A critic fitted to them is right neither about the average nor, by any guarantee, about acts not taken.
 
 **What this asks of an agent.** The critic must be read at the place *and at the weights the row would leave*, as was agreed from the start. The belief can supply the average over this turn's landing (the one-landing slope above). What the critic says at weights never yet held has to be right by its form, since no lived row checks it.
+
+## Can a critic of places and acts, with the known actor, stand in for a critic of weights? (Astra; checked by hand)
+
+I hoped so, since weights change the return only through the acts they lead to. Half of that is right. Let w and w' be two memories fed the *same* later history, and Q^v the value, under one judging belief, of going on as v, whose memory is updated on the act taken. Then exactly
+
+    J(w') - J(w) = sum over the paths of w' of [ Q^w(act of w') - Q^w(act of w) ]
+                 = sum over the paths of w  of [ Q^w'(act of w') - Q^w'(act of w) ].
+
+So either the old critic or the old paths may be used without error, but not both, except to first order for a small change. For that the change of the weights must be carried through every later write with the lived rows held fixed.
+
+**But Q must see the memory.** A first act a = +-1 lands at x = theta a, with theta a fair sign; the last act d earns theta d. Both first acts lead to the same places equally often. At x = 1 the best last act is +1 after a = +1 and -1 after a = -1. No Q(place, act) can hold both, even fitted on every place and every act. What differs is what the agent knows, and the place doesn't show it.
+
+So the known actor tells how the acts would change, and not what the changed acts are worth *given what was learnt*. The critic has to read place and memory, as the user's picture has it, and this adds something to be learnt. It can't be derived from the rest.
