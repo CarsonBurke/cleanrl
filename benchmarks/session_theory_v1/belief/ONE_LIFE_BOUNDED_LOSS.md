@@ -295,3 +295,20 @@ Then exactly
 So a later mistake counts only as far as *this act's own push* is still alive when it is made. If those pushes fade so that their sizes add up to at most K, mistakes in the pay's slope are multiplied by about K, and mistakes in the body's tangent by about K times the size of p^, which is itself about K. A large tangent across the act and the value slope does no harm.
 
 **Why this can see what fitting a value can't.** Let y' = rho y + a, with the rule a = 0 keeping y at 0 and cost b + y. Then V = v + c y fits every return and every consistency equation on the lived rows for *every* c, since y is always 0. The slope's equation is c = 1 + rho c, settled by one row, given rho. That is the catch as well: rows at y = 0 don't show rho either. The slope comes from what the forecast knows about the body near the path, which some earlier rows or the prior must have supplied.
+
+## The whole derivative of the one objective, for a Gaussian belief (Astra; checked by hand)
+
+Today's belief is theta ~ N(m, C). The act a gives the landing Y = f(a) + A(a)(theta - m) + noise, with variance S. The write is M = m + K(Y - f), K = C A' S^+, and P = C - T with T = K S K' the variance taken away. Let F(a, Y, M, P) be this turn's pay plus the value from the landing on with the belief (M, P). Dots are slopes in the act. Then
+
+    dJ = E[ F_a + f. F_Y ]  +  1/2 S. : E F_YY  +  (AC). : E F_YM  +  T. : E[ F_MM/2 - F_P ].
+
+(Y and M are jointly Gaussian with covariance blocks S, AC and T. Take the slope of a Gaussian average, then add what P does. It needs smooth F and a rank that doesn't change.) In order:
+
+1. what the act pays, and where it is forecast to land;
+2. being unsure of the landing, where the value is bent;
+3. landing and lesson arriving together;
+4. learning for later. The bracket equals D_P - D_MM/2, with D the return still to be lost for not knowing.
+
+Everything to the left of the colons comes from the belief in closed form. The rest is the value's slopes and bends. Nothing is added to the return.
+
+*Two checks.* theta standard normal in 2D, Y = cos(a) theta_1 + sin(a) theta_2, no noise. If the last pay is theta_1^2, which no later act can change, then V = M_1^2 + P_11 and the two parts of term 4 cancel: the lesson is worth nothing. If it is max over d of 2 d theta_1 - d^2, then V = M_1^2, and term 4, -sin(2a), is the whole answer. So the bend in the mean alone misprices learning; what the held variance does to the value must come off.
