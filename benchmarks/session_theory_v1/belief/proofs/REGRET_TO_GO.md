@@ -10,16 +10,17 @@ An exact repeat adds no evidence. An impossible innovation refutes the law. Pres
 
 **Direct head.** Use λ=ρ only if known as a conditional expectation. Otherwise use λ=0, the identical ordering with K shifted by −hρ. Stars below use this same convention. No rate is installed. With κ=.2 from effort,
 
-    k_h(z,b)=f_h(z)−κu_h(z)′b+κ|b|²/2 = k⁰_h(z,b)+φ_h(z,b)′w_h,
+    k_h(z,b)=f_h(z)−κu_h(z)′b+κ|b|²/2 = k⁰_h(z,b)+c_h+φ_h(z,b)′w_h,
     φ_h=v_h(z)+J_h(z)b,     a_h=clip_box u_h(z),     K_h=k_h(z,a_h),     K₀=0.
 
 The command is a direct read. Affine gross worth can miss a distant peak even for affine landings.
 
-**After one row.** Refit all outputs h=1,…,turns left in increasing h. Every tape row i supplies its actual parent, pay and written child. This needs the conditional row and posterior write independent of the remaining budget given z,a. At each h, X has rows x_i′=φ_h(z_i,a_i)′. Use minimum change from birth in the stated coordinates
+**After one row.** Refit all outputs h=1,…,turns left in increasing h. Every tape row i supplies its actual parent, pay and written child. This needs the conditional row and posterior write independent of the remaining budget given z,a. At each h leave the scalar level c_h free. Write φ_i=φ_h(z_i,a_i) and let bars denote tape means. Use minimum norm for the remaining coefficients only, with zero correction on an empty tape.
 
-    A=X′X,    w_h=A† X′[λ(B_i)−r_i+K_{h−1}(z_i⁺)−k⁰_h(z_i,a_i)]_i.
+    y_i=λ(B_i)−r_i+K_{h−1}(z_i⁺)−k⁰_h(z_i,a_i),     X rows x_i′=(φ_i−φ̄)′,
+    A=X′X,    w_h=A† X′(y−ȳ1),    c_h=ȳ−φ̄′w_h.
 
-One observation per output, never h likelihood factors. Each child head is already current and held fixed. This always gives one answer. There is no fitted reward width. Per-turn range R bounds the conditional standard deviation of h-turn pay by hR/2 but determines no prior variance. **Size needs checking.** X₊′X₊≼A_{h−1} for the child features at the intervening heads suffices for nonexpansion in the Gram norms. Without it errors can grow exponentially. Cost is up to one tape pass per h per write, no cheap collapse proved.
+Each child fit is current and held fixed. The same row supplies dependent labels across h. Adding d to all labels shifts every prediction by d and leaves the command unchanged. Pay range R bounds h-turn standard deviation by hR/2 but determines no prior variance. **Size needs checking.** X₊′X₊≼A_{h−1} for the **centred** child features along the segment between two child fits suffices for nonexpansion in the centred Gram seminorms. This controls neither the shared level nor an unseen input. Errors can grow exponentially. Cost is up to one tape pass per h per write.
 
 **Loss on the actual walk.** At the current h let b be the Bayes command for the proof only, d=a_h−b, Δ mean chosen minus b, E=k*_h−k⁰_h, l_i=x_i′A†J_h d. Define
 
@@ -30,4 +31,4 @@ One observation per output, never h likelihood factors. Each child head is alrea
 
     [B_t]₊ + ‖X_U A† J_h‖op² Σ_{i∈U} s_i² /(2κ).
 
-The matrix is lived. A narrow news range needs a law. **Open.** B_t transfers the birth correction and child errors to the unchosen command. Only its positive part needs a bound. My leading suspect is missed later pay unlocked by a different landing. Neither rank nor good one-step fit prices that. Under these limits the birth claim can only be stated as a premise and not derived for HalfCheetah.
+Use the rows of the already centred X in X_U. A narrow news range needs a law. **Open.** B_t transfers the birth correction and child errors to the unchosen command. Only its positive part needs a bound. My leading suspect is missed later pay unlocked by a different landing. Neither rank nor good one-step fit prices that. Under these limits the birth claim can only be stated as a premise and not derived for HalfCheetah.
