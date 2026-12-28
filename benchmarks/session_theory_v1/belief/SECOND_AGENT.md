@@ -931,6 +931,9 @@ Notes on the runs of the faded signs two passages above:
 - On the held way's own walk, with misses independent between places and a known end, this comes to the sum of squares of all suffix sums. That is the φ = 0 fit tried before. With landings of the held way that lie off an old walk, which is the common case, the rows no longer join up, and the same law gives plain equal weights.
 - The square of whole-episode sums grades a claim but cannot give the weights: two equal and opposite misses in one episode cost nothing.
 - The first of the three parts, V's failure of its own equation, is known *before* the act at a new place. It uses only one-step reads there. It is a tie the read of V must obey, not a new row of evidence, and must not be counted as one.
+- *What a row says about a new place* (Astra; the known best linear read with tied errors). Rows y = Xu + ν, wanted t = l'u + e*, R = cov ν, k = cov(ν, e*). Among reads w'y that are right in the mean for every u, the least squared error has w = R⁻¹k + R⁻¹X(X'R⁻¹X)⁺(l − X'R⁻¹k). A fit of u alone leaves out k: what the misses at lived places say about the miss at the new one. All our fits so far leave it out.
+- *Newness gives no direction.* With one old miss Y tied to the new one by +q or by −q, the leverage and the spread left are the same, and the right corrections are +qY and −qY. So no rule "claim less where it is new" follows from h.
+- *Agreeing with oneself is not evidence.* Adding the new place's own equation to the fit shrinks its residual, to 0 if the equation is held as sure. That says nothing on whether the claim is right. The bracket must be scored before it is imposed.
 
 **The best way's equation fitted on another way's rows does not carry over, measured** (Neon, jobs 49389 to 49393; rule and guesses fixed beforehand). v4's fit on the first 16,000, 50,000 and 90,000 turns of four saved v5 lives; its mean way then acted in the simulator for 5 episodes, as a measurement only.
 
