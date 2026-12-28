@@ -251,7 +251,28 @@ the last bracket never negative. Inside the limits f ≈ P_f/(2κ), and κD/2 + 
 
 - *It measures the chosen price above.* At T = 100,000 the priced agent lost .87, .92, .74 and .90 times s√T where the leading term is .65, .68, .30 and .22 (κ = s = 1 with mean θ .4, 0, 1.5; then κ = .3 with mean .4; standard errors 2 to 4%; the best possible at this T is not known). Split by body, it loses about 1.0 s√T when the best act is inside (.85 to 1.05), which is the leading term, and .6 to .9 when it is at a limit, where the leading term is 0. The excess is news bought at a limit that it cannot use.
 - *From a fixed belief and for n large, a way that plays only one act for the rest of life loses in proportion to n.* After enough other rows, holding a limit for the rest can be right.
-- *It does not say what to do next.* The leading term is the same on average after any first act. The choice sits in the next order, which is open. So is a life with no announced end.
+- *The leading term does not say what to do next.* It is the same on average after any first act.
+
+**When to leave a habit** (Astra; refereed, sharpened by the referee). Let the habit be the best guess and also the regressor's centre: a₀ = ā = clip(μ/κ). Let D_t = P_t − P_{t+1} be what row t removes, c_t the pay it gives up against the best guess of that turn. For any way of living, exactly,
+
+    total loss = n f(μ, P) + E Σ_t [ c_t − (n − 1 − t) f(μ_t, D_t) ].
+
+So the worth of each reading to all later choices is a term of the one objective, limits included. Choosing each act by its own term alone forgets what it does to the later terms.
+
+- *Staying for good is optimal* if P√(2(n − 1)) ≤ s·max(κ, |μ|), whatever could be done later. For U = EΣ(a_t − a₀)² the gain from any other way is at most U[P√((n − 1)/2)/s − max(κ, |μ|)/2]. Inside the limits, with n large and the level well known, leaving pays from about P√n > κs/√2. The first-order price waits until P√n > κs, because it leaves out what later departures teach. Beyond a limit the bar rises with |μ|.
+- *For n large enough staying is beaten,* beyond a limit too. Once some way beats staying it does so for every larger n: add the habit at its end.
+- *If staying is beaten, some best way leaves at once.* Rows of the habit teach nothing of θ by themselves; they sharpen the level against which a departure is read. That works as well just after the departure as before it, so the first departure can change places with the habit rows before it, and nothing changes on average. Waiting may be just as good; it is never needed.
+- **A life with no announced end has no worth of its own.** With one turn left the habit is best; with enough turns left, under the same belief, leaving at once is. The number of turns left, or a law for it, must come with the problem. If it does not, choosing one is a choice of aim and should be named as such. Mean pay in the long run does not decide it either, since it charges nothing for any finite delay, nor for any loss that grows more slowly than n.
+
+**What a slope's error is made of when the law is not exact** (Astra; refereed, repaired). Hold p. U is its true worth by age, h any guess, both 0 at the end. ε(s) = r_p + P_p h − h is the guess's one-turn miss at s when p is followed, the h after P_p being the one at the next age. ν_j is how a small change of the act now changes the law of the place j turns later. With û the slope got from the guess and the learnt body, exactly
+
+    u − û = act slope of (r − r̂) + (P_a − P̂_a)h  +  Σ_{j≥1} ν_j ε.
+
+- *Constants drop out,* a miss of g too, as long as the act cannot change when the life ends. In the second part what counts is how the miss *varies* along the directions the act moves the places. Its size alone bounds the error only if the landings are spread by noise. The first part, errors in the act slopes of pay and landing, counts as well.
+- *Memory sets the price.* If the change in the law of places fades like Bρ^(j−1) (Wasserstein, per unit act) and ε has slope at most e_x, the second part is at most B e_x/(1 − ρ). With noise in p or in the body only the averaged law has to forget, not each path; with neither, this is the product of derivatives along the path. A raw error in the body can cost the memory twice: for x⁺ = ρx + a with pay x, u = 1/(1 − ρ), and a small error δ in ρ changes u by about δ/(1 − ρ)².
+- *Meeting the lived path again is not enough.* a leads to x = a, which pays ε sin(Mx) and ends. All paths meet after two turns and the miss is at most ε, but the slope error reaches εM (at a = 0).
+- *With p and the body deterministic, g known and the acts exactly p's, pay fixes V along each unbroken stretch up to one constant per stretch;* stretches that meet share it. With g unknown, a term linear in time is free as well, until the path closes. So what is left uncertain about V is these constants and everything off the path, which is where the slope looks. With varied acts the rows fix only V and A together.
+- *Not shown:* that HalfCheetah's changes fade in this sense, or how fast. A speed that is forgotten in 10 to 100 turns does not establish it.
 
 **What this says about the agent.**
 
