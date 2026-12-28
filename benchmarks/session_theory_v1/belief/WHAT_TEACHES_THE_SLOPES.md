@@ -479,26 +479,26 @@ Can a net whose worth V is learnt together with the act part explain the pay of 
 
 ### The held way refitted with a solver that finds the ramp (jobs 49353 to 49357)
 
-> **Correction: the 16,000-row results of arms A, B and C are void.** Neon found it in its own code (jobs 49358, 49360). At that size only, the search over φ and the act part's prior ran in FP32. A residual lost all its digits and was held at a floor, equally at every setting, so the search always chose φ = 0 with no act part and a far too small ridge. In exact arithmetic, on the one agent checked, φ = 1 fits better than φ = 0 by about 15,000 in twice the log chance. The fixed rule was set on these rows, so **it has no verdict yet**. One exact rerun with the same rule and guesses decides it. The 4,000-row fits and both "V only" arms used FP64 and stand. At 4,000 rows A was below 50% in 1 of 4 and below LifeQ in 1 of 4, B in 1 and 2 of 4, so both miss the rule there, and B chose φ = 1 in 4 of 4. Below, everything on A, B and C at 16,000 rows, with the guesses scored on it, is struck until the rerun. The text also swapped two names: A (φ = 0) has misses that add up along the row, C (φ = 1) has white misses.
+> **Corrected.** The first 16,000-row results of arms A, B and C were void: the search over φ and the act part's prior had run in FP32 and lost all its digits (Neon found it in its own code). The numbers below are from the exact rerun with the same rule and guesses (jobs 49362 to 49366; worst relative error of the evidence 2·10⁻⁴, no clamping). A (φ = 0) has misses that add up along the row, C (φ = 1) has white misses. **Verdict: A and B both fail the fixed rule, at 4,000 and at 16,000 rows.** The evidence chooses φ = 1 in 4 of 4.
 
 This settles what the correction box left open for the held way. Before any score was read, the solver had to find a planted ramp of +96.4 in V on the real rows. In the setting used by arm A (φ = 0, act part with a term in |e|²) it came within .3 to 3.3% on all four agents; in two other settings the worst were 11% and 19%. The rule was fixed beforehand: arm A (φ = 0) or B (φ by evidence) must get the held gain over 100 turns of the next episode, centred, below 50% in at least 3 of 4 agents and below LifeQ in at least 2 of 4.
 
 | error, 16,000 rows | agent 1, ep 19 | agent 1, ep 39 | agent 2, ep 19 | agent 2, ep 39 | below 50% | below LifeQ |
 |---|---|---|---|---|---|---|
 | LifeQ | 25.6 | 22.9 | 68.4 | 57.1 | | |
-| A, φ = 0 (void) | 37.2 | 49.3 | 69.1 | 32.0 | 3 | 1 |
-| B, φ by evidence (void) | 39.6 | 53.9 | 69.3 | 37.2 | 2 | 1 |
-| C, φ = 1 (void) | 43.5 | 61.4 | 78.7 | 57.4 | 1 | 0 |
+| A, φ = 0 | 41.2 | 53.4 | 66.5 | 40.9 | 2 | 2 |
+| B, φ by evidence (φ = 1) | 40.7 | 61.3 | 69.1 | 51.3 | 1 | 1 |
+| C, φ = 1 | 43.6 | 60.7 | 75.5 | 57.6 | 1 | 0 |
 | V only, held landings from a learnt body | 39.2 | 73.8 | 73.2 | 67.6 | 1 | 0 |
 | V only, anchored landings | 40.7 | 62.7 | 71.2 | 59.6 | 1 | 0 |
 
-(Void, see the correction.) It failed, narrowly in one place (69.1 against 68.4) and clearly by the count. With 4,000 rows A and B fail too, and that stands.
+It failed: A is one agent short of the 3 of 4 it needed below 50%. With 4,000 rows A and B fail too. The misses of A and B on unseen rows stay positively tied from turn to turn in 4 of 4, so both are still too sure.
 
 - *What it is not.* Not the optimiser of before: the ramp was found. It is still one kind of agent, two lives, one network size, 16 episodes.
-- *V stays too flat.* With 4,000 rows the fitted V of arms A, B and C rises by 2 to 14 over the first 100 turns (4 to 21 with 16,000, void), where the rows of the next episode ask for about 44 to 145. Leaving out the act part with φ = 0 gives rises of 12 to 51 and errors of 65 to 79% with 4,000 rows. The blow-up first reported here (errors of 396 to 2,858%) came from the void search.
-- *The act slopes disagree.* The slope direction of A, B and C has a cosine with LifeQ's of .005 to .042 on agent 1 and −.012 to .004 on agent 2 with 4,000 rows. The 16,000-row values are void. So at least one of them is of little use, and the gains above do not tell which.
+- *V stays too flat.* With 4,000 rows the fitted V of arms A, B and C rises by 2 to 14 over the first 100 turns (4 to 22 with 16,000), where the rows of the next episode ask for about 44 to 145. Leaving out the act part with φ = 0 gives rises of 12 to 51 and errors of 65 to 79% with 4,000 rows. With 16,000 rows the rises are 14 to 41 and the errors 66 to 71%. The blow-up first reported here (errors of 396 to 2,858%) came from the void search.
+- *The act slopes disagree.* The slope direction of A, B and C has a cosine with LifeQ's of .005 to .042 on agent 1 and −.012 to .004 on agent 2 with 4,000 rows. With 16,000 rows A and C agree with each other (.76 to .93) and still not with LifeQ (−.10 to .20). So at least one of them is of little use, and the gains above do not tell which.
 
-*Guesses scored.* Lead: pass 35% (it failed); A below C in 4/4 (right); φ above .9 in 3+/4 (wrong, 0/4 at 16,000 rows); B's unseen misses positively tied in 3+/4 (right, 4/4); long returns beat one-step targets on fixed features (wrong, much worse in most); held landings beat C in 3+/4 (wrong, 2/4) and LifeQ in 2+/4 (wrong, 0/4). Neon: fail 70% (right); A beats C (right); φ above .9 (wrong); anchored beats raw landings in 3+/4 (right, 3/4); anchored beats C (wrong, 2/4) and LifeQ in 1 or 2 (wrong, 0).
+*Guesses scored.* Lead: pass 35% (it failed); A below C in 4/4 (right); φ above .9 in 3+/4 (right, 4/4); B's unseen misses positively tied in 3+/4 (right, 4/4); long returns beat one-step targets on fixed features (wrong, much worse in most); held landings beat C in 3+/4 (wrong, 2/4) and LifeQ in 2+/4 (wrong, 0/4). Neon: fail 70% (right); A beats C (right); φ above .9 (right, 4/4); anchored beats raw landings in 3+/4 (right, 3/4); anchored beats C (wrong, 2/4) and LifeQ in 1 or 2 (wrong, 0).
 
 ### How noisy lived pay is on HalfCheetah (Neon, jobs 49361 and 49367)
 
@@ -512,6 +512,8 @@ Saved rows only: four twin lives of the v5 agent, three windows of 16 episodes e
 
 - *Nothing can be read in 16 episodes*, not even from the next 10 turns, with departures of .1. The test itself works: on the motor cost alone, where S is .1, the halves agree at .6.
 - *The baseline that matters is the age of the episode.* LifeQ halves what is left at 10 turns and does nothing at 1,000.
+- *Taking off the later turns' own departures does nothing* (Neon, job 49368). Using LifeQ's act slopes, S at K = 1,000 goes from 442.6 to 442.8. The rule set beforehand, S of at most 45 in 8 of 12 windows, is met in 1. What is taken off has a size of 5 against 443. In the median window most of the scatter is one rate per episode (90% of the mean square), such as how good the way of that episode was.
+- *The step to the next place is the quietest read.* With LifeQ at the landing (discount .99, as it was trained), S is 1.6, 3.2, 8.7, 19 and 39 at K = 1, 3, 10, 30 and 100, smallest at K = 1 in 12 of 12 windows. Only K = 1 shows some pull above chance, in 3 of 12 windows with 18 linear inputs, and part of that may be LifeQ's own error agreeing with itself. So with a critic the one-turn residual is the read to use, and what remains is the critic's own error.
 
 *What it means for the writer on lived pay alone.* With k joints, p unknowns, bend κ and departures of size σ, trying costs about kκσ²T/2 and not knowing about S²p/(2κσ²), up to logs. The best σ makes the sum S√(kpT), whatever the bend. For kp = 648 (18 inputs a joint) and a pay of about 5 a turn, the loss falls to a tenth of the pay after about 500 million turns at S = 443, and about 58,000 at S = 4.7. The second figure is only for a goal that ends after ten turns (Astra). A ten-turn read of the whole pay also holds the worth of the landing, whose scatter is not in the 4.7 and was not measured, so 58,000 is not a forecast for an agent with a critic. This is a rough count under the assumptions of that writer, not a bound on every agent. It says that the writer with the guarantee is of no use here as it stands. A critic is not a convenience. It replaces the pay of far turns. How much noise that takes away is still to be measured, and its own error then has to be bounded.
 
