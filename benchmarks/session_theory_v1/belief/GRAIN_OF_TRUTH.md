@@ -106,6 +106,20 @@ with D the worth of being told the body at birth. It is loose where D(q) is larg
 
 **The hard part is the premise.** It is about effects on pay *through the learner*: one shared memory, one body whose joints push on each other. Separate skills are free of the product even if all of them matter; a gait that works only when many things are right together is not. How far HalfCheetah is the one or the other is not known.
 
+## What must be known to compare a try with the present way
+
+(Astra; checked by hand, not yet refereed.) **What the present way would earn when the promise breaks.** Two identical episodes. The present way π repeats an act paying B, 0 or 1 with equal chance. The tester is paid Y, 0 or .75 with equal chance, keeps going after .75 and goes back to π after 0. If Y = .75 B, π earns 1 and the tester .75. If Y = .75 (1 − B), π earns 1 and the tester 1.25. The promise, its chance to break, and everything about π's pay by itself are the same in both. Only how they go together differs. In a restarting body of N episodes, with L of them tested, Y_i the test's pay and b_j(θ) what π expects in its j-th episode from birth, exactly
+
+    J_q(σ) − J_q(π) = Σ_i Pr(L ≥ i) · E[ Y_i − b_{N−i+1}(θ) | L ≥ i ].
+
+**A charge for one tester only.** Let a proof-only helper know the body and be allowed one switch from π to σ, at any moment. At each place π walks, let ℓ_t ≥ 0 be what it gives up by not switching just then. If the belief's law of each ℓ_t is at least w times the truth's, then
+
+    loss_p(π) ≤ loss_p(σ) + [ J_q(helper) − J_q(π) ] / w.
+
+It replaces being told everything (D(q) above) by being told only when to change to σ, usually far less.
+
+**Own rows and the local law are not enough.** The first row shows a sign X, the last act a pays a·Y. π takes 0, σ takes X. The laws Y = X and Y = −X give π the same rows and give the body the same law at each place taken by itself, yet σ gains 1 in one and loses 1 in the other. Something has to tie what is seen in one place to what pays in another.
+
 ## What it says about the goal
 
 - Four things together are enough: weight on the truth (w), a truth that can be told apart cheaply and tries that can be undone (C), a tester near the best (ε), and doing at least as well as it (δ).

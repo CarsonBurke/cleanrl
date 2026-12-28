@@ -142,7 +142,30 @@ If 1 and 2 both come out as guessed, the likely reading is that a worth which se
 
 Neon's guesses, also written before the runs: 1 below 7,500 (70%); 2 above 7,500 (65%); 3 below 6,000 or unstable (75%, against mine).
 
+**What came out** (Neon; one life each; 3 not run, since it would not change what we do):
+
+| | mean return in each block of 10,000 turns | last 20,000 | job |
+|---|---|---|---|
+| 1. TD7's networks, encoder at its random start | −556 from the first episode to the 58th, stopped | | 49268 |
+| 2. v5's networks with the trained codes added | −192 196 2436 3485 4508 5050 5669 6172 6852 7227 | 7,039 | 49269 |
+
+- 1 says little. The actor sat at the limits of its acts with no gradient from the start. That is a broken life, not a measure of what training the encoder gives, though both guesses count as met.
+- 2 missed the lead's and Neon's 7,500. The codes add 2,050 at equal updates, about 54% of the gap to TD7's networks, and the life was still climbing. The rest of the gap is unexplained.
+- So the trained codes help our networks a good deal. Why they help is not shown.
+
 This split is a diagnosis. TD7's encoder is not on the way to the optimum and will not be built in.
+
+## The one-step body is not where the networks differ
+
+(Neon, job 49273, bars written before the run.) Three body nets learn row by row on one saved life of 100,000 turns (v4's), and foretell each row before seeing it. Score in nats a turn, lower is better, noise scale from the net's own past misses. The contrast is the change in the next place when the act is changed, against the real simulator, as a relative error at turn 90,000.
+
+| body net | score, whole life | acts moved by .1 | by .5 | drawn evenly |
+|---|---|---|---|---|
+| v5's shape | −18.6 | .22 | .15 | .14 |
+| TD7's shape with its encoder | −18.1 | .28 | .18 | .15 |
+| TD7's shape without | −16.1 | .23 | .16 | .17 |
+
+The shape that loses at pay foretells at least as well. So what TD7's encoder gives is not a better belief about the next step. **At lived places the link from taken to untaken acts is learnt**, at one step, by all three. What this does not show: forecasts at places the life never reached, over many steps, or the worth of those places. One tape, one learning run each.
 
 ## The update as an act
 
