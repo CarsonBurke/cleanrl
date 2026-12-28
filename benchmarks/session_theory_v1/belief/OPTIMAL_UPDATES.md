@@ -289,53 +289,53 @@ Then for any solution u*, however many limits are met or left on the way,
 - So the error still squares at each step, with no smoothing and no margin from the limits needed. J may still be singular.
 - *Price:* no fixed list of running sums answers this for every u, since each row's switching point matters. The rows' (x_i, B_i, K_i) have to be kept; l_i changes whenever D does. D and A do not change when a limit is met.
 
-**The bend need not be known** (Astra; checked by hand, not refereed). Let u also hold the weights of the quadratic act terms, with g_i(u) and K_i(u) linear in u, K positive. H_i(u) = max_a over the box of a'g_i(u) − ½a'K_i(u)a is a maximum of functions linear in u, so it is convex, and its slope is read at the best act a_u alone. The same solve and the same error identity hold. Each bracket H_i(v) − H_i(u) − ∇H_i(u)'(v − u) is now exactly what the best act for v gains, under v, over the best act for u, and
+**The bend need not be known** (Astra; refereed). Let u also hold the weights of the quadratic act terms, with g_i(u) and K_i(u) linear in u, K positive. H_i(u) = max_a over the box of a'g_i(u) − ½a'K_i(u)a is a maximum of functions linear in u, so it is convex, and its slope is read at the best act a_u alone. The same solve and the same error identity hold. Each bracket H_i(v) − H_i(u) − ∇H_i(u)'(v − u) is now exactly what the best act for v gains, under v, over the best act for u, and
 
     ½|a_v − a_u|²_{K(v)} ≤ bracket ≤ ½|Δg − ΔK a_u|² in K(v)⁻¹,   limits included.
 
 So the learnt bend sets the size of the actor's step, and nothing else does. The price is again a pass over the kept rows: once the bend varies with place no fixed list of sums is enough. Where the learnt bend is not positive the guarantee is lost.
 
-**Each new row is a gain times a surprise** (Astra; checked by hand, not refereed). Let w solve the greedy equation on the rows so far, A = Σ x_i v_i' with v_i = z_i − γL'∇H_i(u), and let a new row have the miss e = y + γH(u) − z'w. The first solve moves w by d = A⁻¹x e/(1 + v'A⁻¹x). The new exact solution w + Δ obeys
+**Each new row is a gain times a surprise** (Astra; refereed). Let w solve the greedy equation on the rows so far, A = Σ x_i v_i' with v_i = z_i − γL'∇H_i(u), and let a new row have the miss e = y + γH(u) − z'w. The first solve moves w by d = A⁻¹x e/(1 + v'A⁻¹x). The new exact solution w + Δ obeys
 
     Δ − d = γ (A + xv')⁻¹ Σ_all x_i [H_i(u + LΔ) − H_i(u) − ∇H_i(u)'LΔ].
 
-What the gain leaves out is exactly what choosing the later acts afresh earns, passed through the solve. If the rows keep reading the wanted directions at a rate growing like t, and the exact solution moves by at most D/t a row, one solve per row stays within order 1/t² of it. This prices the arithmetic only, not the distance from the Bayes agent.
+What the gain leaves out is exactly what choosing the later acts afresh earns, passed through the solve. If the rows keep reading the wanted directions at a rate growing like t, and the exact solution moves by at most D/t a row, one solve per row stays within order 1/t² of it, if it starts close enough to that solution. This prices the arithmetic only, not the distance from the Bayes agent.
 
-**When the features move** (Astra; checked by hand, not refereed). A change x → Rx, z → Rz for all old rows, with R invertible, can be carried exactly: D → R⁻ᵀDR⁻¹, f → R⁻ᵀf, U → R⁻ᵀU. A general change cannot. One last row of pay 1 with feature 1 + ηt, seen at t = 1 or at t = −1, leaves the same D, f, U and no miss at η = 0, yet the right weights 1/(1 ± η) move opposite ways. So a network whose features learn has to keep its rows, or a fixed basis in which its features stay. With no miss left the error is still first order in the change of features.
+**When the features move** (Astra; refereed). A change x → Rx, z → Rz for all old rows, with R invertible, can be carried exactly: D → R⁻ᵀDR⁻¹, f → R⁻ᵀf, U → R⁻ᵀU, L → LRᵀ. A general change cannot. One last row of pay 1 with feature 1 + ηt, seen at t = 1 or at t = −1, leaves the same D, f, U and no miss at η = 0, yet the right weights 1/(1 ± η) move opposite ways. So a network whose features learn has to keep its rows, or a fixed basis in which its features stay. With no miss left the error is still first order in the change of features.
 
-**From the solve to the loss against the Bayes agent** (Astra; steps checked by hand, full note to come, not refereed). Let the state be the full one, the Bayes worth lie in the fixed family at w*, γ = 1 with time in the state, and let act t be greedy for u_t. Three facts join:
+**From the solve to the loss against the Bayes agent** (Astra; [AstraStreamingCritic](proofs/AstraStreamingCritic.md), refereed). Let the state be the full one, the Bayes worth lie in the fixed family at w*, γ = 1 with time in the state, and let act t be greedy for u_t. Three facts join:
 
 1. The act's true gap in Bayes worth at the next place is H(u*) − H(u_t) − ∇H(u_t)'(u* − u_t), the same bracket as in the solve, at most ½M|u_t − u*|², limits included.
 2. The sum S_t of x_i times the Bayes miss of row i is a fair game however the acts were chosen, so E|S_t|² ≤ tσ².
 3. If the rows read the wanted directions at a rate ∝ t, |(mean slope of the equations)⁻¹ in those directions| ≤ C/t between w* and the solution, then E|u_t − u*|² ≤ C²σ²/t.
 
-So the whole life's expected loss is at most (M C² σ²/2)(1 + log T), plus a bounded amount for doing one solve per row.
+So the whole life's expected loss is at most (M C² σ²/2)(1 + log T), plus a bounded amount for doing one solve per row. M, C and σ may themselves grow with the length of life, so this is a logarithm only if they do not.
 
 **The premise that decides it is 3, and with belief in the state it is doubtful (lead).** Along the belief one life's spread grows like log t and not like t (the coin above), because a belief settles. So the rows of one life do not read those directions at rate t, and the bound does not apply to them as it stands. Either the worth along the belief comes from known structure, or the loss must be charged only where the errors still matter: a belief that has settled also stops needing worth at other beliefs. Which of the two is right is open.
 
-**A bound that needs no cover, and why it is not yet a bound on pay** (Astra; checked by hand, not refereed). Let D = Λ + Σ xx' over past rows, M the summed x·(Bayes miss) with the starting term, h = x'D⁻¹x and z = x'D⁻¹M for the next row, and σ² bound the miss's variance. Then
+**A bound that needs no cover, and why it is not yet a bound on pay** (Astra; refereed; the elliptical potential of Abbasi-Yadkori and others 2011, carried to this solve). Let D = Λ + Σ xx' over past rows, M the summed x·(Bayes miss) with the starting term, h = x'D⁻¹x and z = x'D⁻¹M for the next row, and σ² bound the miss's variance. Then
 
     Σ E[z²/(1 + h)] ≤ starting energy + σ² E log det(D_end/Λ),
 
 however the acts were chosen and however few directions they read. At an exact solution z is the error of the critic as the lived row sees it, after projection and learning from its own predictions. The sum grows like log T. If z also bounded the error in the *next choice of act*, the life's loss would too. In general it does not.
 
-*Counterexample with nothing uncertain.* One state for T turns, pay −½(a − 1)². The family is Q = h_t v + ua − a²/2 − ½, h_t the share of turns left, and it holds the truth at v = 0, u = 1. Start at 0. The act is 0, so the row's feature for u is 0; the solve puts the miss into v and leaves u = 0; the next act is 0 again. The lived rows are read ever better, and the life loses T/2.
+*Counterexample with nothing uncertain* (acts without noise, started at 0). One state for T turns, pay −½(a − 1)². The family is Q = h_t v + ua − a²/2 − ½, h_t the share of turns left, and it holds the truth at v = 0, u = 1. Start at 0. The act is 0, so the row's feature for u is 0; the solve puts the miss into v and leaves u = 0; the next act is 0 again. The lived rows are read ever better, and the life loses T/2.
 
 So value rows alone can leave an agent stuck though the law of the body is given. What the rows must be tied to is the *slope of worth in the act*. Either acts differ, or the slope is read from what is known of the pay and the landing. An honest agent told this body would do the second at once.
 
-**Charging only what the present act needs** (Astra; checked by hand, not refereed). Let W_i = K_i⁻¹ᐟ²B_iL be what the act at row i reads from the weights, so its true gap is at most ½|W_i(w_i − w*)|². Let F be the solved equations with their starting term, A_sec their mean slope between w* and w_i, D_i = Λ + Σ_past xx', and λ_i the smallest ‖R D_i^½‖² among R with R A_sec = W_i, infinite if there is none. Then on every tape
+**Charging only what the present act needs** (Astra; refereed). Let W_i = K_i⁻¹ᐟ²B_iL be what the act at row i reads from the weights, so its true gap is at most ½|W_i(w_i − w*)|². Let F be the solved equations with their starting term, A_sec their mean slope between w* and w_i, D_i = Λ + Σ_past xx', and λ_i the smallest ‖R D_i^½‖² among R with R A_sec = W_i, infinite if there is none. Then on every tape
 
     gap_i ≤ (λ_i/2) · ( |F(w_i)| + |start(w*)| + |Σ_past x·miss| )²,   lengths in D_i⁻¹,
 
 and with misses of light tails (scale σ) the last length squared is at most σ²[log det(D_i/Λ) + 2 log(1/β)] at all times at once with chance 1 − β, however the acts were chosen.
 
 - λ_i is the number that matters: **how well the tape reads what this act is about to use.** Two things make it large. The acts' directions were not lived (the counterexample above, λ infinite), or V = x − γy nearly cancels a direction that x reads well.
-- *It answers the doubt about the belief, in the simplest case.* Let the lived signal along one direction fade as x_i = 1/√i, so the tape knows only log i about it. If the act's need fades alike, W_i = 1/√i, then Σλ_i grows like log log T: next to nothing is lost. If the need stays, W_i = 1, it is about T/log T. A belief that settles stops teaching its own worth, and as long as acts stop needing that worth equally fast, one life is enough.
+- *It shows what would answer the doubt about the belief, in the simplest case.* Let the lived signal along one direction fade as x_i = 1/√i, so the tape knows only log i about it. If the act's need fades alike, W_i = 1/√i, then Σλ_i grows like log log T, and the bound with its bracket like its square: very little. If the need stays, W_i = 1, the *bound* is about T/log T. A belief that settles stops teaching its own worth, and as long as acts stop needing that worth equally fast, one life is enough.
 - Not shown: that need and signal do fade alike on a given body, or that A_sec stays well behaved with a network's features.
 
 ## The effect of an act over many turns from two pays
 
-(Astra; proof checked by hand, identity by number on a 12-state body. Not yet refereed.)
+(Astra; [AstraEndpointPay](proofs/AstraEndpointPay.md), refereed; identity by number on a 12-state body. Known relatives, from memory: Poisson's equation and perturbation analysis of Markov chains, visit-ratio methods such as DualDICE, double reinforcement learning.)
 
 Let P be the one-step law of the way that goes on afterwards, the same at every turn, on states that are enough (place and carried belief). Starting from places μ, one act is changed in a given direction. It changes the pay of that turn by ṙ and the law of the next state by d = μṖ, which one step of a smooth sure body gives as h ↦ E_μ ∇h(landing)·Bu. Let g solve, over lived starts λ,
 
@@ -351,6 +351,7 @@ Only single steps enter here. Then for any number of turns N, exactly,
 - With λ = μ the way's own long-run visits, g is how the visits answer a *lasting* change, and the mean pay's slope is E_μ[ṙ + g(Z₀)(pay₀ − mean of the N pays)].
 - **When it works:** for pay tests of any shape, exactly when d can be written as such a g of finite size. If the change sits on something that never fades, the noise can grow like N². Smooth landings alone do not promise it. This is about what the change moves, not about the critic.
 - The size ‖g‖ is thus the price of knowing a claim: about (range(pay)·‖g‖/claim)² lived rows, if rows were independent.
+- ṙ is read at μ and the pays at λ; if these differ ṙ needs its own rows. The landing's one-step slope must be known too, and rows at the habit alone do not give it.
 - Not free: g has to be found from the rows too, and with the same linear features for g and for worth this gives the same number as solving the way's own equation with pay₀ − pay_{N−1} in the place of the pay. What is new is the account of the noise. It prices a given change and does not choose one.
 - **With both a rough worth and a rough g the errors multiply.** For any fixed v standing for h and any ĝ standing for g, read
 
