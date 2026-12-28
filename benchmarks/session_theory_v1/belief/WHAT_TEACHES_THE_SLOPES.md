@@ -233,3 +233,23 @@ A negative miss means the row paid less than promised. Misses are read against a
 What this suggests, untested: the agent can check the new walk's shortfall directly only by walking there, as a mean miss on its newest rows. One pair of 200-turn walks would show it only in nudge2@19: elsewhere one start's difference scatters as widely as the effect or wider. So the actor may move again before the critic has been corrected for the last move.
 
 Guesses beforehand. Lead: the misses outweigh the end places in 4+ (65%, right, five); more of it from the new walk than the old in 4+ (65%, right by size, five, though in v4@39 with the opposite sign). Neon: the first in 5 (right); the new walk in 3–4 (five); built up steadily and not in the first turns in 5–6 (right); the belief's write reduces the misses' part in v4 and nudge1 and not in nudge2 (partly: v4@39 got worse).
+
+## Do more rows make the critic's belief honest? (job 49311, script by Neon)
+
+The same belief over the critic's weights as in job 49303, linearised at the present critic, but now with its *moved* claim at 1,000 to 16,000 rows. "Widths" is the distance from the truth in the belief's own spread, the truth's error counted. Rows drawn at random from the tape, plain prior. Not refereed.
+
+| agent | true gain | claim before | at 1,000 rows | at 4,000 | at 16,000 | widths off at 16,000 |
+|---|---|---|---|---|---|---|
+| v4 ep19 | .16 | .48 | .36 | .38 | .40 | 5.3 |
+| v4 ep39 | .58 | .64 | .42 | .51 | .52 | 2.1 |
+| nudge1 ep19 | .13 | .19 | .08 | .06 | .04 | 8.2 |
+| nudge1 ep39 | .09 | .19 | .13 | .10 | .08 | .6 |
+| nudge2 ep19 | .05 | .20 | .20 | .19 | .18 | 25 |
+| nudge2 ep39 | .12 | .20 | .19 | .19 | .18 | 9.0 |
+
+- **Not in general.** With 16 times the rows, two claims come near the truth, two go further from it and nudge2's hardly move. The stated spread shrinks meanwhile, so in five of six the claim ends more than two widths off.
+- **The spread is about half what it should be even by the tape's own account.** Leaving out blocks of rows moves the claim about twice as much as the belief says. With that wider spread four of six are still more than two widths off. So counting rows as independent is part of the fault and not all of it.
+- **The newest rows and the optimiser's own scales as prior do no better**: 4 to 6 of 6 beyond two widths.
+- What is left is a wrong model: a critic linear in its weights around a point already fitted to these rows, a prior sized from misses it had already fitted (nudge2), and the next value inside the target. The test does not say which. It also does not show that the *tape* lacks the information.
+
+Guess beforehand. Lead: more than two widths off at 16,000 in 4+ (70%, right, five).
