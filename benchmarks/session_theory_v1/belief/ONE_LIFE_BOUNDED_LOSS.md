@@ -200,3 +200,37 @@ The slope has two parts, both read on lived rows:
 So with the true derivatives of the body, the actor's and the critic's own errors along one life bound the loss against the agent that knew everything. No value is needed at a place never visited, and it doesn't matter how the critic was learnt.
 
 *Limits.* The agent has the forecast's derivatives and not the true ones, and that error enters squared too. Rows the habit makes needn't show it. The bend is the strong part: it must hold at every place and act the best path uses, and a second hill the agent has never seen breaks it. Legs that strike the ground surely break it over wide regions on HalfCheetah. There the bound can at best compare the life with *nearby* paths.
+
+## One objective for both parts of the loss (Astra; derived again by hand, being refereed)
+
+Costs, not pays. Phi is any critic on (place, the agent's memory), equal to the end cost at the end of life. K_t is the average, under the exact belief, of what the *told* agent would still pay from here, and U_t = Phi_t - K_t. Cut the life into blocks. Within a block let d be any change of the agent's rule, let the agent's own writes follow from it, and let
+
+    J(d) = expected [ cost over the block + Phi at its end ].
+
+**Identity.** J(d) - Phi_start = E[ informed gaps of the acts taken under d + U_end ] - U_start. (The told agent's costs telescope, and their average under the belief doesn't drift.)
+
+**Bound.** Suppose that from each block's start:
+- *something in reach pays its way*: some rule W, reached by a change d_W, has E[ its informed gaps ] <= U_start - E U_end + l;
+- *J is bent on the way there*: along the straight line from 0 to d_W, J curves upward by at least k.
+
+Then the agent's whole expected loss against the told one is at most
+
+    E U_0 + sum over blocks of E[ l + |slope of J at 0|^2 / (2k) ].
+
+*Proof.* Bend gives J(0) <= J(d_W) + |slope|^2/(2k), and the condition gives J(d_W) <= Phi_start + l. By the identity at d = 0 the block's informed gaps are at most U_start - E U_end + l + |slope|^2/(2k). Sum over blocks, with U = 0 at the end. QED.
+
+With Phi the Bayes value, U is D, the return still to be lost for not knowing. With U = C times the belief's variance of a fact Z, the first condition is the witness certificate above. With nothing unknown and k the bend of the whole path, this is the bound read off the life itself.
+
+**What it says to build.** One objective: what the block costs plus the critic at its end, *with the agent's writes inside the derivative*. Let p be the critic's slope in (place, weights) and let A, B carry small changes of (place, weights) and of the act forward one turn, through body and write. The slope of J is then made of two residuals per turn:
+
+    in the act:                c_a + B' p_next
+    in (place, weights):       c_z + A' p_next - p.
+
+The worth of learning enters by the weight part of p. No bonus or price is added.
+
+**What stays open.**
+1. *Reach.* If the only rule that pays its way lies across a hill of J, the agent sits at a point of zero slope and the bound says nothing. A gradient agent has no more reach than its steps give it.
+2. *The weight part of p.* It must be learnt from one life, where so far its error stayed about as large as the noise however long the life (`FIRST_AGENT.md`).
+3. *True derivatives.* A and B are the body's own. The agent has its forecast's.
+4. *Smoothness.* Where the best act jumps with the belief, or one row settles a fact outright, the derivative needn't exist. The identity still holds.
+5. The memory must carry what decisions need. What it drops goes into l.
