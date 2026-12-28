@@ -180,3 +180,23 @@ Stored lives, each row forecast before it is learnt; mean squared error over 17 
 The preset reading is **undecided**: the nets are 1.6 to 4 times worse than the exact belief, between "enough" (within 2 in both lives) and "not enough" (over 10). The untuned step never blew up. Most of the loss is not the network's: in the kernel's own function space, where the forecast is exactly straight in its weights, writing only the last row costs as much. A half step does better, which is what rows no weights fit exactly would ask for. Sixty-three old rows help little more than the half step.
 
 The summed error keeps growing with the rows in every case (from about 200-600 at 1,000 rows to 400-1,800 at 10,000), so at this length the bounded-loss guarantee has no grip here. The life keeps meeting places it can't yet foresee.
+
+## A bound read off the life itself, for a steered body with unknown best return (Astra)
+
+No noise. Next place F(x,a), cost c(x,a) (minus the pay), end cost g, all true. Along the life the agent holds any vectors p_t, for example its critic's slope in the place at each turn, learnt in any way. Freeze those numbers and put
+
+    H_t(x,a) = c(x,a) + p_(t+1) . F(x,a) - p_t . x,      H_T(x) = g(x) - p_T . x.
+
+For every path that starts where the life started, the H_t add up to its total cost less p_0 . x_0: the p terms cancel. Suppose each H_t is bent upward by at least k > 0 in place and act together, over the region where the paths compared lie. Then
+
+    cost of the life - least possible cost  <=  sum_t |slope of H_t at the lived (x_t, a_t)|^2 / (2k).
+
+*Proof.* For the best path, each H_t is at least its value at the lived point, plus slope times the difference d, plus k|d|^2/2, and that is at least the lived value less |slope|^2/(2k). Sum over t. QED. (At an act's limit, use the slope left after the part pushing outward is removed.)
+
+The slope has two parts, both read on lived rows:
+- in the act: c_a + F_a' p_(t+1), what the actor should bring to zero;
+- in the place: c_x + F_x' p_(t+1) - p_t, what the critic's slope should bring to zero. p_(t+1) is the critic *after* its write.
+
+So with the true derivatives of the body, the actor's and the critic's own errors along one life bound the loss against the agent that knew everything. No value is needed at a place never visited, and it doesn't matter how the critic was learnt.
+
+*Limits.* The agent has the forecast's derivatives and not the true ones, and that error enters squared too. Rows the habit makes needn't show it. The bend is the strong part: it must hold at every place and act the best path uses, and a second hill the agent has never seen breaks it. Legs that strike the ground surely break it over wide regions on HalfCheetah. There the bound can at best compare the life with *nearby* paths.
