@@ -19,13 +19,26 @@
 
 ## What I take from each
 
-- **Reading: local.** One life gives a single path of the mean weights and of B P B^T. A function of them can't be learnt from one path, whatever its form. The spread for an act at a place differs over thousands of places and acts within the same life, which is the coverage the transfer theorem needs. The price is that it can't show what a row would teach about other places. No bound is known for that loss.
-- **Actor: the maximum over the whole box** (Astra). It is exact for a quadratic and also finds far acts. A quadratic Q can't show two separate good acts.
+- **Reading: local.** One life gives a single path of the mean weights and of B P B^T. A function of them can't be learnt from one path, whatever its form. The spread for an act at a place differs over thousands of places and acts within the same life, which is the coverage the transfer theorem needs. The price is that it can't show what a row would teach about other places. No bound is known for that loss. Astra's repair: with P the weights' covariance, A the row's slope in the weights and B a learnt map to the weight directions return depends on, read T = B P A^T as well. T R^+ T^T, with R = A P A^T, is what this row would remove from the uncertainty that matters elsewhere. So two landings equally unsure here can be told apart by what they teach.
+- **Actor: the maximum over the whole box** (Astra). It is exact for a quadratic in the act and also finds far acts. That is lost if act-dependent spreads go into a network Q; the belief's numbers must enter through coefficients that are themselves polynomial in the act. A quadratic Q can't show two separate good acts.
 - **Memory: keep first what the critic reads** (Astra). Dropping a direction only widens the belief, so forgetting never makes it falsely sure.
 
 ## The failure to look for first
 
-Over a life the spread falls while skill rises. A critic reading the spread may learn "unsure means poor" and turn the agent away from trying. Both designs have this. Turns left as an input does not cure it, since age and skill move together too. What separates them is comparing acts and places *of the same age* that differ in spread. On lived rows: does the critic's slope in the spread agree with the return differences between such rows? If it doesn't, the credit must go through the later change in the agent's own acts instead.
+Over a life the spread falls while skill rises. A critic reading the spread may learn "unsure means poor" and turn the agent away from trying. Both designs have this. Turns left as an input does not cure it, and neither does comparing acts at the same place and age, as I first proposed.
+
+**An exact case of the wrong sign** (Astra; simulated in `bamdp/unsure_sign_check.py`). Whether an earlier event taught the agent something useful, K = 1 or 0, also shaped a cue it now acts on: a is uniform on [0,1] and P(K = 1 | a) = 3/4 - a/2. The row Y = G + a theta teaches theta, and the last act uses both. For every history the act is worth 2K + a^2/(1 + a^2), which rises with a. But the mean return given place, act, spread and age is 3/2 - a + a^2/(1 + a^2), which falls throughout. A critic that sees only those would prefer a = 0 by .5 where a = 1 is better by .5. The reason is general: acts were chosen by a history the critic can't see, and that history has a worth of its own.
+
+**A comparison that gets it right: the row's own surprise.** Once the act is chosen, how far the row falls from its forecast is chance under an honest belief, so it can't be tied to anything earlier. With z the miss in units of its foretold spread,
+
+    E[ (z^2 - 1) G / 2 | history, act ]  =  a^2 / (1 + a^2),
+
+G being the later return: exactly the worth of the reading. In words: does more return follow rows that surprised more? For a row of o numbers use (|z|^2 - o)/2. Two conditions:
+
+- the forecast's spread must be honest, or the multiplier no longer averages to zero;
+- in a moving body a surprising landing is also another *place*. The curve of the value over places enters the same average and has to be told apart from learning.
+
+How many rows one life needs for this is not known. It looks noisy.
 
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
 
