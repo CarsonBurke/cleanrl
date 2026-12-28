@@ -1034,6 +1034,8 @@ Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is wor
 
 - *What is left out is C.* It is the part where old and new acts lead to different places and the two ways are worth different amounts there. For smooth bodies and small doubt of size t it is of order t^{3/2} against t. Contacts can make it as large as the rest: in a two-turn example with a jump the label gives twice the true N.
 - It is a label from one life, not repeated trials at the same B. What carries over must still come from a shared law, as above. And it prices with the critic, whose error enters.
+- *The same sum as a one-turn critic* (Astra). Let w be an old self kept as a separate input: Z(H, w) = ½|m − w|² in the metric B + E Z(H', w). It is exactly quadratic in w, as the agent's future takes no note of w. So one function with three outputs (A, b, Z) learnt from single turns does the work of the backward pass. After a write d the next value is Z + d'b + ½d'Ad at the new H'. The cross term d'b may be dropped only for a reason: for posterior means b is the mean of (uses to come) × (θ − m), the tie between where one will go and what one does not know.
+- *Its noise.* For fixed uses and Gaussian readings the label has mean tr G/2 and variance tr G²/2, so its spread is at most √2 times its mean. That is far quieter than the pay to come. But a thousand uses of one fact told once are still one sample.
 
 **What this says about the agent.**
 
