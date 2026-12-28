@@ -675,3 +675,10 @@ It says how much the best acts still to come depend on each direction of the unk
 - *A law drawn afresh at each landing is a noisy body, not an unknown one:* there repeats teach. For a sure body the whole map is drawn once.
 - *Exact, cheap and too poor:* landings of distinct inputs drawn from one unknown law G with a Dirichlet prior of mass α and base H. A known input repeats its landing. A new one lands by (αH + Σ over distinct inputs δ)/(α + n). It treats all new inputs alike, which a body is not.
 - *Exact and richer:* where physics gives an invertible map T_z from free numbers to possible landings, put the belief on one fixed function f and let the landing be T_z(f(z)). A row fixes f(z) = T_z⁻¹(y), its density with the Jacobian. For a Gaussian f this is the usual noiseless write. The mean worth is then no longer closed.
+- *The first correction to the mean body, for any belief of valid bodies.* One supplied way, finite life, P and r the mean landing law and pay under it, D = γ(P_θ − P), e = r_θ − r, R = (I − γP)⁻¹, v = Rr, b = e + Dv. Then
+
+      E v_θ − v = E[R D R b] + E[R_θ D R D R b].
+
+  The first part joins two misses of the *same* body, with the mean continuation between them. Drawing a new body each turn loses it. The rest is at most Hγ²L² E[h d (osc e + γdL osc r)], H = Σγ^j, L = Σ(γρ)^j, ρ the mean body's contraction, h and d the largest total-variation change of a landing and of its differences.
+- *That bound says nothing for a sure body with spread-out doubt:* two landings however close are at distance 1 in total variation. A finer distance needs something known about how smooth later worth is.
+- *A row teaches about a later test J only if E[J | row] is not constant.* Valid bodies alone do not give that. Two beliefs that agree on all lived landings and put opposite landings elsewhere score the same until a row tells them apart: the link must be in the law before the rows can grade it.
