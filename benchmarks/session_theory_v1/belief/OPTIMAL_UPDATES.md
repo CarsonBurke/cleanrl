@@ -538,3 +538,13 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 - *What it is.* The honest mean worth of a way that does not learn, when the body is linear in closed features and the belief Gaussian. With *The honest worth of an act from two place values* it gives the honest worth of any one act followed by that way.
 - *What it is not.* (1) The worth of a way that learns: what the agent would do with later news is not in it. (2) A cure for a wrong belief. A Gaussian belief gives some weight to bodies that blow up, and over a long life those few can rule the mean: the formula then reports the belief faithfully, and the belief is what is wrong. A real body is bounded.
 - Code: `checks/honest_worth_pair.py`, `checks/honest_worth_exact.py`.
+
+**What learning is worth, and where it is already counted** (Astra; checked by hand, not refereed). Let J_θ(w) be *all* the pay still to come from a declared family of later ways w. F_b = E_b J, w₀ its best, K = −F_b''(w₀), and u the change that a row y makes in the slope at w₀. The gain from choosing again after y is I_y = max F_{b_y} − F_{b_y}(w₀). If the bend stays within a share ρ < 1 of K along the way,
+
+    |u|²_{K†} / [2(1 + ρ)]  ≤  I_y  ≤  |u|²_{K†} / [2(1 − ρ)].
+
+- So the mean gain from one row is ½ tr H to leading order, H = Cov(K^−½ u). It falls as the belief settles. All later turns enter through the one slope, with no sum over turns to add.
+- *K is the bend of the whole remaining pay.* For a free best act at every place of a sufficient state it is Σ E J_i'(−Q_aa)J_i over the visits, J_i how the act at turn i moves with w. For an actor that does not see the belief it also holds the changed visits.
+- **It must not be added on top.** The next place is itself the news. If each landing is valued by the best that can be done *with the belief that has seen it*, and pay follows from the landing, the gain is already inside and ½ tr H counts it twice. It is missing only when the landing is valued with the old belief; then the revaluation is missing too, and it can have either sign.
+- *So nothing like a bonus belongs in the objective.* A critic of (place, belief), its landing valued after the write and at the best next act, holds the worth of learning by itself. The formula says how large that part is, and so when leaving it out is cheap.
+- *Limits.* A regular inner optimum in one family. At limits on the acts use the same two parabolas over the allowed changes. Where two different ways compete, the gain can grow like |u| and not |u|², and this says nothing about it.
