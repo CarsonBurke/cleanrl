@@ -644,3 +644,11 @@ It says how much the best acts still to come depend on each direction of the unk
 - *Error of a fitted Ŵ:* with ρ_i = B_i + γE Ŵ_{i+1} − Ŵ_i, true gain less fitted is exactly (t/2) E Σ γ^j (P − P_j):ρ_j. A wrong P̂_j adds (t/2) E Σ γ^j (P̂_j − P_j):B_j.
 - *What it costs, and the open part.* B_i is how the *told best act* answers to a change of the unknown. In a declared linear family it can be computed. On a tape alone, levels of worth do not fix it. For a network it means the change of the best act with the weights of the body, which we do not have cheaply.
 - *This is a reading, not a term to add to the pay.* A value conditioned on the belief already holds it.
+
+**How unsure is a network of its own claim, features included?** (Astra; checked by hand, not refereed). F(w) is what the network says of all rows lived, J its derivative in *all* weights, g the whole derivative of the claimed contrast (any refit included), C the local prior covariance, R the row noise.
+
+    σ² = min_c { |C^½(g − J'c)|² + c'Rc }.
+
+- *In words:* explain the claim's derivative by the rows' derivatives; what cannot be explained is the uncertainty. With R = 0 it is the largest change of the claim, to first order, over weight changes in the prior's unit ball that leave every row's forecast as it is. It is one least-squares problem, with products by J and J' only.
+- *When it is honest.* Exact when all is linear. If the conditional weights are Gaussian with covariance P, |P^½E∇|² ≤ Var ≤ E|P^½∇|²; the derivative at the mean alone is neither bound (w² has slope 0 there and variance 2). On curved exact rows, with P the true conditional covariance, z = w − w₀ and H a bound on the second derivative of the claim less c'F, the sd is off by at most (H/2)√E|z|⁴.
+- *What it misses.* Another fit far away, with nothing open between. For two families of features with chances p and 1 − p the variance gains p(1 − p)(μ₁ − μ₂)². The .29–.96 between older and newer features on real lives sets how large that term can be, not its chance: two moments of one training are not two draws from a belief.
