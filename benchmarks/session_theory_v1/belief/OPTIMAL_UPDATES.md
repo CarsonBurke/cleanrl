@@ -524,6 +524,7 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 
     (1 − z) Σ_{n≥1} z^{n−1} v̄_n = u + Σ_{j≥0} z^{2j+1} j! [y^j] { det(I − 2y UT)^−½ (I − 2y UT)⁻¹ U q }.
 
+- *No determinant is needed* (checked by number): write the j-th term as z^{2j+1} W_j q with W_0 = U, W_{j+1} = U[2(j + 1) T W_j + tr(T W_j) I]. All lives up to N turns cost O(N²r³) time and O(Nr²) memory. Astra also gives a bound on the pair's error from a few norms, a scalar sum, exact when A, S and T are multiples of I; it is in its message and not yet checked or used.
 - v̄_N needs only the terms j ≤ (N − 2)/2: plain arithmetic on r by r matrices, no draw and no path. j = 0 is the first-order part, j = 1 the warning.
 - *Check* (r = 4, two million bodies; largest entry at 20 turns):
 
