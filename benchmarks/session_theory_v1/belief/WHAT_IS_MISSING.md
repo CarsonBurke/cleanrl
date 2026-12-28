@@ -77,11 +77,30 @@ The third point above suggested the stall comes from weak contrasts between acts
 
 TD7 ranks single acts about as well as v5 and earns more than twice as much. **So this skill at the end of a life does not explain the gap.** It could still differ on the way up, which was not measured: near a rule's own best act the slopes that remain are small and hard to read for anyone.
 
-## Tape or learner?
+## Tape or learner? Mostly the learner
 
-TD7 differs from our agents both in its tape, whose first 25,000 acts are random, and in how it learns. Swapping the random start separates them. Written before the runs (100,000 turns, seed 1, mean return over the last 20,000 turns):
+TD7 differs from our agents in its tape, whose first 25,000 acts are random, and in how it learns. The lines were drawn before looking: TD7 without the random start above 7,000 over the last 20,000 turns means the learner matters most; v4 with a random start gaining more than 1,500 means the tape matters for it. One life each, mean training return per 10,000 turns.
 
-- TD7 without the random start (1,000 random acts): above 7,000 means the learner matters most, below 5,500 the tape. Between is undecided. Lead's guess: above 7,000, 70% sure.
-- v4 and v5 with 25,000 random acts first: a gain of more than 1,500 on their last 20,000 turns (v4 4,860, v5 3,990) means the tape matters for them. Lead's guess: less than that, 65% sure.
+| agent | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| TD7, random start, noise .1 | −240 | −263 | −277 | 2977 | 5694 | 6865 | 8766 | 9234 | 9451 | 9815 |
+| TD7, 1,000 random acts, noise .1 | −28 | 2283 | 5104 | 6869 | 7511 | 7819 | 8258 | 8738 | 8949 | 9331 |
+| TD7, 1,000 random acts, no noise | −352 | 2103 | 4723 | 4946 | 7043 | 7361 | 8162 | 8311 | 9381 | 10009 |
+| v4, 25,000 random acts first (49215) | −221 | −274 | 593 | 3812 | 4610 | 4975 | 5300 | 5565 | 5780 | 5928 |
+| v4 | 126 | 1312 | 2385 | 3237 | 3772 | 4066 | 4480 | 4645 | 4815 | 4901 |
 
-One life each, and lives with the same rules have differed by a factor of two over 20,000 turns, so only large differences count. A random start is not a proposal for the agent.
+TD7 needs neither the random start nor act noise to reach about 9,700. v4 gains about 1,000 from the random start, less than the line. The TD7 lives without a random start are older runs (`td7_birth_*_v1`).
+
+**Judging an act through a learnt body is not the fault either.** `td7_consequenceq_v1` has v4's form, reward forecast plus discounted worth of the forecast landing, inside TD7's way of learning. It averaged 9,261 in the last 10,000 of its first 100,000 turns (random start). What is left is the way of learning around that form: number of updates a turn, discount, delayed copies and the smaller of two critics, replay by size of miss, a rule held still within an episode, and the nets.
+
+## What bounds the loss of a learner that keeps moving
+
+(Astra; the finite-move part checked by hand.) Let f_t(z) be the true worth of rule z on the places it serves, Δ_t the gap to the best rule u_t, and e_t the error of the fitted worth. If a write gains at least a share ρ of the improvement the fit claims is there, less b_t, then
+
+    ρ Σ Δ_t ≤ Δ₁ + Σ [Δ_{t+1}(z') − Δ_t(z')] + Σ b_t + Σ [ e_t(z') − e_t(z_t) − ρ (e_t(u_t) − e_t(z_t)) ].
+
+Only errors in the direction the rule really moves, and towards the better rule it misses, count. A common level cancels. Skill at single random acts appears nowhere, which agrees with the measurement above.
+
+## Fewer updates?
+
+TD7 takes one critic update a turn and half an actor update. Ours take 8 and 4. More learning on fixed rows collapsed v4 and v5 (`WHY_IT_STALLS.md`, point 4). Four lives, 100,000 turns, seed 1: v5 with 1 / 1 and 2 / 1 updates, v5 at discount .99 with 1 / 1, v4 with 2 / 1 / 1. Written before the runs: a last-20,000 mean above that of the same agent at 8 / 4 by 1,500 or more would make the number of updates a main cause. Lead's guess: no, 60% sure. Fewer updates also run faster, so a tie is a gain.
