@@ -491,3 +491,17 @@ In a body where K is the same everywhere and pay and h are quadratic, this is ex
 | .4 | .30 | .20 | .002 | .2% |
 
 The fit then also reads K, which is the number the actor's write needs in place of a step size. On a real body K changes from place to place, so one K is an average and not a bound. None of this is tested with learnt slopes or on HalfCheetah yet.
+
+**When the learnt body is wrong.** The act slope can be read from the same rows with no body model at all, by fitting average pay, h, the slope q(s) at the current mean act and the bend together: r = average pay + h(s) − h(s') + q(s)·b − ½ b'Kb (Astra). That needs many rows when b is small. The body gives the slope from few rows, but its errors never average out. So use the body's slope as the first guess and add a free correction D(s)·b to the row, with the size of D set by the likelihood of the rows. Relative error of the slope, median of 20 random small bodies, rows from an older rule, pay noise .1 (`bamdp/tied_free_slope.py`):
+
+| rows, act noise | body error | no body | body only | body + free correction |
+|---|---|---|---|---|
+| 300, .1 | none | .39 | .06 | .09 |
+| 300, .1 | 30% | .39 | .36 | .26 |
+| 1,000, .1 | none | .17 | .02 | .02 |
+| 1,000, .1 | 30% | .17 | .40 | .14 |
+| 10,000, .1 | 30% | .04 | .44 | .04 |
+
+The combined fit is close to the better of the two in every case tried, and nobody has to say how far to trust the body. The features here can express the truth exactly. On a real body D can also absorb errors of h, and that isn't tested.
+
+**What it costs to read the bend.** Its error falls as sd(e)/(σ²√n) for act noise σ, against sd(e)/(σ√n) for a slope. At σ = .1 and 3,000 rows it is only read well if the row's leftover error is small, far below 1 in units of pay.
