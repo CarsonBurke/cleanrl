@@ -71,13 +71,26 @@ L Rb is how the act changes what later turns gain from the move. It is not a fun
 
     rt[1 − (λt^k)²]/[1 + (λt^k)²] − ½t²,
 
-with slope r and second derivative −1 for all λ. For λ = 0 the step r is best. For large λ it loses, and every paying step is shorter than λ^(−1/k). What is missing is how the *places visited* change with the way, further out.
+with slope r and second derivative −1 for all λ. For λ = 0 the step r is best. For large λ it loses, and every paying step is shorter than λ^(−1/k). With λ·exp(−1/t²) in place of λt^k *all* derivatives at the way held agree. What is missing is how the *places visited* change with the way, further out.
+
+- *What this rules out is one positive length good for every λ.* Under any fixed belief over finite λ, short enough steps still gain on average. With only E[λ²] known and z = t^k, the gain is at least rt(1 − z²E[λ²])/(1 + z²E[λ²]) − ½t². So a law on the unseen part does price the length.
 
 - *What the belief says instead.* With G(t) the slope of mean pay along the line, the mean gain of a step is ∫₀ᵗE[G(s) | rows]ds. A best step lies where that mean slope crosses 0 downwards, the largest such area if there are several, and not at slope over bend. This is for a way then kept; that later choices answer to what is read adds to it.
-- *It can be finite without a limit put in by hand.* If the law makes worth along the line a stationary process, a slope read at 0 gives a mean gain that rises, peaks and falls back to 0. But the length at which it peaks is the law's. If the law over bodies does not say it, a chosen kernel would, and that is a setting again.
+- *It can be finite without a limit put in by hand.* If the law makes worth along the line a stationary Gaussian process whose covariance is smooth and whose slope dies out with distance, a positive slope read at 0 gives a mean gain that rises, peaks and falls back to 0. But the length at which it peaks is the law's. If the law over bodies does not say it, a chosen kernel would, and that is a setting again.
 - *Reading more does not make steps shorter or longer in any fixed order.* It only makes the expected gain of the best choice no smaller.
 
 So every one of the open quantities, levels at near places, the worth of a better way, the step, comes back to one object: **how what happens at one place and act bears on others not yet lived, which is the law over bodies.** One life can test such a law on what it lives next. It cannot do without one.
+
+## Which law can one life test? The one about steps, not the one about worth
+
+*Lead's; an argument, not a proof, not refereed.*
+
+- The worth of a way is one number a life, or a few. A hidden shift U in it (ONE_AGENT.md, "What no old row can see") is one draw. However long the life, how large such shifts tend to be is hardly learnt.
+- How one step at one place and act bears on another is shown again at every row. A life of 100,000 turns holds that many chances to forecast a landing and a pay before seeing them, at places and acts more or less far from those lived. So how fast the ties fade, and how much is shared, can be learnt and refuted within the life, for steps.
+- Worth, the best way and the gain of a change are all functions of the step map. So a law on steps gives a law on them, U and its size included, and it is the only one of the two that the life can grade.
+- **So the belief belongs on the body, landing and pay, and the belief on worth should follow from it and not have a scale of its own.** A critic is then a cheap way to work out what the body implies. Its misses are misses of computing, and not evidence about how large the unknown is.
+
+*What this does not give.* (1) Rows grade the law only at gaps the life has crossed. Forecasts at acts further out than any tried stay ungraded, until departures are made. (2) Small errors in steps can grow into large ones in worth, and the learnt bodies here did blow up. A law can be well graded on steps and useless on worth. (3) Part U: features with one-step forecasts within 10% of each other gave opposite signs for a change. So the grade must be on how sure the forecast was at each gap, jointly over rows, and not on its mean error. Whether that is enough is open.
 
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
