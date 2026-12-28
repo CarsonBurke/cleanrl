@@ -111,6 +111,20 @@ what is unknown in that row given all the *other* rows. Several supplied departu
 - *In general,* with exact rows L, claim a, belief covariance K, λ the weights of the rows and z = a − L'λ, truth less claim is exactly z'(Q − m₀), against a stated variance z'Kz. The width is honest only as far as Q − m₀ is typical of K along z. Learning one common scale from the rows does not change λ.
 - *Limits.* The lived walk here never takes B. Real lives have some spread in their acts, and old and new ways overlap, so how much of a real claim lies along the unseen direction is not known.
 
+## All that the rows alone say is in closed loops
+
+*Astra's; checked by number in `checks/loop_contrasts.py`, not refereed.* Write the lived rows as r = g1 + BH − ℓ, H = V, row i of B being +1 at its place and −1 at its landing. With g and H unrestricted, everything the rows say about the losses is
+
+    c'r = −c'ℓ   for every c with 1'c = 0 and B'c = 0,
+
+weights that sum to nothing and flow into each place as much as out of it. That is one number fewer than there are independent loops: the first loop prices g, each further one gives a contrast.
+
+- **A life that never returns to a place exactly learns nothing about its losses from the rows alone,** however varied its acts. HalfCheetah's places are continuous, so all that is learnt there rests on what the belief says of levels at *near* places. So the law of V is not a detail of the critic. It decides what can be learnt at all.
+- *No loop length has to be chosen.* Paths of any kind and signed loops count, and each new return closes one. This is a fact about the rows, not a part to build.
+- *Comparing two stretches* A and B by their mean pay leaves the levels at the four ends, b'H, of size at most span(V)·|b|₁/2, or 2·span(V)/n for two stretches of n turns. The sign of a difference in mean loss is certain once that is below the difference seen. Same start and end and same length: no end term, whatever happened inside. With a belief on the levels, difference variance V_Δ, end variance R, covariance t, the reading moves the difference by (V_Δ + t)/(V_Δ + 2t + R) of the miss and leaves (V_ΔR − t²)/(V_Δ + 2t + R). *So a loop that nearly closes is priced and not declared closed.*
+- *If both stretches visit the same places equally often* the tops cancel too, and the contrast is linear in the numbers of q even at motor limits. If not, the difference of the tops stays, and it may be the whole answer.
+- *An honest belief uses all of this by itself.* Reading contrasts by hand is a compression that drops what level laws and shared weights add, and must not be counted as extra evidence.
+
 ## A belief with only local links is sure of averages before it has seen anything
 
 *Lead's; by hand, not refereed.* What a new way gains is an average over the places it visits of what the acts gain there. Take a zero-mean belief about those gains whose links die out with distance. Over m places far apart its sd for the average falls as 1/√m. So before any row it is already nearly sure that the average is 0, and rows elsewhere hardly change that. Real gains share causes across places, the same legs and the same motors, so their errors do not average away.
