@@ -132,3 +132,12 @@ Limits:
 - When the way changes, v changes for every old row. A belief about the body carries over; weights of one way's worth do not mean the same for the next (lead).
 
 A related, simpler case: a critic Q(a) = (1 + ca)w with a wrong link c between acts, act 0 alone lived. It moves as w⁺ = r + γ(1+cp)w, so it settles on a false contrast cp·r/(1−g), g = γ(1+cp): 8.3 turns' pay at γ = .99, cp = .009, and no settling at all for g ≥ 1. Here the *prior* is wrong, so an honest write on the same family errs too. The first example is the other kind: the prior is right and only the write is wrong.
+
+**An actor can be pushed out whichever way it first leans** (Astra; checked by hand, not refereed). Two turns, X = ±1 with equal chance. The first act a costs k a²/2 and leaves X alone; the last act b pays X·b. One setting p gives both acts. The critic of the last turn is exact. The first one is −k a²/2 + uX + va, and the truth is u = p, v = 0. On the old rows X and a have variance 1 and correlation ρ. Fitted from zero with p held still, the usual step gives
+
+    v_n = (p/2) [(1 − η(1−ρ))ⁿ − (1 − η(1+ρ))ⁿ].
+
+- For ρ > 0 and η ≤ 1/(1+ρ) this has the sign of p, so **either sign of p is favoured, on the same rows**. The worth of the place leaks into a liking for the act that went with it.
+- For ρ < 1 it goes away, but only after about 1/[η(1−ρ)] fits. While p keeps moving, the leak keeps being renewed. At ρ = 1 it stays, v = p/2, with no miss left. For 0 < k < ½ the actor's slope at p is then (½ − k)p, outward to the limit, where the true one is −kp.
+- An honest belief that holds u and v independent beforehand splits them equally too when ρ = 1. So this is a fault of what was assumed, or of rows in which place and act never part. Knowing that a does not touch X, or rows where they do part, removes it.
+- *What it suggests for our agents (lead, not measured):* acts stray little from what the place calls for, so on the tape act and place go closely together. That is the slow direction of this example.
