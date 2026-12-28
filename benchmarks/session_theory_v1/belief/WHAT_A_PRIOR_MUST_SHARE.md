@@ -27,11 +27,25 @@ One fixed body has a hidden coupling rho in [-1,1]. At each place there are two 
 - After n pairs, each from one place, using their mean product loses at most 1/n more than exact Bayes, whatever the prior on rho.
 - A life that takes one act at every place shows the separate laws of X and of Y at most, never the tie, however long it is.
 - If nothing is shared between places, no number of pairs elsewhere helps at a new one.
-- An agent that starts sure that rho = 0 acts a = 0. Here it still sees Y, so it can learn. Where a = 0 shows nothing, it never would.
+- An agent that expects rho = 0 but isn't sure takes a = 0 on the last turn. Here it still sees Y, so it learns. Where a = 0 shows nothing, it has to depart to learn (`UNUSUAL_ACTS_EMERGE.md`). An agent *sure* that rho = 0 never learns, whatever it sees.
 
 ## What this says for a real body (a reading, not a result)
 
 A noise-free body gives one landing for each place and act. The nearest thing to a pair is two rows close in place and different in act. What can be learnt from one life is then the *law tying such rows together*, shared over places: how far, and in which directions, one act's landing speaks for another's. In a Gaussian belief that is the kernel. A kernel with one set of lengths says the tie is the same everywhere. On HalfCheetah such a belief is about right on smooth turns and 3 to 13 times too sure on rough ones, so there the tie seems to depend on the place. The lives that never vary their acts contain no such pairs, which is why nothing about act slopes could be read from them.
+
+## How fast one life teaches the tie (check by a second reader pending)
+
+Take the landing's law as K = theta_x K_x + theta_a K_a, a part due to place and a part due to act, with known shapes.
+
+- **Information on log theta_a is (1/2) sum lambda_i^2**, where lambda_i in [0,1] is the act's share of each independent direction of the data. So its standard error is at least sqrt(2/n).
+- **On a habit a = pi(x) it is unreadable**, for any n: only the law along the habit shows. A kernel with one length per input can seem to read it there. That comes from the assumed form, not from the data.
+- **Just off the habit, information per row grows as the fourth power of the spread s**, until the act moves the landing about as much as the unexplained change of place does. After that it is limited by how many distinct slopes are met, not by rows.
+- **On real rows with act spread .1** (first varied life, assumed lengths) one global tie strength is read to .04 to .08 in log at 4,000 rows; extrapolated, .025 to .05 at 10,000. This takes the form to be right, and a wrong place law can pass for act variance.
+- **A tie that varies with the place** in a cue of d dimensions is read to about (2/(n share^2))^(1/(2+d)). For 10,000 independent pairs that is .09 for one dimension, .17 for two, and .75 for 23, which says nothing. For 23 weights on known features it is .14. With only 300 independent places these become .30, .40, .87 and .78.
+
+So one life can teach a tie that depends on the place **only if it depends through something simple**: a cue of one or two dimensions, or few weights on features already known. Finding the cue costs extra.
+
+**What an error costs.** For one act with smooth pay, a tie strength wrong by eps in log loses at most about .15 eps^2 of what knowing the act's effect would be worth. A told variance a third of the true one loses at most .125 of it, a thirteenth .43. Being too wide by 13 can lose 2.6 times it. This is for a single choice: if too small a variance stops a trial that would have paid, the loss grows with the life left.
 
 ## Open
 
