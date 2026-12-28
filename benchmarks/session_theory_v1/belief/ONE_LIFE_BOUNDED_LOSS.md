@@ -250,3 +250,18 @@ provided every direction the rows leave empty (N v = 0) is one the write doesn't
 **Where the worth of learning sits.** Take theta ~ N(z, C), one act that reads theta exactly, then the pay 2 d theta - d^2 with d chosen after. The value before reading is z^2 + C. Its slope in z at z = 0 is zero, yet the reading is worth C. So the worth is in how the slope *changes* with the weights: to leading order half the bend of the value in the weights times the variance the row takes away. In the objective above it enters because p_next is read at the weights *after* the write, and so moves together with what the row showed. A critic that is straight in the weights gives learning no worth, however well it is fitted. The belief gives how far a row will move the weights; the bend, which says how later acts answer to that move, must come from somewhere else.
 
 **Not covered.** The slope of the *Bayes* value in the weights has a further term, from the judging belief changing with them. One backward pass through the lived turns misses it. A body without noise doesn't remove that: the agent is still unsure of the law.
+
+### The bend, written out, and two ways to get it wrong (Astra; checked by hand)
+
+Let an extra reading arrive, everything else staying the same: later places, later rows, later rules, which are the best ones. To second order its worth is
+
+    1/2 E sum over later turns t of | D pi_t . db_t |^2, in the metric of -Q's bend in the act at t.
+
+D pi_t is how the act answers to the belief and db_t is *what is left at t* of the change the reading made, after every row lived in between has been written too. It is the second-order part of the one objective, nothing added, and it is never negative.
+
+1. *The change must be carried forward.* Take T later pays 2 a theta - a^2, the first of which shows theta. A weak reading before them that moves the mean by variance v is worth v. Keeping its effect unchanged at every later turn says T v, however exactly the places repeat.
+2. *The later rule must be the best one near this belief too, not just at it.* With one pay 2 a theta - a^2 and the rule a = k m (m the mean), the reading is worth (2k - k^2) v while the square says k^2 v. At k = 3 that is -3v against +9v, though the rule is exactly right at m = 0. For a rule that isn't the best, only the signed gap between the acts with and without the row is right.
+
+Where the best act jumps, the worth is not second order: for pay a theta with |a| <= 1 and mean 0 it is sqrt(2v/pi). And all this prices *more information at the same places*. An act that also moves the body has the rest of its worth elsewhere.
+
+**One thing is needed everywhere.** The actor's residual, the worth of a row and the witness condition all rest on how the return answers to a small change of an act. The belief and the rule supply the rest in closed form. On HalfCheetah that slope is the unsolved part.
