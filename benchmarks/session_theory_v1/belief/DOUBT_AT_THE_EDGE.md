@@ -99,7 +99,7 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 
 *Limits.* Two pairs, one learning run each. Pay is read at the better gait's saved places, not at places the belief would have foretold for it. HalfCheetah's pay is nearly linear in speed, which favours a line. An exact kernel on 8,192 rows is a reference, not something to run every turn.
 
-## Measured: hiding a region of own life shows what the next row does not
+## Measured: hiding a region of own life can show what the next row does not, but not on speed
 
 (Neon, job 49287, guesses written first.) For v4 and the four twins, the 30% of own rows highest in one coordinate are hidden, every belief learns on 8,192 of the rest, and then foretells the hidden ones. The rank column compares the order of seven beliefs with their order on the first pair's better gait (1 = same). Scores are nats a turn, lower is better, means over five lives.
 
@@ -109,9 +109,10 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 | high front-thigh angle | −.19 | **.69** | −14.2 | −14.3 | −14.0 | 6.4 | 3 of 5 |
 | high speed | .19 | .37 | −19.0 | −18.3 | −20.8 | −10.4 | 2 of 5 |
 
-- **Own rows left out by place do carry the news that own next rows miss.** They put the last layer below line + function in all 15 cases, and over the three cuts together line + function scores best, narrowly ahead of the function alone.
-- **Not on every cut.** On speed, the coordinate the better gait leaves by, they still slightly prefer all weights. Neon's guess of 3 to 5 lives there failed.
-- **They do not show how large the error will be.** On hidden rows the mean z of line + function is .5 to 1.7; at the better gait it was 3.5 and 6.1. A life can only hide leaps as long as those it has made.
+- **Own next rows pick one of the two all-weights beliefs in 15 cases of 15. Hidden rows pick the function or line + function in 11 of 15,** and put the last layer below line + function in all 15. Against the second pair's order the hidden rows score .95, .81 and .45.
+- **Part of that is easy:** the net and its last layer are last nearly everywhere. Among the other five beliefs the order against the first pair goes from −.62 to .74 on pitch, −.60 to .36 on the thigh, and only −.55 to −.27 on speed. **On speed, the coordinate the better gait leaves by, hidden rows still rank the serious beliefs the wrong way round.** Best there on the mean is all weights fitted around the net's own forecast (−21.5). Neon's guess of 3 to 5 lives there failed.
+- **Over all 15 cases line + function is best, narrowly:** on the mean (−10.9), the median (−11.5) and the mean rank (1.9). Without the pitch cut all weights has the better mean, −17.4 against −16.6.
+- **For line + function they do not show how large the error will be.** For the difference in pay between hidden and other rows its mean |z| is .5 to 1.7; at the better gaits it was 3.5 and 6.1. A likely reason is that a life can only hide leaps as long as those it has made.
 - The cuts are for measuring. An agent should not have them.
 
-*Limits.* Five related lives, one body, the order compared with one pair only, and averages over lives are ruled by the worst ones.
+*Limits.* Five related lives, one body, two better gaits to compare with, and averages over lives are ruled by the worst ones.

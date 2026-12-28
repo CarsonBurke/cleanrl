@@ -96,43 +96,43 @@ If the start is always the same and nothing varies, one or two episodes do. If o
 
 ### When the row is also the next place
 
-(Astra; checked by hand, not yet refereed.) In walking, the row Y an act shows is where it lands. Let ψ₀(y) be the way of going on from landing y that the *old* memory would choose, j_y(ψ) the mean pay of ψ from y given the row, and h any learnt worth of places. The present act's worth, if one of the family is then kept, is exactly
+(Astra; checked by hand and refereed.) In walking, the row Y an act shows is where it lands. Let ψ₀(y) be the way of going on from landing y that the *old* memory would choose, j_y(ψ) the mean pay of ψ from y given the row, and h any learnt worth of places. The present act's worth, if one of the family is then kept, is exactly
 
     E[pay + h(Y)]  +  E[j_Y(ψ₀(Y)) − h(Y)]  +  E[max_ψ j_Y(ψ) − j_Y(ψ₀(Y))].
 
-The first part is what an ordinary critic reads. The second is h's own misses under the old way of going on, of either sign. The third is what learning from this act is worth. It is never negative and needs no bonus added.
+The first part is what an ordinary critic reads. The second is h's own misses under the old way of going on, of either sign. The third is what learning from this act is worth *against the old memory's rule at the landed place*. (If h was trained under a rule that already uses such landings, part of it is already in h, and the second part is lower by as much.) It is never negative and needs no bonus added.
 
-Suppose the slope at ψ₀(y) is L(y)(θ − m), pay is quadratic in ψ with fixed bend −K, and no limit is met. Write Y = y₀ + S^½ ξ, G = C_θY S^−½. The third part is ½ E|K^−½ L(Y) G ξ|². If L is affine in the landing, so that component i of L(Y)Gξ is a_i'ξ + ξ'B_i ξ, it is
+Suppose the slope at ψ₀(y) is L(y)(θ − m), pay is quadratic in ψ with fixed bend −K, and no limit is met. Let Y be Gaussian jointly with θ, Y = y₀ + S^½ ξ, G = C_θY S^−½. The third part is ½ E|K^−½ L(Y) G ξ|². If L is affine in the landing, so that component i of L(Y)Gξ is a_i'ξ + ξ'B_i ξ with B_i symmetric, it is
 
     ½ Σ_ij (K⁻¹)_ij [ a_i'a_j + 2 tr(B_i B_j) + tr B_i tr B_j ].
 
-The a part is the price with the place held fixed. The rest is what the moving place adds, and it can be everything: with L(Y) = Y = θ standard normal and K = 1, the fixed read gives 0 and the truth is 1.5. If L changes by at most c for each unit of landing, the square roots of the true and the fixed price differ by at most c √([tr S tr G'G + 2 tr(S G'G)]/2).
+The a part is the price with the place held fixed. The rest is what the moving place adds, and it can be everything: with L(Y) = Y = θ standard normal and K = 1, the fixed read gives 0 and the truth is 1.5. If K^−½ L changes by at most c for each unit of landing, the square roots of the true and the fixed price differ by at most c √([tr S tr G'G + 2 tr(S G'G)]/2).
 
-**This is not yet what memory is worth.** In that example the place itself tells θ, so a rule that sees only the place, once trained for it, earns the whole 1.5. Let X be the place and Z whatever else is remembered. The best rule of X and Z beats the best rule of X alone, under the belief at the start of life and for slope a(X) + L(X)θ, by exactly
+**This is not yet what memory is worth.** In that example the place itself tells θ, so a rule with fixed weights that sees only the place, once trained for it, earns the whole 1.5. Let X be the place and Z whatever else is remembered. The best rule of X and Z beats the best rule of X alone, under the belief at the start of life and for slope a(X) + L(X)θ, by exactly
 
     ½ E tr K⁻¹ L(X) Cov(E[θ | X, Z] given X) L(X)'.
 
-Only what the record tells *beyond the place* counts: the same place met with different pasts.
+Only what the record tells *beyond the place* counts: the same place met with different pasts. This is for one choice made at X that does not change how X and Z came about, with K fixed and no limits met. Weights that learn during the life are part of Z.
 
 **What is still missing for a gait:** whether the learnt h is right at those landings, and whether it gives the right L, that is, how the slope of later pay in the way of acting depends on what is unknown about the body.
 
 ### Following the slope of later pay along one lived path
 
-(Astra; checked by hand, not yet refereed.) L is the mixed slope of later pay in the actor's settings ψ and the body's unknowns θ. For a *fixed learning rule* it can be had exactly along the stretch that was lived. Let x hold the whole state, memory and optimiser included, w = (x, ψ, θ), F the next state and r the pay with acts and writes put in. For a direction u in ψ and d in θ push forward
+(Astra; checked by hand and refereed, identity confirmed numerically on a small map.) L is the mixed slope of later pay in the actor's settings ψ and the body's unknowns θ. For a *fixed learning rule* it can be had exactly for the pay of the stretch that was lived, its chance draws held fixed. (The slope of *mean* pay needs an average over chance.) Let x hold the whole state, memory and optimiser included, w = (x, ψ, θ), F the next state and r the pay with acts and writes put in. For a direction u in ψ and d in θ push forward
 
     U' = F_w α,   V' = F_w β,   W' = F_x W + F_ww[α, β],      α = (U, u, 0),  β = (V, 0, d),   all 0 at the start.
 
-For any p with p = 0 at the end, for example the slope of a learnt worth of places, and H = r + p'·F with p' held fixed,
+For any p with p = 0 at the end, for example the slope of a learnt worth of places, and H = r + p₊·F, p₊ its value at the next turn, held fixed,
 
     u'L d  =  Σ H_ww[α, β]  +  Σ (H_x − p)·W.
 
-The last sum is what a wrong worth of places costs; with p = H_x worked backwards it is 0. For all of ψ at once, one forward pass of V and one backward pass do: ṗ = H_xw β + F_x' ṗ' and Ld = Σ (H_ψw β + F_ψ' ṗ').
+With both sums this is exact for any p; dropping the last one is what a wrong worth of places costs. With p = H_x worked backwards it is 0. For all of ψ and *one* d, one forward pass of V and one backward pass do: ṗ = H_xw β + F_xᵀ ṗ₊ and Ld = Σ (H_ψw β + F_ψᵀ ṗ₊).
 
-- **No other walk is needed, but the slopes of the true step are.** Foretelling the landings exactly says nothing about them. Errors in the first and second slopes of the body enter, carried along by U and V, which can grow with the length of the walk.
+- **No other walk is needed, but the slopes of the true step are.** Foretelling the lived landings exactly need not fix them. Errors in the first and second slopes of the body enter, carried along by U and V, which can grow with the length of the walk.
 - Contacts need the slope of the contact event itself.
 - It is the slope for the rule that was in fact running at each turn, not for a later one put in its place.
 
-So lived rows fix L only as far as the belief gets the body's slopes right. In `../THEORY.md`, slopes of a learnt landing agreed with the true ones at cosine .43 to .70 only.
+So lived rows fix L only as far as the belief gets the body's slopes right. In `../THEORY.md`, slopes of a landing learnt from 10,000 old rows agreed with the true ones at cosine .43 to .70 only.
 
 ### What remains unknown on an exact tape is slopes, and one path does not show their worth
 
