@@ -8,7 +8,8 @@ gain: pay = -(told loss) + noise, best act g = s(x) R(x) M f(x) with M unknown; 
       to the writer. Now a sign does change what later errors cost, so gamma is really tested.
 own:  the same writer, but each read first takes out what the writer's own held weights m say its random departures did (Astra): the told gain
       a'Lm - |a|^2/2 less its mean over the coin, for this turn (mean put back) and for every later one. Mean 0 whatever m is, so no bias.
-Printed gamma: E sum om z d / E sum om z^2, signed, over whole lives (this sum is what enters the recursion of W)."""
+Printed gamma: E sum om z d / E sum om z^2, signed, over whole lives (this sum is what enters the recursion of W).
+Argument `long`: 200 lives of 100,000 turns instead (40 s), where gamma passes 1/2, W grows and the loss still grows about like the root."""
 import sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 n, k, sw = 3, 2, .3; d = n * k
@@ -50,18 +51,26 @@ def run(kind, H, b0, spend, steer=1., own=False, scale=False, eps=None, N=400, s
             m = m + np.linalg.solve(Lam, np.einsum('nhd,nh->nd', X, Y - np.einsum('nhd,nd->nh', X, m))[:, :, None])[:, :, 0]
             e = m - th; Wm = np.maximum(Wm, np.einsum('nd,nde,ne->n', e, Lam, e)); big = max(big, np.linalg.norm(m, axis=1).max())
         mb += ((U if spend else G) - mb) / (ep + 1)
-        if (ep + 1) * H in (100, 1000, 10000):
-            out[(ep + 1) * H] = (lost.mean(), lost.std() / N ** .5, zd.mean() / max(zz.mean(), 1e-9), 2 * (zd - zz * zd.mean() / max(zz.mean(), 1e-9)).std() / N ** .5 / max(zz.mean(), 1e-9), Wm.mean(), big)
+        if (ep + 1) * H in (100, 1000, 10000, 30000, 100000):
+            out[(ep + 1) * H] = (lost.mean(), lost.std() / N ** .5, zd.mean() / max(zz.mean(), 1e-9), 2 * (zd - zz * zd.mean() / max(zz.mean(), 1e-9)).std() / N ** .5 / max(zz.mean(), 1e-9), Wm.mean(), big, np.einsum('nd,nde,ne->n', m - th, Lam, m - th).mean() if spend else 0.)
     return out
 
+def long():
+    cs = [('gain', b, st, sc) for b, st in ((3., 1.), (3., 3.), (3., 10.), (1., 3.)) for sc in (False, True)] + [('turn', 3., 1., sc) for sc in (False, True)]
+    with ProcessPoolExecutor(10) as ex:
+        for (kd, b, st, sc), q in zip(cs, [ex.submit(run, kd, 20, b, True, st, False, sc, 5000, 200) for kd, b, st, sc in cs]):
+            o = q.result(); e = o[100000]; print(f'{kd} |theta| {b:.0f} steer {st:2.0f} S {"past" if sc else "1   "}: lost ' + ' / '.join(f'{v[0]:.0f}' for v in o.values()) + f' +-{e[1]:.0f}, last power {np.log(e[0] / o[30000][0]) / np.log(10 / 3):.2f}; gamma ' + ' / '.join(f'{v[2]:.2f}' for v in o.values()) + '; W ' + ' / '.join(f'{v[6]:.0f}' for v in o.values()))
+            assert np.isfinite(e[0]) and e[0] < 10 * o[10000][0] * .7
+
 if __name__ == '__main__':
+    if 'long' in sys.argv: long(); sys.exit()
     cases = [('turn', 5, 1., 1.), ('turn', 20, 1., 1.), ('turn', 20, 3., 1.), ('turn', 20, 10., 1.), ('gain', 5, 1., 1.), ('gain', 20, 1., 1.), ('gain', 20, 3., 1.), ('gain', 20, 10., 1.), ('gain', 20, 3., 3.), ('gain', 20, 1., .3)]
     ws = (('plain, S = 1', (False, False)), ('own, S = 1', (True, False)), ('plain, S from past reads', (False, True)), ('own, S from past reads', (True, True)))
     with ProcessPoolExecutor(14) as ex: fs = [[ex.submit(run, kd, H, b, True, st, *q) for _, q in ws] + [ex.submit(run, kd, H, b, False, st)] for kd, H, b, st in cases]; res = [[q.result() for q in pr] for pr in fs]
     for (kd, H, b, st), (*us, o) in zip(cases, res):
         print(f'{kd} H {H:2d} |theta| {b:3.0f} steer {st:.1f}: no departing ' + ' / '.join(f'{o[t][0]:.0f}' for t in o))
         for (nm, _), q in zip(ws, us):
-            L, se, g, gs, W, big = q[10000]
+            L, se, g, gs, W, big, _ = q[10000]
             print(f'    {nm:25s} lost ' + ' / '.join(f'{q[t][0]:.0f}' for t in q) + f' +-{se:.0f}; gamma {g:+.3f}+-{gs:.3f}, max W {W:.0f}, largest |m| {big:.0f}')
             assert np.isfinite(big) and L + 3 * se < o[10000][0] and g + gs < .5
             if kd == 'turn': assert abs(g) < 1.5 * gs + .02
