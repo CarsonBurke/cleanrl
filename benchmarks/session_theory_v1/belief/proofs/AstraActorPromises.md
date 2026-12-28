@@ -331,3 +331,6 @@ contrast even with perfect forecasts. Changing only the visiting law
 can spoil the price while every local contrast is exact. The episode
 test sees the total difference against incoming learners' actual
 expected pay. It cannot by itself assign that difference to one cause.
+
+---
+Refereed; everything holds. On section 2: its estimator is right on average but noise swamps it, the more so in long lives. The ξ_j form in [OPTIMAL_UPDATES](../OPTIMAL_UPDATES.md), which logs b_i and c_i apart, gives the size of the error.
