@@ -69,3 +69,13 @@ for _ in range(2000):
     bound = np.sqrt((dq[hit]**2/dp[hit]).sum()*Var[0, 0])
     worst = max(worst, gain/bound); slack.append(abs(gain)/bound)
 print(f"\ngain over its ceiling from the spread of pay: largest {worst:.3f} (must be <= 1), middle size {np.median(slack):.3f}")
+
+# Sign of that slope in v = R(jt), x = d-m > 0 (Astra): one interval at most; none for P=.5.
+v = np.linspace(1e-3, 1, 200001)[:-1]
+for P2 in (.5, 2.):
+    u = v*P2; n, j, x = 100, 10, d-m
+    gain = (n-j)*(P2-u)**2*dB(u, m, d, k)/s**2; cost = x+k*s*s*u/(j*P2*(P2-u))
+    T = s*s*u/(P2*(P2-u)); ok = T <= j                        # t <= 1
+    cap = (n-j)*(P2-u)**2/s**2*np.exp(-x*x/(2*u))/(2*np.sqrt(2*np.pi*u))
+    up = (gain > cost) & ok; edges = np.flatnonzero(np.diff(up.astype(int)))
+    print(f"P={P2}: slope upward on {int(up[0])+int((np.diff(up.astype(int))==1).sum())} interval(s), t from/to {np.round(T[edges]/j,4)}; cap peaks {cap.max():.3f} at v={u[cap.argmax()]:.4f}, cap>=gain {bool((cap>=gain-1e-12).all())}")
