@@ -1145,17 +1145,17 @@ In a sure body this is exact at the true q for any lived acts, so old rows need 
 | agent | 10k | 20k | 30k | 50k | 70k | 100k |
 |---|---|---|---|---|---|---|
 | v5, one turn, g = .99 | 1350 / 2799 | 2601 / 3747 | 2444 / 3530 | 4363 / 4131 | 4931 / 5004 | 5356 / 5910 |
-| 32 turns, g = .99 | 931 / 419 | 2597 / 2082 | 3983 / 2845 | 4975 / 3913 | 5734 / 5173 | 6449 / 6069 |
-| 32 turns, g = 1 | 501 / 705 | 2000 / 171 | 2548 / 308 | 4359 / 1262 | 5264 / 1611 | 6376 / 2897 |
+| 32 turns, g = .99 | 931 / 419 | 2597 / 2082 | 3983 / 2845 | 4975 / 3913 | 5734 / 5173 | 5835 / 6197 |
+| 32 turns, g = 1 | 501 / 705 | 2000 / 171 | 2548 / 308 | 4359 / 1262 | 5264 / 1611 | 6392 / 2991 |
 
 Last ten episodes of 100,000 turns, over four starts that differ only by a last-digit nudge of a rate (so they show luck within one seed, not across seeds):
 
 | agent | start 0 | start 1 | start 2 | start 3 |
 |---|---|---|---|---|
 | v5, one turn, g = .99 | 5356 | 5910 | 1797 | 5746 |
-| 32 turns, g = .99 | 6449 | 6069 | 5752 | 7665 |
+| 32 turns, g = .99 | 5835 | 6197 | 5753 | 7666 |
 | 32 turns, g = .997 | 5530 | 338 | | |
-| 32 turns, g = 1 | 6376 | 2897 | | |
+| 32 turns, g = 1 | 6392 | 2991 | | |
 | 8 turns, g = .99 | 4234 | 5879 | | |
 | 8 turns, g = 1 | 7156 | 6929 | 6387 | 4370 |
 | 1 turn, g = 1, landing over four acts | 5865 | 6249 | 4083 | 6281 |
@@ -1167,6 +1167,18 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
 - *What the misses look like on turns not yet learnt from* (`miss_law.py`; sixteen lives, critic of 50,000 turns, the next 2,000 turns). If errors of the worth and of the act part went their own ways, lags beyond the first would be flat. They are small but mostly positive out to lag 32, so the law is only roughly right. Read with it anyway, lag 1 (−.04 to −.27 of the variance) would pass on about a fifth of a later miss at most, close to single turns, against what the lives show. Learning from 32 turns also does not make the misses smaller: their spread is 2 to 7 a turn against 1 to 1.4 for v5, and the miss summed over 32 turns is no smaller either. So why those lives earn more is not explained by a more exact critic on the lived walk.
 - *Nor by better advice on acts* (`advice.py`, measurement only; critic and rule of 50,000 turns held, a move of rms .03 along the critic's slope, 20 paired episodes a side). True slope per turn: v5 .44 ± .13, .54 ± .18, .04 ± .01, .94 ± .24; 32 turns .15 ± .04, .11 ± .02, .21 ± .10, .27 ± .07. The step itself gains .03 to .08 a turn on all four v5 lives and nothing clear on the 32-turn ones. Each critic is judged at its own rule, and those rules differ in pay, so this does not rank the critics; it gives no support to the idea. v5's promise (.09 to .21) is below the true slope on three of four, so an inflated promise is not general either.
 - *What the weights should be* (Astra; not refereed). For the present rule's own turns, let d be the later one-turn misses of a stretch and X the landing. The least-squares weights are E[dd']⁺ E[ff']1 with f = E[d | X]: a later miss counts by the part of it that the landing already foretells. The time law of the misses alone does not fix them.
+
+**Most of the spread between lives is one early accident: which way up the body runs** (`gait.py`). The clean test of reach (`one_life_windows_v5`: same batches, draws and rows, later misses passed back or not) gave, at 100,000 turns, 1608 / 3652 / 5703 / 1161 with and 1852 / 1768 / 1967 / 1757 without. The first line should have matched v3's 5835 / 6197 / 5753 / 7666, from which it differs only in links among the first 31 rows. Neither is a fault in the code:
+
+| lives at 100,000 turns | share of the last 90,000 turns on the back | pay |
+|---|---|---|
+| 7 lives (v5 1 of 4, without reach 4 of 4, with reach 2 of 4) | .94 to .99 | 1161 to 1967 |
+| 16 other lives, by the end mostly upright | early, .0 to .7 | 2991 to 7666 |
+| 1 life (32 turns, g = .997) | falls back late, .9 | 338 |
+
+- Every episode starts upright. These seven lives turn over, learn to run on the back, and do so for 90 episodes or more, though the same learner earns three to four times as much upright. None of the seven came back.
+- So the comparisons above, four lives each, mostly count who fell over early. "Above v5 on four of four" stands as a count and says little about the lesson. Among lives that end upright, v5 has 5356 / 5911 / 5747, stretches of 8 or 32 turns 5703 to 7666 and one slow life at 4370. That is a hint, no more.
+- This is the case the whole work is about. The loss is some 4,000 a thousand turns for as long as the life lasts, and what is missing is knowledge the agent could get by acting: its critic says the back is best, from rows of its own clumsy upright turns. An agent that counts what it would learn, over the turns it has left, should pay a few poor episodes to find out. A better critic of the present rule cannot tell it that.
 
 **What this says about the agent.**
 
