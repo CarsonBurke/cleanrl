@@ -170,6 +170,62 @@ Then over any number of episodes
 - *Known as:* for λ = 1 the step is policy improvement doing at least as well as value iteration; writing on the walk is asynchronous policy iteration; moving a share λ is conservative policy iteration's mixture step. The count over a whole life was not found, which is no evidence that it is new.
 - *The time left belongs in the worth.* The average-pay form would add up to one span of V at every restart, which is not a bounded loss.
 
+## Can the agent's own rows bring the slope error down?
+
+*Astra's results; refereed, repaired. Checked by hand and by exact sums (`checks/harm_on_two_walks.py`, `checks/slope_read_every_turn.py`); the free-level comparison and the reading for real bodies are the lead's.*
+
+**Where a write's harm is paid.** Take λ = 1. Write number t is made after a row of age i; it is tested at age j = H−1−i. Let the shortfall be A(σ) − A(new) and the harm −A(new), both in the old worth and both with their sign, so gains count as negative harm. The loss of whole episodes splits exactly into the first gap, plus, for each write (in the last episode only the third part),
+
+- the shortfall at age j on σ's own walk;
+- the harm met by starting on σ's walk at age j and then following the *new way*, i ages of it;
+- the harm met by starting at the place *really reached next* and then following the new way, H−1−i ages of it.
+
+So the places that count are not σ's alone. Three routes show why: the way in force takes route t mod 3 and loses 1 at the end of route t−1 mod 3 only. Held fixed, every way loses nothing, which is the best there is, and no error shows at any place σ visits. Yet each episode loses 1, because the write in the middle of the episode spoils the route already taken.
+
+For λ < 1 and writes safe everywhere, with δ_t the largest over ages of the shortfall averaged on σ's walk, the total sharpens from (1 + 1/λ)(HR + Σδ_t) to (HR + Σδ_t)/λ. Safety is needed for this. All this is for whole episodes; a last episode cut after k turns adds at most kR.
+
+**When the tape is enough.** Premises: Gaussian prior and row noise; the slope of the held way's worth linear in one unknown θ shared by the whole life, as when landings are known and pay is linear in θ; that worth bends down by at least κ in the act for every θ in play; the act is the top of the mean worth in the box; G_t holds the rows read up to write t. Then the slope error at each place is linear in θ − m_t, m_t the exact posterior mean. Let Ω_t be the three walks' measure together, mass at most H, and A_t(θ) the squared slope rows summed over it. Let G_t be the same sum over all rows lived, noise s². If
+
+    A_t(θ) ≼ H c G_t/(t + 1)   for every θ still in play,
+
+then the expected charge at write t is at most H c s² d_t/(2κ(t + 1)), where d_t = tr[(G_t + s²C₀⁻¹)⁻¹G_t] ≤ rank G_t. On average over bodies drawn from the belief, with d the largest d_t,
+
+    loss ≤ HR + (H c s² d/2κ)(1 + log T).
+
+- *d is what the rows have had to settle about θ, not the size of the net.*
+- *Compare before averaging.* σ's places depend on θ itself. A row picked by the body in d dimensions reads d times what an independent row reads. Averaging over bodies first would miss that factor.
+- *Visit ratios are not what is needed.* x⁺ = a with ways 0 and ε never share a place, however near they are. What must carry over is what the rows say of θ.
+- *θ has to be about the body.* The worth of the way changes at each write, so a posterior on the last critic, carried over, does not meet the premise.
+
+**An agent that meets it.** H ages, x⁺ = a in [−1, 1], pay (3 + x + a)θ_j − κa²/2 + noise, one θ_j per age for life. It writes every turn, plays the best act under its belief, adds no spread. Mean loss ≤ (H/κ)[c₀ + s²(1 + log episodes)], c₀ the prior variance of each θ_j. Nothing here is hard for it: every row reads θ_j, whatever the act.
+
+**What makes the difference is whether every row reads the slope.** Same body, but pay m_j + (x + a)θ_j with m_j unknown. Now only variation in x + a reads the slope. Mean loss over 400 lives, H = 5, κ = s = 1:
+
+| episodes | level tied to the slope | level known, taken off | level free, no spread | level free, spread of variance ½/√episode |
+|---|---|---|---|---|
+| 100 | 3.7 | 24 | 84 | 66 |
+| 1,000 | 4.4 | 91 | 488 | 273 |
+| 5,000 | 4.8 | 254 | 1,807 | 758 |
+| 20,000 | 5.2 | 682 | 5,903 | 1,892 |
+
+Knowing the level is not enough. Once it is known and taken off, a row reads x + a times θ, which can be near 0. In the first column the level itself carries 3θ, so no act can hide θ. That column is nearly flat; the free level grows with exponent .76 to .85, still rising; with spread .61 to .66, also rising. The square root is the calculation below; these runs do not show it. With a free level c grows as 1/(spread of acts)². Spread v costs about κv/2 a turn and leaves an error costing about s²d/(2κvt), so the best trade is v ~ 1/√t and a loss like √T. Broder and Rusmevichientong have both orders for pricing, √T in general and log T when no price is uninformative; Kleinberg and Leighton have the √T lower bound for random valuations. The spread in the table is put in by hand to show the price; it is not a proposal.
+
+**Playing the best guess never settles** (Astra). One place, pay m + aθ − κa²/2 + noise s > 0, m and θ both unknown with a nonsingular joint Gaussian prior, so neither fixes the other, act = the clipped best act under the exact posterior. Then the variance of θ almost surely stops short of 0, and the expected loss per turn tends to something positive: the loss is linear, from any start. Let ā be the regressor's centre, n the count behind the level, d = a − ā. In the interior (n + 1)d_next = n d(1 + v·N(0,1)), with v → 0 if θ were being learnt. Then a small power of |n d| falls on average, d falls like 1/n, Σd² is finite, and θ is not learnt after all. If the act is clamped for ever, d falls like 1/n directly; switching for ever would need the best act exactly at the limit. Checked (`checks/best_guess_never_settles.py`, 3,000 lives of 100,000 turns, prior variances 1 and 10): the mean variance of θ is .880 after 100 turns and .8785 after 100,000; loss per turn .347 throughout. Known in kind as incomplete learning.
+
+So at one place a moving act does not by itself supply the contrasts. The five-age body above is not covered by the proof. If acts drift like i^(−β), what they tell of the slope grows like n^(1−2β) for β < ½, like log n at ½, and stops above ½.
+
+**What the worth of news does here** (lead, leading order only). With n turns left, P the variance of θ and the best act inside its limits, the later loss is about nP/(2κ). A departure d costs κd²/2 now and lowers P by about P²d²/s². Both are second order in d, so departing pays as long as
+
+    nP² > κ²s²,   that is, until P ≈ κs/√n.
+
+This is the condition n(KC)² > S₀ of ONE_AGENT.md. The same condition comes from choosing the total squared departure D that makes κD/2 + n s²/(2κD) least: D = s√n/κ, with a loss about s√n. The price leaves out later departures, so it is too high before the stop. At the stop none follow, so the stopping place is right. No spread, schedule or threshold is put in; the turns left, κ and s are. This takes the best act at the regressor's centre, the prior worth little beside the rows, and departures spent early, to both sides. As s → 0 the cost can be made as small as one likes: with a law that is exactly right, two distinct rows are enough.
+
+**What this says about the agent.**
+
+- *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
+- *On HalfCheetah row noise may not be the main term.* The body is deterministic, so s² there stands for what the law cannot fit. A slope error b from a wrong law does not shrink with rows. A way that has settled on it loses up to b²/(2κ) a turn for the whole life, and one that keeps doing fresh harm up to H times that. Part V found claimed *gains* far outside their widths. That fits a wrong law, but it did not measure slopes, and in two of four lives fitted noise took up much of the misfit. The bound above assumes this term away.
+- *Not shown:* that any learned law of a real body meets the premise, that κ > 0 there, or anything about crossing valleys.
+
 ---
 
 ## Astra: second draft
