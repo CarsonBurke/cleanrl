@@ -685,30 +685,34 @@ For Gaussian news the second-order bend averages out.
 - *For a sure body with spread-out doubt that bound does not shrink with the doubt:* h stays 1 however close the landings are. A finer distance needs something known about how smooth later worth is.
 - *A row moves the choice between two ways only if the mean of their difference J, given the row, is not constant.* It can still teach the size of J, which matters for what a later row is worth. Valid bodies alone give neither. Two beliefs that agree on all lived landings and put opposite landings elsewhere score the same until a row tells them apart: the link must be in the law before the rows can grade it.
 
-**How much should a miss seen now change what is thought of an earlier act?** (Astra; checked by hand, not refereed). This is what λ in generalised advantage estimation (GAE) sets by hand.
+**How much should a miss seen now change what is thought of an earlier act?** (Astra; refereed, repaired). This is what λ in generalised advantage estimation (GAE) sets by hand.
 
 For a contrast A fixed in advance, with m_i = E_i A, δ_i the one-step miss of a fixed critic, η_i = δ_i − E_i δ_i the part not foreseen:
 
     m_{i+1} − m_i = k_i η_i + u_i,    k_i = Cov_i(A, δ_i) / Var_i(δ_i).
 
-- *So the weight is a share:* how much of the miss's surprise is about A. It comes from the belief. It can be negative or above 1, it is 0 for a known repeat, and nothing makes it a power of the time between.
+- *So the weight is a share:* how much of the miss's surprise is about A. It comes from the belief. It can be negative or above 1, it is 0 for a known repeat, and nothing makes it a power of the time between. It must be fixed before the row and multiplies η_i, not δ_i.
 - u_i is news in the landing that the number δ_i loses. It is 0 when all is Gaussian and linear and δ_i holds all the news. Using weights w_i instead costs exactly Σ E[(w_i − k_i)²Var_i(δ_i) + u_i²] in squared error.
 - *Example without any noise.* Act a = ±1, then b = ±1 at random, pay aθ + bξ; θ and ξ fixed, independent, variances v and s². The first act's advantage is γaθ and the miss is aθ + bξ. The right λ is v/(v + s²). A fixed λ can be worse than that by any factor. Seeing the same a with the other b shows θ exactly.
-- *The walk's sum of misses reads Q(s, a) − h(s).* The advantage also needs V(s) − h(s), which drops out only when acts are compared with each other. And a row already written into the belief is not fresh evidence a second time.
+- *The walk's sum of misses reads Q(s, a) − h(s).* The advantage also needs V(s) − h(s), which drops out only when acts at the same place are compared. And a row already written into the belief is not fresh evidence a second time.
 
 - *When the actor has moved since.* For a target way π fixed in advance and a walk lived by changing ways, the first act the same, per body
 
       E Σ_{i≥0} γ^i δ_i − (Q^π(s, a) − h(s)) = E Σ_{i≥1} γ^i A^π(s_i, a_i).
 
-  With small moves near an inner best act this is second order in the moves, but there is no step size in it, and a close act at a switch can cost a whole future. In a right belief the lag needs no cap: it enters the share, Cov(A, L)/Var L for the lagged label L. A return label is not unbiased once π was chosen on the same rows.
+  With small moves of the mean act near an inner best act this is second order in the moves (a change of spread gives first order), but there is no step size in it, and a close act at a switch can cost a whole future. In a right belief the lag needs no cap: it enters the share, Cov(A, L)/Var L for the lagged label L less its mean. A return label is not unbiased once π was chosen on the same rows.
 
-**In a sure world the value equation itself has no noise** (lead; checked by hand, not refereed). For one way π, with the mean over the next act taken over π itself and not over the one act drawn,
+**In a sure world the value equation itself has no noise** (lead; refereed, repaired). For one way π, with the mean over the next act taken over π itself and not over the one act drawn,
 
     pay_i = Q(s_i, a_i) − γ E_{a'~π} Q(s_i', a')
 
-holds *exactly* at every row for the true Q of π. Each row is one exact linear fact about one unknown function. A belief over Q can be conditioned on it directly.
+holds *exactly* at every row for the true Q of π. Each row is one exact linear fact about one unknown function. A belief over Q can be conditioned on it directly. It needs the full state, raw pay or one fixed scale, the act the world really received, one frozen π with its input scaling, the last real landing at a time limit, and pay = Q at a true end. At γ = 1 without a true end the level stays open. (Hopper and Walker2d show speeds cut at ±10, so there the fact is not exact.)
 
-- No product of bodies appears, so nothing can blow up through the body, and the features need not be closed. The multi-step weights k_i come out of the conditioning, with no λ.
+- No product of bodies appears and the features need not be closed. The multi-step weights k_i come out of the conditioning; λ is replaced by the law's own ratio of act part to place part, which must be earned on rows.
+- **The mean can still blow up, and the sd will not say so.** Place 1 pays 1 and leads to place 2, which pays 0 for ever; features say Q = (w, 2w). At γ = .51 the one row gives (−50, −100) with sd 0; the truth is (1, 0). The sd never exceeds the prior's. |mean − Q| ≤ sd·‖Q‖ holds with ‖Q‖ the size of the true Q in the law's own measure, so what is needed is a law that finds the true Q ordinary. The sign of trouble is y'G⁻¹y/n far above 1, y the pays and G the covariance of the rows.
+- **The mean over acts must be the same act draws at every landing.** a' = g(s', z_j) with stored z_j is itself a way, and the facts are exactly true for it. Fresh draws make each row a little false, and G⁻¹ enlarges that: in a small known world the error over sd went from .5/1.4 to 15/.8 at γ = .99.
+- *Coherent for one π:* draw any body, draw Q apart from it, let pay be what Q needs. That law says landings tell nothing about Q and leaves out what is known of the pay rule. A fresh prior for each new π, chosen after the rows, is not one belief, and its sd does not cover the optimism of having picked π.
+- *Forecasts of held-out rows judge it weakly:* a level error c shows only as (1 − γ)c. Judge differences between acts on walks really lived.
 - It is not the usual squared miss with a moving target: both sides of the row are the unknown. In a noisy world the fact holds only on average, and this use would be biased.
 - It reads rows of any age, under any acts, for the present π. When π moves the facts change with it: the same rows, reread with the new mean over acts. No belief over one Q says how Q for π and for the next π go together; that link is the body.
 - What it still needs is the law over Q: which places count as alike. The rows do not settle that (see the older and newer features on real lives).
