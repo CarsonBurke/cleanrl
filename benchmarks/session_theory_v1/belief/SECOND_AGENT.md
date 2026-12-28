@@ -898,6 +898,18 @@ Notes on the runs of the faded signs two passages above:
 
 *What this shows in the run of `one_belief_v4.py`* (learnt features, one draw an episode). After 20,000 turns the rows are fitted to .03 a turn, the promise is +.6 a turn, and episodes pay −.3 to −.8. Averaged over the rows, the promise ρ is the mean pay plus the told loss of the lived acts. So the fit explains bad pay by blaming the acts, and as Q's slope in the act is a free function of the place, there is always another act not yet tried to praise. Each episode refutes one such promise. This is the theorem's d at work. Small d needs a tie between the slope in the act and the rest. The body gives one: Q(x, a) = pay(x, a) + V(next place), and every turn shows the whole next place, not one number.
 
+- *Outcome of both v4 runs* (100,000 turns). Held draw: −430 to −540 at the end, promise near +.6 a turn throughout. Fresh draws: about −20, standing still, promise near 0. Neither learnt to run. The hole in the objective can be written down (Neon): any change of level, slope and bend that leaves Q alone at the lived acts and lifts the best act's worth by the same amount everywhere moves ρ with it and changes no row.
+
+**With the body in it, an overclaim splits into three misses, each seen at the next turn** (Astra; checked by hand; not refereed). Let r̂, f̂ be the one-step body, V̂, ρ̂ the fit held before the turn, M(x) the best of r̂ + V̂(f̂) over acts, and a the act that attains it. Then
+
+    ρ̂ + V̂(x) − pay − V̂(x')  =  [ρ̂ + V̂(x) − M(x)]  +  [r̂ − pay]  +  [V̂(f̂) − V̂(x')].
+
+- Along an episode V̂ telescopes, so the promise less the pay is the sum of these three. No coverage constant enters the price of the overclaim. The loss itself also needs the starting claim to be honest in the mean.
+- If V̂ solves its own equation at *every* place, the first part is 0. In sure physics an overclaim then means a wrong row of the body, and the count is that of the body's unknowns alone.
+- If V̂ solves it only at the places lived so far, the first part is free at each new place, and no count d_V + d_body holds. Astra gives a body known in full, three turns, two weights in V, and N overclaiming episodes for any N. With d ≥ 6 bounded weights the total loss can grow faster than √N. That sequence is one a refit of the rows may follow, not one of draws from an exact belief. If the row residual is L-Lipschitz in the weights, |weights| ≤ B, and all past rows are met exactly, then at most (1 + 2BHL/u)^d episodes of H turns overclaim by more than u.
+- So a fit to lived rows is not yet a belief. What is missing is that the claim must be coherent where the agent has not been. `one_belief_v5.py` logs the three parts on new rows.
+
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
