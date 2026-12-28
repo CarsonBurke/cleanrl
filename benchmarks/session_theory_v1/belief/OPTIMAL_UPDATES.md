@@ -760,3 +760,10 @@ For Gaussian levels of covariance H and a prior C on g, the covariance left is U
 
   At ρ = 0 a one-step rule of fixed rate .02 is left at 2.1e-2 however long it runs, some 600 times the first row.
 - *Limits.* A made family: slopes shared by all places, one hidden chain of levels, π fixed, true bend known. A real critic's error is not one chain, and a place seen again breaks the chain. It says what the form of the write is, not how much HalfCheetah would gain.
+- *For a critic Q = φ(z)'w + a level the acts share* (Astra; checked by hand). Hold z = (w, h_i), mean m, covariance P. With F = diag(I, ρ), e the last unit vector, x_i = φ(s_i, a_i) − γE_πφ(s_{i+1}, ·), H = [x_i', 1 − γρ], s² the variance of the new part of the level:
+
+      S = HPH' + γ²s²,   u = FPH' − γs²e,
+      m ← Fm + u(y_i − Hm)/S,   P ← FPF' + s²ee' − uu'/S.
+
+  The credit formula is its steady state, for |ρ| < 1, γ < 1 and Gaussian levels, after the start has worn off. At γ = 1 use the recursion itself.
+- **Where the chain fails: a place seen again.** Places A, B, A with levels a fixed function: the third level *is* the first, and the chain still gives it variance 1 − ρ². In general a chain that leaves variance v where the old levels would leave v* loses ½log(v/v*) of forecast score at that row, without limit for an exact repeat. A gait comes back near its old places all the time, so on HalfCheetah this is the main case and not the exception: what comes back belongs in φ(z)'w, and only what does not belongs in the chain.
