@@ -1009,7 +1009,13 @@ Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is wor
 - *Both sides of D use the new law b' at the lived landing.* Lead had split it otherwise and called the change of a frozen way's worth zero in the mean. That holds at a landing fixed beforehand, not at the lived one, since the landing itself is news. Let θ = ±1 be a fair sign, x' = θ, then pay θx'. The worth at the lived place moves from 0 to 1 for sure, and nothing was gained by learning: U had it already, and D = 0.
 - D is at least 0 only if the new frozen way is better than the old one under b' from x', as when it is an exact best answer in a class that holds the old one. A write by descent has no such promise.
 - The agent's own code gives both ways, π_B and π_{B'}. It does not give the worth of either: a critic must, and its error enters D.
-- *Open:* D in closed form for our writes, and what lets N be learnt in one life, where no B comes twice.
+- *D for a write that moves the frozen way's settings by d* (Astra; checked by hand). With g the slope and K > 0 the bend (minus the second derivative) of U(x', b'; π) in the settings, at the old ones,
+
+      D  =  |g|²/2 in the metric K⁻¹  −  |d − K⁻¹g|²/2 in the metric K  +  a third-order rest.
+
+  The first term is all there is to gain, the second what the write leaves lying. The best write is d = K⁻¹g, and no rate enters. If the old way was best before the row, the write is the best answer, the slope is linear in the unknowns with matrix L, and place and K are fixed beforehand, then the mean of D is tr(K⁻¹ L T L')/2, T the covariance the row takes off the belief. If the landing picks K and L they must stay inside the mean: in one small example it is three times the split product.
+- *D alone overprices news.* Three turns, θ unknown, seen for sure at turn 2 for nothing. Seeing it at turn 1 already gives a mean D of t/2, and N at the next place falls by just as much. The act of looking early is worth 0. So the act's price needs both D and the next N: the second says what would have been learnt anyway.
+- *Open:* what lets N be learnt in one life, where no B comes twice.
 
 **What this says about the agent.**
 
