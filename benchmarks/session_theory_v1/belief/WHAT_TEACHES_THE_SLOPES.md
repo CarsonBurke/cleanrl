@@ -395,3 +395,38 @@ The agent the proofs describe, read once from each tape: features x = χ(s, a), 
 - Random features do well on nudge2 and give the wrong sign in the other four. The mean body blows up in nudge1 15→19, so bounding the belief's support matters in practice.
 - The radius of 1.000 in v4 is only the constant feature at γ = 1.
 - Guesses. Lead: plug-in nearer truth than the critic in 3+ (45%), wrong, 1/6; pair nearer than plug-in in 4+ (55%), 5/6 by amounts under .0005, so empty; random worse in 4+ (60%), wrong, 3/6; a radius ≥ 1 in 2+ (50%), only by the v4 constant. Neon: 2–3/6 (55%), wrong; pair 2–3/6 because of explosions (60%), wrong; random worse in 4/6 (65%), wrong; radius ≥ 1 in 4–6 (80%), wrong on these features.
+
+**Can the rows tell which features are right, and does treating the miss as fixed restore honesty?** (job 49325, part U; not refereed)
+
+*Forecasts.* Linear maps from the older and the newer critic's features to the same raw pay and next observation. "Early" is held-out whole episodes that both critics trained on; "later" are rows only the newer one trained on. Positive: the newer forecasts better.
+
+| agent | early, pay | early, all | later, pay | later, all | claim, older | claim, newer | true |
+|---|---|---|---|---|---|---|---|
+| v4 15→19 | −3.3% | +1.3% | +60% | +18% | −.296 | +.600 | +.163 |
+| v4 29→39 | +1.4% | +1.4% | +48% | +6.1% | −.218 | +.750 | +.577 |
+| nudge1 15→19 | −8.4% | +7.8% | −16% | −.4% | −.155 | +207 | +.125 |
+| nudge1 29→39 | +7.6% | +6.4% | +1.8% | +3.6% | −.130 | +.099 | +.090 |
+| nudge2 15→19 | −3.1% | −1.9% | −2.1% | −4.4% | −.092 | +.196 | +.047 |
+| nudge2 29→39 | −7.9% | −4.6% | −14% | −10% | −.071 | +.216 | +.117 |
+
+- *On rows both were trained on, forecasts are within 10% in 6/6, and the better forecaster is not reliably the one with the right sign.* On nudge2 the newer features forecast worse everywhere, even on rows they trained on, and have the right sign.
+- In v4 the later rows do tell them apart, most of all on pay, though in the newer one's favour by training.
+- So a claim about a way not yet lived rests on what the law assumes. A small gap in forecast error can still be strong evidence over thousands of rows; what the table shows is that it points either way.
+
+*Is the miss noise?* Share of the features' miss that a kernel on raw places forecasts on held-out episodes: pay .02–.07 in v4 and .58–.63 in v5; the critic-feature landing .19–.34; the raw landing .48–.78. So a good part of the miss does come back, as a floor, since this kernel finds only what it can. Halving or doubling its length scale changes these little, except for the v4 pay and landing features, where it is weak anyway.
+
+*A belief that calls the miss fixed.* Gaussian on raw places, no row noise, 16k rows, length scales from one-step forecasts only:
+
+| agent | true | life's critic | claim | its own sd | widths off |
+|---|---|---|---|---|---|
+| v4 15→19 | +.163 | +.479 | −.524 | .645 | 1.1 |
+| v4 29→39 | +.577 | +.632 | +.831 | .423 | .6 |
+| nudge1 15→19 | +.125 | +.194 | explodes, radius 1.14 | – | – |
+| nudge1 29→39 | +.090 | +.191 | +.073 | not computed (printed 0) | – |
+| nudge2 15→19 | +.047 | +.200 | +.107 | .126 | .5 |
+| nudge2 29→39 | +.117 | +.193 | +.128 | .046 | .2 |
+
+- *Where its sd could be computed it is honest in 4/4,* against 7–18 widths off for the linear belief with independent noise. Four cases from two lives are few, and the scale of the sd rests on the kernel.
+- *In three of four v5 cases its claim is nearer the truth than the life's own critic,* missing by .01–.06 against .08–.15. In v4 it is further off both times.
+- *It is not a repair.* In one case the mean body blows up. The kernel is a measuring device: it installs smoothness by hand.
+- Guesses. Lead: landing share above .5 in 5+ (60%), right on the raw landing (5/6), wrong on the critic's features (0/6); nearer than the older features' plug-in in 4+ (60%), right, 4/6; nearer than the critic in 3+ (30%), right, 3/6; forecasts within 10% in 4+ (55%), right; where they differ more the newer wins, no case. Neon: within 10% in 5–6 (75%), right; newer wins later 5–6 (80%), wrong, 3/6; pay share 6/6 (85%), wrong, 4/6; landing features 5–6 (75%), wrong; kernel 4–5 (65%) right, 3/6 (45%) right, radius ≥ 1 in 2–3 (60%) right.
