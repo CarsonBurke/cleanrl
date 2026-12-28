@@ -43,27 +43,37 @@ Here D = L + R, L Gaussian under the belief with mean μ, R the rest; δ is π's
 
 ## A chain of small steps can stall although every belief is honest
 
-(Astra; checked by hand, not yet refereed.) Let a chain of further and further ways be given, with a chance to stop at each restart. S_i is the belief's best pay from stopping at link i and going on with a way already known, r_i what the next link itself pays, b_i = E_i[r_i + S_{i+1}] − S_i the gain from one link only. The worth W of being free to go on is, exactly,
+(Astra; refereed, with the referee's corrections and tables.) Let a chain of further and further ways be given, its order fixed, with a chance to stop for good at each restart. S_i is the belief's best pay from stopping at link i, for the restarts left and without taking the chain up again. r_i is what the next link itself pays, b_i = E_i[r_i + S_{i+1}] − S_i the gain from one link only. The worth W of being free to go on is, exactly,
 
     W_i = max( b_i + E_i W_{i+1}, 0 ),        W = 0 after the last link.
 
-**An agent that looks one link ahead stops wrongly exactly where b_i ≤ 0 < b_i + E_i W_{i+1}.** If b ≤ 0 at every later link that can be reached, the valley cannot be crossed by this chain and stopping is right.
+**An agent that looks one link ahead stops wrongly exactly where b_i ≤ 0 < b_i + E_i W_{i+1}.** It never goes on wrongly. If b ≤ 0 at this link and every later one that can be reached, stopping is right.
 
-*Example, no false certainty anywhere.* One body with 2d fixed standard normal numbers X_j, Y_j. At place j the act t shows Y_j cos t + X_j sin t and costs .06 sin²t/d. At the end one may take D = −1 + ΣX_j/√d or 0. t = 0 is the habit. For d ≥ 2 every change at a single place loses: half of all that can be known is worth .025 and costs .030. Changing all places gains .083 − .060 = .023. **Finding out pays more than in proportion while the new way still looks bad, so each small step alone looks like a loss.** An agent that improves by the slope of its own pay, one act at a time, stays at the habit for good. One that values what it will do with the later answers takes the first step.
+*Example, no false certainty anywhere.* One body with 2d fixed standard normal numbers X_j, Y_j. At place j the act t shows Y_j cos t + X_j sin t and costs .06 sin²t/d. At the end one may take D = −1 + ΣX_j/√d or 0. t = 0 is the habit. For acts fixed beforehand all depends on s = Σ sin²t_j/d, the share found out:
 
-*When it is right to stop looking.* Let v be all the variance of D that could still be resolved, and μ the present view. No way of looking further, however adaptive, adds more than
+| s | 0 | .27 | .5 | .601 | 1 |
+|---|---|---|---|---|---|
+| net gain | 0 | −.011 | −.005 | 0 | +.023 |
 
-    [ √(μ² + v) − |μ| ] / 2  ≤  v / (4|μ|).
+One place alone gives s of at most ½, so every change at one place loses, and so does every small change of all of them. **While the variance found out is below μ², finding out pays more than in proportion, so small looks lose where a full one gains.** An agent at the habit that climbs the slope of its present pay stays there. With freedom to stop half way the full chain is worth .035, .039 and .042 for d = 2, 4, 16.
 
-If going on costs more than that, staying is optimal (in the example: at a cost of .25 instead of .06). It is sharp over all laws of the answers.
+*Which critic cures it.* A critic that is exact for the *present* way, habit afterwards, does not: at d = 2 every first act loses by it. **A critic of the *best later* way nearly does.** With two places a dip 3 degrees wide and .00003 deep is left at the habit, beyond which the worth rises all the way to a full look. With three or four places none was found (numerical, on a grid). So the fault lies in valuing an act as if nothing were to be made of its answer.
 
-*A right critic does not cure it.* (Astra; checked by hand, not yet refereed.) With two places, even the exact worth of the first act, everything later done optimally, has a strict peak at the habit: a small first reading leaves the view so close to −1 that anything gained later is exponentially small, while its cost is not. Sharing one rule over all places leaves the valley too: J(t) = B(−1, sin² t) − .06 sin² t falls at first and turns positive only past one threshold. **Climbing the slope in the acts can fail with a perfect belief and a perfect critic.**
+*When it is right to stop looking.* A plan that is expected to resolve a variance v̄ of D adds, however adaptive, at most
 
-*One direction has no false peaks.* Live by σ for the whole rest of life with chance α, remembering which way one is on, and by π otherwise. The pay is then exactly (1 − α) J(π) + α J(σ), so the slope at α = 0 is J(σ) − J(π), however small α is. If no such direction gains, π is the best there is. Changing each act by itself with chance α puts only a chance of about αⁿ on doing the whole thing, which is why its slope sees nothing. This is the same objective looked at along whole ways of living. It still needs the worth of σ, which it does not supply.
+    [ √(μ² + v̄) − |μ| ] / 2  ≤  v̄ / (4|μ|).
 
-*What the belief must hold for that worth.* Let D be −1 + Σ[ρX_j + √(1 − ρ²) Z_j]/√d, Z_j further unknown numbers. For ρ = 0 and ρ = 1 all rows at the habit have the same law, even if D is told at the end, and so has every single reading a change could give. Yet changing is worth .023 at ρ = 1 and nothing at ρ = 0. **What decides is how the answers of a change go together with the pay of what comes later.** Rows lived at the habit can say this only through a law of the body shared between places.
+So if every plan pays at least 1/(4|μ|) for each unit of variance it expects to resolve, staying is optimal. The first form is sharp over all laws of the answers and loose for Gaussian ones.
 
-The stuck twin may be either case. Nothing measured so far tells which.
+*Whole ways of living.* Live by σ for the rest of life with chance α, on one coin, and by π otherwise. The pay is exactly (1 − α) J(π) + α J(σ), so its slope is J(σ) − J(π) at every α. If instead each act is changed by its own coin, the slope at α = 0 sees only the single changes, and in the example they all lose (d = 2: the pay is negative until α = .295). What matters is that later acts are tied to earlier ones. This does not carry over by itself to small steps in a net's weights, and it does not supply the worth of σ.
+
+*What the belief must hold for that worth.* Let D be −1 + Σ[ρX_j + √(1 − ρ²) Z_j]/√d, Z_j further unknown numbers. For every ρ all rows, however one acts, have the same law, and so has D. Yet turning all places gains .023 at ρ = 1 and loses .06 at ρ = 0. **What decides is how the answers of a change go together with the pay of what comes later.** Rows lived at the habit cannot show it here. It has to come from a link the belief already holds, a law of the body shared between places being one such link.
+
+The stuck twin may be in such a valley, may rightly have stopped, or may be falsely sure. Nothing measured so far tells which.
+
+## How many episodes would pay alone need?
+
+(Astra; checked by hand, not yet refereed.) Two ways of living differ in episode pay by ±Δ, the sign unknown, and an episode's pay varies by s for other reasons. If only the pay is read, then after N episodes the best possible judge, free to live any way in between, errs with chance at least Φ(−√N Δ/(2s)), both signs being equally likely. With 100 episodes, being right 95 times in 100 needs Δ ≥ .33 s, and Δ = .1 s needs 1,083 episodes. If the start is always the same and nothing varies, two episodes can do. If one ordinary row shows the sign, a reader who knows the link needs one row. So a belief about the body is needed for speed in some cases, and where nothing at the habit tells the ways apart it is needed at all.
 
 ## Which doubt a try resolves: line and leftover
 
