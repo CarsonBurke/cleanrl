@@ -208,28 +208,28 @@ If the rows left a claim over 200 turns nearly free, a belief on the critic's we
 
 Guesses beforehand. Lead: spread above the true gain at 2,000 rows in 5+ (65%, wrong, none); falls by less than half from 2,000 to 16,000 in 4+ (60%, wrong, one of six with random rows). Neon: the first in 4–5 (wrong); the second in 5–6 (75%, wrong); newest rows tell more than random ones in 5–6 (75%, wrong, one).
 
-## Where does the overclaim sit? (job 49307, script by Neon)
+## Where does the overclaim sit? (jobs 49307 and 49308, script by Neon)
 
-An exact identity (*Where an overclaim comes from*, in OPTIMAL_UPDATES.md) splits claim − gain, for the same six agents and the same starts, into two parts: how the critic values the places where the two walks *end*, and how its misses on the 200 turns *differ* between the new actor's walk and the old one's. All numbers are per turn. The identity holds in every row to rounding. Not refereed.
+An exact identity (*Where an overclaim comes from*, in OPTIMAL_UPDATES.md) splits claim − gain, for the same six agents and the same starts, into two parts: how the critic values the places where the two walks *end*, and how its misses on the 200 turns *differ* between the new actor's walk and the old one's. All numbers are per turn. The identity holds in every row to rounding. Numbers are from job 49308. Refereed.
 
 | agent | true gain | claim − gain | from the end places | from the misses | mean miss, old walk | mean miss, new walk |
 |---|---|---|---|---|---|---|
-| v4 ep19 | .16 | +.31 | −.05 | +.36 ± .05 | .00 | −.36 |
-| v4 ep39 | .58 | +.05 | +.07 | −.02 ± .02 | +.06 | +.08 |
-| nudge1 ep19 | .13 | +.07 | .00 | +.07 ± .01 | +.08 | +.01 |
-| nudge1 ep39 | .09 | +.10 | .00 | +.10 ± .02 | +.05 | −.06 |
-| nudge2 ep19 | .05 | +.15 | .00 | +.15 ± .01 | +.02 | −.13 |
+| v4 ep19 | .16 | +.32 | −.05 | +.36 ± .05 | −.03 | −.40 |
+| v4 ep39 | .58 | +.06 | +.07 | −.01 ± .02 | +.06 | +.07 |
+| nudge1 ep19 | .13 | +.07 | .00 | +.07 ± .01 | +.05 | −.02 |
+| nudge1 ep39 | .09 | +.10 | .00 | +.10 ± .02 | +.04 | −.07 |
+| nudge2 ep19 | .05 | +.15 | .00 | +.15 ± .01 | −.03 | −.18 |
 | nudge2 ep39 | .12 | +.08 | .00 | +.08 ± .01 | −.03 | −.11 |
 
-A negative miss means the row paid less than promised. Misses are read against a common level taken from the training rows; the split between old and new walk depends on that level, their difference (to the discounting) does not.
+A negative miss means the row paid less than promised. Misses are read against a common level taken from the training rows; the split between old and new walk depends on that level, their difference does not depend on it at all.
 
 - **In the five agents that overclaim clearly, it is all in the misses.** The end places add nothing in the nudge agents, where the discount alone shrinks that term to 13%, and little in v4, where nothing shrinks it.
-- **The new walk pays less than promised in four of these five**: that is the whole of it in v4@19, most of it in both nudge2 agents and about half in nudge1@39. In nudge1@19 it is instead the old walk that pays *more* than promised.
-- **It is not one bad place.** In the nudge agents the difference is about as large in the first 20 turns as in the last 20, .05 to .17 a turn. In v4@19 it grows from .2 to nearly .5. So it is a small, steady offset, present as soon as the acts differ, well below the size of a typical single miss.
-- **The belief's write at 2,048 rows** takes claim − gain to −.02 and .00 in nudge1 and to +.17 in v4@19, leaves nudge2 as it was (+.15, +.07), and spoils v4@39 (−.17). The mean size over the six is .10, against .13 at the start and .11 for the usual step.
-- **One fault, found and taken out.** The script averages the critic over acts with one set of 32 draws shared by every place. That shifts every claim the same way, by up to .05, and the printed errors do not show it. The identity isolates this shift, and it is subtracted above; the claims then agree with those of jobs 49298 and 49299 within .006. Astra found the same cause independently and gave a cleaner reading: use the critic at the act really taken. A rerun with fresh draws at every place (job 49308) has the shift at .002 or less and gives the same table within .01, but for the old and new walks' own means, which move together by up to .05 with the common level.
-- **Two possible causes, not told apart here.** A critic fitted wrongly would do this. So could a critic that is right on average but does not learn from the places it is read at (items 4 and 5 of *A right belief does not overclaim*, in OPTIMAL_UPDATES.md).
+- **Only the difference is firm: in all five the new walk falls further short than the old one.** Against the training rows' level the shortfall is on the new walk in four, and in nudge1@19 it is mostly a surplus on the old one. That split is no firmer than the level, which is off by up to .06 on the old walk.
+- **It is not one bad moment.** In three nudge agents the difference is about level over the 200 turns, .06 to .17 a turn. In nudge1@19 it falls from .11 to a third of that by mid-walk and rises a little again. In v4@19 it grows from .2 to nearly .5. Whether it sits in one part of the stride was not looked at.
+- **The belief's write at 2,048 rows** takes claim − gain to −.02 and .00 in nudge1 and to +.18 in v4@19, leaves nudge2 as it was (+.15, +.08), and spoils v4@39 (−.16). The mean size over the six is .10, against .13 at the start and .11 for the usual step. These differ by less than one run differs from the next.
+- **One fault, found and taken out.** Job 49307 averaged the critic over acts with one set of 32 draws shared by every place. That shifted every claim, and both walks' mean misses, the same way by up to .05, and the printed errors did not show it. Job 49308 draws afresh at each place. Its claims agree with jobs 49298 and 49299 within .005. Astra found the same cause independently and gave a cleaner reading for later scripts: use the critic at the act really taken.
+- **A shortfall on the new walk does not by itself show a badly fitted critic.** A frozen critic that is the exact mean of a right belief can also have a mean miss that is not zero, and can overclaim, because it does not read what the landings say about the body (*A right belief does not overclaim*, items 2, 4 and 5, in OPTIMAL_UPDATES.md). These jobs do not separate the two.
 
-What this suggests, untested: the new walk's shortfall is something the agent sees only by walking there, as a mean miss on its newest rows. A single 200-turn walk need not show it, since the misses themselves are several times larger. So the actor may move again before the critic has been corrected for the last move.
+What this suggests, untested: the agent can check the new walk's shortfall directly only by walking there, as a mean miss on its newest rows. One pair of 200-turn walks would show it only in nudge2@19: elsewhere one start's difference scatters as widely as the effect or wider. So the actor may move again before the critic has been corrected for the last move.
 
 Guesses beforehand. Lead: the misses outweigh the end places in 4+ (65%, right, five); more of it from the new walk than the old in 4+ (65%, right by size, five, though in v4@39 with the opposite sign). Neon: the first in 5 (right); the new walk in 3–4 (five); built up steadily and not in the first turns in 5–6 (right); the belief's write reduces the misses' part in v4 and nudge1 and not in nudge2 (partly: v4@39 got worse).
