@@ -110,6 +110,15 @@ So every one of the open quantities, levels at near places, the worth of a bette
 
 *Also open:* small errors in steps can grow into large ones in worth, and in part U features with one-step forecasts within 10% of each other gave opposite signs for a change.
 
+**Crossing a stretch where nothing good is seen** (Astra; formulas checked by hand, not refereed). A supplied chain of links of size h out to a distance D. Each link takes a turn and costs ½Kh². At the end an unknown Z a turn may be kept or left, Z = μ plus independent increments of variance ηh a link, nothing gained before. With B = E(μ + √(ηD)N)₊ what the choice is worth a turn once made, and M = D/h links, crossing costs, against being told Z at once,
+
+    MB + KD²/(2M),   least at h = √(2B/K) if that fits in.
+
+- *The size of a link comes from the objective:* time lost against the cost of large acts. It grows with what the far side may be worth. If time did not matter, finer would always be cheaper.
+- **Pricing one link at a time gives the wrong answer.** With μ < 0 what one short link shows is worth next to nothing, exponentially little in 1/h, while its cost is h². Yet with n turns left the whole crossing pays when (n − M)B > ½KD²/M. An agent that asks of each act whether *it* pays never starts.
+- With M turns or fewer left it cannot pay, and it stops being worth it earlier than that. No schedule is needed for this.
+- *Not from here:* what a cheetah would earn on the way or how likely a better gait is on the far side. μ, η and D are the law's.
+
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
 ---
