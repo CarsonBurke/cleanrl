@@ -138,3 +138,22 @@ From each of the six frozen agents, ten rounds of the life's own rule (1,000 tur
 - Limits: the claims are averaged over the whole tape. For an exact critic the average equals the gain only on the *old* actor's own places, and claims are larger on old rows, so the sizes here are too high. For the first move, priced at the right places from the saved slopes and bends, the claim (.07 to .20) still exceeds the gain in all six, clearly in about four. The discount is not the cause. The optimisers' moments were rebuilt. Agents are three lives at two ages.
 
 Guesses beforehand. Lead: D ends below its start in at least four (55%, right, five); successive cosines below .3 in E (60%, right, all six); promises over three times the gain in most rounds (70%): wrong in the form asked, since the critic *before* a move promises nothing; it is the critic after it that overclaims. Neon: D below in five or six (80%, right); reversals on 40 to 60% of pairs (65%, wrong, 96%); E's false claims mostly taken back and D's mostly left standing (70%: right on D, four of six on E).
+
+## How much of a critic's claim is true, and can the life see it? (job 49298, script by Neon)
+
+The living agents (E) of the last section again. *Claimed* is now priced at actor 0's own 200-turn walk (51,200 visits), where an exact critic's claim equals the gain. *Slope on unseen rows* uses only the life's own rows: before the critic learns from the next round, regress each row's outcome r + γV(s') − ρ − V(s) on the critic's own claim q(s,a) − V(s) for the act taken. An exact critic gives 1. Not yet refereed.
+
+| agent | true gain, round 10 | claimed there | mean over rounds: true / claimed | slope on unseen rows, pooled | mean of actors 6–10 against their average pay | against the last |
+|---|---|---|---|---|---|---|
+| v4 ep19 | +0.756 | +1.115 | +0.280 / +0.761 | +0.330 ± 0.049 | +0.257 ± 0.019 | +0.031 ± 0.021 |
+| v4 ep39 | +0.138 | +0.295 | +0.064 / +0.218 | +0.353 ± 0.045 | +0.068 ± 0.016 | +0.064 ± 0.023 |
+| nudge1 ep19 | +0.101 | +0.264 | +0.083 / +0.175 | +1.044 ± 0.061 | +0.041 ± 0.005 | +0.057 ± 0.014 |
+| nudge1 ep39 | +0.254 | +0.231 | +0.136 / +0.154 | +0.595 ± 0.230 | +0.011 ± 0.017 | -0.089 ± 0.035 |
+| nudge2 ep19 | +0.096 | +0.211 | +0.076 / +0.159 | +0.350 ± 0.034 | +0.034 ± 0.004 | +0.041 ± 0.006 |
+| nudge2 ep39 | +0.029 | +0.173 | +0.009 / +0.127 | +0.219 ± 0.026 | +0.017 ± 0.004 | +0.010 ± 0.005 |
+
+- **The overclaim is about acts as well as places.** At the right places it is smaller than on the old tape, but over twice the truth in four of six at round 10 and in five of six over the rounds. For nudge1@39 the claim is right.
+- **The life can see it on itself.** In five of six the outcomes of unseen rows bear out about a fifth to three fifths of what the critic claims for the act taken. The sixth reads 1.04 pooled but .51 in its median round, so a few large rows probably decide it. This needs no simulator and no second agent. It is one step of evidence: it tests the critic against its own next value, not against 200 turns.
+- **There is something of a centre.** The actor with the mean weights of rounds 6–10 beats the average of those five in all six (+.01 to +.26, the smallest within its error), and the last actor in five, two of them only narrowly. It loses to the last by .09 for nudge1@39, the one still climbing honestly. Part of any such gain is only that pay curves down around a good way. An average is a measurement here, not a proposal.
+
+Guesses beforehand. Lead: mean of 6–10 beats the average 6 of 6 (80%, right) and the last in 4+ (65%, right); overclaim above twice in 4+ (70%, right); slope below .7 in 4+ (65%, right). Neon: mean acts better than mean weights over rounds 1–10 in 5–6 (wrong, none); v4's slopes well above v5's (wrong, .33 and .35).

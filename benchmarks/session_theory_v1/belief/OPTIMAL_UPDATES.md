@@ -141,3 +141,14 @@ A related, simpler case: a critic Q(a) = (1 + ca)w with a wrong link c between a
 - For ρ < 1 it goes away, but only after about 1/[η(1−ρ)] fits. While p keeps moving, the leak keeps being renewed. At ρ = 1 it stays, v = p/2, with no miss left. For 0 < k < ½ the actor's slope at p is then (½ − k)p, outward to the limit, where the true one is −kp.
 - An honest belief that holds u and v independent beforehand splits them equally too when ρ = 1. So this is a fault of what was assumed, or of rows in which place and act never part. Knowing that a does not touch X, or rows where they do part, removes it.
 - *What it suggests for our agents (lead, not measured):* acts stray little from what the place calls for, so on the tape act and place go closely together. That is the slow direction of this example.
+
+**The two together can run away even when neither would alone** (Astra; checked by hand and by number). Same body, 0 < ρ < 1, so every fixed p is learnt exactly in the end. Now let the actor always be the critic's exact best shared setting, p = v/k. Each critic step is then
+
+    (u, v)⁺ = (I + ηD)(u, v),   D = [−1, 1/k − ρ; −ρ, ρ/k − 1],   tr D = ρ/k − 2,  det D = 1 − ρ².
+
+For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small error grows until a limit stops it, **for every step size η > 0**, while the true pay −kp²/2 falls. A slower critic does not help. With ρ = .8, k = .25 the growth rate is .6.
+
+**The belief's own write settles it, with the same greedy actor** (lead; by hand and number). Scale the step by the inverse of the rows' own spread, G⁻¹ with G = [1, ρ; ρ, 1], as an exact fit to all the rows does. Then D becomes [−1, 1/k; 0, −1]: v shrinks by 1 − η each step whatever p does, stable for every 0 < η < 2. The runaway came from learning "place, not act" more slowly than the actor moved. Two remarks:
+- A slower *actor* also settles it (in this example the edge lies between .1 and .3 of the critic's rate), but that is a rate to choose, and the belief's write needs none.
+- "Jump to the best act of the mean worth" is optimal for an honest belief. For a critic still partly fitted, the same jump can be what drives it away. Scaling each weight on its own, as Adam does, does not undo a correlation between weights.
+- At ρ = 1 the rows cannot part place from act and no write helps; only a better assumption or other rows do.
