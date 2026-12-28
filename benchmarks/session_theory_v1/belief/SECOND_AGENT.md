@@ -135,6 +135,29 @@ So every one of the open quantities, levels at near places, the worth of a bette
 
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
+## A bound on the whole life's loss, and what it asks for
+
+*Astra's; recursion read by the lead, bound checked by exact sums on 75 small random bodies in `checks/held_way_bound.py`, not refereed.*
+
+Episodes of H turns with a true common restart, pays in a range of width R. U^p_j(s) is what the way p still earns to the end from place s at age j, A^p its advantage. After every turn t the agent writes a new way and acts by it. Compare with any fixed way σ. Suppose at each write
+
+1. *safe:* A^{p_t}(s, p_{t+1}(s)) ≥ 0 at every place and age, and
+2. *it keeps up with σ:* A^{p_t}(s, p_{t+1}(s)) ≥ λA^{p_t}(s, σ(s)) − δ_t at σ's places and all ages, 0 < λ ≤ 1.
+
+Then over any number of episodes
+
+    loss against σ  ≤  HR + Σδ_t   for λ = 1,     ≤  (1 + 1/λ)(HR + Σδ_t)   for λ < 1.
+
+*Why (λ = 1).* Let d_{t,j} = U^σ_j − U^{p_t}_j. By 1 the new way is worth at least pay plus the old worth of the landing, so d_{t+1,j} ≤ P_σd_{t,j+1} + δ_t, and d_{t,H} = 0. A shortfall is handed on to the next age at each write and falls off the end after H of them. So each δ is counted once, at one episode's start, and what stood before the first write costs one episode.
+
+- **If σ is the told best way this is a bound against the best possible, and so against Bayes.** No rate, no mixing and no smoothness enter. An agent whose δ_t sum to something finite loses a bounded amount over its whole life; with δ_t ~ 1/t it loses about log t.
+- *It favours writing every turn.* H writes bring a way up to σ, whether they take H turns or H episodes.
+- **What it asks for is the whole difficulty:** the advantage must be read well enough *at σ's places and all ages, at every write*, places the agent may not have seen. One life's tape does not give this. The theorem says what a good belief must deliver. It does not deliver it.
+- *Errors.* If advantages are known to ± ε, a change can be certified as safe only when its gain is above 2ε, and taking the best certified one has δ ≤ 2ε. With a downward bend of at least κ and slope error of size s, δ ≤ s²/(2κ), safety apart. So the loss is second order in the slope's error.
+- *A narrow band of acts* serves if σ stays inside it, or if the band around p reaches a share λ of the way to σ at every place and A is concave along that line. That has not been shown for any real body.
+- *Without such reach no bound of this kind exists.* One place, one-turn episodes, pay −a² near 0 and a better peak further off behind a dip: every small change loses, a safe agent stays for ever and loses the same amount every turn, though all near rows are known exactly.
+- *The time left belongs in the worth.* The average-pay form would add up to one span of V at every restart, which is not a bounded loss.
+
 ---
 
 ## Astra: second draft
