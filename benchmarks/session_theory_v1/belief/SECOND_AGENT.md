@@ -1093,6 +1093,7 @@ So a promise can fail in four ways: a wrong slope in the act, a miss e that grow
 | 3 | tied to a body | +.30 | −2.78 | −.10 | .89 | 2.10 |
 
   The free critic's error is nearly all in the contrast between the new act and the held one: its slope, its bend, or both (for it, a growing own miss of the held way cannot be told from these here). The body-tied critic gets the next turn about right. Its error is that its worth stops meeting its own equation as soon as the walk moves. The discount matters only where the walk falls. Fitting the same critics at average pay (g = 1) is worse: levels of 7.0 against a true 4.7, and promises up to 116 a turn.
+- *A caution on the two critics above and in the next table.* Their last layer was solved once more by least squares after training. Neon found that this solve blew the weights up (norm 4 to 37 and 5 to 58) and tripled the one-turn miss (2.2 to 6.8, 2.4 to 9.0). So the sizes of the inflated promises belong to a badly finished critic. The identities, and the true slopes and bends of the steps taken, stand. The critic that lived in the 50,000 turns has a miss of .86; its step of rms .1 still lost .21 a turn on life 0.
 - *No test from held rows is general.* Let x' = a and pay = g₀a + cx, held at a = 0 from x = 0. Every c gives the same held rows and the same law at every visited place, yet a constant step t earns (g₀ + c)t. A habit without variation cannot be graded.
 - *With real variation it can.* If the acts have a known law with score s for the move, and the visits' first change is w·μ, then w solves E w(x)[f(x) − f(x')] = E s f(x') for every f, and the first-order gain is E(s + w)δ, plus (1 − g)E w h under a discount, where δ is the held way's lived one-turn miss. A critic error enters only through what w fails to balance. The move must not be chosen on the rows that grade it.
 - *Tried on the same lives* (measurement only). The held way now acts with its noise of .1; the critic saw only the first 50,000 turns; the grade uses 20 new episodes of the held way; the truth is half the difference between a step of rms .03 along the critic's slope and the same step backwards, 20 episodes each. "Bend" is what both steps lose on average. Per turn:
@@ -1127,8 +1128,27 @@ So old rows need no reweighting, and the full gradient of the squared miss is fa
 | Gaussian process, single turns, solved exactly | .017 ± .006 | .006 ± .006 | .003 ± .005 | .036 ± .187 |
 
   The sum over 32 turns helps on all four lives. Sums over the whole pass did not learn (17 rows of evidence).
-- *Why is open.* Two guesses failed. (1) That descent is merely slow on single turns: the exact solve has no such trouble and does no better. (2) That misses are differences of a place's error and so cancel in a sum: given that choice, the evidence puts its size at .015 against .14 of plain noise.
+- *What a sum weighs* (Astra; identity checked by hand). Let v be the error of the worth, e = (I − P)v the mean miss it causes at a place, and b = (P_a − P)v the error it causes in the act part. In a sure body
+
+    E b² = ‖v‖² − ‖Pv‖² = 2⟨v, e⟩ − ‖e‖²,
+
+  and the misses along the held walk sum to v_start − v_end + Σ b, with b uncorrelated from turn to turn. So E b², the squared error of the act part, is the long-run variance a turn of the summed miss. The square of a single turn's miss is the wrong price for a worth that cannot be exact: a slow error λ near 1 makes a miss of only (1 − λ)v but an act error of up to √(1 − λ²)·v. A sum over n turns, squared and divided by n, prices an error rightly once n is longer than that error's memory. Longer sums cost independent evidence, so 32 is not special. This is the price of an imperfect fit, not the law of the noise, which is why a better solve of single turns does not replace it.
+- *Two other guesses failed.* (1) That descent is merely slow on single turns: the exact solve has no such trouble and does no better. (2) That misses are differences of a place's error and so cancel in a sum: given that choice, the evidence puts its size at .015 against .14 of plain noise.
 - *Every fit is still far too sure.* The exact belief promises .08 to .33 with a stated error of .003 to .007, five to thirty times the truth. It stays inside the bound that whole-pass pay sets, J' ≤ √(E s² · Var(G)/H), which is .45 to 1.7 here and too loose to help.
+
+**The same in an agent that learns at every turn.** Sending the slope of the summed miss through both ends fails when the rule moves: 16 lives stayed at −550 to 100 a thousand turns (`one_life_windows_v1`, `v2`; stopped at 12,000 to 36,000 turns). The worth stayed small and acts not yet lived were overrated; v1 also valued the landing at the rule's mean act, which is never lived. The causal form works (`one_life_windows_v3`): with A = q − E_p q at the present rule p,
+
+  q(s_j, a_j) ← Σ_{k=j..e} (r_k − ρ) − Σ_{k=j+1..e} A(s_k, a_k) + E_p q(s'_e, ·),   the right side held still.
+
+In a sure body this is exact at the true q for any lived acts, so old rows need no weights. A stretch of one turn is the older agent (v5). Off its fixed point it is the known off-policy Q(λ) correction with λ = 1, which has no general promise of convergence. Mean pay of ten episodes at a time, 100,000 turns, two lives each, the same two starts:
+
+| agent | 10k | 20k | 30k | 50k | 70k | 100k |
+|---|---|---|---|---|---|---|
+| v5, one turn, g = .99 | 1350 / 2799 | 2601 / 3747 | 2444 / 3530 | 4363 / 4131 | 4931 / 5004 | 5356 / 5910 |
+| 32 turns, g = .99 | 931 / 419 | 2597 / 2082 | 3983 / 2845 | 4975 / 3913 | 5734 / 5173 | 6449 / 6069 |
+| 32 turns, g = 1 | 501 / 705 | 2000 / 171 | 2548 / 308 | 4359 / 1262 | 5264 / 1611 | 6376 / 2897 |
+
+It starts slower and ends higher in three of four; without a discount one life fell and stayed low. Two lives do not settle it.
 
 **What this says about the agent.**
 
