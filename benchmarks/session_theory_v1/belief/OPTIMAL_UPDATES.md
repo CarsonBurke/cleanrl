@@ -584,3 +584,22 @@ Take a body whose landings have no noise, as in HalfCheetah given place and act,
 - *Worth, all orders:* the j-th term divided by m(m+2)…(m+2j), m = d + k + 1 at the present d. This holds for the products along one way. It is not a rule for all moments of U.
 - *Check* (`checks/bounded_body_operator.py`; r = 3, a million bodies): at 20 turns −1.636, 3.217, −.361 (± at most .006), formula −1.639, 3.222, −.362. Law of h and the write checked on a 2 by 2 ball drawn by rejection.
 - *When is this the right support?* When the features of real places fill a ball or an ellipsoid. In general the right size of a coefficient vector is sup_s |φ(s)'v|, and the ball is neither enough nor needed: with one-hot places, "both places go to the first" is a real body of Euclidean norm √2, while −I has norm 1 and is impossible.
+
+**When the features miss something, the miss is not noise** (Astra; checked by hand, not refereed)
+
+Let the landing be M'x + e(z), e one fixed unknown function of place and act z, the world itself without noise.
+
+- *The write,* for any prior: condition on F(z_i) = Y_i. A repeat of the same z then says nothing new.
+- *Calling e noise makes a belief sure of the wrong thing.* Place A shows θ + e, place B pays θ; θ and e are independent, standard, fixed for life. After n visits to A, all showing y, the right belief about B has mean y/2 and variance ½, for every n. With e called fresh noise it has mean ny/(n+1) and variance 1/(n+1), while its true mean square error is (1 + n²)/(n + 1)². The true error grows to about √n of its stated widths. At A itself the same belief may be too wide.
+- *What more rows can cure.* For a fixed comparison J and m_i = E[J | H_i],
+
+      Var(J | H_n) = E_n Σ_{i≥n} (m_{i+1} − m_i)² + E_n Var(J | H_∞).
+
+  The first part is what this way of living will teach. The second no length of it will. The split belongs to the way: another way teaches other things. It says nothing when the truth lies outside the prior's support.
+- *The error of a claim along a walk.* For any fitted continuation h̃ with end value 0,
+
+      J − E h̃₀(s₀) = E_true Σ γ^i [pay_i + γh̃_{i+1}(s_{i+1}) − h̃_i(s_i)],
+
+  and if h̃ = φ'v solves the mean body's own equations, each bracket has mean e_pay(z) + γe_φ(z)'v_{i+1}. So on a walk that was lived the way it is judged, the miss is read off directly.
+- *A walk not lived cannot be read by putting in the mean miss,* because the places it visits depend on the same e. x' = θx, θ = ±1 with equal chance, start 1, pay x₂ at the end: the mean body gives 0, and every body gives 1.
+- Only the write by a formula needs a kernel. Which places count as alike is part of the law, to be scored on the same physical rows, and is not ours to set.
