@@ -266,3 +266,11 @@ Limits of this second form:
 - It is the best worth in the *known* body. It does not value learning. For that, place must become (place, belief); the landing is then a matter of chance under the belief, squaring the miss is biased again, and the first form, which allows chance, is the one to use.
 - It leaves out what the landing says about the body beyond this equation.
 - The curved equation can have more than one solution when rows are few.
+
+**With the belief in the state, the running sums aim at the Bayes equation itself** (Astra; checked by hand, not yet refereed). Fix the full state (place, belief), the features and the prior before the row. If the Bayes worth lies in the family, with weights w* and u* = Lw*, then given everything up to and including the act taken, on average under the belief's own law of the landing
+
+    E[ x (y − z'w* + (γ/2) u*'T_next u*) ] = 0.
+
+The best act is taken *after* the landing, so its worth enters linearly through T and one landing per row is enough: no double draw, however the acts were chosen. One tape gives a noisy sample of this equation. It still takes rows that part the contrasts that matter, noise that averages out, a family that fits, and the right one of several roots. The w fitted on the same rows cannot be put in w*'s place in the line above.
+
+**Two different things, then.** With the prior on bodies given, the best worth over (place, belief) is one fixed function: finding w is *working out*, not finding out. What is found out about the body lives in the carried belief, written once per row. So the remark above on "one fixed prior on w" is about a starting point for the working out. Such a prior need not give the right chances for pay and landing, and it does not carry what a landing tells about other acts. Dropping the way takes away one moving target; it does not replace the belief about the body.
