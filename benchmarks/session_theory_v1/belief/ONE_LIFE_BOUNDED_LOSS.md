@@ -514,3 +514,27 @@ The combined fit is close to the better of the two, or better than both, in the 
 *What the rows must hold* (Astra). The average pay and h can be read only through what is left of their columns after the bend and correction columns are projected out. If D can fit each place separately and b is never zero there, D can absorb any error of h while the fit looks perfect. Rows at b = 0 that cover the places anchor h. Rows near the current rule need a size or smoothness limit on D. Rows from far-off rules can do if they share features and overlap. The likelihood gives no warning when a part of D lines up exactly with h. The features here can express the truth exactly; on a real body this isn't tested.
 
 **What it costs to read the bend.** Its error falls as sd(e)/(σ²√n) for act noise σ, against sd(e)/(σ√n) for a slope. At σ = .1 and 3,000 rows it is only read well if the row's leftover error is small, far below 1 in units of pay.
+
+## The same correction without expansions, and what replaced the joint fit
+
+The bend and the free correction above are expansions of one question: what would this row have said had I acted as I would now? Asked directly, with the learnt body's mean one-step prediction (r̂, f̂) at the lived place, a the act issued and m the act of the current rule:
+
+    average pay + h(s) = r + h(s') + [r̂(s,m) + h(f̂(s,m))] − [r̂(s,a) + h(f̂(s,a))].
+
+With a right body and no chance in the landing this is exact for any body and any size of departure, and needs no likelihood ratios. The target is the frozen current rule's average pay and value. A wrong body enters only as the difference of its errors at two acts of one place, but the same slope error enters the slope that is read out, and more rows don't remove it.
+
+Independently checked on 20 bodies with a nonlinear part, median relative error of the act slope at the current rule's places (`bamdp/arms_check.py`):
+
+| rows, act noise, nonlinearity | body | raw rows | body only, first order + bend | with free correction | unexpanded |
+|---|---|---|---|---|---|
+| 1,000, .1, mild | fitted | .33 | .17 | .17 | .16 |
+| 10,000, .1, mild | fitted | .21 | .07 | .07 | .07 |
+| 10,000, .1, strong | true | .31 | .20 | .37 | .21 |
+| 10,000, .1, strong, far older rule | fitted | .39 | .30 | 1.06 | .24 |
+| 10,000, .1, strong, far older rule | can't express it | .60 | .60 | 1.00 | .67 |
+
+So the free correction is dropped: the small linear bodies above flattered it. The unexpanded row fails when the features of h are wrong (.49 at 10,000 rows with one missing term, even with the true body) or when the body can't express the truth. The worst tenth of the strong cases have errors of .65 to .99.
+
+**Which residual to minimise.** Least squares on this row is biased again if the landing has chance in it or the body is wrong, because h(s') is then a noisy regressor. Weighting the residual by the gradient of h(s) − h(f̂(s,m)) instead cures the first case (.21 to .08) and costs nothing when there is no chance.
+
+**The write.** Don't write a + q/K place by place. Even with the true slope and bend it lost heavily in strongly nonlinear bodies, since the quadratic doesn't hold over so long a step. The row gives a whole curve r̂(s,a) + h(f̂(s,a)); a move can be judged on that, among acts the rows have covered. That is advice, not a tested rule.
