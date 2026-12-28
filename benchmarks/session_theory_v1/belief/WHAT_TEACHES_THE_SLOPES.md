@@ -433,11 +433,11 @@ The widths are from job 49326, which takes the variance as one square and not as
 - *It is not a repair.* In one case the mean body blows up. The kernel is a measuring device: it installs smoothness by hand.
 - Guesses. Lead: landing share above .5 in 5+ (60%), right on the raw landing (5/6), wrong on the critic's features (0/6); nearer than the older features' plug-in in 4+ (60%), right, 4/6; nearer than the critic in 3+ (30%), right, 3/6; forecasts within 10% in 4+ (55%), right; where they differ more the newer wins, no case. Neon: within 10% in 5–6 (75%), right; newer wins later 5–6 (80%), wrong, 3/6; pay share 6/6 (85%), wrong, 4/6; landing features 5–6 (75%), wrong; kernel 4–5 (65%) right, 3/6 (45%) right, radius ≥ 1 in 2–3 (60%), one true case; v4's 1.0000 is only γ = 1.
 
-**A belief straight on the worth of a way, rows taken as exact** (job 49327, part V; not refereed)
+**A belief straight on the worth of a way, rows taken as exact** (job 49327, part V; refereed, repaired)
 
 No learnt body. Q^π under a kernel on raw places and acts, one fixed set of act draws used at every landing, no row noise, the scale learnt from the rows. Claimed gain a turn of the newer actor over the older, four v5 lives:
 
-| agent | true | life's critic | 4k rows | 16k rows | all rows | own sd, all | widths off, all |
+| agent | true | life's critic | 4k rows | 16k rows | all rows | own sd, all | off, in widths (truth's error included) |
 |---|---|---|---|---|---|---|---|
 | nudge1 15→19 | +.133 ± .006 | +.194 | +.167 | +.134 | +.133 | .006 | .0 |
 | nudge1 29→39 | +.106 ± .010 | +.191 | +.056 | +.079 | +.064 | .004 | 3.8 |
@@ -447,9 +447,11 @@ No learnt body. Q^π under a kernel on raw places and acts, one fixed set of act
 "All" is 20k rows for the two at 19 and the last 24k of 40k for the two at 39. Length scales from one-step forecasts. With those most likely under the pay rows themselves the claims at all rows are +.096, +.046, −.018, +.066, and 4.5 to 16.6 widths off.
 
 - *Nearer the truth than the life's critic in 4/4,* at every size and with both sets of length scales, but the sign is wrong in one from 16k rows on.
-- **Its certainty is false, and it gets worse with rows.** Within two of its own widths at 16k: 1/4 and 0/4. From 4k to all rows the claim falls in 3/4 with one set and in 4/4 with the other, and ends further from the truth in 2/4 and 4/4.
-- *It is not the noise law.* Fitting row noise gives a slightly larger sd and claims as wrong. It is not the scale either, which is learnt. The size of the misses against the law is, at all rows, 12 to 27 times what it should be with the first set and 4 to 29 with the second, so the law fits these rows badly, and that alarm can be read from the life itself.
-- *A joint belief over both ways* is surer still and further off.
-- One small sure body shows exactly this, claims that worsen with each exact row as the sd shrinks, when differences between acts are shared by many places and the belief has them separate (ONE_AGENT.md, "What no old row can see"). Whether that is the cause here has not been tested.
-- *Noise ablation of part U:* fitting row noise there changed the sd by less than 2× in 5/5, so its better honesty came mostly from the features and not from calling the miss fixed.
+- **Its certainty is false, and in 7 of 8 cases it is further off in widths at all rows than at 4k.** Within two such widths at 16k: 1/4 and 0/4. From 4k to all rows the claim falls in 3/4 with one set and in 4/4 with the other, and ends further from the truth in 2/4 and 4/4.
+- *Row noise does not cure it.* Fitting it raises the sd by at most 1.2 times. At all rows with the first set, claims are nearer in 1 of 4 and further in 3. In nudge2 it removes much of the misfit, so noise, or something it stands in for, is part of the story.
+- *The law does not fit these rows.* With its fitted scale it expects them to vary far more than they do: at all rows the ratio of variances is 12 to 27 with the first set and 4 to 29 with the second. The rows are small but rougher than the law allows. That can be read from the life itself, though how far above 1 is alarming has not been worked out. The stated sd already holds the learnt scale.
+- *The act draws.* A second set at 16k moves the claims by +.016, +.005, −.004 and −.003. The first is almost three of its stated sds, which leave this out. So the .0 for nudge1 15→19 is partly luck.
+- *A joint belief over both ways* (4k and 16k only) is surer in 16 of 16 and further off in 13 of 16. Its tie between the ways sat at .995, the top of the allowed range, each time, so that fit is not settled.
+- One small sure body shows exactly this, a claim that gets worse as exact rows come in while the sd shrinks, when differences between acts are shared by many places and the belief has them separate (ONE_AGENT.md, "What no old row can see"). Whether that is the cause here has not been tested.
+- *Noise ablation of part U:* fitting row noise there changed the sd by less than 2× in 5/5, so its better honesty did not come mainly from calling the miss fixed; features and rows both differ from the earlier belief, and this does not tell them apart.
 - Guesses. Lead: no explosion (90%), right; within 2 sd in 3+ (60%), wrong, 1/4; nearer than the critic in 2+ (50%), right; right sign in 3+ (55%), right; noise smaller and worse in 3+ (65%), wrong, 0/4; ablation under 2× in 3+ (55%), right. Neon: no explosion (85%), right; within 2 sd 3–4 (70%), wrong; nearer 3/4 (60%), right side, 4/4; sign 3–4 (70%), right; noise 3–4 (75%), wrong; the pay rows' own length scales shorter in 4/4 (75%), wrong; ablation 4/5 (65%), right side.

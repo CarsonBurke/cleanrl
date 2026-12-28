@@ -1,0 +1,126 @@
+# The second drafts, compared
+
+**Designs under test. Nothing here has run as an agent.** Astra and the lead each wrote again without seeing the other's, after the holes of [ONE_AGENT.md](ONE_AGENT.md) were known. Both are below, unchanged.
+
+## Where both landed
+
+- **The slope in the act is what a narrow tape shows.** The bend is read at second order, so neither draft trusts a top got by dividing the one by the other.
+- **A change is a change in shared weights,** judged by all the rows it touches with their cross terms, and not act by act.
+- **What a better way is worth is partly set by the law at birth.** Old rows cannot supply it. The first pass that truly differs, with its ends counted, is where a claim is to be graded.
+- **Neither has a rule for when to depart.** Both can rest for ever on what they now think best. This is the largest open part.
+- Neither uses long products of learnt slopes.
+
+## Where they differ
+
+| | Astra | lead |
+|---|---|---|
+| believed in | the best way: g, H, loss below the top | the way now held: g, V, gain u'e over it |
+| old rows | the same fact for ever | the same row, read anew as e = a − p(s) changes |
+| g against loss | still open, left to the law at birth | gone for g, since the way held gains 0 over itself; what an untried change is worth stays unseen |
+| the actor | none: the top of the mean q | a way with weights, moved along the believed slope |
+| how far to move | the top, with slope and bend carried jointly | open: needs the bend, from how the slope changes as the way moves |
+| landing | one joint law with the pay | not in it |
+| independent level at each place | dropped | not used |
+
+Part W runs both on the same rows, net and step size: the best way's equation against the held way's. It tests the first row of this table. It does not test departures, nor the joint landing law.
+
+*Cautions, by the lead.* With p moving, the held way's beliefs must move too, and doing that from the old belief is exact only to first order. Astra's square of the top's motion corrects the predicted row and its width but, as it says, still hides the direction under a law that does not know left from right.
+
+---
+
+## Astra: second draft
+
+I would keep the optimality equation as a restriction on the body. I would
+drop the independent residual level at each new place, the Gaussian fit
+directly to the top, and any claim that the restriction alone identifies
+a better gait.
+
+**Belief.** Keep the tape and one joint law on the weights of the landing
+F, level H, slope c, positive bend K and mean pay g. Share features and
+carry their uncertainty. With q(x,a)=c'a−a'Ka/2 and ℓ=max_box q−q, the
+law predicts the landing F and the observed forward speed
+
+    speed = motor cost + g + H(x) − H(F) − ℓ(x,a).
+
+This uses the known pay definition. It specifies one joint observation
+law. Bounded H, a single attainable mean g and one concave peak are
+strong assumptions. Resets cost up to a span of H per stretch. The law
+at birth still decides the spread of changes invisible on the old gait.
+
+**Row and write.** Score the new landing and pay jointly before reading.
+Use the current commanded m as coordinates. A displacement e=a−m
+changes q by b'e−e'Ke/2 where b=c−Km. Carry uncertainty in b and K
+together. Recentring by d changes b to b−Kd exactly. Narrow departures
+read b at first order and K at second. A confident top obtained by
+dividing by a poorly read bend is dangerous.
+
+Project the joint write onto a Gaussian in all weights. Linearise F,H
+and the heads, retaining the leading square of the displacement of the
+top on each smooth free face. For a centred weight error u of covariance
+P and predicted scalar y=y₀+v'u+u'Au/2 this gives
+
+    mean=y₀+tr(AP)/2,   S=v'Pv+tr(APAP)/2,   Cov(u,y)=Pv.
+
+Use gain times miss and remove Pv v'P/S. Use the polarised covariance
+for a vector reading. These are the best affine update and its *average*
+error covariance under the stated local Gaussian. Actual conditional
+width can differ. Sign symmetry still hides direction. Changes of face,
+feature motion and the discarded curvature have unknown cost.
+
+**What ties places.** A signed sum w of rows with zero total weight
+leaves only an endpoint level b_end'H and a contrast of losses. Its
+level variance is b_end' Cov(H) b_end, including correlations with
+losses in the joint write. It vanishes on balanced paths. Do not read
+the sum again. For a near return the local metric is Cov(∇H). The
+one-step constraint p=∂x(pay+ℓ)+F_x'p⁺ at fixed act ties p=∇H to
+body slopes. Here it is an identity of the decoder. It supplies no
+independent data and no long product of contact derivatives is used.
+How well this birth law transfers is the main unknown.
+
+**Command.** Issue the box maximum of the posterior mean q, using E K.
+No actor rate. This minimises the immediate expected loss. It omits
+steering and deliberate departures for news. A shared change must earn
+its cost through the joint prefix precision of its readings before
+each use. A single row can be redundant. I have no cheap general
+maximiser of that lifetime comparison. The mean command can rest forever.
+
+**Cost and rejection.** For p weights, fixed output count and low-rank
+head squares, O(p²) storage and arithmetic per row plus derivatives
+and the tape. Before a genuinely different pass, predict its signed
+loss contrast with endpoints included. Reject if its errors stay large
+in units of its own joint width despite accurate raw row predictions.
+The previous value law missed by up to 15 such widths.
+
+---
+
+## Lead: second draft
+
+**What I drop: the best way as the thing believed in.** The first equation put V and the loss under the *best* way, so that rows never age. The price was the hole in it: g and the loss trade off freely, the top is slope over a bend the tape does not show, and a wrong high top fits everything.
+
+**One equation for the way p now held, true at every row of any age in a sure world:**
+
+    pay = g_p + V_p(s) − V_p(s') + A_p(s, a),    A_p(s, p(s)) = 0,
+    A_p(s, a) = u(s)'e − ½ e'K(s)e near p,        e = a − p(s).
+
+- *g_p is the mean pay of the way held.* A(s, p(s)) = 0 pins it, so a higher g cannot hide in a loss.
+- *No max.* Linear in g, V, u, K for a given trunk. A row with a wrong high claim has no place to come from except u'e at acts really taken.
+- *Old rows stay exact.* When p moves only e is computed anew; the row is the same fact about another way. What changes is what is believed in, (g_p, V_p, u_p), and the old belief says how: to first order the new way's gain a turn is the mean of u'δp over its places.
+- *What the tape shows is what the agent uses:* the slope u, not a top.
+
+**The act rule is a change in weights and not an act.** A change h in the way's weights gains, to first order, G'h with G = mean of J_i'u(s_i). The belief over u gives a mean and a covariance for G. All places a change touches are counted together, with their covariance.
+
+**How far.** The bend along h is how u changes as p moves. A life that moves its way sees this: u before and after, and the pay between. It is learnt with the same rows if u may depend on p's weights as well as the place. Before it has been seen, the law must say how large bends are.
+
+**Departures.** u is taught by contrasts u'(e_i − e_j) round near-closed loops, read against what is unknown in levels. An agent that always takes p(s) has e = 0 and learns nothing of u at all. So the objective must bring departures in, by the closed form for several departures. I do not have the rule for which and when.
+
+| known hole | here |
+|---|---|
+| g against loss | gone, A(s, p(s)) = 0 |
+| top runs off | gone, no top. The step length takes its place and needs the bend |
+| levels at near places | the same: by the law over bodies |
+| a shared slope the lived acts never tried | the same: nothing but a departure along it shows it |
+| false certainty of Part V | **the same kind of rows, so likely the same.** Part V differs only by a kernel in place of shared weights |
+
+**Known already:** natural actor-critic with compatible features, Bayesian actor-critic, average-pay differential learning. The parts are old.
+
+**What would kill it.** The harness of Part W with this equation in place of the best way's: the mean of u at the older actor's places, a step of fixed size along it, true pay in the simulator. If that does not pay either, the fault is in the shared part, exact one-step rows with a belief on levels, and not in the max.
