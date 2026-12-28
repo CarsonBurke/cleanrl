@@ -50,6 +50,19 @@ The referee took the allowed w *farthest* from the truth: 2.0 at (1, 0) after 3,
 
 Keeping only two numbers, the estimate moved just far enough to be allowed by each new pair, is far slower (`bamdp/one_life_two.c`): 2.4 at (.5, +-.45) after 16,384 turns and still rising.
 
+**Four numbers are enough** (Astra, `proofs/AstraDiscCompressAlt.md`; not refereed yet). Every pair says w0 + w1 a <= R for its act. Keep one such limit for each sign of the act, and let the estimate be where the two lines cross. When a new pair rules that point out, it replaces the kept limit of its sign. The squared error is O((1 - w0)^2 / n^2), so the total loss is again bounded. Simulated (`bamdp/one_life_four.c`, 2,000 lives, 16,384 turns, flat at the end but for the starred ones):
+
+| w | all allowed w | four numbers | two numbers |
+|---|---|---|---|
+| (.5, .45) | .066 | .114 | 2.35* |
+| (.5, -.45) | .075 | .118 | 2.39* |
+| (.2, .15) | .064 | .860 | .27* |
+| (.7, .02) | .147 | .064 | .34* |
+| (.8, .2) | .251 | .049 | 1.70* |
+| (1, 0) | .91* | .021 | not run |
+
+The four-number estimate starts at w = (1, 0), the clearest body. That is why it wins when w0 is large and loses when it is small.
+
 ## What it doesn't give
 
 - **The constants are useless.** The log bound says nothing before about 10^14 turns. It proves a rate.
