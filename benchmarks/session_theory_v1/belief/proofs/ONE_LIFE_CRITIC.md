@@ -1,6 +1,6 @@
 # One life, one critic of the written memory
 
-*Draft. The one-row write below keeps stale targets and is not usable at our horizons; see "The whole agent on one page" in SECOND_AGENT.md.*
+*Superseded by REGRET_TO_GO.md: the one-row write below keeps stale targets and is not usable at our horizons.*
 
 **Objective.** Maximise E Σ r over the real turns left. A reset changes place and preserves memory. I would give the agent a direct command head and correct it with one row at a time. This is a conditional design. **Under these limits the birth claim can only be stated as a premise and not derived for HalfCheetah.**
 
