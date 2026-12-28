@@ -564,3 +564,22 @@ The right side is the miss of the value row on the rule's own path. An agent who
 **Why C failed.** Its rows fit almost perfectly (rms .04) with rho = .36, while the rule really earned −.32. The body was not at fault: at lived places the curve and the simulator's true landings agree on average to within .005. Put the true landings into the row and the average is .38 for the act m, −.09 for m with noise .1, and −.34 for the acts issued. So h was high at the landings of the noise-free act, and the agent never makes that act, so no row ever corrected it. The actor climbs toward the same landings. In A and B the same drop is .14 to .16 at the end of life, so there it is a small part of what is wrong. Checks: `bamdp/hc_unlived.py`, `bamdp/hc_optimism.py`.
 
 **What follows.** The row should ask what the act really played would have earned, noise included, in the value and in the actor. Then rho is the pay the agent does get, and the landings it credits are of the kind it visits. That is the same objective stated for the rule that acts. It doesn't deal with new places reached when the rule changes, nor with the long spells on the back.
+
+**Scoring the act that is played (v2).** Same as B, with the noise inside the value row and the actor. Total 18,621, mean of the last 10 1,079, last 1,536, one episode mostly on its back. So it fell less and also ran more slowly. rho stayed .4 to .9 above real pay outside the bad episode, so the correction didn't close that gap; the prediction that it would narrow, with the return hardly changed, was wrong on both counts. One seed: it doesn't show that v2 is worse.
+
+**The limit of the act is part of the body.** On its back at episode 5 of B, 94% of the joint commands were beyond .95. The tanh at the end of the actor passed on only 3% of the slope there, against 63% upright, and the back's share of the actor's step was lost among the upright rows (cosine .10 with the whole step). Taking the tanh out of the way doesn't suffice by itself: with the nets frozen, moving the act straight up the learnt curve got it up in at most 3 of 32 starts, while the curve promised 62 a turn (`bamdp/hc_act_here.py`). The curve is wrong there too.
+
+## What pricing each act at the actual history guarantees
+
+(Astra's proof, independently refereed: `proofs/AstraPriceAtHistory.md`, `bamdp/BamdpAstraPrice.lean`.) Fix a rule m to compare with. At each turn price an act by the pay it is expected to bring, m being followed afterwards, less what m would bring from here, given everything seen. If every chosen act has a price of at least 0, the whole life earns at least as much as m on average over the prior. Errors in the prices cost at most their sum. This is the performance-difference identity averaged over the prior. It isn't nearness to the best agent, and single lives can still lose.
+
+**A shared rule rewritten every turn.** Our actor isn't compared with a fixed m: it replaces its own rule. Then each replacement adds a term D, the expected remaining pay of the new rule less that of the old, at the same place and with the same knowledge. D can have either sign, even with perfect knowledge and tiny writes, because one weight serves many places. In 4,000 random smooth bodies with exact slopes, one shared write lowered the whole return this often (`bamdp/shared_rewrite_check.py`):
+
+| slopes taken from | linear rule, small write | large | local features, small | large |
+|---|---|---|---|---|
+| this row only | 19% | 28% | 15% | 22% |
+| the path of an older rule | 9% | 18% | 11% | 16% |
+| the current rule's whole coming path | .1% | 13% | 1% | 10% |
+
+The mean change was above 0 in every cell. Our actor takes its slopes from the whole life, which is nearest the second row. The percentages belong to those random bodies, not to HalfCheetah.
+

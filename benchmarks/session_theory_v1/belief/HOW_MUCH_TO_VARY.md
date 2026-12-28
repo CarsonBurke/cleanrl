@@ -78,6 +78,31 @@ This is the opposite of "Holding a draw" above. Holding helps when one reading l
 
 So the actor's own stored spread is not a reason to vary its acts. Any reason has to come from whatever produces the slope. That the spread should follow how poorly the body and value fits read the slope is a conjecture here, not a result.
 
+## When nothing is random
+
+(Astra's proof, independently refereed: `proofs/AstraLessonOfAct.md`, `bamdp/BamdpAstraLesson.lean`.) In a body without chance the same place and act give the same landing, so there is no fresh noise s to put into the sizes above. Its place is taken by what the agent still doesn't know about the landing of its usual act at this place. Along one line of departures, with variance s² of that landing and v of the slope, bend k, and A what the slope tells about later acts less what the usual act would have told already, the best squared size is
+
+    0 if A ≤ k s²,   otherwise ( s √(A/k) − s² ) / v.
+
+An exact repeat teaches nothing. As s goes to 0 the size goes to 0 while the lesson stays: tiny departures teach for free, down to the precision of the fit. If ordinary later rows teach the same slope, the size falls fast: from 30.6 to 8.1 when each of 1,000 later turns adds a tenth of a unit of precision, and to 0 when each adds a whole unit.
+
+To use this an agent needs an honest joint belief about landings at acts it hasn't taken and about its own later acts. We don't have that yet.
+
+## Does the agent's belief know where it is wrong?
+
+A Gaussian memory was put over the last-layer features of the learnt body in the first neural HalfCheetah runs (A and B of `ONE_LIFE_BOUNDED_LOSS.md`), and scored on the next 1,000 rows, which it hadn't seen (`bamdp/hc_belief_knows.py`, `bamdp/hc_belief_levels.py`).
+
+- **It knows where.** The rank correlation of its uncertainty with the squared miss is .80 to .90 at all eight checkpoints. Some of that may only be fast motion being harder to forecast; this wasn't separated.
+- **By itself it doesn't know how much.** With its sizes set by the evidence of the rows it was trained on, the squared misses were 2 to 170 times what it expected upright and 13 to 680 times on the back. The features were fitted to the same rows, so the rows look better known than they are.
+- **Its own misses, taken before learning, put that right.** Two numbers per output (a floor and a scale on the uncertainty) were set by likelihood on the misses after one checkpoint and used unchanged after the next:
+
+| squared miss over expected, upright / back | set by the rows it trained on | set by earlier misses |
+|---|---|---|
+| A, episodes 6, 11, 16 | 6.7/34, 3.4/10, 1.5/26 | .79/1.7, .74/1.1, 1.1/2.9 |
+| B, episodes 6, 11, 16 | 42/276, 14/43, 7.0/35 | 1.2/3.6, 1.4/2.0, .77/1.3 |
+
+It also had the best log score in all six cases, against both the first belief and one that expects past misses everywhere. This covers acts the agent issued, at places its rule reached. It says nothing yet about acts far from those, or about the value.
+
 ## What this doesn't show
 
 - It is local. It prices the slope next to the present rule, and says nothing about a distant better rule.
