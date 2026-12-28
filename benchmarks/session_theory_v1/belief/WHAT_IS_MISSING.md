@@ -58,6 +58,14 @@ The first sum is acting worse than the memory allows, the second is erasing some
 
 **Agents v1 to v6 keep every row of their life, so they erase nothing. Their whole loss is in the first sum: they act worse than their own memory allows.** That includes failing to take acts for what those would teach. It does not say how much is misreading and how much is not looking. A memory of weights alone, writing each row once, would put loss in the second sum as well.
 
+This needs the tape, its order included, to be recoverable from memory, as it is here. Reading it too slowly counts in the first sum.
+
+**The first sum does not divide into "misreading" and "not looking"** (Astra; checked by hand). Let F(a) be the worth of an act if the later self goes on as though this one row had not been seen, judged by the law that does include it. Let I(a) = Q(a) − F(a) ≥ 0 be what the later self gains by using the row, and u the act that is best for F. Then
+
+    V − Q(a) = [F(u) − F(a)] + [V − Q(u)] − [I(a) − I(u)].
+
+In words: how far the act is below the best one that ignores learning, plus what that one misses, minus what our act teaches beyond it. The first two are at least zero, the third has either sign. The best act may well score badly on the first. No reading along the agent's own walk bounds what untried acts would have shown, unless something ties them to tried ones.
+
 ## A prediction that failed
 
 The third point above suggested the stall comes from weak contrasts between acts. The same measurement on TD7's own critic after 100,000 turns, with TD7 earning 10.6 a turn (jobs 49201, 49207, 49208; one seed, 160 places, places taken from fresh episodes of the saved rule):
