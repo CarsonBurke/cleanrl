@@ -195,3 +195,11 @@ Suppose the old mean is kept but its spread C is replaced by C̃. Let the next r
     ½ ‖H^½ B (G̃ − G) S^½‖²_F.
 
 Only the gains on what the acts read matter, not how many rows are held. *Example*, for an act that reads θ₂ alone. θ₁ is already known exactly, θ₂ has variance 1, and the spread is reset to the identity. One exact row of θ₁ + θ₂ then moves θ₂ by half of what it should, a loss of 1/8 at every later use. Using an optimiser's scale in place of C has the same danger: that scale is not evidence.
+
+**Belief in the state does not by itself make the critic stable** (Astra; checked by hand, not refereed). It removes the feedback through *changing acts* and nothing else. For a fixed full-state write, changing the acts by u changes the worth of way p by
+
+    dQ_i(z, a) = E_p Σ_{j>i} γ^{j−i} ∂Q_j/∂a (z_j, p_j) · u_j,
+
+at most the product of two root-mean-squares summed over the later visits: the slopes still standing, and the act changes. It goes to zero as the slopes do. The other feedback runs through the target's *value*, γ(X'WX)⁻¹X'WY, and stays.
+
+*Example with nothing unknown, a perfect actor and every place visited.* The first state has feature 1, pays −1 and leads to a last state with feature 2 − 1.5a², which is also its pay. Q = θ·feature is exact at θ = 1. The old row there has a = 1. Refitting fully to the held target gives θ⁺ = (−1 + 2θ + .25)/1.25, so an error grows 1.6 times each round. Solving the present way's own equation does not have this feedback. What the held-target fit would need is that the critic's family can express, over the rows, the backup of every contrast that matters.
