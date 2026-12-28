@@ -1,6 +1,6 @@
 # How unsure should the belief be somewhere new, and can life teach it?
 
-(Astra, with the lead's two-scale question; checked by hand, not yet refereed.) `KNOWN_OR_WORKED_OUT.md` needs a belief that is not too surprised in the first turns of a new way. Our body nets state one noise level learnt on the path. Here: what a belief that learns its own scale can and cannot do.
+(Astra, with the lead's two-scale question; refereed: the formulas are right.) `KNOWN_OR_WORKED_OUT.md` needs a belief that is not too surprised in the first turns of a new way. Our body nets state one noise level learnt on the path. Here: what a belief that learns its own scale can and cannot do.
 
 ## One unknown scale
 
@@ -8,33 +8,33 @@ One body θ for the whole life, θ given S is N(m, S P), S inverse-gamma(ν₀/2
 
     ν ← ν + d,        B ← B + |e|²,        d the number of new directions in the row.
 
-The next d new readings are Student and not Gaussian. If the truth has the same shape with a fixed scale s², then with b = B/s² and r = |e|²/s² the log surprise is exactly
+The next d new readings are Student and not Gaussian. If the truth is a law over bodies with the same centre m and shape P and a fixed scale s² (a real premise), then with b = B/s² and r = |e|²/s² the log surprise is exactly
 
     L(r) = log Γ(ν/2) − log Γ((ν+d)/2) + (d/2) log(b/2) − r/2 + ((ν+d)/2) log(1 + r/b).
 
-It is largest at r = ν + d − b (or 0). **So its ceiling K is finite, however long life is and however the agent steers.** Rows need not be alike or exchangeable. What is needed: given the scale, each new direction is a fresh draw whatever the past was. Choosing a row by its answer breaks this.
+It is largest at r = ν + d − b (or 0). **For a given past and d new directions its ceiling K is finite, however the agent steers.** It is small if the scale learnt so far is about right and large if not: with ν = 100, d = 18 it is .08 nats at B/s² = ν, 70 at a tenth of that and 20 at ten times. Rows need not be alike or exchangeable. What is needed: given the scale, each new direction is a fresh draw whatever the past was. Choosing a row by its answer breaks this.
 
 If the belief's centre is wrong too, by a steady miss whose squares (in units of s) add up to at most D over those readings, add (ν + d) asinh(√D / (2√b)). For fixed ν and d that grows only with the logarithm of the miss, where a Gaussian's grows with its square. This compares two laws over bodies. For one exact body outside the belief there is no such ratio.
 
-**But one scale learnt from many rows is a fixed scale.** With ν = 90,000 and a squared miss of 920 widths the density has dropped by 458 nats, against 460 for a Gaussian. A single global scale never learns that an unfamiliar direction may have a size of its own.
+**But one scale learnt from many readings is a fixed scale.** With 90,000 new directions read and a squared miss of 920 variances in one more, the density has dropped by 458 nats from its peak, against 460 for a Gaussian. A single global scale never learns that an unfamiliar direction may have a size of its own.
 
 ## Two unknown scales
 
-Row variance s² + τ² f'Pf: s² for what a row always misses, τ² for how far the shared weights are from their centre. Ordinary rows teach s², new directions teach τ². For fixed features X and N rows let H = τ²XX'(s² + τ²XX')⁻¹, L = tr H, Q = tr H². The number of rows' worth of knowledge about τ², s² being unknown too, is
+Row variance s² + τ² f'Pf, P the shape at birth: s² for what a row always misses, τ² for how far the shared weights are from their centre. Ordinary rows teach s², new directions teach τ². For fixed features X and N rows let H = τ²XX'(s² + τ²XX')⁻¹, L = tr H, Q = tr H². The number of rows' worth of knowledge about τ², s² being unknown too, is
 
     (NQ − L²) / (N − 2L + Q).
 
-It is 0 if all directions have been read equally well: the two scales cannot then be told apart. N repeats of one feature teach at most one draw. (Summing over rows the squared share of doubt, the lead's first idea, is wrong: it gives about 1/(2N) where the truth is 1/4. When the agent steers, the matrix must also carry how the mean moves with τ.)
+It is 0 if every row reads its own direction, all equally strongly: the two scales cannot then be told apart. With repeats the row noise shows by itself and the count rises to the number of directions (eight directions read once: 0; twice: 3.2; ten times: 6.6). N repeats of one feature teach at most one draw. (Summing over rows the squared share of doubt, the lead's first idea, is wrong: for N repeats that together carry as much signal as noise it gives about 1/(2N) where Q is 1/4. When the agent steers, the matrix must also carry how the mean moves with τ.)
 
 **What it costs to have been more doubtful.** Had the belief held τ² c times larger, its score on the rows lived so far would be worse by at most
 
     ½ log det[ I + (c − 1) H ],
 
-about ½ log c nats for every direction read well. With c = 900 that is 3.4 nats a direction. So a life that has read a hundred directions well has strong evidence against being thirty times wider everywhere. **Learning one width for all directions makes the belief sharp at the edge too.**
+½ log(1 + (c − 1)h) nats for a direction with share h, up to 3.4 at c = 900. If the weights came out at the size expected, the evidence against being thirty times wider is about 2.9 nats a direction, 290 for a hundred. **Assuming one width for all directions makes the belief sharp at the edge too, if the directions read so far were small.**
 
 ## What no scale can mend
 
-If the features are the same at two places, every scale and every update of the last layer foretells the same for both. If the truth there differs, no doubt about the last layer covers it, and no rows from places the features treat alike can say how large the difference is. The least that is needed is some variance left, given everything lived, in the *difference* between the two places, in directions that matter for pay. It has to come from doubt about the features themselves, or from an extra unknown function beside them.
+If the features are the same at two places, every scale and every update of the last layer foretells the same for both. If the truth there differs, no doubt about the last layer covers the difference: after one place is read exactly it is certain of the other. Rows from one of the two say nothing about the difference. Rows from both show it, but the last layer can only book it as noise. The least that is needed is some variance left, given everything lived, in the *difference* between the two places, in directions that matter for pay. It has to come from doubt about the features themselves, or from an extra unknown function beside them.
 
 ## Measured: doubt in the last layer does not help, doubt in all weights does
 
@@ -56,5 +56,21 @@ If the features are the same at two places, every scale and every update of the 
 - Adding the raw inputs beside the net's features helps little: the net's part has already explained the speed on the path, and stays flat off it.
 
 What this suggests, untested: a law that is a straight line plus an unknown function which fades to nothing away from what was lived, both learnt together, would promise like the line off the path and be as sharp as the net on it, with doubt that grows in between. Which of the two explains what is then decided by the evidence and not by us.
+
+## Measured: it mends quickly once there, and own life never shows the leap
+
+(Neon, job 49285, guesses written first.) The poor lives' beliefs at turn 90,000 go on learning along the better gait's saved rows from an episode's start, foretelling each row first.
+
+| belief | pay foretold over the first episode against true: v4 → TD7 (9.71) | stuck → good twin (5.86) | miss over stated, rows 301–1,000 | excess score, first 1,000 rows, nats |
+|---|---|---|---|---|
+| net, 1 update a row | 9.42 | 5.79 | 13 and 8 | 211,000 and 106,000 |
+| net, 8 updates a row | 9.62 | 5.82 | 10 and 7 | 149,000 and 95,000 |
+| exact last layer, frozen features | 9.04 | 5.67 | 85 and 27 | 1,045,000 and 351,000 |
+| same with raw inputs | 9.43 | 5.72 | 52 and 24 | 639,000 and 296,000 |
+
+- **The mean mends within an episode.** The false low promise of pay is mostly gone in the first 1,000 rows, for one step at a time. This is the good side of the mending bound.
+- **The certainty does not.** The surprise K of that first episode is 10⁵ nats and more, which makes the bound empty. The fault is the stated width, not the speed of learning. The lead's guess for the exact last layer (within 10 times after 100 rows) was far off.
+- **Own past does not foretell this.** At v4's own edge (rows whose speed first passes its past 95%, from turns 20,000 and 50,000) the squared miss is .04 to 1.0 of the stated variance: no surprise at all. The lead's idea that a life learns how wrong it is somewhere new from its own steps there is refuted for this life. It went faster by small steps and each was foretold.
+- The other side of that: **where the agent widens its life by small steps, its stated doubt is honest.** It fails on a leap. Shown for one life and for speed only.
 
 *Limits.* Two pairs of tapes, one net shape, one learning run each. Halfcheetah's pay is nearly linear in speed, so a straight line is favoured here; that is a fact about this body and not a principle.
