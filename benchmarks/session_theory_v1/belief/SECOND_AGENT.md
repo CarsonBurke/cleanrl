@@ -499,19 +499,38 @@ In exact runs with d from 1 to 60 and starts from 10⁻⁵ to 10⁴ the ratio to
 
 *Also not covered:* s and K are taken as known, there is no motor limit in the d-direction form, and acts do not steer. The balance is a rule with a proven factor in its ledger, not something derived as the Bayes optimum.
 
-**The same rule with shared weights and changing places** (Astra; checked by hand, not yet refereed). Row i has L_i = K_i^½J_i with k act directions, noise s_i, and belief precision Λ_i on the weights. Not knowing costs r_i = tr L_iΛ_i⁻¹L_i' this turn. The agent departs by a size with |z_i|² = r_i, along the act direction least known at that place, and Λ gains L_i'z_iz_i'L_i/s_i².
+**The same rule with shared weights and changing places** (Astra; refereed). Row i has L_i = K_i^½J_i with k act directions, noise s_i, and belief precision Λ_i on the weights. Not knowing costs r_i = tr L_iΛ_i⁻¹L_i' this turn. The agent departs by a size with |z_i|² = r_i, along the act direction least known at that place, and Λ gains L_i'z_iz_i'L_i/s_i².
 
-All of this passage is in the ledger of the last one: only departures from today's best guess count as reads. News that comes free as the guess wanders is left out. So "best" below is the best in the ledger, not the best for the body.
+All of this passage is in the ledger of the last one: only departures from today's best guess count as reads. News that comes free as the guess wanders is left out. So is a cost: a read at a new place needs the level there, and what is not known of that level has to be counted in s_i. So "best" below is the best in the ledger, not the best for the body.
 
-*How far from the best it was can be read afterwards,* for any places given in advance. Let C be the last covariance, M = ΣL_i'L_i, M_{>j} the part of it after row j, U = tr CM, B = tr CMCΛ_start, and G the largest over j of ‖L_jCM_{>j}CL_j'‖/s_j². Then every plan, also one told all, costs at least 2tU − t²B for each t with t²G ≤ 1. So the rule's ratio is at most 2(Σr_i/U)·max(1, √G). *Proof.* tr LΛ⁻¹L' ≥ 2 tr LZ − tr Z'ΛZ for any Z. Take Z = tCL_i' and collect each of the plan's purchases. Its negative coefficient is at most t²G, which the price of that purchase covers.
+*How far from the best it was can be read afterwards,* for any places given in advance. Let C be the last covariance, M = ΣL_i'L_i, M_{>j} the part of it after row j, U = tr CM, B = tr CMCΛ_start, and G the largest over j of ‖L_jCM_{>j}CL_j'‖/s_j². Then every plan, also one told all, costs at least 2tU − t²B for each t with t²G ≤ 1. So the rule's ratio is at most 2(Σr_i/U)·max(1, √G). *Proof.* tr LΛ⁻¹L' ≥ 2 tr LZ − tr Z'ΛZ for any Z. Take Z = tCL_i' and collect each of the plan's purchases. A purchase z at row j enters as −t²z'L_jCM_{>j}CL_j'z/s_j², at most t²G|z|², which its price |z|² covers. For the ratio take t = min(1, 1/√G) and use B ≤ U, true because CΛ_startC ≼ C. The proof works for any fixed C; the rule's own last one is just a good choice.
 
 *If chances come back* there is a bound beforehand. Suppose that in every block of m turns aI ≼ ΣL_i'L_i ≼ bI and s₋ ≤ s_i ≤ s₊. With R₀ = tr Λ_start⁻¹, at every number of turns the cost is at most
 
-    (4 + 8k²) b R₀  +  (16/√3) k m (b/a)² (s₊/s₋) × (the best plan's cost).
+    (2 + 8k²) b R₀  +  (16/√3) k m (b/a)² (s₊/s₋) × (the best plan's cost).
 
-The rule does not need m, a or b. The start charge cannot be dropped: two rows that take turns for ever, one teaching little and one mattering much, already break any fixed factor at turn two if the start is unknown enough.
+The rule does not need m, a or b.
 
-*On HalfCheetah places.* Two saved lives of 40,000 turns, places taken as given, equal bend and noise everywhere, six act directions (`checks/certificate_on_visited_places.py`):
+*Proof.* Write R_i = tr C_i for the covariance before row i, and h for the top eigenvalue of L_iC_iL_i', with v its direction, so r_i/k ≤ h ≤ r_i. A purchase lowers R by r_i|C_iL_i'v|²/(s_i² + r_ih). By Cauchy |C_iL_i'v|² ≥ h²/b, so the drop is at least r_i³/[bk²(s₊² + r_i²)]. Let U be the sum of r_i over a block (here not the U above). Then aR_end ≤ U ≤ bR_start, and by Hölder R drops by at least U³/[bk²(ms₊ + U)²].
+
+1. Blocks with U ≥ ms₊ drop R by at least U/(4bk²) each, so together they have U-sum at most 4bk²R₀.
+2. In the others R drops by at least δR_end³ with δ = a³/(4bk²m²s₊²). There R_end < ms₊/a, so δR_end² < ¼, and 1/R² grows by at least 3δ/4 a block. With n full blocks lived their U-sum is at most b(R₀ + 4√(n/(3δ))).
+3. An unfinished last block still has U ≤ bR_start. It goes under 1 if U ≥ ms₊, and otherwise is the last term of the sum in 2.
+
+So the rule pays at most (2 + 8k²)bR₀ + 8b√(n/(3δ)). A plan that spends X in all ends with C ≽ C_start/(1 + bXR₀/s₋²), so it pays at least X + naR₀/(1 + bXR₀/s₋²), and that is at least the smaller of naR₀ and s₋√(na/b). In the second case the root term is at most the stated multiple of it. In the first, use U ≤ bR₀ in every block of 2 instead.
+
+The start charge cannot be dropped. Let two rows take turns for ever with one weight, L = ε and then L = 1, s = 1, and start precision ε². Here a = b, so the factor in front of the best plan is fixed. But at turn two the rule has paid about 1/ε², and a plan that buys at the first row about 2/ε: 50 times less at ε = .01. (With a start still far less known the rule buys enough at once, and the ratio is about 2 again.)
+
+*For any places at all, also places its own acts lead to* (the referee). Suppose only ‖L_i‖² ≤ b and s_i ≤ s₊. After T turns the rule has paid at most
+
+    4k²bR₀  +  2s₊√(kTΓ/ln 2),    Γ = log det(Λ_T Λ_start⁻¹) ≤ p log(1 + T(bR₀)²/(p s₋²)),
+
+p the number of weights. *Proof.* Rows with r_i ≥ s_i lower R by at least r_i/(2bk²) each, so their sum is at most 2bk²R₀. For the others x = r_ih/s_i² ≤ 1, so log(1 + x) ≥ x ln 2 ≥ (r_i/s_i)² ln 2/k. The logs add up to at most Γ, and Cauchy gives the root. Nothing is asked of the order of the places, so it holds on every path. This is a cost of order s√(kpT log T), not a ratio: where a chance passes, a told plan can still pay far less.
+
+- *From the ledger to pay.* If L_i, K_i and the reads are those of r + V^σ(next), σ the told best way, the ledger is twice the pay lost against σ, up to the ends: the worths telescope along the places really lived, wherever the acts led. The agent does not have V^σ. With a guess in its place the misses come on top (the ε_i and C_i above), and this bound says nothing of them. It also takes the law of the reads as linear with Gaussian noise. If the places themselves tell something of the weights, that needs its own argument.
+- *What goes wrong at the start.* The first term needs one b for the whole life. While little is known the rule departs by |z|² = r_i, up to bR₀. In a body where acts move the place, that can carry it to places with larger L_i, where the bend is no longer the assumed one, or past the motor limits, where the departure cannot be made in full. Then b is not a constant but is set by the agent's own early acts. A start that is safe, or prior knowledge that keeps r_i below s_i, has to be supplied; the root term is not the problem.
+
+*On HalfCheetah places.* Two saved lives of 40,000 turns, places taken as given, equal bend and noise everywhere, six act directions (`checks/certificate_on_visited_places.py`, cut to the first 40,000 rows; on all 100,000 the first line reads 2.7 and 2.8, shuffled 2.6 and 2.9):
 
 | features | start precision | cost over best, at most: life 1 | life 2 | rows shuffled |
 |---|---|---|---|---|
@@ -520,7 +539,41 @@ The rule does not need m, a or b. The start charge cannot be dropped: two rows t
 | random tanh, 49 | 1 | 1.8 | 2.1 | 1.9, 2.0 |
 | random tanh, 49 | .01 | 5.4 | 5.7 | |
 
-So on these tapes chances to learn came back about as well as in random order, and what the rule wastes is mainly its start. This says nothing about how much pay such an agent would get: the places are those another agent went to, and its departures would have changed them.
+So on these tapes the rule was never far from the best in the ledger, and the numbers do not tell the lived order from a random one. They are upper limits, so they cannot show that the two are equally good. From start precision .01 the first 100 rows take about 70 in 100 of all that is spent with linear features and 47 with tanh, so there the start is the main cost. From start precision 1 they take 3 to 5 in 100. This says nothing about how much pay such an agent would get: the places are those another agent went to, and its departures would have changed them.
+
+**When acts move the places: a bound on real pay lost, for any places** (Astra; checked by hand, not yet refereed). Here nothing is compared in a ledger. The loss is against an agent told the body, over the real life, whatever places its own acts take it to.
+
+Let one unknown θ hold what matters. Premise 1: told the body, the worth of act a at the place lived is a constant less ½|K_i^½a − L_iθ|², with ‖L_i‖ ≤ M and k act directions. So the best act is linear in θ, and is within the limits. Let C_i be the covariance of θ under the *exact* belief, r_i = tr L_iC_iL_i'. The agent takes the belief's mean act and departs from it by ±√r_i along the least known direction v_i, the sign by a coin. Then the expected loss is exactly E Σ r_i, half from not knowing and half from trying. Premise 2: by some later time, at most q turns on, the rows hold a number Z_i with
+
+    Cov_i(θ, Z_i) = √r_i C_iL_i'v_i   and   Var_i Z_i ≤ S_i² + r_ih_i,   h_i = v_i'L_iC_iL_i'v_i.
+
+Then for every λ > 0 (it is only in the proof)
+
+    pay lost  ≤  2qkM² tr C₀ + 2kλM²T + 2√(q k log det(I + C₀/λ) · E Σ S_i²).
+
+With S bounded and λ ~ 1/√T this is of order √T up to a log, for any sequence of places, steered or not. The Bayes-optimal agent earns no more than the one told, so this bounds the loss against it too.
+
+*Proof.* A linear guess of θ from Z_i shows E_iC_{i+q} ≼ C_i − r_i C_ib_ib_i'C_i/(S_i² + r_ih_i), b_i = L_i'v_i. As v_i is a top direction, h_i ≥ r_i/k. Where r_ih_i ≥ S_i², the trace falls by at least r_i/(2kM²) on average. Elsewhere, if r_i > 2kλM², log det(I + C/λ) falls by at least r_i²/(4kS_i²). Both can only fall on average, so each fall is counted at most q times. Add up, with Cauchy for the second group, and charge the small r_i directly.
+
+**Lived pay is such a reading, with no worth learnt** (Astra; checked by hand, not yet refereed). Suppose also, premise 3, that under the belief at each turn the third central moments of θ are 0, as for a Gaussian. Let ℓ_j be the real loss of turn j. Then E_jℓ_j = r_j and E_j[θℓ_j] = m_jr_j: how much is lost says nothing on average about θ. Take
+
+    Z_i = ς_i [pay lived from i to the end of the episode + Σ_{j>i} r_j − B_i],
+
+with ς_i the coin and B_i any number fixed before the act. The pay lived is the told worth of act i less the later real losses. In the covariance with θ these can be exchanged for the r_j, which cancel. What is left is √r_iC_iL_i'v_i. So premise 2 holds with q = H. No learnt body, no critic, no held way and no mixed term is needed for the bound.
+
+*Check* (`checks/spend_while_acts_move_places.py`: premises 1 and 2 hold with q = 1, a new level every turn, 16 unknowns, 2 act directions):
+
+| places | turns | lost | sum of r | bound | lost with no trying |
+|---|---|---|---|---|---|
+| moved by the acts | 1,000 | 103 | 107 | 935 | 422 |
+| moved by the acts | 10,000 | 277 | 281 | 3,164 | 4,218 |
+| least known, from the belief | 1,000 | 168 | 169 | 935 | 1,129 |
+| least known, from the belief | 10,000 | 324 | 323 | 3,164 | 11,289 |
+
+- *The log is not slack of the proof.* One weight, start precision 1, L_i² = ρ(1 + ρ²)^i with ρ = ½√(log T/T): then r_i = ρ at every turn, and the rule pays ½√(T log T).
+- *What carries the weight now.* The best act must be linear in the unknowns, on features fixed before the turn, and the told worth must bend at most as K says and truly be quadratic at the acts tried. A body with two gaits breaks this.
+- *The belief must be exact.* m_i and C_i are those of the true posterior given everything seen. The theorem says what such an agent loses, not how to compute it. A network's weights are not shown to give it.
+- *The bound can be large.* S_i is the scatter of a whole episode's pay about B_i, and q = H enters under the root. A good B_i and a belief that uses each row as it comes make the real loss smaller. The bound does not show by how much.
 
 **What this says about the agent.**
 
