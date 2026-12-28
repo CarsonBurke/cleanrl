@@ -157,3 +157,29 @@ The living agents (E) of the last section again. *Claimed* is now priced at acto
 - **There is something of a centre.** The actor with the mean weights of rounds 6–10 beats the average of those five in all six (+.01 to +.26, the smallest within its error), and the last actor in five, two of them only narrowly. It loses to the last by .09 for nudge1@39, the one still climbing honestly. Part of any such gain is only that pay curves down around a good way. An average is a measurement here, not a proposal.
 
 Guesses beforehand. Lead: mean of 6–10 beats the average 6 of 6 (80%, right) and the last in 4+ (65%, right); overclaim above twice in 4+ (70%, right); slope below .7 in 4+ (65%, right). Neon: mean acts better than mean weights over rounds 1–10 in 5–6 (wrong, none); v4's slopes well above v5's (wrong, .33 and .35).
+
+## Does the way the critic is written cause the overclaim? Mostly not (job 49299, script by Neon)
+
+The proofs in [OPTIMAL_UPDATES](OPTIMAL_UPDATES.md) show two ways a critic can overrate its actor with every row fitted: the usual step ignores the target's own gradient, and a good place is taken for a good act. This job asks whether they do so in our agents. Same six frozen agents, actor fixed, each critic carried on from where it stood. "Claim" is the present actor against the one 4 or 10 episodes earlier, on the earlier actor's own places. Not yet refereed.
+
+| agent | true gain | claim at start | usual step, 4,000 | full gradient, 1,000 / 4,000 | belief write on V | fit to held target | own equation (3b), first / last solve |
+|---|---|---|---|---|---|---|---|
+| v4 ep19 | .16 | .48 | .37 | .07 / −.40 | .33 | .46 | .19 / −70 |
+| v4 ep39 | .58 | .63 | .54 | .08 / −.41 | .37 | .58 | .55 / −4.3 |
+| nudge1 ep19 | .13 | .19 | .15 | −.01 / −.12 | .11 | .17 | .15 / .16 |
+| nudge1 ep39 | .09 | .19 | .08 | −.06 / −.34 | .07 | .06 | .01 / .09 |
+| nudge2 ep19 | .05 | .20 | .19 | .10 / .02 | .20 | .21 | .21 / .21 |
+| nudge2 ep39 | .12 | .19 | .21 | .12 / .06 | .19 | .20 | .20 / .20 |
+| *mean abs(claim − true)* | | .129 | .088 | — / .385 | .107 | .102 | 12.6 (last) |
+| *median miss on held-out rows* | | .54 | 1.13 | — / .40 | .46 | .82 | 5.1 (last) |
+
+- **A smaller miss does not make the claims honest.** The full gradient has the smallest miss and the best slope on unseen rows (median .99), and the worst claims: they fall steadily through the truth and end below it in all six. The usual step raises the miss and its claims are nearest. So neither the miss nor the slope on unseen rows is a guide to a claim about 200 turns.
+- **The usual step's missing term is not the main cause here.** Per unit of miss removed it raises the claim more than the full gradient does in three of six, no more than chance. It never once failed to lower the miss.
+- **Place worth does not leak into act worth to any size that matters.** With a target that depends on place alone, the false contrast stays within about ±.012, at most a few hundredths of the overclaim where there is one. On these tapes 15 to 27% of the acts' variance is left once place is known (a small network's fit), so act and place do part. A target carried from the next place does better at misleading in nudge2 (up to a third of the overclaim), not in nudge1.
+- **The belief's write is steady, and no cure.** Its miss is below the usual step's in all six and its claims change little: better than the start in five of six and much worse for v4@39, about level on average with the usual step.
+- **Solving the present way's own equation blows up** or loses its fit in four of six: the miss grows thousandfold and more in both v4 agents, fourteenfold for nudge1@39, threefold for nudge1@19 (more still with Adam's scale for nudge1@39). In nudge2 it is harmless. This is the blind test foreseen in the notes.
+- Overclaim itself is uneven. A fourth life, nudge0, claims .27 and .39 where .27 and .42 are true.
+- The slope of 1.04 for nudge1@19 in the last section came from one round spent mostly on its back; without it the slope is .53 ± .16.
+- Limits: every critic starts from features and errors made by the usual step, so this tests a repair and not a life begun otherwise. The belief write used 2,048 rows and its linear approximation at the present weights.
+
+Guesses beforehand. Lead: usual ratio above the full one in 4+ (65%, wrong, three); less overclaim for the full gradient at equal miss in 4+ (60%, wrong, two); full gradient behind on the miss in 5+ (75%, wrong, none); belief write best slope in 4+ (55%, wrong) and least overclaim in 4+ (55%, wrong); 3 and 3b clearly different in 3+ (50%, right); place leak rises then falls (60%: so by count, but too small to mean anything); carried target favours the present actor in 4+ (60%, right, four), by a quarter of the overclaim in 3+ (45%, wrong: one of the four agents that overclaim). Neon: same misses on the full gradient's speed and on the belief write; right that 3 and 3b differ and that one fall made the 1.04; wrong that 15 to 45% of batches fail to lower the miss (none).

@@ -294,3 +294,21 @@ Then for any solution u*, however many limits are met or left on the way,
     ½|a_v − a_u|²_{K(v)} ≤ bracket ≤ ½|Δg − ΔK a_u|² in K(v)⁻¹,   limits included.
 
 So the learnt bend sets the size of the actor's step, and nothing else does. The price is again a pass over the kept rows: once the bend varies with place no fixed list of sums is enough. Where the learnt bend is not positive the guarantee is lost.
+
+**Each new row is a gain times a surprise** (Astra; checked by hand, not refereed). Let w solve the greedy equation on the rows so far, A = Σ x_i v_i' with v_i = z_i − γL'∇H_i(u), and let a new row have the miss e = y + γH(u) − z'w. The first solve moves w by d = A⁻¹x e/(1 + v'A⁻¹x). The new exact solution w + Δ obeys
+
+    Δ − d = γ (A + xv')⁻¹ Σ_all x_i [H_i(u + LΔ) − H_i(u) − ∇H_i(u)'LΔ].
+
+What the gain leaves out is exactly what choosing the later acts afresh earns, passed through the solve. If the rows keep reading the wanted directions at a rate growing like t, and the exact solution moves by at most D/t a row, one solve per row stays within order 1/t² of it. This prices the arithmetic only, not the distance from the Bayes agent.
+
+**When the features move** (Astra; checked by hand, not refereed). A change x → Rx, z → Rz for all old rows, with R invertible, can be carried exactly: D → R⁻ᵀDR⁻¹, f → R⁻ᵀf, U → R⁻ᵀU. A general change cannot. One last row of pay 1 with feature 1 + ηt, seen at t = 1 or at t = −1, leaves the same D, f, U and no miss at η = 0, yet the right weights 1/(1 ± η) move opposite ways. So a network whose features learn has to keep its rows, or a fixed basis in which its features stay. With no miss left the error is still first order in the change of features.
+
+**From the solve to the loss against the Bayes agent** (Astra; steps checked by hand, full note to come, not refereed). Let the state be the full one, the Bayes worth lie in the fixed family at w*, γ = 1 with time in the state, and let act t be greedy for u_t. Three facts join:
+
+1. The act's true gap in Bayes worth at the next place is H(u*) − H(u_t) − ∇H(u_t)'(u* − u_t), the same bracket as in the solve, at most ½M|u_t − u*|², limits included.
+2. The sum S_t of x_i times the Bayes miss of row i is a fair game however the acts were chosen, so E|S_t|² ≤ tσ².
+3. If the rows read the wanted directions at a rate ∝ t, |(mean slope of the equations)⁻¹ in those directions| ≤ C/t between w* and the solution, then E|u_t − u*|² ≤ C²σ²/t.
+
+So the whole life's expected loss is at most (M C² σ²/2)(1 + log T), plus a bounded amount for doing one solve per row.
+
+**The premise that decides it is 3, and with belief in the state it is doubtful (lead).** Along the belief one life's spread grows like log t and not like t (the coin above), because a belief settles. So the rows of one life do not read those directions at rate t, and the bound does not apply to them as it stands. Either the worth along the belief comes from known structure, or the loss must be charged only where the errors still matter: a belief that has settled also stops needing worth at other beliefs. Which of the two is right is open.
