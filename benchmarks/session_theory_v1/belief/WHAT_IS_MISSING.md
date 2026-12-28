@@ -115,3 +115,26 @@ TD7 takes one critic update a turn and half an actor update, ours 8 and 4. Writt
 | v4, 8 / 4 / 4 | 126 | 1312 | 2385 | 3237 | 3772 | 4066 | 4480 | 4645 | 4815 | 4901 |
 
 Fewer updates are worse in all three (the .99 entry for turns 60,000 to 70,000 is a part block). TD7 gets twice our pay from an eighth of our critic updates, so each of its updates achieves far more. Why is the question of the bisection now running (Neon). Read from the code: `td7_consequenceq_v1` has one critic, not two, so the smaller of two critics is not needed in that form, and an earlier six-seed comparison found TD7 slightly better when it learns every other turn instead of in bursts between episodes, so a rule held still is not the cause.
+
+## It is the networks
+
+(Neon, `/var/tmp/oab/neon/bisect_v5_td7.py`; 100,000 turns, seed 1.) Both lives use all of TD7's learning rules: discount .99, delayed copies, smaller of two critics, replay by size of miss, one critic update a turn.
+
+| networks | mean return, episodes 1–10 | 11–20 | last printed* | job |
+|---|---|---|---|---|
+| v5's | 1900 | 4664 | 5226 | 49257 |
+| TD7's, encoder included | 3143 | 9063 | 9584 | 49256 |
+
+*The log prints every fifth episode, so the columns are the first ten printed episodes (to turn 46,000), the next ten (to 96,000), and the last one.
+
+With TD7's networks the harness reproduces TD7 (9,331 and 9,815 in the last 10,000 turns of the two noisy TD7 lives). With ours, the same learning rules give v5's old level. One life each, but a factor of nearly two.
+
+"The networks" is still a bundle: an encoder trained to predict the next place's code from place and act, whose codes feed critic and actor; division by the mean absolute value in place of layer norm; raw instead of normalised inputs; other activations and widths; two extra layers of depth on the way from act to worth.
+
+**Next split, guesses written before the runs** (lead). Mean return over the last 20,000 turns:
+
+1. TD7's networks with the encoder left at its random start: below 6,500 (65% sure). Then learning to foretell consequences is what matters, not the shape.
+2. v5's networks with the trained encoder's codes added as inputs: above 7,500 (55% sure).
+3. TD7's networks with v5's own learning rules (average pay, live targets, one critic, even replay, 8 / 4): above 7,500 (50% sure, a coin toss).
+
+If 1 and 2 both come out as guessed, the likely reading is that a worth which sees an act through what the act is foretold to do carries over from tried acts to untried ones. That reading would need its own test. Against it already: v4 judges acts through a learnt body and stalls, and TD7's skill at single acts was no better than v5's.
