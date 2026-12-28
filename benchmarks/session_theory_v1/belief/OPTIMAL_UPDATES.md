@@ -682,3 +682,25 @@ It says how much the best acts still to come depend on each direction of the unk
   The first part joins two misses of the *same* body, with the mean continuation between them. Drawing a new body each turn loses it. The rest is at most Hγ²L² E[h d (osc e + γdL osc r)], H = Σγ^j, L = Σ(γρ)^j, ρ the mean body's contraction, h and d the largest total-variation change of a landing and of its differences.
 - *That bound says nothing for a sure body with spread-out doubt:* two landings however close are at distance 1 in total variation. A finer distance needs something known about how smooth later worth is.
 - *A row teaches about a later test J only if E[J | row] is not constant.* Valid bodies alone do not give that. Two beliefs that agree on all lived landings and put opposite landings elsewhere score the same until a row tells them apart: the link must be in the law before the rows can grade it.
+
+**How much should a miss seen now change what is thought of an earlier act?** (Astra; checked by hand, not refereed). This is what λ in generalised advantage estimation (GAE) sets by hand.
+
+For a contrast A fixed in advance, with m_i = E_i A, δ_i the one-step miss of a fixed critic, η_i = δ_i − E_i δ_i the part not foreseen:
+
+    m_{i+1} − m_i = k_i η_i + u_i,    k_i = Cov_i(A, δ_i) / Var_i(δ_i).
+
+- *So the weight is a share:* how much of the miss's surprise is about A. It comes from the belief. It can be negative or above 1, it is 0 for a known repeat, and nothing makes it a power of the time between.
+- u_i is news in the landing that the number δ_i loses. It is 0 when all is Gaussian and linear and δ_i holds all the news. Using weights w_i instead costs exactly Σ E[(w_i − k_i)²Var_i(δ_i) + u_i²] in squared error.
+- *Example without any noise.* Act a = ±1, then b = ±1 at random, pay aθ + bξ; θ and ξ fixed, independent, variances v and s². The first act's advantage is γaθ and the miss is aθ + bξ. The right λ is v/(v + s²). A fixed λ can be worse than that by any factor. Seeing the same a with the other b shows θ exactly.
+- *The walk's sum of misses reads Q(s, a) − h(s).* The advantage also needs V(s) − h(s), which drops out only when acts are compared with each other. And a row already written into the belief is not fresh evidence a second time.
+
+**In a sure world the value equation itself has no noise** (lead; checked by hand, not refereed). For one way π, with the mean over the next act taken over π itself and not over the one act drawn,
+
+    pay_i = Q(s_i, a_i) − γ E_{a'~π} Q(s_i', a')
+
+holds *exactly* at every row for the true Q of π. Each row is one exact linear fact about one unknown function. A belief over Q can be conditioned on it directly.
+
+- No product of bodies appears, so nothing can blow up through the body, and the features need not be closed. The multi-step weights k_i come out of the conditioning, with no λ.
+- It is not the usual squared miss with a moving target: both sides of the row are the unknown. In a noisy world the fact holds only on average, and this use would be biased.
+- It reads rows of any age, under any acts, for the present π. When π moves the facts change with it: the same rows, reread with the new mean over acts. No belief over one Q says how Q for π and for the next π go together; that link is the body.
+- What it still needs is the law over Q: which places count as alike. The rows do not settle that (see the older and newer features on real lives).
