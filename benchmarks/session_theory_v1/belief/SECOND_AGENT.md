@@ -1191,6 +1191,25 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
 
   So early in life a belief need only give a few per cent to the other way being good, and the case for trying fades with the turns left, without anyone setting a schedule.
 - *A mean learning curve is not enough to decide it* (Astra; checked by hand). A safe way pays 1. The other pays aθ − 2a² for a in [−1, 1], one try shows θ, six turns are left. Belief A has θ = ±2, belief B has θ = 0 with chance .75 and ±4 with chance .125 each. Mean, spread, and the mean pay after the try (0, then .5) are the same. Under A the best to be had is .5, so never try. Under B it is 2 with chance .25: trying is worth −1 + 5·.25 = +.25, so try. What counts is E(best pay once known − pay of the safe way)₊, the part of the outcomes one would keep. The agent's own past gains alone do not fix it. It needs a law that ties what one way taught to what another may still hold.
+- *Correction to the last column of the table above.* The chance that pays for the try assumes a failed try costs no more than the deepest loss of a successful one, so that the agent knows when to give up and gets its old way back. If the good case wins G net and every other case loses at most C, a chance above C/(G + C) is enough. Believing the good gait exists, without such a bound on failure, is not (Astra).
+- *Nothing seen inside the band of acts tried can say what lies outside it* (Astra; checked by hand). Let the landing be θψ(a), with ψ smooth, zero on the whole band and one at a = 1, and let the pay be c + landing − a². Every row and every slope inside the band has the same law for θ = 0 and θ = M, so any history that stays inside leaves the odds between them exactly where they were at birth. The best ways differ by at least M − 1 a turn. So no fit, small miss or smoothness inside the band certifies that nothing better exists. The chance of a far better way comes from what the agent held at birth, and from how its body ties untried acts to tried ones.
+- *What the spread of pay does bound* (Astra; `checks/gap_law.py`). On a sure body with age in the place, let A(x,a) = φ(x,a)'w be the gain of an act over the held noisy rule p. Let G be the sum of φφ' over the turns under p, and h the sum of φ under another rule. Then the other rule's extra pay is h'w, and w'Gw is the variance of p's total pay from the start. So the extra is at most √(h'G⁺h · that variance) if h lies in the range of G. Whatever part of h lies outside is not graded at all. On 2,000 small bodies the extra never passed .55 of this ceiling. These are true averages, not estimates: a direction missing from the rows must not be given width zero.
+- *A far better way that no slope at zero practice can see* (Astra's example; `checks/gap_law.py`). Effort A in [−1, 1] is chosen once an episode, t = A². It gives a reading Y = Aθ + noise of variance s², and pays c + AY − dt − kt²/2. The held way is A = 0, and θ ~ N(m, P) with m < d. Standing still is then a strict local best, yet once θ is known the best way wins F(θ) = [(θ−d)₊² − (θ−d−k)₊²]/2k.
+  - Write B(v) for the mean of F when the agent's mean for θ is still to move by variance v. Readings of total size T give v = R(T) = P²T/(s² + PT).
+  - Holding t for j of n uses and then acting on the new mean is worth (n−j)B(R(jt)) − j[(d−m)t + kt²/2]. Draws agree on four cases.
+  - No rule, however it adapts, wins more than the sum of B(R(j)) for j = 1 to n−1, because that hands it the best readings free.
+  - B is flat at v = 0 to every order. So the slope of worth at A = 0 shows only the cost, even under the right belief.
+- *The slope is not flat once some practice is already coming.* B'(v) = [Φ((d+k−m)/√v) − Φ((d−m)/√v)]/2k: half the chance, over k, that the coming readings leave the mean where the choice of effort is still open. With m = 0, d = 1, k = .5, P = 2, s = 1, n = 100, j = 10:
+
+  | t already held | gain side of the slope | cost side | worth of the way |
+  |---|---|---|---|
+  | .002 | .5 | 10.0 | −.02 |
+  | .005 | 27.6 | 10.0 | −.02 |
+  | .02 | 127 | 10.1 | +1.3 |
+  | .1 | 38.5 | 10.5 | +6.5 |
+
+  Below some practice the slope says stop, above it the slope says more. With P = .5 it says stop at every t in the script's list, up to .3. What must be priced is therefore the practice held over many coming uses, not one more act from rest. That a gait has such a starting point within reach of the agent's own acts is not shown.
+- *What this asks of the next agent.* Two things our critic lacks: a birth belief that keeps some chance on directions its rows have not touched, and a price on practice carried over many episodes. The rows cannot set the first by themselves. They could inform it only under a further premise, that the surprises met when leaving the tried band early in life resemble those still to come.
 
 **What this says about the agent.**
 
