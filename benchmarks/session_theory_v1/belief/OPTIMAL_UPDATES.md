@@ -48,4 +48,15 @@ It does not yet cover our case. Refactoring the uncertainty after each row is a 
 
 Keep, beside the weights, how uncertain each direction of them still is, and write every row once with the resulting gain. The whole net has to take part, not the last layer. A full P for some 10⁵ weights is out of reach. A factored one per layer costs about as much as a few passes. That would replace 8 × 256 replayed rows a turn by one, so it bears on speed as well.
 
-Whether one pass suffices in a net whose features move is not known. It can be tested on a recorded life: miss on the next row, and slopes against the simulator, for the one-pass write and for the replayed Adam body on the same tape.
+**First attempt: it failed** (Neon, `bamdp/one_pass_kekf_body.py`, job 49213; conditions for dropping it were fixed before the run). One write per row through all layers, one uncertainty factor pair per layer, row noise read from the net's own misses, on v4's recorded life of 100,000 rows, against v4's replayed Adam body on the same rows.
+
+| | one pass | replayed | bar for dropping |
+|---|---|---|---|
+| miss on the next row, second half of life | .329 | .075 | more than 1.5 times |
+| cosine of pay slope with the simulator, episodes 10 / 19 / 29 / 39 / 49 | .18 / .26 / .28 / .26 / .23 | .57 / .63 / .69 / .83 / .81 | .15 lower at three |
+| squared miss over stated variance (honest: 1) | .26 | – | outside .3 to 3 |
+| time a row (uncompiled for the one pass) | 2,510 us | 1,666 us | – |
+
+All three bars are crossed, so this version is dropped. It does not refute updating by uncertainty. The body is deterministic, so its true row noise is near zero, and yet the net settled on a noise of .25 to .45 in units of the rows' own spread. It may be booking its own model error as noise, which lowers the gain, which keeps the error. That is a guess, not tested. What is shown is that a factor pair per layer with noise read from misses is not a usable stand-in for the full belief here.
+
+So the claim "an optimal agent has no learning rates" stands as theory, and we have no cheap net that lives up to it.
