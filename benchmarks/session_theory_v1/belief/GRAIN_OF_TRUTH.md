@@ -1,6 +1,6 @@
-# Maximising the full worth under a belief that gives the truth some weight
+# If the truth can be tested cheaply, a maximiser does nearly as well
 
-(Astra; proofs complete below, checked by hand by the lead. Not machine-checked.)
+(Astra; proofs below, checked by hand, main part refereed independently: every equation is right.) **What it is:** if some rule can test the truth at a bounded price, an agent that does at least as well as that rule under a belief giving the truth weight w loses at most ε + ((1 − w) C + δ)/w. **What it is not:** it supplies neither the test nor the maximiser. It converts the problem, it does not solve it.
 
 A belief q over bodies gives weight w to the true law p: q = w p + (1 − w) r. p may itself be a prior, one body, or a small set of bodies. J_b(π) is the expected pay of a rule over the whole life under law b. Rules may depend on everything lived so far, so learning is part of the rule. V(b) = max over rules of J_b. The agent follows π_q, a rule with J_q(π_q) ≥ V(q) − δ.
 
@@ -12,9 +12,9 @@ Suppose some rule σ comes within ε of the best under the truth, J_p(σ) ≥ V(
 
 *Proof.* J_q(π_q) ≥ J_q(σ) − δ. Both sides split as w J_p + (1 − w) J_r, so w [J_p(σ) − J_p(π_q)] ≤ (1 − w)[J_r(π_q) − J_r(σ)] + δ ≤ (1 − w) C + δ. Divide by w. ∎
 
-The rule σ is only used in the proof. The agent does not look for it, and need not know p, C or w. σ is typically "live as if p were true, and go back to π_q's way once the rows contradict p". C is then what is lost before one can tell, plus what cannot be won back.
+The rule σ is only used in the proof. The agent does not look for it, and need not know p, C or w. It must be named beforehand for the bound to say anything: with σ = π_q afterwards it is trivially true. σ is typically "live as if p were true, and go back to π_q's way once the rows contradict p". C is then what is lost before one can tell, plus what cannot be won back. It can grow with life even if every act can be undone: where the try is noisy and the safe act shows nothing, the price over w was 3.1, 3.5, 5.9, 7.5 at 6, 11, 50, 200 turns.
 
-**If w stays fixed and C, ε and δ do not grow with the length of life, neither does the loss.** No condition says that the agent's habit must show its errors. A blind habit is ruled out by the maximisation itself.
+**If w stays fixed and C, ε and δ do not grow with the length of life, neither does the loss.** No condition says that the agent's habit must show its errors. A blind habit is ruled out by the maximisation itself once life is long enough that w times the gain exceeds the cost of a try.
 
 *Sharp example.* One place that always returns, T turns, a known safe act paying g, and an act that pays a > g under p and 0 under r. An agent that stays with the safe act must have w T (a − g) ≤ (1 − w) g + δ. Take δ = 0. With pay in [0, 1] its whole loss is at most T(1 − w)/[wT + 1 − w], below (1 − w)/w for every T.
 
@@ -36,15 +36,42 @@ So δ need not be the shortfall against the best rule. **The agent has to be at 
 
 The right side is what q would pay to be told at birth which of the two holds. The proof is the definition of J_q. A little weight on the truth is not enough by itself: if the good act cannot be undone and is ruinous under r, staying safe is optimal for q, and the loss under p can be (1 − w) T.
 
+## Tried on exact cases (referee; σ is the best rule under the truth, so ε = 0)
+
+| case | turns | w | true loss | C | bound |
+|---|---|---|---|---|---|
+| blind habit: a try is good with chance .9, agent thinks .01 | 50 | .011 | 44.9 | 1 | 89 |
+| same | 99 | .011 | 89.0 | 1 | 89 |
+| same | 1,000 | .011 | 0 | 1 | 89 |
+| safe act teaches half as much | 11 | .31 | .50 | 1.38 | 3.1 |
+| same | 200 | .31 | .61 | 1.41 | 3.1 |
+| fee for later learning | 4 | .1 | .22 | .03 | .27 |
+
+In the second kind of case the earlier bound (`LOSS_FROM_BELIEF.md`) gave 6,795.
+
+## Many unknowns
+
+Rough orders only: life pay 10⁶, w ≈ ρ^d for d unknowns known to a relative width ρ, a misfit costing a share ρ² of pay, C fixed. Best bound as a share of life pay:
+
+| unknowns | C = 100 | C = 10,000 (an episode) |
+|---|---|---|
+| 1 | .4% | 8% |
+| 5 | 13% | 48% |
+| 10 | 34% | 72% |
+| 100 | 92% | 99.6% |
+
+It says something for a handful of unknowns and nothing for a network's weights taken one by one. The number of unknowns enters only through surprise: if the true bodies are drawn from a law with at most twice the agent's density, w is ½ in any dimension, and the promise is then an average over that law. **So the bound rewards a belief that already leans towards real bodies, not one that is open to everything.**
+
 ## What it says about the goal
 
-- Three things carry an optimal-approximate agent: some weight on the truth (w), acts whose harm can be undone (C), and maximising a worth that contains the whole remaining life, learning included (δ). Good forecasts of the rows seen are not on the list. They enter through q being updated by Bayes' rule.
-- Trying new things comes out of the maximisation. No bonus, noise or stage is added.
-- An agent whose worth leaves out later learning or time left can have a large δ, and then the bound says nothing for it. Every agent we have built leaves both out. (It need not matter: with one place and a known body δ is zero.)
+- Four things together are enough: weight on the truth (w), a truth that can be told apart cheaply and tries that can be undone (C), a tester near the best (ε), and doing at least as well as it (δ).
+- Good forecasts are not a separate condition because w already forces them: the KL of the life's rows is at most log(1/w). For an approximate agent they stay the main visible evidence about its belief.
+- Trying new things comes out of maximising the full worth, with no bonus, noise or stage. But computing that worth is the exploration problem. The difficulty has moved into δ, it has not gone.
+- Leaving out later learning or time left can make δ large. Every agent we have built leaves both out, and none has a known small δ. (It need not matter: where all acts teach alike, leaving out learning costs nothing.)
 
 ## What is open
 
-- δ is divided by w. An approximate maximiser is only covered if it is accurate on the scale of w. This is the hard part.
-- For a continuous belief take p as the bodies near the true one. w is then the weight of that neighbourhood and ε what its spread costs. In a body with many unknowns w can be tiny. The bound then holds on average over that neighbourhood. For the one true body θ add V(θ) − V(p) + J_p(π) − J_θ(π), which needs pay to change little between neighbouring bodies under the same rule. With exact continuous readings that can fail, since two close bodies are told apart and the rule reacts.
-- In HalfCheetah a new episode starts every 1,000 turns, so a fall costs at most the rest of an episode. That suggests a C that does not grow with life for a rule that can be judged within a few episodes. Not proved. A network can also damage itself by what it learns from a try, and resets do not undo that.
-- A network's update is not Bayes' rule, so q at birth does not fix what the agent does later. That gap sits in δ too.
+- **δ over the whole life must be below w times the loss one accepts.** With 10 unknowns and C = 100, a loss under 10% needs δ below about 180 out of 10⁶.
+- If p is one body, the loss is against an agent that knows the body. If p is a neighbourhood or a prior, it is against the best learner and averaged over p; the share of p losing more than λ, against knowing the body, is at most (average loss)/λ. No single body of a continuous belief is promised anything.
+- In HalfCheetah a new episode starts every 1,000 turns, which limits what a fall costs. With 100 episodes and C of one episode the bound falls below half of life's pay only if w is above about 2%. A network can also damage itself by what it learns from a try, and resets do not undo that.
+- q is the analyst's here. For a network the statement has content only once its actual behaviour is shown to match a named tester under a named belief.
