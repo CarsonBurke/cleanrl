@@ -79,3 +79,7 @@ for P2 in (.5, 2.):
     cap = (n-j)*(P2-u)**2/s**2*np.exp(-x*x/(2*u))/(2*np.sqrt(2*np.pi*u))
     up = (gain > cost) & ok; edges = np.flatnonzero(np.diff(up.astype(int)))
     print(f"P={P2}: slope upward on {int(up[0])+int((np.diff(up.astype(int))==1).sum())} interval(s), t from/to {np.round(T[edges]/j,4)}; cap peaks {cap.max():.3f} at v={u[cap.argmax()]:.4f}, cap>=gain {bool((cap>=gain-1e-12).all())}")
+
+print("\nsame total practice T=1, P=2, n=100, uses j of size 1/j (referee)")
+print({j: round(float((100-j)*Bf(R(1., 2., s), m, d, k)-j*C(1/j, m, d, k)), 2) for j in (1, 2, 10, 50)})
+print("one use of t=.001 as reading noise falls:", {q: round(float(99*Bf(R(.001, 2., q), m, d, k)-C(.001, m, d, k)), 3) for q in (1., .1, .01, .001)})
