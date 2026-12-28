@@ -136,37 +136,39 @@ So lived rows fix L only as far as the belief gets the body's slopes right. In `
 
 ### What remains unknown on an exact tape is slopes, and one path does not show their worth
 
-(Astra, `proofs/AstraMixedSlope.md`; main steps checked by hand, not yet refereed.)
+(Astra, `proofs/AstraMixedSlope.md`; refereed.)
 
-- **Every body still possible repeats the old life exactly,** if rows are exact, as HalfCheetah's are, and the same rule runs from the same start. So nothing is uncertain about the lived walk. What is uncertain is how it would have changed: the body's slopes at the lived places. The learnt function's covariance with a new row is 0 at each lived place, and its slope there need not be.
-- **For a body linear in its unknowns, the slope g of the lived stretch's pay in the rule's settings is a polynomial in them,** with at most one factor a turn. The worth of a reading Y then has an exact finite formula. One derivative at the mean body gives it exactly only if the uncertain slopes at different turns are independent and Y bears on one of them. With g = Z₁Z₂ and Y = (Z₁ + Z₂)/√2 that derivative is 0 and the worth is ¼. The bound for the general case grows with the product of the slopes along the walk.
+- **Every body still possible repeats the old life exactly,** if rows are exact given what the agent sees (nearly so for HalfCheetah) and the same rule runs from the same start. So nothing is uncertain about the lived walk. What is uncertain is how it would have changed: the body's slopes at the lived places. The learnt function's covariance with a new row is 0 at each lived place, and its slope there need not be.
+- **For a body linear in its unknowns, the slope g of the lived stretch's pay in the rule's settings is a polynomial in them,** with at most one factor a turn. The worth of a reading Y then has an exact finite formula. One derivative at the mean body gives it exactly if g is linear in the unknowns, or if the uncertain slopes at different turns are independent and Y bears on one of them. With g = Z₁Z₂ and Y = (Z₁ + Z₂)/√2 that derivative is 0 and the worth is ¼. The bound for the general case grows with the product of the slopes along the walk.
 - **Contacts can hide the whole of it.** For pay max(ψ − Z, 0) at ψ = 0 the slope in ψ jumps as Z passes 0. Its derivative in Z is 0 almost everywhere, while the true link is −1/√(2π).
-- **It prices the lived stretch again, not the next one.** If the rule moves the place to x = ψ, where pay is xM(ρX + √(1 − ρ²)Z) − x²/2, no lived row tells ρ = 0 from ρ = 1, and having read X is worth ρ²M²/2. That link must come from the belief.
+- **Lived rows cannot price a moved place.** If the rule moves the place to x = ψ, where pay is xM(ρX + √(1 − ρ²)Z) − x²/2, no lived row tells ρ = 0 from ρ = 1, and having read X is worth ρ²M²/2. That link must come from the belief.
 - **Many readings before one choice** are worth the sum of the variance each takes off, given those before it. An exact repeat adds 0. When the choice itself changes from turn to turn, adding up full future worths is not valid.
 
 **What I take from this:** following slopes along one path is exact mathematics and a poor way to build the agent here. It needs slopes the belief gets only partly right, it multiplies them over a thousand turns, and it can miss contacts altogether.
 
-### The same price from value functions, without following slopes along a path
+### The same price from value functions
 
-(Astra; main identity checked by hand, not yet refereed.) Start from a fixed place and memory. Let Y be a reading of the body, separate from later chance once the body is given, and f(Y) any function of it with mean 0 and variance 1. Along the walk to come let m_i be the belief's mean of f(Y) after i turns, m₀ = 0. For any fixed worth of places h, 0 at the end, put
+(Astra and the referee; refereed, checked numerically on a hand-made two-turn body.) Start from a fixed place and memory. Let Y be a reading of the body, separate from later chance once the body is given, and f(Y) any function of it with mean 0 and variance 1. Along the walk to come let m_i be the belief's mean of f(Y) after i turns, m₀ = 0. For any fixed worth h of place and memory, 0 at the end, put
 
     k_i = m_{i+1} [pay_i + h_{i+1} − h_i].
 
-Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* m_{i+1} may be replaced by f(Y) inside the mean, and the brackets then add up to pay less h at the start, which is fixed. So the slope of this sum in ψ is Cov(g, f(Y)), g the slope of *mean* pay. Given the history, the mean of k_i is
+Then **E Σ k_i = E[f(Y) J(ψ, θ)]** exactly. *Why:* the bracket is known by turn i + 1, so m_{i+1} may be replaced by f(Y) inside the mean, and the brackets add up to pay less h at the start. If the start, the belief there and Y do not depend on ψ, the slope of the sum in ψ is Cov(g, f(Y)), g the slope of *mean* pay. With K fixed and no limits, the worth of Y is ½ Σ_j |K^−½ Cov(g, f_j)|² over a full orthonormal set of f_j. The straight one alone gives a lower bound, exact when the mean of g is linear in Y.
 
-    m_i × (h's ordinary miss)  +  Cov_i( f(Y), pay_i + h_{i+1} ).
+**All candidate rows at once.** If Y = φ(z)'θ + noise, then Cov(Y, J) = φ(z)' Cov(θ, J), and with μ_i the belief's mean of θ after i turns
 
-The second part is a one-step read of the belief at the place in hand. **So how much a reading tells about the way of acting is itself an ordinary value function, of that covariance.** With K fixed, the worth of Y is ½ Σ_j |K^−½ Cov(g, f_j)|² over a full set of such f_j. The straight one alone gives a lower bound, exact when the mean of g is linear in Y.
+    Cov(θ, J)  =  E Σ (μ_{i+1} − μ₀) [pay_i + h_{i+1} − h_i],
 
-If l is a fitted value of the k's, with one-step misses e, the error in Cov(g, f(Y)) is exactly how the change of rule moves the places visited, applied to e. It grows with **how long the walk remembers a nudge**, not with products of slopes. For a rule without chance in a body without chance that need not be finite in general, and noise must not be added to make it so.
+exact for every h, with no slopes and nothing dropped. **In words: weigh each turn's surprise in worth by how far the belief has moved since now.** What moved the belief and what pay turned out to be are tied through the body, and this reads the tie.
 
-**What this suggests (the lead's reading, not proved).** If the body is linear in unknown weights with features φ and landings Y = φ(z)'θ + noise, then to first order Cov_i(Y, pay_i + h_{i+1}) is φ(z)'C φ(z_i) times the slope of [pay + h] in the landing. The sum over later turns then has one part that does not depend on Y,
+**The same by slopes,** using Gaussian landings and the *mean* slope of [pay + h] over the landing, h's change through the next memory included. Two pairings are right: the belief's covariance *at that turn* with worth under the belief, or *today's* covariance with worth for a known body, averaged over bodies. Today's covariance with worth under the belief, which the lead first wrote here, counts the same knowledge twice. If θ is landed on exactly and paid at each of T turns, that gives T(T + 1)/2 for a true T.
 
-    Ψ(x) = E Σ φ(z_i) ⊗ slope of [pay + h] at landing i,
+**What must not be dropped or claimed.**
 
-a vector-valued worth of places that could be learnt from lived rows as h is. It would answer for every candidate row at once: *where later pay will lean on what is not yet known.*
-
-**Limits.** All means are under the belief, and one life has one body, so rows as they came do not average over θ. Landing slopes must again be right, though only one step at a time. The belief must be honest away from the path, which none we measured was.
+- With h frozen, its miss is 0 at today's ψ, but the miss's *slope* in ψ is not. Turn 1 lands on θ, turn 2 pays ψθ, ψ₀ = 0: h = 0 is exact, every one-step covariance is 0, and Cov(g, θ) = 1. That is "what I learn on the way tells me how to act".
+- One life has one body, so its rows alone show no covariance with θ. The means must come from the belief, or one must accept the slope at one body, which is right if J is linear in θ.
+- Errors of a fitted value come in through how a change of rule moves the places visited. With no chance in body or rule, as here, that move is again a product of slopes along the walk. Noise must not be added to make it look better.
+- The walk in J does not know Y. After a real reading the rule reacts to it even at the same ψ, and that is not in this price.
+- There is one number per unknown weight, and one per weight and setting for the slope.
 
 ## Which doubt a try resolves: line and leftover
 

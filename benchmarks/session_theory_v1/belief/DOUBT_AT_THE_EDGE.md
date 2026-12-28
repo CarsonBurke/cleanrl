@@ -116,3 +116,30 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 - The cuts are for measuring. An agent should not have them.
 
 *Limits.* Five related lives, one body, two better gaits to compare with, and averages over lives are ruled by the worst ones.
+
+## Measured: what a belief says far ahead shows its honesty, what it says of the next row does not
+
+(Neon, job 49288, guesses written first.) No region is hidden here. Each belief is frozen at turn t of a life, having learnt from 8,192 rows before t, and foretells rows a while later at their true places, one step at a time. "Improving" is v4 and three twins, though one of those stops improving after turn 20,000; "stuck" is the twin that never got past 1.8 a turn.
+
+| improving lives, frozen at | rows later | line + function beats all weights | score, nats a turn: last layer / all weights / line + function | mean size of z of an episode's pay: same three | miss over stated, line + function |
+|---|---|---|---|---|---|
+| 10,000 | 100 | 4 of 4 | −13.8 / −20.6 / **−22.8** | 6.5 / 1.4 / .5 | 1.00 |
+| | 10,000 | 4 of 4 | 29.6 / −1.0 / **−13.4** | 42 / 5.8 / 1.4 | .99 |
+| | 40,000 | 4 of 4 | 175 / 31.9 / **−6.9** | 81 / 11 / 2.3 | .99 |
+| 20,000 | 100 | 2 of 4 | −20.2 / **−25.2** / −24.5 | 6.7 / 1.8 / .8 | 1.05 |
+| | 10,000 | 3 of 4 | 15.8 / −12.0 / **−15.2** | 24 / 4.6 / 1.0 | .98 |
+| | 40,000 | 4 of 4 | 108 / 11.4 / **−9.3** | 51 / 9.3 / 1.4 | .86 |
+| 40,000 | 100 | 0 of 4 | −25.7 / **−31.2** / −25.5 | 2.5 / 1.3 / .9 | 1.03 |
+| | 10,000 | 1 of 4 | −9.9 / **−22.4** / −19.7 | 12 / 2.4 / .7 | .96 |
+| | 40,000 | 4 of 4 | 51.4 / −3.4 / **−10.3** | 36 / 5.5 / .9 | 1.02 |
+
+- **Forty thousand turns ahead line + function wins in all 12 improving cases, and it is honest there:** misses as large as stated, the episode's pay .9 to 2.3 of its own standard deviations off. The last layer is 36 to 81 off.
+- **So a life does hold the evidence for an honest belief, if the belief is scored on what it said long before.** At turn 40,000 the next hundred rows prefer all weights 4 times of 4, the rows 40,000 later the other 4 of 4.
+- The stuck life prefers line + function when frozen at 10,000 and 20,000, at every distance, and all weights when frozen at 40,000. That it has nothing to teach is not what was found.
+- Early on, line + function wins even on the next rows, so the change with distance is clean only from 20,000 on.
+
+*Guesses.* The lead's: the order flips by 10,000 turns in improving lives (held frozen at 10,000, mostly at 20,000, failed at 40,000), not in the stuck one (failed), z of line + function 2 to 4 at 40,000 (it did better but for one). Neon's: no flip at short distances (failed at 10,000, in part at 20,000), flips at long ones from 10,000 and 20,000 (held), few flips from 40,000 (held at 10,000 turns, failed at 40,000), stuck life does not flip at 20,000 (failed).
+
+**It is a sign, not yet a bound** (Astra). Foretelling single steps at the true places is not the promise a fixed body makes about a whole walk. *Example:* two signs are shown, paid 1 if equal, against a safe .75. They are independent; the belief says they are the same. Frozen at the start and told only the place, it foretells each sign perfectly. Its promise is 1 and the truth ½. What bounds the loss is the score of each step given all answers so far, summed along *both* ways compared. A life has the rows of one of them.
+
+*Limits.* Five related lives on one body, one learning run each. Later rows come from the agent's own later gaits, not from an unrelated one: at a better gait from another life z was 3.5 and 6.1.
