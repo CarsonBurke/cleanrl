@@ -60,3 +60,19 @@ Keep, beside the weights, how uncertain each direction of them still is, and wri
 All three bars are crossed, so this version is dropped. It does not refute updating by uncertainty. The body is deterministic, so its true row noise is near zero, and yet the net settled on a noise of .25 to .45 in units of the rows' own spread. It may be booking its own model error as noise, which lowers the gain, which keeps the error. That is a guess, not tested. What is shown is that a factor pair per layer with noise read from misses is not a usable stand-in for the full belief here.
 
 So the claim "an optimal agent has no learning rates" stands as theory, and we have no cheap net that lives up to it.
+
+## If the rule can be rewritten freely each turn, its old weights are worth nothing
+
+(Astra; checked by hand, not yet refereed.) Let each turn set the actor's weights to any v, act by π(z; v), and set them anew next turn. Going backwards from the last turn, the most that can still be earned depends on z = (place, belief) and **not on the old weights**. So:
+
+- **There is no best update of the actor apart from the best act now.** A write is worth Q(z, π(z; v)), nothing more. Its bend is that of this one act seen through the weights, at most 6 directions here, and nothing is summed over places still to come. The lead expected such a sum. It belongs to another case, below.
+- **The actor's weights are a store for work already done,** not part of the state. The body's weights and their uncertainty are.
+- A limit on the act, or a net whose act no longer moves with its weights there, still costs.
+
+**If a write must last,** because later turns cannot redo it or can only do so by a set rule, later turns do enter. Let the pay of the whole life be J0 + f'd − d'Kd/2 in the present write d₀ and later ones d_F. A write that is never revised uses its own bend K₀₀. With later writes free to make up for it, the best present one is
+
+    d₀ = K_eff⁻¹ f_eff,   K_eff = K₀₀ − K₀F K_FF⁻¹ K_F0,   f_eff = f₀ − K₀F K_FF⁻¹ f_F.
+
+K⁻¹ × the *change* in slope, as above, supposes the old slope was already zero and the surface quadratic.
+
+**One slope never tells the size of the step.** For Q = ua − ka²/2 at a = 0 the slope is u for every k and the best move u/k. So the step must come from Q itself, as a function of the act, and not from a slope with a rate beside it. That is the sense in which a learning rate is not optimal: it stands in for a bend nobody looked at.
