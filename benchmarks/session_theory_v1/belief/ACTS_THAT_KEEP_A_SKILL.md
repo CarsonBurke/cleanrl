@@ -1,6 +1,6 @@
 # An act worth taking for what it shows, and a skill that dies without it
 
-Body and exact solution by Astra; the unstable-rest objection and the threshold by the lead, confirmed by Astra. By hand and by value iteration, not in Lean. The agents here are **told the body**; learning it is discussed last.
+Body and exact solution by Astra; the unstable-rest objection and the threshold by the lead, confirmed by Astra. By hand and by value iteration, not in Lean. Refereed by check-rotation. The agents here are **told the body**; learning it is discussed last.
 
 ## The body
 
@@ -48,16 +48,24 @@ Saving a turn, as a share of .25 (`bamdp/skill_check.py`; short-sighted agent st
 - A lack of trying need not be a failure to start. An agent paid only for the present can *lose* a skill it had, for good, though nothing in the body changed.
 - Noise at birth doesn't rescue it above the threshold.
 - The act is unusual only against what this turn asks for: it is a fixed, sizeable move kept up for ever.
-- **w unknown, d known:** Astra argues the total loss of learning w stays bounded for w in [.8, 1] at d = .3, by the exact intervals of ONE_LIFE_BOUNDED_LOSS.md. Not refereed.
+- **w unknown, d known**: the total loss stays bounded, for each w in [.8, 1] at d = .3. Every act but the last shows fully, and a turn's loss is at most (error of w)^2/k.
 - Ground that can teach something new every turn, for ever, is assumed.
 
 ## Finding out how large an act must be
 
-Now d is unknown as well. The best act sits at a kink, so an error in d costs in proportion to its size, and Astra argues by hand that for .8 <= w < 1 no agent can lose less than order log T on average over a density of d, and that acting on **posterior means** reaches that order. (Not refereed yet.) The agent is the rule above with E[d | past] and E[w | past] in place of d and w. Nothing in it asks for a trial.
+Now d is unknown as well. The best act sits at a kink, so an error in d costs in proportion to its size. For .8 <= w < 1 **no agent loses less than order log T** on average over a density of d, even if told w and T (`proofs/AstraSaturateLower.md`), and **acting on the posterior means of d and w reaches that order** from any smallest d above zero (`proofs/AstraSaturateMean.md`). Both refereed. The agent is the rule above with E[d | past] and E[w | past] in place of d and w. Nothing in it asks for a trial.
 
-*Why the mean corrects itself* (Astra). Under an honest belief E|d - m| = 2 E (d - m)_+ for m the posterior mean, so only acting too small has to be paid for in the proof. An act that is too small shows less than it should, and the next patch tells: with chance in proportion to the shortfall, one such row rules out at least half of what lies between. This speaks of the average over the prior. It isn't a bound for each d.
+*Why the mean corrects itself* (Astra). Under an honest belief E|d - m| = 2 E (d - m)_+ for m the posterior mean, so only acting too small has to be paid for in the proof. An act that is too small shows less than it should, and the next patch tells: with chance in proportion to the shortfall, one such row rules out at least half of what lies between. An act on a dull cue *is* the mean, so the shortfall that gives itself away is this agent's own.
 
-*Simulated* (`bamdp/skill_mean.c`; w told, d drawn uniformly on [.05, .35], 80 lives in two batches of 40, exact posterior on 48 points; total loss against the agent told d, moving never costs .25 a turn):
+| Holds for each body | Holds only on average over the prior |
+|---|---|
+| the best act and the short-sighted collapse | the mean agent's O(log T), and any claim about the Bayes agent |
+| the sum of the mean agent's shortfalls (d - m)_+ is O(log T), for w < 1 | overshoots equal shortfalls |
+| | the lower bound; for almost every d no agent stays below a positive multiple of log T for ever |
+
+With w unknown too, the prior on w needs E (1 - w)^(-1/2) finite, apart from an atom at w = 1. The lower bound's constant is about .001 per unit of log T: these are rates, not sizes.
+
+*Simulated* (`bamdp/skill_mean.c`; w told, d drawn uniformly on [.05, .35], 80 lives in two batches of 40, posterior on 48 points spread afresh over what is still allowed each turn; total loss against the agent told d, moving never costs .25 a turn):
 
 | | 256 turns | 1,024 | 4,096 |
 |---|---|---|---|
