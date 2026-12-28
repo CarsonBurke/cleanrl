@@ -42,7 +42,7 @@ The update by uncertainty was in our results for the belief from early on, and t
 
 The number of weights and of rows enters only through l and u. Nothing shows that one factor per layer keeps u/l bounded as a net or its tape grows. A factor of 2 either way costs at most 56% more than Bayes' own loss, a factor of 10 at most 24.5 times it.
 
-It does not yet cover our case. Refactoring the uncertainty after each row is a new approximation every time, and in a life the acts do decide what is read. When they do, the ratio to Bayes' loss has no bound that depends on l and u alone (refereed), though the extra loss itself stays within that factor of the loss before any row was read.
+It does not yet cover our case. Refactoring the uncertainty after each row is a new approximation every time, and in a life the acts do decide what is read. When they do, the ratio to Bayes' loss has no bound that depends on l and u alone (refereed), though the expected extra loss is still at most that factor × the number of readings × the loss before any row was read.
 
 ## What follows for a network
 
