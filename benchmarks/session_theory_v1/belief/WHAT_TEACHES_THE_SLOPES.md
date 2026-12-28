@@ -268,7 +268,7 @@ The two-pay reading was tried on the six agents: the slope of the older actor's 
 | nudge2 ep39 | .28 ± .09 | .12 ± .00 | .12 | .24 | .23 | .20 |
 
 - **The whole move gains well under what its slope promises, in five of six**: .17 to .47 of it. Worth bends down along the move.
-- **The critic's slope is not clearly wrong in five of six** (within two of the truth's errors, which are wide), and claims for the whole move lie between the true gain and the true slope in those five. So the overclaim may be mostly a *bend the critic does not know of*, and less a wrong slope. Only nudge2@19 has a plainly wrong slope.
+- The critic's slope is within two of the truth's errors in five of six, but those errors are wide. *I read this as a bend the critic does not know of. Job 49321, below, measured the line itself and does not bear that out*, except in v4@19.
 - **The plain two-pay reading does not give the slope**: too low in both v4 agents by 4 and 2 errors. That it lies near the *gain* of the whole move in five of six looks good and has no reason behind it: it is an estimate of the slope that comes out too small. Its weight g misses its own equation by 15 to 26% on held-out walks.
 - Adding the critic brings it to the slope about as well as the critic alone, so it adds nothing visible here.
 - *Rows needed* for an error of half the gain, at the present weight: median about 1,700 if independent, 2,400 to 10,000 in whole walks. This counts noise only, not the error of g.
@@ -314,3 +314,26 @@ The critic's features are frozen at the older checkpoint. Its sizes are fitted o
 - *What the comparison does not settle.* Reading once, frozen features and fresh sizes all changed together, and v4's critic had no act input. This is evidence against this reader, not against using each row once.
 
 Guesses beforehand. Lead: reading once nearer the truth in 4+ (55%, wrong, two); squared miss above 2 in 4+ (65%, wrong, three); nearer 1 with sizes learnt in order in 5+ (75%, right, five); landing valued after the write nearer 0 in 4+ (55%, wrong). Neon: 4 (wrong); 4–5 (wrong); 5–6 (right); 4–5 (wrong).
+
+## Does the actor go too far? The worth along the move (job 49321, script by Neon)
+
+The true worth, and the critic's claim, at nine points on the line from the older actor (t = 0) through the newer (t = 1) and on to t = 2. 1,024 common starts, common act noise, 200 turns; per turn, against t = 0. Not refereed.
+
+| agent | true, t = .1 | .5 | .75 | 1 | 1.25 | 2 | claim, t = .1 | .5 | .75 | 1 | 1.25 | 2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v4 ep19 | .089 | .33 | **.34** | .18 | −.15 | −1.37 | .081 | .34 | .44 | **.48** | .44 | .06 |
+| v4 ep39 | .118 | .38 | .49 | **.55** | .46 | −1.52 | .110 | .45 | .57 | **.62** | .58 | .03 |
+| nudge1 ep19 | .029 | .11 | .13 | **.13** | .09 | −.65 | .035 | .14 | .18 | **.19** | .18 | .01 |
+| nudge1 ep39 | .025 | .10 | **.11** | .11 | .06 | −.64 | .034 | .14 | .18 | **.20** | .19 | .04 |
+| nudge2 ep19 | .020 | .06 | **.06** | .05 | .01 | −.23 | .033 | .14 | .18 | **.20** | .19 | −.01 |
+| nudge2 ep39 | .017 | .08 | .10 | **.12** | .10 | −.23 | .033 | .14 | .18 | **.19** | .18 | −.02 |
+
+Errors of the true worth are .002 to .013 up to t = .75, up to .02 at 1 and .025 at 2.
+
+- **The actor goes about the right distance.** On this grid the true worth peaks at t = .75 or 1 in all six. Stopping there instead of at 1 would gain nearly nothing in five. Only v4@19 overshoots: .34 at .75 against .18.
+- **The claim peaks at t = 1 in all six.** The actor stands where its own critic says is best on this line, and so has nothing left to gain by that critic there.
+- **The critic does know the bend.** Its claim at 1 is .56 to .61 of ten times its claim at .1; the truth's share is .42 to .71 in four, and lower in v4@19 (.20) and nudge2@19 (.26). In the nudge agents the shortfall grows about in step with t, 1.3 to 2.2 times from .5 to 1. So there the claim is too steep from the start, by about a fifth to a double, rather than blind further on. In v4 the claim is right at t ≤ .25.
+- **v4@19 at t = 1 is a few walks falling**, not all of them slowing: 20% lose the gait and the median gain is still .39.
+- *What this says about our question.* A claim can be twice the truth and still pick nearly the right length. So **the overclaim is not what makes these lives climb slowly**, as far as the length of the move goes. What stays open is the *direction*: how much a move of the same size could have gained.
+
+Guesses beforehand. Lead: true peak at t ≤ 1.25 in 4+ (60%, right, six); claim still rising at 1.5 in 4+ (65%, wrong, none); shortfall growing more than 2.5 times from .5 to 1 in 4+ (60%, wrong, one). Neon: 5–6 (right); 4–5 (wrong); 5 (wrong).
