@@ -84,3 +84,12 @@ K⁻¹ × the *change* in slope, as above, supposes the old slope was already ze
     ½ E Σ |R_i d|² in the measure K_i.
 
 *Why.* The loss is the sum of the gaps in worth along the changed life. Each gap is 0 with slope 0 before the change, so that the change also moves the walk enters only at third order. ∎ Only acts that no later write can put right are charged. Away from the best rule, or with an act pushed into a limit, this need not hold. Being best only at the places met is not enough: let a cost a²/2 and move the place to a, then −(c − place)²/2 be paid. With c = 0 kept, shifting a by d loses d², twice what the sum says.
+
+## What a noisy critic does to the best write
+
+(Astra; checked by hand, not yet refereed.) Let the actor's settings w earn bᵀw − ½wᵀKw, where w either changes nothing about what will be seen or chosen later, or the worth already includes all of that. The critic reports the slope l̂ = b − Kw + error.
+
+- **The best write is a jump to the best act of the mean worth**, E[K] w* = E[b] given the rows, inside the limits. This is not the mean of each possible world's best act. Staying at w loses ½|w − w*|² measured with E[K], plus a term where a limit holds.
+- **The actor needs no memory or smoothing of its own.** The reports y = l̂ + Kw are the evidence. With a joint Gaussian law for b and the critic's errors over time, the best guess of b is the regression of b on all past reports. It follows what really moved and discounts errors that persist. A learning rate and an average are both crude forms of it.
+- **The critic's reports alone cannot say which part is error.** Let one slowly wandering report y be exactly right in one world and all error in another. Every actor sees the same and wanders the same, yet the best writes are to follow y or never to move. At rest even the pay agrees. Only pay from acts that differ tells the two apart. Two critics that share a bias agree with each other, so agreement proves little.
+- Fitting the same tape again brings no new evidence about the body. Where two fits of one tape disagree, the disagreement is unfinished computing or the rule's prior, not news.
