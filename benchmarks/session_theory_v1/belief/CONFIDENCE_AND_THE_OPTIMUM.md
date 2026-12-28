@@ -38,8 +38,26 @@ With perfect forecasts of its own life the loss is exactly eta. Astra's example 
 
 Nothing measured on the led life bounds this part. It has to come from the prior over untried acts, or from trying them.
 
+## 4. A prior under which the led life bounds the whole loss
+
+**Astra's result; rederived and checked on 20,000 random cases, review pending.**
+
+*Order on what acts can show.* Let p and q agree on the payoff-relevant part T of the body and on the controlled motion, and let every possible query z show l(z,T) + N(z). If the clutter N under p has the law of the clutter under q plus an independent field, jointly over all inputs, then anything achievable under p is achievable under q, so eta <= 0. For Gaussian clutter: K_p - K_q positive semidefinite on every finite set of inputs. Pointwise variances are not enough. It can fail if the clutter itself steers the body or enters pay.
+
+*Exact loss in the class of the example in section 3.* theta has variance v given the lived history (set by past surprises). Act a costs c(a) and shows theta + clutter of relative variance h(a); then theta is guessed for squared loss. Write f = h/(1+h), u for the act q chooses, G(a) >= 0 for q's own margin of u over a, D(a) = f_p(a) - f_q(a), and rho = (1+h_p(u))/(1+h_q(u)), the true over told second moment of what the chosen act shows. Then
+
+    loss = v (rho-1)^2 / [rho (1+h_q(u))] + max_a { v [D(u) - D(a)] - G(a) }.
+
+The first term is misreading the act taken, the second is taking the wrong act. Only differences between acts count. If h_q <= h_p at every act, so that q never thinks an act less readable than it is, then
+
+    loss <= v (rho-1) / (1 + h_q(u)),
+
+which uses only the act taken and can be estimated from what it shows. So there the led life bounds the whole loss, with no bonus. The hope is about how clearly acts show things, not about reward.
+
+*Limit.* If the strength of the signal itself is wrong, rho = 1 is compatible with opposite conclusions about untried acts, and nothing on the led life bounds the loss.
+
 ## What this doesn't settle
 
 - For a 10,000-turn noise-free body the KL bound is empty: given the actual body the landing is a point. The identity in section 2 is the useful form, and a bound from the value's slope times the miss is the form to work out.
-- Which laws make the first bracket small, for a body with contacts, is open.
+- Section 4 is for one reading and one guess. Which laws make the first bracket small over many turns, for a body with contacts and an unknown signal strength, is open.
 - The local-amplitude belief under test gives a forecast at every history and act, so it does define a joint law of lives under any policy, though perhaps not the law of any fixed body.
