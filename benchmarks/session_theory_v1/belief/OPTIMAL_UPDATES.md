@@ -613,10 +613,13 @@ Let the landing be M'x + e(z), e one fixed unknown function of place and act z, 
 
 **What later learning is worth, to first order** (Astra; the premise on rank is the lead's; refereed, repaired)
 
-All that is unknown is fixed for life: θ = m + √t ξ, ξ Gaussian with covariance P. Rows are noiseless and linear in θ, and the life is finite. The told best act is unique, inner, with K_i ≥ κ > 0. U, Q are three times smooth near the nominal way and grow at most polynomially in θ. The rank of the rows *taken together* (of A_iP_i) is constant for all ways near the nominal one. U_i, Q_i are the best worths of an agent *told* θ. At the nominal best act K_i = −Q_aa, L_i = Q_aθ, B_i = L_i'K_i⁻¹L_i. Along the nominal way P₀ = P and P_{i+1} = P_i − P_iA_i'(A_iP_iA_i')†A_iP_i, A_i what turn i shows. Then
+All that is unknown is fixed for life: θ = m + √t ξ, ξ Gaussian with covariance P. Rows are noiseless and linear in θ, and the life is finite. The told best act is unique, inner, with K_i ≥ κ > 0. U, Q are three times smooth near the nominal way and grow at most polynomially in θ. The rank of the rows *taken together* (of A_iP_i) is constant for all ways near the nominal one, and their nonzero singular values stay above a fixed size. The best act beats distant acts by a fixed margin, uniformly over places. The dynamics, the nominal way, K, L and what a turn shows are Lipschitz in place and act (a turn that shows θ₁ + √|a| θ₂ gives an error of order t^{4/3}). U_i, Q_i are the best worths of an agent *told* θ. At the nominal best act K_i = −Q_aa, L_i = Q_aθ, B_i = L_i'K_i⁻¹L_i. Along the nominal way P₀ = P and P_{i+1} = P_i − P_iA_i'(A_iP_iA_i')†A_iP_i, A_i what turn i shows. Then
 
     V*(x, b) = U₀(x, m) + (t/2)[ P:U₀,θθ − E Σ γ^i P_i:B_i ] + O(t^{3/2}).
 
+- *Full proof:* `proofs/FIRST_ORDER_WORTH_OF_LEARNING.md` (Astra; refereed).
+- *A smaller error.* If everything is four times smooth near the nominal way, with the best act on one smooth inner branch there, the error is O(t²): t enters through √t, whose sign cannot matter. Three derivatives are not enough.
+- *How much of the belief must be kept.* For a linear Gaussian body whose rows and pays (pays too, even if not shown) span d directions, the mean and covariance on that span are enough, with the known noise, task and time left. A continuous summary that must give the worth of *every* such task needs all d + d(d+1)/2 numbers. One given task can need far fewer.
 - *Why.* For any way, worth given θ is U₀(x, θ) less the sum of what each act gives up against the told best, which is ½|a − a*_θ|² in K_i. The best an unsure agent can do at turn i is to leave ½ t P_i:B_i.
 - *The gain from answering to what the life shows,* against an actor that puts m into the told policy for ever, is (t/2) E Σ γ^i (P − P_i):B_i. First order in the uncertainty, not second.
 - *It counts uncertainty about the best act, not about pay.* An unknown level of pay can be wholly learnable and worth nothing.
@@ -628,7 +631,7 @@ All that is unknown is fixed for life: θ = m + √t ξ, ξ Gaussian with covari
 
       E Σ γ^i [ P_i:B_i + |d_i − K_i⁻¹L_iμ_i|²_{K_i} ].
 
-  The first-order loss is t/2 times the limit, as t → 0, of the infimum of this whole sum over ways: its lower envelope over *limits* of the joint laws of place, d_i, μ_i and P_i that ways reach. No single way need attain it, and the error is o(t). The worth is the mean told worth less this loss. It is not the envelope of P_i alone, which would take information as free. With constant ranks it is the formula above.
+  At each small t the best worth is the mean told worth less t/2 times the infimum of this whole sum over ways, with error O(t^{3/2}), also when ranks jump. No way need attain it. The infimum itself need not settle as t → 0: a smooth reading whose direction keeps turning near the nominal place makes V*/t swing for ever. It is not the envelope of P_i alone, which would take information as free. With constant ranks it is the formula above.
   - *Example.* θ₀, θ₁, θ₂ independent, variance t. First x = θ₀ is seen. An act a costs a²/2 and shows aθ₁ + xθ₂. The last act pays cθ₁ − c²/2. With X = x/√t the gain is (t/2)(1 − |X|)₊², on average (t/2)(.25). The nominal act gives 0, and taking information as free would give all of t/2.
   - So a departure of the size of the uncertainty itself, √t, is part of the first-order answer. The term P_i:B_i asks for news, the second asks to act on the present mean, and the balance has no weight to set.
 
