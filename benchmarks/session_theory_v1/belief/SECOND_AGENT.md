@@ -436,6 +436,26 @@ Two limits of the coin (Astra).
 - *The step still works with it, along the direction tried.* Use ĝ_i = b'ςe/x and H_i = (κ/2)b'b, with b the change of the mean act along v per change of the weights. The bound above then holds along v, with an extra charge of at most M₃²x⁴/(36κ) a turn if the third derivative of q along v is at most M₃ and both acts are inside the limits. With an error ε_i in h as well, the two share the one half bend: (ε_i + M₃x²/6)²/κ. Told the body, the departure itself still costs up to K̄x²/2, with K̄ the largest bend, even where both signs tie under the belief.
 - *What is not tried is not read.* If the best way differs from today's in a direction z across v, the bound gains ∇q·z − κ|z|²/2 a turn. That can add up over the whole life, and no sharing of contexts removes it. Drawing v at random, by a known law that reaches every direction, reads them all, at the price of a rarer read of each. It is free only if those choices tie too.
 
+**What news is worth, priced by the learner's own later mistakes** (exact form by Astra, weighting by ours; not yet refereed). One place, pay aθ − κa²/2 + noise of variance s², no motor limit, u* = θ/κ. The act is the guess m_i ± x_i with a fair sign and a baseline fixed before it, right about the level. A departure costs κx_i²/2 now. It makes every later guess better. For the step above, A_i = A_{i−1} + κ, the errors add up exactly: A_i(m_{i+1} − u*) = A_{i−1}(m_i − u*) + η_i/x_i, with η_i the row's noise. So over T turns (0 to T − 1) the loss against an agent told θ is exactly
+
+    a start term  +  (κ/2) E Σ [x_i² + W_i s²/x_i²],    W_i = Σ_{j=i}^{T−2} A_j⁻²,
+
+and the best size is x_i² = s√W_i. Nobody sets the price of news: it is what this learner will itself lose later. Without an announced end let the sum in W_i run on for ever. It converges, so the size is still defined, about s/(κ√i). This gets round the trouble that a life without an end has no worth of its own: the *loss* against the told agent has a rule good at every T.
+
+*Reads should count by what they tell.* The step above counts a bold and a timid departure alike. A read made at x has variance s²/(κ²x²), so weigh it by x². The loss is then about (κ/2)Σ[x_t² + (s/κ)²/X_t] with X_t = Σ_{i<t} x_i². With the end known the best is to depart early, up to X = (s/κ)√T. With no end known, X_t = (s/κ)√(2t) is the best among totals that grow like √t.
+
+| reads | end | limit, in s√T | T = 100 | 1,000 | 10,000 |
+|---|---|---|---|---|---|
+| alike | known | π/2 | 1.45 | 1.53 | 1.55 |
+| alike | not known | 5/3 | 1.55 | 1.63 | 1.65 |
+| by what they tell | known | 1 | .93 | .99 | 1.00 |
+| by what they tell | not known | √2 | 1.17 | 1.29 | 1.35 |
+
+(`checks/news_priced_by_own_later_mistakes.py`.) The 1 is the leading loss of the Bayes-optimal agent found above for bodies inside the limits. So here a simple learner reaches the optimum's leading term when it knows the end, and stays within about √2 of it, in leading order, when it does not.
+
+- *A is not a belief.* It adds up bends whatever was tried. What is known about θ grows with x². The two can give opposite answers to whether trying still pays.
+- *How far this goes.* One place, one slope, level and s known, bend known, no motor limit. With early departures as large as (s/κ)√T in total, limits will bind in short lives. Where today's act changes later noise or places, this size need not be the best. The √t form of the no-end rule was chosen by us from a comparison of such forms, not derived as the best of all rules.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
