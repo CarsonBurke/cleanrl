@@ -736,3 +736,27 @@ For Gaussian levels of covariance H and a prior C on g, the covariance left is U
 - *With d separate groups of n/d places the rate holds for each group.* So how much is shared between places decides the speed, and that is again the law.
 - *As the acts spread less, V → 0,* the variance in g's own units grows as V⁻¹.
 - *Proof in short.* Rotate time so that the precision is τ⁻²I + s⁻²Σ λ_j z_j z_j', z_j independent standard normal, λ_j the falling eigenvalues of B⁻ᵀB⁻¹, within fixed factors of n²/[j + n(1 − γ)]². Above: keep only the first k = max(2m + 2, n(1 − γ)) terms, each at least λ_k, and E[(Σ z z')⁻¹] = I/(k − m − 1). Below: drop the span of the first m/2 of the z_j and use Jensen on the rest, whose λ sum to at most a constant times n²/[m + n(1 − γ)]. Needs n ≥ 2m + 2.
+- *As V → 0:* if nothing is left open about the levels, any spread of the acts, however small, reads the slopes, up to an error of the bend times the spread and of the number precision over the spread. With an unknown level at each place it does not: one act a place is not a difference of two, and the information goes to 0 with V.
+
+**The trace comes out of the belief** (one-row write: Astra; one hidden level and the closed form: lead; both checked by simulation, not refereed). Same walk. Let the unknown levels be tied along it, correlation ρ from one place to the next.
+
+- *The exact write needs one number more than the weights:* the level of the present place. Hold the joint belief over (g, h_i). At a row: let h_{i+1} = ρh_i + new part, condition on y_i = h_i − γh_{i+1} + D_i g with no noise, drop h_i, go on. Cost O(d²) a row. It equals the batch answer to rounding. *The covariance between the weights and the present level is the eligibility trace.* It is part of the belief, not a device.
+- *The credit it gives.* On a long walk a surprise now, against the row itself as 1, counts for the departure j turns back by
+
+      (γ − ρ) γ^{j−1}.
+
+  Why: the misses' noise is (1 − γB)/(1 − ρB) of white noise, B one turn back, and undoing that gives 1 + (γ − ρ)B + (γ − ρ)γB² + …
+- *This is not GAE's (γλ)^j.* Knowing the levels better does not make credit fade sooner. It makes it smaller at every distance, with the same slow fade γ. For levels with no tie, ρ = 0, it is λ = 1. At ρ = γ there is no credit back at all. Beyond that it is slightly negative.
+- *Nothing is set:* ρ and the level variance belong to the law and are scored by the rows' own likelihood.
+- *What other writes lose* (`checks/exact_row_trace.py`, `checks/level_state_write.py`; six act numbers, 1000 rows, γ = .99, mean square error of the slope):
+
+  | tie ρ | this write | its own variance | least squares, misses as noise |
+  |---|---|---|---|
+  | 0 | 3.1e-5 | 3.8e-5 | 1.9e-3 |
+  | .5 | 1.1e-4 | 1.0e-4 | 8.0e-4 |
+  | .9 | 1.4e-4 | 1.5e-4 | 2.0e-4 |
+  | .99 | 2.0e-5 | 2.0e-5 | 2.0e-5 |
+  | .999 | 2.4e-6 | 2.0e-6 | 3.8e-6 |
+
+  At ρ = 0 a one-step rule of fixed rate .02 is left at 2.1e-2 however long it runs, some 600 times the first row.
+- *Limits.* A made family: slopes shared by all places, one hidden chain of levels, π fixed, true bend known. A real critic's error is not one chain, and a place seen again breaks the chain. It says what the form of the write is, not how much HalfCheetah would gain.
