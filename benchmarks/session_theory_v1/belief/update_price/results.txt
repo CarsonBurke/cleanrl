@@ -9636,3 +9636,152 @@ Done smooth_fresh_V_bank life 0 in 86.4s!
    -> CV PICK m=100: L=8, lam=0.01 | ONLINE Mat +0.614/+0.545 True +0.704/+0.672 | BANK Mat +0.605/-0.217
 
 Done smooth_fresh_V_bank life 1 in 87.1s!
+
+=== Value with learnt lengthscales on fresh episodes (48933, 48934, 48936, 48941; life 0 fails its .5 bar) and the first one-life agent (48942; second bar passed, first missed 3 of 5)
+--- job 48933
+== life 0: first 10 fresh ep returns: [2554  -70 2444 2465  685 -483  377  612 2194 2624]
+   Mat_old ready at 23.1s | ep10 cos(dr)=+0.935 cos(ds')=+0.431
+
+==================== m = 5 FRESH EPISODES (life 0) ====================
+   Mat_aug (N=15000): ep10 cos(dr)=+0.951 (was +0.935) | cos(ds')=+0.412 (was +0.431)
+   ARD CV RMSE=46.42 (std=112.8), lam=1.91 | shortest: [fthigh:1.89, wbthigh:1.97, bthigh:2.64, vz:2.89, bfoot:2.91] | longest: [fshin:50.0, z_pos:50.0, ffoot:50.0]
+   [FD exactness check dV_ARD/ds: max_rel=5.86e-09]
+   ARD_MC_R200      E50=40.50 | ONLINE Mat_old +0.033/+0.021 True +0.099/+0.120 [BANK True +0.178/+0.551] | Mat_aug +0.069/+0.093 (sc +0.26, cos=+0.769) [BANK +0.119/+0.410]
+   ARD_Bell_K10(0.001) E50=38.79 | ONLINE Mat_old +0.048/+0.183 True +0.100/+0.202 [BANK True +0.166/+0.641] | Mat_aug +0.092/+0.194 (sc +0.07, cos=+0.686) [BANK +0.004/+0.666]
+   -> PRE-REGISTERED E_50 PICK (m=5): ARD_Bell_K10(0.001) (E50 MC=40.50 vs Bell=38.79)
+
+==================== m = 10 FRESH EPISODES (life 0) ====================
+   Mat_aug (N=20000): ep10 cos(dr)=+0.954 (was +0.935) | cos(ds')=+0.431 (was +0.431)
+   ARD CV RMSE=42.77 (std=123.0), lam=0.347 | shortest: [fthigh:1.40, vx:1.88, bfoot:3.97, wfthigh:5.07, bthigh:5.39] | longest: [z_pos:50.0, ffoot:50.0, wfshin:50.0]
+   ARD_MC_R200      E50=36.93 | ONLINE Mat_old -0.113/-0.195 True +0.108/+0.080 [BANK True +0.019/+0.130] | Mat_aug +0.115/+0.086 (sc +0.28, cos=+0.806) [BANK +0.048/-0.023]
+   ARD_Bell_K10(0.001) E50=36.42 | ONLINE Mat_old +0.099/+0.152 True +0.203/+0.304 [BANK True +0.058/+0.148] | Mat_aug +0.336/+0.384 (sc +0.07, cos=+0.730) [BANK +0.064/+0.165]
+   -> PRE-REGISTERED E_50 PICK (m=10): ARD_Bell_K10(0.001) (E50 MC=36.93 vs Bell=36.42)
+
+==================== m = 100 FRESH EPISODES (life 0) ====================
+   ARD CV RMSE=41.14 (std=127.5), lam=0.186 | shortest: [pitch:1.14, z_pos:1.60, wfthigh:2.30, vx:2.51, bthigh:2.63] | longest: [bshin:50.0, bfoot:50.0, wbfoot:50.0]
+   ARD_MC_R200      E50=37.70 | ONLINE Mat_old +0.133/+0.148 True +0.322/+0.371 [BANK True +0.245/+0.019]
+
+Done ard_fresh_V_bank life 0 in 149.8s!
+--- job 48934
+== life 1: first 10 fresh ep returns: [ 368  294  395  336   37  505  445  414 -211  404]
+   Mat_old ready at 23.8s | ep10 cos(dr)=+0.962 cos(ds')=+0.700
+
+==================== m = 5 FRESH EPISODES (life 1) ====================
+   Mat_aug (N=15000): ep10 cos(dr)=+0.970 (was +0.962) | cos(ds')=+0.735 (was +0.700)
+   ARD CV RMSE=18.21 (std=29.2), lam=0.675 | shortest: [wfshin:0.80, fthigh:1.57, wbfoot:1.57, fshin:1.91, wfthigh:1.93] | longest: [bthigh:50.0, bfoot:50.0, wbshin:50.0]
+   [FD exactness check dV_ARD/ds: max_rel=1.89e-09]
+   ARD_MC_R200      E50=14.29 | ONLINE Mat_old +0.695/+0.638 True +0.736/+0.638 [BANK True +0.844/+0.268] | Mat_aug +0.713/+0.626 (sc +1.61, cos=+0.611) [BANK +0.812/+0.309]
+   ARD_Bell_K10(0.01) E50=12.90 | ONLINE Mat_old +0.592/+0.545 True +0.897/+0.810 [BANK True +0.911/+0.102] | Mat_aug +0.913/+0.813 (sc +0.40, cos=+0.721) [BANK +0.916/+0.114]
+   -> PRE-REGISTERED E_50 PICK (m=5): ARD_Bell_K10(0.01) (E50 MC=14.29 vs Bell=12.90)
+
+==================== m = 10 FRESH EPISODES (life 1) ====================
+   Mat_aug (N=20000): ep10 cos(dr)=+0.967 (was +0.962) | cos(ds')=+0.733 (was +0.700)
+   ARD CV RMSE=15.13 (std=29.2), lam=0.41 | shortest: [pitch:0.80, wbfoot:1.58, bshin:2.45, wbthigh:4.98, z_pos:5.44] | longest: [fshin:37.8, fthigh:43.2, bthigh:50.0]
+   ARD_MC_R200      E50=12.81 | ONLINE Mat_old +0.764/+0.602 True +0.867/+0.706 [BANK True +0.864/-0.260] | Mat_aug +0.854/+0.689 (sc +1.07, cos=+0.822) [BANK +0.848/-0.265]
+   ARD_Bell_K10(0.001) E50=12.20 | ONLINE Mat_old +0.811/+0.687 True +0.925/+0.819 [BANK True +0.899/-0.202] | Mat_aug +0.931/+0.823 (sc +0.31, cos=+0.739) [BANK +0.881/-0.121]
+   -> PRE-REGISTERED E_50 PICK (m=10): ARD_Bell_K10(0.001) (E50 MC=12.81 vs Bell=12.20)
+
+==================== m = 100 FRESH EPISODES (life 1) ====================
+   ARD CV RMSE=15.49 (std=26.7), lam=0.233 | shortest: [pitch:0.80, wfshin:1.75, wfthigh:2.22, bthigh:2.54, ffoot:3.64] | longest: [fshin:48.9, fthigh:49.6, wffoot:50.0]
+   ARD_MC_R200      E50=12.25 | ONLINE Mat_old +0.556/+0.487 True +0.629/+0.570 [BANK True +0.696/-0.085]
+
+Done ard_fresh_V_bank life 1 in 148.9s!
+--- job 48936
+== life 1: first 10 fresh ep returns: [ 368  294  395  336   37  505  445  414 -211  404]
+
+==================== m = 2 FRESH EPISODES (life 1) ====================
+   Bellman-ARD 5-step E50=10.36, lam_opt=1.23e-04 | shortest: [z_pos:2.42, pitch:2.52, vz:3.29, wfshin:6.64, bfoot:6.69] | longest: [bshin:50.0, fthigh:50.0, wfthigh:50.0]
+   K= 1 lam= 1e-05 E50=12.07 stdV= 11.2 cos=+0.708 | ONLINE Mat_aug +0.872/+0.862 (sc +0.09) Mat_old +0.652/+0.671 True +0.807/+0.819 | BANK Mat_aug +0.886/+0.292 True +0.870/+0.288
+   K= 5 lam= 0.001 E50=11.18 stdV= 12.1 cos=+0.709 | ONLINE Mat_aug +0.920/+0.837 (sc +0.23) Mat_old +0.780/+0.721 True +0.911/+0.831 | BANK Mat_aug +0.917/-0.026 True +0.917/+0.025
+   K=10 lam=  0.01 E50=10.90 stdV= 13.7 cos=+0.783 | ONLINE Mat_aug +0.869/+0.781 (sc +0.39) Mat_old +0.820/+0.758 True +0.860/+0.775 | BANK Mat_aug +0.851/+0.266 True +0.869/+0.255
+   -> PRE-REGISTERED E_50 PICK (m=2): K=10, lam=0.01 (E50=10.90) | ONLINE Mat_aug +0.869/+0.781 (sc +0.39) | True +0.860/+0.775
+
+==================== m = 5 FRESH EPISODES (life 1) ====================
+   Bellman-ARD 5-step E50=12.48, lam_opt=1.46e-03 | shortest: [pitch:0.80, wfshin:2.26, ffoot:2.70, fshin:2.78, wffoot:3.79] | longest: [wbshin:14.6, bshin:50.0, wbthigh:50.0]
+   K= 1 lam= 1e-05 E50=13.14 stdV= 20.1 cos=+0.807 | ONLINE Mat_aug +0.781/+0.700 (sc +0.14) Mat_old +0.367/+0.328 True +0.788/+0.739 | BANK Mat_aug +0.660/+0.368 True +0.614/+0.335
+   K= 5 lam= 0.001 E50=12.85 stdV= 20.1 cos=+0.734 | ONLINE Mat_aug +0.867/+0.754 (sc +0.18) Mat_old +0.461/+0.347 True +0.865/+0.800 | BANK Mat_aug +0.880/+0.381 True +0.871/+0.369
+   K=10 lam=  0.01 E50=12.65 stdV= 21.0 cos=+0.668 | ONLINE Mat_aug +0.945/+0.822 (sc +0.34) Mat_old +0.645/+0.518 True +0.944/+0.843 | BANK Mat_aug +0.933/+0.292 True +0.929/+0.294
+   -> PRE-REGISTERED E_50 PICK (m=5): K=10, lam=0.01 (E50=12.65) | ONLINE Mat_aug +0.945/+0.822 (sc +0.34) | True +0.944/+0.843
+
+==================== m = 10 FRESH EPISODES (life 1) ====================
+   Bellman-ARD 5-step E50=11.88, lam_opt=6.55e-04 | shortest: [z_pos:1.17, wffoot:1.27, pitch:1.52, wbfoot:2.75, wfshin:2.93] | longest: [bshin:50.0, vx:50.0, wbshin:50.0]
+   K= 1 lam= 1e-05 E50=12.72 stdV= 20.8 cos=+0.681 | ONLINE Mat_aug +0.519/+0.538 (sc +0.07) Mat_old +0.524/+0.582 True +0.518/+0.527 | BANK Mat_aug +0.565/-0.262 True +0.659/-0.189
+   K= 5 lam= 0.001 E50=12.49 stdV= 21.3 cos=+0.694 | ONLINE Mat_aug +0.881/+0.767 (sc +0.16) Mat_old +0.794/+0.673 True +0.853/+0.739 | BANK Mat_aug +0.798/-0.058 True +0.768/-0.013
+   K=10 lam=  0.01 E50=12.26 stdV= 22.2 cos=+0.688 | ONLINE Mat_aug +0.955/+0.802 (sc +0.31) Mat_old +0.794/+0.637 True +0.941/+0.792 | BANK Mat_aug +0.897/-0.177 True +0.878/-0.153
+   -> PRE-REGISTERED E_50 PICK (m=10): K=10, lam=0.01 (E50=12.26) | ONLINE Mat_aug +0.955/+0.802 (sc +0.31) | True +0.941/+0.792
+
+Done bellman_ard_bank life 1 in 227.8s!
+--- job 48941
+== life 0: first 10 fresh ep returns: [2554  -70 2444 2465  685 -483  377  612 2194 2624]
+
+==================== m = 2 FRESH EPISODES (life 0) ====================
+   Bellman-ARD 5-step E50=69.48, lam_opt=1.72e-05 | shortest: [pitch:1.98, vx:2.87, wfshin:4.23, fthigh:5.45, wfthigh:7.95] | longest: [bfoot:50.0, fshin:50.0, wbfoot:50.0]
+   K= 1 lam= 0.001 E50=100.53 stdV= 70.8 cos=+0.604 | ONLINE Mat_aug +0.139/+0.168 (sc +0.01) Mat_old +0.036/+0.013 True +0.401/+0.404 | BANK Mat_aug +0.281/-0.341 True +0.431/-0.374
+   K= 5 lam=  0.01 E50=95.95 stdV= 83.4 cos=+0.659 | ONLINE Mat_aug -0.192/-0.142 (sc -0.04) Mat_old -0.170/-0.182 True +0.043/+0.099 | BANK Mat_aug +0.084/-0.358 True +0.280/-0.456
+   K=10 lam=   0.1 E50=92.45 stdV= 87.6 cos=+0.683 | ONLINE Mat_aug -0.004/-0.001 (sc -0.00) Mat_old -0.078/-0.096 True +0.123/+0.145 | BANK Mat_aug +0.047/-0.245 True +0.201/+0.488
+   -> PRE-REGISTERED E_50 PICK (m=2): K=10, lam=0.1 (E50=92.45) | ONLINE Mat_aug -0.004/-0.001 (sc -0.00) | True +0.123/+0.145
+
+==================== m = 5 FRESH EPISODES (life 0) ====================
+   Bellman-ARD 5-step E50=36.03, lam_opt=5.53e-04 | shortest: [pitch:0.80, z_pos:1.10, wfthigh:1.22, fshin:1.88, bshin:3.02] | longest: [vx:50.0, fthigh:50.0, wbshin:50.0]
+   K= 1 lam= 1e-05 E50=40.46 stdV= 69.6 cos=+0.880 | ONLINE Mat_aug +0.353/+0.353 (sc +0.05) Mat_old +0.044/-0.031 True +0.259/+0.225 | BANK Mat_aug +0.010/-0.295 True -0.066/-0.033
+   K= 5 lam= 0.001 E50=39.89 stdV= 72.4 cos=+0.822 | ONLINE Mat_aug +0.112/+0.132 (sc +0.04) Mat_old -0.067/-0.090 True +0.033/+0.048 | BANK Mat_aug -0.110/+0.351 True -0.149/+0.477
+   K=10 lam=  0.01 E50=39.29 stdV= 74.5 cos=+0.822 | ONLINE Mat_aug -0.160/-0.136 (sc -0.09) Mat_old -0.240/-0.269 True -0.176/-0.149 | BANK Mat_aug -0.255/-0.248 True -0.211/-0.029
+   -> PRE-REGISTERED E_50 PICK (m=5): K=10, lam=0.01 (E50=39.29) | ONLINE Mat_aug -0.160/-0.136 (sc -0.09) | True -0.176/-0.149
+
+==================== m = 10 FRESH EPISODES (life 0) ====================
+   Bellman-ARD 5-step E50=35.12, lam_opt=1.80e-03 | shortest: [wbshin:1.00, vx:1.16, pitch:1.29, wbfoot:1.77, fthigh:1.95] | longest: [z_pos:38.2, wpitch:50.0, wfthigh:50.0]
+   K= 1 lam= 1e-05 E50=37.58 stdV= 85.5 cos=+0.855 | ONLINE Mat_aug +0.136/+0.258 (sc +0.05) Mat_old +0.099/+0.288 True +0.090/+0.280 | BANK Mat_aug -0.008/-0.154 True -0.075/-0.097
+   K= 5 lam= 0.001 E50=36.65 stdV= 87.6 cos=+0.735 | ONLINE Mat_aug +0.265/+0.352 (sc +0.10) Mat_old +0.373/+0.478 True +0.093/+0.301 | BANK Mat_aug -0.088/+0.227 True -0.073/-0.535
+   K=10 lam=  0.01 E50=36.06 stdV= 89.3 cos=+0.705 | ONLINE Mat_aug +0.342/+0.422 (sc +0.14) Mat_old +0.388/+0.385 True +0.233/+0.390 | BANK Mat_aug +0.048/+0.247 True +0.009/-0.648
+   -> PRE-REGISTERED E_50 PICK (m=10): K=10, lam=0.01 (E50=36.06) | ONLINE Mat_aug +0.342/+0.422 (sc +0.14) | True +0.233/+0.390
+
+Done bellman_ard_bank life 0 in 141.6s!
+--- job 48942
+== Starting one_life_smooth_split (seed=1, DELTA_A=0.08, W_EP=3, N_EPS=20) ==
+ep  0 (t= 1000) | return =   -15.0 | mean_vx = -0.01 | min_z = -0.16 | 0.9s
+ep  1 (t= 2000) | return =   -13.4 | mean_vx = -0.01 | min_z = -0.15 | 1.0s
+   update ep= 1: Bell K=10 lam=  0.1 E50= 0.42 stdV=  0.2 [vx:2.9,fthigh:3.0,wbthigh:13.0] | drift=0.000 step=0.079 (R2=0.99) cos_half=+0.988
+ep  2 (t= 3000) | return =   -39.5 | mean_vx = +0.01 | min_z = -0.20 | 98.9s
+   update ep= 2: Bell K= 5 lam=0.0001 E50= 1.52 stdV=  0.7 [bthigh:0.8,pitch:1.5,bfoot:3.2] | drift=0.055 step=0.062 (R2=0.69) cos_half=-0.022
+   [AUDIT ep= 2] r_agent(Mat+V)=+0.749 | r_oracle_body=+0.785 | cos(Mat,True)=+0.974 | step_gain=+7.89+-0.74 (rand_rms@0.05=7.02, ratio=+0.70x)
+ep  3 (t= 4000) | return =  -176.3 | mean_vx = +0.07 | min_z = -0.43 | 128.4s
+   update ep= 3: Bell K=10 lam= 0.01 E50= 3.25 stdV=  9.2 [wbshin:2.7,wpitch:3.9,bfoot:6.9] | drift=0.056 step=0.075 (R2=0.86) cos_half=+0.031
+ep  4 (t= 5000) | return =   +89.8 | mean_vx = +0.25 | min_z = -0.42 | 190.6s
+   update ep= 4: Bell K=10 lam= 0.01 E50= 6.29 stdV= 10.9 [ffoot:2.8,wfthigh:3.0,pitch:3.0] | drift=0.064 step=0.063 (R2=0.70) cos_half=+0.471
+ep  5 (t= 6000) | return =  +287.6 | mean_vx = +0.37 | min_z = -0.21 | 194.5s
+   update ep= 5: Bell K= 1 lam=1e-05 E50= 7.19 stdV= 11.4 [wfthigh:1.8,fshin:2.6,bthigh:3.1] | drift=0.053 step=0.067 (R2=0.25) cos_half=+0.653
+   [AUDIT ep= 5] r_agent(Mat+V)=+0.294 | r_oracle_body=+0.281 | cos(Mat,True)=+0.824 | step_gain=+7.65+-0.42 (rand_rms@0.05=2.47, ratio=+1.94x)
+ep  6 (t= 7000) | return =  +347.5 | mean_vx = +0.46 | min_z = -0.21 | 224.2s
+   update ep= 6: Bell K= 1 lam=1e-05 E50= 6.73 stdV=  4.0 [bfoot:2.2,wbshin:3.1,z_pos:4.3] | drift=0.044 step=0.063 (R2=0.69) cos_half=+0.938
+ep  7 (t= 8000) | return =  +544.9 | mean_vx = +0.64 | min_z = -0.19 | 230.4s
+   update ep= 7: Bell K=10 lam=  0.1 E50= 5.98 stdV=  0.8 [wfshin:1.4,bshin:1.6,bfoot:2.3] | drift=0.048 step=0.068 (R2=0.77) cos_half=+0.935
+ep  8 (t= 9000) | return =    -9.6 | mean_vx = +0.16 | min_z = -0.42 | 296.6s
+   update ep= 8: Bell K=10 lam= 0.01 E50=16.22 stdV= 19.1 [z_pos:2.5,bthigh:2.8,wffoot:4.7] | drift=0.047 step=0.068 (R2=0.78) cos_half=+0.103
+ep  9 (t=10000) | return = +1010.8 | mean_vx = +1.12 | min_z = -0.19 | 306.1s
+   update ep= 9: Bell K=10 lam= 0.01 E50=25.24 stdV= 30.1 [pitch:1.7,wpitch:1.7,vz:1.8] | drift=0.054 step=0.062 (R2=0.69) cos_half=+0.131
+ep 10 (t=11000) | return = +1199.2 | mean_vx = +1.32 | min_z = -0.22 | 317.7s
+   update ep=10: Bell K= 5 lam=1e-05 E50=16.12 stdV= 40.3 [fthigh:2.4,pitch:2.5,bshin:3.7] | drift=0.036 step=0.060 (R2=0.65) cos_half=+0.815
+   [AUDIT ep=10] r_agent(Mat+V)=+0.657 | r_oracle_body=+0.607 | cos(Mat,True)=+0.873 | step_gain=+20.17+-0.51 (rand_rms@0.05=4.43, ratio=+2.84x)
+ep 11 (t=12000) | return = +1423.9 | mean_vx = +1.56 | min_z = -0.22 | 358.5s
+   update ep=11: Bell K=10 lam= 0.01 E50= 7.99 stdV=  1.4 [wffoot:1.7,wfshin:2.5,bshin:3.1] | drift=0.043 step=0.061 (R2=0.65) cos_half=+0.951
+ep 12 (t=13000) | return = +1679.5 | mean_vx = +1.84 | min_z = -0.25 | 375.2s
+   update ep=12: Bell K=10 lam=0.001 E50= 8.98 stdV=  1.9 [vz:1.1,wfthigh:2.7,fthigh:3.7] | drift=0.044 step=0.063 (R2=0.69) cos_half=+0.893
+ep 13 (t=14000) | return = +1946.5 | mean_vx = +2.12 | min_z = -0.26 | 392.1s
+   update ep=13: Bell K=10 lam= 0.01 E50= 9.42 stdV=  2.0 [wfthigh:1.8,bshin:2.9,fthigh:3.2] | drift=0.047 step=0.069 (R2=0.80) cos_half=+0.951
+ep 14 (t=15000) | return = +2308.6 | mean_vx = +2.50 | min_z = -0.24 | 467.7s
+   update ep=14: Bell K=10 lam= 0.01 E50=11.55 stdV=  2.7 [fthigh:2.0,wfshin:2.7,vx:2.9] | drift=0.049 step=0.073 (R2=0.87) cos_half=+0.959
+ep 15 (t=16000) | return = +1114.3 | mean_vx = +1.35 | min_z = -0.40 | 484.6s
+   update ep=15: Bell K= 5 lam=1e-05 E50=31.55 stdV= 49.5 [wfthigh:1.7,fthigh:1.7,z_pos:2.2] | drift=0.053 step=0.065 (R2=0.73) cos_half=+0.428
+   [AUDIT ep=15] r_agent(Mat+V)=+0.356 | r_oracle_body=+0.373 | cos(Mat,True)=+0.827 | step_gain=+13.47+-3.57 (rand_rms@0.05=4.35, ratio=+1.94x)
+ep 16 (t=17000) | return = +2587.2 | mean_vx = +2.80 | min_z = -0.25 | 528.2s
+   update ep=16: Bell K=10 lam=0.001 E50=44.62 stdV= 51.1 [fthigh:1.6,z_pos:1.6,fshin:5.5] | drift=0.050 step=0.070 (R2=0.82) cos_half=+0.208
+ep 17 (t=18000) | return = +2576.5 | mean_vx = +2.80 | min_z = -0.22 | 545.1s
+   update ep=17: Bell K=10 lam=1e-05 E50=42.56 stdV= 62.1 [fthigh:1.3,bthigh:2.4,fshin:2.5] | drift=0.042 step=0.064 (R2=0.70) cos_half=+0.748
+ep 18 (t=19000) | return = +2662.5 | mean_vx = +2.88 | min_z = -0.24 | 561.9s
+   update ep=18: Bell K=10 lam= 0.01 E50= 5.31 stdV=  3.3 [vx:2.1,wfthigh:2.6,ffoot:3.0] | drift=0.043 step=0.068 (R2=0.79) cos_half=+0.942
+ep 19 (t=20000) | return = +2732.9 | mean_vx = +2.95 | min_z = -0.23 | 578.6s
+   update ep=19: Bell K=10 lam=0.001 E50= 5.47 stdV=  4.4 [vx:2.6,bthigh:2.9,ffoot:3.6] | drift=0.047 step=0.070 (R2=0.84) cos_half=+0.851
+   [AUDIT ep=19] r_agent(Mat+V)=+0.557 | r_oracle_body=+0.578 | cos(Mat,True)=+0.778 | step_gain=+2.67+-0.96 (rand_rms@0.05=4.52, ratio=+0.37x)
+
+== Summary (seed=1, DELTA_A=0.08): ep returns = [-15, -13, -40, -176, 90, 288, 347, 545, -10, 1011, 1199, 1424, 1679, 1946, 2309, 1114, 2587, 2576, 2663, 2733]
+   mean eps 1..9 = +226.9 | mean eps 10..19 = +2023.1 | best ep = +2732.9 | total 622.2s
