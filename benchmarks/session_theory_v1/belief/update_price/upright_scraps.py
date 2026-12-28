@@ -17,3 +17,10 @@ for d in dirs:
         ok = cu[:, w:]-cu[:, :-w] == w; m = (cs[:, w:]-cs[:, :-w])/w
         best[w] = f"{m[ok].max():5.2f}(ep{np.argwhere(ok & (m == m[ok].max()))[0][0]:02d})" if ok.any() else "  none     "
     print(f"{d.split('/')[-1][9:-11]:32s} back {back:5.2f} | upright rows {up.sum():6d}, after ep10 {late.sum():5d} | their pay: middle {q[0]:5.2f} top tenth {q[1]:5.2f} top hundredth {q[2]:5.2f}, share above back {np.mean(R[up] > back):.2f} | best run of 10/30/100/300:", " ".join(best.values()))
+
+print("\nceiling on any joining that uses each upright turn once: mean pay of the best 30/100/300/1000 upright turns, wherever lived")
+for d in dirs:
+    r = torch.load(d+"/life_rows.pt", map_location="cpu", weights_only=False)
+    up = (np.cos(r["S"][:, 1].numpy()) >= 0).reshape(-1, 1000); R = r["R"].numpy().reshape(-1, 1000)
+    top = np.sort(R[up])[::-1]
+    print(f"{d.split('/')[-1][9:-11]:32s} back {R[50:][~up[50:]].mean():5.2f} |", " ".join(f"{top[:w].mean():5.2f}" for w in (30, 100, 300, 1000)))
