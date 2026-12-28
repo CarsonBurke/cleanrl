@@ -7787,3 +7787,99 @@ life 0 n 10000, simulator lands within 5.8e-07, contact changes in 0.53 of test 
    B local scale & B act fshin | life 0: own 0.103 +- 0.016, other life's curve -0.467 +- 0.023, level free -0.004 +- 0.015, met/foretold smooth near other 0.44 2.4 4 | life 1: own 0.117 +- 0.016, other life's curve -0.320 +- 0.059, level free 0.039 +- 0.024, met/foretold smooth near other 0.53 2 3.7
    best of one at hand with one simulator fact
    B angle fthigh & S largest contact force | life 0: own 0.187 +- 0.021, other life's curve -0.135 +- 0.028, level free 0.114 +- 0.022, met/foretold smooth near other 0.45 1.9 3.7 | life 1: own 0.207 +- 0.02, other life's curve -0.192 +- 0.056, level free 0.161 +- 0.022, met/foretold smooth near other 0.55 1.6 3.7
+== moves_rare.py 0 (job 48791; cancelled during the control's fit, so no reading of the common-scale net)
+   rare: each neuron its own scale
+      round 10: miss^2 on its rows 2.32e-02, leftover error^2 2.47e-02, weights known 10152 of 10496, alpha 4.16, last step 3.8e+03, damping 3e-03
+      round 20: miss^2 on its rows 1.94e-02, leftover error^2 2.06e-02, weights known 10192 of 10496, alpha 4.07, last step 7.8e+02, damping 7e-04
+      round 30: miss^2 on its rows 1.74e-02, leftover error^2 1.85e-02, weights known 10212 of 10496, alpha 4.04, last step 1.2e+03, damping 1e-03
+      round 40: miss^2 on its rows 1.58e-02, leftover error^2 1.67e-02, weights known 10225 of 10496, alpha 3.76, last step 5e+02, damping 3e-04
+      round 50: miss^2 on its rows 1.51e-02, leftover error^2 1.60e-02, weights known 10235 of 10496, alpha 3.42, last step 7.4e+02, damping 5e-04
+      round 60: miss^2 on its rows 1.41e-02, leftover error^2 1.49e-02, weights known 10255 of 10496, alpha 3.19, last step 3.1e+02, damping 8e-04
+      round 70: miss^2 on its rows 1.35e-02, leftover error^2 1.43e-02, weights known 10262 of 10496, alpha 3.08, last step 6.1e+02, damping 1e-03
+      round 80: miss^2 on its rows 1.31e-02, leftover error^2 1.39e-02, weights known 10268 of 10496, alpha 2.94, last step 3.1e+02, damping 2e-03
+      round 90: miss^2 on its rows 1.29e-02, leftover error^2 1.37e-02, weights known 10272 of 10496, alpha 2.82, last step 1.1e+02, damping 5e-04
+      numbers taught by neuron, 5, 50, 95%: 39 40 41, of weights into it 23 24 24 of 24; spare 0 of 256; draws the rows leave to a spare neuron worth 1.0 of 20000
+      typical weight size of its neurons, 5, 50, 95%: 0.078 0.13 0.41; alpha 2.82; leftover error by output 0.16 0.15 0.05 0.054 0.059 0.057 0.059 0.12 0.14 0.21 0.18 0.067 0.097 0.08 0.081 0.097 0.15; 397 s, peak 5.7 GiB
+== raw, varied life 0
+   (2) slope error^2 met/foretold: all 11.9 / 4.37 = 2.72 +- 0.19; smooth 5.07 / 4.39 = 1.15 +- 0.08; near 29.4 / 4.24 = 6.93 +- 1.1; other 54.4 / 4.27 = 12.7 +- 1.3 -> fails
+   (2b) by fifths of its own foretold slope variance: 4.05 +- 0.84; 2.99 +- 0.41; 3.26 +- 0.44; 2.04 +- 0.28; 1.75 +- 0.13 -> fails; met by fifth 14 12 15 9.6 8.9, foretold 3.4 4.2 4.5 4.7 5.1
+       the move's miss^2 met/foretold: all 5.04 = 0.433 +- 0.015; smooth 5.08 = 0.431 +- 0.014; near 4.99 = 0.484 +- 0.025; other 4.73 = 0.422 +- 0.033
+   (3) all: fall 0.0959 +- 0.018, foretold 0.0422, met/foretold 2.27 +- 0.43 -> fails
+   (3) smooth: fall 0.0531 +- 0.01, foretold 0.0409, met/foretold 1.3 +- 0.23
+   (3) near: fall 0.115 +- 0.047, foretold 0.0465, met/foretold 2.47 +- 1
+   (3) other: fall 0.417 +- 0.094, foretold 0.0491, met/foretold 8.49 +- 1.9
+== rare, varied life 0
+   (1) next 10 episodes, nats a row over raw: -4.64 +- 3.3 -> fails; by episode -2.1 -14 -1.3 -4.4 -26 -2.2 16 -5 -4.4 -2.9
+   (2) slope error^2 met/foretold: all 11.2 / 0.19 = 58.8 +- 5; smooth 4.77 / 0.189 = 25.3 +- 2.1; near 26.6 / 0.183 = 145 +- 24; other 51.6 / 0.199 = 259 +- 31 -> fails
+   (2b) by fifths of its own foretold slope variance: 103 +- 8.5; 110 +- 22; 50.1 +- 6.4; 44.6 +- 6.9; 41.6 +- 4.2 -> fails; met by fifth 8.5 15 8.9 10 14, foretold 0.083 0.13 0.18 0.23 0.33
+       the move's miss^2 met/foretold: all 5.44 = 9.58 +- 0.3; smooth 5.11 = 9.02 +- 0.27; near 5.41 = 10.1 +- 0.72; other 8 = 13.4 +- 1
+       shares of the foretold slope variance, near and other: near shared scale -0.00, spare neurons weighed by the rows 0; other shared scale -0.01, spare neurons weighed by the rows 0; with spare neurons at their bare prior instead met/foretold would be all 58.8 +- 5; smooth 25.3 +- 2.1; near 145 +- 24; other 259 +- 31
+   (3) all: fall 0.105 +- 0.01, foretold 0.00669, met/foretold 15.6 +- 2 -> fails
+   (3) smooth: fall 0.0677 +- 0.01, foretold 0.00661, met/foretold 10.2 +- 1.8
+   (3) near: fall 0.112 +- 0.045, foretold 0.00648, met/foretold 17.3 +- 7.6
+   (3) other: fall 0.386 +- 0.061, foretold 0.00743, met/foretold 51.9 +- 8.3
+   common: one scale for all neurons
+      round 10: miss^2 on its rows 2.34e-02, leftover error^2 2.49e-02, weights known 10186 of 10496, alpha 4, last step 1.8e+03, damping 3e-03
+      round 20: miss^2 on its rows 1.93e-02, leftover error^2 2.05e-02, weights known 10212 of 10496, alpha 4, last step 8.9e+02, damping 7e-04
+      round 30: miss^2 on its rows 1.72e-02, leftover error^2 1.83e-02, weights known 10237 of 10496, alpha 4, last step 4.7e+02, damping 1e-03
+      round 40: miss^2 on its rows 1.57e-02, leftover error^2 1.67e-02, weights known 10256 of 10496, alpha 4, last step 7.9e+02, damping 2e-03
+      round 50: miss^2 on its rows 1.47e-02, leftover error^2 1.57e-02, weights known 10274 of 10496, alpha 4, last step 5e+02, damping 5e-04
+      round 60: miss^2 on its rows 1.41e-02, leftover error^2 1.49e-02, weights known 10289 of 10496, alpha 4, last step 4e+02, damping 8e-04
+== moves_box.py 0 (job 48792)
+   simulator lands within 1.3e-06 of the rows; 1 s
+   its misses on the act taken match the saved ones within 3e-05, variances within 5e-08; 208 s, peak 6.3 GiB
+== raw's differences between two acts, varied life 0, 4000 turns
+   whole move: squared error / foretold: all turns | by fifths of its own foretold variance, least first | error^2 / true difference^2
+      r 0.05 (moved 0.046): 3.04 +- 0.42 | 2.84 +- 0.66; 3.65 +- 1.1; 2.79 +- 0.36; 2.06 +- 0.33; 3.69 +- 0.98 | 0.47 +- 0.036 -> fails; foretold by fifth 0.001 0.0018 0.0022 0.0027 0.0035
+      r 0.1 (moved 0.091): 2.75 +- 0.26 | 2.92 +- 0.47; 3.18 +- 0.58; 3.27 +- 0.69; 2.23 +- 0.45; 2.57 +- 0.56 | 0.44 +- 0.026 -> fails; foretold by fifth 0.0037 0.0066 0.0084 0.01 0.014
+      r 0.3 (moved 0.26): 1.85 +- 0.1 | 2.68 +- 0.39; 2.24 +- 0.42; 1.83 +- 0.25; 1.86 +- 0.25; 1.48 +- 0.15 | 0.33 +- 0.014 -> fails; foretold by fifth 0.025 0.048 0.064 0.081 0.11
+      r 1 (moved 0.79): 1.29 +- 0.041 | 1.85 +- 0.19; 1.51 +- 0.11; 1.32 +- 0.11; 1.23 +- 0.072; 1.15 +- 0.074 | 0.23 +- 0.0067 -> PASSES; foretold by fifth 0.17 0.36 0.52 0.7 1
+      uniform (moved 2.3): 0.93 +- 0.014 | 1.01 +- 0.024; 0.93 +- 0.019; 0.90 +- 0.023; 0.92 +- 0.017; 0.93 +- 0.017 | 0.14 +- 0.0049 -> PASSES; foretold by fifth 1.5 2.6 3.5 4.6 6.5
+   forward velocity: squared error / foretold: all turns | by fifths of its own foretold variance, least first | error^2 / true difference^2
+      r 0.05 (moved 0.046): 4.73 +- 0.93 | 3.59 +- 1.1; 5.22 +- 1.2; 6.09 +- 2.7; 2.61 +- 0.57; 5.50 +- 1.8 | 0.63 +- 0.055 -> fails; foretold by fifth 4e-05 9e-05 0.00013 0.00019 0.00029
+      r 0.1 (moved 0.091): 3.74 +- 0.6 | 4.77 +- 1.1; 2.96 +- 0.69; 3.13 +- 0.69; 4.02 +- 0.93; 3.94 +- 1.2 | 0.56 +- 0.049 -> fails; foretold by fifth 0.00015 0.00034 0.00051 0.00072 0.0011
+      r 0.3 (moved 0.26): 2.37 +- 0.2 | 3.48 +- 1.1; 2.52 +- 0.72; 2.77 +- 0.55; 2.67 +- 0.47; 1.84 +- 0.24 | 0.44 +- 0.028 -> fails; foretold by fifth 0.0011 0.0025 0.004 0.0058 0.0093
+      r 1 (moved 0.79): 1.32 +- 0.067 | 2.17 +- 0.31; 1.83 +- 0.23; 1.48 +- 0.16; 1.34 +- 0.13; 1.06 +- 0.072 | 0.28 +- 0.014 -> fails; foretold by fifth 0.0075 0.02 0.033 0.05 0.086
+      uniform (moved 2.3): 0.75 +- 0.023 | 1.00 +- 0.055; 0.82 +- 0.035; 0.72 +- 0.028; 0.74 +- 0.027; 0.72 +- 0.03 | 0.19 +- 0.0095 -> PASSES; foretold by fifth 0.092 0.18 0.26 0.37 0.56
+   shares of |error| over 2 and 3 foretold spreads (a Gaussian: .0455, .0027), whole move by output, then forward velocity; and after its overall size is put right
+      r 0.05: 0.0584+-0.003 0.0292+-0.002 0.0249+-0.002 0.0142+-0.001 | 0.0765+-0.006 0.0423+-0.004 0.0262+-0.003 0.0163+-0.002
+      r 0.1: 0.0578+-0.002 0.0287+-0.002 0.0249+-0.002 0.0144+-0.001 | 0.0765+-0.005 0.0408+-0.004 0.0302+-0.003 0.0177+-0.002
+      r 0.3: 0.0576+-0.002 0.0277+-0.002 0.0291+-0.002 0.0153+-0.001 | 0.0722+-0.005 0.0350+-0.003 0.0307+-0.003 0.0170+-0.002
+      r 1: 0.0588+-0.002 0.0256+-0.001 0.0312+-0.002 0.0146+-0.0008 | 0.0727+-0.005 0.0343+-0.003 0.0450+-0.004 0.0203+-0.002
+      uniform: 0.0421+-0.001 0.0126+-0.0006 0.0437+-0.002 0.0124+-0.0008 | 0.0357+-0.002 0.0058+-0.001 0.0496+-0.003 0.0090+-0.001
+   spread (sd of the log) of foretold variance over the 8 uniform acts at one place | across places, of the acts' mean log; middle ratio of the surest act's variance to the least sure at a place
+      whole move, of the landing: 0.07 | 0.56; 0.89; uniform acts' variance over the taken act's 1.03
+      whole move, of the difference: 0.48 | 0.27; 0.28; uniform acts' variance over the taken act's 0.32
+      forward velocity, of the landing: 0.09 | 0.75; 0.86; uniform acts' variance over the taken act's 1.03
+      forward velocity, of the difference: 0.60 | 0.33; 0.21; uniform acts' variance over the taken act's 0.28
+   by the simulator's sorting (description only), whole move, smooth near other: r 0.05 1.02 11.41 14.88; r 0.1 1.19 7.81 12.34; r 0.3 1.17 4.26 5.88; r 1 1.11 2.16 2.35; uniform 0.88 1.16 1.15
+   life 0, r >= .3 and uniform, both parts, all turns and all fifths: fails (whole move r 0.3, forward velocity r 0.3, forward velocity r 1)
+== moves_box.py 1 (job 48793)
+   simulator lands within 1.2e-06 of the rows; 1 s
+   its misses on the act taken match the saved ones within 3e-05, variances within 5e-08; 207 s, peak 6.3 GiB
+== raw's differences between two acts, varied life 1, 4000 turns
+   whole move: squared error / foretold: all turns | by fifths of its own foretold variance, least first | error^2 / true difference^2
+      r 0.05 (moved 0.047): 1.42 +- 0.12 | 1.74 +- 0.29; 1.67 +- 0.48; 1.35 +- 0.24; 0.96 +- 0.16; 1.55 +- 0.18 | 0.28 +- 0.025 -> PASSES; foretold by fifth 0.0019 0.0028 0.0034 0.0041 0.006
+      r 0.1 (moved 0.092): 1.51 +- 0.13 | 1.71 +- 0.35; 1.42 +- 0.27; 1.56 +- 0.38; 1.71 +- 0.33; 1.33 +- 0.12 | 0.29 +- 0.024 -> PASSES; foretold by fifth 0.0067 0.011 0.013 0.015 0.023
+      r 0.3 (moved 0.26): 1.24 +- 0.084 | 1.18 +- 0.19; 1.09 +- 0.13; 1.42 +- 0.26; 1.13 +- 0.2; 1.29 +- 0.11 | 0.23 +- 0.022 -> PASSES; foretold by fifth 0.046 0.08 0.1 0.12 0.18
+      r 1 (moved 0.8): 0.93 +- 0.072 | 0.98 +- 0.089; 0.80 +- 0.074; 0.82 +- 0.05; 0.69 +- 0.044; 1.16 +- 0.13 | 0.15 +- 0.021 -> PASSES; foretold by fifth 0.29 0.54 0.73 0.94 1.6
+      uniform (moved 2.3): 1.07 +- 0.13 | 0.73 +- 0.048; 0.74 +- 0.019; 0.74 +- 0.018; 0.75 +- 0.021; 1.48 +- 0.19 | 0.14 +- 0.029 -> PASSES; foretold by fifth 1.5 2.6 3.5 4.6 9.5
+   forward velocity: squared error / foretold: all turns | by fifths of its own foretold variance, least first | error^2 / true difference^2
+      r 0.05 (moved 0.047): 1.86 +- 0.38 | 4.69 +- 2.4; 4.84 +- 1.9; 1.50 +- 0.27; 1.27 +- 0.32; 1.11 +- 0.23 | 0.36 +- 0.056 -> fails; foretold by fifth 5.1e-05 0.0001 0.00015 0.00021 0.00036
+      r 0.1 (moved 0.092): 1.84 +- 0.22 | 3.21 +- 0.84; 4.21 +- 1.6; 1.46 +- 0.27; 1.84 +- 0.46; 1.15 +- 0.21 | 0.36 +- 0.037 -> fails; foretold by fifth 0.00019 0.00039 0.00058 0.00084 0.0014
+      r 0.3 (moved 0.26): 1.38 +- 0.16 | 1.32 +- 0.23; 2.50 +- 0.5; 1.74 +- 0.53; 1.40 +- 0.3; 0.95 +- 0.14 | 0.29 +- 0.035 -> fails; foretold by fifth 0.0014 0.0031 0.0045 0.0066 0.012
+      r 1 (moved 0.8): 0.92 +- 0.091 | 1.40 +- 0.15; 1.20 +- 0.15; 0.88 +- 0.091; 0.84 +- 0.12; 0.87 +- 0.13 | 0.19 +- 0.026 -> PASSES; foretold by fifth 0.01 0.023 0.037 0.055 0.1
+      uniform (moved 2.3): 1.00 +- 0.18 | 0.84 +- 0.047; 0.77 +- 0.031; 0.76 +- 0.035; 0.78 +- 0.045; 1.30 +- 0.37 | 0.20 +- 0.041 -> PASSES; foretold by fifth 0.081 0.15 0.22 0.31 0.57
+   shares of |error| over 2 and 3 foretold spreads (a Gaussian: .0455, .0027), whole move by output, then forward velocity; and after its overall size is put right
+      r 0.05: 0.0503+-0.006 0.0221+-0.001 0.0300+-0.003 0.0126+-0.0009 | 0.0622+-0.005 0.0270+-0.002 0.0225+-0.002 0.0110+-0.001
+      r 0.1: 0.0489+-0.005 0.0225+-0.001 0.0284+-0.002 0.0130+-0.0009 | 0.0615+-0.006 0.0283+-0.003 0.0275+-0.003 0.0135+-0.002
+      r 0.3: 0.0496+-0.006 0.0209+-0.002 0.0333+-0.003 0.0142+-0.001 | 0.0563+-0.007 0.0227+-0.002 0.0348+-0.004 0.0147+-0.002
+      r 1: 0.0503+-0.006 0.0181+-0.001 0.0415+-0.004 0.0148+-0.001 | 0.0548+-0.008 0.0232+-0.003 0.0515+-0.007 0.0190+-0.003
+      uniform: 0.0511+-0.009 0.0138+-0.003 0.0553+-0.009 0.0132+-0.002 | 0.0448+-0.009 0.0051+-0.001 0.0573+-0.01 0.0087+-0.002
+   spread (sd of the log) of foretold variance over the 8 uniform acts at one place | across places, of the acts' mean log; middle ratio of the surest act's variance to the least sure at a place
+      whole move, of the landing: 0.09 | 0.97; 0.81; uniform acts' variance over the taken act's 1.01
+      whole move, of the difference: 0.40 | 0.50; 0.35; uniform acts' variance over the taken act's 0.32
+      forward velocity, of the landing: 0.11 | 0.95; 0.79; uniform acts' variance over the taken act's 1.01
+      forward velocity, of the difference: 0.55 | 0.46; 0.24; uniform acts' variance over the taken act's 0.31
+   by the simulator's sorting (description only), whole move, smooth near other: r 0.05 0.61 3.88 6.53; r 0.1 0.77 4.07 5.85; r 0.3 0.80 2.98 3.69; r 1 0.83 1.27 1.54; uniform 1.02 1.25 1.26
+   life 1, r >= .3 and uniform, both parts, all turns and all fifths: fails (forward velocity r 0.3)
