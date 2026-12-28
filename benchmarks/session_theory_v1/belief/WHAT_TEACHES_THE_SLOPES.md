@@ -317,7 +317,7 @@ Guesses beforehand. Lead: reading once nearer the truth in 4+ (55%, wrong, two);
 
 ## Does the actor go too far? The worth along the move (job 49321, script by Neon)
 
-The true worth, and the critic's claim, at nine points on the line from the older actor (t = 0) through the newer (t = 1) and on to t = 2. 1,024 common starts, common act noise, 200 turns; per turn, against t = 0. Not refereed.
+The true worth, and the critic's claim, at nine points on the line from the older actor (t = 0) through the newer (t = 1) and on to t = 2. 1,024 common starts, common act noise, 200 turns; per turn, against t = 0. Refereed.
 
 | agent | true, t = .1 | .5 | .75 | 1 | 1.25 | 2 | claim, t = .1 | .5 | .75 | 1 | 1.25 | 2 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -330,13 +330,14 @@ The true worth, and the critic's claim, at nine points on the line from the olde
 
 Errors of the true worth are .002 to .013 up to t = .75, up to .02 at 1 and .025 at 2.
 
-- **The actor goes about the right distance.** On this grid the true worth peaks at t = .75 or 1 in all six. Stopping there instead of at 1 would gain nearly nothing in five. Only v4@19 overshoots: .34 at .75 against .18.
-- **The claim peaks at t = 1 in all six.** The actor stands where its own critic says is best on this line, and so has nothing left to gain by that critic there.
+- **The actor goes about the right distance.** On this grid the true worth peaks at t = .75 or 1 in all six. Stopping there instead of at 1 would gain nearly nothing in four, about a quarter more in nudge2@19, and nearly double in v4@19 (.34 against .18).
+- **The claim peaks at t = 1 in all six.** A greedy actor gives that by itself, so it is no evidence that the length is well chosen.
 - **The critic does know the bend.** Its claim at 1 is .56 to .61 of ten times its claim at .1; the truth's share is .42 to .71 in four, and lower in v4@19 (.20) and nudge2@19 (.26). In the nudge agents the shortfall grows about in step with t, 1.3 to 2.2 times from .5 to 1. So there the claim is too steep from the start, by about a fifth to a double, rather than blind further on. In v4 the claim is right at t ≤ .25.
 - **v4@19 at t = 1 is a few walks falling**, not all of them slowing: 20% lose the gait and the median gain is still .39.
-- **The two kinds of critic err differently** (Neon). v4 asks a learnt body where the act lands and values that place; its claim is right up to t = .25 (off by −.008 to +.001). v5 learns the worth of (place, act) directly; its claim is 1.2 to 2.0 times the truth already at t = .1. This is one life against two, with other differences between them, so it is a hint and not a result. It is what one would expect if the row's news about an act sits in the landing (*What a one-number miss can carry*, OPTIMAL_UPDATES.md).
+- **The two kinds of critic err differently** (Neon). v4 asks a learnt body where the act lands and values that place; its claim is right within errors up to t = .25 (off by −.008 to +.001), partly because its misses (−.014 to −.029) and its end places (+.006 to +.031) offset each other. v5 learns the worth of (place, act) directly; its claim is 1.2 to 2.1 times the truth at t = .25 in all four, by 2.7 errors or more; at t = .1 this is clear only in nudge2. This is one life against two, with other differences between them, so it is a hint and not a result. It is what one would expect if the row's news about an act sits in the landing (*What a one-number miss can carry*, OPTIMAL_UPDATES.md).
 - In all four v5 agents the claim is nearly one curve, .20·t(2 − t), though the true gains run from .05 to .13. A parabola with its top at the actor's own place is what a greedy actor gives; why the height is the same is not known.
-- Falls explain the drop in v4 (the walks end on their backs); in the nudge agents all walks slow alike up to t = 1.5. Acts at their limits do not explain it.
-- *What this says about our question.* A claim can be twice the truth and still pick nearly the right length. So **the overclaim is not what makes these lives climb slowly**, as far as the length of the move goes. What stays open is the *direction*: how much a move of the same size could have gained.
+- Falls explain the drop in v4 (the walks end on their backs). In nudge2, which goes on its back at every t, all walks slow alike; in nudge1 a few do worse than the rest. Acts at their limits were counted, not ruled out.
+- The 1,024 starts are the successive places of one episode, which are alike, so the errors given are probably too small.
+- *What this says about our question.* On the line between two checkpoints the net move is about the right length in five of six, though the claim is up to four times the truth. So a **net** move that is too long or too short does not explain the slow climb there. The checkpoints are 4 or 10 episodes apart, and the test does not say whether the overclaim slows the climb in other ways: by direction, by scatter between steps, or by how fast the critic moves on. Next is the direction: how much a move of the same size could have gained.
 
 Guesses beforehand. Lead: true peak at t ≤ 1.25 in 4+ (60%, right, six); claim still rising at 1.5 in 4+ (65%, wrong, none); shortfall growing more than 2.5 times from .5 to 1 in 4+ (60%, wrong, one). Neon: 5–6 (right); 4–5 (wrong); 5 (wrong).
