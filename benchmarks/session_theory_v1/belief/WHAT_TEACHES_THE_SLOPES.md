@@ -85,15 +85,16 @@ The same six frozen agents. Each critic's act slopes at 8,192 lived places are a
 | worth, differentiated through a body | +.036 (4) | +.045 (5) | −.027 (2) | +.213 (5) |
 | Q taught by lived rows | +.023 (3) | +.049 (4) | +.024 (3) | +.183 (6) |
 | slope recursion, fitted body | +.031 (6) | +.014 (4) | −.151 (2) | +.148 (5) |
-| slope recursion, true one-step slopes | +.007 (3) | −.037 (2) | −.473 (1) | −.109 (4) |
+| slope recursion, true one-step slopes, 12,000 updates | +.007 (3) | −.037 (2) | −.473 (1) | −.109 (4) |
+| the same, stopped at 2,000 | +.012 (5) | +.036 (4) | −.088 (3) | +.101 (5) |
 | next turn's pay alone | +.014 (3) | +.004 (1) | −.101 (1) | −.004 (1) |
 | the step the life took before | +.029 (4) | +.001 (1) | −.226 (0) | −.095 (1) |
 | the step it took after (hindsight) | +.024 (4) | +.071 (6) | +.118 (5) | +.310 (6) |
 
-Standard errors for one agent and one step run from .007 to .07. Two of the six gains of the own critic at .03 are within about one error (v4 at episode 39, nudge2 at 39). The first agent (v4 at 19) dominates the means and is the least certain: there random steps of .03 also gained .14. From fresh resets the own critic's step gains .079 at .03 (5 of 6).
+Standard errors for one agent and one step run from .006 to .075. They cover fresh noise and places within one episode, not other episodes. All gains share one unmoved run, so its luck is common to them; the half-difference is free of it. Two of the six gains of the own critic at .03 are within about one error (v4 at episode 39, nudge2 at 39). The first agent (v4 at 19) dominates the means and is the least certain: there random steps of .03 also gained .14. From fresh resets the own critic's step gains .079 at .03 (5 of 6).
 
-- **Added up, the critic is right about the direction**, though its slope at any one place could not be told from chance.
-- True one-step slopes give a poor teacher here. Exact local slopes at contacts are not the change of pay over a step of real size.
-- **The size matters as much as the direction.** The gain per step is about spent between .05 and .1. In ten episodes these lives move their acts by .20 to .37. The step they took before has no relation to where their critic now points (cosines −.18 to .11). This suggests, and does not show, that much of the movement is wander.
+- **Added up, the critic's direction is better than chance on average**, though its slope at any one place could not be told from chance. Its half-difference is positive in all six agents at every size, from the walk. Against eight random directions it is clear on its own in two of six at .03 and three of six at .10. The six are three lives at two ages.
+- The recursion on true one-step slopes is a poor teacher when run for 12,000 updates. Stopped at 2,000 it gains .036 at .03, about as much as the others. So this does not show that true slopes teach badly, and whether slopes at contacts mislead over a real step was not tested here.
+- **The size matters as much as the direction.** At .10 four of six agents no longer gain, two still do (+.28 and +.05). No size between .03 and .10 was run; a quadratic through the two puts the best size near .04 to .06 and the end of the gain near .08 to .11. In ten episodes these lives move their acts by .20 to .37. The step they took before has no relation to where their critic now points (cosines −.18 to .11; for the agents at 19 that step covers four episodes). This suggests, and does not show, that much of the movement is wander.
 
-Guesses beforehand. Lead: own critic pays at .01 and .03 in at least four of six (65%, right); true slopes no better (65%, right); Q by lived rows worse (55%, not decided); next turn's pay helps short and costs over 200 turns (60%, not seen at .03). Neon: own critic pays on three or four, less on the stuck life (65%, it paid a little on all six); true slopes near zero or below in four of six (70%, right); next turn's pay costs in five or six (75%, right at .10).
+Guesses beforehand. Lead: own critic pays at .01 and .03 in at least four of six (65%, right); true slopes no better (65%, right); Q by lived rows worse (55%, not decided); next turn's pay helps short and costs over 200 turns (60%; the cost is seen in five of six at .03 and .10, the early help hardly). Neon: own critic pays on three or four, less on the stuck life (65%, it paid a little on all six); true slopes near zero or below in four of six (70%, right); next turn's pay costs in five or six (75%, right at .03 and .10).

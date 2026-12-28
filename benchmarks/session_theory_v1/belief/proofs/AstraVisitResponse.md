@@ -1,6 +1,6 @@
 # Reading the effect of a lasting change from one-step rows
 
-By Astra. Not yet refereed.
+By Astra. Refereed; the last paragraph of section 3 is the referee's.
 
 A change of a whole rule can have a well-defined average effect even
 when multiplying the derivatives of one path is unusable. The question
@@ -185,6 +185,15 @@ centred directions and a bound b on the injection norms imply
 function is unnecessary. The same reasoning applies over blocks
 using the corresponding propagated injection. The condition can
 fail for a persistent latent state or for a moving point mass.
+
+With the learner's memory in the state a missing score is the usual
+case, not an exception. Let θ be N(0,1), y_i=θ+s e_i, x_n=a+y_n with a
+known, and m_n the posterior mean. A common shift of the acts moves x_n
+at fixed m_n, and Var(x_n|m_n)=s²(1−1/n). The score has squared norm
+n/[s²(n−1)]: none after one row, and none ever when rows are exact. A
+posterior variance that is a fixed number at each time moves as a point
+mass and never has a score. The part of a change that works through what
+is learnt therefore needs the velocity term.
 
 ## 4. Exponentially growing path derivatives and a small pooled read
 
