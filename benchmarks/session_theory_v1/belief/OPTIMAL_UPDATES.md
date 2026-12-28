@@ -476,3 +476,9 @@ The weight is the ratio of two forecast scores of the same rows, under the prior
 - The scale is 1/√(Nv): the more turns the same unknown is met, and the less is known along the move, the shorter the step. With d independent such directions the root becomes det(I + N Cov z_t)^½. As rows along the move bring v down, the step grows.
 - The unknown is the *same* at every turn. The mean over bodies must be taken once over all N turns, not once a turn; averaging each turn on its own gives another law.
 - *What it does not show.* That our agents fail for this reason. It is one body law, chosen so that most settings are poor. The bend is a consequence of that belief, and other beliefs bend up or not at all. It also picks the best setting held for a whole stroke. An agent that may change it at once can try a t to learn θ₁, and only the worth with the belief in the state counts that.
+- *In general* (Astra; checked by hand and number): for z ~ N(m, S) and worth F_N(z),
+
+      E F_N(z) − F_N(m) = ½ ∫₀¹ tr(S · E Hess F_N(m + √u ξ)) du,   ξ ~ N(0, S).
+
+  The turns enter only through F_N. *Uncertainty can also raise the honest worth*: in the example with mean alignment m, more spread helps when Nm² > 1 + NS, because the gait may be better than it looks. So there is no fixed charge for being unsure, of either sign.
+- *Far from what was lived does not by itself mean poor.* The honest worth goes back to the prior's when the rows say nothing about z_t, in mean and in spread. Being a long way off along the line is not that. And that most *ways* are poor in our body does not say that *this* way is poor in most bodies.
