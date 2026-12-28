@@ -935,6 +935,14 @@ Notes on the runs of the faded signs two passages above:
 - This is one class (a free act slope). It says nothing yet on the class tied by the body.
 
 
+**How long to hold a draw is not a question the belief can answer; the objective answers another one** (Astra; checked by hand; not refereed).
+
+- Ask that at every turn, given the whole record with the agent's own acts, the act be drawn from the present belief. Then by the chain rule every way of tying the draws together gives the same law of lives as fresh draws. So no smoother or slower-moving draw cures the two-step example while it keeps that condition.
+- Let the draw move only when news comes. Then a draw that says "wait", where waiting tells nothing, stays for ever, and the one-revealing-act example loses at every turn.
+- A draw held on purpose is a commitment. It gives up drawing from the present belief after its first act.
+- In both examples the objective itself decides, with no duration. With n turns left at place 0 and chance p of the good body, trying once and then going on as the news says is worth p·⌊n/2⌋ − (1 − p) in the two-step body, and pn − (1 − p) in the one-act body, against 0 for waiting. Try if that is positive, at once, and finish what was begun: a try broken off costs ½ and tells nothing.
+- So how long to persist depends on the pay still to be had and on the place, not on a clock or on the draw. Where the Bayes act is strictly best, any law that mixes unequal acts is already worse. This is a closed result for these two bodies only.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
