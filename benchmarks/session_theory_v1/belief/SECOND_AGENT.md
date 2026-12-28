@@ -715,19 +715,21 @@ Moving the mean inside shifts it by at most v/K_jj. So the loss of a turn is at 
 
 *Size on HalfCheetah.* The noise of the reads makes all of this moot at 1,000 turns: by the count S√(kpT) the loss would fall to a tenth of the pay after about 500 million turns (`WHAT_TEACHES_THE_SLOPES.md`, "How noisy lived pay is on HalfCheetah"). The far part of the pay has to come from a critic, and its error has to be bounded.
 
-**One belief over the worth and the way, written from single rows** (Astra's identity, lead's test; not refereed). Lived pay to the end is too noisy and a critic that writes its own guesses as labels is not safe. In sure physics there is a third way. Let the told worth of the best later way be V*(x) = φ(x)'w + ½|L(x)θ|², and Q*(x, z) = φ'w + z'Lθ − ½|z|². With x' the landing really seen, the row
+**One belief over the worth and the way, written from single rows** (Astra's identity, lead's test; refereed). Lived pay to the end is too noisy, and a critic that writes its own guesses as labels and never corrects them is not safe. In sure physics there is a third way. Let the told worth of the best later way be V*(x) = φ(x)'w + ½|L(x)θ|², and Q*(x, z) = φ'w + z'Lθ − ½|z|². With x' the landing really seen, the row
 
     pay + ½|z|²  =  (φ(x) − φ(x'))'w  +  z'L(x)θ  −  ½|L(x')θ|²  +  pay noise
 
-holds *exactly at the truth*. V* stays unknown on both sides, so no guess is ever written as a label. No model of the body, no lived return, no coin, no γ and no held episode enter. Place and act may depend on the past in any way.
+holds *exactly at the truth*. V* stays unknown on both sides, so no guess is ever written as a label. No model of the body, no lived return, no coin, no γ and no held episode enter. Acts must still depart, or nothing separates the act slope from the level. Place and act may depend on the past in any way, if the pay noise has mean 0 given the past, the place, the act *and the landing*. At the last turn of an episode the landing terms are absent.
+
+This is the optimal Bellman equation with a Q quadratic in the act, as in normalized advantage functions (Gu et al., 2016), fitted by its residual. With a Kalman write it is close to Kalman temporal differences (Geist and Pietquin, 2010). Known too is that sure systems with Q* in the class can be learnt with few bad episodes (Wen and Van Roy, 2013), and that residual fitting leans when landings are noisy (Baird, 1995). What is added here is freeing the squares and dropping the nuisance.
 
 *Written jointly* (Astra). Free the last square as unknowns θθ' and give the nuisance c = (w, θθ') no prior at all. With U the act parts, D the nuisance parts of the rows and P = I − DD⁺, let A = A₀ + U'PU and m = A⁻¹(A₀m₀ + U'Py). Then exactly
 
     |m − θ|² in A + the residual + |m − m₀|² in A₀  =  |θ − m₀|² in A₀ + |Pε|²,
 
-ε what the row misses. Any height or ramp of V* that the features hold drops out, however large. Where rows cannot tell a level from an act slope, the precision A does not grow, so the write shows its own blindness. The loss with departures r = tr LA⁻¹L' is then of order √T if A grows on average at least like r², which is a condition to be measured and can fail.
+ε what the row misses. This is algebra and holds for any data. With no pay noise and Q* in the class ε = 0, so the error in A never exceeds its start. With noise, the right side less the residual is a self-normalised sum. When the data choose the places it need not average the number of unknowns, and a bound needs the usual log term. In the runs it stayed near its stated size. Any height or ramp of V* that the features hold drops out, however large. Where rows cannot tell a level from an act slope, the precision A does not grow, so the write shows its own blindness. The loss with departures r = tr LA⁻¹L' is then of order √T if A grows on average at least like r², which is a condition to be measured and can fail.
 
-*A form that scales* (lead). Take ½|L(x')θ|² straight at the held m, and add its second-order variance to the row's noise. The unknowns are then only (θ, w), and each row is one Kalman step. For a network this is a Gauss-Newton step on pay + V(x') − Q(x, z) with the slope taken through *both* sides.
+*A form that scales* (lead). Take ½|L(x')θ|² straight at the held m, add its second-order variance ½tr(S₂²) to the row's noise, and add its mean ½tr S₂ to y, with S₂ = L(x')Cov(θ)L(x')'. (The table was run without the mean, which hardly changes it.) That is the best affine write of one row under a Gaussian belief. The unknowns are then only (θ, w), and each row is one Kalman step. But old rows are never taken straight again at the new m, and the part left out, ½|L(x')(m − θ)|², has one sign. For a network this is a Gauss-Newton step on pay + V(x') − Q(x, z) with the slope taken through *both* sides.
 
 *Run* (`checks/joint_write_of_worth_and_way.py`; 60 lives of 30,000 turns, two joints, one set of weights for all ages, a ramp of 5 a turn, pay noise .3, written every turn, departures of variance r). Median pay lost, with the squared error of m over its stated value in brackets:
 
@@ -740,10 +742,38 @@ holds *exactly at the truth*. V* stays unknown on both sides, so no guess is eve
 | 1,000, features miss by .3 | 2,090 (34) | 1,100 (54) | 137,000 | 12,000 |
 | 1,000, landing noise .1 | 2,310 (190) | 516 (110) | 115,000 | 12,800 |
 
-- *Why the usual target fails here.* The label rests on the held critic. Its error is shared by all rows, is never written again, and with shared weights and no discount feeds itself. Giving the row the critic's variance as noise is not enough with shared weights. With separate weights for each age, where the last age anchors the rest, it was: about 3,300 lost against 27,000 (`checks/learn_backward_from_what_is_settled.py`), though there too it ended far too sure.
-- *Sure physics matters.* With noise in the landing, V*(x') scatters around its mean and that scatter is tied to the row's own φ(x'). The write then leans and becomes too sure. A second landing from the same place and act would cure it, but one life has none.
+- *The straight form is not safe from a start that is wrong and sure.* The medians above hide this. The referee ran 200 lives of 30,000 turns (H 1,000, noise .3), loss as median / mean:
+
+| θ against its prior | θθ' freed | straight at m | straight, with the mean | never learning |
+|---|---|---|---|---|
+| as expected | 235 / 287 | 124 / 128 | 123 / 133 | 10,000 |
+| 3 times larger | 151 / 177 | 108 / 2·10¹⁰ | 100 / 620 | 100,000 |
+| 10 times larger | 677 / 973 | 3,500 / 4·10¹⁴ | 3,150 / 10¹² | 1,200,000 |
+
+  The freed form kept its squared error at about .9 of the stated in all three. The straight form can also settle quietly on a wrong way. Take one unknown and one act, with L² jumping between .2 and 2 from turn to turn whatever the act. The mean push on m is −(m − θ)[r̄ + ½Vm(3m + θ)], with r̄ the mean of rL² and V half the squared jump of L². Once r̄ < Vθ²/24 there is a second point of rest, near m = −θ/3. Started there with a small variance, all of 2,000 lives stayed, 460 stated deviations off after 30,000 turns. From m = 0 it was .1% of lives with θ at the prior's scale, 2% at 3 times and 11% at 10 times. The freed form left it in every life.
+- *What carries the result.* Not the pay lump at an episode's end: with no end at all the median loss after 10,000 turns was 179 against 155 (freed) and 93 against 83 (straight). Not the exact noise size: stated 3 times too small it lost 124 and 125, 3 times too large 302 and 154, though the stated error is then wrong by about the square. The straight form's mean suffers when it is stated too small (9,500). What does carry it is that Q* is in the class, with known features and bend, and that the landing is sure.
+- *Why the usual target fails here.* The label rests on the held critic. Its error is shared by all rows, is never written again, and with shared weights and no discount feeds itself. Giving the row the critic's variance as noise is not enough with shared weights. This is a verdict on labels *written once and never redone*, not on every critic. A smaller start variance (4) did not help. A discount did: with .99 this rule lost 430 in 10,000 turns, against 86 for the straight form and 2,900 for never learning, though its error was still 25 times the stated. If all rows are labelled again until label and critic agree (least-squares temporal differences), the median was 65 at H 20 and 172 at H 1,000, close to the freed form, but a few of 40 lives blew up early. Relabelling by plain repetition, with no damping, blew up in most lives, with or without a discount. With separate weights for each age, where the last age anchors the rest, it was: about 3,300 lost against 27,000 (`checks/learn_backward_from_what_is_settled.py`), though there too it ended far too sure.
+- *Sure physics matters.* With noise in the landing, V*(x') scatters around its mean and that scatter is tied to the row's own φ(x'). The write then leans and becomes too sure. A second landing from the same place and act would cure it, but one life has none. It is not the only cure. Weighing each row by its features at x alone, which are fixed before the landing, takes the lean away: that is least-squares temporal differences (Bradtke and Barto, 1996). With landing noise .1 and .3 at H 1,000 its squared error was 1.9 and 27 times the stated after 10,000 turns, against 35 and 400 for the straight form, and its median loss 195 and 347 against 200 and 692. The price is that it can be near singular early, and then single lives blew up. With θθ' freed as well it was honest but lost 10 times more or worse.
 - *The features matter.* A miss makes it too sure and the loss grows in proportion to time.
-- *Limits.* The body was built so that Q* is in the class. Q* is quadratic in the act with a known bend, and there are 9 unknowns. For HalfCheetah none of this is known to hold. The departure rule is the one of before, not shown to be best.
+- *Limits.* The body was built so that Q* is in the class: the pay is the told worth less the worth of the landing. Q* is quadratic in the act with a known bend, and there are 9 unknowns. For HalfCheetah none of this is known to hold. The departure rule is the one of before, not shown to be best.
+
+**All lived rows refitted, and what small residuals promise** (lead and Astra; the two bounds checked by hand by the lead, not refereed).
+
+*Refit.* The blow-ups of the straight form come from slopes taken at an old m and kept. Take the slope at the present m in *every* lived row, and lower the sum of squared residuals by Gauss-Newton steps kept only where the sum falls. In 100 lives of 3,000 turns at H = 1,000 (`checks/refit_all_lived_rows.py`) the median and mean loss were 38 and 40, then 53 and 87 with θ three times larger than its prior, and 489 and 916 at ten times. No life blew up, and the squared error over its stated value was .75 to .8. With features that miss by .3 it lost 135, which is what the miss costs by itself (.045 a turn), but the stated error is then 18 to 63 times too small.
+
+*False minima.* They exist, also with a unique free fit (Astra: H = 2, a₁ = .4, a₂ = ±.08, sum t²[(.4 − t/2)² + 2·.08²], false minimum at t = .72). Against a fit started from the truth, none was found in 9 of 10 settings and 1% in the tenth (H 1,000, ten times the prior), gone by 3,000 turns. A simple test for a global minimum, Λ + Σr_iL'L/R_i ≽ 0, is right but held in at most 3% of the fits, as pay noise swamps it.
+
+*What the residuals promise, for any function class.* Sure physics, one frozen fit, which may be chosen after all rows. Write Q = V − ℓ with ℓ ≥ 0 and least value 0, and δ = pay + V(x') − V(x) + ℓ. Let A_l and A_* be the sums of ℓ along the lived and the best life from the same starts, E = Σδ² over the lived rows, and D the visits. Then exactly
+
+    best pay − lived pay  =  A_l − A_*  +  (D_* − D_l)δ.
+
+Let C be the least number with |(D_* − D_l)f|² ≤ C(A_* + A_l)Σ_lived f² for every f the residual can be. Then
+
+    loss lived  ≤  2A_l + CE/4,        loss of the fit's own best way  ≤  CE/4  (with its visits in the numerator).
+
+So the squared residual, with slopes through both sides, plus what the departures cost by the fit itself, is an objective with a promise. C is where it can be empty: if the best way uses acts at which the residual is not tied to the tape, C is infinite, however well the rows are fitted.
+
+*Without the best life's visits.* Let p be the fit's best way. Suppose δ = d'c + u'β on all places that can be reached, with d a difference of features between place and landing and u act features that vanish at p. Take the d-part out of the rows, A = U'PU, E_⊥ = |Pδ|². If |u|² in A⁺ is at most b_iℓ at age i, then best pay − pay of p ≤ Σ_i b_i E_⊥/4. A miss in the level that is only a potential costs nothing. A miss in what an act does to later pay stays.
 
 **What this says about the agent.**
 
