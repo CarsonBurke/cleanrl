@@ -81,6 +81,23 @@ C_h grows like sqrt(2h), so a tie of any strength pays once the life is long eno
 
 **What this asks of an actor.** The slopes above are of the value *with the best life to follow*. The value of the habit itself is another thing: if later acts don't yet use what is learnt, a small departure is worth just -u^2, for any body and any length of life. "Don't try" and "don't use" then hold each other in place, as "don't try" and "don't store" do. That is the more general obstacle for an actor learning from its own present behaviour. Acts and their later use have to change together. An actor that compares far acts is needed only in the two cases above.
 
+## How a learner can get there
+
+*(Astra, by hand; formulas and thresholds confirmed by brute force in `bamdp/improve_check.py`; review pending.)*
+
+Start from the simplest agent that reads its belief: greedy, u = E rho. It uses whatever it has learnt but never tries anything for the sake of learning. Now improve it once against *its own* value, taken at every belief.
+
+- **Sharp body.** One improvement departs more than greed under every unsure prior with a place left, also at E rho = 0 where greed never moves. The size is min(1, |m| + W/2), W >= 0 being what a reveal adds to the greedy agent's later pay. It can be far too bold. Repeating the improvement reaches the optimum after at most h - 1 rounds with h places left.
+- **Smooth body**, rho = +delta or -delta, k = delta^4 J. From E rho = 0, one improvement departs exactly when
+
+      (1 + k)^(h-1) > 2,        against        k C_h^2 > 1   for the optimum.
+
+  For a long life the two ask for k > log(2)/h and k > 1/(2h). So one improvement needs a tie only 1.39 times as strong in k, or a life 1.39 times as long. In between, it stays home while the best agent leaves.
+- **How much later acts use what is learnt sets the threshold.** If they follow u = lambda m, the worth of a small first step is u^2 times -1 + (2 lambda - lambda^2) k sum_{j<=h-2} (1 + k lambda^2)^j. At lambda = 0 it is -1 whatever the life: the habit that ignores its belief.
+- **At exactly zero the slope is zero by symmetry**; the worth curves upward instead. A step either way pays, but a pure slope step from exactly zero stays.
+
+**What this leaves open.** The improvement uses the value at beliefs the greedy life never reaches: there E rho stays 0. Two critics, or two actors, that agree along that life and differ elsewhere can't be told apart by it, neither by return nor by forecasting. Something must carry the value of knowing to a belief not yet held. It can be the known form of the value in the belief, or other ties the same life has already learnt and used.
+
 ## What it doesn't show
 
 - The tie is one number, the same at every place. If it varies with the place, one departure teaches less.
