@@ -47,6 +47,18 @@ So one life can teach a tie that depends on the place **only if it depends throu
 
 **What an error costs.** For one act with smooth pay, a tie strength wrong by eps in log loses at most about .15 eps^2 of what knowing the act's effect would be worth. A told variance a third of the true one loses at most .125 of it, a thirteenth .43. Being too wide by 13 can lose 2.6 times it. This is for a single choice: if too small a variance stops a trial that would have paid, the loss grows with the life left.
 
+## Being unsure how large effects can be
+
+*(Astra. The example is checked exactly in `bamdp/scale_check.py`; the network law, `proofs/AstraRareWeights.md`, awaits review.)*
+
+**A belief needs more than right means and covariances.** A linear body has weights G, X, P, Q: G standard normal, the others N(0, S) with one shared, unknown S, whose mean is under 1 but which may exceed 1. A first act s shows G + sX and costs s^2. A second act u shows P + uQ, costs u^2 a use, and tells how to earn from Q over H uses. The first act changes *no* mean of P or Q and is uncorrelated with both. Yet a large answer says effects are large in this body, so the second trial becomes worth making. With M the held mean of S after the first answer, that trial is worth max(sqrt M - 1, 0)^2 a use, and the first act is worth
+
+    -s^2 + H E[ max(sqrt M - 1, 0)^2 ],
+
+which is positive for long enough lives. A Gaussian belief with exactly the same means and covariances says -s^2 and never tries. For S = .5 or 4 (chance .07), s = 1 pays from 135 uses and s = .2 from 152,000. Near s = 0 the gain is smaller than any power of s, so no slope at the habit shows it.
+
+**A law for one body that carries this.** Take an ordinary network, sum_j v_j tanh(w_j . (state, act, 1)), and let each neuron's incoming vector w_j be Gaussian with *its own unknown scale*. That is a Student law on ordinary weights. Suppose the life so far has shown the part p_j of w_j along the inputs it visited. Then the unseen part of w_j, the effect of acts not yet varied, has variance in proportion to (alpha tau^2 + |p_j|^2), its sign still unknown, and it matters where p_j . x is near 0, where that neuron switches. So a sharp change seen along the habit foretells *where* untried acts may matter a lot. With one fixed scale for all neurons the "where" remains and the "a lot" is lost. Nothing about joints or contacts is put in. What *is* put in is that the parts of a neuron's weights share a scale. One life with a fixed number of neurons can never settle such a law of scales fully.
+
 ## Open
 
 - The rate for real pairs: near in place rather than at one place, and a tie that varies with a cue.
