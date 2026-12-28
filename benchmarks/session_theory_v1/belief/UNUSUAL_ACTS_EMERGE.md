@@ -194,3 +194,30 @@ and it can be reached if the rows can cover all directions evenly. In a 60-degre
 **Draws from memory with many unknowns.** Let d unknown signs be seen only through one summed return, each hidden by a fixed quantity that responds to the same act. An agent that acts on full-size draws loses of order d·min(N, d) over N tries; the best agent loses at most of order d. The best agent uses two sizes of act, and the fixed quantity cancels between them. At one size it can't be separated from the sign. A smaller fixed size doesn't help. Draws centred on the memory's mean and scaled down change size as the memory learns, and are not covered.
 
 This doesn't conflict with `HOW_MUCH_TO_VARY.md`, where the noise is fresh each turn and one size is enough.
+
+## Can an agent learn the worth of a lesson from its own past lessons? (Astra, refereed)
+
+The agent's memory is changed by known code. So one backward pass over the lived rows gives the slope of all later pay in each past act, including the part that came through what the act taught. The slopes of the body are estimated with today's evidence, while the learner's own code, weights and forecasts are kept as they were then. Proof, conditions and the traps: `proofs/AstraWriteWorth.md`.
+
+**The label comes too late.** It can only see the part of the ignorance that has gone since. In a Gaussian memory with precision P_j and variance V_j at a later use j, read again at turn n, the readable lesson of an act a with reading noise s is a(V_j − V_n)/(s²P_j) on average. The true one is a V_j/(s²P_j). What is left to learn, V_n, is what a new act could use, and the label leaves out just that part.
+
+**What it is worth on one body met once.** The act is the memory's mean plus or minus a departure. Pay is theta·u − u²/2 and the life is 4,000 turns. The departure starts at .3 and is rewritten every 100 turns at a gain of .1. The entries are the total loss.
+
+| reading noise | what is unknown | slope of pay now only | with the past lessons | priced when acting |
+|---|---|---|---|---|
+| 1 | one number for life | 37 | 44 | 41 |
+| 1 | a new number every 100 turns | 933 | 606 | 294 |
+| 5 | one number for life | 294 | 776 | 228 |
+| 5 | a new number every 100 turns | 1905 | 1880 | 1293 |
+| 20 | one number for life | 1402 | 1776 | 882 |
+| 20 | a new number every 100 turns | 1990 | 1990 | 2011 |
+
+Never departing costs about 1,800 to 2,000. Past lessons helped clearly in one case of the six, and there a departure held at .3 did better still (448). At a gain of 1 they helped in none. With one unknown for life they can't be read well: every row shares the same unknown, so more rows don't average the error out.
+
+**Priced when acting** needs no past lesson. With m turns left, bend K and precision P on the slope of pay, a departure of squared size e costs Ke/2 now and lowers the later loss from m/(2KP) to m/(2K(P + e/s²)). The least total is at
+
+    e = max(0, s√m/K − s²P).
+
+The departure is large at first, stops by itself once P reaches √m/(Ks), and is smaller the more clearly the rows read. Nothing in it is chosen by hand. It does take from outside a right memory, the noise s, the bend, the turns left, and that this is the last departure. The table uses K = 1.
+
+**What follows for the build.** The backward pass isn't used to make the agent explore. It stays a way to look at old rows. The worth of a row should come from the memory's own spread at the time of acting. Two things are open: the same formula for a learnt curve with many shared weights, and what s means in a simulator without noise, where the leftover error of a fit comes back the same at the same place and act. One number and one act dimension don't settle either.
