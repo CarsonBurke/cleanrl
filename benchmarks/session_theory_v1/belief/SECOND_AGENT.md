@@ -1148,7 +1148,22 @@ In a sure body this is exact at the true q for any lived acts, so old rows need 
 | 32 turns, g = .99 | 931 / 419 | 2597 / 2082 | 3983 / 2845 | 4975 / 3913 | 5734 / 5173 | 6449 / 6069 |
 | 32 turns, g = 1 | 501 / 705 | 2000 / 171 | 2548 / 308 | 4359 / 1262 | 5264 / 1611 | 6376 / 2897 |
 
-It starts slower and ends higher in three of four; without a discount one life fell and stayed low. Two lives do not settle it. The length 32, g = .99 and the noise of .1 are set by hand; the length and a stand-in for g should follow from the critic's own error, which is open.
+Last ten episodes of 100,000 turns, over four starts that differ only by a last-digit nudge of a rate (so they show luck within one seed, not across seeds):
+
+| agent | start 0 | start 1 | start 2 | start 3 |
+|---|---|---|---|---|
+| v5, one turn, g = .99 | 5356 | 5910 | 1797 | 5746 |
+| 32 turns, g = .99 | 6449 | 6069 | 5752 | 7665 |
+| 32 turns, g = .997 | 5530 | 338 | | |
+| 32 turns, g = 1 | 6376 | 2897 | | |
+| 8 turns, g = .99 | 4234 | 5879 | | |
+| 8 turns, g = 1 | 7156 | 6929 | running | running |
+
+32 turns at g = .99 ends above v5 on four of four and starts slower. The two settings by hand act together: a long reach wants a discount, a short one does without. The control still missing is one turn without a discount.
+
+- *Why a long reach can fall without a discount* (Astra; a possible cause, not shown to be ours). Two places, stay or flip, no pay, old flips .01, new .10, one feature. The mean push on the only weight is outward (+.021) with equal stretches of 32 at g = 1, inward (−.105) at g = .99, and slightly inward (−.004) for single turns at g = 1.
+- *A length read off the critic's own misses failed* (`one_life_windows_v4`). Taking the squared sum of misses as a line, 2P + b·(departure from the present rule), and passing misses back by P/(P + B + g²R), gave P = 0 or b = 0 most of the time, and lives below v3 (stopped near 70,000 turns: 3507 / 4851 at g = 1, 3303 / 4626 at g = .99). Errors on the way are not independent, so the line is wrong.
+- *What the weights should be* (Astra; not refereed). For the present rule's own turns, let d be the later one-turn misses of a stretch and X the landing. The least-squares weights are E[dd']⁺ E[ff']1 with f = E[d | X]: a later miss counts by the part of it that the landing already foretells. The time law of the misses alone does not fix them.
 
 **What this says about the agent.**
 
