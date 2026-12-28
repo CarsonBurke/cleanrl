@@ -535,6 +535,32 @@ Independently checked on 20 bodies with a nonlinear part, median relative error 
 
 So the free correction is dropped: the small linear bodies above flattered it. The unexpanded row fails when the features of h are wrong (.49 at 10,000 rows with one missing term, even with the true body) or when the body can't express the truth. The worst tenth of the strong cases have errors of .65 to .99.
 
-**Which residual to minimise.** Least squares on this row is biased again if the landing has chance in it or the body is wrong, because h(s') is then a noisy regressor. Weighting the residual by the gradient of h(s) − h(f̂(s,m)) instead cures the first case (.21 to .08) and costs nothing when there is no chance.
+**Which residual to minimise.** Least squares on this row is biased again if the landing has chance in it or the body is wrong, because h(s') is then a noisy regressor. Weighting the residual by the gradient of h(s) − h(f̂(s,m)) instead cures the first case (.21 to .08) and costs nothing when there is no chance. That held for a value linear in fixed features. With a network trained by gradient steps on HalfCheetah it failed; see the next section.
 
 **The write.** Don't write a + q/K place by place. Even with the true slope and bend it lost heavily in strongly nonlinear bodies, since the quadratic doesn't hold over so long a step. The row gives a whole curve r̂(s,a) + h(f̂(s,a)); a move can be judged on that, among acts the rows have covered. That is advice, not a tested rule.
+
+## The first neural build on HalfCheetah
+
+Body, value and actor are networks written every turn from the whole life, by the unexpanded row, with average pay and no discount. One life of 20 episodes of 1,000 turns, seed 1. Act noise .1, learning rates and update counts are set by hand.
+
+| | first 5 episodes | mean of the last 10 | last | total |
+|---|---|---|---|---|
+| A: 2 body, 1 value, 1 actor update a turn | 3,083 | 1,549 | 2,324 | 20,680 |
+| B: 8, 4, 4 | 4,804 | 2,065 | 3,375 | 24,645 |
+| C: A with the instruments | −2,124 | −326 | −341 | −7,493 |
+| earlier agent, discount .99 | −154 | 2,023 | 2,733 | 22,258 |
+| earlier agent, average pay | 211 | 1,019 | 734 | 11,877 |
+
+One seed each, so small gaps mean little.
+
+**Where the pay goes.** Bad episodes are the ones spent on the back. Run B lay on its back for 47 to 99% of episodes 5 to 10. About nine tenths of the spread of h over lived places is the gap between lying on the back and being upright, except at the end of B (.70). At episode 5 of B that gap was about 550 turns' worth of pay and the value was far off on the next 1,000 rows (rms 32). It came back down once the agent learnt to get up. Check: `bamdp/hc_fallen_value.py`.
+
+**An identity that shows when the agent fools itself.** For any h and any rule walked over a long path, h(landing) − h(place) sums to almost nothing, so
+
+    true average pay of the rule − rho = average, over the places that rule really walks, of [ pay + h(landing) − h(place) − rho ].
+
+The right side is the miss of the value row on the rule's own path. An agent whose rows fit perfectly can still be wrong, and by just the size of its misses on the places it goes to next.
+
+**Why C failed.** Its rows fit almost perfectly (rms .04) with rho = .36, while the rule really earned −.32. The body was not at fault: at lived places the curve and the simulator's true landings agree on average to within .005. Put the true landings into the row and the average is .38 for the act m, −.09 for m with noise .1, and −.34 for the acts issued. So h was high at the landings of the noise-free act, and the agent never makes that act, so no row ever corrected it. The actor climbs toward the same landings. In A and B the same drop is .14 to .16 at the end of life, so there it is a small part of what is wrong. Checks: `bamdp/hc_unlived.py`, `bamdp/hc_optimism.py`.
+
+**What follows.** The row should ask what the act really played would have earned, noise included, in the value and in the actor. Then rho is the pay the agent does get, and the landings it credits are of the kind it visits. That is the same objective stated for the rule that acts. It doesn't deal with new places reached when the rule changes, nor with the long spells on the back.
