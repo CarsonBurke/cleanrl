@@ -885,6 +885,19 @@ Notes on the runs of the faded signs two passages above:
 - The per-episode draw is posterior sampling as in Osband, Russo and Van Roy (2013), and the bounds follow the information ratio of Russo and Van Roy (2016) (both cited from memory).
 - The one-belief runs v1 to v3 draw anew each turn, so they are open to this fault. That it is what held them back is not shown.
 
+**In sure physics a held draw loses at most the number of unknowns times one episode's range** (Astra; checked by hand; not refereed). True resets after a fixed number of turns, starts that do not depend on the acts, pay without noise, an exact belief whose class holds the truth, and one draw held for each episode.
+
+- The draw and the truth have the same law given the past. So the expected loss is the expected sum of *overclaims*: what the draw promises from the start, less what the episode pays.
+- If every row of the draw's own equation Q(x, a) = pay − ρ + V(x') held along the episode, the sum would telescope to exactly the promise. So an episode with an overclaim holds at least one row that the draw gets wrong.
+- Let each row be linear in d unknowns (V and Q in one span, the "freed" form). The draw satisfies all earlier rows, so the wrong row is outside their span. That can happen at most d times. Hence
+
+      expected loss  ≤  D_ep · d,
+
+  for a life of any length, with no coverage constant, no condition number, and for a prior on a continuum. This is close to what is known for sure systems and posterior draws (Wen and Van Roy 2013; Osband and Van Roy 2014; cited from memory).
+- What it does not say: nothing when the class misses the truth, nothing for a best fit in place of a draw, and the bound is in the mean only. With a network d is in effect as large as one lets it be.
+
+*What this shows in the run of `one_belief_v4.py`* (learnt features, one draw an episode). After 20,000 turns the rows are fitted to .03 a turn, the promise is +.6 a turn, and episodes pay −.3 to −.8. Averaged over the rows, the promise ρ is the mean pay plus the told loss of the lived acts. So the fit explains bad pay by blaming the acts, and as Q's slope in the act is a free function of the place, there is always another act not yet tried to praise. Each episode refutes one such promise. This is the theorem's d at work. Small d needs a tie between the slope in the act and the rest. The body gives one: Q(x, a) = pay(x, a) + V(next place), and every turn shows the whole next place, not one number.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
