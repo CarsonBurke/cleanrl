@@ -312,3 +312,13 @@ What the gain leaves out is exactly what choosing the later acts afresh earns, p
 So the whole life's expected loss is at most (M C² σ²/2)(1 + log T), plus a bounded amount for doing one solve per row.
 
 **The premise that decides it is 3, and with belief in the state it is doubtful (lead).** Along the belief one life's spread grows like log t and not like t (the coin above), because a belief settles. So the rows of one life do not read those directions at rate t, and the bound does not apply to them as it stands. Either the worth along the belief comes from known structure, or the loss must be charged only where the errors still matter: a belief that has settled also stops needing worth at other beliefs. Which of the two is right is open.
+
+**A bound that needs no cover, and why it is not yet a bound on pay** (Astra; checked by hand, not refereed). Let D = Λ + Σ xx' over past rows, M the summed x·(Bayes miss) with the starting term, h = x'D⁻¹x and z = x'D⁻¹M for the next row, and σ² bound the miss's variance. Then
+
+    Σ E[z²/(1 + h)] ≤ starting energy + σ² E log det(D_end/Λ),
+
+however the acts were chosen and however few directions they read. At an exact solution z is the error of the critic as the lived row sees it, after projection and learning from its own predictions. The sum grows like log T. If z also bounded the error in the *next choice of act*, the life's loss would too. In general it does not.
+
+*Counterexample with nothing uncertain.* One state for T turns, pay −½(a − 1)². The family is Q = h_t v + ua − a²/2 − ½, h_t the share of turns left, and it holds the truth at v = 0, u = 1. Start at 0. The act is 0, so the row's feature for u is 0; the solve puts the miss into v and leaves u = 0; the next act is 0 again. The lived rows are read ever better, and the life loses T/2.
+
+So value rows alone can leave an agent stuck though the law of the body is given. What the rows must be tied to is the *slope of worth in the act*. Either acts differ, or the slope is read from what is known of the pay and the landing. An honest agent told this body would do the second at once.
