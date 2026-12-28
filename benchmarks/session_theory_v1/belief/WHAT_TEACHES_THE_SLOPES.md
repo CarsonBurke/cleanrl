@@ -253,3 +253,24 @@ The same belief over the critic's weights as in job 49303, linearised at the pre
 - What is left is a wrong model: a critic linear in its weights around a point already fitted to these rows, a prior sized from misses it had already fitted (nudge2), and the next value inside the target. The test does not say which. It also does not show that the *tape* lacks the information.
 
 Guess beforehand. Lead: more than two widths off at 16,000 in 4+ (70%, right, five).
+
+## Slope against whole move: two pays, the critic and the truth (job 49314, script by Neon)
+
+The two-pay reading was tried on the six agents: the slope of the older actor's worth toward the newer one, from pay at both ends of a stretch and one fitted weight g. **It was not read off the agents' own tapes.** The rows are 512 fresh simulator walks of the older actor, half to fit g and half to read, and the landing's answer to an act was taken from the simulator. So it shows what the reading can do with good rows and not what a life could do. A unit move goes from the older actor to the newer one. "Slope" is the true lasting worth of a move of .02 divided by .02. "Critic's slope" uses the agent's saved critic. All per turn. Not refereed.
+
+| agent | true slope | true gain of the whole move | two pays | two pays + critic | critic's slope | critic's claim for the whole move |
+|---|---|---|---|---|---|---|
+| v4 ep19 | 1.16 ± .23 | .20 ± .03 | .18 | .69 | .74 | .48 |
+| v4 ep39 | 1.72 ± .52 | .53 ± .02 | .53 | 1.11 | .99 | .64 |
+| nudge1 ep19 | .30 ± .15 | .14 ± .01 | .12 | .32 | .27 | .19 |
+| nudge1 ep39 | .26 ± .06 | .09 ± .01 | .19 | .34 | .21 | .19 |
+| nudge2 ep19 | −.01 ± .07 | .04 ± .00 | .07 | .19 | .20 | .20 |
+| nudge2 ep39 | .28 ± .09 | .12 ± .00 | .12 | .24 | .23 | .20 |
+
+- **The whole move gains well under what its slope promises, in five of six**: .17 to .47 of it. Worth bends down along the move.
+- **The critic's slope is not clearly wrong in five of six** (within two of the truth's errors, which are wide), and claims for the whole move lie between the true gain and the true slope in those five. So the overclaim may be mostly a *bend the critic does not know of*, and less a wrong slope. Only nudge2@19 has a plainly wrong slope.
+- **The plain two-pay reading does not give the slope**: too low in both v4 agents by 4 and 2 errors. That it lies near the *gain* of the whole move in five of six looks good and has no reason behind it: it is an estimate of the slope that comes out too small. Its weight g misses its own equation by 15 to 26% on held-out walks.
+- Adding the critic brings it to the slope about as well as the critic alone, so it adds nothing visible here.
+- *Rows needed* for an error of half the gain, at the present weight: median about 1,700 if independent, 2,400 to 10,000 in whole walks. This counts noise only, not the error of g.
+
+Guess beforehand. Lead: median 3,000 to 100,000 rows (60%; right by whole walks at 50 and 200 turns, wrong at 20 turns and for independent rows). Neon: 10,000 to 150,000 independent, 30,000 to 400,000 in walks (wrong, both far too high).
