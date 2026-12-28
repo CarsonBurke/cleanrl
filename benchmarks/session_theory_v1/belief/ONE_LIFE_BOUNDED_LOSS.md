@@ -435,3 +435,23 @@ Then M² ≤ V R², where R grows with the first distance |z − u| and with S a
 The read may be wrong on many turns: only the sums over the life enter. Its total bias and its total noise beyond V m_t must be finite. A noise floor that stays costs a fixed amount every turn with a constant step. It costs log T with steps that shrink like 1/t, if the target is fixed and every row covers it.
 
 **What this does not settle.** All the premises hold together on one small body whose law is known but for one number. On HalfCheetah none is shown. The hardest is the read: it must be right about the agent's own future, and its noise must vanish as the gain does. The reads tried so far from old rows did not rank changes of the rule. Best acts at their limits break the premise outright and need their own accounting. That is no corner case: in two TD7 lives on HalfCheetah (exploration noise included), 19 to 21% of single acts were beyond .99 of the limit at 40,000 to 50,000 rows and at least one was on 70 to 74% of turns; earlier in life more. These are the acts TD7 took, not the best ones. And a learner that counts its own later writes can look better act by act and still lose more over its life; α passes 1/2 there.
+
+## How far to write when best acts sit at their limits
+
+(Astra's proof; independently refereed, repairs included. Full note: `proofs/AstraBoxWrite.md`; checks: `bamdp/box_check.py`, `bamdp/avg_write.py`.)
+
+The section above breaks when the best act is at a limit: the gain m is then in proportion to the miss, not to its square. The repair is a different write. Let v = Jz be the raw output, a = clip(v) the act issued, q the slope of Q at a, and K at least the bend of Q within the limits. Put D = clip(a + q/K) − a and, act by act,
+
+    g = sign(D) √(2(q/K)D − D²),      z ← z + Jᵀg/b²,      b² at least ‖J‖².
+
+*Why this size.* From a, q and K alone, the least gain that must be there is q·D − K|D|²/2, summed over acts. That is exactly K|g|²/2. So the weights move as far as the promised gain pays for, act by act, and not at all when no gain is promised. Requiring this of each act, with the sign of D, leaves only this write.
+
+*What it gives.* For any concave Q with bend at most K, each write brings z nearer in squared distance by at least m/(K b²) to weights that ask for the best act with a margin past its limit. So Σ m ≤ K b² × (first distance + path length of the target)². Noise too small to turn the slope at a limit writes nothing.
+
+*What it doesn't give.*
+
+* K must be supplied. No finite set of rows bounds the bend between them. Twice too large keeps at least half the guarantee; half the true value can cycle for ever.
+* Noise that stays can cost a fixed amount every turn.
+* If no shared weights fit all places, a write from the last row alone jumps from one demand to the next. Averaging the writes over places, each read under the present rule, keeps the average of the promised gains and settles on a compromise.
+* The target's path length counts, not its squares: a target that keeps drifting fast enough gives unbounded loss.
+* The proof is for a raw output linear in the weights. In a network it needs the straight-line forecast of the raw output at the target to miss by little compared with the gain, and there are small examples where it gets stuck.
