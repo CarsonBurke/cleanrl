@@ -610,3 +610,16 @@ Let the landing be M'x + e(z), e one fixed unknown function of place and act z, 
 - *They teach nothing by themselves:* a row at one place says nothing about another. What carries a row to unvisited places is the joint law over bodies, and nothing else.
 - *No fixed kernel escapes this.* For any kernel of bounded size on infinitely many places, with some function in its space that tells two places apart, there is a sure body that takes that function out of the space: let blocks of n places go to the two in a pattern of signs, and the norm it would need is at least of order √n for every n. Closure needs something true about the body, not a richer kernel.
 - *So the work is in the law over bodies.* A network's weights with their prior are one such law, its features learnt with the body. What it lacks is an honest account of what the weights leave open.
+
+**What later learning is worth, to first order** (Astra; the premise on rank is the lead's; checked by hand, not refereed)
+
+All that is unknown is fixed for life: θ = m + √t ξ, Cov ξ = P. Rows are noiseless and linear, the life finite, the best acts inner and smooth. U_i, Q_i are the best worths of an agent *told* θ. At the nominal best act K_i = −Q_aa, L_i = Q_aθ, B_i = L_i'K_i⁻¹L_i. Along the nominal way P₀ = P and P_{i+1} = P_i − P_iA_i'(A_iP_iA_i')†A_iP_i, A_i what turn i shows. Then
+
+    V*(x, b) = U₀(x, m) + (t/2)[ P:U₀,θθ − E Σ γ^i P_i:B_i ] + O(t^{3/2}).
+
+- *Why.* For any way, worth given θ is U₀(x, θ) less the sum of what each act gives up against the told best, which is ½|a − a*_θ|² in K_i. The best an unsure agent can do at turn i is to leave ½ t P_i:B_i.
+- *The gain from answering to what the life shows,* against an actor that puts m into the told policy for ever, is (t/2) E Σ γ^i (P − P_i):B_i. First order in the uncertainty, not second.
+- *It counts uncertainty about the best act, not about pay.* An unknown level of pay can be wholly learnable and worth nothing.
+- *With fresh noise the order changes.* θ₁, θ₂ independent, variances tp and tq, a landing shows θ₁ + θ₂, the last act pays aθ₁ − a²/2: worth tp²/[2(p + q)]. With noise of variance R > 0 it is t²p²/[2(R + t(p + q))], second order. So calling a fixed miss noise makes learning look worthless exactly where it is not.
+- *Not linear in P,* as the example shows, since P_i is not. A critic of it needs (place, P). For a *given* removal of uncertainty, a matrix critic on place alone prices all its later uses to this order.
+- **A premise that matters: the rank of what a turn shows must not jump near the nominal way.** Let turn 1 pay −a₁²/2 and show a₁θ, and turn 2 pay a₂θ − a₂²/2, θ of mean 0 and variance t. The nominal act 0 shows nothing, and the formula gives the lesson no worth. Any a₁ ≠ 0 shows θ, so the best worth is t/2, first order, approached as a₁ → 0. In a world without noise, an agent that repeats itself exactly can lose first-order worth that departures as small as one likes would give. With noise R the gain is ½(√t − √(R/t))² when t² > R, and nothing below that. So the departure comes out of the objective, with its size, and vanishes when it is not worth it.
