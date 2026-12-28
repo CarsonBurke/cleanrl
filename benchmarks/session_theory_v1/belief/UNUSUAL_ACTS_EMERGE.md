@@ -81,6 +81,22 @@ C_h grows like sqrt(2h), so a tie of any strength pays once the life is long eno
 
 **What this asks of an actor.** The slopes above are of the value *with the best life to follow*. The value of the habit itself is another thing: if later acts don't yet use what is learnt, a small departure is worth just -u^2, for any body and any length of life. "Don't try" and "don't use" then hold each other in place, as "don't try" and "don't store" do. That is the more general obstacle for an actor learning from its own present behaviour. Acts and their later use have to change together. An actor that compares far acts is needed only in the two cases above.
 
+## Which departures: ties that vary, and falls
+
+*(Astra, `proofs/AstraTiesInPlace.md`, whose author reports an independent review. I checked the fall formulas by brute force and the three-place example by hand, not the general theorem.)* Uniform body, places visited in a known order.
+
+**Ties that vary with the place.** Let rho(x) be any fixed hidden field, and W the average gain in later pay from seeing today's XY before living on. The best departure has size min(1, |m| + W/2). W is zero exactly when one way of living on is best whatever today shows. So the agent departs beyond greed only where the answer would change something it does later.
+
+- "Uncertain here, and to be met again" is not the right measure. A tie can be met 32,768 more times and still deserve no departure, because the next act will reveal it fully anyway.
+- Two places can look unrelated in every mean and pair, and learning one still pay: it can say how to read a third.
+
+**Falls.** Let a departure of size r end the good part of life with chance p(r). Let B be the later pay lost by a fall, for an agent that has learnt nothing today, and d = |m| + W/2 with later risks counted in W. Then the best size is
+
+    min(1, 2d / (A + sqrt(A^2 + 6 lam W d))),  A = 1 + lam B,       if p = lam r^2,
+    clip( (2d - lam B) / (2 + 2 lam W), 0, 1 ),                     if p = lam r.
+
+In the second case it stays home when lam B >= 2d. Caution comes out of the return itself: the only cost of a fall is the later pay it loses.
+
 ## How a learner can get there
 
 *(Astra, by hand; formulas and thresholds confirmed by brute force in `bamdp/improve_check.py`; review pending.)*
@@ -100,8 +116,7 @@ Start from the simplest agent that reads its belief: greedy, u = E rho. It uses 
 
 ## What it doesn't show
 
-- The tie is one number, the same at every place. If it varies with the place, one departure teaches less.
-- A departure costs a^2 and nothing afterwards. A body that can fall adds a cost this body lacks.
+- Places come in a known order and an act moves only its own landing. In a real body the act also chooses where one goes next.
 - The approximate memories above hold honest averages of what they stand for. A learnt memory need not.
 - The agent must hold the tie as uncertain. Section "One body can teach the link" of `WHAT_A_PRIOR_MUST_SHARE.md` says what that means; none of our HalfCheetah beliefs does it yet.
 - Which case HalfCheetah is in.
