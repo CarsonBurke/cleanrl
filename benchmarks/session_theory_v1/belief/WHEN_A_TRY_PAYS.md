@@ -41,6 +41,24 @@ Here D = L + R, L Gaussian under the belief with mean μ, R the rest; δ is π's
 - If the body differs from life to life, average the bound and not z. With z = 0 or 4 equally often the average of 1/Φ̄ is 15,800, and at the average z it is 44.
 - If noise and weights share one unknown scale, Φ̄ becomes a Student tail. At z = 5 the factor is 130 for ν = 3 and 21,500 for ν = 18, but 3.48 million for ν = 90,000: a scale learnt over a long life gives no relief.
 
+## A chain of small steps can stall although every belief is honest
+
+(Astra; checked by hand, not yet refereed.) Let a chain of further and further ways be given, with a chance to stop at each restart. S_i is the belief's best pay from stopping at link i and going on with a way already known, r_i what the next link itself pays, b_i = E_i[r_i + S_{i+1}] − S_i the gain from one link only. The worth W of being free to go on is, exactly,
+
+    W_i = max( b_i + E_i W_{i+1}, 0 ),        W = 0 after the last link.
+
+**An agent that looks one link ahead stops wrongly exactly where b_i ≤ 0 < b_i + E_i W_{i+1}.** If b ≤ 0 at every later link that can be reached, the valley cannot be crossed by this chain and stopping is right.
+
+*Example, no false certainty anywhere.* One body with 2d fixed standard normal numbers X_j, Y_j. At place j the act t shows Y_j cos t + X_j sin t and costs .06 sin²t/d. At the end one may take D = −1 + ΣX_j/√d or 0. t = 0 is the habit. For d ≥ 2 every change at a single place loses: half of all that can be known is worth .025 and costs .030. Changing all places gains .083 − .060 = .023. **Finding out pays more than in proportion while the new way still looks bad, so each small step alone looks like a loss.** An agent that improves by the slope of its own pay, one act at a time, stays at the habit for good. One that values what it will do with the later answers takes the first step.
+
+*When it is right to stop looking.* Let v be all the variance of D that could still be resolved, and μ the present view. No way of looking further, however adaptive, adds more than
+
+    [ √(μ² + v) − |μ| ] / 2  ≤  v / (4|μ|).
+
+If going on costs more than that, staying is optimal (in the example: at a cost of .25 instead of .06). It is sharp over all laws of the answers.
+
+The stuck twin may be either case. Nothing measured so far tells which.
+
 ## Which doubt a try resolves: line and leftover
 
 Let the body be f = Xβ + g, a line plus an unknown function g with prior variance K, both learnt jointly from the rows W. For any linear reading L of the body
