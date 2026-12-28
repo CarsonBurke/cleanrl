@@ -13,14 +13,17 @@ the role of the actor's actual update and the exact-row limit. Section
 
 ## 1. A finite-life loss bound on the states of the learner
 
-Let z contain place and belief. Time is indexed separately. All
+Let z be a sufficient state including place and belief for the
+comparison problem. Time is indexed separately. All
 information available to the decision maker is included or conditioned
 on. Use the actual sequence of chosen acts a_i, allowing dependence
 on the whole past. At an issued pair describe the one-step law by
 pay r_i and z_next=F_i(z,a,innovation), with a fixed law for the
 innovation. This represents conditional derivatives. No trajectories
-at other acts are needed. Equivalent derivatives of the one-step
-expectation also work. Assume the derivatives below exist, admit the
+at other acts are needed. The derivative of the one-step expectation
+must factor through successor gradients, as for a differentiable
+transport. An extension for likelihood derivatives follows below.
+Assume the derivatives below exist, admit the
 indicated interchanges, and all indicated norms are finite.
 
 Let W_i be the best value in a given restriction of the act sets
@@ -107,8 +110,20 @@ A cheaper numerator is (‖dist(g,N)‖+G‖c‖)². All stacked norms square
 and sum over time and take expectation. For approximate readings add
 their propagated errors before squaring. For example f replaced by
 fhat costs at most ‖fhat−f‖ in the unsquared norm, and by time in (4).
-An optimizer can be near a face with a large correct outward slope.
-The normal cone avoids charging it.
+The normal cone waives a correct outward slope exactly on a face.
+There is a sharper form even near the face. Replace dist(v,N_i) in
+(4)–(6) by
+
+    Φ_i(v)=√[|v|²−dist(v,κ_i(box−a_i))²].
+
+Its square divided by 2κ_i is exactly the upper parabola in (3)
+maximised over feasible displacements, by coordinate clipping. It
+is 1-Lipschitz. Indeed for q the projection of v onto κ_i(box−a_i),
+Φ²=2v·q−|q|²≥|q|² because zero is feasible. Thus |∇Φ|=|q|/Φ≤1
+where positive, and continuity handles the zero set. The same proof
+works. Even without the lower inequality in (3), the upper inequality
+and Δ≥0 give |d|≤2Φ(Q_a)/κ by testing d/2. Apply the proof to
+‖Φ(Q_a)‖₂/√(2κ) instead of X, using 2M in (5).
 
 There is no stability promise in (5). It may be huge. Conditional
 expectations, gains, curvature and derivatives do not become observed
@@ -117,6 +132,25 @@ realised products estimates the conditional adjoint under an honest
 law. Its second moment can be much larger than that of the conditional
 mean. The inequality uses the latter. No dynamics outside the chosen
 class can be ruled out by errors in (1).
+
+**Likelihood derivatives.** A differentiable probability alone need
+not give a derivative through gradients on its support. A Bernoulli(a)
+successor and value 3z²−2z³ have zero slope at both atoms but mean
+with derivative one. If the one-step expectation operator P obeys
+
+    ∂_z(PW)=S_z W + U W_z,           ∂_a(PW)=S_a W + B W_z,
+
+use the stacked value and slope (W,W_z). Replace U, B and H by
+
+    [[P,0],[S_z,U]],              [S_a,B],                 (Δ,H).
+
+The level component of the reading is E_i r+P Vhat−Vhat and the two
+derivative readings add S_z Vhat and S_a Vhat respectively. Here
+differentiate expected immediate pay, including its law. Equation
+(2) follows by the same subtraction. If Δ_j≤D_j, use
+‖Δ_j‖₂≤√D_j X_j. Add ‖T_level,ij‖√D_j/√(2κ_i) to M_ij and use
+the slope block of the new T in its original term. The triangular
+argument is unchanged.
 
 ## 2. The part of a requested derivative that no row fixes
 
@@ -134,12 +168,13 @@ around vᵀJh₀ is exactly
 
 The fit of least norm is orthogonal to the free part in ker L, where
 both signs of the displayed direction attain the bound. A bound on
-the whole correction norm is the same radius times ‖J(I−L†L)‖. If
+the norm of J(h−h₀) is the same radius times ‖J(I−L†L)‖. If
 there is no norm bound, the contrast is fixed exactly when Jᵀv lies
 in the range of Lᵀ, and is otherwise unbounded in this linear class.
 Data-dependent L are fine for this deterministic statement. Fitted
 residuals with random row errors are not exact equations. The same
-argument applies to bounded linear readings in a Hilbert space.
+argument applies to finitely many bounded linear readings in a Hilbert
+space. All sharpness statements are relative to the full ball slice.
 
 Example. First act a costs κa²/2 and sets the next place to a. The
 last pay is β times place with |β|≤R. Issuing zero and fitting zero
@@ -273,8 +308,9 @@ that learner. It need not be the response of the best later self.
 
 ## 5. A fixed residual in a nearly exact body
 
-For a fixed Gaussian residual v in Y=b+Aθ+v, condition everything on
-all earlier rows. Let D=Cov(θ,v). For inference on θ from this row
+For a fixed residual v in Y=b+Aθ+v, condition everything on all earlier
+rows and require (θ,v) jointly Gaussian under that conditional law.
+Let D=Cov(θ,v). For inference on θ from this row
 alone, regress v on θ. Replace A by A+DᵀC†, shift the intercept by
 E v−DᵀC†m and use
 
@@ -315,7 +351,8 @@ by Δ. Assume finite second moments of all products below. For start s,
     Y_s=Σ_{i≥s} (m_{i+1}−m_s) δ_i,       E_s Y_s=Z_s.
 
 For Gaussian judging beliefs this covariance is the corresponding
-component of C_s Ψ_s for the fixed history rule. The exact innovation
+component of C_s Ψ_s with the history rule frozen as a map from
+observations to acts, differentiating on the support. The exact innovation
 form of the error is
 
     n_{i+1}=Δm_i ΔA_i + ΔZ_i + Δm_i(V_i−h_i),
@@ -340,7 +377,8 @@ seeing the errors need a separate simultaneous argument. This is a
 prior mean-square statement. Conditioning afterwards on the identity
 of the one fixed body can change it.
 
-If all starts precede a single exact disclosure and final pay θ, for
+With h=V, if all starts precede a single exact disclosure and final
+pay θ, with no earlier information and no other pay, for
 standard normal θ every Y_s=θ². Equal averaging has variance 2 for
 any count. Independent local coordinates of one Gaussian body, each
 paid and revealed once in separate disjoint records with the same
@@ -351,7 +389,8 @@ With h=V the closed one-step source is
 
     k_i=E_i[Δm_i ΔA_i],        Z_i=k_i+E_i Z_{i+1}.
 
-In the linear Gaussian model this is the conditional covariance using
+In the linear Gaussian model, assuming Gaussian integration by parts
+is valid on the row support, this is the conditional covariance using
 C_i and the total landing derivative through the write, as in
 AstraBeliefBend. With arbitrary h one can still check the predicted
 source E_i[Δm_i δ_i] by the difference from the realised product.
@@ -370,3 +409,11 @@ The closed sum is 1/2 or 3/2. The random first product had cancelled
 the later variation. The case for closed k is as the conditional source
 of the recursion, with lived products serving as a check wherever the
 life supplies comparable rows.
+
+If the implemented mean differs by e_i from m_i, holding fixed the
+realised rows and h, summation by parts gives the additional term
+
+    Σ_{i≥s} Δe_i (realised pay from i to the end − h_i).
+
+Its conditional bias is E_s Σ Δe_i (r_i+V_{i+1}−h_i) by conditioning
+on the next history. Even h=V need not cancel this.

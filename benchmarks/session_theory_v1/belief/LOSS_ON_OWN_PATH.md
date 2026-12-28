@@ -23,6 +23,7 @@ Let z = (place, belief, turns left), z' = F(z, a, chance), the write included. W
 **Bend in the act can be traded for two other conditions,** Δ_i = Q_i(b_i) − Q_i(a_i):
 
 - √Δ_i ≤ α_i × |slope less push| . Bending down by κ gives α = 1/√(2κ). A stretch of equally good acts is fine if worth falls off at least quadratically beside it; a very flat top like −a⁴ is not.
+- Near an act limit with a known bend κ, |slope less push| can be sharpened to √(|f|² − dist(f, κ(allowed moves))²), which is √(2κ × the most a quadratic could still gain). It counts the push rightly just inside the limit too.
 - The gap between W and Q at the act taken, as a function of z, bends up by at most L_j and the act stays allowed nearby. The gap is never negative, so its slope obeys |H_j|² ≤ 2 L_j Δ_j. Two equal tops can break this: with Q = za on [−1, 1] the gap has a kink. For Q = za − κa²/2 the gap bends by 1/κ, so the act's bend comes back through L.
 
 Then w_i = α_i |slope left| and M_ij = α_i ‖T_ij‖ √(2 L_j). Where the first fails, at a false top, add the root of the missing part (Δ_i − α_i²|slope|²)₊ to w_i. That is what a false top costs, and no slope shows it.
@@ -54,7 +55,7 @@ If nudges are gone after k turns, the same holds, again for a known body, with f
 
       the landing by  b_dot + A_dot M,    the mean by  C' A_dot' S⁻¹ e,    the uncertainty by  −T_dot.
 
-  A lived row is a fair draw of this at the act taken, *under the belief and not for the one actual body*, if: the body is linear in its weights and Gaussian, noise is fresh and of a size the act does not change, the act was chosen from the past alone, what a row can tell does not jump there, and the critic was fixed before the row and has the right slopes in place, mean and uncertainty. No inverse bend, no bonus, no extra row. It agreed with the exact slope to seven decimals at three acts; one draw is noisy, spread .29 to .42 on slopes of .03 to .96. (`ONE_CRITIC.md` has the average. Only the totals agree, not part by part.)
+  (These are the averages given the row's answer, not the moves for one fixed draw.) A lived row is a fair draw of this at the act taken, *under the belief and not for the one actual body*, if: the body is linear in its weights and Gaussian, noise is fresh and of a size the act does not change, the act was chosen from the past alone, what a row can tell does not jump there, and the critic was fixed before the row and has the right slopes in place, mean and uncertainty. No inverse bend, no bonus, no extra row. It agreed with the exact slope to seven decimals at three acts; one draw is noisy, spread .29 to .42 on slopes of .03 to .96. (`ONE_CRITIC.md` has the average. Only the totals agree, not part by part.)
 - **Small misses in worth are not enough.** c is a miss in the *slope* of worth. *Example:* act a costs κa²/2, moves the place to a, last pay is β × place. At a = 0 every pay and every miss is 0, and the loss is β²/(2κ).
 - **Convex in the belief is not enough either.** Two tasks can agree on every value along all beliefs an act leads to and have learning slopes of opposite sign. What is missing is how worth changes *across* the lived beliefs.
 
