@@ -24,7 +24,7 @@ The rule σ is only used in the proof. The agent does not look for it, and need 
 
     loss_p(π) = loss_p(σ) + [ (1 − w) (J_r(π) − J_r(σ)) + J_q(σ) − J_q(π) ] / w.
 
-So δ need not be the shortfall against the best rule. **The agent has to be at least as good under its own belief as one tester σ.** Let σ live as the agent does up to some moment and only then differ. Up to that moment both have the same life, so the comparison is made at places the agent's own life reaches: its way of going on against σ's, both counted to the end of life with all later learning.
+So δ need not be the shortfall against the best rule. **It is enough that the agent is at least as good under its own belief as one tester σ** (not necessary: it may lose to σ only where the truth is something else). Let σ live as the agent does up to some moment and only then differ. Up to that moment both have the same life, so the comparison is made at places the agent's own life reaches: its way of going on against σ's, both counted to the end of life with all later learning.
 
 *Which errors are divided by w.* Let w_τ be the weight on the truth at that moment. If the agent wrongly prefers its own way by at most w_τ b, that costs at most the mean of b under the truth, with no division. A wrong level common to both ways cancels. An error about the truth's own component is not amplified. An error about how the two ways compare if the truth is something else is divided by w.
 
@@ -79,11 +79,11 @@ It says something for a handful of unknowns and nothing for a network's weights 
 - Four things together are enough: weight on the truth (w), a truth that can be told apart cheaply and tries that can be undone (C), a tester near the best (ε), and doing at least as well as it (δ).
 - Good forecasts are not a separate condition because w already forces them: the KL of the life's rows is at most log(1/w). For an approximate agent they stay the main visible evidence about its belief.
 - Trying new things comes out of maximising the full worth, with no bonus, noise or stage. But computing that worth is the exploration problem. The difficulty has moved into δ, it has not gone.
-- Leaving out later learning or time left can make δ large. Every agent we have built leaves both out, and none has a known small δ. (It need not matter: where all acts teach alike, leaving out learning costs nothing.)
+- Leaving out later learning or time left can make δ large. Every agent we have built leaves both out, and none has a known small δ. (It need not matter: where all acts teach alike and lead to places where that knowledge is worth the same, leaving out learning costs nothing.)
 
 ## What is open
 
-- **δ over the whole life must be below w times the loss one accepts.** With 10 unknowns and C = 100, a loss under 10% needs δ below about 180 out of 10⁶.
-- If p is one body, the loss is against an agent that knows the body. If p is a neighbourhood or a prior, it is against the best learner and averaged over p; the share of p losing more than λ, against knowing the body, is at most (average loss)/λ. No single body of a continuous belief is promised anything.
+- **δ over the whole life is divided by w.** For the bound to promise a loss below B, δ must be at most w(B − ε) − (1 − w)C. With 10 unknowns and C = 100 the table's 34% already assumes δ = 0; w is then about .002, and a δ of about 200 out of 10⁶ adds another 10% of life.
+- If p is one body, the loss is against an agent that knows the body. If p is a neighbourhood or a prior, it is against the best learner and averaged over p; the share of p losing more than λ, against knowing the body, is at most (average loss + D)/λ, where D = E_p V(θ) − V(p) is what even the best learner under p loses for not knowing the body. No single body of a continuous belief is promised anything.
 - In HalfCheetah a new episode starts every 1,000 turns, so C is about the pay of the episodes needed to find out. With 100 episodes and C of one episode the bound falls below half of life's pay only if w is above about 2%.
 - q is the analyst's here. For a network the statement has content only once its actual behaviour is shown to match a named tester under a named belief.
