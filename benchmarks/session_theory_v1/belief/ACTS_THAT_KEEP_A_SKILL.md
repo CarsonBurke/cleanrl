@@ -79,3 +79,7 @@ Standard errors at the end are .04 to .16 a batch. The favourable end of what is
 With both numbers unknown only the ends rule has been simulated (`bamdp/skill_ends.c`, 300 lives, 65,536 turns): 1.1 at (w, d) = (.8, .3), 33 at (.9, .32) and 49 at (.95, .35), growing by a steady amount a doubling. Starting from .05 in place of .28 costs four units more at (.9, .32). At w = 1 it keeps growing like a power of T, since support alone doesn't use that z = U exactly there.
 
 **What is still assumed known**: the shape min(|a|/d, 1), the disc, the cost, and that the best acts themselves keep showing what is unknown. The last is why no trial is needed for d. It is the assumption that a poor habit breaks.
+
+## A kept skill that doesn't fade: w = 1 (Neon, repaired by the referee)
+
+The log T above is for w < 1. If w = 1 is known and only d is unknown, 0 < b <= d < 1/(2k) with b the known lower end, the rule that acts at its lower end for d has bounded total loss for each such d, for any life; the bound depends on b. Each turn that acts below d has a fixed chance to at least halve the gap, and such turns keep coming. `proofs/AstraSaturateLower.md` and `AstraSaturateMean.md` already had constant order at w = 1. The passage is gradual: for w < 1 the loss is about C + c (1 - w) log T, with c measured at .58 to .74 for w from .8 to .99. With d = .3, a start at .02 and 3,000 lives: .565 at every length from 256 to 16,384 turns for w = 1, against 1.26 to 1.75 for w = .8.
