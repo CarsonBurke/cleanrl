@@ -140,3 +140,17 @@ W is only a witness in the proof. The agent needn't know it, and nothing is inst
 - x' = theta a with pay x' - a^2/2, theta = +-1: resting forecasts itself perfectly, and the pay is evenly bent for either law, yet all the gain is hidden. So a bent pay alone doesn't make mistakes show. But a = 1 loses a fixed amount and settles theta, so the Bayes loss is bounded.
 
 **What it doesn't give.** It bounds the *exact* Bayes agent, or any rule shown to meet the condition itself. For a rough agent the acts' gaps under the exact belief (`THEORY.md`) still have to be added. It needs one C for all beliefs met. Where the size of the needed act is itself unknown (`ACTS_THAT_KEEP_A_SKILL.md`) none exists, and the loss there does grow as log T. And for HalfCheetah no witness is known: it would take a stroke whose cost is within a fixed factor of what it teaches about the law. The method is close to the ratio of squared loss to knowledge gained used for bandits; here loss enters unsquared, which is why the bound doesn't grow.
+
+**A bounded loss needn't have a witness** (Astra). A fair hidden sign; the safe act ends everything at 0 and shows nothing; guessing pays 1 once if right and -1 in every remaining turn if wrong. The told agent earns 1, so playing safe loses 1 for any life. But any rule with bounded loss may guess only with chance O(1/T), so it learns O(1/T) about anything while losing about 1, and no fixed C serves all T without slack. So failing to find a witness doesn't prove that the loss grows.
+
+## The same with one gradient step on a nonlinear forecast (Astra)
+
+Let F_z be any smooth forecast, theta weights that forecast every landing exactly, e = F_z(x,a) - y the error on the row just lived, J the slope of F_z in z there with |J| <= L, and g = J^T e the gradient. Suppose the forecast is straight enough toward theta on that row: |F_z - F_theta - J(z - theta)| <= alpha |e| with alpha < 1/2. Take
+
+    z <- z - (|e|^2 / |g|^2) g.
+
+Then |z - theta|^2 falls by at least (1 - 2 alpha) |e|^4/|g|^2 >= (1 - 2 alpha) |e|^2 / L^2. So if each turn's loss is at most C |e|^2, the whole life's loss is at most C L^2 |theta - z_0|^2 / (1 - 2 alpha).
+
+*Proof.* <g, z - theta> = e . J(z - theta) >= (1 - alpha)|e|^2. Put this and the step into |z - ng - theta|^2 = |z - theta|^2 - 2n<g, z - theta> + n^2 |g|^2. QED.
+
+The step size isn't chosen: it is the one that would clear the error if the forecast were straight. A step (1 - alpha) times as long is safe for any alpha < 1. The straightness is a real demand. A flat spot gives no gradient, and a nearly flat one gives a huge step. The proof also needs weights that are exactly right and rows without noise. For a network no weights are exactly right, and nothing here says how large alpha is.
