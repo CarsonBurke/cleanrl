@@ -154,3 +154,29 @@ Then |z - theta|^2 falls by at least (1 - 2 alpha) |e|^4/|g|^2 >= (1 - 2 alpha) 
 *Proof.* <g, z - theta> = e . J(z - theta) >= (1 - alpha)|e|^2. Put this and the step into |z - ng - theta|^2 = |z - theta|^2 - 2n<g, z - theta> + n^2 |g|^2. QED.
 
 The step size isn't chosen: it is the one that would clear the error if the forecast were straight. A step (1 - alpha) times as long is safe for any alpha < 1. The straightness is a real demand. A flat spot gives no gradient, and a nearly flat one gives a huge step. The proof also needs weights that are exactly right and rows without noise. For a network no weights are exactly right, and nothing here says how large alpha is.
+
+## The same when today's act must prepare for later loads (Astra)
+
+x' = A x + B a + phi_t theta, with quadratic cost of state and effort, A and B known, and theta unknown of any size. The cues phi_t (|phi_t| <= L) are known ahead and don't depend on the acts. The told agent's act is -K_t x - sum_j W_tj phi_(t+j) theta, where |W_tj| <= C rho^j and rho < 1. The learner puts its z_t in place of theta and makes the one-row write. An error in a *later* load now costs before any row has shown it. Still, along the life actually lived,
+
+    phi_(t+j)(theta - z_t) = phi_(t+j)(theta - z_(t+j)) + phi_(t+j) sum of the writes made from t to t+j-1.
+
+The first part is the error seen j turns later. The root of its squared sum over t is at most L |theta - z_0|. The squared writes add up to at most |theta - z_0|^2, so the second part's is at most j L |theta - z_0|. The act errors thus have a root squared sum of at most C L |theta - z_0| / (1 - rho)^2, whatever the length of life. In this body the total loss is a fixed quadratic form in the act errors, so it is bounded too. QED.
+
+So the best act's dependence on the future needn't break the bound. Known A and B, cues the acts can't change, and quadratic cost all matter. HalfCheetah has none of these.
+
+## How far one step a turn gets on HalfCheetah's landings
+
+Stored lives, each row forecast before it is learnt; mean squared error over 17 outputs, where 1 is forecasting the mean change (`update_price/one_step_writes.py`; life 0 / life 1):
+
+| writer | rows 5,000-10,000 | 20,000-50,000 |
+|---|---|---|
+| kernel, all rows kept (exact belief) | .102 / .039 | not run |
+| kernel, one row | .218 / .135 | not run |
+| net, one untuned step on the row | .223 / .157 | .115 / .111 |
+| net, half that step | .175 / .131 | .078 / .079 |
+| net, the step on the row and 63 old ones | .168 / .100 | .088 / .084 |
+
+The preset reading is **undecided**: the nets are 1.6 to 4 times worse than the exact belief, between "enough" (within 2 in both lives) and "not enough" (over 10). The untuned step never blew up. Most of the loss is not the network's: in the kernel's own function space, where the forecast is exactly straight in its weights, writing only the last row costs as much. A half step does better, which is what rows no weights fit exactly would ask for. Sixty-three old rows help little more than the half step.
+
+The summed error keeps growing with the rows in every case (from about 200-600 at 1,000 rows to 400-1,800 at 10,000), so at this length the bounded-loss guarantee has no grip here. The life keeps meeting places it can't yet foresee.

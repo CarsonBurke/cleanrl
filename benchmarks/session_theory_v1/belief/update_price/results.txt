@@ -8224,3 +8224,18 @@ VALUE ITSELF at the tested true landings: error over spread^2, act taken | unifo
 this life: lived net fails, lived kernel fails, other net fails, other kernel fails, reached net fails, reached kernel passes ; 973 s
 == value_cover.py read
 VERDICT: undecided: from reached places [(1, 'kernel', 'passes')]
+
+== one_step_writes.py (mlq 48839)
+mean squared forecast error, each row before it is learnt, by rows lived; life 0 / life 1
+                                       0-100             100-300            300-1000           1000-2000           2000-5000          5000-10000         10000-20000         20000-50000
+kernel, all rows             0.6419 / 0.5893     0.4665 / 0.3244     0.1231 / 0.0965     0.0018 / 0.0013     0.0105 / 0.0069     0.1023 / 0.0391                   -                   -
+kernel, one row              1.2756 / 1.3900     1.0592 / 0.9826     0.3252 / 0.3494     0.0052 / 0.0067     0.0396 / 0.0370     0.2176 / 0.1353                   -                   -
+net, one row                 0.8198 / 1.2771     0.3564 / 0.5437     0.2671 / 0.3562     0.0052 / 0.0069     0.0245 / 0.0300     0.2229 / 0.1566     0.2069 / 0.1790     0.1150 / 0.1113
+net, half step               0.8314 / 1.2860     0.3398 / 0.5665     0.2064 / 0.2795     0.0044 / 0.0059     0.0199 / 0.0241     0.1753 / 0.1306     0.1568 / 0.1475     0.0780 / 0.0785
+net, with 63 old rows        0.6163 / 0.9198     0.3220 / 0.4195     0.1653 / 0.2085     0.0512 / 0.0549     0.0428 / 0.0468     0.1680 / 0.0999     0.1521 / 0.1351     0.0880 / 0.0835
+summed error by 1,000 / 10,000 rows: kernel, all rows 243.7 / 788.4, 191.3 / 408.8; kernel, one row 567.0 / 1779.0, 580.1 / 1374.4; net, one row 340.2 / 1533.7, 485.8 / 1365.6; net, half step 295.6 / 1235.9, 437.5 / 1168.8; net, with 63 old rows 241.8 / 1261.6, 321.8 / 1016.8
+   kernel, one row: 2.13x / 3.46x the kernel with all rows, rows 5,000-10,000 -> undecided
+   net, one row: 2.18x / 4.01x the kernel with all rows, rows 5,000-10,000 -> undecided
+   net, half step: 1.71x / 3.34x the kernel with all rows, rows 5,000-10,000 -> undecided
+   net, with 63 old rows: 1.64x / 2.56x the kernel with all rows, rows 5,000-10,000 -> undecided
+largest step / middle step by net: 5 5 4 8 7 3; 68 s, peak 6.1 GiB
