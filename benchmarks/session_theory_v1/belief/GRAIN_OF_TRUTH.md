@@ -49,6 +49,18 @@ The right side is what q would pay to be told at birth which of the two holds. T
 
 In the second kind of case the earlier bound (`LOSS_FROM_BELIEF.md`) gave 6,795.
 
+## C in a body that restarts
+
+(Astra; checked by hand, not yet refereed.) Let every episode of H turns start afresh from the same law, given the one fixed body, with nothing about the body worn or changed across episodes. Pay per turn lies in a range of width Δ, life is T turns. The tester σ lives by a rule α that is within ε of the best under the truth, until some sign says the truth is something else. At the next restart it goes on as the agent π **from π's own birth memory**, for the turns that are left. Let L be the turns used up to that restart, L = T if no sign ever comes. Then
+
+    loss_p(π)  ≤  ε + Δ E_p(T − L) + ((1 − w)/w) Δ E_r L + [ J_q(σ) − J_q(π) ] / w.
+
+*Proof.* Under the truth σ falls short of α only after a false sign, by at most Δ(T − L). If the truth is something else, restarts are fresh, so the resumed life has exactly the law of the first T − L turns of π, however π learns. What σ lacks is π's last L turns, at most Δ L. ∎
+
+So C is Δ times the expected time to find out, plus the rest of that episode. A fall that ruins the whole test episode is included. That the test may have spoilt what the learner knows is no objection either, since σ starts again from birth and loses only time. If each episode still in doubt has a chance of at least α₀ to disprove, E_r L is at most H/α₀. If some wrong bodies are never disproved, L is T there and the bound can be as large as life.
+
+σ is a device of the proof. Nothing here is to be built into the agent.
+
 ## Many unknowns
 
 Rough orders only: life pay 10⁶, w ≈ ρ^d for d unknowns known to a relative width ρ, a misfit costing a share ρ² of pay, C fixed. Best bound as a share of life pay:
@@ -73,5 +85,5 @@ It says something for a handful of unknowns and nothing for a network's weights 
 
 - **δ over the whole life must be below w times the loss one accepts.** With 10 unknowns and C = 100, a loss under 10% needs δ below about 180 out of 10⁶.
 - If p is one body, the loss is against an agent that knows the body. If p is a neighbourhood or a prior, it is against the best learner and averaged over p; the share of p losing more than λ, against knowing the body, is at most (average loss)/λ. No single body of a continuous belief is promised anything.
-- In HalfCheetah a new episode starts every 1,000 turns, which limits what a fall costs. With 100 episodes and C of one episode the bound falls below half of life's pay only if w is above about 2%. A network can also damage itself by what it learns from a try, and resets do not undo that.
+- In HalfCheetah a new episode starts every 1,000 turns, so C is about the pay of the episodes needed to find out. With 100 episodes and C of one episode the bound falls below half of life's pay only if w is above about 2%.
 - q is the analyst's here. For a network the statement has content only once its actual behaviour is shown to match a named tester under a named belief.
