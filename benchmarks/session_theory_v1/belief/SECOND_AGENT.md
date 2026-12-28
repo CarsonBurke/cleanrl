@@ -456,6 +456,25 @@ and the best size is x_i² = s√W_i. Nobody sets the price of news: it is what 
 - *A is not a belief.* It adds up bends whatever was tried. What is known about θ grows with x². The two can give opposite answers to whether trying still pays.
 - *How far this goes.* One place, one slope, level and s known, bend known, no motor limit. With early departures as large as (s/κ)√T in total, limits will bind in short lives. Where today's act changes later noise or places, this size need not be the best. The √t form of the no-end rule was chosen by us from a comparison of such forms, not derived as the best of all rules.
 
+**The same at a motor limit, level unknown** (Astra; not yet refereed). Acts lie in [−1, 1], pay is m + aθ − κa²/2 + noise, and m and θ have one joint Gaussian belief. An act pair with mean c and variance v is feasible exactly when |c| ≤ √(1 − v). So let u_i be the writer's centre, itself without limit, c its nearest feasible mean, and take two acts a₊, a₋ with that mean and variance. Near a limit they become a rare long departure inward. With t = a₊ + a₋ − c, y the pay with the known bend added back, and B predicting m + tθ,
+
+    (a − c)(y − B)/v
+
+has mean θ in the true body whatever B is, and variance (s² + Var(m + tθ))/v under the belief. t is chosen in its feasible range to make that smallest. Let φ be the best told pay apart from m. Keeping means within √(1 − v) costs at most vφ, so the loss is at most the start term plus
+
+    E Σ [(κ/2 + φ̄_i)v_i + κW_iS̄_i²/(2v_i)],    v_i = min(1, S̄_i√(κW_i/(κ + 2φ̄_i))),
+
+with φ̄_i the belief's mean of φ and S̄_i² = s² + the larger of Var(m ± θ). This is of order √T for every T, with no horizon given, also for bodies whose best act lies past the limit.
+
+| centre | turns | loss in s√T | best act inside | past the limit | bound |
+|---|---|---|---|---|---|
+| the writer's | 100 | 1.52 | 1.51 | 1.54 | 2.66 |
+| the writer's | 5,000 | 1.42 | 1.58 | 1.09 | 2.33 |
+| the belief's mean | 100 | 1.35 | 1.31 | 1.42 | (not proved) |
+| the belief's mean | 5,000 | 1.25 | 1.36 | 1.02 | (not proved) |
+
+(`checks/news_at_a_motor_limit.py`.) Past the limit this is still a waste. There the optimum's loss has no √T term at all, so settling there should come sooner than this rule allows.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
