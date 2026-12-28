@@ -476,3 +476,24 @@ Can a net whose worth V is learnt together with the act part explain the pay of 
 - *Newer rows only* (4k): at one turn better in 1/4; on sums of 100 turns better in 3/4, equal in one. *Four times the training and a much weaker prior:* 78, 58, 11, 14% at one turn, better in 3/4. *Time-limit landings are clean* in 4/4, and the miss does not grow with |e|.
 - *Bars used:* the one-turn bar set beforehand (under 5% train, 20% next episode) was a bad one, since a fit with no V passes it. Four lives, one next episode each; no act direction was tried in the simulator, and none is worth trying from these fits.
 - Guesses. Lead: V = 0 under 5% in 3+ (65%), right, 3/4; best way's slope along the one-turn pay slope, cosine above .8 in 3+ (60%), wrong, −.21, −.52, −.03, −.31. Neon: held under 20% in 2 (right); best way failing 3–4 (wrong, 0/4 fail); V = 0 under 5% 4/4 (80%), wrong, 3/4; its slope above .8 (85%), wrong, .53 to .76; landings clean 4/4, right; 4k rows better in 3–4 (75%), wrong, 1/4; early turns worse 3–4 (75%), right; larger |e| worse 3 (65%), wrong; best way without its loss term over 100% on sums 4/4 (85%), right.
+
+### The held way refitted with a solver that finds the ramp (jobs 49353 to 49357)
+
+This settles what the correction box left open for the held way. Before any score was read, the solver had to find a planted ramp of +96.4 in V on the real rows. In the setting used by arm A (φ = 0, act part with a term in |e|²) it came within .3 to 3.3% on all four agents; in two other settings the worst were 11% and 19%. The rule was fixed beforehand: arm A (white misses) or B (φ by evidence) must get the held gain over 100 turns of the next episode, centred, below 50% in at least 3 of 4 agents and below LifeQ in at least 2 of 4.
+
+| error, 16,000 rows | agent 1, ep 19 | agent 1, ep 39 | agent 2, ep 19 | agent 2, ep 39 | below 50% | below LifeQ |
+|---|---|---|---|---|---|---|
+| LifeQ | 25.6 | 22.9 | 68.4 | 57.1 | | |
+| A, φ = 0 | 37.2 | 49.3 | 69.1 | 32.0 | 3 | 1 |
+| B, φ by evidence | 39.6 | 53.9 | 69.3 | 37.2 | 2 | 1 |
+| C, φ = 1 | 43.5 | 61.4 | 78.7 | 57.4 | 1 | 0 |
+| V only, held landings from a learnt body | 39.2 | 73.8 | 73.2 | 67.6 | 1 | 0 |
+| V only, anchored landings | 40.7 | 62.7 | 71.2 | 59.6 | 1 | 0 |
+
+**It fails**, narrowly in one place (69.1 against 68.4) and clearly by the count. With 4,000 rows A and B fail too. By the rule we stop fitting a free V to the held equation on this agent's rows.
+
+- *What it is not.* Not the optimiser of before: the ramp was found. It is still one kind of agent, two lives, one network size, 16 episodes.
+- *V stays too flat.* The fitted V rises by 6 to 20 over the first 100 turns, where the rows of the next episode ask for about 47 to 139. Leaving out the act part gives rises of −44 to +338 with φ = 0, with errors of 396 to 2,858%.
+- *The act slopes disagree.* The slope direction of A, B and C has a cosine of −.12 to +.17 with LifeQ's on the agent 1 fits. So at least one of them is of little use, and the gains above do not tell which.
+
+*Guesses scored.* Lead: pass 35% (it failed); A below C in 4/4 (right); φ above .9 in 3+/4 (wrong, 0/4 at 16,000 rows); B's unseen misses positively tied in 3+/4 (right, 4/4); long returns beat one-step targets on fixed features (wrong, much worse in most); held landings beat C in 3+/4 (wrong, 2/4) and LifeQ in 2+/4 (wrong, 0/4). Neon: fail 70% (right); A beats C (right); φ above .9 (wrong); anchored beats raw landings in 3+/4 (right, 3/4); anchored beats C (wrong, 2/4) and LifeQ in 1 or 2 (wrong, 0).
