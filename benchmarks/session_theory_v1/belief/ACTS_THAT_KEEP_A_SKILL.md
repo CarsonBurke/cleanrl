@@ -49,5 +49,25 @@ Saving a turn, as a share of .25 (`bamdp/skill_check.py`; short-sighted agent st
 - Noise at birth doesn't rescue it above the threshold.
 - The act is unusual only against what this turn asks for: it is a fixed, sizeable move kept up for ever.
 - **w unknown, d known:** Astra argues the total loss of learning w stays bounded for w in [.8, 1] at d = .3, by the exact intervals of ONE_LIFE_BOUNDED_LOSS.md. Not refereed.
-- **d unknown is open**, and is the case that resembles HalfCheetah: how large must an act be before it teaches? The best act sits at a kink there, so an error in d costs in proportion to its size, not to its square. Astra expects a loss growing like log T.
 - Ground that can teach something new every turn, for ever, is assumed.
+
+## Finding out how large an act must be
+
+Now d is unknown as well. The best act sits at a kink, so an error in d costs in proportion to its size, and Astra argues by hand that for .8 <= w < 1 no agent can lose less than order log T on average over a density of d, and that acting on **posterior means** reaches that order. (Not refereed yet.) The agent is the rule above with E[d | past] and E[w | past] in place of d and w. Nothing in it asks for a trial.
+
+*Why the mean corrects itself* (Astra). Under an honest belief E|d - m| = 2 E (d - m)_+ for m the posterior mean, so only acting too small has to be paid for in the proof. An act that is too small shows less than it should, and the next patch tells: with chance in proportion to the shortfall, one such row rules out at least half of what lies between. This speaks of the average over the prior. It isn't a bound for each d.
+
+*Simulated* (`bamdp/skill_mean.c`; w told, d drawn uniformly on [.05, .35], 80 lives in two batches of 40, exact posterior on 48 points; total loss against the agent told d, moving never costs .25 a turn):
+
+| | 256 turns | 1,024 | 4,096 |
+|---|---|---|---|
+| w = .8, posterior mean | .54 | .69 | .81 |
+| w = .8, smallest d still allowed | 1.25 | 1.45 | 1.63 |
+| w = .9, posterior mean | .45 | .53 | .62 |
+| w = .9, smallest d still allowed | 1.21 | 1.31 | 1.44 |
+
+Standard errors at the end are .04 to .16 a batch. The favourable end of what is allowed costs about twice as much as the plain mean, so no optimism is needed here. The mean showed no lasting lean to either side.
+
+With both numbers unknown only the ends rule has been simulated (`bamdp/skill_ends.c`, 300 lives, 65,536 turns): 1.1 at (w, d) = (.8, .3), 33 at (.9, .32) and 49 at (.95, .35), growing by a steady amount a doubling. Starting from .05 in place of .28 costs four units more at (.9, .32). At w = 1 it keeps growing like a power of T, since support alone doesn't use that z = U exactly there.
+
+**What is still assumed known**: the shape min(|a|/d, 1), the disc, the cost, and that the best acts themselves keep showing what is unknown. The last is why no trial is needed for d. It is the assumption that a poor habit breaks.
