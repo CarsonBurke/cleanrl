@@ -274,3 +274,43 @@ The two-pay reading was tried on the six agents: the slope of the older actor's 
 - *Rows needed* for an error of half the gain, at the present weight: median about 1,700 if independent, 2,400 to 10,000 in whole walks. This counts noise only, not the error of g.
 
 Guess beforehand. Lead: median 3,000 to 100,000 rows (60%; right by whole walks at 50 and 200 turns, wrong at 20 turns and for independent rows). Neon: 10,000 to 150,000 independent, 30,000 to 400,000 in walks (wrong, both far too high).
+
+## Is the overclaim what the walk would have told? (job 49316, script by Neon)
+
+A frozen critic can overclaim because it ignores what the walk's places say about the body (item 4 of *A right belief does not overclaim*). Here the walk's 200 rows are read one by one into the belief of job 49311, and the frozen contrast is compared with the updated one, over 256 walks. This is a belief over the critic's weights, a stand-in for one over the body. Not refereed.
+
+| agent | overclaim | frozen − updated, 2,000 rows on the tape | 16,000 rows |
+|---|---|---|---|
+| v4 ep19 | +.32 | −.032 | −.011 |
+| v4 ep39 | +.06 | −.015 | −.049 |
+| nudge1 ep19 | +.07 | −.005 | −.004 |
+| nudge1 ep39 | +.10 | −.025 | −.016 |
+| nudge2 ep19 | +.15 | −.002 | −.002 |
+| nudge2 ep39 | +.08 | −.003 | −.003 |
+
+- **By this stand-in, no.** The term is negative in all six, so it would make the critic claim too *little*. It is a few hundredths at most.
+- A belief that is too sure, as this one is, also learns too little from a walk. So the size is a low reading; the sign speaks more plainly.
+
+Guesses beforehand. Lead: under .02 at 16,000 rows in 5+ (70%, right, five). Neon: the same in 5–6 (right); it shrinks with rows in 5–6 (wrong, four at most); larger when the row itself is read too in 5–6 (right, six).
+
+## Does reading each row once beat training on it many times? Not in this form (job 49318, script by Neon)
+
+The critic's features are frozen at the older checkpoint. Its sizes are fitted on 4,000 earlier rows, and the 4,000 or 10,000 rows lived until the newer checkpoint are read once, in order, as an exact Gaussian write. Its claim for the newer actor is compared with that of the life's own critic, which trained on its rows many times and moved its features. Not refereed.
+
+| agent | true gain | older critic's claim | read once | read once, sizes learnt in order | life's own critic |
+|---|---|---|---|---|---|
+| v4 ep19 | .16 | −.18 | −.22 | −.23 | .48 |
+| v4 ep39 | .58 | −.40 | −.67 | −.68 | .63 |
+| nudge1 ep19 | .13 | −.14 | −.10 | .01 | .19 |
+| nudge1 ep39 | .09 | −.15 | .04 | .08 | .19 |
+| nudge2 ep19 | .05 | −.11 | −.04 | −.04 | .20 |
+| nudge2 ep39 | .12 | −.09 | −.03 | −.03 | .19 |
+| *mean abs(claim − true)* | | .29 | .35 | .33 | .13 |
+
+- **Reading once is nearer the truth in two of six**, and much worse in v4.
+- **The older critic calls the newer actor worse than its own in all six, and it is better in all six.** Reading 4,000 to 10,000 rows of the newer ways seldom mends that: the sign stays wrong in five of six with fixed sizes. The life's own critic errs the other way. So a critic seems to favour the actor it was fitted beside. That is a pattern in 12 claims, not a tested law.
+- **The forecasts are not honest but not hopeless.** The mean squared forecast miss, 1 if honest, is above 2 in three of six with fixed sizes. Rescaling by the misses seen so far brings it nearer 1 in five of six. *Good forecasts of the next row did not bring a good claim*: nudge2@39 forecasts at 1.00 after rescaling and is 17 widths off. This is what *The one direction a claim has to be right in* says can happen.
+- **Valuing the landing after the write does not bring the mean miss nearer 0** (none of six as it stands, three once the level is taken out). At these discounts the level of the worth is nearly free and jumps by up to 7 when a block is read. That alone is enough to spoil this test, so it says little about the belief otherwise.
+- *What the comparison does not settle.* Reading once, frozen features and fresh sizes all changed together, and v4's critic had no act input. This is evidence against this reader, not against using each row once.
+
+Guesses beforehand. Lead: reading once nearer the truth in 4+ (55%, wrong, two); squared miss above 2 in 4+ (65%, wrong, three); nearer 1 with sizes learnt in order in 5+ (75%, right, five); landing valued after the write nearer 0 in 4+ (55%, wrong). Neon: 4 (wrong); 4–5 (wrong); 5–6 (right); 4–5 (wrong).
