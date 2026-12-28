@@ -29,6 +29,20 @@ It rearranges a sum, for any actor and any acts. It does need J to be consistent
 
   half the actor's step times the slope that caused it, for a full Newton step. For any other step on a quadratic use the step times the mean of the slopes before and after it, both under the new belief. No curvature is needed for that. With curvature between two bounds, I lies between the two values they give.
 
+## It is bookkeeping, not a new objective
+
+*(Astra; by hand, two lines of algebra.)* Write F_t = J_t(d_t). Then on every life, turn by turn,
+
+    I_t - C_t + e_t  =  pay_t + F_{t+1} - F_t.
+
+So a critic H trained on the left side has exactly the errors of an ordinary critic V = H + F trained on pay, noise included. It learns nothing a plain critic can't, though splitting V this way may be easier to fit. What follows:
+
+- **Return stays the only objective**, and an ordinary critic is enough *if it reads the belief*.
+- **The dates are a matter of choice.** Give the actor a rule that uses the next answer, and the same life books the same improvement a turn earlier. So I_t is not "what that row was worth".
+- **False improvements can live for ever.** A J that is right for every actor the agent has held can be wrong about the one it just left. It then books a gain that the next residual takes back. The total is safe, the credit given to each step is not.
+
+**What the critic must read of the belief.** Two beliefs may be treated alike if they agree on every *difference* in return between ways of living on, later learning included, and still do after the next row. The law of the actor's coming slope changes is not enough: at a habit that ignores its belief those are all zero.
+
 ## Where it can go wrong
 
 - A belief that is too sure, or that reads chance as fact, credits itself with improvements that aren't there. If it writes with gain k where k* is right, real over credited improvement is 2k*/k - 1: nothing at twice the right gain, a loss beyond. Choosing an actor by a noisy J inflates I the same way. They are then paid back as negative surprises, but only as pay comes in, and only along the life led.
