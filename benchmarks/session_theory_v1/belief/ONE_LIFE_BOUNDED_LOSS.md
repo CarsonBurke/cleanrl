@@ -89,7 +89,7 @@ This case has any number of unknowns, places that move and never repeat, and no 
 
 *Proof.* Put e = theta - z. The write moves z by A^+ A e, the part of e that this row can see, so |e|^2 falls by exactly |A^+ A e|^2. The forecast error is A e = A (A^+ A e), so |A e|^2 <= L^2 |A^+ A e|^2. Each turn's loss is therefore at most C L^2 times what that turn removes from |e|^2, and |e|^2 can't fall below 0. QED.
 
-The same bound holds if z is the smallest change from z_0 that fits *all* rows so far, which is the exact Bayes mean for a Gaussian prior centred at z_0: that write moves z at a right angle to all it did before, so the squared moves again add up to at most |theta - z_0|^2.
+The same bound holds if z is the smallest change from z_0 that fits *all* rows so far, which is the exact Bayes mean for a Gaussian prior centred at z_0 and equally wide in every direction (otherwise L and the distance are measured in the prior's own metric): that write moves z at a right angle to all it did before, so the squared moves again add up to at most |theta - z_0|^2.
 
 So here one cheap update per turn, with the weights as the only memory, is enough. Nothing is tried for the sake of knowledge, and the bound doesn't contain the number of weights. The write is the projection rule long known in adaptive control.
 
@@ -132,11 +132,11 @@ Then the Bayes agent's loss over the whole life is at most C E|Z - M_0|^2 + E su
 
 W is only a witness in the proof. The agent needn't know it, and nothing is installed.
 
-**Strokes of many turns.** The condition need not hold turn by turn. Cut W's life into blocks that end at times it can tell from what it has seen, and ask only that the expected loss over a block is at most C times the expected squared move of M over that block, plus l. The same sum closes. So a run-up that teaches nothing, or the return from a fall, can be paid for by what the stroke shows at its end.
+**Strokes of many turns.** The condition need not hold turn by turn. Cut W's life into blocks that end at times it can tell from what it has seen, and ask only that the expected loss over a block is at most C times the expected squared move of M over that block, plus l. The same sum closes. So a run-up that teaches nothing, or the return from a fall, can be paid for by what the stroke shows at its end. W must be able to tell when a block ends, the condition must hold at every block start W reaches, and Z and C are fixed before the life, C the same for every length T. A stroke cut short by the end of life needs no extra term if a turn's told gap is at most a charge that doesn't depend on T and the condition holds for the finished stroke. Otherwise add the cut stroke's expected cost. A bound on the average stroke isn't enough, because the end tends to fall in a long one.
 
 **What it covers.**
 - The hidden flaw (`UNUSUAL_ACTS_EMERGE.md`): Z = theta = +-1. The act 1/2 loses 13/16 and settles Z, so C = 13/16, which is the exact loss.
-- Two facts that pay only together: two fair signs, an act that shows each and pays 0, and 1 a turn for matching both. Z = the pair. Each showing act loses 1 and moves M by 1, so the loss is at most 2 for any life. A one-step price of knowledge sees no worth in either act; this certificate does, because it counts what is learnt and not only what is learnt *that pays at once*.
+- Two facts that pay only together: two fair signs, an act that shows each and pays 0, and 1 a turn for matching both. Z = the pair. (A mismatch must cost at least 1; if it costs 0, knowing one sign already pays.) Each showing act loses 1 and moves M by 1, so the loss is at most 2 for any life. A one-step price of knowledge sees no worth in either act; this certificate does, because it counts what is learnt and not only what is learnt *that pays at once*.
 - x' = theta a with pay x' - a^2/2, theta = +-1: resting forecasts itself perfectly, and the pay is evenly bent for either law, yet all the gain is hidden. So a bent pay alone doesn't make mistakes show. But a = 1 loses a fixed amount and settles theta, so the Bayes loss is bounded.
 
 **What it doesn't give.** It bounds the *exact* Bayes agent, or any rule shown to meet the condition itself. For a rough agent the acts' gaps under the exact belief (`THEORY.md`) still have to be added. It needs one C for all beliefs met. Where the size of the needed act is itself unknown (`ACTS_THAT_KEEP_A_SKILL.md`) none exists, and the loss there does grow as log T. And for HalfCheetah no witness is known: it would take a stroke whose cost is within a fixed factor of what it teaches about the law. The method is close to the ratio of squared loss to knowledge gained used for bandits; here loss enters unsquared, which is why the bound doesn't grow.
@@ -153,7 +153,7 @@ Then |z - theta|^2 falls by at least (1 - 2 alpha) |e|^4/|g|^2 >= (1 - 2 alpha) 
 
 *Proof.* <g, z - theta> = e . J(z - theta) >= (1 - alpha)|e|^2. Put this and the step into |z - ng - theta|^2 = |z - theta|^2 - 2n<g, z - theta> + n^2 |g|^2. QED.
 
-The step size isn't chosen: it is the one that would clear the error if the forecast were straight. A step (1 - alpha) times as long is safe for any alpha < 1. The straightness is a real demand. A flat spot gives no gradient, and a nearly flat one gives a huge step. The proof also needs weights that are exactly right and rows without noise. For a network no weights are exactly right, and nothing here says how large alpha is.
+The step size isn't chosen, but it clears a straight forecast's error only when the error is one number. For a vector, a median .37 of it was left in the referee's trials, and in 5% of them the error on that row grew while the weights still came nearer. A step (1 - alpha) times as long is safe for any alpha < 1. The straightness is a real demand. A flat spot gives no gradient, and a nearly flat one gives a huge step. The proof also needs weights that are exactly right and rows without noise. For a network no weights are exactly right, and nothing here says how large alpha is.
 
 ## The same when today's act must prepare for later loads (Astra)
 
@@ -201,6 +201,8 @@ So with the true derivatives of the body, the actor's and the critic's own error
 
 *Limits.* The agent has the forecast's derivatives and not the true ones, and that error enters squared too. Rows the habit makes needn't show it. The bend is the strong part: it must hold at every place and act the best path uses, and a second hill the agent has never seen breaks it. Legs that strike the ground surely break it over wide regions on HalfCheetah. There the bound can at best compare the life with *nearby* paths.
 
+*Repairs by the referee.* Each turn needs one p_t, used in both neighbouring turns; it may be learnt from the same life, even in hindsight. The bend in place can be weakened, and must be, since as stated the bound is silent for a straight body with pay straight in the place. Let s and r be the lists of act and place slopes along the life. Suppose that against the path compared |dx| <= G|da| (root sums over the life), and that the H_t together bend by at least k|da|^2 - m|dx|^2 with m G^2 < k. Then the loss is at most (|s| + G|r|)^2 / (2(k - m G^2)). A stable gait supplies G. In 900 straight bodies nothing broke it. The bound was typically 1.3 times the loss with exact p, 3 times with slope errors of .01, and 73 times with .1, so it is only as good as the slopes. One direction that bends down refutes the condition, and no sampling proves it.
+
 ## One objective for both parts of the loss (Astra; derived again by hand, being refereed)
 
 Costs, not pays. Phi is any critic on (place, the agent's memory), equal to the end cost at the end of life. K_t is the average, under the exact belief, of what the *told* agent would still pay from here, and U_t = Phi_t - K_t. Cut the life into blocks. Within a block let d be any change of the agent's rule, let the agent's own writes follow from it, and let
@@ -228,6 +230,18 @@ With Phi the Bayes value, U is D, the return still to be lost for not knowing. W
 
 The worth of learning enters by the weight part of p_next, read at the weights after the write; it needs a critic that is bent in the weights. No bonus or price is added.
 
+**What the referee added.** The identity and the bound hold, also for a lossy memory, for any sign of U, and for a different W in each block. But:
+
+- *It can be empty.* W = the agent itself always qualifies with some l, and then the bound equals the loss. U_0 cancels out:
+
+      loss <= sum over blocks of E[ W's gaps + U at W's end - U at the agent's end + |slope|^2/(2k) ].
+
+  It says something only once a W with a bounded sum is shown, and slopes whose squares have a finite sum. A slope error that never shrinks costs in proportion to the life.
+- *The habit with a hidden better act is excluded.* At zero slope the bend condition says W is no better than the agent. So this bound covers the near part and what is reached by a slope, not both parts whatever they are. The witness certificate covers the rest, for the exact Bayes agent only.
+- *The critic must be one fixed function for the whole life.* Each upward revision is added at the joins. If the critic's own weights are inside the derivative, the agent can lower J by writing itself a rosier critic.
+- *The worth of learning lives in the difference between the body and the forecast.* Let e be the row's error and J' the forecast's slope in its weights. Then the act's effect on the write is -eta [ J'(forecast's act slope - body's act slope) + (dJ/da)' e ]. Put the forecast in place of the body and both terms vanish. In a one-weight example the true slope of J was -.67 and the forecast's version gave .02. **An agent that differentiates through its own best forecast sees no reason to learn anything.** It has to average over what it is unsure of.
+- When a change alters the rule and not one act, later acts move with the weights: use A + B pi_z and c_z + pi_z' c_a.
+
 **What stays open.**
 1. *Reach.* If the only rule that pays its way lies across a hill of J, the agent sits at a point of zero slope and the bound says nothing. A gradient agent has no more reach than its steps give it.
 2. *The weight part of p.* It must be learnt from one life, where so far its error stayed about as large as the noise however long the life (`FIRST_AGENT.md`).
@@ -243,11 +257,11 @@ From returns its error stays about one noise size however long the life. By cons
 
 provided every direction the rows leave empty (N v = 0) is one the write doesn't ask for (L v = 0); otherwise that part isn't determined at all. No chance is assumed in the errors, and the bound can't be improved for errors of that total size. If |L N^+ L'| falls like 1/t and E stays finite, the error falls like 1/sqrt(t).
 
-**The catch.** Weights that keep changing don't make the equations informative. If a turn only *adds* something to a weight, that weight's slope is carried over unchanged, X = 1 - 1 = 0, and its level is never seen: two lives with opposite end pays give the same equations throughout. What makes X differ from 0 is a write that *shrinks* the effect of the old weight.
+**The catch.** Weights that keep changing don't make the equations informative. If a turn only *adds* something to a weight, that weight's slope is carried over unchanged, X = 1 - 1 = 0, and its level is never seen: two lives with opposite end pays give the same equations throughout. For a slope that is constant, what makes X differ from 0 is a write that *shrinks* the effect of the old weight. (A steady misfit makes E grow like t, and then the error needn't shrink either.)
 
 **Withdrawn.** An earlier version said the one-row write determines the worth of a write exactly in the directions earlier rows wrote. That held only for a slope constant over the life, the law held fixed, and the act and place left out. And a constant slope can't carry the worth of learning at all: the belief's mean moves by zero on average, so p . (move) averages to zero.
 
-**Where the worth of learning sits.** Take theta ~ N(z, C), one act that reads theta exactly, then the pay 2 d theta - d^2 with d chosen after. The value before reading is z^2 + C. Its slope in z at z = 0 is zero, yet the reading is worth C. So the worth is in how the slope *changes* with the weights: to leading order half the bend of the value in the weights times the variance the row takes away. In the objective above it enters because p_next is read at the weights *after* the write, and so moves together with what the row showed. A critic that is straight in the weights gives learning no worth, however well it is fitted. The belief gives how far a row will move the weights; the bend, which says how later acts answer to that move, must come from somewhere else.
+**Where the worth of learning sits.** Take theta ~ N(z, C), one act that reads theta exactly, then the pay 2 d theta - d^2 with d chosen after. The value before reading is z^2 + C. Its slope in z at z = 0 is zero, yet the reading is worth C. So the worth is in how the slope *changes* with the weights: to leading order half the bend of the value in the weights, less the value's slope in the variance still held, times the variance the row takes away. (z^2 + C, the value *before* a reading that is coming anyway, has the same bend, and another reading is worth nothing there.) In the objective above it enters because p_next is read at the weights *after* the write, and so moves together with what the row showed. If the memory is the belief's mean, a critic straight in it gives no worth to learning that is used *after* the block. Learning used inside the block is counted by J itself: read, then act, in one block earns the full C. A critic of the *variance* still held gives worth even if straight in it. The belief gives how far a row will move the weights; the bend, which says how later acts answer to that move, must come from somewhere else.
 
 **Not covered.** The slope of the *Bayes* value in the weights has a further term, from the judging belief changing with them. One backward pass through the lived turns misses it. A body without noise doesn't remove that: the agent is still unsure of the law.
 
