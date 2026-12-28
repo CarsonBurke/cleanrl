@@ -236,7 +236,7 @@ Guesses beforehand. Lead: the misses outweigh the end places in 4+ (65%, right, 
 
 ## Do more rows make the critic's belief honest? (job 49311, script by Neon)
 
-The same belief over the critic's weights as in job 49303, linearised at the present critic, but now with its *moved* claim at 1,000 to 16,000 rows. "Widths" is the distance from the truth in the belief's own spread, the truth's error counted. Rows drawn at random from the tape, plain prior. Not refereed.
+The same belief over the critic's weights as in job 49303, linearised at the present critic, but now with its *moved* claim at 1,000 to 16,000 rows. "Widths" is the distance from the truth in the belief's own spread, the truth's error counted. Rows drawn at random from the tape, plain prior. Refereed.
 
 | agent | true gain | claim before | at 1,000 rows | at 4,000 | at 16,000 | widths off at 16,000 |
 |---|---|---|---|---|---|---|
@@ -248,7 +248,7 @@ The same belief over the critic's weights as in job 49303, linearised at the pre
 | nudge2 ep39 | .12 | .20 | .19 | .19 | .18 | 9.0 |
 
 - **Not in general.** With 16 times the rows, two claims come near the truth, two go further from it and nudge2's hardly move. The stated spread shrinks meanwhile, so in five of six the claim ends more than two widths off.
-- **The spread is about half what it should be even by the tape's own account.** Leaving out blocks of rows moves the claim about twice as much as the belief says. With that wider spread four of six are still more than two widths off. So counting rows as independent is part of the fault and not all of it.
+- **The spread is about half what it should be even by the tape's own account.** Leaving out whole episodes moves the claim about twice as much as the belief says (median 2.0). That shows the spread is too small, not why: linked rows, noise set too low and a few large misses would all do it. With the wider spread four of six are still more than two widths off. v4@39 is only just beyond two (2.07).
 - **The newest rows and the optimiser's own scales as prior do no better**: 4 to 6 of 6 beyond two widths.
 - What is left is a wrong model: a critic linear in its weights around a point already fitted to these rows, a prior sized from misses it had already fitted (nudge2), and the next value inside the target. The test does not say which. It also does not show that the *tape* lacks the information.
 
@@ -256,7 +256,7 @@ Guess beforehand. Lead: more than two widths off at 16,000 in 4+ (70%, right, fi
 
 ## Slope against whole move: two pays, the critic and the truth (job 49314, script by Neon)
 
-The two-pay reading was tried on the six agents: the slope of the older actor's worth toward the newer one, from pay at both ends of a stretch and one fitted weight g. **It was not read off the agents' own tapes.** The rows are 512 fresh simulator walks of the older actor, half to fit g and half to read, and the landing's answer to an act was taken from the simulator. So it shows what the reading can do with good rows and not what a life could do. A unit move goes from the older actor to the newer one. "Slope" is the true lasting worth of a move of .02 divided by .02. "Critic's slope" uses the agent's saved critic. All per turn. Not refereed.
+The two-pay reading was tried on the six agents: the slope of the older actor's worth toward the newer one, from pay at both ends of a stretch and one fitted weight g. **It was not read off the agents' own tapes.** The rows are 512 fresh simulator walks of the older actor, half to fit g and half to read, and the landing's answer to an act was taken from the simulator. So it shows what the reading can do with good rows and not what a life could do. A unit move goes from the older actor to the newer one. "Slope" is the true lasting worth of a move of .02 divided by .02. "Critic's slope" uses the agent's saved critic. All per turn. Refereed.
 
 | agent | true slope | true gain of the whole move | two pays | two pays + critic | critic's slope | critic's claim for the whole move |
 |---|---|---|---|---|---|---|
@@ -267,17 +267,17 @@ The two-pay reading was tried on the six agents: the slope of the older actor's 
 | nudge2 ep19 | −.01 ± .07 | .04 ± .00 | .07 | .19 | .20 | .20 |
 | nudge2 ep39 | .28 ± .09 | .12 ± .00 | .12 | .24 | .23 | .20 |
 
-- **The whole move gains well under what its slope promises, in five of six**: .17 to .47 of it. Worth bends down along the move.
-- The critic's slope is within two of the truth's errors in five of six, but those errors are wide. *I read this as a bend the critic does not know of. Job 49321, below, measured the line itself and does not bear that out*, except in v4@19.
-- **The plain two-pay reading does not give the slope**: too low in both v4 agents by 4 and 2 errors. That it lies near the *gain* of the whole move in five of six looks good and has no reason behind it: it is an estimate of the slope that comes out too small. Its weight g misses its own equation by 15 to 26% on held-out walks.
+- **The whole move gains well under what its slope promises, in five of six**: .17 to .47 of it. Job 49321's finer slopes give .20 to .71, in all six, and put nudge2@19's slope near .20 and not −.01. Worth bends down along the move.
+- The critic's slope is within two of the truth's errors in five of six, but those errors are wide. I first read this as a bend the critic does not know of. The two columns could not show that: the slope takes pay and landing from the simulator and averages the critic over the *older* actor's acts, the claim takes them from the critic or the agent's own body model. Job 49321, below, measures one claim along the line, and it bends in all six; in v4@19 it bends too little.
+- **The plain two-pay reading does not give the slope**: too low in both v4 agents by 4 and 2 errors. That it lies near the *gain* of the whole move in five of six looks good and has no reason behind it: it is an estimate of the slope that comes out too small. Its weight g misses its own equation by 15 to 26% on held-out walks, which also chose its ridge, and by 22 to 32% on test functions it was not fitted to.
 - Adding the critic brings it to the slope about as well as the critic alone, so it adds nothing visible here.
-- *Rows needed* for an error of half the gain, at the present weight: median about 1,700 if independent, 2,400 to 10,000 in whole walks. This counts noise only, not the error of g.
+- *Rows needed* for an error of half the gain, at the present weight: median about 1,700 if independent, 2,400 to 10,000 in whole walks. The medians hide v4@39 (24,000 at 200 turns) and nudge1@39 (up to 136,000). This counts noise only, not the error of g.
 
 Guess beforehand. Lead: median 3,000 to 100,000 rows (60%; right by whole walks at 50 and 200 turns, wrong at 20 turns and for independent rows). Neon: 10,000 to 150,000 independent, 30,000 to 400,000 in walks (wrong, both far too high).
 
 ## Is the overclaim what the walk would have told? (job 49316, script by Neon)
 
-A frozen critic can overclaim because it ignores what the walk's places say about the body (item 4 of *A right belief does not overclaim*). Here the walk's 200 rows are read one by one into the belief of job 49311, and the frozen contrast is compared with the updated one, over 256 walks. This is a belief over the critic's weights, a stand-in for one over the body. Not refereed.
+A frozen critic can overclaim because it ignores what the walk's places say about the body (item 4 of *A right belief does not overclaim*). Here the walk's 200 rows are read one by one into the belief of job 49311, and the frozen contrast is compared with the updated one, over 256 walks. This is a belief over the critic's weights, a stand-in for one over the body. Refereed.
 
 | agent | overclaim | frozen − updated, 2,000 rows on the tape | 16,000 rows |
 |---|---|---|---|
@@ -288,14 +288,14 @@ A frozen critic can overclaim because it ignores what the walk's places say abou
 | nudge2 ep19 | +.15 | −.002 | −.002 |
 | nudge2 ep39 | +.08 | −.003 | −.003 |
 
-- **By this stand-in, no.** The term is negative in all six, so it would make the critic claim too *little*. It is a few hundredths at most.
-- A belief that is too sure, as this one is, also learns too little from a walk. So the size is a low reading; the sign speaks more plainly.
+- **Reading the walk into this belief would not have lowered the claim.** The term is negative in all six and a few hundredths at most (nudge1@19 is only 2.4 errors from 0).
+- *Neither size nor sign tests item 4.* That is a mean over bodies drawn from the belief; all 256 walks are in one body, and this belief is 2 to 25 widths off there in five of six. So the cause is not found here, but not ruled out either.
 
 Guesses beforehand. Lead: under .02 at 16,000 rows in 5+ (70%, right, five). Neon: the same in 5–6 (right); it shrinks with rows in 5–6 (wrong, four at most); larger when the row itself is read too in 5–6 (right, six).
 
-## Does reading each row once beat training on it many times? Not in this form (job 49318, script by Neon)
+## Does reading each row once beat training on it many times? Not in v4; in v5 about level (job 49318, script by Neon)
 
-The critic's features are frozen at the older checkpoint. Its sizes are fitted on 4,000 earlier rows, and the 4,000 or 10,000 rows lived until the newer checkpoint are read once, in order, as an exact Gaussian write. Its claim for the newer actor is compared with that of the life's own critic, which trained on its rows many times and moved its features. Not refereed.
+The critic's features are frozen at the older checkpoint. Its sizes are fitted on 4,000 earlier rows, and the 4,000 or 10,000 rows lived until the newer checkpoint are read once, in order, as an exact Gaussian write. Its claim for the newer actor is compared with that of the life's own critic, which trained on its rows many times and moved its features. Refereed.
 
 | agent | true gain | older critic's claim | read once | read once, sizes learnt in order | life's own critic |
 |---|---|---|---|---|---|
@@ -307,10 +307,10 @@ The critic's features are frozen at the older checkpoint. Its sizes are fitted o
 | nudge2 ep39 | .12 | −.09 | −.03 | −.03 | .19 |
 | *mean abs(claim − true)* | | .37 | .36 | .33 | .13 |
 
-- **Reading once is nearer the truth in two of six**, and much worse in v4.
-- **The older critic calls the newer actor worse than its own in all six, and it is better in all six.** Reading 4,000 to 10,000 rows of the newer ways seldom mends that: the sign stays wrong in five of six with fixed sizes. The life's own critic errs the other way. So a critic seems to favour the actor it was fitted beside. That is a pattern in 12 claims, not a tested law.
-- **The forecasts are not honest but not hopeless.** The mean squared forecast miss, 1 if honest, is above 2 in three of six with fixed sizes. Rescaling by the misses seen so far brings it nearer 1 in five of six. *Good forecasts of the next row did not bring a good claim*: nudge2@39 forecasts at 1.00 after rescaling and is 17 widths off. This is what *The one direction a claim has to be right in* says can happen.
-- **Valuing the landing after the write does not bring the mean miss nearer 0** (none of six as it stands, three once the level is taken out). At these discounts the level of the worth is nearly free and jumps by up to 7 when a block is read. That alone is enough to spoil this test, so it says little about the belief otherwise.
+- **Reading once is nearer the truth than the life's own critic in two of six**, and much worse in v4, whose critic has no act input and makes the bad average. In the four v5 agents the mean miss is .22 for the older critic, .13 read once, .09 with sizes learnt in order and .10 for the life's own. So there one reading of 4,000 to 10,000 rows, with features frozen, does about as well as the life's repeated training.
+- **The older critic calls the newer actor worse than its own in all six, and it is better in all six.** Reading 4,000 to 10,000 rows of the newer ways seldom mends that: the sign stays wrong in five of six with fixed sizes. The life's own critic errs the other way. So a critic seems to favour the actor it was fitted beside. That is a pattern in 12 claims from three lives, and acts not yet on the tape would explain it as well.
+- **The forecasts are not honest but not hopeless.** The mean squared forecast miss, 1 if honest, is above 2 in three of six with fixed sizes. Rescaling by the misses seen so far brings it nearer 1 in five of six. *Good forecasts of the next row did not bring a good claim*: nudge2@39 forecasts at 1.00 after one common rescaling and is 17 widths off (1.28 and also 17 with both sizes learnt). This is what *The one direction a claim has to be right in* says can happen.
+- **Valuing the landing after the write does not bring the mean miss nearer 0** (none of six as it stands, three once the level is taken out). At these discounts the level of the worth is nearly free and jumps by up to 7 when a block is read. That alone is enough to spoil this test. The write is also a block of 1,000 rows, so each landing is valued by a belief that has read later rows too; it is not the one-row write of items 2 and 3.
 - *What the comparison does not settle.* Reading once, frozen features and fresh sizes all changed together, and v4's critic had no act input. This is evidence against this reader, not against using each row once.
 
 Guesses beforehand. Lead: reading once nearer the truth in 4+ (55%, wrong, two); squared miss above 2 in 4+ (65%, wrong, three); nearer 1 with sizes learnt in order in 5+ (75%, right, five); landing valued after the write nearer 0 in 4+ (55%, wrong). Neon: 4 (wrong); 4–5 (wrong); 5–6 (right); 4–5 (wrong).
