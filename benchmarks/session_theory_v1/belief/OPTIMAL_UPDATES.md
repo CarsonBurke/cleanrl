@@ -630,3 +630,17 @@ All that is unknown is fixed for life: θ = m + √t ξ, Cov ξ = P. Rows are no
   The first-order worth is the lower envelope of this whole sum over the joint laws that ways can reach. It is not the envelope of P_i alone, which would take information as free. With constant ranks it is the formula above.
   - *Example.* θ₀, θ₁, θ₂ independent, variance t. First x = θ₀ is seen. An act a costs a²/2 and shows aθ₁ + xθ₂. The last act pays cθ₁ − c²/2. With X = x/√t the gain is (t/2)(1 − |X|)₊², on average (t/2)(.25). The nominal act gives 0, and taking information as free would give all of t/2.
   - So a departure of the size of the uncertainty itself, √t, is part of the first-order answer. The term P_i:B_i asks for news, the second asks to act on the present mean, and the balance has no weight to set.
+
+**A critic for the worth of knowing** (Astra; checked by hand, not refereed). In the setting of the last section, with constant ranks, let W be a matrix for each place, 0 at the end, along the nominal way:
+
+    W_i(x) = B_i(x) + γ E[W_{i+1}(x⁺) | x].
+
+It says how much the best acts still to come depend on each direction of the unknown. With ΔP_i = P_i − P_{i+1}, what row i removes,
+
+    first-order gain from learning = (t/2) E Σ γ^{i+1} ΔP_i : W_{i+1}(x_{i+1}).
+
+- *Why.* Swap the two sums in Σ γ^j (P − P_j):B_j: what is removed once is used at every later turn.
+- *So the worth of learning splits in two:* what the row removes, which is the memory's own write, and W at the landing, which is learnt by the same one-step equation as any critic and does not hold the belief. W is a matrix, not a number, and the product must be averaged jointly.
+- *Error of a fitted Ŵ:* with ρ_i = B_i + γE Ŵ_{i+1} − Ŵ_i, true gain less fitted is exactly (t/2) E Σ γ^j (P − P_j):ρ_j. A wrong P̂_j adds (t/2) E Σ γ^j (P̂_j − P_j):B_j.
+- *What it costs, and the open part.* B_i is how the *told best act* answers to a change of the unknown. In a declared linear family it can be computed. On a tape alone, levels of worth do not fix it. For a network it means the change of the best act with the weights of the body, which we do not have cheaply.
+- *This is a reading, not a term to add to the pay.* A value conditioned on the belief already holds it.
