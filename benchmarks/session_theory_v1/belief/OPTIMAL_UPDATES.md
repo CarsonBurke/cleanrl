@@ -420,3 +420,17 @@ Limits: item 3 needs the same way to be meant at both ends of the row, named bef
        Σ w_i β_i ≤ Σ w_i δ_i + √(½ D log(1/α))   at all times at once, but for a chance α.
 
    For w_i = φ_i'v with v picked afterwards, the margin becomes ½|v|_D √(log(det D/det Λ) + 2 log(1/α)), D = Λ + Σ c_i² φ_i φ_i' with Λ any fixed start, for every v at once. This is a test for a proof, not a term in the agent's rule. It does not cover refitting Q on the rows that test it, nor how the places met in one life differ from those of fresh starts.
+
+**The honest worth of an act from two place values** (Astra; checked by number to within .0002 at 1 to 5 turns on a small random case, not refereed). This starts from a law of the rows that holds no critic: X = χ(s, a) has d features, Y = (pay, φ(landing)) has 1 + r, and for each body Θ
+
+    E[Y | s, a] = Θ'X.
+
+Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. Then its worth over n turns is φ'v_n(Θ), v_{n+1} = D'Θ(1, v_n). Let the belief on Θ be matrix-normal with mean M and covariance C on the inputs times Σ on the outputs, and let v̄_n be the belief's mean of v_n. For one act changed by x in the features, then π, with α = (D'CD)†D'Cx, exactly
+
+    E[x'Θ(1, v_n)] = x'M(1, v̄_n) + α'[v̄_{n+1} − D'M(1, v̄_n)].
+
+*Why.* (x − Dα)'Θ is independent of D'Θ under the belief, and so of every v_n. The rest of x is α'v_{n+1}.
+
+- The first term is the usual reading, mean body times mean worth. The second is the covariance between where the act lands and what that is worth. It needs the ordinary place worth at two neighbouring horizons and one projection, and no derivative along a path. It is 0 when what the changed act tests has no belief in common with what π goes on to use.
+- *Proper law for a row*, with noise covariance s²Σ and no next value in the target. With S = s² + X'CX and e = Y − M'X: score the row by N(M'X, SΣ) before reading it, then M += CXe'/S and C −= CXX'C/S. Cost O(d² + dr + r²) a row.
+- *Limits.* It prices one changed act. A lasting change adds the changed visits, each under its own belief. The features must be closed under π, and other parts of the landing must tell nothing more about the body. **v̄_n is not found by iterating M**: that is the mean body's worth, not the mean of the worths. How to learn v̄_n honestly from lived pay is the part still missing.
