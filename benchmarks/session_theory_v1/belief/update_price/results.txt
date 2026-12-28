@@ -8887,3 +8887,167 @@ Read: better_rule_worth's bar (R) is undecided in truth: S_1's noise is as large
 better_act_worth: slope toward w +10.0 / +5.4 a turn, steady from 1 to 5% of the way; life 1 misses my 5% bar by a hair (4.5%). One full act of w alone: +4.0+-2.5 / -5.4+-1.7. TD7's critic: -.6 / -2.0 for the slope, wrong sign; for full acts in life 1 it orders places rightly.
 value_memory_worth: FAILS (+.96 / -.46 random changes; bar 1.5 in both, below .5 in either fails). Likelihood set the misfit to nought, and the pay of the next episode was foretold 5 / 1.9 times worse than by its mean.
 And the instrument is weak: the way to w is itself worth only 1.9 / .8 random changes of the same size. One direction a life can't tell methods apart, nor does "the way to w is uphill" say much. Hence slope_bank.py.
+
+
+#### slope_bank.py, slope_readings.py, slope_fresh.py: true slopes along 100 random changes of the actor, and who tells them (chance +-.10)
+
+--- slope_bank 0 (job 48862)
+== life 0: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=4.1175e-01; 1.4s
+   two changes done; 4s
+== life 0, episode 10: true slope rms 8.35, sound share by halves 0.944; with undiscounted 0.99; TD7's critic: correlation +0.007, told rms 0.002
+== life 0, episodes 10-49: true slope rms 6.38, sound share by halves 0.943; with undiscounted 0.98; TD7's critic: correlation +0.056, told rms 0.002
+== life 0: value_memory: correlation +0.295 / +0.320, told rms 0.00; between the two sets of places +0.901; 150s
+
+--- slope_bank 1 (job 48863)
+== life 1: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=5.0742e-01; 1.4s
+   two changes done; 5s
+== life 1, episode 10: true slope rms 8.34, sound share by halves 0.995; with undiscounted 1.00; TD7's critic: correlation -0.051, told rms 0.002
+== life 1, episodes 10-49: true slope rms 3.58, sound share by halves 0.943; with undiscounted 0.98; TD7's critic: correlation -0.156, told rms 0.002
+== life 1: value_memory: correlation -0.124 / +0.035, told rms 0.00; between the two sets of places +0.844; 163s
+
+--- slope_bank 0, rule 7 (job 48882)
+== life 0: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=3.4621e+00; 1.2s
+   two changes done; 5s
+== life 0, rule 7, episode 7: true slope rms 3.67, sound share by halves 0.992; with undiscounted 1.00; TD7's critic: correlation -0.157, told rms 0.017
+== life 0, rule 7, episodes 10-49: true slope rms 2.99, sound share by halves 0.951; with undiscounted 0.98; TD7's critic: correlation -0.052, told rms 0.017
+192s
+
+--- slope_bank 1, rule 7 (job 48883)
+== life 1: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=3.6845e+00; 1.6s
+   two changes done; 6s
+== life 1, rule 7, episode 7: true slope rms 4.43, sound share by halves 0.970; with undiscounted 1.00; TD7's critic: correlation +0.096, told rms 0.018
+== life 1, rule 7, episodes 10-49: true slope rms 2.87, sound share by halves 0.930; with undiscounted 0.99; TD7's critic: correlation +0.115, told rms 0.018
+185s
+
+--- slope_readings 0 (job 48864)
+== life 0: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=4.1175e-01; 1.4s
+== life 0: true slope a turn, rms over changes 0.0964 / 0.0737; the two sets of places agree +0.90. Below: correlation with the true slopes of episode 10 / of episodes 10-49
+   critic                 | 1,000-9,999: +0.05 / +0.09, told rms 0.0020 | last 5,000: -0.05 / +0.02, told rms 0.0034 | last 1,000: -0.21 / -0.07, told rms 0.0041
+   tried, 1               | 1,000-9,999: +0.26 / +0.30, told rms 0.0560, at best 0.98 | last 5,000: +0.19 / +0.26, told rms 0.0892, at best 0.93 | last 1,000: +0.08 / +0.00, told rms 0.0513, at best 0.91
+   tried - critic, 1      | 1,000-9,999: +0.24 / +0.26, told rms 0.0568, at best 0.98 | last 5,000: +0.20 / +0.26, told rms 0.0908, at best 0.93 | last 1,000: +0.09 / +0.01, told rms 0.0489, at best 0.91
+      what followed, less V: standard deviation 1.80; the critic's guess for the departures 0.15, correlation +0.003
+   tried, 5               | 1,000-9,999: +0.14 / +0.06, told rms 0.0534, at best 0.94 | last 5,000: +0.02 / -0.06, told rms 0.0868, at best 0.84 | last 1,000: +0.19 / +0.09, told rms 0.0641, at best 0.84
+   tried - critic, 5      | 1,000-9,999: +0.12 / +0.02, told rms 0.0551, at best 0.94 | last 5,000: +0.03 / -0.06, told rms 0.0894, at best 0.84 | last 1,000: +0.19 / +0.10, told rms 0.0644, at best 0.84
+      what followed, less V: standard deviation 2.91; the critic's guess for the departures 0.15, correlation -0.008
+   tried, 20              | 1,000-9,999: +0.12 / +0.08, told rms 0.1376, at best 0.77 | last 5,000: +0.08 / +0.04, told rms 0.2434, at best 0.56 | last 1,000: +0.17 / +0.13, told rms 0.0913, at best 0.77
+   tried - critic, 20     | 1,000-9,999: +0.11 / +0.06, told rms 0.1378, at best 0.77 | last 5,000: +0.09 / +0.04, told rms 0.2468, at best 0.56 | last 1,000: +0.17 / +0.14, told rms 0.0914, at best 0.77
+      what followed, less V: standard deviation 6.79; the critic's guess for the departures 0.15, correlation -0.034
+   tried, 50              | 1,000-9,999: +0.04 / -0.04, told rms 0.2856, at best 0.56 | last 5,000: +0.01 / -0.07, told rms 0.5156, at best 0.36 | last 1,000: +0.11 / -0.01, told rms 0.0839, at best 0.80
+   tried - critic, 50     | 1,000-9,999: +0.03 / -0.05, told rms 0.2866, at best 0.56 | last 5,000: +0.01 / -0.07, told rms 0.5189, at best 0.36 | last 1,000: +0.12 / -0.00, told rms 0.0819, at best 0.80
+      what followed, less V: standard deviation 12.27; the critic's guess for the departures 0.15, correlation -0.033
+   tried, 200             | 1,000-9,999: +0.04 / -0.04, told rms 0.4840, at best 0.38 | last 5,000: +0.01 / -0.07, told rms 0.8774, at best 0.24 | last 1,000: -0.05 / -0.10, told rms 0.2519, at best 0.58
+   tried - critic, 200    | 1,000-9,999: +0.04 / -0.04, told rms 0.4853, at best 0.38 | last 5,000: +0.01 / -0.07, told rms 0.8806, at best 0.24 | last 1,000: -0.04 / -0.10, told rms 0.2489, at best 0.58
+      what followed, less V: standard deviation 21.36; the critic's guess for the departures 0.15, correlation -0.030
+10s
+
+--- slope_readings 1 (job 48865)
+== life 1: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=5.0742e-01; 1.2s
+== life 1: true slope a turn, rms over changes 0.0963 / 0.0413; the two sets of places agree +0.84. Below: correlation with the true slopes of episode 10 / of episodes 10-49
+   critic                 | 1,000-9,999: -0.02 / -0.12, told rms 0.0027 | last 5,000: +0.11 / +0.15, told rms 0.0029 | last 1,000: +0.22 / +0.26, told rms 0.0046
+   tried, 1               | 1,000-9,999: -0.10 / -0.07, told rms 0.0282, at best 0.99 | last 5,000: -0.08 / -0.00, told rms 0.0466, at best 0.98 | last 1,000: +0.28 / +0.09, told rms 0.1135, at best 0.86
+   tried - critic, 1      | 1,000-9,999: -0.12 / -0.15, told rms 0.0379, at best 0.99 | last 5,000: -0.13 / -0.05, told rms 0.0531, at best 0.98 | last 1,000: +0.28 / +0.09, told rms 0.1170, at best 0.86
+      what followed, less V: standard deviation 1.11; the critic's guess for the departures 0.19, correlation +0.082
+   tried, 5               | 1,000-9,999: -0.05 / +0.00, told rms 0.0315, at best 0.98 | last 5,000: +0.01 / +0.03, told rms 0.0539, at best 0.95 | last 1,000: +0.21 / +0.07, told rms 0.1329, at best 0.72
+   tried - critic, 5      | 1,000-9,999: -0.08 / -0.11, told rms 0.0363, at best 0.98 | last 5,000: -0.05 / -0.02, told rms 0.0582, at best 0.95 | last 1,000: +0.22 / +0.08, told rms 0.1350, at best 0.72
+      what followed, less V: standard deviation 1.78; the critic's guess for the departures 0.19, correlation +0.032
+   tried, 20              | 1,000-9,999: +0.18 / +0.10, told rms 0.0487, at best 0.92 | last 5,000: +0.22 / +0.11, told rms 0.0862, at best 0.81 | last 1,000: +0.18 / +0.04, told rms 0.2235, at best 0.46
+   tried - critic, 20     | 1,000-9,999: +0.14 / +0.02, told rms 0.0539, at best 0.92 | last 5,000: +0.19 / +0.08, told rms 0.0861, at best 0.81 | last 1,000: +0.19 / +0.04, told rms 0.2248, at best 0.46
+      what followed, less V: standard deviation 3.51; the critic's guess for the departures 0.19, correlation +0.027
+   tried, 50              | 1,000-9,999: +0.18 / +0.18, told rms 0.0918, at best 0.79 | last 5,000: +0.22 / +0.19, told rms 0.1661, at best 0.61 | last 1,000: +0.02 / -0.05, told rms 0.3060, at best 0.31
+   tried - critic, 50     | 1,000-9,999: +0.16 / +0.14, told rms 0.0929, at best 0.79 | last 5,000: +0.20 / +0.18, told rms 0.1636, at best 0.61 | last 1,000: +0.03 / -0.05, told rms 0.3054, at best 0.31
+      what followed, less V: standard deviation 6.66; the critic's guess for the departures 0.19, correlation +0.009
+   tried, 200             | 1,000-9,999: +0.17 / +0.22, told rms 0.2011, at best 0.49 | last 5,000: +0.13 / +0.16, told rms 0.3692, at best 0.34 | last 1,000: +0.00 / -0.05, told rms 0.5368, at best 0.20
+   tried - critic, 200    | 1,000-9,999: +0.16 / +0.20, told rms 0.1998, at best 0.49 | last 5,000: +0.12 / +0.15, told rms 0.3674, at best 0.34 | last 1,000: +0.01 / -0.05, told rms 0.5360, at best 0.20
+      what followed, less V: standard deviation 16.42; the critic's guess for the departures 0.19, correlation -0.021
+9s
+
+--- slope_fresh 0 (job 48887)
+== life 0: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=4.1175e-01; 1.2s
+   rows lived, pay an episode 1231+-121; 3s
+   acts of the changed rules; 4s
+== life 0: correlation with the true slopes of episode 10 / of episodes 10-49
+   10 episodes: share of the 200-turn return's variance foretold by TD7's V 0.88, by own V 0.86
+       10 episodes, TD7's V  k   1: +0.40 / +0.44, told over true +0.29, noise by episodes allows 0.89; spread of what followed 2.6
+       10 episodes, TD7's V  k   5: +0.05 / -0.06, told over true +0.07, noise by episodes allows 0.64; spread of what followed 6.8
+       10 episodes, TD7's V  k  20: -0.03 / -0.10, told over true -0.17, noise by episodes allows 0.22; spread of what followed 22.9
+       10 episodes, TD7's V  k  50: -0.03 / -0.10, told over true -0.37, noise by episodes allows 0.11; spread of what followed 48.3
+       10 episodes, TD7's V  k 200: -0.04 / -0.10, told over true -0.96, noise by episodes allows 0.06; spread of what followed 101.9
+       10 episodes, own V    k   1: -0.05 / +0.02, told over true -0.24, noise by episodes allows 0.17; spread of what followed 27.0
+       10 episodes, own V    k   5: +0.18 / +0.09, told over true +1.10, noise by episodes allows 0.16; spread of what followed 32.5
+       10 episodes, own V    k  20: +0.20 / +0.08, told over true +1.50, noise by episodes allows 0.13; spread of what followed 38.2
+       10 episodes, own V    k  50: +0.33 / +0.24, told over true +2.35, noise by episodes allows 0.11; spread of what followed 45.6
+       10 episodes, own V    k 200: +0.29 / +0.20, told over true +2.60, noise by episodes allows 0.10; spread of what followed 54.5
+       10 episodes, TD7's critic's slope at these places: -0.22 / -0.20
+   100 episodes: share of the 200-turn return's variance foretold by TD7's V 0.89, by own V 0.90
+      100 episodes, TD7's V  k   1: +0.38 / +0.58, told over true +0.17, noise by episodes allows 0.99; spread of what followed 2.5
+      100 episodes, TD7's V  k   5: +0.01 / +0.00, told over true +0.01, noise by episodes allows 0.91; spread of what followed 6.9
+      100 episodes, TD7's V  k  20: -0.03 / -0.02, told over true -0.08, noise by episodes allows 0.54; spread of what followed 23.4
+      100 episodes, TD7's V  k  50: -0.06 / -0.06, told over true -0.38, noise by episodes allows 0.29; spread of what followed 49.7
+      100 episodes, TD7's V  k 200: -0.12 / -0.12, told over true -1.42, noise by episodes allows 0.14; spread of what followed 105.8
+      100 episodes, own V    k   1: +0.20 / +0.32, told over true +0.37, noise by episodes allows 0.79; spread of what followed 12.0
+      100 episodes, own V    k   5: +0.36 / +0.29, told over true +0.46, noise by episodes allows 0.66; spread of what followed 17.8
+      100 episodes, own V    k  20: +0.27 / +0.27, told over true +0.36, noise by episodes allows 0.47; spread of what followed 28.8
+      100 episodes, own V    k  50: +0.11 / +0.16, told over true +0.20, noise by episodes allows 0.37; spread of what followed 39.4
+      100 episodes, own V    k 200: -0.02 / -0.03, told over true -0.06, noise by episodes allows 0.29; spread of what followed 50.9
+      100 episodes, TD7's critic's slope at these places: -0.23 / -0.14
+      body known, places of episodes 0-9, pay alone  : -0.01 / +0.05, told over true -0.00
+      body known, places of episodes 0-9, TD7's V    : +0.37 / +0.53, told over true +0.15
+      body known, places of episodes 0-9, own V, 10  : -0.07 / -0.06, told over true -0.14
+      body known, places of episodes 0-9, own V, 100 : +0.34 / +0.44, told over true +0.65
+      body known, places of episodes 10-99, pay alone  : +0.04 / +0.07, told over true +0.00
+      body known, places of episodes 10-99, TD7's V    : +0.35 / +0.51, told over true +0.15
+      body known, places of episodes 10-99, own V, 10  : +0.10 / +0.15, told over true +0.17
+      body known, places of episodes 10-99, own V, 100 : +0.35 / +0.48, told over true +0.74
+8s
+
+--- slope_fresh 1 (job 48888)
+== life 1: slope_bank | rule10 replay max diff = 0.00e+00 | kept16 same=None
+   computed (1) critic_grad: norm=5.0742e-01; 1.2s
+   rows lived, pay an episode 289+-23; 3s
+   acts of the changed rules; 5s
+== life 1: correlation with the true slopes of episode 10 / of episodes 10-49
+   10 episodes: share of the 200-turn return's variance foretold by TD7's V 0.45, by own V 0.67
+       10 episodes, TD7's V  k   1: +0.36 / +0.26, told over true +0.23, noise by episodes allows 0.90; spread of what followed 2.3
+       10 episodes, TD7's V  k   5: +0.28 / +0.31, told over true +0.20, noise by episodes allows 0.82; spread of what followed 3.4
+       10 episodes, TD7's V  k  20: +0.42 / +0.39, told over true +0.79, noise by episodes allows 0.51; spread of what followed 8.1
+       10 episodes, TD7's V  k  50: +0.23 / +0.18, told over true +0.93, noise by episodes allows 0.28; spread of what followed 14.8
+       10 episodes, TD7's V  k 200: +0.11 / +0.06, told over true +0.75, noise by episodes allows 0.15; spread of what followed 25.8
+       10 episodes, own V    k   1: +0.48 / +0.39, told over true +1.05, noise by episodes allows 0.47; spread of what followed 9.1
+       10 episodes, own V    k   5: +0.45 / +0.43, told over true +0.88, noise by episodes allows 0.49; spread of what followed 10.3
+       10 episodes, own V    k  20: +0.35 / +0.28, told over true +1.02, noise by episodes allows 0.43; spread of what followed 12.4
+       10 episodes, own V    k  50: +0.27 / +0.20, told over true +1.06, noise by episodes allows 0.33; spread of what followed 15.0
+       10 episodes, own V    k 200: +0.24 / +0.12, told over true +0.99, noise by episodes allows 0.28; spread of what followed 17.6
+       10 episodes, TD7's critic's slope at these places: -0.02 / -0.11
+   100 episodes: share of the 200-turn return's variance foretold by TD7's V 0.36, by own V 0.63
+      100 episodes, TD7's V  k   1: +0.17 / +0.11, told over true +0.04, noise by episodes allows 0.99; spread of what followed 2.3
+      100 episodes, TD7's V  k   5: +0.24 / +0.22, told over true +0.09, noise by episodes allows 0.98; spread of what followed 3.4
+      100 episodes, TD7's V  k  20: +0.64 / +0.50, told over true +0.41, noise by episodes allows 0.89; spread of what followed 8.0
+      100 episodes, TD7's V  k  50: +0.11 / +0.05, told over true +0.09, noise by episodes allows 0.73; spread of what followed 14.1
+      100 episodes, TD7's V  k 200: -0.15 / -0.17, told over true -0.25, noise by episodes allows 0.52; spread of what followed 23.9
+      100 episodes, own V    k   1: +0.87 / +0.78, told over true +0.86, noise by episodes allows 0.96; spread of what followed 4.5
+      100 episodes, own V    k   5: +0.96 / +0.84, told over true +0.90, noise by episodes allows 0.93; spread of what followed 6.0
+      100 episodes, own V    k  20: +0.88 / +0.73, told over true +0.84, noise by episodes allows 0.87; spread of what followed 9.2
+      100 episodes, own V    k  50: +0.82 / +0.69, told over true +0.73, noise by episodes allows 0.79; spread of what followed 12.6
+      100 episodes, own V    k 200: +0.74 / +0.60, told over true +0.91, noise by episodes allows 0.69; spread of what followed 16.8
+      100 episodes, TD7's critic's slope at these places: -0.13 / -0.19
+      body known, places of episodes 0-9, pay alone  : -0.21 / -0.13, told over true -0.02
+      body known, places of episodes 0-9, TD7's V    : +0.18 / +0.15, told over true +0.05
+      body known, places of episodes 0-9, own V, 10  : +0.74 / +0.62, told over true +1.01
+      body known, places of episodes 0-9, own V, 100 : +0.91 / +0.79, told over true +0.77
+      body known, places of episodes 10-99, pay alone  : -0.18 / -0.10, told over true -0.02
+      body known, places of episodes 10-99, TD7's V    : +0.09 / +0.09, told over true +0.02
+      body known, places of episodes 10-99, own V, 10  : +0.65 / +0.57, told over true +1.03
+      body known, places of episodes 10-99, own V, 100 : +0.89 / +0.78, told over true +0.82
+9s
+
+Read: TD7's critic's slope is unrelated to the true one at the rule of 10,000 rows (+.01, -.05), and at the older rule 7 too (-.16, +.10), so it isn't only that the actor has used up what the critic knows.
+No reading of the 10,000 lived rows passes about .3. slope_readings' "at best" counts rows as independent; by whole episodes the noise is larger (slope_fresh), so those figures are too rosy.
+Life 1, rows lived by the rule itself, value fitted to its own later pay: .48 from 10 episodes and .96 from 100 at k = 1 to 5, of the right size. So the identity and the bank hold. TD7's value in its place gives .17 at k = 1: the value is the first fault, too few rows the second. Knowing the body for one turn lifts 10 episodes from .48 to .74.
+Life 0: falls make returns split in two kinds; no value tried passes .58 (TD7's own, 100 episodes, k = 1); undecided what is at fault there.
