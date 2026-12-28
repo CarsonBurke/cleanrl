@@ -300,6 +300,142 @@ So if stretches of the tape can be joined so that all cancels but a few ends nea
 
 - *A fair test of the act not taken* (Astra). Fix p, h and the one-step forecast before a row is lived, its act drawn as a = m + Σ^½z from a known normal law (p, h, the forecast and the law all fixed before the draw). If the forecast's miss e(a) of r + h(F) is quadratic in the act, then w(a)e(a) has mean e(p), with w = 1 + d'z + ½(dd' − I):(zz' − I) and d = Σ^(−½)(p − m). So fresh rows check the learnt body at the held act on average, with nothing fitted. The price is E w² = 1 + (number of joints + |d|⁴)/2: with six joints 4 at d = 0 and 44.5 at |d| = 3. At a kink in the act it can be wrong by any amount. With acts clipped at a limit the weights follow from the clipped law's own moments, joint by joint. With independent joints, all six centred exactly on a limit, the value costs 8.3, where six free joints cost 4. What a slope costs there depends on what is asked, σ being the spread before clipping: 1/σ² for a free joint; about 18/σ² at one limit if an unknown bend has to be told from the slope with acts on one side only; 2.9/σ² if the miss is linear in the act; and .82/σ² for the slope of the way that keeps its spread, with no assumption on shape, though this slope counts only the draws that stay inside. So a draw centred on the limit does not hide the direction. One centred well beyond it does: at 2σ beyond, telling the act slope costs about 175/σ² or more, while the value costs almost nothing extra. In the four v5 lives 8 to 17% of joint commands sit at a limit, and 36 to 64% of rows have no joint there. These are costs in weight, not measured errors. It is a check, not a further loss.
 
+**A change shared by all places can be read from the agent's own spread, whatever its width** (Astra). Before each act fix the context v_i (|v_i| ≤ 1), the mean m_i, the spread Σ, a worth h and a baseline b_i. All may depend on earlier rows. The act is clip(m_i + Σ^½Z_i) with Z_i fresh and standard normal in d joints, the outcome depends on Z_i only through the act issued, and e_i = r + h(next) − b_i. Put
+
+    Ĝ = Σ e_i E[Z_i | a_i] v_i',    G = Σ E[e_i Z_i | what came before act i] v_i'.
+
+⟨G, U⟩ is the first-order change of Σ E[r + h(next)] at the contexts lived, if every mean had moved by Σ^½Uv_i. The terms of Ĝ − G are uncorrelated from turn to turn, so for any U, even one chosen after seeing the tape,
+
+    E[⟨Ĝ − G, U⟩² / |U|²]  ≤  E|Ĝ − G|²  ≤  E Σ e_i² |E[Z_i | a_i]|² |v_i|²  ≤  n d M²   if |e_i| ≤ M.
+
+No body model, no smoothness, and no count of the weights in U. If the life ends by a rule that looks only at past rows, n becomes its mean; a stretch picked afterwards is not covered. For a change of finite size, reweighting the same rows (at a limit, by the mean ratio given the act issued) gives E[sup_U |Δ̂ − Δ|² / (exp(|U|²/t) − 1)] ≤ nM²[(1−t)^(−d) − 1] for 0 < t < 1. This bounds the noise for every U at once. It does not make the read unbiased for a U picked because it read well.
+
+- *Free of width is not free of the need to share.* |G|² = Σ_ij (g_i'g_j)(v_i'v_j), with g_i = E[e_iZ_i | before]. If slopes and contexts line up it grows like n², and the read improves with n. If contexts are at right angles it grows like n, as the noise does, and the cosine between read and truth stays where it is. The summed gain along the read, or along a direction named beforehand, still becomes surer like √n. In a small check at 300 rows, noise is within the bound at both widths, but the cosine is .91 at width 10 and .40 at width 1,000 (`checks/shared_change_from_own_spread.py`). Not all of that is width: the slope at each place is also ten times smaller at width 1,000 (.03 against .32).
+- *The baseline is where a learnt body can help safely.* Any b_i fixed before the act leaves G as it is, and the finite change too; a poor one only adds noise. The same holds for a linear h = β'φ with β fitted on this very tape, if the features φ were fixed beforehand: read r and each feature's change as separate outcomes, combine them with (1, β), and divide by |(1, β)|² as well, with M a bound on all the outcomes together. This covers the noise. An error of β as a worth stays. In the same check a miss of size 1 takes the cosines to .64 and .02.
+- *What it does not give.* It is about the way that keeps its spread, not one that acts at its mean. It holds at the contexts lived. For a finite change that leaves out the new places the changed way would meet; to first order this is right if h is the worth of the way now held. The part of an error in h that varies with the act goes straight into G. Contexts learnt from earlier rows are fine; contexts recomputed afterwards from the rows they are used on are not. If the contexts come from a net that is rewritten as it goes, U speaks of the features each row had then, not of today's. And it is a reading, not yet a rule for how far to move.
+
+**The step that goes with this reading, and what a whole life of it loses** (Astra's step and turn to real pay, the latter also found separately here; the h charge and the spread balance are ours). Let the way's mean act depend on shared weights u, and J_i be the change of mean act per change of u at turn i, in units of the spread. Let q_i(u) be the expected pay plus h(next) at the place lived, ĝ_i = J_i' E[Z_i | a_i] e_i its slope read from one row, and H_i = J_i'K_iJ_i with K_i a lower bound on the downward bend, all fixed before the act. Take
+
+    A_i = A_{i−1} + H_i,    u_{i+1} = u_i + A_i⁻¹ ĝ_i.
+
+This is the exact maximiser of the quadratic reads so far, as long as no limit on u is met. There is no rate to choose, but A₋ and K_i must be supplied. Where the mean act nears a motor limit the bend of the clipped act flattens and can turn upward; what K_i then overstates goes into b_i below. Then for any way u fixed for the life (it may depend on the body, not on the draws),
+
+    E Σ[q_i(u) − q_i(u_i)]  ≤  ½|u − u₀|²_{A₋} + ½ E Σ ĝ_i'A_i⁻¹ĝ_i + E Σ b_i,
+
+where b_i is how far q_i(u) lies above the quadratic with bend H_i at u_i. The places are those of the real, changing life, and need not be independent. Proof: |u − u_{i+1}|² in the metric A_i is |u − u_i|² in A_{i−1}, plus |u − u_i|² in H_i, minus 2ĝ_i'(u − u_i), plus ĝ_i'A_i⁻¹ĝ_i. Sum, and use E[ĝ_i | before] = ∇q_i(u_i). Moving to the nearest point (in A_i) of a fixed convex range that holds u keeps the bound.
+
+*It is real pay.* With h = V^u, the worth of the way compared with, the left side is exactly the pay lost against u over the life, because the worths telescope along the lived tape. Here u keeps the same spread at the same place and time, and V^u counts the turns left; with average worths instead, the end terms V^u(first) − E V^u(last) come off. If the lived spread is changed by what the tape showed, add Σ E[V^u(x_i) − q_i(u)], with q_i at the lived spread. No body slopes, no ratios over many turns. With another h the lost pay gains Σ of the change in E(V^u − h)(next) between the two ways at the lived place. If that is at most ε_i times the change in mean act, and the bend in raw acts is at least κ, putting only half the bend in A leaves a charge of at most Σ ε_i²/κ. The price of the reads may then double. This takes the mean act as linear in u; otherwise the rest goes into b_i.
+
+*Against the Bayes-optimal agent.* That agent earns no more than one told the body. But a way that keeps a spread is not best among all ways, so the spread must be paid for here. Compare with V*, the worth of the told best way, and let u have its acts as means. The loss is then at most the step's bound, with K_i and b_i right for each body, averaged over the prior, plus the cost of the spread: at most ½ Σ tr(K̄Σ) inside the motor limits, with K̄ an upper bound on the bend. At a limit it is of first order, about the slope there times σ/√(2π) a joint. The agent does not have V*, so its own h pays the ε_i charge. If no u has those means, add what the class misses.
+
+*If a fixed spread is kept, what it should be.* Let e_i have size about s apart from what the act itself causes, let the spread be σ in each of d joints, and L = log det(A_n A₋⁻¹), which is about the number of weight directions the rows span (joints times directions of context) times a log, and changes slowly with σ. With bend κ in every joint, away from the limits, and leaving out the start term, the reads cost about s²L/(2κσ²) and the spread costs ndκσ²/2. The best σ² is (s/κ)√(L/(nd)), and the sum is s√(ndL). So the loss is set by s, the miss of the baseline. In a body without chance and with an exact baseline s is 0, and the spread's own cost can shrink towards nothing. The reads still cost something: what the act causes in e_i is about the slope times σ, which adds about 3·slope²·L/(2κ) in one joint, whatever σ is, and fades only as the way nears the best. This is what a learnt body buys here: less spread needed.
+
+Scalar linear body with chance of size .3 (so a miss of 0 is not s = 0), exact h and bend, no motor limits, 4,000 lives. It checks the inequality and the turn to pay, not learning of h. A₋ is set by the spread too, so the rows are not a test of the balance (`checks/exact_step_from_own_spread.py`):
+
+| turns | spread | baseline miss | lost by the steps | bound | cost of the spread |
+|---|---|---|---|---|---|
+| 3,000 | .3 | 0 | 7.6 | 8.7 | 111 |
+| 3,000 | .1 | 0 | 41 | 57 | 12 |
+| 3,000 | .6 | 1 | 28 | 31 | 444 |
+| 3,000 | .3 | 1 | 81 | 116 | 111 |
+| 3,000 | .1 | 1 | 252 | 980 | 12 |
+
+- *A safe range had to be given.* In that body noisy early steps made it unstable and the loss was astronomical, both with a fixed A₋ and with one matched to the noise. The inequality still holds then, but says nothing.
+- *What is still missing.* Here h must be the worth of the best way, not of today's; the next passage eases this. The bend must be real over the whole distance from u_i to u; for a network's weights, or between two gaits, nothing here shows b_i is small. And the balance above uses s, κ and n, so the spread is worked out by us, not by the agent.
+
+**The worth of today's way can be enough** (Astra; numbers ours). The step above asked for the worth of the best way σ, which the agent does not have. Let h = V^{p_i} instead, the worth of the way p_i held at turn i, as if it were kept for all the turns left (σ here is a way, not the spread, and both ways keep the same spread). The pay lost against σ over the real life is then, with worths that count the turns left, or up to the ends with average worths, E Σ of the local gains q_i(σ) − q_i(p_i) plus
+
+    C_i = (P_σ − P_i)(V^σ − V^{p_i})(next) = Σ_{l≥1} (P_σ − P_i) P_σ^{l−1} A^{p_i}(σ),
+
+with A^{p}(σ) the held advantage of σ's act. In a finite life the sum stops at the last turn; with average worths it needs the walk of σ to settle. C_i is the change of act now times the change of way later. That V^{p_i} rises gives C_i no sign.
+
+Let σ be given by weights u, r_i = |u − u_i| in H_i, W² = E Σ r_i². Suppose the l-th term is at most γ_l r_i times the root of E_i|u − u_i|² in H_{i+l}, and Γ = Σγ_l. Let D_l = E Σ|u_{i+l} − u_i|² in H_{i+l}, let slope errors of h cost at most ε_i r_i with E_h² = E Σε_i², and put only a share α of the bend in A. The bend is that of r + V^{p_i}, today's way. With I = E|u − u₀|²_{A₋} and P = E Σ ĝ_i'A_i⁻¹ĝ_i, if κ_Γ = (1 − α)/2 − Γ > 0, then
+
+    lost pay  ≤  (I + P)/2 + (E_h + Σγ_l√D_l)² / (4κ_Γ) + E Σ b_i.
+
+*Proof.* The step gives (I + P)/2 with −(1 − α)W²/2 left over. The errors add E_h W. The C_i add at most ΓW² + W Σγ_l√D_l, as |u − u_i| ≤ |u − u_{i+l}| + |u_{i+l} − u_i|. Complete the square. D_l is at most l² times the sum of squared steps, each measured in the largest H of the next l turns, so slow change of the way makes it small. The γ_l are assumed, not derived: the l-th term lives on places σ would walk to, and γ_l must carry them back to the places lived. Where C_i ≤ Γr_i² holds turn by turn, as in the table, no D_l is needed. For α = ½, Γ = 0 it is the Σε_i²/κ of before.
+
+*Is Γ small?* The bound asks that the two changes interact by less than a quarter of the bend (α = ½). In scalar linear bodies C_i is exact (`checks/critic_of_todays_way.py`):
+
+| body (own rate, reach of the act) | C/r² over the stable ways |
+|---|---|
+| .9, .5 | −.70 to .02 |
+| .99, .1 | −1.48 to .20 |
+| .5, .5 | −.60 to .01 |
+
+The bend in r² is that of today's way, as in the step. The low ends are cut by the grid, which stops short of the edge of stability; the high ends are not. Here there is a closed form. With g and g* the rates kept a turn by today's and the best way, c the price of the act, β its reach, and V^u = −W_u x²,
+
+    C/r² = (c + β²W_{u*})(g*² − g²) / [2(1 − g²)(c + β²W_u)]  ≤  g*²/2.
+
+So in such bodies Γ is always under a half, and any α < 1 − g*² will do, at the price of dearer reads (P grows as α falls). A quarter is not a law: with own rate .99 and reach .03 the top is .32, and α = ½ is then too much. Running the step for 3,000 turns with the exact worth of today's way lost 4.6 to 256; with the best way's worth 6.1 to 462. Today's was better in five of six settings and worse in one (139 against 80). Both had a safe range given, and both used α = ½. Each used its own bend, but swapping the bends moves the losses by at most about 13 in 100 and changes none of the six verdicts, nor does giving the best way's worth the full bend. The runs check the turn to pay. The bound itself is not computed there.
+
+- *This is one kind of body.* All its ways are linear and its best way is unique. Between two gaits C can be large and the bound is then empty.
+- *Today's worth was given.* An agent must learn V^{p_i} from its own rows while p_i moves. Its slope error is the ε_i, and what was said above about learning V applies in full.
+
+**The bound on the local gains need not rest on a learnt worth: an update every turn from lived pay** (Astra's identity; the last form of the charge is ours). Within an episode of H turns let s_i = J_i'E[Z_i | a_i] be the score of the act in weight space, h_i any number fixed before act i, with h = 0 at the end, and
+
+    L_i = Σ_{j≤i} s_j,   δ_i = pay_i + h_{i+1} − h_i,   A_i = A_{i−1} + αH_i,   u_{i+1} = u_i + A_i⁻¹L_iδ_i.
+
+The number h_{i+1} is worked out once, from the landing and u_i, before u_{i+1} is made, and the same number is used again in δ_{i+1}. L starts afresh each episode, A does not. If A is singular its generalised inverse will do, as long as K_i is positive on every joint, for then A_i reaches all of L_i. Every row's news reaches all earlier acts of the episode at once, and no trace length is chosen. Let D_i be the pay really lived from i to the end, less h_i, and w_i = L_i'A_i⁻¹L_i. Then on every path, for any fixed u,
+
+    Σ[s_i'(u − u_i) D_i − (α/2)|u − u_i|²_{H_i}]  =  ½(first − last distance²)  +  ½ Σ w_i (D_i² − D_{i+1}²).
+
+This is for steps with no limit on u. Moving u back into a convex range (nearest point in A) at the end of an episode keeps it as an upper bound. Doing so inside an episode adds Σ D_{i+1}L_i'(the move back), which has no sign.
+
+*Proof.* D_i = Σ_{t≥i} δ_t. Collect terms by t. Replacing u − u_i by u − u_t brings in Σ_{k<t} w_kδ_k. The step's own telescope gives ½Σw_kδ_k², and δ² + 2δD_next = D² − D_next².
+
+In a fixed body the mean of s_iD_i before act i is the slope with the worth of the actual, changing life, whatever h is: A_i, L_{i−1}, h_i and u_i are fixed before the act, and the later life depends on Z_i only through the act and landing. So h does not bias that slope. But h does more than set the charge. Later updates use h and also the news of act i, so h is part of the life whose slope is read. That slope is not the slope of the way held today. In a hand-made case of four turns the way held has slope −1.61. With updates at A₋ = 600 it is −1.57 to −1.59 for three choices of h; at 60, −1.26 to −1.53; at 3, 8.5, 1.7 and −2.5. The gap fades as A grows. While steps are large, h can turn its sign.
+
+*Each row is weighted by its own score, not by all H of them, if the cross term is small.* Sum by parts within an episode. L is 0 at its start and D is 0 at its end, so nothing is carried over although A is. Using that A grows:
+
+    ½ Σ w_i(D_i² − D_{i+1}²)  ≤  ½ Σ D_i² s_i'A_i⁻¹s_i  +  Σ D_i² L_{i−1}'A_i⁻¹s_i.
+
+The mean of the second term is through the slope of E_i D_i² in the act. It is 0 where the act does not change how large the miss will be. In general it need not be small: L_{i−1} can be about √H times one score, or H times if the scores line up. The first is each row's own term. A batch step at the end of the episode pays it too, plus cross terms of its own. The weight is one row's, but D_i² still grows with the turns left. Dropping D_{i+1}² instead gives a bound that is far too large (3,200 turns, scalar linear body, `checks/lived_return_every_turn.py`). These runs move u back into a safe range every turn, so the charge shown is not the whole right side. The range binds on under 1 turn in 100 with h about right, but on about 24 in 100 at H = 160 with no h, where the added term (about −20,000) is nearly as large as the charge:
+
+| H | h | charge | first term | with D_{i+1}² dropped |
+|---|---|---|---|---|
+| 10 | none | 69 | 68 | 160 |
+| 10 | about right | 11 | 12 | 32 |
+| 10 | level off | 15 | 16 | 48 |
+| 40 | none | 838 | 984 | 8,290 |
+| 40 | about right | 60 | 67 | 712 |
+| 40 | level off | 138 | 146 | 1,531 |
+| 160 | none | 27,778 | 27,185 | 1,313,987 |
+| 160 | about right | 773 | 836 | 43,000 |
+| 160 | level off | 1,094 | 1,278 | 46,806 |
+
+- *What a critic is for here.* It shrinks D. With h = 0, D is the whole pay left, of order H; with a good h it is the chance left, of order √H where rows have independent noise. In a body without chance a good h could take it down to what this and later departures and updates cause.
+- *What is not closed.* What is bounded is the sum of local gains, with the worth of the life actually lived, later updates included. It is not yet the pay lost. That still needs the mixed term above, with that worth in place of V^{p_i}, and nothing here bounds it. The bend is still assumed, and it is now the bend of that worth, effects on later updates included. What falls short goes into Σ b_i as before.
+
+**Two additions** (Astra; checked by hand, not yet refereed).
+
+- *With no premise on the cross term.* If |D_i| ≤ B, the expected charge is at most B²(1 + √(H−1))·E Σ s_i'A_i⁻¹s_i / 2. The scores have mean 0 given the past, so E Σw_i is at most H times the sum of the rows' own terms, and Cauchy gives the root.
+- *To a finite change of way.* Take the whole history as the state, writes included. With the worth of the life actually lived, the mixed term is C_i = Σ_l (P_σ − P_i)P_σ^{l−1}A^{life}_{i+l}(σ), and each later advantage is against what is really done there. If the l-th term is at most γ_l r_i times the root of E_i r²_{i+l}, then E ΣC_i ≤ ΓW², and Γ < (1 − α)/2 is enough, with no term for how far the way moved meanwhile. The premise is now about laws over whole histories. These can remember every change, so a body that forgets its place does not prove it.
+
+**A trace that ends itself** (Astra; not yet refereed). L gives every earlier act of the episode a share of every later row, also when it no longer has any bearing. That is noise. Let t_i = c_i + s_i take the place of L_i in the step and in w_i, with c_i whatever was kept and c = 0 at the start. For any rule of keeping, the identity gains exactly
+
+    Σ_{i<H−1} (t_i − c_{i+1})'(u − u_{i+1}) D_{i+1}
+
+on the right (random paths, same check). Keep c_{i+1} = E[t_i | Z_{i+1}], where Z holds the place, u, A, h and enough for the mean of (u − u_{i+1})D_{i+1}. Then the added term has mean 0. So what is kept is what the present still tells about the scores of past acts, and no λ is set. If h leaves D with mean 0 at every Z, nothing need be kept. This is close to expected eligibility traces (van Hasselt et al., 2021).
+
+- *What it needs.* The mean of incoming scores given the present is a law backwards in time. An agent would have to learn it from its rows, and an error in it costs the displayed pairing. The bound by parts above was shown for L, not for t.
+- *What it leaves out.* All of this stops at the end of the episode. The worth of an act for what later episodes learn is not in it.
+
+**The one objective does not ask for a spread** (Astra). Given the history, a coin says nothing about the body, so a random act is worth at most the best single act. Random acts are optimal only when almost all of them are. This is for the exact belief; it says nothing about a wrong law or a worst case. A spread kept everywhere is therefore a restriction we would add. The passages above say what can be read from variation that is there, not that it should be.
+
+What the objective does set is how far to depart. Take a reading x·v'θ + noise of variance s² along a given direction v, belief covariance C, and later uses fixed in advance, each worth ½ of a squared slope error over the bend. Let k = v'Kv, c = v'Cv and b = v'CBCv, with B = Σ L_j'K_j⁻¹L_j over the later uses. Depart from an act that is best for now and inside the motor limits, with its own level known. If no other news will come, the net gain of departing by x is ½[b x²/(s² + c x²) − k x²], and the best size is
+
+    x² = [s√(b/k) − s²]₊ / c.
+
+It is zero once b ≤ k s², that is, when what is left to learn no longer pays. Other news can move it either way. News of the same thing lowers it, possibly to zero. News that separates what this reading mixes can raise it: reading θ₁ says nothing of an independent θ₂, but does once θ₁ + θ₂ is known. Several departures together can also pay where one alone does not. A departure that also steers the body to other places is not covered.
+
+*The size comes from the objective, and the sign can be a coin at no cost* (lead). Inside the motor limits both signs are equally good in this calculation, so choosing between them at random loses nothing. Under the exact belief it also adds nothing. It buys a reading that needs no model: with sign ς and any baseline fixed before the act, ςe/x has mean [q(m+xv) − q(m−xv)]/(2x), the mean slope of the true body's q along the departure. An even bend drops out. One such read is noisy, by the noise and the baseline's miss over x, so many must be summed. At a motor limit this fails as written. Divide by the distance between the two acts issued, not by 2x; the read is then the mean slope between those acts, and the bend no longer drops out. If the mean sits on the limit, the outward sign issues the same act and teaches nothing, and the inward one has a first-order cost, so there the coin is not free. Where steering breaks the tie between the signs, the coin does cost something.
+
+Two limits of the coin (Astra).
+
+- *The step still works with it, along the direction tried.* Use ĝ_i = b'ςe/x and H_i = (κ/2)b'b, with b the change of the mean act along v per change of the weights. The bound above then holds along v, with an extra charge of at most M₃²x⁴/(36κ) a turn if the third derivative of q along v is at most M₃ and both acts are inside the limits. With an error ε_i in h as well, the two share the one half bend: (ε_i + M₃x²/6)²/κ. Told the body, the departure itself still costs up to K̄x²/2, with K̄ the largest bend, even where both signs tie under the belief.
+- *What is not tried is not read.* If the best way differs from today's in a direction z across v, the bound gains ∇q·z − κ|z|²/2 a turn. That can add up over the whole life, and no sharing of contexts removes it. Drawing v at random, by a known law that reaches every direction, reads them all, at the price of a rarer read of each. It is free only if those choices tie too.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
