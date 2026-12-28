@@ -2927,14 +2927,16 @@ So the belief's chief work there is not to choose looks but to say how the weigh
   - *With this critic's value, the true landing removes only .04 to .05 of the error.* The value is the first thing in the way, not the only one (next item).
   - *A few falls make the scale.* In a first run with 8 draws 5% of pairs held 96% of the true square, so squared error mostly asks who foresees a fall.
   - *Not shown:* that no learner could do better from these rows. One critic, one kind of learning; only the landing's mean was scored.
-- **Better targets at the lived places don't help; other places help, but only with the landing known** (value_cover.py, jobs 48816 and 48817). A value of places was fitted to *true* 200-turn returns, about 10,000 rows, and used to score the same pairs of far acts. Squared error over true square with averages taken out, kernel fit, life 0 / life 1:
+- **Better targets at the lived places don't help; places from later in life do, but only with the landing known** (value_cover.py, jobs 48816 and 48817). A value of places was fitted to *true* 200-turn returns, about 10,000 rows, and used to score the same pairs of far acts. Squared error over true square with averages taken out, kernel fit, life 0 / life 1:
 
   | Fitted at | true landing | belief's landing |
   |---|---|---|
   | the lived places | .94 / 1.10 | 1.03 / 1.10 |
-  | places uniform acts reach, other episodes | .64 / .64 | 1.13 / 1.02 |
+  | what uniform acts reach from later places (episodes 10 to 49, as the test's), other episodes | .64 / .64 | 1.13 / 1.02 |
 
-  A net of the critic's shape is worse in every one of these but the lived places in life 1. By the line set beforehand the verdict is 'neither': the last row with the true landing also had to gain by choosing, and did in life 1 (+.33 +- .14) and not in life 0 (-.43 +- .26).
+  A net of the critic's shape is worse in every one of these but the lived places in life 1. By the line set beforehand the verdict is undecided: the last row with the true landing also had to gain by choosing, and did in life 1 (+.33 +- .14) and not in life 0 (-.43 +- .26).
+  - *It is the later places, not the other acts, that are shown to help.* Uniform acts from the same early places give .96 / 1.03, no better than the lived ones. Later places with lived acts weren't tried. So this doesn't show that unusual acts would have taught the value.
+  - *On life 0 the .64 comes from foreseeing big falls.* Without them (91% of pairs) every fit does worse than one constant.
   - *No way of making targets from the lived rows is likely to rank far acts*, since true ones don't.
   - *The belief matters after all.* With the poor value it seemed not to. With a good one, the belief's landing in place of the true one takes away all that was gained, though its error is only about 14% of the true squared difference of the move.
   - *A value can be right and still not tell acts apart.* At reached places the kernel misses 3 to 10% of the spread of the value between places. One act changes the value by far less than places differ. The single act is a hard thing to judge here, whoever judges it.
