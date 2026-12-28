@@ -777,6 +777,31 @@ So the squared residual, with slopes through both sides, plus what the departure
 
 *Why the fit is too sure when features miss* (Astra). The residual that is left holds only the part of the miss that did not lean the slope. The part that did lean it is orthogonal to that and leaves no trace. So a noise size learnt from the residuals cannot by itself say how far the slope is off. In the extreme a wrong top fits all rows exactly, if the level is free at each place and one act was tried there. Only fresh random departures at such places tell the two apart.
 
+**Act slopes that a missing part of the critic does not lean** (Astra's identity, lead's one-turn form and test; not refereed). The least-squares fit above is too sure when features miss. A coin read of the same turn's residual does not cure it. Let turn 1 pay −a²/2 and land at x = a, turn 2 pay tx − b²/2, and let the critic not know x at turn 2. The residual of turn 1 is 0 at every act, that of turn 2 is tx, and neither goes with its own turn's sign. Yet the first act slope is t. The news is in turn 1's sign times turn 2's residual.
+
+*The cure.* Let s_i be act i's departure from its mean times its slope features, and W_j = E[Σ_{i<j}s_i | place j], what of the earlier departures the present place still shows. For any function ψ of place and age that is 0 at the end,
+
+    E Σ_j (s_j + W_j)(ψ_j − ψ_{j+1})  =  0.
+
+So in the equation Σ(s_j + W_j)δ_j = 0 for the act slopes, any miss in the level cancels, whatever its size. What is left out is of second order in the error of the held act, if the bend is right. W obeys a rule of one turn, W_{j+1} = E[W_j + s_j | place j+1], so it can be learnt from single turns. How far back it reaches is set by how fast places forget an act. No horizon and no discount enter. This is where a memory of earlier acts comes in. It is close to the expected eligibility traces of van Hasselt et al. (2021; cited from memory).
+
+*Its noise* (Astra). With I = ΣE|s|² and U = ΣE|W|², U ≤ τI with τ = Var(ΣW)/ΣE|W|², which for correlations fading like ρ^l is at most (1 + ρ)/(1 − ρ). For row noise σ² the variance of the sum is at most σ²(1 + τ)I: one power of the memory time.
+
+*Run* (`checks/slopes_from_faded_signs.py`; 100 lives of 4,000 turns, pay noise .1, the level misses a wave of the given size, the best way stays in reach). Median loss, with the squared error of the slopes over its stated value in brackets:
+
+| H, size of the miss | all rows by least squares | sign of the same turn only | with the faded signs |
+|---|---|---|---|
+| 20, 0 | 20 (.8) | 30 (1.2) | 31 (.8) |
+| 20, 1 | 289 (250) | 189 (4) | 109 (.9) |
+| 200, 1 | 130 (110) | 171 (6) | 90 (.8) |
+| 1,000, 1 | 120 (62) | 162 (6) | 83 (1.0) |
+| 1,000, 3 | 578 (240) | 678 (11) | 222 (.7) |
+
+- With no miss the least-squares fit is better, as it uses more of each row.
+- W learnt by regressing the whole running sum of signs on the place blows up from H = 200 on: that sum is a long random walk seen in few episodes.
+- W is learnt on 27 random features of a place with three numbers, and the best way is in the class. A miss in the *way* itself is a different matter: it costs what it costs, see above.
+- That two fits disagree does not by itself say how large the next departures should be (Astra). A lean once known belongs in the mean act.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
