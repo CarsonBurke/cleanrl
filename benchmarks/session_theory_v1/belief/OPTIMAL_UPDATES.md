@@ -434,3 +434,11 @@ Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. 
 - The first term is the usual reading, mean body times mean worth. The second is the covariance between where the act lands and what that is worth. It needs the ordinary place worth at two neighbouring horizons and one projection, and no derivative along a path. It is 0 when what the changed act tests has no belief in common with what π goes on to use.
 - *Proper law for a row*, with noise covariance s²Σ and no next value in the target. With S = s² + X'CX and e = Y − M'X: score the row by N(M'X, SΣ) before reading it, then M += CXe'/S and C −= CXX'C/S. Cost O(d² + dr + r²) a row.
 - *Limits.* It prices one changed act. A lasting change adds the changed visits, each under its own belief. The features must be closed under π, and other parts of the landing must tell nothing more about the body. **v̄_n is not found by iterating M**: that is the mean body's worth, not the mean of the worths. How to learn v̄_n honestly from lived pay is the part still missing.
+
+**The same worth from two pays** (Astra; checked by hand, not refereed). Setting as in the last paragraph. Take starts λ chosen independently of the body, G = E_λ φ₀φ₀', h = E φ₀(pay₀ − pay_n), M_f and M_r the landing and pay columns of M, q_n = v̄_{n+1} − D'M(1, v̄_n). For any t = Gu,
+
+    contrast = x'M_r + u'h + [M_f'(x + Dt) − t]'v̄_n + (α + t)'q_n.
+
+- *The usual solve*, t = M_f'(x + Dt), removes the third term and leaves (α + t)'q_n. So a right belief does not in general justify putting its mean one-turn matrix into the two-pay identity. What is left is 0 if D'C(x + Dt) = 0, and is at most √[(x + Dt)'CD(D'CD)†D'C(x + Dt)] · √tr(Σ_ff Cov(v_n)).
+- *The other choice*, t = −α, removes the covariance instead. What remains is l'v̄_n for the **one direction** l = M_f'(x − Dα) + α, and that can be read from lived sums of pay, l'G†E[φ₀ Σ_{j<n} pay_j]. So an honest reading needs a long label in one direction only and no critic in any target. If l = 0 two pays are enough.
+- *Limits.* These are means over the belief, not over repeated starts in one body. Starts that earlier learning picked are not independent of the body.
