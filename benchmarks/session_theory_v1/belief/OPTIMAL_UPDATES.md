@@ -483,3 +483,16 @@ The weight is exp of the difference of two summed log forecast scores of the sam
 
   The turns enter only through F_N. *Uncertainty can also raise the honest worth*: in the example with mean alignment m, more spread helps when Nm² > 1 + NS, because the gait may be better than it looks. So there is no fixed charge for being unsure, of either sign.
 - *Far from what was lived does not by itself mean poor.* The honest worth goes back to the prior's when the rows say nothing about z_t, in mean and in spread. Being a long way off along the line is not that. And that most *ways* are poor in our body does not say that *this* way is poor in most bodies.
+
+**How fast can the best act improve with one row?** (Astra; checked by hand and simulation, not refereed). Take one decision, at a fixed place with fixed time left. Q and Q_y are the honest worths before and after a row y, a and a_y their best acts, u = ∇Q_y(a) − ∇Q(a) the news about the slope. If the worth bends down by at least K > 0 between them (limits on acts allowed),
+
+    Q_y(a_y) − Q_y(a) ≤ ½ |u|² in K⁻¹,    |a_y − a| ≤ |u| in K⁻¹,
+
+with equality for a plain parabola. The gain from a row is set by *what it says about the slope*, and there is no rate in it. For a slope g = Lθ + const and a Gaussian row y = Aθ + noise R, belief covariance C, the mean gain is at most half the trace of
+
+    H = K^−½ L C A'(ACA' + R)⁻¹ A C L' K^−½.
+
+- *In words:* add, over the directions the row reads, the share SNR/(1 + SNR) of the doubt it removes, counted only where that doubt touches the slope. If the slope has d equally unsure directions that matter and a row gives m independent readings of signal-to-noise s, one row can bring at most (m/d)·s/(1 + s) of all the gain still to be had from knowing the slope.
+- *The number of weights in the actor does not appear.* Only the number of directions in which the body is unsure *and* the act cares.
+- *A one-turn value target can throw the news away.* Example: a fair sign θ. A row shows θ and pays 0; then an act a in [−1, 1] pays aθ − a²/2. Knowing θ is worth 1/2, and the act should jump from 0 to ±1. But the target "pay + worth after" is 1/2 for either sign, so the critic's miss is zero in both. The row holds the direction and the miss does not. A critic of (place, act) with the belief as input has it; a scalar miss alone never can.
+- *Limits.* K must be known to hold between the two acts, so jumps to a quite different way are not covered. The gain counts one decision, and what later acts could still make of the row comes on top. The bound does not yet say how slow our lives are: that needs d, s and the doubt left in HalfCheetah.
