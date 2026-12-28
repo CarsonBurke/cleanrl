@@ -1015,7 +1015,12 @@ Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is wor
 
   The first term is all there is to gain, the second what the write leaves lying. The best write is d = K⁻¹g, and no rate enters. If the old way was best before the row, the write is the best answer, the slope is linear in the unknowns with matrix L, and place and K are fixed beforehand, then the mean of D is tr(K⁻¹ L T L')/2, T the covariance the row takes off the belief. If the landing picks K and L they must stay inside the mean: in one small example it is three times the split product.
 - *D alone overprices news.* Three turns, θ unknown, seen for sure at turn 2 for nothing. Seeing it at turn 1 already gives a mean D of t/2, and N at the next place falls by just as much. The act of looking early is worth 0. So the act's price needs both D and the next N: the second says what would have been learnt anyway.
-- *Open:* what lets N be learnt in one life, where no B comes twice.
+- *N in full, for one simple class* (Astra; checked by hand and by a small simulation). Let the decisions to come be a'Lθ − a'Ka/2 with K and L given beforehand, and the way always act on its mean m_j of θ. With B_j = L'K⁻¹L how much turn j uses θ, and C_j the covariance left then,
+
+      N_i  =  ½ Σ_{j≥i} B_j : (C_i − E C_j).
+
+  It is the mistakes of the later turns that learning will take away, and equals the earlier "price of news by one's own later mistakes". For one unknown, use b each turn, I of information each turn and n uses left it is (bC/2)[n − Σ_{l<n} 1/(1 + lIC)]. The number of uses left enters because it is a fact of the case; no horizon is set. There is no general law of the form constant/n.
+- *Can N be learnt in one life?* B need not come back. What must be shared is the law of readings and uses. If some summary of (place, B) fixes both the mean of D and the law of the next summary, then N is a function of the summary. The spread of the next forecast is not such a summary: a reading of the same spread may show what later acts need, worth ½, or a nuisance, worth 0. The summary must know what the later acts will use.
 
 **What this says about the agent.**
 
