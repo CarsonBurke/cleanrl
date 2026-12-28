@@ -184,7 +184,7 @@ The proofs in [OPTIMAL_UPDATES](OPTIMAL_UPDATES.md) show two ways a critic can o
 
 Guesses beforehand. Lead: usual ratio above the full one in 4+ (65%, wrong, three); less overclaim for the full gradient at equal miss in 4+ (60%, wrong, two); full gradient behind on the miss in 5+ (75%, wrong, none); belief write best slope in 4+ (55%, wrong) and least overclaim in 4+ (55%, wrong); 3 and 3b clearly different in 3+ (50%, right); place leak rises then falls (60%: so by count, but too small to mean anything); carried target favours the present actor in 4+ (60%, right, four), by a quarter of the overclaim in 3+ (45%, wrong: one of the four agents that overclaim). Neon: same misses on the full gradient's speed and on the belief write; right that 3 and 3b differ and that one fall made the 1.04; wrong that 15 to 45% of batches fail to lower the miss (none).
 
-## The critic's own doubt about its claims is far too small (job 49303, script by Neon)
+## How sure would the critic's own belief be? (job 49303, script by Neon)
 
 If the rows left a claim over 200 turns nearly free, a belief on the critic's weights should say so. This job works out that belief for the six agents of the last section: the critic linearised at its present weights, a Gaussian prior and noise whose sizes are fitted to the rows' own evidence at 8,000 rows, and the spread left for the claimed gain. Not yet refereed.
 
@@ -197,11 +197,12 @@ If the rows left a claim over 200 turns nearly free, a belief on the critic's we
 | nudge2 ep19 | .20 | .05 ± .01 | +.15 | .009 | .005 | .002 |
 | nudge2 ep39 | .19 | .12 ± .01 | +.08 | .008 | .005 | .003 |
 
-- **The belief is sure and wrong.** In five of six the miss is 11 to 70 times the spread it gives itself at 16,000 rows. Only v4@39 is near its claim.
+- **The agent's present claim lies far outside this spread**, by 11 to 76 widths at 16,000 rows in five of six. That grades the *agent*, not the belief: the claim is the centre before the rows are read, the spread is what is left after (Astra). The belief moves its centre too.
+- **Graded fairly it does much better in four of six.** Job 49299 has the moved claims at 2,048 rows. Against the truth, with the truth's own error counted, they are off by 2.8, 2.4, 1.0 and .2 widths in v4 and nudge1, and by 21 and 8 in nudge2. Rows and fitted sizes differ a little between the two jobs, and the moved claims at 16,000 rows were not computed.
 - **My reading of the last section does not survive in this form.** By this belief the rows pin the claim down well, and the spread falls nearly as fast as with independent rows (about a third from 2,000 to 16,000 in four agents, a half in nudge2). So the claims do not drift because the critic knows itself to be ignorant.
-- Two reasons it may be too sure, not yet told apart:
+- Two reasons it may be too sure where it is (nudge2 above all), not yet told apart:
   1. *It counts misses as independent noise.* This body has no noise. What is left over is what the critic cannot express, and it is alike in neighbouring rows, so 16,000 rows are not 16,000 readings.
   2. *Its starting point was trained on the same rows.* The prior sits at the present weights and its size is fitted to the small misses still left, so the tape is counted twice. In nudge2 it is sure before the rows are read at all.
-- So this says nothing yet about what the tape could tell about the body. An agent that acted by this doubt would act as wrongly as before.
+- So this says nothing yet about what the tape could tell about the body. Whether an agent acting on the moved claims and this doubt would do better is not known.
 
 Guesses beforehand. Lead: spread above the true gain at 2,000 rows in 5+ (65%, wrong, none); falls by less than half from 2,000 to 16,000 in 4+ (60%, wrong, one of six with random rows). Neon: the first in 4–5 (wrong); the second in 5–6 (75%, wrong); newest rows tell more than random ones in 5–6 (75%, wrong, one).
