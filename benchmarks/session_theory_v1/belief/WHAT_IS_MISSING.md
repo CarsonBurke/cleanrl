@@ -1,6 +1,6 @@
 # What the one-life agent lacks to be OABAMDP
 
-**Correction, read first.** Four v5 lives that differ by one part in a million in one learning rate ended at 5,314, 5,736, 1,811 and 5,832 (`KNOWN_OR_WORKED_OUT.md`). Comparisons below that rest on one life against one life are therefore open unless the gap is much larger than that. Still standing: TD7's networks far above ours, because several TD7 lives end between 8,800 and 10,000 and none of ours has passed 7,300. Open again: whether fewer updates hurt, what eight times the updates give, and how much of the gap the trained codes close (7,039 is above all v5 lives so far, but it is one life).
+**Correction, read first.** Four v5 lives that differ by a few parts in a million in one learning rate ended at 5,314, 5,736, 1,811 and 5,832 (`KNOWN_OR_WORKED_OUT.md`). Comparisons below that rest on one life against one life are therefore open unless the gap is much larger than that. Still standing: TD7's networks far above ours, because several TD7 lives end between 8,800 and 10,000 and none of ours has passed 7,300. Open again: whether fewer updates hurt, what eight times the updates give, and how much of the gap the trained codes close (7,039 is above all v5 lives so far, but it is one life).
 
 Three views (lead, Astra, Neon), written before the next design. The numbers are from the 100,000-turn lives in `WHY_IT_STALLS.md`, one seed each.
 
