@@ -152,3 +152,25 @@ No noise, no fresh ground, one smooth law. Resting at a = 0 is a strict local be
 The size 1/2 isn't in the body's description and nobody set it: it is the smallest act that is sure to show the sign. All smaller steps look bad in every body, so no slope at the habit points that way. Checked on grids for 1 to 1,000 turns (`bamdp/hidden_flaw_check.py`).
 
 *Limits.* One act dimension, two hidden numbers in a known law, and the exact belief. In particular the value at an act never tried comes from the known form of the law.
+
+*Almost no prior is needed.* With only a fair sign for theta, and U symmetric with |U| <= 1/4, a full first stroke |a| = 1 always shows the sign and the total loss is exactly 1 for any life. The exact prior improves that only to 13/16. The bounded loss comes from exact reading and two numbers shared by all acts, not from fine planning. Proof: `proofs/AstraFixedStroke.md`.
+
+## How long the best agent rests when an act has many dimensions (Astra, refereed)
+
+A smooth law pays only inside a narrow cone of act directions, and nothing shows outside it. Let p be the chance that one full stroke, drawn blind, falls in the cone. The Bayes agent keeps resting unless the life is about as long as 1/p, and 1/p grows exponentially with the number of act dimensions, with the law's slopes, pay gap and prior held fixed. For a cone of half-angle 60 degrees:
+
+| act dimensions | rests for lives up to | surely moves for lives beyond |
+|---|---|---|
+| 6 | 6.9 turns | 18.9 |
+| 10 | 16 | 36 |
+| 20 | 94 | 134 |
+| 30 | 477 | 537 |
+| 60 | 49,010 | 49,130 |
+
+The theorem needs 7 dimensions or more; the row for 6 was computed directly. So for one act of six motors this is mild. It bites for a narrower cone (1/p = 348 at six dimensions when the cosine must pass .9), or when what must be found is a stroke over many turns: ten turns of six motors have 60 dimensions.
+
+If the law also shows a small smooth signal of where the cone is, about as many acts as dimensions suffice. That is a statement about exact reading: the signal in the proof is at most 2e-8 of the pay, below single precision. With reading noise sigma and signal size S, a scaling estimate (not a proof) is d^2 (sigma/S)^2 rows, which helps only when well below 1/p. **So what makes long unusual strokes affordable is what the law shares between acts, and how clearly the rows show it.** How narrow the cone is on HalfCheetah isn't known; its rows also show the landing's 17 numbers, not just pay. Proof: `proofs/AstraSmoothActLower.md`; numbers: `bamdp/links_check.py`.
+
+## No fixed list of moments is enough for every body (Astra, refereed)
+
+Two bodies can agree in the forecast of every single act, in all covariances between acts and in all third moments, and still have opposite best first acts (-.90 and +.90) with two turns left. For every fixed list of moments there is a body that defeats it. The body is chosen after the list; no one body defeats all lists. In the example the harm is small: missing the difference costs about .1% of the value. It refutes a general claim and doesn't show that such links matter in practice. Proof: `proofs/AstraActLinks.md`.
