@@ -43,3 +43,17 @@ If q is updated by exact Bayes from a wrong prior with the right row laws, that 
 
 - How to compute Q. That is all in ε. Agents v1 to v6 do not aim at this Q: theirs has no later learning and no time left in it.
 - What κ and L are for HalfCheetah. With a continuum of bodies and later learning, the referee expects L to be infinite in general; not proved.
+
+## A ceiling on what leaving out later learning costs
+
+(Astra; first statement checked by hand, not refereed.) Fix any bounded place worth h. For a body θ put R_θ(x, a) = E_θ[r + h(x')] − h(x). Let π be the rule that at every place takes the act with the highest mean of R under today's belief q. With N turns left, taking π(s) now and acting optimally afterwards loses at most
+
+    (N − 1) × E_q[ sup over x, a of R_θ(x, a) − inf over x of R_θ(x, π(x)) ]  +  span h.
+
+*Why.* Compare the Bayes walk with the walk of π held fixed, in the same body, and telescope h along both. At the first turn π is best on average. Every later pair of turns differs by at most that width, and the ends by span h.
+
+The width has two parts: how far h is from solving the equation under the mean body, and how far bodies still possible under q differ from it. A level of pay common to all places and acts cancels. Only the second part shrinks as rows come in.
+
+**The factor N is real.** With chance p one of M hidden acts pays 1, otherwise none does. Only at the first place can one pay ½ to be told which. Trying acts blindly earns at most p N(N+1)/(2M), being told earns p(N − 1) − ½. With M much larger than N the difference is close to p N, although every ordinary place looks the same.
+
+So per turn of life, leaving out later learning costs at most about the width, and can cost a fixed share of it. It is harmless only when the bodies still possible agree closely about pay everywhere, not merely on the lived path. The supremum runs over places never visited, so for a net this is a way to think, not a number we can certify.
