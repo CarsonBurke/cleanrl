@@ -39,6 +39,16 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 - **A belief about the best way's worth alone fails too, already at the first slope** (Astra; checked by hand). Two turns, θ and Z independent standard normal and fixed for life. First pay −½a², landing Y = Z + (1 + λa)θ, last pay θb − ½b². Whether λ is +1 or −1, the told Q* is the same function of the body, −½a² + ½θ², and so is the whole worth of the resting way. The resting rows are the same too. Yet the best first act is worth −½a² + ½T(a), T = (1 + λa)²/[1 + (1 + λa)²], with slope +¼ or −¼ at rest. The sign of the best departure is decided by what an act makes the *landing* say about what matters later, which no belief on Q, of either kind, holds.
 - So the row to believe in is landing and pay together, with their covariance with the worth. This is what both drafts lacked at first and Astra's second has.
 
+**What has to be kept of a row.** (Astra; checked by number in `checks/news_by_channel.py`, not refereed.) Let Y be the row, landing and pay together, S its covariance before it is read, H the covariance of a later best act with it, K the bend there, all other rows held fixed. Its news for that use is
+
+    F = ½ tr K H S⁻¹ H'.
+
+- *Only H and S enter,* not the weights. The covariances among a fixed set of outputs (the rows' readings, their slopes in the act, the later best acts) update by themselves with each row, exactly. New features need new links.
+- *For one use, at most as many readings as act numbers matter:* six of HalfCheetah's eighteen. With Z = K^½HS^−½, keeping r readings loses half the sum of the squared singular values left out. Many uses can need all of them.
+- *At rest, where H = 0, keep how H changes with the act.* Keeping only what has a price today can lose the whole decision.
+- **How much the landing tells against the pay cannot be had from counting 17 and 1.** The share can be anything from 0 to 1, and which is read first changes it: with pay = Z and landing = θ + Z, pay alone tells nothing of θ, the landing half, both all of it. It has to be measured under a law.
+- *The value equation does not tie worth to body by itself.* A row of it ties them along that row only. At rest with pay θa − ½a² it reads 0 = 0 whatever slope the worth is given. If the later act is wrong for the body, √(2F) is off by at most the root mean square of that error in K.
+
 *What a move does, exactly, for a given body.* With P the way's landing operator, μ its visits, Rf the summed excess of f over its mean along the way, L = ∂_aP, b = u'd for a move d:
 
     slope of g:        μ[b]
