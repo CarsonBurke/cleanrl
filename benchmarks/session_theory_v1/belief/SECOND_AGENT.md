@@ -583,25 +583,31 @@ with ς_i the coin and B_i any number fixed before the act. The pay lived is the
 - *The belief must be exact.* m_i and C_i are those of the true posterior given everything seen. The theorem says what such an agent loses, not how to compute it. This is where the law of the body comes in again, which the lived pay seemed to make needless. A network's weights are not shown to give it.
 - *The bound can be large.* S_i is the scatter of a whole episode's pay about B_i, and q = H enters under the root. It can be bounded: if each turn's pay is within ±ρ and |B_i| ≤ Hρ, then S_i ≤ 5Hρ, as the later r_j sum to at most 2Hρ on average from any turn on. That makes the root term of order H^1.5·ρ√(kΓT), with Γ the log det. (Pay with bounds again cannot go with an exactly Gaussian belief.) A good B_i and a belief that uses each row as it comes make the real loss smaller. The bound does not show by how much.
 
-**A writer that can be run, for any places** (lead; not yet refereed). The bounds above ask for the exact belief. Tracking only means and covariances is not a safe stand-in (Astra). Let θ = (0, ±1/√p) with chance p and (±1/√(1−p), 0) otherwise, signs fair, and read θ₁ exactly. If it is not 0, the next place reads θ₂; if it is 0, nothing does. The linear filter then reports a variance of θ₂ that averages p, while its squared error averages 1. What was seen chose what is seen next.
+**A writer that can be run, for any places** (lead; refereed). The bounds above ask for the exact belief. Tracking only means and covariances is not a safe stand-in (Astra). Let θ = (0, ±1/√p) with chance p and (±1/√(1−p), 0) otherwise, signs fair, and read θ₁ exactly. If it is not 0, the next place reads θ₂; if it is 0, nothing does. The linear filter then reports a variance of θ₂ that averages p, while its squared error averages 1. What was seen chose what is seen next.
 
 The coin alone repairs this. Use only signed reads
 
     y_i = ς_i(reading − B_i) = √r_i b_i'θ + ξ_i,   b_i = L_i'v_i,
     Λ_{i+1} = Λ_i + r_ib_ib_i'/S²,   m = the ridge mean,   r_i = tr L_iΛ_i⁻¹L_i'.
 
-Given the *body* and the past, ξ_i has mean 0 by the coin, whatever the level at that place is and however it depends on past errors. Let its tails be no heavier than a normal's with scale S, and let the bend be known. The self-normalised bound of linear bandits (Abbasi-Yadkori et al., 2011) then holds for places chosen in any way from the past. With chance 1 − δ, at all turns,
+Given the *body* and the past, ξ_i has mean 0 by the coin, whatever the level at that place is and however it depends on past errors. Its size is another matter. ξ_i is the noise plus ς_i times all that the coin does not change: the level, and also the mean act's own part m'L'Lθ, less B_i. So a wild m makes large noise, which makes m wilder. The writer needs a ball known to hold θ, and m moved to its nearest point in Λ, which never raises the error. Then S is bounded by the sizes of the level, L and the ball. Let the tails of ξ_i be no heavier than a normal's with that known S, and let the bend be known. If the true scale is c times the S used, the part of the bound under the second root below grows c times; an S too large only makes the agent try more than it need. The self-normalised bound of linear bandits (Abbasi-Yadkori et al., 2011) then holds for places chosen in any way from the past. With chance 1 − δ, at all turns,
 
     |θ − m_i| in Λ_i  ≤  √β_i = |θ − m₀| in Λ₀ + √(log det(Λ_iΛ₀⁻¹) + 2 log(1/δ)).
 
-If told the body the loss of a turn is ½|a − L_iθ|², its mean over the coin is ½|L_i(m_i − θ)|² + r_i/2 ≤ (1 + β_i)r_i/2. With the bound on Σr_i for any places shown above, the loss is of order S·p√(kT) up to logs. No prior over bodies has to be right, no moments have to vanish, and places need not come back. The price against the exact belief is a factor of up to about √p.
+If told the body the loss of a turn is ½|a − L_iθ|², its mean over the coin is ½|L_i(m_i − θ)|² + r_i/2 ≤ (1 + β_i)r_i/2. Whether the bound holds at turn i is settled before the coin of turn i, so the mean may be taken on the lives where it has held so far. The other lives, a share δ, are not counted. As β_i is itself of order p, and Σr_i of order S√(kpT), the loss of this rule is of order S·p^1.5·√(kT) up to logs, a factor of up to about p above the exact belief. Departing by β_ir_i in place of r_i brings it to S·p√(kT) and the factor to √p: then the loss of a turn is at most β_ir_i, and Σ√β_i·r_i is at most S√(kTΓ/ln 2) plus a start term. The first rule reaches the same order too, times √χ, if Σr_i|L_ie|² ≤ χΣr_i(b_i'e)² for its errors e (Astra). With one act direction χ = 1. Trying the least-known direction does not by itself make χ ≤ k. No prior over bodies has to be right, no moments have to vanish, and places need not come back.
 
-In 240 lives of 10,000 turns the bound on the error held in every one, also with places aimed at the *true* error and a level that flips with its sign. The loss was 10 to 65 times below the bound on it (`checks/runnable_writer_any_places.py`).
+*Without tails or δ* (the referee, by the energy step of the next passage). For one-turn reads it is enough that the variance of ξ_i given the past is at most S². With W = |m − θ|² in Λ and Γ the log det,
+
+    E max W ≤ W₀ + Γ + 4√(W₀ + Γ),
+
+and the mean loss is at most ½(1 + E max W) times the largest Σr_i. This also carries a motor limit. Take one joint, or joints with a diagonal bend tried one at a time, and let the told best act be inside. Use the two feasible acts with mean c and variance v = min(1, r) from above, and read (a − c)(reading − B)/√v. Its mean is √v·b'θ, and its variance stays bounded, though near a limit it is rarely very large. No belief is Gaussian here, so the clash with premise 1 is gone. The cut mean costs at most v times the best told gain, and the turns with r > 1, which are at most of order log T, cost no more than the box allows. In 300 lives of 10,000 turns with places aimed at the true error the loss was 475 (p = 4) and 781 (p = 12), and max W averaged 1.4 and 1.9 (bound 28 and 55).
+
+In 240 lives of 10,000 turns the bound on the error held in every one, also with places aimed at the *true* error and a level that flips with its sign. The loss was 10 to 37 times below the bound on it (`checks/runnable_writer_any_places.py`). The check leaves the mean act's own part out of the noise. The referee put it back, with S² = 9.25 and 3,000 turns: without a ball the bound failed in 37 of 100 lives at p = 36 and some errors grew without limit; with the ball it held in all. Without the coin it failed in every life at p = 4. The loss of the rule grew like p^1.2 there, and with β_ir_i like p^0.9, though at these sizes the second lost more in all.
 
 - *What it still needs.* The reading must be of the told worth of the act: pay, plus what the best way would earn from the landing. Where an act only counts at once, pay will do.
-- *With lived pay in its place* ξ_i also holds ς_i times the later losses of the episode. Their mean given the body is half the difference d_i they make between the two signs, and that is not 0. Such a drift moves the error by at most √(Σd_i²)/S in Λ. If d_i is no more than the later losses, this closes only when the start is already good: H√(kΓβ₀) well below 1, with Γ the log det. Otherwise the argument is circular. This is the open step.
+- *With lived pay in its place* ξ_i also holds ς_i times the later losses of the episode. Their mean given the body is half the difference d_i they make between the two signs, and that is not 0. Such a drift moves the error by at most √(Σd_i²)/S in Λ. If d_i is only known to be no more than the later losses, this closes only if H√(kΓβ₀) is well below 1, with Γ the log det. As β₀ holds Γ itself, that is never so in a long life, however good the start. The next passage gets round it. Within an episode m and Λ must then be held. In the turning body above, the signed lived pay at the first act had mean −1.10 ± .01 with them held, where the told slope says −1.10, and −1.27 ± .01 when they were rewritten every turn.
 
-**The same writer on lived pay alone** (Astra; checked by hand, not yet refereed). The circle above can be broken by an energy term that the self-normalised bound throws away. Hold m and Λ fixed within an episode of H turns. At its end make one ridge update with the rows
+**The same writer on lived pay alone** (Astra; refereed). The circle above can be broken by an energy term that the self-normalised bound throws away. Hold m and Λ fixed within an episode of H turns. At its end make one ridge update with the rows
 
     X_i = √r_i b_i'/S,    R_i = ς_i [pay lived from i to the end + Σ_{j>i} r_j/2 − B_i]/S,    m⁺ = m + (Λ + X'X)⁻¹X'R.
 
@@ -609,21 +615,29 @@ Let z = X(m − θ), ε = z + R and W = |m − θ|² in Λ. Then exactly
 
     W⁺ − W  =  −Σz_i² + 2Σz_iε_i + |X'R|² in (Λ⁺)⁻¹.
 
-If |R_i| ≤ Q, the last term adds up to at most HQ² log det(Λ_end Λ_start⁻¹). Let d_i be the mean of ε_i given the body and the past: the trace that sign i leaves on later losses. If
+If |R_i| ≤ Q always, the last term adds up to at most HQ² log det(Λ_end Λ_start⁻¹). (An episode's rows and pay depend on each other, so here a bound on the variance alone would not do.) Let d_i be the mean of ε_i given the body and the past: the trace that sign i leaves on later losses. If
 
-    Σ E|z_id_i| ≤ γ Σ E z_i²   with γ < ½,
+    Σ E|z_id_i| ≤ γ Σ E z_i²   with γ < ½, up to every episode,
 
-then Σ E z_i² is at most (W₀ + that bound)/(1 − 2γ), and so E max W is bounded by logs. The expected pay lost is at most ½(1 + E max W) times the bound on Σr_i for any places: of order √T up to logs. Nothing has to be small at the start for this step.
+then Z = Σ E z_i² is at most (W₀ + that bound)/(1 − 2γ). What is left of z_iε_i has mean 0 given the past, and its sums over whole episodes form a martingale with variance at most HQ²Z. So
+
+    E max W  ≤  W₀ + HQ² log det + 2γZ + 4Q√(HZ).
+
+The expected pay lost is at most ½(1 + E max W) times the largest Σr_i. With Λ held in an episode the bound for any places changes only in its start term:
+
+    Σr_i  ≤  kH(1 + kH)bR₀ + S√(kTΓ/ln 2),   ‖L_i‖² ≤ b,  R₀ = tr Λ_start⁻¹.
+
+So the loss is of order H·S·p^1.5·√(kT)/(1 − 2γ) up to logs. Nothing has to be small at the start for this step, but γ < ½ is a real premise. No belief over θ enters, so no moments have to vanish either. A body with pay −½|a − L(x)θ|² and any steering, which the exact-belief bound had to leave out, is allowed here.
 
 *What γ asks.* Told the body, the loss must be the quadratic of before. Then with e = m − θ and H_j = L_j'L_j,
 
     d_i = −e'F_ie/(2S),    F_i = Σ_{j>i} E_i[ς_i H_j].
 
-So it is not steering that harms, but only a sign that changes how much later errors cost. If Σ E F_i'F_i ≼ a² Σ E r_jb_jb_j' and |e| ≤ D, then γ = Da/2 will do.
+So it is not steering that harms, but only a sign that changes how much later errors cost. If in every episode, given its start, Σ E F_i'F_i ≼ a² Σ E r_jb_jb_j', and |e| ≤ D, then γ = Da/2 will do, by Cauchy. It has to hold episode by episode, because e changes from one to the next. It asks that what a sign stirs up lies in the directions the same episode tries. And Da < 1 does ask for a small enough ball, or weak enough steering.
 
 *Run on a body where acts pay only by moving the place* (x⁺ = Ax + B Rot(x)a + noise, B unknown, pay c'x⁺ − ½|a|²; 600 lives, `checks/lived_pay_runnable_writer.py`). No critic and no belief over bodies:
 
-| H | size of B | turns | real pay lost | with no trying | γ measured |
+| H | size of B | turns | real pay lost | with no trying | Σzε/Σz² |
 |---|---|---|---|---|---|
 | 5 | 1 | 1,000 | 286 | 877 | .01 ± .03 |
 | 5 | 1 | 10,000 | 1,007 | 9,024 | .01 ± .02 |
@@ -631,9 +645,50 @@ So it is not steering that harms, but only a sign that changes how much later er
 | 20 | 3 | 1,000 | 4,837 | 6,005 | −.02 ± .05 |
 | 20 | 3 | 10,000 | 20,350 | 59,861 | −.02 ± .04 |
 
-- *What was given.* The form of the body and of the features, A, c, the bend, a scale S, and a ball known to hold θ. Without the ball the first try blew up: a wild m makes the pay of its own acts the noise of its next reads. So |R| ≤ Q is a real premise. It is where a safe start enters.
+- *These runs do not test γ.* In this body Rot(x) leaves |L_je|² the same at every place, so F_i and d_i are exactly 0 and the last column is noise about 0. It would also only show the signed sum, while the premise is on |z_id_i|. The referee ran a body where the sign does count: x⁺ = ½x + g·a + noise, pay −½(a − L(x)θ)² + noise, six cosine features, H = 4, d_i from paired runs with both signs. Σ|z_id_i|/Σz_i² was .07 at g = ½, .16 at g = 2, and .17 at g = 2 with |θ| three times larger. That is under ½, though these d_i carry some noise of their own. The loss was 137, 144 and 290 after 10,000 turns.
+- *The rate.* At H = 5 the loss grew 3.9 and 3.5 times for each tenfold of turns, where √T gives 3.2, so √T with logs is a fair reading. At H = 20 and size 3 it grew 7.5 and then 4.2 times and is not there yet.
+- *What was given.* The form of the body and of the features, A, c, the bend, H, a scale S, bounded L, and a ball known to hold θ. Each episode starts afresh, and the told best act is never out of reach. The noise in the run is normal, so |R| ≤ Q holds only with high chance there. Without the ball the first try blew up: a wild m makes the pay of its own acts the noise of its next reads. So |R| ≤ Q is a real premise. It is where a safe start enters.
 - *What it costs.* With the exact belief from all landings, the referee's run on a like body lost 171 in 10,000 turns at H = 5. The set-ups differ, but reading only signed episode pay is clearly dear.
-- *Not covered.* Features learnt from the same pay, a best act that is not linear in θ, two gaits, and motor limits.
+- *Not covered.* Features learnt from the same pay, a best act that is not linear in θ, two gaits, and motor limits with episode reads (for one-turn reads see above).
+
+**Motor limits in place of a known range** (Astra; checked by hand by the lead, not refereed). Two premises of the last passage were hard to swallow: a ball known to hold θ, and |R_i| ≤ Q, which fails when a wild m makes the noise of its own reads. Real motors remove both.
+
+*The step.* Put the noise of the reads about the *true* told slope in place of R: ε_i = R_i − X_iθ, z = X(m − θ). For the ridge update of one episode, with M = XΛ⁻¹X',
+
+    W⁺ − W  =  |ε|² − |ε − z|² in (I + M)⁻¹.
+
+With h_i = X_iΛ⁻¹X_i' we have I + M ≼ I + tr M, and tr M ≤ H max h. The row-wise form with ω_i = 1/(1 + Hh_i) is
+
+    W⁺ − W  ≤  Σ [ −ω_iz_i² + 2ω_iz_iε_i + (1 − ω_i)ε_i² ].
+
+The ω_i are fixed before coin i, so it is enough that the mean of ε_i² given the past is at most Q². As Hh/(1 + Hh) is concave in h, Σ(1 − ω_i) over an episode is at most HΣh/(1 + Σh) ≤ H log det(I + M), and the last terms add up to at most HQ² log det. m does not enter this price at all, so nothing has to keep m small. The premise on the drift is as before with ω_i as weights: Σ E ω_iz_id_i ≤ γ Σ E ω_iz_i², γ < ½. The signed sum is what the recursion uses. ω_i is only in the proof, not in the rule.
+
+*The reads.* Let told Q be a constant less ½|z − Lθ|², z = K^½a, acts in a box. Start from the point of the box nearest to the told best by m. Going to the nearest point never increases the distance to the best point inside, also when Lθ is outside. Pick the joint j with the largest variance, v = min(r, K_jj), move its mean inside ±√(1 − v/K_jj), and use two feasible acts with that mean and variance. The read is ξ_i[pay to go + |z_i|²/2 + Σ_{j>i}v_j/2 − B_i]/S. Acts are bounded, so its noise is bounded whatever m is. The loss of a turn is at most rW/2 + v/2 + Dv/√κ, with D the width of the box and κ its least bend, and Σr stays of order √(THΓ) plus the start term. So real pay lost is Õ(√T) with no range for θ given, under the same premise on γ.
+
+*What to take off a read* (Astra). For fixed rows and acts the baseline that gives the least noise is E_i[ξ_i²U_i], U the read before its baseline. For two acts that is p₋E[U|+] + p₊E[U|−], with the chances *swapped*. Any forecast f_j(a) fixed before turn j's coin may also be taken off, less its own mean over the coin: f_j(a_j) − Σp_{ja}f_j(a). It has mean 0 at its own turn whatever sign i was and whatever the body is, so a wrong forecast costs noise and never leaning. The error of a forecast *landing* may not be taken off in this way, since its mean given the body is not known. A learnt body can therefore sit in the baseline and in f, and nowhere else, without touching the bound.
+
+*Run* (`checks/lived_pay_in_a_motor_box.py`, 400 lives of 10,000 turns, two joints in [−1, 1], six unknowns, 15 s). "Turn" is the body of before with a quarter-turn that jumps with the place. There no sign changes what later errors cost, so γ = 0 by its form. In "gain" the place makes the act .3 or 1.7 times as strong, and γ is tested. S is 1, or the root mean square of past residuals.
+
+| body | H | size of θ | no departing | S = 1 | S from past reads | its γ |
+|---|---|---|---|---|---|---|
+| turn | 5 | 1 | 6,548 | 441 ± 9 | 581 ± 14 | .02 ± .03 |
+| turn | 20 | 1 | 6,087 | 1,036 ± 69 | 1,154 ± 46 | .01 ± .03 |
+| turn | 20 | 3 | 30,266 | 4,065 ± 461 | 5,379 ± 247 | .00 ± .02 |
+| turn | 20 | 10 | 121,216 | 18,852 ± 1,805 | 47,064 ± 1,864 | .00 ± .01 |
+| gain | 5 | 1 | 3,840 | 421 ± 18 | 697 ± 57 | .02 ± .02 |
+| gain | 20 | 1 | 3,841 | 1,537 ± 82 | 1,377 ± 60 | .14 ± .05 |
+| gain | 20 | 3 | 18,653 | 5,662 ± 247 | 8,482 ± 272 | .28 ± .06 |
+| gain, steering ×3 | 20 | 3 | 18,653 | 6,866 ± 356 | 8,005 ± 302 | .42 ± .05 |
+| gain | 20 | 10 | 77,189 | 22,596 ± 1,103 | 46,366 ± 978 | .13 ± .04 |
+
+- *No blow-up*, though no range was given and θ was up to ten times the size the start expects.
+- *γ is not free.* With S = 1 it never went above .11, but there m is mostly noise (W up to 100,000), which swells Σz². With an honest scale it rose to .28 and .42. Stronger steering may well pass ½. The proof then says nothing, and nothing here shows what the rule does.
+- *An honest scale is not the better one here.* It holds the error W to a few hundred, but departs less boldly early and lost more in most cases, most of all where θ is ten times the expected size. The start Λ₀ is the likely reason, as it is then a wrong prior that S gives more weight. That was not tested apart.
+- *Taking off its own later departures hardly pays.* The writer's m already gives a forecast, f_j(a) = a'L_jm − ½|a|². With S = 1 it made things worse (up to 1.4 times), since m is mostly noise. With S from past reads it changed the loss by between −9% and +2%. So its own later departures are not the main noise in these reads.
+- *Still given:* the bend, the form of the features, H, fresh starts, and a best act linear in θ apart from the box.
+
+*Features that miss* (Astra). Let the told best act before the box be L_iθ + β_i. The loss at the mean act moves by at most D|β_j| at turn j. The signs of an episode are orthogonal, so by Bessel what β adds to the drifts has Σ E ω_iδ_i² ≤ D₀ = 2(v_max + HD²)ΣE|β_i|²/S². Then (1 − 2γ)Z ≤ W₀ + HQ² log det + 2√(ZD₀). A miss that stays the same size makes D₀ grow like T, so W is no longer held to logs. This shows how a miss enters the shared weights; it does not yet bound the pay lost by a constant times T|β|².
+
 
 **What this says about the agent.**
 
