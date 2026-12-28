@@ -18,6 +18,18 @@ The rule σ is only used in the proof. The agent does not look for it, and need 
 
 *Sharp example.* One place that always returns, T turns, a known safe act paying g, and an act that pays a > g under p and 0 under r. An agent that stays with the safe act must have w T (a − g) ≤ (1 − w) g + δ. Take δ = 0. With pay in [0, 1] its whole loss is at most T(1 − w)/[wT + 1 − w], below (1 − w)/w for every T.
 
+## Maximising is more than is needed
+
+(Astra; checked by hand, not yet refereed.) For any two rules π and σ, exactly,
+
+    loss_p(π) = loss_p(σ) + [ (1 − w) (J_r(π) − J_r(σ)) + J_q(σ) − J_q(π) ] / w.
+
+So δ need not be the shortfall against the best rule. **The agent has to be at least as good under its own belief as one tester σ.** Let σ live as the agent does up to some moment and only then differ. Up to that moment both have the same life, so the comparison is made at places the agent's own life reaches: its way of going on against σ's, both counted to the end of life with all later learning.
+
+*Which errors are divided by w.* Let w_τ be the weight on the truth at that moment. If the agent wrongly prefers its own way by at most w_τ b, that costs at most the mean of b under the truth, with no division. A wrong level common to both ways cancels. An error about the truth's own component is not amplified. An error about how the two ways compare if the truth is something else is divided by w.
+
+*What cannot be avoided.* One turn, a safe act paying 0 on both bodies, another paying 1 under p and 0 under r. An agent that rates both at 0 stays safe, foretells all its rows perfectly, is wrong by only w, and loses 1. **No test on the agent's own rows can find this.** The worth of σ's way is about acts not taken, and it has to come from something that ties them to acts taken. This is the same missing link as in `WHAT_IS_MISSING.md`, now with its size: it must be right to within about the weight the belief gives to the truth.
+
 ## When it has not
 
     w · loss under p + (1 − w) · loss under r  =  w V(p) + (1 − w) V(r) − V(q)        (δ = 0).
