@@ -493,7 +493,7 @@ This settles what the correction box left open for the held way. Before any scor
 **It fails**, narrowly in one place (69.1 against 68.4) and clearly by the count. With 4,000 rows A and B fail too. By the rule we stop fitting a free V to the held equation on this agent's rows.
 
 - *What it is not.* Not the optimiser of before: the ramp was found. It is still one kind of agent, two lives, one network size, 16 episodes.
-- *V stays too flat.* The fitted V rises by 6 to 20 over the first 100 turns, where the rows of the next episode ask for about 47 to 139. Leaving out the act part gives rises of −44 to +338 with φ = 0, with errors of 396 to 2,858%.
-- *The act slopes disagree.* The slope direction of A, B and C has a cosine of −.12 to +.17 with LifeQ's on the agent 1 fits. So at least one of them is of little use, and the gains above do not tell which.
+- *V stays too flat.* In arms A, B and C the fitted V rises by 4 to 21 over the first 100 turns, where the rows of the next episode ask for about 44 to 145. Leaving out the act part gives rises of −44 to +338 with φ = 0, with errors of 396 to 2,858%.
+- *The act slopes disagree.* The slope direction of A, B and C has a cosine with LifeQ's between −.12 and +.17 on agent 1 and within .02 of 0 on agent 2, at both data sizes. So at least one of them is of little use, and the gains above do not tell which.
 
 *Guesses scored.* Lead: pass 35% (it failed); A below C in 4/4 (right); φ above .9 in 3+/4 (wrong, 0/4 at 16,000 rows); B's unseen misses positively tied in 3+/4 (right, 4/4); long returns beat one-step targets on fixed features (wrong, much worse in most); held landings beat C in 3+/4 (wrong, 2/4) and LifeQ in 2+/4 (wrong, 0/4). Neon: fail 70% (right); A beats C (right); φ above .9 (wrong); anchored beats raw landings in 3+/4 (right, 3/4); anchored beats C (wrong, 2/4) and LifeQ in 1 or 2 (wrong, 0).
