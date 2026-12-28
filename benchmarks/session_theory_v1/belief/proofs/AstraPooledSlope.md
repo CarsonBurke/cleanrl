@@ -104,8 +104,10 @@ expectations under the rule π actually followed. In this section Q*
 is the optimal action value, b_i its interior maximiser, a_i the issued
 act. Assume a strictly concave quadratic in the act at each lived state,
 with negative Hessian K_i. Let J_i v describe act changes at a fixed
-state from one persistent parameter variation v. It includes any
-transmission through the learner required by this parameterisation.
+state from one persistent parameter variation v. The state z must contain everything the rule uses, the actor's own weights
+included if they are rewritten. J is then the direct effect of v at fixed z
+only. What v does through later writes is carried by the state, so it belongs
+to T and to the change of visits, not to J.
 
     d_i=b_i−a_i,       y_i=K_i^{1/2}d_i=K_i^{-1/2} Q*_{a,i},
     G=E Σ J_iᵀK_iJ_i,                   l*=E Σ J_iᵀ Q*_{a,i}.
@@ -148,7 +150,11 @@ Then exactly the same action representation as (3) gives
 
     √(2 loss) ≤ [α c + √(c²+(1−α²) r²)]/(1−α²).                       (4)
 
-Indeed ‖Πy‖≤c+α‖y‖. Solve the quadratic in ‖y‖. If acting in a
+Indeed ‖Πy‖≤c+α‖y‖. Solve the quadratic in ‖y‖. α may be replaced by
+the one-sided α₊ defined by ⟨l*−l, l*⟩ ≤ α₊|l*|‖y‖ in G†. The bound is
+useful only if this number stays away from 1 as the life grows. It does so
+for a walk that forgets nudges and small errors in the setting. It need not
+when the setting acts through what is learnt. If acting in a
 restricted comparison class add the outside cost once in loss units.
 A bias in f enters c by the norm of EΣ Jᵀ(fhat−f) in G†. A noisy
 estimate of l instead has expected squared norm equal to that of its

@@ -74,3 +74,26 @@ The best of nine is biased upwards. The last column is what noise in the yardsti
 Guesses beforehand: that the recursion with fitted slopes would beat the differentiated worth, and that true slopes would reach .7 (lead). Both failed. That the recursion would blow up in two to four of the six (Neon, 65%) failed too: it stayed bounded in all six, though with true slopes it grew fourfold between 2,000 and 12,000 updates.
 
 What follows is narrower than "critics are useless": the same lives do improve. A step of the actor adds up many places, and that sum may be right on average where each part is mostly noise. It has to be measured as such.
+
+## The critic's advice pays once it is added up (job 49294, script by Neon)
+
+The same six frozen agents. Each critic's act slopes at 8,192 lived places are added up into one step of the actor's weights. The step is scaled to a set root-mean-square change of the acts, and the moved actor is run beside the unmoved one: 128 common starts, common act noise, 200 turns. Change of pay per turn, starting in the walk, mean of the six agents (how many of six rose):
+
+| direction | size .01 | size .03 | size .10 | half the difference of + and − at .10 |
+|---|---|---|---|---|
+| the agent's own critic | +.037 (6) | +.051 (6) | +.023 (2) | +.238 (6) |
+| worth, differentiated through a body | +.036 (4) | +.045 (5) | −.027 (2) | +.213 (5) |
+| Q taught by lived rows | +.023 (3) | +.049 (4) | +.024 (3) | +.183 (6) |
+| slope recursion, fitted body | +.031 (6) | +.014 (4) | −.151 (2) | +.148 (5) |
+| slope recursion, true one-step slopes | +.007 (3) | −.037 (2) | −.473 (1) | −.109 (4) |
+| next turn's pay alone | +.014 (3) | +.004 (1) | −.101 (1) | −.004 (1) |
+| the step the life took before | +.029 (4) | +.001 (1) | −.226 (0) | −.095 (1) |
+| the step it took after (hindsight) | +.024 (4) | +.071 (6) | +.118 (5) | +.310 (6) |
+
+Standard errors for one agent and one step run from .007 to .07. Two of the six gains of the own critic at .03 are within about one error (v4 at episode 39, nudge2 at 39). The first agent (v4 at 19) dominates the means and is the least certain: there random steps of .03 also gained .14. From fresh resets the own critic's step gains .079 at .03 (5 of 6).
+
+- **Added up, the critic is right about the direction**, though its slope at any one place could not be told from chance.
+- True one-step slopes give a poor teacher here. Exact local slopes at contacts are not the change of pay over a step of real size.
+- **The size matters as much as the direction.** The gain per step is about spent between .05 and .1. In ten episodes these lives move their acts by .20 to .37. The step they took before has no relation to where their critic now points (cosines −.18 to .11). This suggests, and does not show, that much of the movement is wander.
+
+Guesses beforehand. Lead: own critic pays at .01 and .03 in at least four of six (65%, right); true slopes no better (65%, right); Q by lived rows worse (55%, not decided); next turn's pay helps short and costs over 200 turns (60%, not seen at .03). Neon: own critic pays on three or four, less on the stuck life (65%, it paid a little on all six); true slopes near zero or below in four of six (70%, right); next turn's pay costs in five or six (75%, right at .10).

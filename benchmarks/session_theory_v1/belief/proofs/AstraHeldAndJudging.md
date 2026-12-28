@@ -1,7 +1,7 @@
 # The memory held and the law that judges it
 
 By Astra. The identity in 1 and the telescoping in 3 were rederived by the
-lead; not yet refereed. Row Y=b(a)+A(a)θ+noise, noise covariance R, next
+lead. Refereed, repairs applied. Row Y=b(a)+A(a)θ+noise, noise covariance R, next
 mean M, next covariance P, dots are derivatives in the act.
 
 ## 1. Both learning terms are one gradient
@@ -30,15 +30,14 @@ A fixed way obeys H_mm=2H_C, and H_C=V_C. So H_{m m̃}=V_mm−2V_C=D, and
 p=C H_m. Also p_x=C Ψ_x.
 
 So what finding out is worth is how the covariance of later pay with the
-unknown moves when the **held** memory moves and the judging law does
-not. A critic fitted only where the two agree cannot in general separate
+unknown moves when what is **carried** moves, place and held memory both, and the judging law does not. A critic fitted only where the two agree cannot in general separate
 them. Example: Y=X+aZ, last pay ±(X−Y)Z. At a=0 all posterior pay
 moments vanish for both signs, H_x too, while the slopes are ∓1. The
 difference sits in p_x at fixed judging law.
 
 ## 2. When the row has positive noise
 
-Then the slope at the current act needs only the fixed-way moments at the
+Then, with noise size not changed by the act, the slope at the current act needs only the fixed-way moments at the
 actual posterior, not W. The write term is
 
     tᵀȦ v − tr(R⁻¹ A L Ȧᵀ),   v=PΨ_next, L=2P V_C,next P, t=S⁻¹e.
@@ -62,4 +61,7 @@ The gaps telescope at the same histories under the changed rule, so
 steering cancels to first order. With G=EΣJᵀKJ and S=EΣJᵀZ the best write
 is L=G†S and secures ½ε² tr(SᵀG†S). G and S are averages over later
 **uses**, not over rows already met, and one walk need not identify them.
-Premise: at ε=0 the actor implements the best rule on nearby histories.
+Premises: at ε=0 the actor implements the best rule on nearby histories, the
+reading reaches its later acts by this write alone, best acts are inside
+their limits without ties, and the remainders are small on average and not
+only at each place.
