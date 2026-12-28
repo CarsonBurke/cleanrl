@@ -1022,6 +1022,19 @@ Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is wor
   It is the mistakes of the later turns that learning will take away, and equals the earlier "price of news by one's own later mistakes". For one unknown, use b each turn, I of information each turn and n uses left it is (bC/2)[n − Σ_{l<n} 1/(1 + lIC)]. The number of uses left enters because it is a fact of the case; no horizon is set. There is no general law of the form constant/n.
 - *Can N be learnt in one life?* B need not come back. What must be shared is the law of readings and uses. If some summary of (place, B) fixes both the mean of D and the law of the next summary, then N is a function of the summary. The spread of the next forecast is not such a summary: a reading of the same spread may show what later acts need, worth ½, or a nuisance, worth 0. The summary must know what the later acts will use.
 
+**A lived label for the worth of learning** (Astra; identity and recursion checked by hand; not refereed). Let π_i be the way as it stood at turn i. At each later place x_j that was truly reached, let a = π_j(x_j) be the act taken and u = π_i(x_j) what the old way would have done there. With Q̄_j the present mean worth of π_j,
+
+    N_i  =  E_i Σ_{j≥i} [ Q̄_j(x_j, a) − Q̄_j(x_j, u) + C_ij ],
+    C_ij  =  E_j[(P_a − P_u)(V^{π_i} − V^{π_j})].
+
+- In words: at each place the agent has reached, ask what its old self would have done, and price the difference with what it knows now. Only the present critic is needed, not the worth of every old way. All of it is read on lived places.
+- If the act is linear in the memory's mean m_j and Q̄_j bends as K_j, the sum is ½ Σ_{j≥i} |m_j − m_i|² in the metric B_j = L'K_jL. One pass backwards gives it for every i at once. With d = m_{i+1} − m_i,
+
+      Z_i = Z_{i+1} + d'b_{i+1} + ½d'A_{i+1}d,    b_i = b_{i+1} + A_{i+1}d,    A_i = B_i + A_{i+1}.
+
+- *What is left out is C.* It is the part where old and new acts lead to different places and the two ways are worth different amounts there. For smooth bodies and small doubt of size t it is of order t^{3/2} against t. Contacts can make it as large as the rest: in a two-turn example with a jump the label gives twice the true N.
+- It is a label from one life, not repeated trials at the same B. What carries over must still come from a shared law, as above. And it prices with the critic, whose error enters.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
