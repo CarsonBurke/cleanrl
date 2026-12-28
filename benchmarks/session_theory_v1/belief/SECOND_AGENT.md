@@ -220,6 +220,39 @@ So at one place a moving act does not by itself supply the contrasts. The five-a
 
 This is the condition n(KC)² > S₀ of ONE_AGENT.md. The same condition comes from choosing the total squared departure D that makes κD/2 + n s²/(2κD) least: D = s√n/κ, with a loss about s√n. The price leaves out later departures, so it is too high before the stop. At the stop none follow, so the stopping place is right. No spread, schedule or threshold is put in; the turns left, κ and s are. This takes the best act at the regressor's centre, the prior worth little beside the rows, and departures spent early, to both sides. As s → 0 the cost can be made as small as one likes: with a law that is exactly right, two distinct rows are enough.
 
+**A whole-life bound for the priced agent** (Astra; refereed, repaired). Same place, a in [−1, 1], a life of T turns, n = T − t − 1 left, r the count behind the level, V = s²(1 + 1/r). Act on
+
+    μa − κa²/2 + nP²(a − ā)²/(2κV),
+
+belief mean plus the price of news, departures counted from the regressor's centre ā. With D = 1 + max(1, |ā₀|) and B₀ = 2 + 8√(Eθ²)/κ, on average over bodies drawn from the prior,
+
+    loss against the told best act  ≤  6s√(B₀T) + κB₀(3 + D²)/2.
+
+*Why.* Take each turn's mean loss given its past first, then split each history by its own B = 2 + 4M/κ, M the largest mean of |θ| its beliefs ever hold. After the first turn (r ≥ 1), while nP² > Bκ²s², the score is convex, the act is an end of the box at least ½ from ā, and each such row adds at least 1/(8s²) to the precision, so there are at most about 8s√T/(κ√B) of them. nP² only falls, so they come first. The first turn, one row of overshoot and the last turn are charged apart, at most κB/2 each. After them P ≤ κs√(B/n). Not knowing θ then costs at most P/(2κ) a turn, which sums to s√(BT). What departing costs beyond the best guess is at most its price, and P²d² = (V + Pd²)(P − P_next) makes the prices telescope to s√(BT) + D²κB/2. The split is a device of the proof; the agent has one score throughout. The price is approximate: it ignores later departures and the limits, and uses V for V + Pd².
+
+Checked (`checks/priced_departures_scalar.py`; five settings of κ, s, prior and start; T from 100 to 100,000; 2,000 lives, 400 at the longest). The mean loss is .74 to 1.02 times s√T everywhere, 21 to 43 times under the bound. The best guess alone loses about 35,000 against 275 at T = 100,000 in the first setting. √T is the right order whenever the belief gives mass to |θ| < κ, as shown below.
+
+- *The price is an approximation at a motor limit.* It assumes a better θ will change the act. When the mean act is held at a limit, the exact price of a small departure is 0 to every order in its size. An agent using only that local price can lock: μ₀ > κ and ā₀ = 1 plays 1 for ever, learns nothing of θ, and loses on average. The quadratic above does not lock.
+- **At a motor limit, pricing one reading exactly is not enough** (Astra). Score each act by the best guess plus the exact worth of its one reading to all n later choices. This can still lose at least cT·exp(−C√log(eT)), for large T more than any power of T below 1. Example: κ = s = 1, m from N(0, 1), θ from N(2, 1/16). With chance at least ¾ the mean of θ stays in [1.5, 2.5] for life, so the best guess stays at the limit 1. Any other act chosen must teach more than 1 does, so 1 is never far from the regressor's centre compared with what has been learnt. Once the precision reaches about √log T no single reading is worth its cost. From then on it plays 1 for ever, which can raise the precision only by a constant factor, while θ keeps a chance of about exp(−C√log T) of lying where a smaller act is better. With enough turns left, several readings together are worth taking when no single one is (here only from about 10¹⁰ turns, so the example shows an order, not a practical loss). The quadratic price escapes because it counts news as if the limit were not there. It pays for this by buying news at a limit that it cannot use.
+- *The form of the price is chosen by us,* and it uses T, κ and s as known. It shows that √T can be reached. It is a benchmark, not the design: the worth of news should come from the worth of the later life under the belief. One place, one slope. Many places are open.
+
+**What the whole later life is worth, to leading order** (Astra). Same place and box, any nonsingular Gaussian belief, φ(θ) the best pay for a told θ. The worth W of the best way to live n more turns under the belief (expected level left out) is
+
+    W_n = n Eφ(θ) − s√n Pr(|θ| < κ) + o(√n).
+
+What not knowing costs is s√n times the belief's mass on bodies whose best act lies inside the limits. It holds also when the mean of θ is outside.
+
+*Why.* A way losing only of order √n must have P_f → 0, so μ_f → θ; that is where the chance Pr(|θ| < κ) comes from. Let D be the scatter of the n acts, P_f, μ_f the final belief, f(μ, P) what not knowing θ costs a turn. For any way of living, exactly:
+
+    s²/P_f = s²/P + D + nr/(n + r)·(mean act − ā)²,
+    mean loss given the final tape = κD/2 + n f(μ_f, P_f) + n[φ(μ_f) − μ_f·(mean act) + κ(mean act)²/2],
+
+the last bracket never negative. Inside the limits f ≈ P_f/(2κ), and κD/2 + nP_f/(2κ) is at least about s√n. At a limit the best act does not depend on θ and the leading cost is 0. A constructed way of living reaches this; it only shows the value is attained and is not a proposal.
+
+- *It measures the chosen price above.* At T = 100,000 the priced agent lost .87, .92, .74 and .90 times s√T where the leading term is .65, .68, .30 and .22 (κ = s = 1 with mean θ .4, 0, 1.5; then κ = .3 with mean .4; standard errors 2 to 4%; the best possible at this T is not known). Split by body, it loses about 1.0 s√T when the best act is inside (.85 to 1.05), which is the leading term, and .6 to .9 when it is at a limit, where the leading term is 0. The excess is news bought at a limit that it cannot use.
+- *From a fixed belief and for n large, a way that plays only one act for the rest of life loses in proportion to n.* After enough other rows, holding a limit for the rest can be right.
+- *It does not say what to do next.* The leading term is the same on average after any first act. The choice sits in the next order, which is open. So is a life with no announced end.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
