@@ -9386,3 +9386,253 @@ Done tele_factored_bank life 0 in 101.0s!
    DIAG_E200 (min E_200):     K=20, L=16, lam=0.001 (E_200=8.02, E_50=3.98) | corr ep10=-0.191, ep10_49=-0.031 (last2k: -0.114/+0.131) | rms(g)=0.107
 
 Done tele_factored_bank life 1 in 101.0s!
+
+=== Old rows, last runs (Neon; 48922-48930). Bar set before: >.5 in both lives; <.3 in either ends the family. ENDED: old value asked at rule 10's own places scores -.75 in life 1.
+48922 stopped on its own finite-difference check; its later lines do not exist. In 48930 the m=2 pick has RMSE 18.9 against a spread of 19.1: its V foretells nothing, so .707 there is not evidence.
+--- job 48922
+== life 0: Matern ready at 56.1s
+
+=== TELESCOPING V_hat(s') + 1-STEP JACOBIAN (exact Rule 1 pick: K=20, L=16) ===
+   K    L    lam    | std(V) cos(dV_m,t) rms(dV_m) | Matern full (ep10/10_49) | Matern V-only | True full (oracle) | True V-only (oracle)
+     1  32.0   0.01 |    0.9    +0.834     0.209 | +0.354 / +0.356            | +0.415 / +0.375 | +0.349 / +0.336      | +0.435 / +0.390
+    20  32.0 0.0001 |    1.0    +0.828     0.240 | +0.172 / +0.180            | +0.294 / +0.272 | +0.341 / +0.334      | +0.434 / +0.399
+   100  32.0 0.0001 |    0.7    +0.883     0.207 | +0.306 / +0.324            | +0.403 / +0.386 | +0.336 / +0.344      | +0.429 / +0.406
+     1  16.0    0.1 |    0.7    +0.840     0.200 | +0.370 / +0.365            | +0.418 / +0.374 | +0.350 / +0.335      | +0.443 / +0.395
+   [FD exactness check grad_s V_hat (K=20, L=16, eps=1e-6): max_rel=1.89e-05]
+--- job 48923
+== life 1: Matern ready at 55.9s
+
+=== TELESCOPING V_hat(s') + 1-STEP JACOBIAN (exact Rule 1 pick: K=20, L=16) ===
+   K    L    lam    | std(V) cos(dV_m,t) rms(dV_m) | Matern full (ep10/10_49) | Matern V-only | True full (oracle) | True V-only (oracle)
+     1  32.0   0.01 |    0.9    +0.910     0.209 | +0.254 / +0.382            | +0.028 / +0.137 | +0.264 / +0.368      | +0.027 / +0.138
+    20  32.0 0.0001 |    1.1    +0.898     0.225 | +0.176 / +0.367            | +0.010 / +0.140 | +0.211 / +0.369      | +0.015 / +0.144
+   100  32.0 0.0001 |    0.7    +0.832     0.201 | +0.154 / +0.305            | -0.001 / +0.125 | +0.215 / +0.337      | +0.025 / +0.154
+     1  16.0   0.01 |    1.0    +0.897     0.217 | +0.260 / +0.374            | +0.012 / +0.108 | +0.251 / +0.334      | -0.001 / +0.097
+   [FD exactness check grad_s V_hat (K=20, L=16, eps=1e-6): max_rel=2.16e-06]
+    20  16.0  0.001 |    0.9    +0.871     0.209 | +0.164 / +0.327            | +0.007 / +0.138 | +0.197 / +0.333      | +0.011 / +0.144 <-- RULE_1 PICK
+   100  16.0 0.0001 |    0.9    +0.864     0.214 | +0.181 / +0.350            | +0.014 / +0.141 | +0.225 / +0.370      | +0.025 / +0.154
+     1   8.0    0.1 |    0.7    +0.868     0.204 | +0.276 / +0.339            | +0.022 / +0.109 | +0.258 / +0.284      | +0.005 / +0.090
+    20   8.0   0.01 |    0.6    +0.823     0.181 | +0.134 / +0.218            | -0.002 / +0.120 | +0.157 / +0.224      | -0.005 / +0.120
+   100   8.0 0.0001 |    0.7    +0.848     0.210 | +0.151 / +0.272            | -0.002 / +0.110 | +0.170 / +0.270      | -0.018 / +0.095
+     1   4.0    0.1 |    0.5    +0.798     0.190 | +0.315 / +0.277            | +0.056 / +0.112 | +0.237 / +0.155      | +0.014 / +0.059
+    20   4.0    0.1 |    0.3    +0.783     0.128 | +0.120 / +0.091            | +0.024 / +0.107 | +0.121 / +0.081      | +0.000 / +0.085
+   100   4.0   0.01 |    0.3    +0.763     0.116 | +0.114 / +0.088            | +0.021 / +0.110 | +0.115 / +0.078      | -0.002 / +0.088
+     1   2.0 0.0001 |    0.3    +0.768     0.161 | +0.157 / +0.050            | +0.088 / +0.071 | +0.136 / +0.042      | +0.058 / +0.046
+    20   2.0    0.1 |    0.2    +0.815     0.095 | +0.096 / +0.026            | +0.109 / +0.105 | +0.104 / +0.036      | +0.088 / +0.097
+   100   2.0   0.01 |    0.1    +0.815     0.080 | +0.081 / +0.020            | +0.077 / +0.101 | +0.095 / +0.031      | +0.071 / +0.095
+
+Done tele_V_belief_bank life 1 in 71.3s!
+--- job 48924
+== life 0: Matern + 1-step MuJoCo ready at 59.9s
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=ep1_9, eps=1..9) ===
+   L=16.0 lam=   0.1 E50=18.51 | std(V)= 20.6 cos=+0.647 rms=3.187 | Matern full +0.170/+0.147 V +0.174/+0.149 | True full -0.009/-0.052 V +0.007/-0.039
+   L= 8.0 lam=     1 E50=18.54 | std(V)= 19.2 cos=+0.704 rms=2.633 | Matern full +0.147/+0.114 V +0.153/+0.119 | True full -0.020/-0.074 V -0.005/-0.063
+   L= 4.0 lam=     1 E50=18.86 | std(V)= 19.4 cos=+0.749 rms=2.967 | Matern full +0.129/+0.100 V +0.142/+0.110 | True full -0.001/-0.058 V +0.010/-0.050
+   L= 2.0 lam=     1 E50=20.98 | std(V)= 13.4 cos=+0.691 rms=3.717 | Matern full -0.079/-0.057 V -0.073/-0.052 | True full -0.023/-0.045 V -0.010/-0.035
+   -> CV pick for ep1_9: L=16, lam=0.1 (E50=18.51)
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=last_3k, eps=7..9) ===
+   L=16.0 lam=   0.1 E50=23.14 | std(V)= 22.8 cos=+0.449 rms=1.920 | Matern full +0.180/+0.167 V +0.186/+0.170 | True full -0.057/-0.098 V -0.016/-0.065
+   L= 8.0 lam=   0.1 E50=23.84 | std(V)= 24.1 cos=+0.619 rms=1.951 | Matern full +0.225/+0.179 V +0.240/+0.189 | True full -0.040/-0.108 V -0.015/-0.090
+   L= 4.0 lam=   0.1 E50=26.00 | std(V)= 23.8 cos=+0.698 rms=3.935 | Matern full -0.162/-0.183 V -0.158/-0.181 | True full -0.119/-0.189 V -0.108/-0.181
+   L= 2.0 lam=     1 E50=30.82 | std(V)=  7.0 cos=+0.736 rms=2.368 | Matern full -0.206/-0.193 V -0.201/-0.190 | True full -0.231/-0.261 V -0.220/-0.257
+   -> CV pick for last_3k: L=16, lam=0.1 (E50=23.14)
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=last_1k, eps=9..9) ===
+   L=16.0 lam=   0.1 E50= 1.92 | std(V)=  8.0 cos=+0.624 rms=0.483 | Matern full -0.346/-0.355 V -0.343/-0.377 | True full -0.384/-0.424 V -0.388/-0.453
+   L= 8.0 lam=   0.1 E50= 2.11 | std(V)=  7.9 cos=+0.654 rms=0.852 | Matern full -0.271/-0.280 V -0.262/-0.280 | True full -0.378/-0.422 V -0.375/-0.435
+   L= 4.0 lam=     1 E50= 2.66 | std(V)=  4.1 cos=+0.705 rms=0.786 | Matern full -0.264/-0.276 V -0.256/-0.277 | True full -0.313/-0.355 V -0.293/-0.353
+   L= 2.0 lam=     1 E50= 3.30 | std(V)=  1.3 cos=+0.754 rms=0.536 | Matern full -0.166/-0.219 V -0.097/-0.180 | True full -0.192/-0.211 V -0.121/-0.160
+   -> CV pick for last_1k: L=16, lam=0.1 (E50=1.92)
+
+=== (B) DIRECT SMOOTH MC V_L(s) -> R_200 (window=ep1_9, std(R200)=43.7) ===
+   L=16.0 lam=    1 RMSE=29.93 | std(V)= 32.6 cos=+0.699 rms=7.977 | Matern full +0.072/+0.018 V +0.075/+0.020 | True full -0.065/-0.135 V -0.061/-0.133
+   L= 8.0 lam=   10 RMSE=29.46 | std(V)= 28.5 cos=+0.782 rms=6.131 | Matern full -0.027/-0.075 V -0.022/-0.072 | True full -0.104/-0.158 V -0.100/-0.156
+   L= 4.0 lam=   10 RMSE=30.04 | std(V)= 27.9 cos=+0.718 rms=5.990 | Matern full -0.153/-0.137 V -0.150/-0.135 | True full -0.130/-0.135 V -0.126/-0.132
+   L= 2.0 lam=    1 RMSE=33.28 | std(V)= 27.1 cos=+0.696 rms=8.547 | Matern full -0.122/-0.093 V -0.120/-0.092 | True full -0.084/-0.063 V -0.080/-0.060
+   -> CV pick for MC ep1_9: L=8, lam=10 (RMSE=29.46)
+
+=== (B) DIRECT SMOOTH MC V_L(s) -> R_200 (window=last_3k, std(R200)=48.0) ===
+   L=16.0 lam=  0.1 RMSE=33.19 | std(V)= 32.9 cos=+0.665 rms=3.861 | Matern full +0.020/-0.068 V +0.032/-0.060 | True full -0.047/-0.144 V -0.035/-0.137
+   L= 8.0 lam=    1 RMSE=35.31 | std(V)= 31.9 cos=+0.680 rms=3.976 | Matern full -0.174/-0.229 V -0.169/-0.228 | True full -0.095/-0.175 V -0.085/-0.169
+   L= 4.0 lam=    1 RMSE=39.92 | std(V)= 31.0 cos=+0.542 rms=6.401 | Matern full -0.158/-0.167 V -0.156/-0.166 | True full -0.024/-0.102 V -0.014/-0.095
+   L= 2.0 lam=    1 RMSE=45.42 | std(V)= 22.6 cos=+0.696 rms=7.616 | Matern full -0.193/-0.177 V -0.191/-0.176 | True full -0.172/-0.170 V -0.169/-0.168
+   -> CV pick for MC last_3k: L=16, lam=0.1 (RMSE=33.19)
+
+Done pure_state_V_bank life 0 in 140.6s!
+--- job 48925
+== life 1: Matern + 1-step MuJoCo ready at 59.9s
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=ep1_9, eps=1..9) ===
+   L=16.0 lam=     1 E50=26.62 | std(V)= 13.0 cos=+0.749 rms=3.049 | Matern full -0.305/-0.348 V -0.313/-0.351 | True full -0.230/-0.259 V -0.239/-0.264
+   L= 8.0 lam=     1 E50=27.69 | std(V)= 15.7 cos=+0.765 rms=4.247 | Matern full -0.344/-0.316 V -0.349/-0.317 | True full -0.300/-0.245 V -0.307/-0.247
+   L= 4.0 lam=     1 E50=29.62 | std(V)= 16.2 cos=+0.762 rms=6.012 | Matern full -0.281/-0.104 V -0.286/-0.105 | True full -0.257/-0.039 V -0.262/-0.040
+   L= 2.0 lam=     1 E50=29.85 | std(V)=  7.5 cos=+0.733 rms=4.192 | Matern full -0.157/+0.057 V -0.161/+0.057 | True full -0.133/+0.084 V -0.140/+0.082
+   -> CV pick for ep1_9: L=16, lam=1 (E50=26.62)
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=last_3k, eps=7..9) ===
+   L=16.0 lam=     1 E50=59.15 | std(V)=  8.9 cos=+0.757 rms=3.069 | Matern full -0.185/-0.203 V -0.193/-0.205 | True full -0.112/-0.123 V -0.121/-0.126
+   L= 8.0 lam=     1 E50=60.54 | std(V)= 10.7 cos=+0.728 rms=4.224 | Matern full -0.257/-0.248 V -0.262/-0.249 | True full -0.219/-0.196 V -0.226/-0.199
+   L= 4.0 lam=     1 E50=61.84 | std(V)= 13.1 cos=+0.712 rms=5.296 | Matern full -0.275/-0.154 V -0.280/-0.155 | True full -0.267/-0.104 V -0.275/-0.106
+   L= 2.0 lam=     1 E50=62.71 | std(V)=  7.7 cos=+0.761 rms=3.100 | Matern full -0.104/+0.069 V -0.111/+0.069 | True full -0.103/+0.086 V -0.114/+0.083
+   -> CV pick for last_3k: L=16, lam=1 (E50=59.15)
+
+=== (A) PURE STATE V_L(s) K=20 BELLMAN (window=last_1k, eps=9..9) ===
+   L=16.0 lam=   0.1 E50= 8.80 | std(V)=  2.5 cos=+0.751 rms=0.859 | Matern full -0.103/-0.052 V -0.138/-0.060 | True full -0.065/+0.055 V -0.096/+0.059
+   L= 8.0 lam=   0.1 E50= 8.83 | std(V)=  3.0 cos=+0.764 rms=1.199 | Matern full -0.096/+0.019 V -0.121/+0.021 | True full -0.045/+0.119 V -0.068/+0.126
+   L= 4.0 lam=     1 E50= 8.84 | std(V)=  1.3 cos=+0.731 rms=0.573 | Matern full -0.056/+0.002 V -0.134/+0.005 | True full -0.013/+0.071 V -0.091/+0.085
+   L= 2.0 lam=     1 E50= 8.91 | std(V)=  0.6 cos=+0.791 rms=0.324 | Matern full +0.027/-0.043 V -0.064/-0.117 | True full +0.030/-0.044 V -0.092/-0.151
+   -> CV pick for last_1k: L=16, lam=0.1 (E50=8.80)
+
+=== (B) DIRECT SMOOTH MC V_L(s) -> R_200 (window=ep1_9, std(R200)=48.5) ===
+   L=16.0 lam=  0.1 RMSE=55.89 | std(V)= 33.7 cos=+0.665 rms=9.922 | Matern full -0.311/-0.330 V -0.315/-0.332 | True full -0.251/-0.246 V -0.255/-0.248
+   L= 8.0 lam=    1 RMSE=57.97 | std(V)= 30.6 cos=+0.687 rms=9.776 | Matern full -0.325/-0.324 V -0.329/-0.326 | True full -0.284/-0.255 V -0.289/-0.257
+   L= 4.0 lam=   10 RMSE=58.76 | std(V)= 22.0 cos=+0.720 rms=9.069 | Matern full -0.263/-0.178 V -0.268/-0.180 | True full -0.230/-0.104 V -0.236/-0.106
+   L= 2.0 lam=   10 RMSE=51.29 | std(V)=  9.4 cos=+0.651 rms=5.591 | Matern full -0.017/+0.173 V -0.022/+0.171 | True full +0.030/+0.228 V +0.024/+0.224
+   -> CV pick for MC ep1_9: L=2, lam=10 (RMSE=51.29)
+
+=== (B) DIRECT SMOOTH MC V_L(s) -> R_200 (window=last_3k, std(R200)=76.7) ===
+   L=16.0 lam=   10 RMSE=120.08 | std(V)= 27.2 cos=+0.637 rms=5.204 | Matern full +0.026/+0.002 V +0.024/+0.002 | True full +0.079/+0.074 V +0.078/+0.076
+   L= 8.0 lam=   10 RMSE=119.03 | std(V)= 28.5 cos=+0.690 rms=7.300 | Matern full -0.107/-0.119 V -0.112/-0.123 | True full -0.051/-0.047 V -0.056/-0.049
+   L= 4.0 lam=   10 RMSE=107.56 | std(V)= 22.0 cos=+0.717 rms=8.937 | Matern full -0.204/-0.141 V -0.209/-0.143 | True full -0.183/-0.077 V -0.190/-0.079
+   L= 2.0 lam=   10 RMSE=82.46 | std(V)=  9.3 cos=+0.674 rms=5.160 | Matern full -0.036/+0.122 V -0.042/+0.121 | True full +0.004/+0.186 V -0.004/+0.183
+   -> CV pick for MC last_3k: L=2, lam=10 (RMSE=82.46)
+
+Done pure_state_V_bank life 1 in 140.6s!
+--- job 48927
+== life 0: 10k Matern ready at 62.0s
+   1-step Matern at ep10 (256): cos(dr/da)=+0.935 | cos(ds'/da)=+0.431 | rms(ds'_err)/rms(ds')=1.252/5.984
+   1-step Matern at ep10_49 (256): cos(dr/da)=+0.902 | cos(ds'/da)=+0.572 | rms(ds'_err)/rms(ds')=2.125/6.566
+
+=== PART 1: OLD-ROW (10k) VALUES EVALUATED AT RULE_10'S OWN PLACES (ep10 / ep10_49) ===
+   Pay alone (V=0)                | Sm0.1 Mat -0.266/-0.112 (sc -0.03) True -0.233/+0.057 (sc -0.02) cos=+0.972 | Jac Mat -0.230/-0.093 True -0.206/+0.080
+   TD7 direct dQ/da at bank       | ep10=-0.095 / ep10_49=-0.527 (sc -0.01)
+   TD7 V(s) (10k old)             | Sm0.1 Mat +0.066/+0.153 (sc +0.03) True +0.485/+0.707 (sc +0.28) cos=+0.507
+   Old Bell ep1_9 L=16            | Sm0.1 Mat +0.226/+0.653 (sc +0.57) True +0.208/+0.647 (sc +0.53) cos=+0.915 | Jac Mat +0.220/+0.627 True +0.186/+0.645
+   Old Bell ep1_9 L=4             | Sm0.1 Mat +0.355/+0.662 (sc +0.59) True +0.304/-0.095 (sc +0.52) cos=+0.803 | Jac Mat +0.348/+0.681 True +0.264/-0.263
+   Old Bell last3k L=16           | Sm0.1 Mat +0.283/+0.518 (sc +0.27) True +0.220/+0.486 (sc +0.21) cos=+0.829 | Jac Mat +0.265/+0.514 True +0.180/+0.494
+   Old Bell last3k L=4            | Sm0.1 Mat +0.346/+0.627 (sc +0.40) True +0.185/+0.616 (sc +0.22) cos=+0.721 | Jac Mat +0.326/+0.629 True +0.133/+0.630
+   Old MC ep1_9 L=8               | Sm0.1 Mat +0.034/-0.106 (sc +0.16) True +0.087/+0.169 (sc +0.48) cos=+0.911 | Jac Mat +0.040/-0.101 True +0.104/+0.273
+   Old MC ep1_9 L=2               | Sm0.1 Mat +0.238/+0.350 (sc +1.30) True +0.284/+0.361 (sc +1.43) cos=+0.841 | Jac Mat +0.264/+0.339 True +0.291/+0.358
+
+=== PART 2: BODY NEVER AGES — 10k OLD-ROW MATERN + FRESH own V (m=1..100 eps of rule_10) ===
+   100 fresh rule_10 eps: mean=1231+-120, median=1261, share>1000=0.56, share<0=0.27 (122.0s)
+   -- (2a) own V(m) evaluated at bank['places'] (ep10 / ep10_49) --
+   own V (  1 fresh eps)          | Sm0.1 Mat -0.129/+0.281 (sc -0.72) True +0.000/-0.544 (sc -0.06) cos=+0.623
+   own V (  2 fresh eps)          | Sm0.1 Mat +0.267/+0.506 (sc +2.66) True +0.107/+0.553 (sc +1.20) cos=+0.613
+   own V (  5 fresh eps)          | Sm0.1 Mat -0.166/-0.533 (sc -1.09) True -0.083/+0.196 (sc -0.59) cos=+0.581
+   own V ( 10 fresh eps)          | Sm0.1 Mat -0.462/-0.403 (sc -2.30) True -0.248/+0.286 (sc -0.87) cos=+0.626
+   own V (100 fresh eps)          | Sm0.1 Mat -0.238/+0.501 (sc -0.40) True +0.262/+0.603 (sc +0.52) cos=+0.617
+   -- (2b) REALIZABLE ONLINE: 10k OLD-row Matern + own V(m) evaluated at those SAME m fresh eps' places --
+   m= 1 eps ( 800 pl) | No-body k=1 +0.070/+0.126 | 10k-Matern+ownV -0.133/-0.123 (sc -0.65) | True+ownV +0.044/+0.231 (sc +0.16)
+   m= 2 eps (1600 pl) | No-body k=1 +0.482/+0.456 | 10k-Matern+ownV +0.147/+0.274 (sc +0.68) | True+ownV +0.089/+0.208 (sc +0.52)
+   m= 5 eps (2000 pl) | No-body k=1 +0.003/+0.119 | 10k-Matern+ownV -0.116/-0.157 (sc -0.50) | True+ownV +0.025/+0.062 (sc +0.06)
+   m=10 eps (2000 pl) | No-body k=1 -0.001/+0.058 | 10k-Matern+ownV -0.314/-0.383 (sc -1.03) | True+ownV -0.074/-0.064 (sc -0.16)
+   SPLIT upright fresh eps (>1000) : True+ownV(100) +0.365/+0.497 (sc +0.94)
+   SPLIT fallen fresh eps (<0)     : True+ownV(100) +0.252/+0.188 (sc +0.43)
+
+Done own_places_diag life 0 in 369.2s!
+--- job 48928
+== life 1: 10k Matern ready at 61.6s
+   1-step Matern at ep10 (256): cos(dr/da)=+0.962 | cos(ds'/da)=+0.700 | rms(ds'_err)/rms(ds')=1.176/8.474
+   1-step Matern at ep10_49 (256): cos(dr/da)=+0.943 | cos(ds'/da)=+0.482 | rms(ds'_err)/rms(ds')=3.007/7.128
+
+=== PART 1: OLD-ROW (10k) VALUES EVALUATED AT RULE_10'S OWN PLACES (ep10 / ep10_49) ===
+   Pay alone (V=0)                | Sm0.1 Mat -0.066/+0.065 (sc -0.01) True -0.034/+0.062 (sc -0.00) cos=+0.963 | Jac Mat -0.077/+0.075 True -0.059/+0.071
+   TD7 direct dQ/da at bank       | ep10=-0.123 / ep10_49=+0.332 (sc -0.02)
+   TD7 V(s) (10k old)             | Sm0.1 Mat +0.269/+0.140 (sc +0.05) True +0.266/+0.163 (sc +0.07) cos=+0.557
+   Old Bell ep1_9 L=16            | Sm0.1 Mat -0.753/+0.118 (sc -1.74) True -0.715/+0.052 (sc -1.77) cos=+0.837 | Jac Mat -0.754/+0.127 True -0.727/+0.064
+   Old Bell ep1_9 L=4             | Sm0.1 Mat -0.461/+0.302 (sc -2.25) True -0.395/+0.300 (sc -2.04) cos=+0.820 | Jac Mat -0.488/+0.307 True -0.439/+0.294
+   Old Bell last3k L=16           | Sm0.1 Mat -0.587/+0.110 (sc -1.28) True -0.576/+0.001 (sc -1.36) cos=+0.884 | Jac Mat -0.569/+0.120 True -0.558/+0.013
+   Old Bell last3k L=4            | Sm0.1 Mat -0.599/+0.278 (sc -2.07) True -0.565/+0.253 (sc -2.06) cos=+0.838 | Jac Mat -0.622/+0.289 True -0.620/+0.261
+   Old MC ep1_9 L=8               | Sm0.1 Mat -0.663/+0.256 (sc -3.35) True -0.682/+0.193 (sc -3.84) cos=+0.825 | Jac Mat -0.652/+0.265 True -0.685/+0.201
+   Old MC ep1_9 L=2               | Sm0.1 Mat -0.460/+0.242 (sc -0.57) True -0.450/+0.246 (sc -0.58) cos=+0.800 | Jac Mat -0.526/+0.278 True -0.505/+0.275
+
+=== PART 2: BODY NEVER AGES — 10k OLD-ROW MATERN + FRESH own V (m=1..100 eps of rule_10) ===
+   100 fresh rule_10 eps: mean=289+-23, median=362, share>1000=0.00, share<0=0.15 (121.5s)
+   -- (2a) own V(m) evaluated at bank['places'] (ep10 / ep10_49) --
+   own V (  1 fresh eps)          | Sm0.1 Mat +0.169/-0.259 (sc +0.36) True +0.585/-0.255 (sc +0.98) cos=+0.611
+   own V (  2 fresh eps)          | Sm0.1 Mat +0.578/-0.305 (sc +1.50) True +0.790/-0.333 (sc +2.18) cos=+0.648
+   own V (  5 fresh eps)          | Sm0.1 Mat +0.410/+0.110 (sc +1.32) True +0.562/-0.062 (sc +2.10) cos=+0.676
+   own V ( 10 fresh eps)          | Sm0.1 Mat +0.566/+0.053 (sc +1.04) True +0.697/-0.049 (sc +1.61) cos=+0.661
+   own V (100 fresh eps)          | Sm0.1 Mat +0.807/+0.179 (sc +0.91) True +0.878/+0.103 (sc +1.36) cos=+0.702
+   -- (2b) REALIZABLE ONLINE: 10k OLD-row Matern + own V(m) evaluated at those SAME m fresh eps' places --
+   m= 1 eps ( 800 pl) | No-body k=1 +0.433/+0.302 | 10k-Matern+ownV +0.242/+0.111 (sc +0.52) | True+ownV +0.564/+0.462 (sc +0.86)
+   m= 2 eps (1600 pl) | No-body k=1 +0.436/+0.474 | 10k-Matern+ownV +0.391/+0.290 (sc +0.76) | True+ownV +0.515/+0.420 (sc +1.06)
+   m= 5 eps (2000 pl) | No-body k=1 +0.701/+0.596 | 10k-Matern+ownV +0.413/+0.302 (sc +0.80) | True+ownV +0.673/+0.559 (sc +1.52)
+   m=10 eps (2000 pl) | No-body k=1 +0.822/+0.682 | 10k-Matern+ownV +0.537/+0.434 (sc +0.59) | True+ownV +0.702/+0.611 (sc +0.90)
+
+Done own_places_diag life 1 in 366.8s!
+--- job 48929
+== life 0: Matern + 100 fresh eps ready at 43.4s
+
+=== AUDIT: 2-FOLD vs IN-SAMPLE own V (1000-tanh) on m=10 fresh eps ===
+   No-body k=1 (IN-SAMPLE 10ep)  : ep10=-0.001 / ep10_49=+0.058 (sc -0.03, std(adv)=16.31)
+   No-body k=1 (2-FOLD CV 10ep)  : ep10=-0.046 / ep10_49=+0.015 (sc -0.24, std(adv)=26.95)
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=2 fresh eps (N_tr=1600, std(R200)=132.7) ===
+   L=16.0 lam=  0.1 RMSE=182.18 cos=+0.712 | ONLINE Mat +0.100/+0.017 (sc +0.31) True +0.284/+0.230 | BANK Mat -0.074/+0.251 True +0.162/+0.444
+   L= 8.0 lam=  0.1 RMSE=181.08 cos=+0.763 | ONLINE Mat +0.257/+0.206 (sc +0.32) True +0.488/+0.523 | BANK Mat +0.008/+0.250 True +0.385/+0.462
+   L= 4.0 lam=  0.1 RMSE=168.01 cos=+0.634 | ONLINE Mat +0.174/+0.319 (sc +0.65) True +0.281/+0.445 | BANK Mat +0.140/+0.421 True +0.287/+0.179
+   L= 2.0 lam=  100 RMSE=136.32 cos=+0.596 | ONLINE Mat +0.167/+0.224 (sc +0.55) True +0.191/+0.228 | BANK Mat +0.112/+0.027 True +0.175/-0.544
+   -> CV PICK m=2: L=2, lam=100 | ONLINE Mat +0.167/+0.224 True +0.191/+0.228 | BANK Mat +0.112/+0.027
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=5 fresh eps (N_tr=4000, std(R200)=112.8) ===
+   L=16.0 lam=  0.1 RMSE=55.26 cos=+0.764 | ONLINE Mat -0.113/-0.226 (sc -0.50) True -0.010/-0.102 | BANK Mat -0.175/+0.014 True -0.074/+0.250
+   L= 8.0 lam=    1 RMSE=55.71 cos=+0.767 | ONLINE Mat -0.079/-0.158 (sc -0.37) True +0.001/-0.054 | BANK Mat -0.127/+0.156 True -0.041/+0.269
+   L= 4.0 lam=    1 RMSE=56.63 cos=+0.652 | ONLINE Mat +0.200/+0.291 (sc +0.44) True +0.209/+0.335 | BANK Mat +0.162/+0.488 True +0.262/+0.491
+   L= 2.0 lam=    1 RMSE=59.82 cos=+0.557 | ONLINE Mat +0.180/+0.323 (sc +0.79) True +0.183/+0.340 | BANK Mat +0.147/+0.366 True +0.186/-0.277
+   -> CV PICK m=5: L=16, lam=0.1 | ONLINE Mat -0.113/-0.226 True -0.010/-0.102 | BANK Mat -0.175/+0.014
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=10 fresh eps (N_tr=8000, std(R200)=123.0) ===
+   L=16.0 lam= 0.01 RMSE=45.96 cos=+0.783 | ONLINE Mat +0.032/-0.029 (sc +0.05) True +0.158/+0.153 | BANK Mat -0.075/+0.218 True +0.241/+0.375
+   L= 8.0 lam=  0.1 RMSE=45.93 cos=+0.754 | ONLINE Mat +0.073/+0.034 (sc +0.10) True +0.172/+0.190 | BANK Mat -0.030/+0.351 True +0.235/+0.387
+   L= 4.0 lam=    1 RMSE=45.93 cos=+0.637 | ONLINE Mat +0.051/+0.064 (sc +0.04) True +0.157/+0.197 | BANK Mat -0.048/+0.427 True +0.204/+0.268
+   L= 2.0 lam=    1 RMSE=46.86 cos=+0.465 | ONLINE Mat -0.048/+0.021 (sc -0.13) True -0.003/+0.104 | BANK Mat -0.081/+0.400 True +0.074/-0.450
+   -> CV PICK m=10: L=4, lam=1 | ONLINE Mat +0.051/+0.064 True +0.157/+0.197 | BANK Mat -0.048/+0.427
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=100 fresh eps (N_tr=8000, std(R200)=127.5) ===
+   L=16.0 lam= 0.01 RMSE=41.91 cos=+0.661 | ONLINE Mat +0.153/+0.200 (sc +0.43) True +0.298/+0.354 | BANK Mat +0.112/+0.182 True +0.244/+0.578
+   L= 8.0 lam=  0.1 RMSE=41.84 cos=+0.636 | ONLINE Mat +0.192/+0.261 (sc +0.57) True +0.321/+0.405 | BANK Mat +0.148/+0.389 True +0.259/+0.606
+   L= 4.0 lam=    1 RMSE=41.95 cos=+0.599 | ONLINE Mat +0.258/+0.356 (sc +0.77) True +0.389/+0.504 | BANK Mat +0.206/+0.519 True +0.311/+0.603
+   L= 2.0 lam=    1 RMSE=42.83 cos=+0.495 | ONLINE Mat +0.230/+0.317 (sc +1.03) True +0.347/+0.437 | BANK Mat +0.205/+0.438 True +0.296/+0.326
+   -> CV PICK m=100: L=8, lam=0.1 | ONLINE Mat +0.192/+0.261 True +0.321/+0.405 | BANK Mat +0.148/+0.389
+
+Done smooth_fresh_V_bank life 0 in 86.4s!
+--- job 48930
+== life 1: Matern + 100 fresh eps ready at 43.7s
+
+=== AUDIT: 2-FOLD vs IN-SAMPLE own V (1000-tanh) on m=10 fresh eps ===
+   No-body k=1 (IN-SAMPLE 10ep)  : ep10=+0.822 / ep10_49=+0.682 (sc +1.63, std(adv)=5.74)
+   No-body k=1 (2-FOLD CV 10ep)  : ep10=+0.485 / ep10_49=+0.385 (sc +1.05, std(adv)=9.06)
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=2 fresh eps (N_tr=1600, std(R200)=19.1) ===
+   L=16.0 lam=  100 RMSE=19.20 cos=+0.880 | ONLINE Mat +0.065/+0.114 (sc +0.01) True +0.036/+0.097 | BANK Mat +0.037/+0.082 True -0.003/+0.079
+   L= 8.0 lam=  100 RMSE=19.35 cos=+0.765 | ONLINE Mat +0.185/+0.217 (sc +0.05) True +0.161/+0.209 | BANK Mat +0.174/+0.141 True +0.117/+0.136
+   L= 4.0 lam=  100 RMSE=19.24 cos=+0.661 | ONLINE Mat +0.400/+0.390 (sc +0.15) True +0.399/+0.414 | BANK Mat +0.465/+0.239 True +0.472/+0.257
+   L= 2.0 lam=  100 RMSE=18.89 cos=+0.702 | ONLINE Mat +0.707/+0.583 (sc +0.18) True +0.866/+0.738 | BANK Mat +0.854/+0.097 True +0.940/+0.110
+   -> CV PICK m=2: L=2, lam=100 | ONLINE Mat +0.707/+0.583 True +0.866/+0.738 | BANK Mat +0.854/+0.097
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=5 fresh eps (N_tr=4000, std(R200)=29.2) ===
+   L=16.0 lam= 0.01 RMSE=18.71 cos=+0.720 | ONLINE Mat +0.853/+0.729 (sc +1.27) True +0.872/+0.746 | BANK Mat +0.907/+0.167 True +0.904/+0.161
+   L= 8.0 lam=  0.1 RMSE=18.62 cos=+0.724 | ONLINE Mat +0.830/+0.709 (sc +1.30) True +0.859/+0.736 | BANK Mat +0.888/+0.275 True +0.894/+0.286
+   L= 4.0 lam=    1 RMSE=18.54 cos=+0.713 | ONLINE Mat +0.816/+0.696 (sc +1.41) True +0.830/+0.712 | BANK Mat +0.873/+0.269 True +0.876/+0.296
+   L= 2.0 lam=    1 RMSE=18.77 cos=+0.581 | ONLINE Mat +0.760/+0.625 (sc +1.43) True +0.786/+0.656 | BANK Mat +0.778/+0.308 True +0.809/+0.371
+   -> CV PICK m=5: L=4, lam=1 | ONLINE Mat +0.816/+0.696 True +0.830/+0.712 | BANK Mat +0.873/+0.269
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=10 fresh eps (N_tr=8000, std(R200)=29.2) ===
+   L=16.0 lam= 0.01 RMSE=15.62 cos=+0.735 | ONLINE Mat +0.838/+0.713 (sc +1.01) True +0.877/+0.750 | BANK Mat +0.889/+0.063 True +0.899/+0.039
+   L= 8.0 lam= 0.01 RMSE=15.40 cos=+0.675 | ONLINE Mat +0.755/+0.634 (sc +0.89) True +0.876/+0.762 | BANK Mat +0.839/+0.071 True +0.924/+0.159
+   L= 4.0 lam=  0.1 RMSE=15.37 cos=+0.621 | ONLINE Mat +0.742/+0.618 (sc +0.90) True +0.865/+0.743 | BANK Mat +0.822/+0.146 True +0.920/+0.244
+   L= 2.0 lam=    1 RMSE=15.36 cos=+0.549 | ONLINE Mat +0.808/+0.653 (sc +1.10) True +0.859/+0.712 | BANK Mat +0.810/+0.302 True +0.907/+0.327
+   -> CV PICK m=10: L=2, lam=1 | ONLINE Mat +0.808/+0.653 True +0.859/+0.712 | BANK Mat +0.810/+0.302
+
+=== SMOOTH STATE RBF V_L(s) -> R_200 on m=100 fresh eps (N_tr=8000, std(R200)=26.7) ===
+   L=16.0 lam= 0.01 RMSE=15.82 cos=+0.626 | ONLINE Mat +0.685/+0.619 (sc +0.78) True +0.719/+0.657 | BANK Mat +0.726/+0.024 True +0.781/-0.009
+   L= 8.0 lam= 0.01 RMSE=14.99 cos=+0.622 | ONLINE Mat +0.614/+0.545 (sc +0.55) True +0.704/+0.672 | BANK Mat +0.605/-0.217 True +0.755/-0.216
+   L= 4.0 lam=  0.1 RMSE=15.42 cos=+0.622 | ONLINE Mat +0.555/+0.494 (sc +0.52) True +0.679/+0.666 | BANK Mat +0.426/-0.093 True +0.754/-0.108
+   L= 2.0 lam=    1 RMSE=15.70 cos=+0.559 | ONLINE Mat +0.668/+0.590 (sc +0.70) True +0.573/+0.548 | BANK Mat +0.635/+0.222 True +0.794/+0.327
+   -> CV PICK m=100: L=8, lam=0.01 | ONLINE Mat +0.614/+0.545 True +0.704/+0.672 | BANK Mat +0.605/-0.217
+
+Done smooth_fresh_V_bank life 1 in 87.1s!
