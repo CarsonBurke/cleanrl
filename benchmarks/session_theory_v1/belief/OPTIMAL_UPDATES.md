@@ -238,3 +238,31 @@ A memory judged by the first part alone can look perfect and still lose.
 *For a body with sure physics (lead).* The Gaussian write feeds the actor back only through (dV)'We, e the miss left over. If the rows are exact and the family can fit them, e = 0 and that feedback is gone too, without the blind spot of case 1. So on HalfCheetah the write on V has the better claim in principle, as far as the critic can really fit its rows. With chance in the landing this argument fails.
 
 **Which contrasts have to be right together.** For a fixed way with law P and a wanted read LQ, the smallest set of linear reads that repeated backups keep closed, for any pay, is the span of L, LP, LP², … to the horizon. It can be one direction, if an act's effect dies in a turn. It can be as many as the turns left, if the effect keeps moving to new places. So the slope at the present act alone is not in general a cheaper thing to learn.
+
+## A critic and actor kept exact at every row, with no learning rate
+
+(Astra's construction; the algebra checked by hand and by number. Not yet refereed.)
+
+Let the critic be Q_w(z, a) = h(z)'w + a'B(z)u − ½a'K(z)a, with fixed features, a known bend K, and u = Lw the r numbers through which any contrast between acts depends on the d weights. Inside the limits the best act is K⁻¹Bu, and the next place is worth h'w + ½u'Tu, T = B'K⁻¹B. For each row let x be its feature including the act, y its pay plus the act's known cost, z = x − γh_next. Keep D = A⁻¹ with A = Σxz', and f = D Σxy, U = γD Σx⊗T. One new row changes them exactly:
+
+    k = Dx/(1 + z'Dx),   D ← D − k z'D,   f ← f + k(y − z'f),   U ← U + k⊗(γT − z'U).
+
+With a₀ = Lf and M = LU, the greedy critic solves u = a₀ + ½M[u, u]. The exact worth of the way now greedy at u is given by
+
+    (I − M[u, ·]) u⁺ = a₀ − ½M[u, u],   and then exactly   u* − u⁺ = ½ (I − M[u, ·])⁻¹ M[u* − u, u* − u].
+
+- **Every old row is re-priced under the present actor without being read again.** Nothing goes stale, there is no step size, and near the solution errors square at each step.
+- *Cost per row:* about d² + d r² + r³, the same at row ten and row ten million.
+- *Check by number* (d = 9, r = 3, two motors, 400 rows): the running sums agree with a batch solve to 1e-10; the error from u = 0 goes 2e-2, 7e-6, 3e-9 (rounding).
+- *Assumed:* features that do not move, a known bend, acts inside the limits, an invertible A. A limit reached changes the sums. r counts directions of slope over all places, not motors.
+
+**The way can be dropped altogether** (lead; by hand and number). The trouble above was that a belief about *one way's* worth changes its meaning when the way does. The best way's worth has no way in it. For sure physics each row says one thing about it, once and for all:
+
+    z'w − ½γ u'Tu = y.
+
+So a single fixed prior on w is one consistent starting point, and each row is read once, as a slightly curved equation. In the same body with a N(0, 1) prior, nine rows for nine unknowns give w to 1e-6, twelve to 1e-7.
+
+Limits of this second form:
+- It is the best worth in the *known* body. It does not value learning. For that, place must become (place, belief); the landing is then a matter of chance under the belief, squaring the miss is biased again, and the first form, which allows chance, is the one to use.
+- It leaves out what the landing says about the body beyond this equation.
+- The curved equation can have more than one solution when rows are few.
