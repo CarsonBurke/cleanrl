@@ -2,7 +2,7 @@
 
 Act a = clip(mu + .1 Z, -1, 1), first-turn pay 1{paid} - .1 a^2; D is what the rest of the life gains from having found a paying act now.
 Belief-averaged worth of the mean: (1 + D) E(|a| - m)+ / (1 - m) - .1 E a^2 + what does not depend on mu when the furthest act is unchanged.
-Printed: the smallest D at which its slope points outward. (A failure that raises m also tells something; leaving that out is stated in the text.)
+Printed: the smallest D at which its slope points outward. What a failure teaches is left out. A large D is not to be had when the agent goes on well: the same find can be made next turn (see SECOND_AGENT.md).
 """
 import numpy as np
 from scipy.stats import norm
