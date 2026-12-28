@@ -1,0 +1,19 @@
+# Why the one-life agent stalls
+
+Measurements on the 100,000-turn lives of v4 (body plus h) and v5 (one net q(s,a), act noise .1), seed 1, one life each. TD7 reaches about 10,000 a thousand turns in the same number of turns; these reach 4,000 to 5,100. The simulator is used for measuring only.
+
+**1. It knows places, not acts.** On the path of the frozen v5 rule, q(s, m(s)) follows the true later pay with correlation .86 to .92, though 1.2 to 8 times too small. For acts it knows nothing near its habit. At 160 recent places one joint was moved by ±.1 for one turn, and the frozen rule then went on. The model's word on that change has correlation −.10 to +.08 with the true change of pay, at every horizon from 1 to 200 turns, and the sign agrees in 45 to 52 of 100 cases (`bamdp/hc_act_worth.py`). The actor has already climbed q, so what is left of q's slope is expected to be small. The true slope there is not small.
+
+**2. Its own direction of improvement brings nothing.** One write of .05 rms along q's slope changes a 250-turn return by −5 ± 7 at episode 29 and −0.3 ± 3.6 at episode 49. Random writes of the same size change it by 10 to 25 either way. So better rules lie close by (`bamdp/hc_stall.py`).
+
+**3. Slow learning of the worth is not the cause.** Solving the last layer exactly, on today's features and rule over all lived rows, gives the same worth of places and no better direction.
+
+**4. More learning on the same rows ruins it.** The life was stopped at 30,000 rows and the agent went on learning from them with no new turn. The return of its rule fell from 3,685 to 665 (v5) and from 2,984 to 313 (v4) in 20,000 learning turns (`bamdp/hc_unused_rows.py`). The actor climbs errors of its model. In the life itself only fresh rows undo that, and the slow climb is what remains of the two.
+
+**5. A changed act matters more the longer one looks.** The true effect of ±.1 on one joint has rms .02 after 1 turn, .4 after 10, 1.5 after 20, 6 after 50, 15 after 100 and 44 after 200 turns. The effect after 20 turns says nothing about the one after 200 (correlation about 0). The noise-free walk scrambles small changes. Averaged over later act noise the effects may well fade instead of growing; that was not measured.
+
+## What this says about the goal
+
+The best agent for a whole life loses nothing in two ways: it uses all its rows say, and it takes acts that will tell it what is worth knowing. All versions so far fail at the first. They follow the point estimate of a contrast on which the rows say almost nothing, as if it were known. The mean of an honest belief about such a contrast is near zero, so an agent following it would stand still there. What is left is then exactly what a belief is for: how uncertain the contrast is, and what later pay would gain from settling it.
+
+One life of each agent, few checkpoints. The horizons are for a rule without noise.
