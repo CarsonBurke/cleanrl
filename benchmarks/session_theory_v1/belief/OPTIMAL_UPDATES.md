@@ -220,3 +220,12 @@ So no fixed summary is right for every body, and the correlation of act with pla
 2. *Not being able to choose differently.* Even with perfect prices given C, the agent loses E[max_a Q(Z, a) | C] − max_a E[Q(Z, a) | C] at each choice. Let a fair sign θ be shown and then forgotten, and the last act earn aθ − a²/2. The first part is 0 there, and the loss is 1/2.
 
 A memory judged by the first part alone can look perfect and still lose.
+
+**How stale may an exact solve be?** (Astra; checked by hand, not refereed.) Keep the critic's features, the rows and their weights fixed, Q_θ(s', a) = c(a) + y(a)'θ. For way p let A_p = X'W(X − γY_p), b_p = X'W(r + γc_p), and A_p θ_p = b_p. The stored solve used at each row i its own older next act p̄_i: Ā θ̄ = b̄. Then exactly
+
+    A_p (θ_p − θ̄) = γ X'W [Q_θ̄(p) − Q_θ̄(p̄)].
+
+- **Only how far the act has moved at each row counts**, not the row's age. For a wanted slope l'θ with A_p'h = l, row i adds at most γ w_i |x_i'h| (|slope at p_i|·|Δp_i| + K_i |Δp_i|²/2). Where the acts are nearly best the slope is small, so the error is second order in the movement.
+- **One correction with the stored inverse goes one order further.** Let u = γĀ⁻¹X'W[Q_θ̄(p) − Q_θ̄(p̄)] and M = γĀ⁻¹X'W(Y_p − Ȳ). Then θ_p = θ̄ + (I − M)⁻¹u, and θ̄ + u misses by at most ‖M‖‖u‖/(1 − ‖M‖) when ‖M‖ < 1: third order near the best acts, given a bounded inverse and smooth features. ‖M‖ can be computed, so the agent can tell when the old solve no longer serves.
+- *Cost:* u needs only the change of Q at the rows' next places, no new solve, but it is still a sum over the rows.
+- *Not covered:* features that move. In a network they do, and that brings a first-order error of its own. Nothing here says the solution itself is good where the rows read A badly.
