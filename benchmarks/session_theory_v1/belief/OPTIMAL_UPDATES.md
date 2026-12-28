@@ -402,6 +402,16 @@ Limits: item 3 needs the same way to be meant at both ends of the row, named bef
 
 - If π takes the critic's best act the first term is 0 and the second only helps π. What π can lose against σ is then at most **one weighted mean of misses**, E_μ[Wδ]. No belief about the body is needed to state it, and misses alike along both ways cancel.
 - *So a small miss is neither needed nor enough.* A critic can miss widely and be right here, or miss little and be wrong here. That fits job 49299, where the critic with the smallest misses had the worst claims.
-- *What it suggests* (lead; not proved for our agents): solve the critic's equation so that E[Wδ] = 0 on the tape, that is, with W among the directions it is tested against. An ordinary linear solve does this only for directions its features span and its prior does not shrink. For a small change of way, W is the visit response of *The effect of an act over many turns from two pays*, a second function about as dear as the critic.
+- *What it suggests* (lead; not proved for our agents): solve the critic's equation so that E[Wδ] = 0 on the tape, that is, with W among the directions it is tested against. An ordinary linear solve does this only for directions its features span and its prior does not shrink. For a small change of way, W is the visit response of *The effect of an act over many turns from two pays* plus the change in the acts' own log chance, a second function about as dear as the critic. An actor without noise in its acts has in general no such W.
 - *Where it must fail.* W must be finite: the rows must cover what the two ways do differently. With no structure that is also necessary for any bound by the size of the mean misses. With mean misses φ'c, the contrast l = E_{d_σ − d_π} φ must lie in the range of D = E_μ φφ', at price √(l'D†l). On full histories W can grow exponentially with the turns. The identity is about means: one life's sum is one draw of it. Example: a first coin picks a branch for good, A pays 0 and B pays θ = ±1. A life on A can score perfectly on every row and know nothing about B − A.
 - Ways picked by looking at the same rows need new rows, or a bound that holds for all of them at once.
+- *The weight may be learnt too* (Astra; checked by hand). With any Ŵ, and β the mean of δ at a history and act,
+
+       J(σ) − J(π) ≤ E_{d_π} g + E_μ[Ŵ δ] + ‖Ŵ − W‖ ‖β‖,   norms over μ.
+
+   So the two functions' errors multiply, and β itself is an error of the critic, γP(V − V*) − (Q − Q*). This comes from *dropping* the helpful term −E_{d_σ} g. Reading that term with Ŵ as well leaves an error even when Q is perfect.
+- *The rows' own noise need not be paid for* (Astra; checked by hand). Keep the sign and do not square. With weights w_i and a range c_i for δ_i, both fixed before row i, and D a fixed bound on Σ w_i² c_i²,
+
+       Σ w_i β_i ≤ Σ w_i δ_i + √(½ D log(1/α))   at all times at once, but for a chance α.
+
+   For w_i = φ_i'v with v picked afterwards, the margin becomes ½|v|_D √(log(det D/det Λ) + 2 log(1/α)), D = Λ + Σ c_i² φ_i φ_i' with Λ any fixed start, for every v at once. This is a test for a proof, not a term in the agent's rule. It does not cover refitting Q on the rows that test it, nor how the places met in one life differ from those of fresh starts.
