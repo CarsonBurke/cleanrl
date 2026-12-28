@@ -48,15 +48,16 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 - **How much the landing tells against the pay cannot be had from counting 17 and 1.** The share can be anything from 0 to 1, and which is read first changes it: with θ and Z independent of equal variance, pay = Z and landing = θ + Z, pay alone tells nothing of θ, the landing half, both all of it. It has to be measured under a law.
 - *The value equation does not tie worth to body by itself.* A row of it ties them along that row only. At rest with pay θa − ½a² it reads 0 = 0 whatever slope the worth is given. If a wrong later act â stands in for the body's own best act a*, the √(2F) computed with â is off by at most the root mean square of â − a*, measured in K.
 
-**What the best way's equation fixes on a narrow band of acts** (Astra; example checked by hand, not refereed). Let pay and landing be known exactly at every place for all acts within a band around m(s), and q be one concave quadratic.
+**What the best way's equation fixes on a narrow band of acts** (Astra; refereed, repaired). Let pay and landing be known exactly at every place for all acts within a band around m(s), and q be one concave quadratic.
 
-- *Given V, all else follows.* For each s, Y_s(a) = pay + V(landing) must be a concave quadratic on the band. Its continuation to the whole motor box is then unique, and max Q_s − V(s) must be one constant, g. So the size of the loss is not free, as the lead had guessed. On a finite tape with misses it is only loosely held, since reading a bend from a band of width ε multiplies errors by 1/ε².
+- *Given V, all else follows.* For each s, Y_s(a) = pay + V(landing) must be a concave quadratic on the band. Because q is assumed quadratic on the whole motor box, its continuation there is then unique; without that the band says nothing beyond itself. And max Q_s − V(s) must be one constant, g. So the size of the loss is not free, as the lead had guessed. On a finite tape with misses it is only loosely held, since reading a bend from a band of width ε multiplies errors by 1/ε².
 - **V itself can stay open, and with it the direction of the best act.** Places and acts in [−1, 1], m = 0, band |a| < .2, landing 2a there, pay −½(a − x/2)². For every |β| < ¼ this fits all rows exactly, with the bend known and tops inside the box:
 
       V = βx,   g = 2β²,   loss = ½(a − x/2 − 2β)².
 
   The best act at x = 0 is 2β, of either sign. Each β is true of some bounded body that is the same on the band and differs outside it.
-- *The way held is pinned there:* g = 0 and V = −x²/8, and its gain over itself for acts in the band. It says truly what is so now and not which far way is better.
+  These are all the solutions, up to a constant in V: a bend in V is ruled out.
+- *The way held is pinned there:* g = 0 and V = −x²/8, and its gain over itself for acts in the band, ax/2 − a². So it does give a safe move, a = x/4 where that is inside the band, but at the resting place x = 0 that move is 0. It says truly what is so now and not which far way is better.
 - *What removes the freedom:* that all the best acts lie inside the band, with bounded V and one common recurrent set of places. Or knowledge of the body outside it.
 
 So good forecasts of pay on lived rows cannot vouch for the best way's equation, by proof and not only by suspicion.
@@ -112,7 +113,7 @@ So every one of the open quantities, levels at near places, the worth of a bette
 **Short extensions are not safe either, in general** (Astra; checked by number). A first version said that just past the edge of what has been tried the width needs only what is learnt. That holds for the family above (at a gap .01 the variances for α = 1 and 3 are .0099 and .0097, at 1 they are .43 and .17) and fails for its near neighbour. Take the covariance η·exp(−α|h|)/(2α) + ρη(|h| − L)₊·exp(−α(|h| − L)). On a band of length L every ρ gives the same law. Yet the variance just past it is (1 − ρ²) times that of ρ = 0 at any gap however small, and the mean shifts too: the new part is tied to the *far end* of the band.
 
 - *What makes short extensions honest* is that something fresh, of a size that has been read inside, comes in with every bit of new ground, whatever is known of the whole band. That is an assumption about the body, stronger than smoothness and not the same as it. Granted it, with p derivatives known at the edge, the variance grows as h^{2p+1}, and for a change at many places at once it needs the joint matrix of the fresh parts and not their single sizes.
-- **The exact condition is about a little more ground, not about the old band** (Astra; proof read by the lead, not refereed). Let P and Q be two laws whose KL on the band and *some* extension of it is finite, and let ever smaller extensions hold no fact the band does not. Then the expected KL between their forecasts of an extension h, given the band, goes to 0 with h: it is KL(band and h) − KL(band). For Gaussian laws every linear gain on the extension, summed over any number of places with any weights, then has the same width under both in the limit, with means apart by a vanishing share of it. Shared errors are covered. So among such laws it does not matter to small steps which is true. The covariance above fails it: any ground past L shows ρ at once. *No old score can prove the condition,* and a move that leads to places outside the extended ground is not covered.
+- **The exact condition is about a little more ground, not about the old band** (Astra; refereed, repaired). Let P and Q be two laws whose KL on the band and *some* extension of it is finite, and let ever smaller extensions hold no fact the band does not. Then the KL, expected under P, between their forecasts of an extension h, given the band, goes to 0 with h: it is KL(band and h) − KL(band). For Gaussian laws every linear gain on the extension, summed over any number of places with any weights, then has the same width under both in the limit, with means apart by a vanishing share of it. Shared errors are covered. So among such laws it does not matter to small steps which is true. The covariance above, valid for |ρ| ≤ ½ by its spectrum, fails it: on any ground past L, however short, the KL is infinite, so the size of ρ shows at once if rows are dense and exact. Two laws can agree on a small step and both be wrong. *No old score can prove the condition,* and a move that leads to places outside the extended ground is not covered.
 - *A very smooth law errs the other way:* it may claim to know all beyond the edge.
 - *For an average over places,* the honest upper width without knowing the ties is the average of the single widths, as if all errors were one. Dividing by √m is the optimistic end.
 - *Even then* a paying way behind a gap where the near side says nothing good would not be reached so.
@@ -124,20 +125,20 @@ So every one of the open quantities, levels at near places, the worth of a bette
 
 *Also open:* small errors in steps can grow into large ones in worth, and in part U features with one-step forecasts within 10% of each other gave opposite signs for a change.
 
-**Crossing a stretch where nothing good is seen** (Astra; formulas checked by hand, not refereed). A supplied chain of links of size h out to a distance D. Each link takes a turn and costs ½Kh². At the end an unknown Z a turn may be kept or left, Z = μ plus independent increments of variance ηh a link, nothing gained before. With B = E(μ + √(ηD)N)₊ what the choice is worth a turn once made, and M = D/h links, crossing costs, against being told Z at once,
+**Crossing a stretch where nothing good is seen** (Astra; refereed, repaired). A supplied chain of links of size h out to a distance D. Each link takes a turn and costs ½Kh². At the end an unknown Z a turn may be kept or left, Z = μ plus independent increments of variance ηh a link, nothing gained before. With B = E(μ + √(ηD)N)₊ what the choice is worth a turn once made, and M = D/h links, crossing costs, against being told Z at once,
 
     MB + KD²/(2M),   least at h = √(2B/K) if that fits in.
 
 - *The size of a link comes from the objective:* time lost against the cost of large acts. It grows with what the far side may be worth. If time did not matter, finer would always be cheaper.
-- **Pricing one link at a time gives the wrong answer.** With μ < 0 what one short link shows is worth next to nothing, exponentially little in 1/h, while its cost is h². Yet with n turns left the whole crossing pays when (n − M)B > ½KD²/M. An agent that asks of each act whether *it* pays never starts.
-- With M turns or fewer left it cannot pay, and it stops being worth it earlier than that. No schedule is needed for this.
+- **Pricing one link at a time gives the wrong answer.** With μ < 0 what one short link shows is worth next to nothing, exponentially little in 1/h, while its cost is h². Yet with n turns left the whole crossing pays when (n − M)B > ½KD²/M. An agent that asks of each short link whether *it* pays never starts.
+- At the best link size the two costs are equal, so crossing pays exactly when more than 2M = D√(2K/B) turns are left (whole links, motor limits apart). So it stops by itself near the end of a life. An agent that may turn back when the first links look bad does at least as well, so this is a lower bound on what crossing is worth.
 - *Not from here:* what a cheetah would earn on the way or how likely a better gait is on the far side. μ, η and D are the law's.
 
 **Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
 ## A bound on the whole life's loss, and what it asks for
 
-*Astra's; recursion read by the lead, bound checked by exact sums on 75 small random bodies in `checks/held_way_bound.py`, not refereed.*
+*Astra's; refereed, repaired. Checked by exact sums on 75 small random bodies (`checks/held_way_bound.py`), where it is slack, loss at most .085 of it, and met exactly for λ = 1 by one hand-made body (referee, `checks/held_way_bound_tight.py`). So for λ = 1 it cannot be improved.*
 
 Episodes of H turns with a true common restart, pays in a range of width R. U^p_j(s) is what the way p still earns to the end from place s at age j, A^p its advantage. After every turn t the agent writes a new way and acts by it. Compare with any fixed way σ. Suppose at each write
 
@@ -148,14 +149,25 @@ Then over any number of episodes
 
     loss against σ  ≤  HR + Σδ_t   for λ = 1,     ≤  (1 + 1/λ)(HR + Σδ_t)   for λ < 1.
 
-*Why (λ = 1).* Let d_{t,j} = U^σ_j − U^{p_t}_j. By 1 the new way is worth at least pay plus the old worth of the landing, so d_{t+1,j} ≤ P_σd_{t,j+1} + δ_t, and d_{t,H} = 0. A shortfall is handed on to the next age at each write and falls off the end after H of them. So each δ is counted once, at one episode's start, and what stood before the first write costs one episode.
+*Why (λ = 1).* Let d_{t,j} = U^σ_j − U^{p_t}_j. By 1 the new way is worth at least pay plus the old worth of the landing, so d_{t+1,j} ≤ P_σd_{t,j+1} + δ_t, and d_{t,H} = 0. A shortfall is handed on to the next age at each write and falls off the end after H of them. So each δ is counted once, at one episode's start, and what stood before the first write costs one episode. Writes in the middle of an episode only raise what the rest of it is worth. Loss here is in mean pay given the body. If landings, starts or acts are random, the realised sum adds noise of mean 0.
 
 - **If σ is the told best way this is a bound against the best possible, and so against Bayes.** No rate, no mixing and no smoothness enter. An agent whose δ_t sum to something finite loses a bounded amount over its whole life; with δ_t ~ 1/t it loses about log t.
-- *It favours writing every turn.* H writes bring a way up to σ, whether they take H turns or H episodes.
+- *It favours writing every turn,* as long as each write is safe. H writes bring a way up to σ, whether they take H turns or H episodes.
 - **What it asks for is the whole difficulty:** the advantage must be read well enough *at σ's places and all ages, at every write*, places the agent may not have seen. One life's tape does not give this. The theorem says what a good belief must deliver. It does not deliver it.
-- *Errors.* If advantages are known to ± ε, a change can be certified as safe only when its gain is above 2ε, and taking the best certified one has δ ≤ 2ε. With a downward bend of at least κ and slope error of size s, δ ≤ s²/(2κ), safety apart. So the loss is second order in the slope's error.
+- *Errors within a known limit.* If advantages are known to ± ε, a change is certified safe when it reads at least ε. Every change with a true gain above 2ε then passes, and no harmful one does. Taking the one that reads best, or staying if none passes, has δ ≤ 2ε for λ = 1.
+- **Writes need not be safe, only nearly** (referee). If a write may lose up to η_t, A ≥ −η_t, then for λ = 1
+
+      loss ≤ HR + Σ[δ_t + (H − 1)η_t].
+
+  At the top of a believed parabola that truly bends downward by at least κ, both δ and η are at most s²/(2κ), s the slope error at the act chosen, at motor limits too. So
+
+      loss ≤ HR + (H/2κ)Σs_t²,
+
+  second order in the slope's error, times the length of an episode. Checked on 60 random bodies, slackly; that the factor H − 1 is needed is not shown.
 - *A narrow band of acts* serves if σ stays inside it, or if the band around p reaches a share λ of the way to σ at every place and A is concave along that line. That has not been shown for any real body.
+- *A bounded loss does not make an agent near Bayes early in life.* Bayes may take a step that loses now for what it shows, and condition 1 forbids it.
 - *Without such reach no bound of this kind exists.* One place, one-turn episodes, pay −a² near 0 and a better peak further off behind a dip: every small change loses, a safe agent stays for ever and loses the same amount every turn, though all near rows are known exactly.
+- *Known as:* for λ = 1 the step is policy improvement doing at least as well as value iteration; writing on the walk is asynchronous policy iteration; moving a share λ is conservative policy iteration's mixture step. The count over a whole life was not found, which is no evidence that it is new.
 - *The time left belongs in the worth.* The average-pay form would add up to one span of V at every restart, which is not a bounded loss.
 
 ---
