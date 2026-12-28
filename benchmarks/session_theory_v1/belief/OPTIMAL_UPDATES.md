@@ -118,7 +118,11 @@ One state, pay r + b·a − k a²/2, with r and b independent, mean 0, variances
 
 - **The usual step (move Q at the row, hold the target still) learns something false.** It ends with no miss left on its own rows, r̂ = r, and with b̂ = γpB r/A. So it overrates p against 0 by γp²B r/A. For r > 0 either sign of p looks better than it is, and if γB r/A > k the slope at p even points further out, where the right one points back.
 - **Why.** Q(0) contains γ times the worth of p, so raising Q(0) also raises b̂. The target contains the same share, and in the right belief the two cancel exactly: r = Q(0) − γQ(p), and Cov(b, r) = 0. The usual step uses the first half only.
-- For r < 0 the error has the other sign. So this alone does not say that critics flatter. That an actor climbing its critic picks out the flattering errors is likely and not proved.
+- For r < 0 the error has the other sign. So this alone does not say that critics flatter: averaged over bodies the error is 0 for a way fixed beforehand.
+- **An actor that climbs this critic makes the error flattering on average** (Astra; checked by hand and by number). Fit once at a fixed p₀, removing a share λ of the miss. The fitted slope at 0 is then s = γBλp₀r/A, normal with variance S. The critic's best act in [−1, 1] is p₁ = clip(s/k), and it is overrated, against 0 or against p₀, by on average (S/k)·Pr(|N(0,S)| < k), always above 0.
+  - *Refitting need not cure it.* Keep the weights and refit at p₁: the mean overclaim against 0 is unchanged, and against p₀ it is λ times the first. At λ = 1 no miss is left, so every further fit leaves it standing. Starting the fit again from zero at the new p₁ gives mean error 0 against 0 just after that fit; climbing once more brings it back.
+  - *It is the climbing of one fitted critic that does it.* Separate fits from zero for +p and −p err by the same amount, so choosing between those two is fair. From p₀ = 0 it never starts.
+  - The right belief's write has b̂ = 0 throughout, so its climbing actor overrates nothing here.
 
 **In general.** Take the way as fixed. Let x and y be the critic's gradients at the row and at the target, v = x − γy, d the gradient of a contrast between acts, C the metric of the steps. Per unit of miss removed, the contrast first moves by
 
