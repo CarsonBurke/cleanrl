@@ -10,7 +10,18 @@ Measurements on the 100,000-turn lives of v4 (body plus h) and v5 (one net q(s,a
 
 **4. More learning on the same rows ruins it.** The life was stopped at 30,000 rows and the agent went on learning from them with no new turn. The return of its rule fell from 3,685 to 665 (v5) and from 2,984 to 313 (v4) in 20,000 learning turns (`bamdp/hc_unused_rows.py`). The actor climbs errors of its model. In the life itself only fresh rows undo that, and the slow climb is what remains of the two.
 
-**5. A changed act matters more the longer one looks.** The true effect of ±.1 on one joint has rms .02 after 1 turn, .4 after 10, 1.5 after 20, 6 after 50, 15 after 100 and 44 after 200 turns. The effect after 20 turns says nothing about the one after 200 (correlation about 0). The noise-free walk scrambles small changes. Averaged over later act noise the effects may well fade instead of growing; that was not measured.
+**5. A changed act matters more the longer one looks.** The true effect of ±.1 on one joint has rms .02 after 1 turn, .4 after 10, 1.5 after 20, 6 after 50, 15 after 100 and 44 after 200 turns. The effect after 20 turns says nothing about the one after 200 (correlation about 0). The noise-free walk scrambles small changes. Point 5a averages over later act noise.
+
+**5a. With later act noise averaged out, skill depends on the size of the change** (Neon, jobs 49191, 49193 to 49195; 16 draws; the correlation is corrected for the sampling error of the truth).
+
+| agent, change of one joint | true effect after 20 / 50 turns (rms) | agreement with the model at 20 / 50 |
+|---|---|---|
+| v5, ±.1 | .43 / 1.23 | −.03 / +.09 |
+| v5, ±.5 | 1.46 / 4.43 | +.47 / +.47 |
+| v4, ±.1 | .66 / 1.87 | +.08 / −.00 |
+| v4 without noise, ±.1 | .56 / 1.68 | +.45 / +.41 |
+
+So v5 is not blind to acts, as point 1 reads. It misses small changes around its own act and sees part of large ones. Averaging cuts the effect of ±.1 after 200 turns from 76 to about 6 in v5, and that 6 is itself mostly unresolved (9% of the measured variance). A noise-free walk greatly overstates how much one small act matters.
 
 **6. It always claims more than it earns.** rho is the agent's word on the average pay of its rule. Claim minus real pay, over blocks of 10,000 turns:
 
@@ -22,7 +33,7 @@ Measurements on the 100,000-turn lives of v4 (body plus h) and v5 (one net q(s,a
 | v6 | .20 | 1.69 | .86 | .49 | .85 | 1.28 | 2.01 | .88 | 4.24 | 5.58 |
 | v6, no noise | .35 | .46 | .32 | .37 | .32 | 1.34 | .68 | .60 | .86 | 1.60 |
 
-For any h, claim minus real pay is, up to the ends of the walk, minus the mean row miss along the walk. An honest belief's forecast errors average to zero over its own life. Here they have the same sign in all 50 blocks. That is what an actor does that picks acts by an estimate and then believes the estimate. The rows are fitted evenly over the whole life, so the walk of today is outvoted.
+For any h, claim minus real pay is, up to the ends of the walk, minus the mean row miss along the walk. An honest belief's innovations have mean zero, but only if the landing is judged by the updated belief about the same rule; the rule's own changes add terms of either sign. So the same sign in all 50 blocks is troubling and does not prove the cause. An actor that picks acts by an estimate and then believes the estimate would produce it. The rows are fitted evenly over the whole life, so the walk of today is outvoted.
 
 **7. Two ways to fail.** v4 settles: its rule moves by .5 rms per 1,000 turns early in life and by .06 to .10 late, while the claim stays above the pay. v6 (`cleanrl/one_life_neural_v6.py`, with a learnt correction of the act contrast) keeps moving and went higher, to 6,700 in its best episode, then swung between good episodes and falls, with a claim near 7 and an income near 1.5. Totals: v6 367,547, without noise 332,964. v4 without noise earned 380,326.
 

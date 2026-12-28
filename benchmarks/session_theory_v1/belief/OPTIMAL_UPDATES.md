@@ -1,0 +1,41 @@
+# What an optimal agent's updates are
+
+A learning rate appears nowhere in the Bayes-adaptive equation
+
+    V_n(s, b) = max_a E[ r + V_{n−1}(s', b'(s, a, r, s')) ].
+
+Only the act is chosen. Everything our agents set by a rate is determined there by something else.
+
+| what moves | in the optimal agent | in agents v1 to v6 |
+|---|---|---|
+| belief about the body | b' is Bayes' rule. For a model linear in its weights: weight change = P φ / (s² + φᵀPφ) × miss, with P the uncertainty left in the weights and s² the row noise. Each row counts once. | Adam at 1e-3, 8 batches of 256 old rows a turn, weight decay 1e-4 |
+| worth of places | the solution of the equation for the present belief; nothing to tune, only solved more or less fully | Adam at 3e-4, 4 batches a turn |
+| average pay | part of the same solution | its own rate, 3e-3 |
+| rule | the act where the worth is highest. When a row changes the worth, that act moves by K⁻¹ × (change in the slope), K the bend of the worth in the act, up to a box face | Adam at 3e-4, 4 batches a turn, gradient clipped at .5 |
+| act variation | whatever the worth of the next memory makes worthwhile | noise of .1 |
+
+The formula for the rule is the first-order change of a maximum at an interior point with K > 0. For large changes, or several separated good acts, the act must be found again.
+
+## What the rates were standing in for
+
+**In the body, a prior.** For squared error and a model linear in its weights, start at zero and follow the gradient for a time t. Along a direction in which the rows have total strength λ, that learns the fraction 1 − exp(−tλ) of what the rows say. Bayes learns λ/(λ + s²/v), v the prior variance. With t = v/s² the first is never below the second and at most 1.30 times it, for every λ. So rate × number of steps is a prior variance over row noise, set without saying so. (A known result on early stopping and ridge. For Adam on a net it is only an analogy.)
+
+**In the rule, distrust of the worth.** If the worth were right, going straight to the best act would be best. In v5 a faster actor did worse (124,190 against 305,091 over a life). A small rate limits how far the rule runs on errors. The optimal agent needs no such limit, because an uncertain slope is already shrunk by the belief, and so is the move that follows from it.
+
+**In the worth, a compromise with a moving target.** The rate decides how late it follows.
+
+## What our proofs had said, and what we did
+
+The update by uncertainty was in our results for the belief from early on, and the write for the rule is in `proofs/AstraBoxWrite.md`. The agents kept Adam with hand-set rates. That was a gap between the proofs and the build.
+
+## Limits
+
+- Bayes' update is optimal for the right family of bodies. Exact writes in the last layer alone made slopes worse (`WHAT_TEACHES_THE_SLOPES.md`), and solving the value head exactly gave no better direction (`WHY_IT_STALLS.md`). Exact updating of too small a memory is not optimal updating.
+- For a memory too small to hold the posterior, Bayes no longer fixes the write. The best write is then the one after which the rest of the life pays most. That is a choice, and the only place where a write is chosen.
+- Removing the rates does not supply the missing worth of memory (`WHAT_IS_MISSING.md`). It does supply what that needs: P says what a row is about to teach.
+
+## What follows for a network
+
+Keep, beside the weights, how uncertain each direction of them still is, and write every row once with the resulting gain. The whole net has to take part, not the last layer. A full P for some 10⁵ weights is out of reach. A factored one per layer costs about as much as a few passes. That would replace 8 × 256 replayed rows a turn by one, so it bears on speed as well.
+
+Whether one pass suffices in a net whose features move is not known. It can be tested on a recorded life: miss on the next row, and slopes against the simulator, for the one-pass write and for the replayed Adam body on the same tape.
