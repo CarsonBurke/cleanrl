@@ -8,14 +8,14 @@ Write X=(z,1) with state and action in fixed units. Use M hidden neurons and p o
 
     f(z) = M^(−1/2) sumⱼ vⱼ tanh(wⱼᵀX).
 
-Adding the current state to the predicted change does not alter the action derivative. Independently for each neuron take
+Adding the current state to the predicted change does not alter the action derivative. Take all the following base variables mutually independent within and across neurons
 
     vⱼ ∼ N(0,Σ),    Gⱼ ∼ N(0,I),    λⱼ ∼ Gamma(α/2, rate α/2)
     Rⱼ = τ/√λⱼ,    wⱼ = Rⱼ Gⱼ.
 
 Assume Σ positive definite and α,τ>0. This gives ordinary multivariate Student input weights. The bias participates in the same scale. The architecture supplies saturation, finite width, an input metric and a shared magnitude within each incoming weight vector. All regions of sensitivity and their orientations follow from the weights. There is no label for a joint, contact or type of movement.
 
-The results below condition on the hyperparameters unless explicitly integrated over them. An unknown common scale shared by *all* neurons differs from an independent latent magnitude per neuron. Independent scales per coordinate would also lose the transfer in Section 2 in general.
+The results below condition on the hyperparameters unless explicitly integrated over them. Whenever averaging conditional moments over partly identified parameters or a hyperprior, assume those posterior moments exist and are finite. An unknown common scale shared by *all* neurons differs from an independent latent magnitude per neuron. Independent scales per coordinate would also lose the transfer in Section 2 in general.
 
 ## 2. An exact one-neuron calculation
 

@@ -161,3 +161,5 @@ For example take n=⌈1/p⌉ and κ=1/2. In the commitment case the Gaussian sta
 If the last act instead freely guesses a square-integrable scalar target D with squared error, the true gross gain is Var(E[D | Z]). The Gaussian price is Cov(D,Z)²/Var Z. The latter cannot exceed the former by projection onto affine functions of Z. Their difference is exactly the mean squared distance between the true conditional mean and its best affine fit. At a constant Z both gains vanish.
 
 Two physical routes use a positive part in (1). The second moments leave the amount of probability crossing the route boundary undetermined. This is why the examples above allow both mistakes, including a wrong preliminary act despite agreement about how to use every reading.
+
+In the contrast formulation, the Gaussian price uses the jointly Gaussian moment match for the target contrast and the reading. A Gaussian process for the output alone does not imply a Gaussian law for a nonlinear target. Information refers to evidence available before committing to the terminal decision.

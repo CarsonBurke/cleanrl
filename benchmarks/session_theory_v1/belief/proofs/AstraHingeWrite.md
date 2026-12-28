@@ -1,6 +1,6 @@
 # One ordinary ReLU with a persistent weight posterior
 
-For one unknown hidden bias there is an exact answer, including Gaussian outgoing weights, unknown correlations among 17 outputs, and a broad continuous bias prior. The answer is elementary and costs O(k²) arithmetic for k distinct rows at fixed output count. High-order partial fractions can be ill-conditioned. A second construction uses only positive approximations with error bounds. It also handles several units with two continuous nonlinear coordinates. Writing their cell statistics costs O(k²), with additional integration work depending on accuracy.
+For one unknown hidden bias there is an exact answer, including Gaussian outgoing weights, unknown correlations among 17 outputs, and a broad continuous bias prior. Under the parity condition below the answer is elementary. It costs O(k²) arithmetic per integration or write with maintained statistics for k distinct rows at fixed output count. A fresh dense kernel factorization costs O(k³). High-order partial fractions can be ill-conditioned. A second construction uses only positive approximations with error bounds. It also handles several units with two continuous nonlinear coordinates. Writing their cell statistics costs O(k²), with additional integration work depending on accuracy.
 
 No input is designated a contact. No row needs a regime label. This is one model of a fixed function, with one posterior over all its weights. The small number of nonlinear degrees of freedom is a real structural restriction.
 
@@ -73,7 +73,7 @@ For q > 0 the exact row update is
 
 Recompute N from D, r and A or maintain its own positive Gram update. These follow by a block inverse or by appending the whitened row. The residual e is relative to the smooth background. Given b the full innovation is e−d(b)τ²r/D using the preceding statistics. A large raw value that the earlier rows predict accurately need not support a new hidden effect. Exact repeats add no observation. A conflicting exact repeat contradicts this static noiseless model.
 
-The k existing activation breakpoints partition the entire real line. Computing hᵀu on every interval takes one sweep. As b crosses wᵀzᵢ, remove uᵢ(wᵀzᵢ−b) from the affine sum. Equal breakpoints are handled together. Add the new breakpoint, then update each interval's coefficients in constant time at fixed p. The extra cost is O(k) after the O(k²) background factor update. An arbitrary deletion reverses the same rank-one contribution by using the deleted row's prediction from all the others. With pᵢ the ith column of P on the original sites, the deletion uses q = 1/Pᵢᵢ, e = Yᵀpᵢ/Pᵢᵢ, d = hᵀpᵢ/Pᵢᵢ. If memory selection itself used the answers this gives the retained-row law. It does not account for extra information in the choice of retained rows.
+The k existing activation breakpoints partition the entire real line. Computing hᵀu on every interval takes one sweep. As b crosses wᵀzᵢ, remove uᵢ(wᵀzᵢ−b) from the affine sum. Equal breakpoints are handled together. Add the new breakpoint, then update each interval's coefficients in constant time at fixed p. The extra cost is O(k) after the O(k²) background factor update. An arbitrary deletion reverses the same rank-one contribution by using the deleted row's prediction from all the others. With pᵢ the ith column of P on the original sites, the deletion uses q = 1/Pᵢᵢ, e = Yᵀpᵢ/Pᵢᵢ, d = hᵀpᵢ/Pᵢᵢ. This gives the likelihood treating the remaining sites as supplied. Even deterministic deletion can lose information in adaptively chosen sites. For instance a surviving second site could equal the forgotten first answer.
 
 ## Exact elementary integration
 
@@ -143,7 +143,7 @@ Let F contain m ReLU read columns multiplied by their outgoing prior standard de
 
 Both determinants are at least one. By the determinant lemma (1) holds exactly with these D and N. In particular A_θ = A − R G⁻¹ Rᵀ is the output scatter. Given θ and Σ, the outgoing weights have posterior mean G⁻¹Rᵀ, row covariance G⁻¹ and output covariance Σ. For a query replace d_T by the column F_T−FᵀP k_T. Its conditional mean correction is R G⁻¹d_T and the added row variance is d_TᵀG⁻¹d_T. These formulas condition on all the weights through a single joint likelihood.
 
-On every activation cell F is affine and G,G₂ have quadratic entries. For the next site replace d in the chronological update by the vector Fₓ−Fᵀu. Then G gains ddᵀ/q and R gains edᵀ/q. A preactivation threshold is a hyperplane in θ space. With n = mk hyperplanes and fixed dimension r, their arrangement has at most ∑ⱼ₌₀…ᵣ binomial(n,j) cells, by inserting one hyperplane at a time. For r = 2 the total number of vertices and edges is also O(n²) because every line is cut at most n−1 times. Known query boundaries may be added for the corresponding moments.
+For ordinary derivatives assume no target preactivation has positive posterior mass at zero. Otherwise specify a one-sided convention. On every activation cell F is affine and G,G₂ have quadratic entries. For the next site replace d in the chronological update by the vector Fₓ−Fᵀu. Then G gains ddᵀ/q and R gains edᵀ/q. A preactivation threshold is a hyperplane in θ space. With n = mk hyperplanes and fixed dimension r, their arrangement has at most ∑ⱼ₌₀…ᵣ binomial(n,j) cells, by inserting one hyperplane at a time. For r = 2 the total number of vertices and edges is also O(n²) because every line is cut at most n−1 times. Known query boundaries may be added for the corresponding moments.
 
 Computing d as an entire affine function on the first cell costs O(mk). Traverse adjacent cells. Crossing one boundary changes one affine summand, whose coefficient in Fᵀu is already known. Coincident boundaries flip together. Incoming hyperplanes split old cells, whose previous polynomial statistics are inherited by each piece. Thus at fixed m and r ≤ 2 an update of all cell statistics uses O(k²) arithmetic after or alongside the background operation, given the arrangement. Generic line arrangements can be maintained by insertion and sorting the new intersections. This count concerns posterior storage and the write. Integrating at a specified accuracy has an additional cost described below. A full continuous arbitrary 23-coordinate direction need not admit this cheap representation.
 
@@ -198,7 +198,7 @@ This conservative bound uses only the design, the retained and omitted direction
 
     |log p(Y | u,v) − log p(Y | u,0)| ≤ L ‖v‖,      L = (a+s)√m C.
 
-Let M(t) = E exp(t‖v‖). The ratio of full to reduced evidence lies between M(−L) and M(L). For r ≥ 1 use
+This L uses the inverse-Wishart marginal likelihood. For fixed Σ one can instead use L=C[p√m+‖P^(1/2)YΣ^(−1/2)‖_F²]/2 by differentiating the Gaussian log density and using ‖(I+BBᵀ)⁻¹B‖≤1/2. Let M(t) = E exp(t‖v‖). The ratio of full to reduced evidence lies between M(−L) and M(L). For r ≥ 1 use
 
     I₀(t) = √(2π) exp(t²/2) Φ(t),      I₁(t) = 1+t I₀(t),
     Iⱼ₊₁(t) = j Iⱼ₋₁(t) + t Iⱼ(t),       M(t) = Iᵣ₋₁(t)/Iᵣ₋₁(0).
@@ -214,3 +214,5 @@ The first term can be computed using extra affine boundaries. If b = 0 the sign 
 ## Scope
 
 The exact result is for one unknown ReLU coordinate and Gaussian outgoing weights with a shared output scale law. Several nonlinear coordinates need the arrangement calculation or a different representation. No distinct contact detector, per-place visit counter, or separate per-unit value function was used. This calculation identifies the posterior and the predictive law. It does not make a posterior variance alone into a return price, nor does it establish that this family calibrates a particular physical body.
+
+For any signed-moment certificate, propagate both intervals through the ratio. If the numerator lies in [l,u] and evidence in [d,D] with d>0, use the smallest and largest of l/d, l/D, u/d, u/D. A numerator error divided by d alone ignores error in the normalizer.

@@ -1,6 +1,6 @@
 # What a rare shared weight scale is worth
 
-**Result by hand.** A completely linear, fixed, noiseless body has a useful first act, even though the act cannot change a single mean relevant to later acting. It can tell the agent how much its next reading would buy. A Gaussian matching the entire mean and covariance of the weights assigns this opportunity zero value. For a bounded scale prior the true gain before charging for the act is positive but smaller than every power of the act size. A second result explains how the tail at birth can change this conclusion. This is an analytic example for understanding an objective. The ordering and input directions of this example are properties of its body.
+**Result by hand.** A completely linear, fixed, noiseless body has a useful first act, even though the act does not change either future linear coefficient’s mean. It can tell the agent how much its next reading would buy. This uses a scale with positive probability above the threshold 1. A Gaussian matching the entire mean and covariance of the weights assigns this opportunity zero value. For a bounded scale prior with mean below 1 and positive mass above 1 the true gain before charging for the act is positive but smaller than every power of the act size. A second result explains how the tail at birth can change this conclusion. This is an analytic example for understanding an objective. The ordering and input directions of this example are properties of its body.
 
 ## 1. Which dependence the prior supplies
 
@@ -10,11 +10,11 @@ For one ordinary weight vector w conditional on S use N(0,S I). S is a positive 
     m_new=m+ed,   P_new=P−ddᵀ.
     π_new(dS) ∝ π(dS) S^(−1/2) exp(−e²/(2S)).
 
-A consistent repeated direction carries no update. This is conditional orthogonal Gaussian decomposition, valid also for adaptively chosen z given previous responses. With an inverse-gamma density proportional to S^(−A−1) exp(−B/S), update A by 1/2 and B by e²/2. The weight covariance follows directly
+A consistent repeated direction carries no update. This is conditional orthogonal Gaussian decomposition, valid also for adaptively chosen z given previous responses. With an inverse-gamma density proportional to S^(−A−1) exp(−B/S), update A by 1/2 and B by e²/2. The weight covariance follows directly for a full history or sufficient summary and a finite conditional scale mean
 
     Cov(w | retained history) = E[S | retained history] P.
 
-At a previously read z the directional derivative has conditional mean sech²(mᵀz) lᵀm and variance sech⁴(mᵀz) ‖Pl‖² E[S | history]. This is a spatially varying, answer-dependent confidence from one set of weights. Large unexplained weight coordinates raise the expected energy in unseen coordinates. Separate independent scales for seen and unseen coordinates would give identical data on the seen subspace and a different answer. The assumption doing work is a shared scale. A one-body likelihood cannot decide every such assumption.
+At a previously read z the directional derivative has conditional mean sech²(mᵀz) lᵀm and variance sech⁴(mᵀz) ‖Pl‖² E[S | history]. This is a spatially varying, answer-dependent confidence from one set of weights. Large unexplained weight coordinates raise the expected energy in unseen coordinates. For a fixed seen subspace, independent scales for seen and unseen coordinates would give identical data on the seen subspace and a different answer. The assumption doing work is a shared scale. A one-body likelihood cannot decide every such assumption.
 
 The unit-level inverse above is special. For a hidden unit inside a sum, the learner sees only the sum, not the individual preactivations. The corresponding finite-network statement, including rare derivative tails and an identifiability condition, is in AstraRareWeights.md. A repeated visit to the same unit is not a new draw of its scale from the population.
 
@@ -80,7 +80,7 @@ For every fixed A>0 the mass of N_large outside Aw is asymptotic to
 
     (a c/d) E|Z₀|^(2d) [t²/(Aw)²]^d.
 
-To see this, condition on Z₀ in √(1+t²S)Z₀. The weighted tail of S above s is asymptotic to (a c/d)s^(−d), by integration of its tail. Its argument is max(U,[(Aw/Z₀)²−1]/t²). On |Z₀|≤Aw/√2, after scaling by (Aw/t)^(2d) the integrand is bounded by a constant times |Z₀|^(2d). The complement is bounded using the weighted tail at U, times a Gaussian tail, which after the same scaling tends to zero. This proves the mass claim.
+To see this, condition on Z₀ in √(1+t²S)Z₀. The weighted tail of S above s is asymptotic to (a c/d)s^(−d), by integration of its tail. Its argument is max(U,[(Aw/Z₀)²−1]/t²). On |Z₀|≤Aw/√2, after scaling by (Aw/abs(t))^(2d) the integrand is bounded by a constant times |Z₀|^(2d). The complement is bounded using the weighted tail at U, times a Gaussian tail, which after the same scaling tends to zero. This proves the mass claim.
 
 Outside (1+ε)w the integral of p is negligible compared with the mass of N_large there. For p_small use the Gaussian tail, and for p_large use p_large≤N_large/U. Integrating N−2√(Np) on that region and using Cauchy–Schwarz gives the matching lower bound. Let ε decrease to zero. This proves (2).
 

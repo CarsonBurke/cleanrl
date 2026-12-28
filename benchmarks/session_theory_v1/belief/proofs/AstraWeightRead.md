@@ -72,11 +72,17 @@ Both constants are attained by quadratics. If the pay is quadratic in d with neg
 
 assuming invertibility and finite gain. At a constraint or an optimum switch, use (4) unless appropriate feasible bounds are established.
 
-For common H put q=H^(−1/2)g. For any centered, whitened finite vector Z of functions of Y, orthogonal projection gives
+For common H put q=H^(−1/2)g and assume q ∈ L²(π). For any centered, whitened finite vector Z of functions of Y, orthogonal projection gives
 
     2 gain = ‖E[q Zᵀ]‖²_F + E‖E[q|Y] − E[q Zᵀ] Z‖².                        (7)
 
-This prices exactly what a proposed summary misses. Linear response covariance is sufficient precisely when the conditional gradient is affine in the reading. For a binary event of probability p in (0,1), its centered indicator spans all centered functions of the answer. Hence
+The second term in (7) is twice the loss from using the best linear decoder of Z. It vanishes precisely when E[q|Y] lies in the linear span of the coordinates of Z. An unrestricted decoder using only Z loses less or the same. By nested conditional projection,
+
+    2 (gain from Y − gain from Z) = E‖E[q|Y] − E[q|Z]‖².
+
+The remaining part of the second term in (7) is E‖E[q|Z] − E[q Zᵀ] Z‖², twice the extra loss from imposing linearity. For standard normal W, take Y=Z=W and q=W²−1. The unrestricted decoder retains the entire gain of 1, while E[qZ]=0 gives zero linear gain.
+
+For a binary event of probability p in (0,1), its centered indicator spans all centered functions of the answer. Hence
 
     2 gain = ‖Covπ(q,1_event)‖² / [p(1−p)].
 
@@ -100,11 +106,13 @@ This follows by subtraction and linearity. In finite dimensions the projection o
 
 ## Rare effects and actor derivatives
 
-A marked event channel with conditional rates λᵧ(w) has rate λ̄ᵧ=πλᵧ and posterior πᵧ=λᵧπ/λ̄ᵧ on observing mark y. Ignore zero-rate marks. Between events the absence of a mark moves the law by −Σᵧ λ̄ᵧ(πᵧ−π) dt. Its exact belief generator is
+A marked event channel with conditional rates λᵧ(w) has rate λ̄ᵧ=πλᵧ and posterior πᵧ=λᵧπ/λ̄ᵧ on observing mark y. Ignore zero-rate marks. Normalizing the no-event likelihood 1−Σᵧλᵧ(w)dt gives the drift b=−Σᵧ λ̄ᵧ(πᵧ−π). With finite total rate and a right derivative D_b U along the no-event flow, the belief generator is
 
-    Σᵧ λ̄ᵧ [U(πᵧ) − U(π) − DπU[πᵧ−π]].                                      (8)
+    Σᵧ λ̄ᵧ [U(πᵧ) − U(π)] + D_b U.                                         (8)
 
-The no-event term follows by normalizing the likelihood 1−Σᵧλᵧ(w)dt. Assume differentiability along that drift and finite rates. Even if the event is rare, its posterior displacement can be large. In a discrete deterministic body (4) already gives the exact counterpart without adding any channel noise.
+If a common linear differential ℓ exists, or one supporting linear functional ℓ attains ℓ(b)=D_b U, then (8) equals Σᵧ λ̄ᵧ [U(πᵧ)−U(π)−ℓ(πᵧ−π)]. Separate one-sided derivatives for each mark cannot generally replace ℓ. For a fair hidden sign with U equal to the absolute posterior mean, let a rate-one event reveal the sign. The two marks have equal marginal rates 1/2 and b=0. Both one-sided derivatives toward the revealed posteriors are 1. Subtracting each separately would give zero, whereas (8) gives 1.
+
+Even if an event is rare, its posterior displacement can be large. In a discrete deterministic body (4) already gives the exact counterpart without adding any channel noise.
 
 For example let a hidden sign be negative with probability p<1/2 and the final payoff be its product with a chosen sign. U is the absolute posterior mean, locally affine at the prior. A perfect reading is worth 2p. At an exact tie a weak Gaussian observation of the sign over time dt instead yields gain asymptotic to √(2 dt/π_math), where π_math is the circle constant. Indeed the posterior mean is tanh(Y) for signal Y equal to sign times dt plus standard deviation √dt Gaussian noise. A smooth finite generator fails at that tie.
 

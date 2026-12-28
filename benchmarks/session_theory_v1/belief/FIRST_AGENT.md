@@ -21,7 +21,7 @@
 
 - **Reading: local.** One life gives a single path of the mean weights and of B P B^T. A function of them can't be learnt from one path, whatever its form. The spread for an act at a place differs over thousands of places and acts within the same life, which is the coverage the transfer theorem needs. The price is that it can't show what a row would teach about other places. No bound is known for that loss. Astra's repair: with P the weights' covariance, A the row's slope in the weights and B a learnt map to the weight directions return depends on, read T = B P A^T as well. T R^+ T^T, with R = A P A^T, is what this row would remove from the uncertainty that matters elsewhere. So two landings equally unsure here can be told apart by what they teach.
 - **Actor: the maximum over the whole box** (Astra). It is exact for a quadratic in the act and also finds far acts. That is lost if act-dependent spreads go into a network Q; the belief's numbers must enter through coefficients that are themselves polynomial in the act. A quadratic Q can't show two separate good acts.
-- **Memory: keep first what the critic reads** (Astra). Dropping a direction only widens the belief, so forgetting never makes it falsely sure.
+- **Memory: keep first what the critic reads** (Astra). What is dropped must go from the *mean* as well as from the covariance: put the mean back to its birth value in the dropped directions. Widening alone is inconsistent. Example: read theta_1 and theta_2 exactly, then forget only that theta_2 is known. A later reading of theta_2 + theta_3 moves the exactly right theta_2 by theta_3/2. Done properly, what the critic reads now survives exactly if its directions are kept. If its reading later changes by dB, what is lost is dB times the dropped part. The choice of what to keep depends on answers already seen, so this is not a proof that the shortened belief stays honest.
 
 ## The failure to look for first
 
@@ -44,4 +44,4 @@ Astra's checks, all on lived rows: the row just written must be foretold with no
 
 ## Without a bound today
 
-The tangent (Gauss-Newton) write of a nonlinear net; the local reading; one update a row for a nonlinear critic; a quadratic Q.
+The tangent (Gauss-Newton) write of a nonlinear net, which can land short of the truth and still call itself certain: with a landing tanh w, held w = 1 and true w = 2, one step misses 2 and leaves no uncertainty. The row must be solved for fully before it is counted once, and inner steps are not new evidence; the local reading; one update a row for a nonlinear critic; a quadratic Q.
