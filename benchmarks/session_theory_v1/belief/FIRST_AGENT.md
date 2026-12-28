@@ -85,7 +85,15 @@ later learning included. This is ONE_ACTOR.md's formula, since d G / d act is th
 
 *The slope in the act can't be skipped.* A last pay of 2 d theta - d^2 and one of theta^2 have the same G for f = theta, 2 m P, at every m and P. The first has bend 2 P^2, the second none. Surprises at the acts taken give G. They don't give how G changes with the act.
 
-*Where that slope could come from* (my reading, not tested). For the part of G that this turn's landing carries, G(f, a) = Cov(f, pay + V(landing under a)), so its change with the act is the belief's covariance between f and the landings of two acts, weighted by what the value does between them. The first is the memory's own forecast. The second is a value of places, learnt from places really reached. Neither needs chance in the act. Two warnings: V must be right at landings the untried act would reach, and the belief is too sure of small act differences and honest only of large ones, so it should enter as a difference between two acts and not as a derivative. At switches and at the edge of the act box the smooth formula fails anyway. The part of G carried by later turns through the changed belief isn't covered.
+*The slope can't be had from the landing alone.* I had hoped to take the part that this turn's landing carries, weigh it by a value of places, and drop the part later turns carry through the changed belief. **That fails** (Astra; `bamdp/two_act_gaps_check.py`). A first act a costs (a - 1/2)^2/2 and reveals theta (0 or 1, mean m, variance v) with chance a; a last act d is paid -(d - theta)^2 + c theta. The term c theta changes no decision. Yet the slope of G in a is (1 - 2m) v, and the landing's part of it is c v: nonzero where the truth is zero, zero where the truth isn't, or of opposite sign. The place values are exact here, so better fitting wouldn't help.
+
+*An exact statement for acts any distance apart* (Astra; summed in random bodies of four turns, same script). Let c be the old belief, b the new one at the same place, and L the loss, judged by b, of going on by the plan that was best for c. With Q_b the best value under b, and a_b, a_c each belief's best act,
+
+    L(b, c) = Q_b(a_b) - Q_b(a_c) + E[ L(b+, c+) | b, a_c ].
+
+So L is the sum of two-act gaps along the *old* plan. Each is at least zero, so cutting the sum anywhere leaves a lower bound. It needs no smoothness and holds at switches. What may be cut is the sum over later turns, never a part inside one gap: Q_b has to hold the later learning.
+
+*Where this leaves the critic.* Every exact route so far ends at the same object: the difference between two acts in a value that reads the belief after the row. No shortcut around it has a known sign. If the value is that of the agent's own present rule, its own learning included, choosing the better act by it improves the rule wherever the error in the difference is smaller than the difference. So what remains is how well one life can teach that difference.
 
 *A correction to the form above.* A best over present acts of scores linear in the belief can bend in at most as many directions as there are actuators. The exact value can bend while the present best act never changes, because later acts do. The planes it is the maximum of belong to whole ways of going on, not to present acts.
 
