@@ -48,40 +48,40 @@ E_i being over the *belief's* one-step law at the lived place, memory and act, a
 
       b_i = E_i sup_a (−G + w'r),      M_ij = E_i sup_a max(w_j, 0),      (w = 0 at a = g)
 
-  η ≤ b + Mη. If M's spectral radius is below 1, η ≤ (I − M)⁻¹ b. **If positive weights fall only on rows of later turns, that always holds,** however large they are, and the sum ends after as many steps as there are turns. If the features miss Q* − H by up to ε, add ε(2 + 2|w|₁) inside the sup at a ≠ g, once.
+  η ≤ b + Mη. If M's spectral radius is below 1, η ≤ (I − M)⁻¹ b. **If positive weights fall only on rows of later turns, that always holds,** however large they are, and the sum ends after as many steps as there are turns. If the features miss Q* − H by up to ε, add ε(2 + 2|w|₁) inside the sup at a ≠ g, once, and ε(2 + 2|w₀|₁) for the wanted difference itself, w₀ its own weights.
 
 - **One target needs less.** To bound w₀'η for a single wanted difference, any λ ≥ 0 with (I − M')λ ≥ w₀ gives w₀'η ≤ λ'b. Rows that feed only on themselves elsewhere don't matter.
 
-**When it fails, rows can leave the answer open altogether.** Two turns. The lived root and the lived last act g both pay 0, and H = 0. Let φ be 1 at the root, 0 at (last place, g) and 1 at (last place, a), where the unlived act a pays θ ≥ 0. The features are exact, every miss is 0, and d lies in the range. Yet the equation for η₁ reads η₁ = η₁, and every θ fits. The root's worth is asked to tell what a pays, and what a pays is what the root's worth is made of. **So the evidence about a later comparison must come from rows that read pay further on, or from the belief about the body, and not from the critic's own worth of the place that led there.**
+**When it fails, rows can leave the answer open altogether.** Two turns. The lived root and the lived last act g both pay 0, and H = 0. Let φ be 1 at the root, 0 at (last place, g) and 1 at (last place, a), where the unlived act a pays θ ≥ 0. The features are exact, every miss is 0, and d lies in the range. Yet the equation for η₁ reads η₁ = η₁, and every θ fits. The root's worth is asked to tell what a pays, and what a pays is what the root's worth is made of. Feeding back at less than full weight does no such harm (M = ½ gives η ≤ 2b). **At full weight, the evidence about a later comparison must come from rows that read pay further on, or from the belief about the body, and not from the critic's own worth of the place that led there.**
 
 **What this answers.** For one named *fixed* way, use its own critic: η = 0, no γ or M is needed, and the error is at most |l|_G† × |r|. For the *best later* way η has to be charged as above. Either way it answers "worked out correctly *from the belief*", not "true of the body". Rows of the unlived way are not needed if the features tie it to rows that were lived. All the weight is on that: an error that lives only at unlived places shows in no row. Being within ε everywhere can still lose up to 2ε at each turn, and these add up.
 
-*If rows are used as they came* instead of with E_i, each adds its own miss s_i of [pay + V*(x')], and the difference picks up Σ w_i s_i. Weights chosen after seeing later rows give that sum no reason to average out. Rows already used to fit H are not fresh evidence.
+*If rows are used as they came* instead of with E_i, each adds its own miss s_i, [pay + V*(x')] less its mean, and the difference picks up −Σ w_i s_i. It averages out under the belief's law, not for one actual body. Weights chosen after seeing later rows give that sum no reason to average out. Rows already used to fit H are not fresh evidence.
 
 ## The hole that is left
 
-The memory moves along one path. **From equations at lived memories alone, how the worth changes with the memory across that path can be missing,** near the path entirely. The view's expected next value is its present value, so a slope in the view cancels inside E_i, while a bend does not. Taking the derivative of the belief's own update tells where the memory would have gone, not what that would have been worth. In a body that restarts, the same places come back with a later memory, which gives some spread along the path.
+The memory moves along one path. **From equations at lived memories alone, how the worth changes with the memory across that path can be missing,** near the path entirely. The view's expected next value is its present value, so a slope in the view that is the same at every next place cancels inside E_i, while a bend does not. Taking the derivative of the belief's own update tells where the memory would have gone, not what that would have been worth. In a body that restarts, the same places come back with a later memory, which gives some spread along the path.
 
 So the worth of memory must be tied together by the form of the critic. Part of that form is known without any row:
 
-- For a fixed later way, worth is exactly **linear** in the belief, taken as a law over bodies.
+- For a fixed later way, a rule from place and rows seen that does not itself read the belief, worth is exactly **linear** in the belief, taken as a law over bodies.
 - The best later worth is the most of such lines, so it is **convex** in the belief. That bend is what finding out is worth.
 
 Whether one form with this property is both true enough and small enough is open.
 
 ## Can the worth of memory be learnt from pay instead?
 
-(Astra; checked by hand, not yet refereed.) A critic with a free dependence on memory is not in itself worse, since it may happen to hold the right rule. What costs is dependence that is unknown and that only pay can tell.
+(Astra; checked by hand and refereed.) A critic with a free dependence on memory is not in itself worse, since it may happen to hold the right rule. What costs is dependence that is unknown and that only pay can tell.
 
 Take r unknown numbers g ~ N(0, R² I/r). In each of N episodes the agent picks a loading x with |x| ≤ 1 and is paid x'g + s × chance, and nothing else tells of g.
 
-- **Free.** After n episodes no agent, not even the Bayes-optimal one, can expect more from the next than
+- **Free.** After n episodes no agent, not even the Bayes-optimal one, can expect more from the next, on average over g, than
 
       R √min(n/r, nR²/(r²s² + nR²)).
 
   A fixed share of what there is to earn needs about max(r, r²s²/R²) episodes.
-- **Given the form.** Told only the *line* g lies on, neither its sign nor its size, the agent loses at most c_r R + 4s√N/√(2π) in all against knowing g (c_r ≤ 1 and near 1).
+- **Given the direction.** Told only the *line* g lies on, neither its sign nor its size, the agent loses at most c_r R + 4s√N/√(2π) in all against knowing g (c_r ≤ 1 and near 1).
 
 With r = N = 100 and R = s, the first earns at most 6.7R in the whole life, the second at least 82R.
 
-This is an example, not an estimate for HalfCheetah. It fails to bite if ordinary rows tell more than the total does, or if few directions matter. What it says for the design: **one life has about a hundred restarts, so how worth depends on memory should follow from the belief about the body, whose rows are many, and not be left for pay to teach.**
+This is an example, not an estimate for HalfCheetah. It fails to bite if ordinary rows tell more than the total does, or if few directions matter. What it prices is knowing *which direction* matters, not having a well-shaped critic. For the design: one life has about a hundred restarts, so **if** the many rows about the body tell that direction, how worth depends on memory should follow from the belief about the body and not be left for pay to teach.

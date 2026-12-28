@@ -85,14 +85,14 @@ If the start is always the same and nothing varies, one or two episodes do. If o
 
 ## A smooth family of ways instead of two
 
-(Astra; checked by hand, not yet refereed.) The ways an agent can live are the settings ψ of one actor, not a list. Let j_Y(ψ) be the mean pay of ψ after a row Y, ψ₀ the best setting before it, g_Y the slope of j_Y at ψ₀. Learning is worth E max j_Y − j(ψ₀).
+(Astra; checked by hand and refereed.) The ways an agent can live are the settings ψ of one actor, not a list. Let j_Y(ψ) be the mean pay of ψ after a row Y, ψ₀ the best setting before it, g_Y the slope of j_Y at ψ₀. Learning is worth E max j_Y − j(ψ₀).
 
 - **Pay quadratic in ψ, no limits on ψ, bend −K_Y with K_Y > 0:** worth exactly ½ E[g_Y' K_Y⁻¹ g_Y]. If K is fixed and the slope is Aθ + b, that is ½ tr K⁻¹ A C_θY C_YY⁻¹ C_Yθ A'.
 - **Otherwise, within a factor.** Let ψ lie in a convex set, and let the bend along every ray from ψ₀ in it stay between λK and ΛK, 0 < λ ≤ 1 ≤ Λ. With F(g) = the most of g'd − d'Kd/2 over allowed moves d, the worth lies between E F(g_Y)/Λ and E F(g_Y)/λ. *Why:* the move that attains F, shrunk by Λ, is allowed and earns at least F/Λ; the best move, shrunk by λ, is one F may use. ∎
 
-**Here small looks do not stall.** In the first case worth is in proportion to the variance resolved, so ten small looks are worth as much as one that resolves the same. The stall above comes from ways that are separate, with something worse between them, or from limits on ψ.
+**Here worth has no valley of its own.** With K fixed and Gaussian slopes it is in proportion to the variance resolved, so ten looks are worth as much as one that resolves the same. Small looks then pay whenever variance resolved per unit of cost is no worse for them than for large ones. That can fail: if a row shows θ only when two parts of an act change together, with loading x₁x₂, any small change only costs, though a full one pays. The stall further up has another source, a best way that small changes of view don't move: one at a limit, or a separate top.
 
-**What breaks it is not knowing the bend.** Let |ψ| ≤ 1 and J = −(1 + Mθ)ψ²/2, θ standard normal. The best setting is 0 before, and the slope there is 0 whatever is learnt. Yet learning θ is worth E max(−(1 + Mθ), 0)/2, as large as M makes it. So slopes and their uncertainty are enough up to Λ/λ where the bend is known to within that factor. **A leap is worth something extra exactly where the belief leaves open that what looks like a top is a dip.** Whether that is so for a real gait is not known.
+**What breaks it is not knowing the bend.** Let |ψ| ≤ 1 and J = −(1 + Mθ)ψ²/2, θ standard normal. The best setting is 0 before, and the slope there is 0 whatever is learnt. Yet learning θ is worth E max(−(1 + Mθ), 0)/2, as large as M makes it. So slopes and their uncertainty are enough up to Λ/λ where the bend is known to within that factor. **When the slope stays 0, finding out is worth something exactly when, with some chance, an allowed way comes to look better than ψ₀.** A top that may be a dip is one case. A separate rise further out is another: J = −ψ²/2 + θψ⁴ on |ψ| ≤ 1 has a sure top at 0, and knowing θ is worth E max(θ − ½, 0) = .198. Which of these a real gait has is not known.
 
 ### When the row is also the next place
 
@@ -115,6 +115,24 @@ The a part is the price with the place held fixed. The rest is what the moving p
 Only what the record tells *beyond the place* counts: the same place met with different pasts.
 
 **What is still missing for a gait:** whether the learnt h is right at those landings, and whether it gives the right L, that is, how the slope of later pay in the way of acting depends on what is unknown about the body.
+
+### Following the slope of later pay along one lived path
+
+(Astra; checked by hand, not yet refereed.) L is the mixed slope of later pay in the actor's settings ψ and the body's unknowns θ. For a *fixed learning rule* it can be had exactly along the stretch that was lived. Let x hold the whole state, memory and optimiser included, w = (x, ψ, θ), F the next state and r the pay with acts and writes put in. For a direction u in ψ and d in θ push forward
+
+    U' = F_w α,   V' = F_w β,   W' = F_x W + F_ww[α, β],      α = (U, u, 0),  β = (V, 0, d),   all 0 at the start.
+
+For any p with p = 0 at the end, for example the slope of a learnt worth of places, and H = r + p'·F with p' held fixed,
+
+    u'L d  =  Σ H_ww[α, β]  +  Σ (H_x − p)·W.
+
+The last sum is what a wrong worth of places costs; with p = H_x worked backwards it is 0. For all of ψ at once, one forward pass of V and one backward pass do: ṗ = H_xw β + F_x' ṗ' and Ld = Σ (H_ψw β + F_ψ' ṗ').
+
+- **No other walk is needed, but the slopes of the true step are.** Foretelling the landings exactly says nothing about them. Errors in the first and second slopes of the body enter, carried along by U and V, which can grow with the length of the walk.
+- Contacts need the slope of the contact event itself.
+- It is the slope for the rule that was in fact running at each turn, not for a later one put in its place.
+
+So lived rows fix L only as far as the belief gets the body's slopes right. In `../THEORY.md`, slopes of a learnt landing agreed with the true ones at cosine .43 to .70 only.
 
 ## Which doubt a try resolves: line and leftover
 

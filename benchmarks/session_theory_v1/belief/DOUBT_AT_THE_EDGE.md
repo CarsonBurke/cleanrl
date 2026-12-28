@@ -77,7 +77,7 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 
 ## Measured: a line plus an unknown function, all beliefs on the same rows
 
-(Neon, job 49286, guesses written first.) Every belief learns from the same 8,192 rows of the poor life (the net from all 90,000) and foretells the better gait's true places one step at a time. The function has a Matérn kernel that dies off with distance; sizes and lengths are set by own rows only. z is how many of the belief's own standard deviations the true pay lies from its promise, summed over one episode.
+(Neon, job 49286, guesses written first.) Every belief learns from the same 8,192 rows of the poor life (the net from all 90,000) and foretells the better gait's true places one step at a time. The function has a Matérn kernel that dies off with distance; sizes and lengths are set by own rows only. z is how many of the belief's own standard deviations the true pay lies from its promise, summed over one episode (true 9.52 and 5.88 there; the promises in the table are over 20,000 rows). The last layer and all-weights beliefs use a net already trained on far more rows, which favours them.
 
 | belief | v4 → TD7: own next rows, nats a turn (lower is better) | miss over stated | pay promised (true 10.0) | z | stuck → good twin: own next rows | miss over stated | pay promised (true 5.8) | z |
 |---|---|---|---|---|---|---|---|---|
@@ -90,10 +90,28 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 
 - **Line + function has the smallest z in both pairs,** 8 to 30 times smaller than the last layer's. The same order holds for the difference in pay between the better gait and the present one.
 - **It is still not enough.** The price in `WHEN_A_TRY_PAYS.md` goes with 1/Φ̄(z): about 4,300 at 3.5 and 2 billion at 6.1. So the bound says nothing useful for either pair.
-- **What the untested suggestion above got wrong:** the promise is not simply the line's. In the second pair the function took over part of what the line would have explained, and the promise fell from 5.0 to 3.6.
-- **Own next rows pick the wrong belief.** They prefer all weights of the net, by 3 to 6 nats a turn, and that one is 2 to 4 times further out in z. How well a belief foretells the next step of its own life does not say how honest it is after a leap.
-- **Being told is quick.** After 100 rows of the better gait every belief but the line and the net's last layer has the episode's pay within about 11%. The surprise of the first 1,000 rows is still 121,000 and 43,800 nats for line + function.
+- **What the untested suggestion above got wrong:** the promise is not simply the line's. It fell from 9.6 to 8.9 and from 5.0 to 3.6. A likely reason, not tested, is that the function takes over part of what the line would explain.
+- **Own next rows are not a safe guide to the honest belief.** They prefer all weights of the net, by 6.0 and 3.0 nats a turn, and that one is 4 and 2 times further out in z. They did give a hint: its miss over stated on own rows was 1.42 and 1.33, against .86 and 1.01 for line + function.
+- All weights fitted around the net's own forecast did worse still, z = 20.9 and 17.9.
+- **The mean is told quickly, the certainty is not.** After 100 rows of the better gait every belief has the episode's pay within 7%, except the last layer in the first pair (18%). But for line + function miss over stated is still 10.3 and 7.2 after 5,000 rows, and the surprise of the first 1,000 is 121,000 and 43,800 nats.
 
-*Guesses for line + function:* promise within 15% (held in the first pair, −11%; failed in the second, −38%), miss over stated below 5 (held, barely), z below 4 (held, then failed), own rows foretold worse than by the net (wrong both times), surprise 3,000 to 30,000 nats (wrong both times).
+*Guesses for line + function.* The lead's: promise within 15% (−11% held, −38% failed), miss over stated below 5 (held, barely), z below 4 (held, then failed), own rows foretold worse than by the net (wrong twice), surprise 3,000 to 30,000 nats (wrong twice). Neon's file: promise 5–12% and 10–20% off (held, failed), miss over stated on pay below 5 (6.6 and 21.9, failed), surprise 5,000–25,000 and 2,000–12,000 (wrong twice).
 
 *Limits.* Two pairs, one learning run each. Pay is read at the better gait's saved places, not at places the belief would have foretold for it. HalfCheetah's pay is nearly linear in speed, which favours a line. An exact kernel on 8,192 rows is a reference, not something to run every turn.
+
+## Measured: hiding a region of own life shows what the next row does not
+
+(Neon, job 49287, guesses written first.) For v4 and the four twins, the 30% of own rows highest in one coordinate are hidden, every belief learns on 8,192 of the rest, and then foretells the hidden ones. The rank column compares the order of seven beliefs with their order on the first pair's better gait (1 = same). Scores are nats a turn, lower is better, means over five lives.
+
+| hidden | rank by own next rows | rank by hidden rows | line + function | function | all weights | last layer | lives where line + function beats all weights |
+|---|---|---|---|---|---|---|---|
+| high torso pitch | −.26 | **.90** | .4 | .8 | 313 | 1,542 | 5 of 5 |
+| high front-thigh angle | −.19 | **.69** | −14.2 | −14.3 | −14.0 | 6.4 | 3 of 5 |
+| high speed | .19 | .37 | −19.0 | −18.3 | −20.8 | −10.4 | 2 of 5 |
+
+- **Own rows left out by place do carry the news that own next rows miss.** They put the last layer below line + function in all 15 cases, and over the three cuts together line + function scores best, narrowly ahead of the function alone.
+- **Not on every cut.** On speed, the coordinate the better gait leaves by, they still slightly prefer all weights. Neon's guess of 3 to 5 lives there failed.
+- **They do not show how large the error will be.** On hidden rows the mean z of line + function is .5 to 1.7; at the better gait it was 3.5 and 6.1. A life can only hide leaps as long as those it has made.
+- The cuts are for measuring. An agent should not have them.
+
+*Limits.* Five related lives, one body, the order compared with one pair only, and averages over lives are ruled by the worst ones.
