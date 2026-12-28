@@ -322,3 +322,17 @@ With S of full rank, take the landing that really came, e = Y - f(a), and u = 1/
 has average exactly dJ. *Why:* moving every landing by f. + u turns the Gaussian for a into the Gaussian for a + da, since E[u e' + e u'] = S. ; M and P follow through the write. So one turn's own surprise carries the whole derivative, the worth of learning included. It needs no second derivatives and no landing that didn't happen. Checked on a two-number landing with a three-number belief and a made-up F (`bamdp/one_row_slope_check.py`).
 
 *What it needs.* The belief's forecast must be honest, in its variance and in how that variance changes with the act. The critic F must be fixed before the row is seen; one already taught on this very landing gives a biased slope. If S has lost rank, use a square factor L of constant rank and u = L. L^+ e. And it needs F_M and F_P: how the value answers to the belief's mean and variance. Nobody has yet learnt those in one life. Without them only the first two parts are left.
+
+## What it costs to act as if this turn taught nothing
+
+From the identity Q_b(a) = E_b Q_theta(a) - E[D(next) | a], consider the agent that always takes the act with the best E_b Q_theta(a), the told values averaged over the exact belief, and leaves D out. It still learns from every row. Let w_t be the *range over acts* of E[D(next) | a]: how much the worth of one turn's lesson can differ from act to act. Then
+
+    its loss <= the Bayes agent's loss + E sum_t w_t.
+
+*Proof.* Let a1 be its act and a* the Bayes act. Q_b(a*) - Q_b(a1) = [E_b Q_theta(a*) - E_b Q_theta(a1)] + [E D(next | a1) - E D(next | a*)]. The first bracket is at most 0 by the choice of a1, the second at most w_t. Sum the gaps over the life (`THEORY.md`, wrong prior, rough memory and imperfect rule). QED. No smoothness, bend or Gaussian belief is used.
+
+**So leaving out the worth of learning is cheap exactly where every act teaches about the same.** Where one row's worth is O(1/t) whatever the act, the extra loss is O(log T), the order of the unavoidable loss in many smooth bodies. Where a habit hides something, one other act can be worth a fixed amount at every turn, w_t doesn't fall, and the loss can grow like T.
+
+*It isn't always a fixed amount* (Astra; I had guessed it was). At birth fix pairs theta_t, eta_t ~ N(0, 1/t). Turn t shows Y = theta_t/sqrt(t) + a eta_t and theta_(t-1), and pays -(a - 1/sqrt(t))^2 - (b - sin theta_(t-1))^2. All is smooth and evenly bent, and every variance that matters falls like 1/t. Yet with u = sqrt(t) a, ignoring learning picks u = 1 while the best is near .68. That costs about .08/t each turn, log T in all, against an unavoidable loss of about .42/t a turn. The reading turns from one unknown to the other over acts only 1/sqrt(t) apart.
+
+*Limits.* The agent here averages the told agent's values exactly, which no agent has. A critic learnt from its own life estimates something else, and that error comes on top.
