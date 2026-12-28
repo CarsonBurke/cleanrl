@@ -288,3 +288,9 @@ Then for any solution u*, however many limits are met or left on the way,
 
 - So the error still squares at each step, with no smoothing and no margin from the limits needed. J may still be singular.
 - *Price:* no fixed list of running sums answers this for every u, since each row's switching point matters. The rows' (x_i, B_i, K_i) have to be kept; l_i changes whenever D does. D and A do not change when a limit is met.
+
+**The bend need not be known** (Astra; checked by hand, not refereed). Let u also hold the weights of the quadratic act terms, with g_i(u) and K_i(u) linear in u, K positive. H_i(u) = max_a over the box of a'g_i(u) − ½a'K_i(u)a is a maximum of functions linear in u, so it is convex, and its slope is read at the best act a_u alone. The same solve and the same error identity hold. Each bracket H_i(v) − H_i(u) − ∇H_i(u)'(v − u) is now exactly what the best act for v gains, under v, over the best act for u, and
+
+    ½|a_v − a_u|²_{K(v)} ≤ bracket ≤ ½|Δg − ΔK a_u|² in K(v)⁻¹,   limits included.
+
+So the learnt bend sets the size of the actor's step, and nothing else does. The price is again a pass over the kept rows: once the bend varies with place no fixed list of sums is enough. Where the learnt bend is not positive the guarantee is lost.
