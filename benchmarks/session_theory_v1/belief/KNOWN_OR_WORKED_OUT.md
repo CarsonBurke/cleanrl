@@ -57,16 +57,29 @@ Nothing was added to the pay. The agent tries when s√k < 1 and otherwise not a
 
 | life | mean return per 10 episodes | last 20 episodes |
 |---|---|---|
-| 1 | 2253 2716 3912 4255 4537 4854 5072 4939 5314 5306 | 5,314 |
-| 2 | 3239 4274 4471 4586 4636 4698 5290 5425 5777 5975 | 5,736 |
-| 3 | 1199 1415 1563 1649 1727 1743 1787 1798 1838 1788 | 1,811 |
-| 4 | 2637 3586 4138 4326 4606 5229 5522 5806 5583 6296 | 5,832 |
-
-(Read from the log, which dropped four to seven episodes of each life.)
+| 1 | 1350 2602 2445 4068 4363 4612 4931 4804 5271 5356 | 5,314 |
+| 2 | 2799 3747 3531 4526 4132 4696 5004 5335 5561 5911 | 5,736 |
+| 3 | 856 1353 1512 1614 1708 1736 1777 1791 1825 1798 | 1,811 |
+| 4 | 1198 3188 3958 4224 4452 4893 5427 5646 5918 5747 | 5,832 |
 
 - **One life against one life ranks nothing here** unless the gap is far larger than this spread. What this undoes is listed in `WHAT_IS_MISSING.md`.
 - It is not only a nuisance. The same learner, body and start end at 1,800 or 5,800. An agent that settles for good at a third of what its own twin finds has no working account of what it has not tried. The tapes differ after the first turns, so this does not yet say whether life 3 lacks the rows or fails to use them.
 
-## Next measurement
+## The belief is wrong about the better gait, and sure of it
 
-Train the body on a poor life's rows, turn by turn, and score its one-step forecasts, frozen, on the saved rows of a better gait. Good forecasts there mean the poor life's rows do not rule the better way out and point to working out. Bad ones point to what was never tried. One-step scores only: neither outcome proves a many-step promise. Lead's guess for the v4 tape at turn 50,000 against TD7's gait: error 3 to 6 times that on own rows, pay per turn promised at most 15% low (60%).
+(Neon, job 49281.) A body net learns row by row on one poor life (v4, 4.9 a turn at the end). Frozen at turn 90,000 it foretells one step at the saved rows of two TD7 lives, 10.0 a turn, given their true place and act. Three shapes of net:
+
+| body net | error on own rows | on the better gait | pay promised there (true 10.0) | pay promised at the nearest quarter (true 7.8) |
+|---|---|---|---|---|
+| v5's shape | .070 | 1.62 | 4.3 | 3.8 |
+| TD7's shape with its encoder | .088 | 1.85 | 6.2 | 5.2 |
+| TD7's shape without | .083 | 1.21 | 7.2 | 5.9 |
+
+- **All three wrongly foretell low pay, and more rows of the poor life hardly mend it:** v5's shape promised 4.3 at turn 20,000 too. Its forecast of the pay is off by 57% although pay is almost exactly forward speed less a small cost of the act, which it foretells to 1% on its own rows.
+- **They are sure of it.** With the noise learnt from own rows, the squared miss is 270 to 920 times what the belief states, thousands of nats a turn. A belief like that gives the better gait practically no weight, w ≈ 0, and none of the bounds with w promises anything.
+- The lead's guess (error 3 to 6 times, pay at most 15% low) was far off. So was Neon's on size (4 to 8 times, 15 to 35% low), right in direction.
+- The shape that foretells own rows best foretells the better gait's pay worst. **Own rows did not show this.** TD7's kind of net leans more towards the real body off the path. Whether that is why it earns more is a guess.
+
+What follows for the design: a belief must know that it does not know a place it has not been to. One noise level learnt on the path and used everywhere cannot. And the shape of the body net decides what is promised off the path, so it is part of the belief and not a detail.
+
+*Limits.* One poor tape, two better lives, one learning run per net. The rows are far from the poor life (speeds of 10 against at most 7), so this is a hard case; twins of one learner are next. True places were supplied, so this says nothing about a promise over many steps.
