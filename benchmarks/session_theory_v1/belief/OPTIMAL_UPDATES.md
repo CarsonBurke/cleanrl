@@ -519,3 +519,20 @@ with |x|²_K = x'Kx, and equality for a plain parabola away from the limits. The
 - *A warning the agent can compute* (Astra; pairings checked by hand). With R = (I − zA)⁻¹, U = R S R', q = s + zT R b, the pair misses to leading order the coefficient of z^{N−1} in z³[U T U + tr(TU) U] q/(1 − z). In the check above, largest entry, it gives .003 where the pair is off by .004, and .045 where it is off by .09. So a large value is a warning, while a small one proves nothing about the orders beyond.
 - *An endless honest worth may not exist.* With pay 1 a turn and a Gaussian gain γZ the terms grow like (2k − 1)!!(γ² Var Z)^k and the sum diverges for every γ > 0. A Gaussian belief always leaves some chance of a body that blows up. So the life must be finite, or the belief must know that the body is stable.
 - It is the worth of a way that does not learn from what it meets.
+
+**The same worth exactly, for any finite life** (Astra; proof followed by hand in part, checked by simulation; not refereed). With R, U, q as in the warning above and u = Rb, as a power series in z,
+
+    (1 − z) Σ_{n≥1} z^{n−1} v̄_n = u + Σ_{j≥0} z^{2j+1} j! [y^j] { det(I − 2y UT)^−½ (I − 2y UT)⁻¹ U q }.
+
+- v̄_N needs only the terms j ≤ (N − 2)/2: plain arithmetic on r by r matrices, no draw and no path. j = 0 is the first-order part, j = 1 the warning.
+- *Check* (r = 4, two million bodies; largest entry at 20 turns):
+
+  | covariance | simulated | this formula | pair | mean body |
+  |---|---|---|---|---|
+  | 4 | 4.1496 ± .0006 | 4.1494 | 4.147 | 4.104 |
+  | 16 | 4.378 ± .003 | 4.377 | 4.287 | 4.104 |
+  | 30 | 5.031 ± .012 | 5.028 | 4.480 | 4.104 |
+
+- *What it is.* The honest mean worth of a way that does not learn, when the body is linear in closed features and the belief Gaussian. With *The honest worth of an act from two place values* it gives the honest worth of any one act followed by that way.
+- *What it is not.* (1) The worth of a way that learns: what the agent would do with later news is not in it. (2) A cure for a wrong belief. A Gaussian belief gives some weight to bodies that blow up, and over a long life those few can rule the mean: the formula then reports the belief faithfully, and the belief is what is wrong. A real body is bounded.
+- Code: `checks/honest_worth_pair.py`, `checks/honest_worth_exact.py`.
