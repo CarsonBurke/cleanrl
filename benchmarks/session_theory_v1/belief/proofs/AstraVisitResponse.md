@@ -1,6 +1,7 @@
 # Reading the effect of a lasting change from one-step rows
 
-By Astra. Refereed; the last paragraph of section 3 is the referee's.
+By Astra. Refereed up to section 5; the last paragraph of section 3 is the
+referee's. The second read in section 4 and section 6 came later and are not refereed.
 
 A change of a whole rule can have a well-defined average effect even
 when multiplying the derivatives of one path is unusable. The question
@@ -216,6 +217,16 @@ not show that a walking agent has the needed score, that a change of
 any specified size will help, or that small errors in a learned body
 give small errors in the weak derivative.
 
+There is even an exact read on a single path in this example. In (8)
+u₀=0 and u_i(x)=sin x for i≥1, since the two preimages have opposite
+sines as well. Both the score and the velocity therefore represent
+the same derivative. Half of each applied to cos x gives
+−(cos² x+sin² x)/2=−1/2 at every later place. The halves here are
+chosen by the trigonometric identity. There is no general rule to
+weight two estimates equally. Replacing the dynamics by 2x+M a
+keeps every observation at t=0 identical and multiplies the answer
+by M. The response of the one-step law has to come from somewhere.
+
 ## 5. What changes on the places of older rules?
 
 Fix the target rule and its change. Suppose ν_i is the distribution
@@ -258,3 +269,94 @@ two-sided error statement concerns fixed functions and population
 averages. A target selected on the same record can introduce selection
 bias in sample versions. No horizon, replay schedule, or compensation
 for missing support follows from (9).
+
+## 6. What a single life supplies when the state contains the weights
+
+Let z_i consist of the physical place and the carried state of the
+learner, up to sufficient statistics. Include the information needed
+to judge the unknown body. If that is missing from the code, append
+the raw history to the carried state. At a fixed z_i change the rule and
+differentiate the transition once, including the change of the row
+and the write it induces. A change only to the initial weights instead
+enters μ_dot,0. In both cases later writes belong to the transitions.
+The same earlier change must not also be differentiated through the
+current weights in P_dot,i. Holding both pieces fixed may require a
+transition defined off the graph of visited pairs. Replacing weights
+by raw history instead changes the differentiation, as in (10).
+
+Three distinct requirements matter for using the formulas on data.
+
+1. **One-step response.** The scalar direction in the rule and its
+   write are given. The agent needs the derivative of conditional
+   mean pay and of the conditional expectation of each next test.
+   Knowledge of the write gives its derivative at a supplied row. It
+   cannot identify how a different act changes that row. Smooth
+   pathwise differentiation needs a valid exchange with expectation.
+   A contact with a jump can leave a boundary contribution. Even a
+   correct derivative almost everywhere can then miss the response.
+2. **Representability.** The observations must support the response
+   on the functions used. For example, if s exists and δ_i(h) is a
+   function of a smaller code c_i, the exact score it needs is just
+   E[s_i | c_i]. If only a projection of δ is a function of the
+   code, the dropped term is the pairing of s_i−E[s_i | c_i] with
+   the unrepresented residual. Formula (4) still applies when there
+   is no density. A moving deterministic memory can be singular even
+   for perfectly smooth physical visit densities. Then a transverse
+   derivative or another representation of its effect is needed.
+3. **Sampling.** Equation (6) uses moments of actual visits at the
+   relevant times. Sharing across times, starts or places must give
+   those moments, or (9) must account for the mismatch. A restart of
+   the body need not restart the memory. Full rank of one empirical
+   system gives a fit on that record. It does not bound its sampling
+   error, or its answer in a direction the tests omit.
+
+There is another exact representation in the special case of a
+smooth randomized policy with common support. Take the raw history
+H_i of issued acts and received rows. At this *fixed history* compute
+the derivative of the log density of the actual act,
+
+    b_i = d/dt log π_t(a_i | H_i) at t=0.
+
+This time the derivative includes the dependence of the current
+memory on the parameter through earlier writes at fixed rows. It is
+the derivative of a different conditional law from P_dot,i above.
+Assume the body given that history and act is parameter independent,
+including the pay, the initial raw state law is fixed, and density
+derivatives can pass through both the conditional normalizations
+and the pay integral. Then
+
+    ℓ = E Σ_i b_i [Σ_{j≥i} pay_j − h_i(H_i)].                         (10)
+
+Indeed differentiate the product of conditional densities and use
+E[b_i | H_i]=0 for past pay and any predictable h_i. Use the actual
+conditional act density, including how earlier rows reweight any
+unrecorded writer randomness. Alternatively include independent
+writer coins with fixed law in H_i if the act density stays regular.
+Exposed parameter-dependent draws need their own scores. Do not
+condition the act density on the draw that fixes the act.
+Thus even a singular distribution over internal weights may allow a
+read on raw histories. Its variance can be large. Deterministic
+commands on moving graphs do not meet this hypothesis. Formula (10)
+assumes the randomness already present in the acting law.
+
+For a precise sampling statement freeze the tests first. Let Y_i be
+the local reading in (3), including the starting term in the first
+reading if random. Write F_i for history before row i and
+W_i=E[Σ_{j≥i}Y_j | F_i], with W_N=0. Assume Y_i is known at F_next
+and all terms are square integrable. The differences
+Y_i+W_next−W_i have zero conditional mean. Orthogonality gives
+
+    Var(Σ_i Y_i) = Var(W₀) + Σ_i E Var(Y_i+W_next | F_i).             (11)
+
+This includes the correlations between visits. One cannot in
+general divide a one-row variance by the number of rows. Let the
+first fair sign X stay in memory, with pay t X on every turn. At
+t=0 the direct read of the slope is NX and its variance is N²,
+although the mean slope is zero. The doubling circle gives linear
+variance or even zero with other representations. The number of
+rows alone does not distinguish these situations.
+
+To use (11) for (10), first regroup its sum into adapted terms
+Y_i=(Σ_{j≤i} b_j) pay_i−b_i h_i(H_i). The conditional variances
+in (11) are population quantities. A single observed sum need not
+identify them.
