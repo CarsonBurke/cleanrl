@@ -80,11 +80,31 @@ KC is twice what not knowing the top costs a turn, and with a discount n is the 
 
 So rows must be priced together, over the way that follows. No spread, bonus or schedule is put in, and near the end of a life it stops by itself.
 
-- **In a sure world a level once known makes news cheap.** As S₀ → 0 the news of a departure does not shrink with the departure: with K = C = 1 and level variance 1e-8, an act .001 off costs 5e-7 and brings .495 a later use, if the landing's worth is known. So resting for ever is not best at a place that returns exactly, has later uses, a top inside the motor box that is still uncertain, and smooth pay, if a small departure does not stop the place from returning. No smallest best departure exists there: precision and roughness set the size.
+- **In a sure world a level once known makes news cheap.** Once S₀ is far below the square of the departure's effect, the news does not shrink with the departure: with K = C = 1 and level variance 1e-8, an act .001 off costs 5e-7 and brings .495 a later use, if the landing's worth is known. So resting for ever is not best at a place that returns exactly, has later uses, a top inside the motor box that is still uncertain, and smooth pay, if a small departure does not stop the place from returning. No smallest best departure exists there: precision and roughness set the size.
 - **On HalfCheetah two things set the price.** *How much the level changes between near-returns:* with variance q the news fails once n(KC)² < q; at a = .1, cost .005, a use gains .25 for q = .01, .005 for q = 1, .0002 for q = 20. *The unknown worth of the moved landing:* with the level nearly known and landing-slope variance 0, 1, 10 it gains .495, .249, .045. This comes back in full if the whole loop closes, since the loop's pay is then read.
 - *Where it fails altogether:* fine ripples or a kink at the top, a cliff that any departure falls off, a top surely beyond the motor limit.
 - *Limits.* Only this row's own effect, with a quadratic later loss. Dropped: that another act leads to other places, other later rows and other later uses, and that behaviour answers to the news. With an exact row, the tiny departure is only as good as the assumed smoothness near the top: an error of the quadratic form counts as R, and it must be small against the square of the departure's effect. At a motor limit a departure has a first-order cost too.
 - *This says when, from the memory's own write.* It is a condition and not yet a rule for the act in a body with many places.
+
+## Departures priced together
+
+*Astra's; closed forms checked by number in `checks/joint_departures.py`, not refereed.* Rows y_i = g + h_i − γh_{i+1} + K e_iθ, known costs taken off, e_i the departures, Ω the covariance of everything but θ over all rows before a use. One departure at row k is read against
+
+    S_k = 1/(Ω⁻¹)_kk,
+
+what is unknown in that row given all the *other* rows. Several supplied departures teach (K²)e'Ω⁻¹e about θ, cross terms included, and leave-one-out values must never be added up.
+
+- **Only contrasts teach.** With g unknown without bound and levels a walk of steps s² (γ = 1), what is learnt is K²Σ(e_i − ē)²/s². The same shift at every turn teaches nothing, however long it is kept: it looks like another g.
+- *What a row is read against* falls from s² + w (w the variance of g) to s² in a long walk, not further. If levels return towards a mean, h⁺ = ρh + step, with g and the first level known, it is s²/[1 + (j − 1)(1 − ρ)²], which goes to 0 with more rows. The same level met again lowers it, and a closed loop with g known cancels all levels.
+- *A sure world alone does not make news cheap.* What counts is the unknown in the level of the *moved* landing. If that is of the size of the departure, the news stays bounded away from complete however small the departure is; if its variance falls more slowly than the departure squared, the news goes to 0.
+- *A moved place can undo the news.* Pay g + aθ − ¾a², landing at a, next forced reading g + h + λaθ, then one use of θ, all of variance 1. The rows of a resting agent are the same for every λ, yet a small departure gains for λ = 0 and loses for λ = 1.
+- *A change shared by many places* (one direction in the weights, J_ih the departure it causes at place i) is judged by one sum over all its rows with cross terms, against ½Σγ^i|J_ih|² in K. So the question is about a change in weights and not about one act. This is for a change fixed beforehand; departures that follow what is being learnt also change what is read.
+
+## A belief with only local links is sure of averages before it has seen anything
+
+*Lead's; by hand, not refereed.* What a new way gains is an average over the places it visits of what the acts gain there. Take a zero-mean belief about those gains whose links die out with distance. Over m places far apart its sd for the average falls as 1/√m. So before any row it is already nearly sure that the average is 0, and rows elsewhere hardly change that. Real gains share causes across places, the same legs and the same motors, so their errors do not average away.
+
+If the belief does not know places apart beforehand, it must hold a shared part of unknown size: for an endless exchangeable set the average is itself random unless the belief rules that out. In a network the shared trunk is that part. *So how sure to be of a change of the way is set by what the places share, and one-step forecasts, which local links serve well, hardly test it.* Whether this is why the measuring belief of Part V is too sure has not been tested; its links there are long, so it may well not be.
 
 ## Other dangers
 
