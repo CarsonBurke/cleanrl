@@ -33,7 +33,7 @@
 
       0 <= Delta - Delta_after <= K A D A^T K^T.
 
-  So this forgetting can only make a row look *less* worth reading, never more. If X is unknown and Z known, the row X + M Z teaches all of X. Forget Z and it teaches 1/(1 + M^2) of it. In random cases that kept only B, half the lesson was hidden (median). Keeping the directions K A as well, at most rank(B) more for each row, keeps the lesson, the gain and the updated mean exactly. Which rows will matter later is not known in advance, so this is a repair for named rows, not a bound for a life.
+  So, while the reading B stays as it is, this forgetting can only make a row look *less* worth reading. If X is unknown and Z known, the row X + M Z teaches all of X. Forget Z and it teaches 1/(1 + M^2) of it. In random cases that kept only B, half the lesson was hidden (median). Keeping the directions K A as well, at most rank(B) more for each row, keeps the lesson, the gain and the updated mean exactly, if the mean is reset only along directions neither B nor K A reads. For several rows, compute each K A at the belief held when that row arrives, or stack the rows; taken each alone, the joint lesson can fall from 1 to .18. If B itself changes, none of this holds in general, and forgetting can then make a row look *more* worth reading (.36 remembered, .90 forgotten, with X unsure, Z known, row X + 3Z and B turned to .6X + .8Z). Which rows will matter later is not known in advance, so this is a repair for named rows, not a bound for a life.
 
 ## The failure to look for first
 
@@ -52,28 +52,26 @@ G being the later return: exactly the worth of the reading. In words: does more 
 
 **One life is too short to learn from it** (check-gain; `/var/tmp/oab/bodyproof/unsure/referee`). The multiplier has variance o/2 = 8.5 for 17 numbers. Without a discount the error of the life's average is about 2 sd of the one-step value error *however long the life*, and splitting by act is worse. In a moving body the average also mixes learning with place, and misses the fall in P. It can serve as a rare audit. It can't teach a critic.
 
-**A form that can't have the wrong sign.** Let the critic be a best over acts of a mean over the belief,
+**A form that protects one act, and no more.** (Refereed by check-rotation; an earlier version of this passage claimed too much.) Let the critic be a best over acts of a mean over the belief,
 
-    V(s, b) = max over d of E_b[ g(s, d, theta) ],
+    V(s, b) = max over d of E_b[ g(s, d, theta) ].
 
-with g free. Let d be the act chosen under the old belief and b' the belief after a row. Then E_b'[g(s, d, theta)] <= V(s, b') at every place and every row, since d is one of the acts in the max. So using a row never looks harmful to this critic, *whatever g it has learnt*. A critic that takes the spread as a free input has no such protection. It is the form the exact value has, not an added rule.
+Let d be the act chosen under the old belief and b' the belief after a row. Then E_b'[g(s, d, theta)] <= V(s, b') at every place and row, for any g, since d is one of the acts in the max. So at the place reached, choosing again is never judged worse than keeping the old choice, with whatever follows scored by the same g.
 
-In the example above, with none of the critics told K (`bamdp/best_of_means_check.py`):
+It covers the whole later life in two cases only: d is a whole plan and g its return in body theta; or every later value is an exact Bellman step under the exactly updated belief, ending in a best of means whose g doesn't read the belief. **A fitted later value that reads the belief can bring the wrong sign back.** Example: a right bet pays 1/2 and the later value is 1 when unsure, 0 when sure. The inequality holds everywhere and the critic still prefers not to learn.
 
-| Critic | Worth of a = 1 over a = 0 (truth +.50) |
-|---|---|
-| free function of the act | -.44 |
-| free function of the belief after the row | -.39 |
-| best of means, g fitted to what the last act really did | +.39 |
+*It has not been shown to work from one life.* In the example above (`bamdp/best_of_means_check.py`) this form gives +.39 where the truth is +.50, and critics free in the act or in the belief after the row give -.50 when fitted exactly. But there g was fitted **with the true theta shown to it**. With the belief's mean in its place and d equal to that mean, d theta and d^2 are the same column and g can't be found. The price of the act by itself has to come from pay seen at once, or from chance in the act.
 
-What this does not give:
+*It can be worse than a free critic.* It can't see harm even where its own g makes the later act harmful. Let theta = +-1 be fair, a first act tried half the time reveal it, and the later pay be u d theta + 2K with K hidden:
 
-- *The size.* K still leaks into g: the fitted price of d^2 is 1.27 where 1 is right.
-- *Protection for whatever else the critic reads.* If g may also read the earlier act or the age, the old confusion returns through them.
-- *Honest worth.* It is worth by the belief's own lights. A belief that is too sure sees too little of it.
-- *Acts valued for learning by themselves.* The present act earns credit for learning only if its value contains the *later* max under the *later* belief. A max over present acts alone has none.
+| Case | Best of means | Free critic | Truth |
+|---|---|---|---|
+| u = 1/3, P(K = 1) = 1/8 after a reveal and 7/8 otherwise | says +1/6, then plays d = -theta and gets -1/3 | says -7/6, doesn't reveal, gets 0 | +1/3 |
+| u = 0, first act random, after a reveal d = theta if K = 1, else -theta | says +1/2 and would pay for nothing | says 0 | 0 |
 
-It also moves the burden: g needs what the body would do under d, so the belief has to be honest about acts not taken. That is the part measured to hold for acts far apart.
+*The size has no useful bound.* The hidden history's worth can leak into g, which erases the lesson's worth or blows it up. In the example, refitting on the critic's own new acts and dropping old rows drives the worth to 0.
+
+What survives: under an honest belief the coefficient on the body's surprise, d (theta - m), can't be tied to history. Only the part that depends on d alone can.
 
 Astra's checks, all on lived rows: the row just written must be foretold with no miss and no spread; the full and the shortened memory must be compared on the same later rows; and value surprises must be regressed on the acts, with the rank of that regression reported, since rank zero means blind.
 

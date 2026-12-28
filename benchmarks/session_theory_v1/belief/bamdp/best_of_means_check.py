@@ -1,4 +1,6 @@
-"""A critic V(s,b) = max_d E_b[g(s,d,theta)] can't see harm in using a row, whatever g is.
+"""A critic V(s,b) = max_d E_b[g(s,d,theta)] can't see harm in re-choosing ONE act after a row, whatever g is.
+
+Part 2 fits g with the TRUE theta, which no single life shows, so it says nothing about learning g.
 
 1. For any g, any row and either belief: E_b'[g(d(b))] <= max_d E_b'[g(d)].  Pointwise, not on average.
    So E V(b') >= V(b) too when g doesn't depend on the row's landing.
