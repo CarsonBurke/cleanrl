@@ -1,6 +1,8 @@
-# Unusual acts emerge from remembering, with nothing added
+# When unusual acts emerge from return alone
 
-**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). The recursion, its growth with the life left, strict departure under uncertainty and the limit are proved in Lean (`bamdp/BamdpAstraTie.lean`), given the belief's moments before and after a reveal. That this body yields those moments is by hand. Independent review pending.**
+**Astra's result, by hand. Checked against a brute-force solution that does not use the formula (60 priors, up to 8 places: act sizes agree to the grid, values to 1e-9; `bamdp/depart_check.py`). The recursion, its growth with the life left, strict departure under uncertainty and the limit are proved in Lean (`bamdp/BamdpAstraTie.lean`), given the belief's moments before and after a reveal. That this body yields those moments is by hand. Independently reviewed; the smooth-body section is not yet.**
+
+In short: on a body where a departure shows its effect sharply, every unsure agent departs. On a smooth body it may take a strong enough tie or a long enough life, and even then the way there may not start with small steps.
 
 The question is the user's: does an agent that remembers what it did, and wants only a high return, come to do quite different things by itself?
 
@@ -10,6 +12,8 @@ One fixed, noise-free body and a row of T places. At each place a cue X (+1 or -
 
 - G, uniform on [-1,1], is what the habit gives there. It is not known beforehand, so a landing alone does not say what the act did.
 - Y is a fair sign, tied to the cue by one hidden number shared by all places: E[XY | rho] = rho.
+
+Given rho the products XY are independent over places, G is independent of everything else, and the cues say nothing about rho. That one number is shared by all places is given to the agent in its prior.
 
 A departure of size r = |a| reveals XY with chance r, and otherwise says nothing about rho. The habit never says anything about it.
 
@@ -22,11 +26,11 @@ Let m = E rho, and r_h the size of the best departure with h places left, under 
 the next belief being the one after XY is revealed. The act goes the way the cue and m point, either way if m = 0. From this:
 
 - **Any honest uncertainty makes it depart more than greed would**, whenever a place is left after this one. With two places left the excess is Var(rho)^2 / (2(1 - m^2)).
-- **It departs more the longer the life**, rising towards sqrt(E rho^2). A greedy agent uses |E rho|. The gap between the two is the uncertainty itself.
-- **It settles by itself.** As rho becomes known the two sizes meet, and what remains is the act that is best for the body.
-- **Only a belief sure that rho = 0 never departs.** A belief sure of a wrong nonzero rho departs, but never corrects it.
+- **At a given belief it departs more the more places are left**, rising towards sqrt(E rho^2). A greedy agent uses |E rho|, however well it remembers. The two squares differ by exactly Var(rho). So it takes memory *and* caring about later places.
+- **It settles by itself** in a long life, if the prior covers the truth. As rho becomes known the two sizes meet, and what remains is the act of an agent told rho.
+- **While places are left after this one, only a belief sure that rho = 0 stays home.** A belief sure of a wrong nonzero rho departs, but never corrects it.
 
-For rho = +1 or -1, equally likely, a greedy agent never moves: E rho = 0. The optimal one uses .5, .875, .992 of the full act with 2, 3, 4 places left. Over any length of life it loses less than 2 in total to an agent told rho at birth.
+For rho = +1 or -1, equally likely, a greedy agent never moves: E rho = 0. The optimal one uses .5, .875, .992 of the full act with 2, 3, 4 places left. Over any length of life it loses less than 2 in total, averaged over the two signs, to an agent told rho at birth.
 
 There is one objective, the return. No bonus, noise, schedule or trial rule appears anywhere.
 
@@ -46,7 +50,7 @@ q being the size of the departure taken. Trying a bit too much or too little cos
 
 primes for the code's values. With nothing forgotten it is within a factor 2 for every prior and every length of life. In 60 random cases the worst factor was 1.61. A memory with **three states** (leaning one way, the other, or neither) had a median of 1.31 and a worst of 1.61.
 
-**A memory may be honest and still never try.** Give the agent two places and a memory that can't hold what the first shows. The best agent *for that memory* never departs, since it could not use the answer. Its belief is then never wrong along its life, and it loses 1/4. So if acting and remembering are both learnt from return, "don't try" and "don't store" hold each other in place. What was seen has to be written because it is evidence, before any use for it shows up in return.
+**A memory may be honest and still never try.** Give the agent two places and a memory that can't hold what the first shows. The best agent *for that memory* never departs, since it could not use the answer. Its belief is then never wrong along its life, and for rho = +1 or -1 it loses 1/4 to the best agent with a memory. If acting and remembering are both learnt from return, "don't try" and "don't store" are a resting point: changing either one alone gains nothing, though changing both does. Training the memory to forecast what it saw does not remove this, because links that are invisible under the acts taken change no forecast. It goes away here if the write is defined for every *possible* observation, as Bayes' rule is.
 
 **Forgetting makes it try again.** If the memory survives each turn with chance z, and a loss of it is noticed, then
 
@@ -54,9 +58,30 @@ primes for the code's values. With nothing forgotten it is within a factor 2 for
 
 After a wipe an unsure agent departs again. This is the best that memory can do, and it costs in proportion to the length of life; keeping the answer doesn't.
 
+## On a smooth body the first step may not pay
+
+*(Astra, `proofs/AstraSmoothTie.md`; thresholds confirmed by brute force in `bamdp/smooth_check.py`; review pending.)*
+
+In the body above a departure is either revealed sharply or not at all, so tiny ones already teach something in proportion to their size. A smooth body is less generous.
+
+**An exact threshold.** Keep the body, but let the habit's landing G have a smooth density with location information J (1/sigma^2 for a Gaussian), and let rho be +delta or -delta. Let C_1 = 0 and C_h = (C_{h-1} + sqrt(C_{h-1}^2 + 4))/2. With h places the habit is the unique best way to live exactly when
+
+    delta^4 J C_h^2 <= 1.
+
+C_h grows like sqrt(2h), so a tie of any strength pays once the life is long enough. For sigma = 1/2 the brute-force agent stays home at .98 of the threshold delta and departs at 1.02 of it, for 2, 3, 5 and 8 places.
+
+**The habit can be a strict local best while something far off is much better.** Example: the first act s costs s^2 and lands at z, uniform but tilted by gamma S s^2 for a hidden fair sign S. The second act v then pays 2Sv - v^2 for W turns. The value of s over the habit is exactly
+
+    -s^2 + W gamma^2 s^4 / 3.
+
+Small steps lose whatever W is. The full step wins once W gamma^2 > 3, by as much as W allows. This holds with perfect memory and a perfect value. It needs the later value to be smooth in the belief: if the later choice is a sharp switch, the gain starts at s^2 and may pay at once.
+
+**So the objective is not the obstacle; following its slope can be.** An actor that only climbs from where it stands won't find such acts. It has to compare acts far from its habit, by the value its belief gives them. Quite different acts, not slightly different ones, are then what the objective asks for.
+
 ## What it doesn't show
 
 - The tie is one number, the same at every place. If it varies with the place, one departure teaches less.
 - A departure costs a^2 and nothing afterwards. A body that can fall adds a cost this body lacks.
 - The approximate memories above hold honest averages of what they stand for. A learnt memory need not.
 - The agent must hold the tie as uncertain. Section "One body can teach the link" of `WHAT_A_PRIOR_MUST_SHARE.md` says what that means; none of our HalfCheetah beliefs does it yet.
+- Which case HalfCheetah is in: whether its departures start to pay from small steps or only from large ones.
