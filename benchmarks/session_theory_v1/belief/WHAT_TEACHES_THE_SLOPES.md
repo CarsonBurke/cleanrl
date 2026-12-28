@@ -432,3 +432,24 @@ The widths are from job 49326, which takes the variance as one square and not as
 - *In three of four v5 cases its claim is nearer the truth than the life's own critic,* missing by .01–.06 against .08–.15. In v4 it is further off both times.
 - *It is not a repair.* In one case the mean body blows up. The kernel is a measuring device: it installs smoothness by hand.
 - Guesses. Lead: landing share above .5 in 5+ (60%), right on the raw landing (5/6), wrong on the critic's features (0/6); nearer than the older features' plug-in in 4+ (60%), right, 4/6; nearer than the critic in 3+ (30%), right, 3/6; forecasts within 10% in 4+ (55%), right; where they differ more the newer wins, no case. Neon: within 10% in 5–6 (75%), right; newer wins later 5–6 (80%), wrong, 3/6; pay share 6/6 (85%), wrong, 4/6; landing features 5–6 (75%), wrong; kernel 4–5 (65%) right, 3/6 (45%) right, radius ≥ 1 in 2–3 (60%), one true case; v4's 1.0000 is only γ = 1.
+
+**A belief straight on the worth of a way, rows taken as exact** (job 49327, part V; not refereed)
+
+No learnt body. Q^π under a kernel on raw places and acts, one fixed set of act draws used at every landing, no row noise, the scale learnt from the rows. Claimed gain a turn of the newer actor over the older, four v5 lives:
+
+| agent | true | life's critic | 4k rows | 16k rows | all rows | own sd, all | widths off, all |
+|---|---|---|---|---|---|---|---|
+| nudge1 15→19 | +.133 ± .006 | +.194 | +.167 | +.134 | +.133 | .006 | .0 |
+| nudge1 29→39 | +.106 ± .010 | +.191 | +.056 | +.079 | +.064 | .004 | 3.8 |
+| nudge2 15→19 | +.052 ± .003 | +.200 | +.064 | −.007 | −.010 | .003 | 14.9 |
+| nudge2 29→39 | +.116 ± .003 | +.193 | +.104 | +.085 | +.076 | .003 | 10.0 |
+
+Length scales from one-step forecasts. With those most likely under the pay rows themselves the claims at all rows are +.096, +.046, −.018, +.066, and 4.5 to 16.6 widths off.
+
+- *Nearer the truth than the life's critic in 4/4,* at every size and with both sets of length scales, but the sign is wrong in one from 16k rows on.
+- **Its certainty is false, and it gets worse with rows.** Within two of its own widths at 16k: 1/4 and 0/4. From 4k to all rows the claim falls in 3/4 with one set and in 4/4 with the other, and ends further from the truth in 2/4 and 4/4.
+- *It is not the noise law.* Fitting row noise gives a slightly larger sd and claims as wrong. It is not the scale either, which is learnt. The size of the misses against the law is, at all rows, 12 to 27 times what it should be with the first set and 4 to 29 with the second, so the law fits these rows badly, and that alarm can be read from the life itself.
+- *A joint belief over both ways* is surer still and further off.
+- One small sure body shows exactly this, claims that worsen with each exact row as the sd shrinks, when differences between acts are shared by many places and the belief has them separate (ONE_AGENT.md, "What no old row can see"). Whether that is the cause here has not been tested.
+- *Noise ablation of part U:* fitting row noise there changed the sd by less than 2× in 5/5, so its better honesty came mostly from the features and not from calling the miss fixed.
+- Guesses. Lead: no explosion (90%), right; within 2 sd in 3+ (60%), wrong, 1/4; nearer than the critic in 2+ (50%), right; right sign in 3+ (55%), right; noise smaller and worse in 3+ (65%), wrong, 0/4; ablation under 2× in 3+ (55%), right. Neon: no explosion (85%), right; within 2 sd 3–4 (70%), wrong; nearer 3/4 (60%), right side, 4/4; sign 3–4 (70%), right; noise 3–4 (75%), wrong; the pay rows' own length scales shorter in 4/4 (75%), wrong; ablation 4/5 (65%), right side.

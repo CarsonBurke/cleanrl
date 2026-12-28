@@ -100,6 +100,17 @@ what is unknown in that row given all the *other* rows. Several supplied departu
 - *A moved place can undo the news.* Pay g + aθ − ¾a², landing at a, next forced reading g + h + λaθ, then one use of θ, all of variance 1. The rows of a resting agent are the same for every λ, yet a small departure gains for λ = 0 and loses for λ = 1.
 - *A change shared by many places* (one direction in the weights, J_ih the departure it causes at place i) is judged by one sum over all its rows with cross terms, against ½Σγ^i|J_ih|² in K. So the question is about a change in weights and not about one act. This is for a change fixed beforehand; departures that follow what is being learnt also change what is read.
 
+## What no old row can see
+
+*Astra's; checked by number in `checks/exact_rows_worse.py`, not refereed.* A ring of m places, either act moves on one. The told way takes B, worth H_i. The lived walk took A, worth H_i + Z_i, so its exact rows are y_i = H_i − γH_{i+1} + Z_i.
+
+- **More exact rows can make a claim worse while its own sd falls.** Truth H = 0 and Z = δ everywhere, the belief has all H and Z independent with sds s and τ. Then with *every* row the claimed mean of H moves further from 0 and its sd shrinks. After the whole ring it is (1 − γ)s²δ/[(1 − γ)²s² + τ²], close to δ/(1 − γ) when τ is small, with an sd too small by about δ√m/τ. Nothing is wrong with the rows. The belief took one shared difference for m separate ones.
+- **The shared difference is invisible.** Add any U to every H_i and take (1 − γ)U off every Z_i. No row changes, and the told way's pay a turn changes by (1 − γ)U while the lived way's does not. So no score on old rows can say how large such a U may be, and no number of rows shrinks it.
+- *It is the same hole as "a higher g or a larger loss" below.* There the lived rows fix g less the mean loss. In both, what a better way is worth lies along a direction the lived way cannot see.
+- *What does teach it:* acts that truly differ, on the same loop, with its start and end held fixed. So a claim about a change should be graded there, not by how well more old rows are fitted. Even then one life shows one U, which says little about how large such things are in general: that is in the law one is born with.
+- *In general,* with exact rows L, claim a, belief covariance K, λ the weights of the rows and z = a − L'λ, truth less claim is exactly z'(Q − m₀), against a stated variance z'Kz. The width is honest only as far as Q − m₀ is typical of K along z. Learning one common scale from the rows does not change λ.
+- *Limits.* The lived walk here never takes B. Real lives have some spread in their acts, and old and new ways overlap, so how much of a real claim lies along the unseen direction is not known.
+
 ## A belief with only local links is sure of averages before it has seen anything
 
 *Lead's; by hand, not refereed.* What a new way gains is an average over the places it visits of what the acts gain there. Take a zero-mean belief about those gains whose links die out with distance. Over m places far apart its sd for the average falls as 1/√m. So before any row it is already nearly sure that the average is 0, and rows elsewhere hardly change that. Real gains share causes across places, the same legs and the same motors, so their errors do not average away.
