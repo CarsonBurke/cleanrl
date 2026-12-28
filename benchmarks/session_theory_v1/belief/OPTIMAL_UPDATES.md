@@ -454,5 +454,8 @@ Suppose a fixed way π keeps the features closed, E_π X = Dφ(s) with D known. 
       F − (J_1 − J_0) = d_0[(Ĝ − G) L_1 (h_1 − v)].
 
   So v should approach the *new* way's worth.
-- *No rate.* If F is larger than a proven bound on its error, the whole move pays, however long. A bare Newton step has no such proof.
+- *No rate.* If F is larger than a proven bound on its error, the whole move pays, however long.
+- *Slope and bend are not enough* (Astra; checked by hand). Example: one weight t in [−1, 1] is used twice, x₁ = t, x₂ = t x₁, with pay t − t²/2 and then −x₂². The worth is t − t²/2 − t⁴: slope 1, bend −1, and the full Newton step t = 1 loses 1/2. Without the last pay it has the same slope and bend, and wins 1/2. With slope s, bend −K and a third derivative within H along the way, the step s/K is safe if Hs < 3K². Without such a bound no positive step read from local facts alone is safe.
+- *Nor is the bend cheaper.* Reading J'' with errors that multiply needs four functions: h, h', and the first and second change of the visits. With L = I − γP, a(v) = r' + γP'v, b(v) = r'' + γP''v, u for h', ĝ and k̂ for the changes, it is d[b(v) + 2γP'u + 2ĝ(a(v) − Lu) + k̂(r − Lv)] (checked by number). The whole move needs two, v and Ĝ.
+- *Acts at their limits* need no special care in the whole-move equation, as it uses the acts really issued. A slope-and-bend formula must add a jump at every place where an act meets its limit.
 - *Limits.* The state must be sufficient, with the belief's own write in it if the body is hidden: one averaged body put in throughout is in general biased. The old visits must cover the new ones, or the features must be closed on the tests that matter. An error in the one-turn law enters to first order, d_0[(1 + Ĝ)(Δr_1 + γΔP_1 v) − Δr_0], and nothing multiplies it down.

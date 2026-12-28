@@ -305,7 +305,7 @@ The critic's features are frozen at the older checkpoint. Its sizes are fitted o
 | nudge1 ep39 | .09 | −.15 | .04 | .08 | .19 |
 | nudge2 ep19 | .05 | −.11 | −.04 | −.04 | .20 |
 | nudge2 ep39 | .12 | −.09 | −.03 | −.03 | .19 |
-| *mean abs(claim − true)* | | .29 | .35 | .33 | .13 |
+| *mean abs(claim − true)* | | .37 | .36 | .33 | .13 |
 
 - **Reading once is nearer the truth in two of six**, and much worse in v4.
 - **The older critic calls the newer actor worse than its own in all six, and it is better in all six.** Reading 4,000 to 10,000 rows of the newer ways seldom mends that: the sign stays wrong in five of six with fixed sizes. The life's own critic errs the other way. So a critic seems to favour the actor it was fitted beside. That is a pattern in 12 claims, not a tested law.
