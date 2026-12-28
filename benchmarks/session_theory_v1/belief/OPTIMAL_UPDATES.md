@@ -496,3 +496,13 @@ with equality for a plain parabola. The gain from a row is set by *what it says 
 - *The number of weights in the actor does not appear.* Only the number of directions in which the body is unsure *and* the act cares.
 - *A one-turn value target can throw the news away.* Example: a fair sign θ. A row shows θ and pays 0; then an act a in [−1, 1] pays aθ − a²/2. Knowing θ is worth 1/2, and the act should jump from 0 to ±1. But the target "pay + worth after" is 1/2 for either sign, so the critic's miss is zero in both. The row holds the direction and the miss does not. A critic of (place, act) with the belief as input has it; a scalar miss alone never can.
 - *Limits.* K must be known to hold between the two acts, so jumps to a quite different way are not covered. The gain counts one decision, and what later acts could still make of the row comes on top. The bound does not yet say how slow our lives are: that needs d, s and the doubt left in HalfCheetah.
+
+**What a one-number miss can carry** (Astra; checked by hand, not refereed). Same setting, z = K^−½ u the news about the slope in units of the bend, H = Cov z. Suppose the act is moved by a gain k, set before the row, times the critic's centred miss δ. The mean gain is exactly
+
+    ½ |E[zδ]|² / E δ²  −  ½ E δ² · |k − E[zδ]/E δ²|².
+
+- The second term is the price of a wrong gain. It is 0 at one value of k: *the right size of a write is a ratio of moments, not a rate to choose*.
+- The first is at most half the *largest* eigenvalue of H, while the row itself is worth up to half the *sum*. So when a row brings news in m equal and independent directions, a fixed gain on one miss gets at most 1/m of it, and it may get none (the sign example above).
+- A HalfCheetah row has 17 landing numbers and a pay. A learner that reads the whole landing can use up to 18 linear readings a row, one that reads the miss alone one. That is an upper limit on the factor and not a measured one: the directions may matter unequally or not at all.
+- *This is not a verdict on every critic update.* The gradient of a critic at the row's own place and act, and of its value at the landing, depends on the landing too. Such a write is more than a fixed gain on a scalar. Training again on the same rows brings no new independent miss.
+- *Without Gaussian rows:* if g is Gaussian with whitened covariance F and a reading Y carries I nats about it, the gain is at most λ_max(F)·I, and for d equal directions at most a share 1 − exp(−2I/d) of all there is to gain.
