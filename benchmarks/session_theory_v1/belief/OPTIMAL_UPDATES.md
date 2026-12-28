@@ -773,3 +773,7 @@ For Gaussian levels of covariance H and a prior C on g, the covariance left is U
 
   - Without rereading rows this is possible only along directions of change known while the rows came in, by keeping their products too. For any other direction it is not: a row with x = 0 and pay y ≠ 0 leaves no mark on w, yet dx = ±1 moves the mean either way. So an agent whose actor moves must keep its rows, or lose something. For one life of 100,000 rows that is small.
   - It moves the algebra and not the body: one belief over bodies does not in general give the same prior on w and the same V for each π.
+- **What one walk can and cannot tell about its own law** (Astra; first line checked by number, the rest by hand). With c = s²/(1 − ρ²) the row errors have covariances Γ₀ = c(1 + γ² − 2γρ), Γ_j = c(ρ − γ)(1 − γρ)ρ^{j−1}.
+  - *ρ and s² can be learnt* from one long walk: ρ = Γ₂/Γ₁ (or ρ = γ when Γ₁ = 0), if the shared part is a fixed number of features that the rows keep exciting. This is not a promise for a network whose features drift.
+  - *How far weights range beforehand cannot.* However many rows, they show one w. Two priors on w stay both possible for ever.
+  - *Nor, in general, what carries over.* With free weight covariance, part of the error can be moved between the weights and the levels without changing the chance of any row seen. The two then forecast differently at new places. No score on the rows decides it. This is what the older and newer features show on real lives, and it is why "optimal" is always optimal *for a law over bodies*.
