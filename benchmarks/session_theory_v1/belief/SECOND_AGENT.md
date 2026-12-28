@@ -920,6 +920,8 @@ Notes on the runs of the faded signs two passages above:
 - Below the life it was fitted to in 12 of 12, with 67 to 100% of acts at corners. The miss is nearly the same at every turn.
 - Three rounds of adding 5 lived episodes and refitting halve the gap in 0 of 4 at 90,000 and 50,000 turns and 2 of 4 at 16,000, mostly by a lower promise and not by more pay. Both pass rules fail.
 - Guesses. Lead: below v5 in 4/4 (right), promise above pay in 4/4 (right), gap halved in 3+/4 (wrong, 0/4), beats v5 in 2+/4 (wrong, 0/4). Neon: Pass A and B both fail (right), gap halved in only 1 or 2 of 4 (wrong, 0/4), v5 beaten in 0 or 1 of 4 (right).
+- *How it fails.* The fitted bend is not positive on 50 to 100% of the joints, so the best act is a corner. Six joints at ±1 hold the body still and cost .6 a turn, which is the −600. Promise and pay part at the same rate from the first turn on (half the gap at turn 500 in 48 of 48).
+- *How refitting fails.* In some lives the way hops to another corner and the promise stays. In others it stays at its corner, the new rows of −.6 pull on the one number ρ against the old rows of +5, the promise sinks towards the mean of the tape and the pay does not move.
 - This is one class (a free act slope). It says nothing yet on the class tied by the body.
 
 
