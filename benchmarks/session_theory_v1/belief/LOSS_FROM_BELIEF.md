@@ -56,4 +56,14 @@ The width has two parts: how far h is from solving the equation under the mean b
 
 **The factor N is real.** With chance p one of M hidden acts pays 1, otherwise none does. Only at the first place can one pay ½ to be told which. Trying acts blindly earns at most p N(N+1)/(2M), being told earns p(N − 1) − ½. With M much larger than N the difference is close to p N, although every ordinary place looks the same.
 
-So per turn of life, leaving out later learning costs at most about the width, and can cost a fixed share of it. It is harmless only when the bodies still possible agree closely about pay everywhere, not merely on the lived path. The supremum runs over places never visited, so for a net this is a way to think, not a number we can certify.
+So per turn of life, leaving out later learning costs at most about the width, and can cost a fixed share of it. It is surely harmless when the bodies still possible agree closely about pay everywhere, not merely on the lived path; it can be harmless otherwise. The supremum runs over places never visited, so for a net this is a way to think, not a number we can certify.
+
+## A body without noise
+
+(Astra; identity and example checked by hand.) A KL can be infinite after one wrong exact forecast, so measure the miss instead. Let the rows be exact linear readings y_t = A_t θ, the belief at birth Gaussian with mean m and covariance P, updated exactly, and A_t chosen in any way from earlier rows. Write the actual body as θ = m + P^½ v, e_t for the miss on row t and S_t for the variance the belief stated for it. Then on every single life
+
+    Σ e_t' S_t† e_t  =  | projection of v on the directions read so far |²  ≤  |v|².
+
+The misses of a whole life, measured in the belief's own stated uncertainty, have a fixed budget set at birth, however the agent steers. With condition 2 stated for misses (|D(p) − D(q)| ≤ L d |observed − predicted|) this bounds the cost of wrong forecasts over a life without any KL. The visibility condition remains.
+
+Linearity is doing the work. With θ uniform on [0, 1], true θ = 0 and rows f(2ᵗθ − 1), f smooth, 0 up to 0 and 1 from ½ on, the exact belief foretells more than ¼ at every turn and sees 0 every time. The misses never end, because the reading grows ever more sensitive. Motion can do that.

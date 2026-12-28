@@ -14,9 +14,9 @@ Suppose some rule σ comes within ε of the best under the truth, J_p(σ) ≥ V(
 
 The rule σ is only used in the proof. The agent does not look for it, and need not know p, C or w. σ is typically "live as if p were true, and go back to π_q's way once the rows contradict p". C is then what is lost before one can tell, plus what cannot be won back.
 
-**If C does not grow with the length of life, neither does the loss.** No condition says that the agent's habit must show its errors. A blind habit is ruled out by the maximisation itself.
+**If w stays fixed and C, ε and δ do not grow with the length of life, neither does the loss.** No condition says that the agent's habit must show its errors. A blind habit is ruled out by the maximisation itself.
 
-*Sharp example.* One place that always returns, T turns, a known safe act paying g, and an act that pays a > g under p and 0 under r. An agent that stays with the safe act must have w T (a − g) ≤ (1 − w) g. With pay in [0, 1] its whole loss is at most T(1 − w)/[wT + 1 − w], below (1 − w)/w for every T.
+*Sharp example.* One place that always returns, T turns, a known safe act paying g, and an act that pays a > g under p and 0 under r. An agent that stays with the safe act must have w T (a − g) ≤ (1 − w) g + δ. Take δ = 0. With pay in [0, 1] its whole loss is at most T(1 − w)/[wT + 1 − w], below (1 − w)/w for every T.
 
 ## When it has not
 
@@ -28,11 +28,11 @@ The right side is what q would pay to be told at birth which of the two holds. T
 
 - Three things carry an optimal-approximate agent: some weight on the truth (w), acts whose harm can be undone (C), and maximising a worth that contains the whole remaining life, learning included (δ). Good forecasts of the rows seen are not on the list. They enter through q being updated by Bayes' rule.
 - Trying new things comes out of the maximisation. No bonus, noise or stage is added.
-- An agent whose worth leaves out later learning or time left has a large δ, and the bound says nothing for it. That is every agent we have built.
+- An agent whose worth leaves out later learning or time left can have a large δ, and then the bound says nothing for it. Every agent we have built leaves both out. (It need not matter: with one place and a known body δ is zero.)
 
 ## What is open
 
 - δ is divided by w. An approximate maximiser is only covered if it is accurate on the scale of w. This is the hard part.
-- For a continuous belief take p as the bodies near the true one. w is then the weight of that neighbourhood and ε what its spread costs. In a body with many unknowns w can be tiny.
+- For a continuous belief take p as the bodies near the true one. w is then the weight of that neighbourhood and ε what its spread costs. In a body with many unknowns w can be tiny. The bound then holds on average over that neighbourhood. For the one true body θ add V(θ) − V(p) + J_p(π) − J_θ(π), which needs pay to change little between neighbouring bodies under the same rule. With exact continuous readings that can fail, since two close bodies are told apart and the rule reacts.
 - In HalfCheetah a new episode starts every 1,000 turns, so a fall costs at most the rest of an episode. That suggests a C that does not grow with life for a rule that can be judged within a few episodes. Not proved. A network can also damage itself by what it learns from a try, and resets do not undo that.
 - A network's update is not Bayes' rule, so q at birth does not fix what the agent does later. That gap sits in δ too.
