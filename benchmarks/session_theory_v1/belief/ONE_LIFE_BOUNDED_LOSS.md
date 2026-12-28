@@ -569,6 +569,21 @@ The right side is the miss of the value row on the rule's own path. An agent who
 
 **The limit of the act is part of the body.** On its back at episode 5 of B, 94% of the joint commands were beyond .95. The tanh at the end of the actor passed on only 3% of the slope there, against 63% upright, and the back's share of the actor's step was lost among the upright rows (cosine .10 with the whole step). Taking the tanh out of the way doesn't suffice by itself: with the nets frozen, moving the act straight up the learnt curve got it up in at most 3 of 32 starts, while the curve promised 62 a turn (`bamdp/hc_act_here.py`). The curve is wrong there too.
 
+**The box in place of the tanh (v3).** v2 with the act clipped to its limits and the outward part of the slope blocked there. Total 29,217, mean of the last 10 2,366, last 2,431: the best total so far, one seed. On the back 18 to 29% of the commands now sat at a limit and the issued acts varied widely. It still took about five episodes (4 to 9) to learn to get up, as in B. So the tanh was in the way, but it isn't why getting up takes so long.
+
+**How good are the agent's slopes?** One small write along its own slopes (.05 rms in the act), judged by 250 real turns from 96 lived places, at six checkpoints of A and B (`bamdp/hc_where_slopes.py`). Half the difference in return between the write and its opposite:
+
+| slopes taken from | A 5 | A 10 | A 19 | B 5 | B 10 | B 19 |
+|---|---|---|---|---|---|---|
+| whole life | −14 | −8 | 114 | −.7 | −19 | −4 |
+| last 1,000 places | −2 | 7 | 131 | −2.6 | 12 | −55 |
+| last 200 places | −.6 | 24 | 103 | −4.4 | 33 | −12 |
+| typical size of a random write | 12 | 12 | 71 | 4 | 17 | 21 |
+
+Sampling errors are 3 to 13, less in B 5. So a single write is hardly better than chance, wherever the slopes come from; the agent improves by making very many. Recent places did better at episode 10 in both runs, when the agent was learning to get up, and not reliably elsewhere.
+
+**Learning the slope of h from the derivative of the row.** Differentiating rho + h(s) = r̂(s,m) + h(f̂(s,m)) in s gives an equation for the slope of h alone, without rho and with as many rows as the place has numbers. A network was fitted to it at the lived places with the body and actor frozen (`bamdp/hc_costate.py`). At A 19 it beat the slope of h (196 against 134, and 144 against 114). At the other five it made no reliable difference or was worse, and in A 5, A 10 and B 5 it grew without settling. The learnt body stretches some direction by a factor of 4 to 9 in one turn, and nothing in the derivative row alone holds the size down. It isn't used.
+
 ## What pricing each act at the actual history guarantees
 
 (Astra's proof, independently refereed: `proofs/AstraPriceAtHistory.md`, `bamdp/BamdpAstraPrice.lean`.) Fix a rule m to compare with. At each turn price an act by the pay it is expected to bring, m being followed afterwards, less what m would bring from here, given everything seen. If every chosen act has a price of at least 0, the whole life earns at least as much as m on average over the prior. Errors in the prices cost at most their sum. This is the performance-difference identity averaged over the prior. It isn't nearness to the best agent, and single lives can still lose.
