@@ -74,3 +74,36 @@ The simulation takes the nearest allowed point where the proof clips the slope. 
 - **It lives on exact support**: no noise, a known disc, and chance right up to its edge. If the law is off by e, the allowed set can become empty; widening each interval by e keeps it valid but leaves an error of that order for ever. Least squares degrades gently.
 - **The form of the law is known.** Two unknown numbers in a known formula are far from HalfCheetah.
 - **New places do two jobs**: they centre the error, and they make the acts vary. On ground met again both can stop. Fresh places are enough, not necessary: independence can be weakened to conditional moments, and to a floor on the chance of coming near the disc's edge.
+
+## When a mistake shows on the act that made it (Astra)
+
+This case has any number of unknowns, places that move and never repeat, and no resets.
+
+**Body.** The landing is y = F0(x,a) + A(x,a) theta, with theta an unknown weight vector of any size and |A(x,a)| <= L. There is no noise.
+
+**Condition.** Whatever weights z the agent holds and wherever it is, the act it picks by them loses at most C |F_theta(x,a) - F_z(x,a)|^2 against the told agent, the difference being read *at that same act*. Example: the loss is the squared distance of the landing from a known target g(x), and under every z some act is forecast to hit it.
+
+**Write.** After each landing, make the smallest change of z that fits that one row.
+
+**Then the whole life's loss is at most C L^2 |theta - z_0|^2, for every length of life and every sequence of places.**
+
+*Proof.* Put e = theta - z. The write moves z by A^+ A e, the part of e that this row can see, so |e|^2 falls by exactly |A^+ A e|^2. The forecast error is A e = A (A^+ A e), so |A e|^2 <= L^2 |A^+ A e|^2. Each turn's loss is therefore at most C L^2 times what that turn removes from |e|^2, and |e|^2 can't fall below 0. QED.
+
+The same bound holds if z is the smallest change from z_0 that fits *all* rows so far, which is the exact Bayes mean for a Gaussian prior centred at z_0: that write moves z at a right angle to all it did before, so the squared moves again add up to at most |theta - z_0|^2.
+
+So here one cheap update per turn, with the weights as the only memory, is enough. Nothing is tried for the sake of knowledge, and the bound doesn't contain the number of weights. The write is the projection rule long known in adaptive control.
+
+Losses summed over a life in a three-number body with a drifting place (`bamdp/mistake_shows_check.py`; one body, one seed):
+
+| weights per number | noise | write | 100 turns | 1,000 | 10,000 | bound |
+|---|---|---|---|---|---|---|
+| 50 | 0 | one row | .075 | .143 | .236 | .735 |
+| 400 | 0 | one row | .014 | .029 | .048 | .735 |
+| 4,000 | 0 | one row | .001 | .003 | .004 | .735 |
+| 400 | 0 | all rows (Bayes) | .005 | .005 | .005 | .735 |
+| 400 | .05 | one row | .64 | 6.6 | 58 | none |
+| 400 | .05 | all rows (Bayes) | .05 | .21 | .49 | none |
+
+**What noise changes.** Fitting each row in full also fits its noise, so the loss grows with the life. (With noise the one-row agent also came to weights under which its aim no longer hit, so its 58 mixes both faults.) The Bayes write takes smaller steps as it grows surer. That levelling is what noise asks for, and without noise the one-row write does without it.
+
+**What it doesn't cover.** The condition is strong. It fails when a better act exists whose worth no row near the habit shows: the agent forecasts its own act perfectly every turn and loses 1.75 a turn for ever in the last check. It asks for a known target; when the best return isn't known, the error at the *better act not taken* enters the loss as well, and the proof has no hold on it. HalfCheetah's return is of that second kind. A network's landing is also not linear in its weights.
