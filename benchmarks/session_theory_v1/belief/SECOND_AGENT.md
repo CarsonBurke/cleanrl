@@ -6,7 +6,7 @@
 
 - **A narrow tape shows the slope in the act more readily than the bend.** The bend enters at second order. In Astra's draft the command still depends on it, so a mistaken prior on bend can move the command to a limit.
 - **A change is a change in shared weights,** judged by all the rows it touches with their cross terms, and not act by act.
-- **What a better way is worth is partly set by the law at birth.** Old rows cannot supply it. The first pass that truly differs, with its ends counted, is where a claim is to be graded.
+- **What a better way is worth is partly set by the law at birth.** Old rows cannot supply it. Nothing but a departure shows it. Astra adds: grade a claim on the first pass that truly differs, with its ends counted.
 - **Neither has a rule for when to depart.** Both can rest for ever on what they now think best. This is the largest open part.
 - Neither uses long products of learnt slopes.
 
@@ -15,29 +15,28 @@
 | | Astra | lead |
 |---|---|---|
 | believed in | the best way: g, H, loss below the top | the way now held: g, V, gain u'e over it |
-| old rows | one fixed fact about the body, with a local approximation that can age | the same row, read anew as e = a − p(s) changes |
-| g against loss | still open, left to the law at birth | gone for g, since the way held gains 0 over itself; what an untried change is worth stays unseen |
+| old rows | one fixed fact about the body, with a local approximation that can age | the same exact row, read anew as e = a − p(s) changes; the belief carried over to the new p is exact only to first order |
+| g against loss | still open, left to the law at birth | gone for g while the way held is the way lived; once p moves, its g rests on the form of A and the law at birth, as in the other draft |
 | the actor | no separate actor, the box maximum of the mean q | a way with weights, moved along the believed slope |
 | how far to move | at an interior maximum the move from m is (E K)⁻¹ E b, where b = c − Km | open: needs the bend, from how the slope changes as the way moves |
 | landing | one joint law with the pay | not in it |
 | independent level at each place | dropped | not used |
 
-Part W runs both on the same rows, net and step size: the best way's equation against the held way's. It tests the first row of this table. It does not test departures, nor the joint landing law.
+Part W runs both on the same rows, net and step size: the best way's equation against the held way's. It tests the first row of this table. It does not test departures, nor the joint landing law, nor either draft's rule for how far to move.
 
 *Cautions, by the lead.* With p moving, the held way's beliefs must move too, and doing that from the old belief is exact only to first order. Astra's square of the top's motion corrects the predicted row and its width but, as it says, still hides the direction under a law that does not know left from right.
 
-## A belief about worth alone is not enough: the landing has to be in it
+## A belief about worth alone is not enough: the landing has to be in it, or in the rows read again
 
-*Astra's, against the lead's draft; the example and the bend formula on it checked by hand, not refereed.* Place x, landing λa, pay xa − ½ka², way p_t(x) = t at every place. Then
+*Astra's, against the lead's draft; refereed, repaired; the move formulas also by number on a 6-place chain.* Place x, landing λa, pay xa − ½ka², way p_t(x) = t at every place. Then
 
     g_t = (λ − k/2)t²,   V_t = tx,   u_t(x) = x + (λ − k)t.
 
 - *At rest, t = 0, the worth of the way says nothing of λ:* g, V, u and K are the same for every λ, and so are the landings at act 0. Yet for k = 1 leaving pays when λ = 1 and loses when λ = 0.
-- *Watching the slope as the way moves does not save it.* (k, λ) = (1, 0) and (3, 2) have the same u_t(x) at every place and every t, and opposite bends of g, −1 and +1. The slope moves alike; the places visited do not. The slope of the whole pay, averaged over each way's *own* places, does tell them apart.
-- **So the lead's draft loses something for good if it holds only the worth of the way held.** One landing row at an act other than 0 shows λ here. The belief has to be on the body, landing and pay together, or on enough of how worth answers to a move, which is the same knowledge in other words.
-
+- *The slope alone does not save it, even watched as the way moves.* (k, λ) = (1, 0) and (3, 2) have the same u_t(x) everywhere and opposite bends of g, −1 and +1. The slope together with K does tell them apart.
+- **So a belief on the held way's worth is not enough by itself to say what a move will do.** Two things repair it here: a belief on landing and pay together, or keeping the rows with their landings and reading them again under the new way. With acts that vary and the right form for V and A, the second gives g_t exactly for every t. It needs that form, and it gives no forecast at places and acts the rows do not reach. If every act was 0, neither shows λ.
 - **A belief about the best way's worth alone fails too, already at the first slope** (Astra; checked by hand). Two turns, θ and Z independent standard normal and fixed for life. First pay −½a², landing Y = Z + (1 + λa)θ, last pay θb − ½b². Whether λ is +1 or −1, the told Q* is the same function of the body, −½a² + ½θ², and so is the whole worth of the resting way. The resting rows are the same too. Yet the best first act is worth −½a² + ½T(a), T = (1 + λa)²/[1 + (1 + λa)²], with slope +¼ or −¼ at rest. The sign of the best departure is decided by what an act makes the *landing* say about what matters later, which no belief on Q, of either kind, holds.
-- So the row to believe in is landing and pay together, with their covariance with the worth. This is what both drafts lacked at first and Astra's second has.
+- So the row to believe in is landing and pay together, with their covariance with the worth. Astra's second draft has this. Reading old rows again, as in the lead's, gives the worth of new ways but not what a new landing will *tell*, so it does not repair this one.
 
 **What has to be kept of a row.** (Astra; checked by number in `checks/news_by_channel.py`, not refereed.) Let Y be the row, landing and pay together, S its covariance before it is read, H the covariance of a later best act with it, K the bend there, all other rows held fixed. Its news for that use is
 
@@ -53,11 +52,11 @@ Part W runs both on the same rows, net and step size: the best way's equation ag
 
     slope of g:        μ[b]
     change of u:       −Kd + L Rb
-    bend of g (e = 0): μ[d'Kd + 2d'(change of u)].
+    second derivative of g: μ[d'Kd + 2d'(change of u)].
 
-L Rb is how the act changes what later turns gain from the move. It is a joint fact of landing and worth, and it is not a function of the old belief on worth.
+L Rb is how the act changes what later turns gain from the move. It is not a function of (g, V, u, K). **It is the act slope of a second critic whose pay is b, so rows with varied acts can teach it without a model of the landing.** So how far to move is itself learnable from lived rows, in principle.
 
-**Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. *So rest is a point where the objective is flat, whether it is the best place or not.* What decides is the bend, as in ONE_AGENT.md. No rule that follows first slopes only, however exact, leaves such a point by itself. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
+**Is there a pull away from rest in the objective itself?** For a supplied schedule the derivative of the news term in the way's weights exists in closed form where the readings are regular. At a way whose rows say nothing about the top it is 0, and if the whole problem is symmetric about rest every first derivative there is 0. **So if the way is also a flat point of its own mean worth, places moved included and no motor limit active, the whole objective is flat there, whether it is the best way or not.** Symmetry about rest gives this. What decides is then the bend. A rule that follows exact first slopes stays if it starts exactly there. If some direction bends upwards, a small disturbance grows, slowly at first: rest is then unstable (a strict saddle) and slow to leave, not a trap. Known names: Radner and Stiglitz's nonconcavity for the news, the turn-off phenomenon of cautious control for the agent that stops probing. Where the news is not regular, as with exact rows and a level already known, the derivative need not exist and this does not apply.
 
 ---
 

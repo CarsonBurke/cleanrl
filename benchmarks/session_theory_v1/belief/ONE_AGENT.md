@@ -115,29 +115,30 @@ what is unknown in that row given all the *other* rows. Several supplied departu
 
 ## All that the rows alone say is in closed loops
 
-*Astra's; checked by number in `checks/loop_contrasts.py`, not refereed.* Write the lived rows as r = g1 + BH − ℓ, H = V, row i of B being +1 at its place and −1 at its landing. With g and H unrestricted, everything the rows say about the losses is
+*Astra's; checked by number in `checks/loop_contrasts.py`; refereed, repaired.* Write the lived rows as r = g1 + BH − ℓ, H = V, row i of B being +1 at its place and −1 at its landing. With g and H unrestricted, everything the rows say about the losses is
 
     c'r = −c'ℓ   for every c with 1'c = 0 and B'c = 0,
 
-weights that sum to nothing and flow into each place as much as out of it. That is one number fewer than there are independent loops: the first loop prices g, each further one gives a contrast.
+weights that sum to nothing and flow into each place as much as out of it. Within one walk that is one number fewer than there are independent loops: one loop prices g, each further one gives a contrast. Across resets, if every loop has signed length 0, g is not priced and each loop gives a contrast. Losses are also ≥ 0, so if one loop's mean loss exceeds another's by δ > 0, it is at least δ.
 
-- **A life that never returns to a place exactly learns nothing about its losses from the rows alone,** however varied its acts. HalfCheetah's places are continuous, so all that is learnt there rests on what the belief says of levels at *near* places. So the law of V is not a detail of the critic. It decides what can be learnt at all.
-- *No loop length has to be chosen.* Paths of any kind and signed loops count, and each new return closes one. This is a fact about the rows, not a part to build.
+- **A life that never returns to a place exactly learns nothing about its losses from the rows alone,** however varied its acts. HalfCheetah's places are continuous, so all that is learnt there rests on what the belief says of levels: that near places are alike, or only that the span is bounded, which serves long stretches. So the law of V is not a detail of the critic. It decides what can be learnt at all.
+- *No loop length has to be chosen.* Paths of any kind and signed loops count, and each new return closes one. A repeat of the same row also closes a loop and in a sure world says nothing new, so what counts are loops that differ in their acts. This is a fact about the rows, not a part to build.
 - *Comparing two stretches* A and B by their mean pay leaves the levels at the four ends, b'H, of size at most span(V)·|b|₁/2, or 2·span(V)/n for two stretches of n turns. The sign of a difference in mean loss is certain once that is below the difference seen. Same start and end and same length: no end term, whatever happened inside. With a belief on the levels, difference variance V_Δ, end variance R, covariance t, the reading moves the difference by (V_Δ + t)/(V_Δ + 2t + R) of the miss and leaves (V_ΔR − t²)/(V_Δ + 2t + R). *So a loop that nearly closes is priced and not declared closed.*
 - *If both stretches visit the same places equally often* the tops cancel too, and the contrast is linear in the numbers of q even at motor limits. If not, the difference of the tops stays, and it may be the whole answer.
 - *An honest belief uses all of this by itself.* Reading contrasts by hand is a compression that drops what level laws and shared weights add, and must not be counted as extra evidence.
 
 ## How near places are tied, from the body and not from a smoothness setting
 
-*Astra's; one small body checked by number in `checks/near_places.py`, not refereed.* Sure body, a fixed smooth way, rows x₀…x_N, every allowed body landing where the lived rows did. With c_i the slope of the pay and A_i that of the landing, both in the place and with the way closed,
+*Astra's; one small body checked by number in `checks/near_places.py`; refereed, repaired.* Sure body, a fixed smooth way, rows x₀…x_N, every allowed body landing where the lived rows did. With c_i the slope of the pay and A_i that of the landing, both in the place and with the way closed,
 
     p_i = c_i + γA_i'p_{i+1},     V(x₀ + d) − V(x₀) = p₀'d + rest,   |rest| ≤ L|d|²/2 if |V''| ≤ L.
 
-So what is unknown about the difference of two near places is √(d'Cov(p₀)d), up to E[L²]^½|d|²/2. If the one-step slopes hang on shared θ with covariance P, the same backward pass gives J_i = ∂p_i/∂θ and the width is |P^½J₀'d| to first order. There is no length scale to set.
+So what is unknown about the difference of two near places is √(d'Cov(p₀)d), up to E[L²]^½|d|²/2. If the one-step slopes hang on shared θ with covariance P, the same backward pass gives J_i = ∂p_i/∂θ and the width is |P^½J₀'d| to first order. There is no length scale to set for V. How fast one-step slopes vary from place to place is still a smoothness statement, and it now sits in the law over bodies, as does L.
+- *It needs the slope at the last place,* or enough shrinking along the walk to forget it. With no discount, as in our design, only the body's own shrinking does that.
 
 - *It ties differences and not levels.* A constant is not seen by slopes.
 - **It needs a belief on one-step slopes shared across places, and one life does not supply that by itself.** Rest at x = 0 with x' = αx: the rows are the same for every α, yet a place .1 away is worth .06 or .45 (α = −.8 or .8, γ = .97, pay x). What was a smoothness setting becomes the law over bodies, which is where it belongs, but it does not go away.
-- *Long products of A_i may grow.* Even with bounded pay p can grow like 2^N. The learnt bodies here did blow up over long walks, so on HalfCheetah this is a real obstacle and not a remark.
+- *Long products of A_i may grow.* Even with bounded pay p can grow like 2^N, and there the bend L grows too, so the first-order tie holds only for very small |d|. The learnt bodies here did blow up over long walks, so on HalfCheetah this is a real obstacle and not a remark.
 - *These are slopes of V for the way lived.* In our equation V is that of the best way, and the exact recursion there adds the slope of the loss along the lived way, ∇ℓ(x, π(x)). It vanishes at the true best act and not at the top of our own mean.
 
 ## A belief with only local links is sure of averages before it has seen anything
@@ -149,7 +150,7 @@ If the belief does not know places apart beforehand (an endless exchangeable set
 ## Other dangers
 
 - **The rows cannot tell a higher g from a larger loss.** A gait that repeats one cycle at pay r fits its rows exactly with g = r + c and loss c a turn, for every c ≥ 0. On a repeated gait they fix only g less the mean loss. How much better the best way is, and where, comes from the law and from acts that differ. A repeat of the row adds nothing on it (Astra): the belief along the line of answers that fit stays the prior on that line. So optimism is free until an act refutes it.
-- **Acts in a narrow band hardly show the bend** (Neon; read by the lead). With a = m(s) + ε the loss is ½(m − top)'K(m − top) + (m − top)'Kε + ½ε'Kε. The first part depends on the place alone and hides in g and the levels. The second shows only the slope K(m − top). Only the third shows K itself, and at a spread of .1 it is about .005 K a turn. So K can shrink while the top runs off to the motor limits, at almost no cost to the rows. The slope is what a tape can teach. The top, the slope over K, is mostly the law's.
+- **Acts in a narrow band hardly show the bend** (Neon; read by the lead). With a = m(s) + ε the loss is ½(m − top)'K(m − top) + (m − top)'Kε + ½ε'Kε. The first part depends on the place alone, so g and free levels can hide it. The second shows only the slope K(m − top). The third shows K, but its mean looks like g too, and at a spread of .1 its variation has sd about .007 K a turn for each act number. So K can shrink while the top runs off. The first part then grows until the motor box caps it, and that is cheap as far as the levels can absorb it. Contrasts over the same places do not let them. The slope is what a tape can teach. The top, the slope over K, is mostly the law's.
 - *A false second solution.* World x' = x + u, pay −(x² + u²). V = −1.618x², u = −.618x solves the rows. So does V = +.618x², u = +1.618x, which runs away while promising more, with K > 0 too. **A bound on pay is not enough** (Astra): x' = x + a − ½, pay −a². True best is a = 0, pay 0. But also exactly pay = −¼ + x − x' − (a − ½)², which commands a = ½ and earns −¼, a level well inside the range of pays. Its V = x grows without end along its own way. What excludes such answers is that V stays bounded, or that what is left of V divided by the turns goes to 0, along *every* way that matters, or a true end or restart inside the equation. Then all solutions give the same best level and every greedy way reaches it.
 - *A wrongly high top* where no act was tried spreads through the rows. The agent then goes there and is refuted, one row a turn. Whether that is fast enough is unknown.
 - *One quadratic a place* cannot hold two good acts, and a level with one gait's V cannot show another gait.
