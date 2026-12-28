@@ -156,6 +156,7 @@ For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small err
 - A slower *actor* also settles it (in this example the edge lies between .1 and .3 of the critic's rate), but that is a rate to choose, and the belief's write needs none.
 - "Jump to the best act of the mean worth" is optimal for an honest belief. For a critic still partly fitted, the same jump can be what drives it away. Scaling each weight on its own, as Adam does, does not undo a correlation between weights.
 - At ρ = 1 the rows cannot part place from act and no write helps; only a better assumption or other rows do.
+- **This needs the fit to be exact.** With a centred prior of variance τ² on u and v alike, noise s², N rows and δ = s²/(Nτ²), the fitted leak is v/p = ρδ/[(1+δ)² − ρ²]. It is small when δ ≪ 1 − ρ, but close to ½ when 1 − ρ ≪ δ ≪ 1. If it exceeds k, the greedy actor still amplifies it (Astra; checked by hand).
 
 **When the way changes, the old worth can be carried over instead of learnt again** (Astra; checked by hand, not refereed). For one body let P_p be the law from one place-and-act to the next under way p, and G_p = (I − γP_p)⁻¹, a finite sum if time is in the state. Then Q_p = G_p r, and exactly
 
@@ -178,3 +179,7 @@ For 0 < k < ρ/2 both eigenvalues of D have positive real part, so any small err
 - The second has no first-order feedback from the actor at all, so nearby errors die out faster than any fixed rate.
 - The third has feedback only through the miss it leaves. A fixed Gaussian prior on one way's weights is not one prior on bodies, which is where that comes from.
 - All three statements are local. They do not say that the fixed point is good, that it is reached from far away, or that it holds for one shared actor whose slopes only cancel on average.
+
+**A fixed prior on one way's weights can be unstable even with well-spread rows** (Astra; checked by hand). One weight θ, prior precision 1, rows of precision 1, γ = 1. Two states have Q = θ. The first pays s and leads to a last act worth aθ − ka²/2, the second pays −s and ends. With p = θ/k the refit is θ⁺ = [(1−p)(s − kp²/2) − s]/[2 + (1−p)²], whose slope at 0 is −s/(3k): as large as one likes, of either sign. For s < −3k no smaller step settles it. The cause is the miss the fit cannot remove, times the change of the rows with p.
+
+**What to take from it.** Asking for the worth of a new way is not a new observation. The rows should be read once, into a belief about the *body* (pay and landing), and the worth of any way follows from that. A belief held directly on the weights of one way's worth reads the same rows again under each new way as if they said something new. In the two-turn body, a prior on what the last act earns, Y = αX + βa, read once, gives (u, v) = p(α, β) for every p, and if its mean already carries X rightly there is no leak at all.
