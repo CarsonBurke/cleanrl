@@ -8052,3 +8052,175 @@ life 0 n 10000, simulator lands within 5.8e-07, contact changes in 0.53 of test 
    by the simulator's sorting (description only), whole move, smooth near other: r 0.05 0.96 12.68 17.26; r 0.1 1.17 8.57 14.42; r 0.3 1.17 4.85 7.32; r 1 1.26 2.65 3.26; uniform 1.21 1.61 1.74
    life 0, r >= .3 and uniform, both parts, all turns and all fifths: fails (whole move r 0.3, whole move r 1, forward velocity r 0.3, forward velocity r 1)
    squared error over raw's: r 0.05 0.938, velocity 0.981; r 0.1 0.925, velocity 0.975; r 0.3 0.883, velocity 0.957; r 1 0.798, velocity 0.909; uniform 0.743, velocity 0.830; foretold over raw's: r 0.05 0.85, velocity 0.90; r 0.1 0.84, velocity 0.90; r 0.3 0.81, velocity 0.91; r 1 0.67, velocity 0.89; uniform 0.53, velocity 0.81
+== value_targets.py 0 (job 48813)
+   check 200 of 200, 200 of 35200; 3 s
+check: 200 places, worth 231.8, spread 70.7; target's noise 10.1, 0.021 of the square of the spread; draws that end going backward 0.16
+   lived 200 of 10000, 400 of 35200; 5 s
+   lived 2200 of 10000, 2400 of 35200; 28 s
+   lived 4200 of 10000, 4400 of 35200; 54 s
+   lived 6200 of 10000, 6400 of 35200; 80 s
+   lived 8200 of 10000, 8400 of 35200; 105 s
+lived: 10000 places, worth 64.6, spread 78.2; target's noise 14.3, 0.033 of the square of the spread; draws that end going backward 0.43; landings off the rows' by 2e-04
+   other 200 of 10000, 10400 of 35200; 130 s
+   other 2200 of 10000, 12400 of 35200; 154 s
+   other 4200 of 10000, 14400 of 35200; 177 s
+   other 6200 of 10000, 16400 of 35200; 200 s
+   other 8200 of 10000, 18400 of 35200; 225 s
+other: 10000 places, worth 58.7, spread 78.9; target's noise 13.9, 0.031 of the square of the spread; draws that end going backward 0.46
+   reached 200 of 15000, 20400 of 35200; 255 s
+   reached 2200 of 15000, 22400 of 35200; 287 s
+   reached 4200 of 15000, 24400 of 35200; 316 s
+   reached 6200 of 15000, 26400 of 35200; 344 s
+   reached 8200 of 15000, 28400 of 35200; 372 s
+   reached 10200 of 15000, 30400 of 35200; 400 s
+   reached 12200 of 15000, 32400 of 35200; 427 s
+   reached 14200 of 15000, 34400 of 35200; 456 s
+reached: 15000 places, worth 227.9, spread 76.3; target's noise 10.3, 0.018 of the square of the spread; draws that end going backward 0.18
+check against acts_worth.py's saved returns: mean gap 0.85 +- 0.82, gap over its foretold noise, root mean square 0.93; 468 s
+== value_targets.py 1 (job 48814)
+   check 200 of 200, 200 of 35200; 3 s
+check: 200 places, worth 97.0, spread 47.2; target's noise 5.7, 0.015 of the square of the spread; draws that end going backward 0.46
+   lived 200 of 10000, 400 of 35200; 6 s
+   lived 2200 of 10000, 2400 of 35200; 32 s
+   lived 4200 of 10000, 4400 of 35200; 62 s
+   lived 6200 of 10000, 6400 of 35200; 89 s
+   lived 8200 of 10000, 8400 of 35200; 117 s
+lived: 10000 places, worth 20.0, spread 15.3; target's noise 4.5, 0.087 of the square of the spread; draws that end going backward 0.20; landings off the rows' by 2e-04
+   other 200 of 10000, 10400 of 35200; 144 s
+   other 2200 of 10000, 12400 of 35200; 170 s
+   other 4200 of 10000, 14400 of 35200; 196 s
+   other 6200 of 10000, 16400 of 35200; 223 s
+   other 8200 of 10000, 18400 of 35200; 258 s
+other: 10000 places, worth 19.1, spread 14.3; target's noise 4.5, 0.098 of the square of the spread; draws that end going backward 0.20
+   reached 200 of 15000, 20400 of 35200; 290 s
+   reached 2200 of 15000, 22400 of 35200; 323 s
+   reached 4200 of 15000, 24400 of 35200; 357 s
+   reached 6200 of 15000, 26400 of 35200; 392 s
+   reached 8200 of 15000, 28400 of 35200; 426 s
+   reached 10200 of 15000, 30400 of 35200; 462 s
+   reached 12200 of 15000, 32400 of 35200; 492 s
+   reached 14200 of 15000, 34400 of 35200; 528 s
+reached: 15000 places, worth 89.1, spread 49.4; target's noise 5.6, 0.013 of the square of the spread; draws that end going backward 0.49
+check against acts_worth.py's saved returns: mean gap -0.07 +- 0.48, gap over its foretold noise, root mean square 0.98; 539 s
+== value_cover.py 0 (job 48816)
+   net on lived: 10000 rows, 750 steps, error / spread^2 on a fifth of its own episodes 0.085 (at the end 0.128); 23 s
+   kernel on lived: index 0.5, amplitude 0.41, noise 0.026 of the spread^2, evidence 0.911 a row, lengths 4.9 0.8 7.5 26 14 6 6.3 12 11 14 13 22 21 23 16 40 46; 200 s
+   net on other: 10000 rows, 1250 steps, error / spread^2 on a fifth of its own episodes 0.097 (at the end 0.125); 216 s
+   kernel on other: index 0.5, amplitude 0.44, noise 0.019 of the spread^2, evidence 0.771 a row, lengths 2.4 0.66 11 19 34 7.5 10 15 8.7 8.2 8.7 14 19 19 13 52 14; 406 s
+   net on reached, fold 0: 10125 rows, 4250 steps, error / spread^2 on a fifth of its own episodes 0.040 (at the end 0.044); 425 s
+   net on reached, fold 1: 9750 rows, 2250 steps, error / spread^2 on a fifth of its own episodes 0.054 (at the end 0.059); 441 s
+   net on reached, fold 2: 10125 rows, 1250 steps, error / spread^2 on a fifth of its own episodes 0.250 (at the end 0.309); 456 s
+   kernel on reached, fold 0: index 1.5, amplitude 1.7, noise 0.047 of the spread^2, evidence 0.736 a row, lengths 3.1 0.92 63 26 62 3.1 9.8 52 7.5 6.8 5.1 27 9.9 30 6 14 38; 631 s
+   kernel on reached, fold 1: index 1.5, amplitude 1.7, noise 0.061 of the spread^2, evidence 0.671 a row, lengths 4.2 1 59 93 42 3.8 11 56 6.3 7.3 4.9 23 9.6 24 8.2 11 57; 809 s
+   kernel on reached, fold 2: index 0.5, amplitude 3.5, noise 0.003 of the spread^2, evidence 0.163 a row, lengths 13 4.3 2e+02 1.2e+02 1.8e+02 8.3 12 1.2e+02 16 24 9.6 56 69 1.2e+02 9.6 23 1.5e+02; 989 s
+== life 0: branches that fall, act taken 0.057, uniform acts 0.083; pairs with no fall 0.91
+ALL PAIRS: 4000 pairs, true difference mean -8.88, root mean square 33.25, a' better in 0.37, the truth would gain 0.59 to 3.56 a choice
+   lived net               true landing       error/true 1.063 +- 0.053 | means out 1.144 +- 0.056 | corr 0.26 | sign 0.559 +- 0.0098 | picks a' 0.35 | gain a choice -1.32 +- 0.23 -> fails
+   lived net               belief's landing   error/true 1.108 +- 0.036 | means out 1.152 +- 0.041 | corr 0.12 | sign 0.501 +- 0.0099 | picks a' 0.47 | gain a choice -2.81 +- 0.31
+   lived kernel            true landing       error/true 0.878 +- 0.02 | means out 0.935 +- 0.023 | corr 0.27 | sign 0.544 +- 0.0096 | picks a' 0.33 | gain a choice -1.27 +- 0.25 -> fails
+   lived kernel            belief's landing   error/true 0.975 +- 0.018 | means out 1.028 +- 0.021 | corr 0.12 | sign 0.528 +- 0.01 | picks a' 0.35 | gain a choice -1.90 +- 0.31
+   other net               true landing       error/true 1.000 +- 0.049 | means out 1.067 +- 0.054 | corr 0.28 | sign 0.534 +- 0.01 | picks a' 0.40 | gain a choice -1.79 +- 0.3 -> fails
+   other net               belief's landing   error/true 1.167 +- 0.045 | means out 1.205 +- 0.051 | corr 0.12 | sign 0.487 +- 0.0094 | picks a' 0.49 | gain a choice -3.24 +- 0.38
+   other kernel            true landing       error/true 0.936 +- 0.032 | means out 0.955 +- 0.033 | corr 0.28 | sign 0.508 +- 0.011 | picks a' 0.49 | gain a choice -1.90 +- 0.29 -> fails
+   other kernel            belief's landing   error/true 0.998 +- 0.023 | means out 1.005 +- 0.023 | corr 0.16 | sign 0.497 +- 0.01 | picks a' 0.49 | gain a choice -2.60 +- 0.34
+   reached net             true landing       error/true 0.863 +- 0.064 | means out 0.919 +- 0.07 | corr 0.42 | sign 0.579 +- 0.0098 | picks a' 0.38 | gain a choice -0.86 +- 0.24 -> fails
+   reached net             belief's landing   error/true 1.384 +- 0.09 | means out 1.446 +- 0.097 | corr 0.04 | sign 0.503 +- 0.011 | picks a' 0.40 | gain a choice -3.89 +- 0.57
+   reached kernel          true landing       error/true 0.592 +- 0.035 | means out 0.636 +- 0.038 | corr 0.58 | sign 0.593 +- 0.0087 | picks a' 0.37 | gain a choice -0.43 +- 0.26 -> fails
+   reached kernel          belief's landing   error/true 1.086 +- 0.05 | means out 1.130 +- 0.052 | corr 0.12 | sign 0.531 +- 0.013 | picks a' 0.39 | gain a choice -3.11 +- 0.53
+   life's own critic       true landing       error/true 0.927 +- 0.0064 | means out 0.953 +- 0.0063 | corr 0.26 | sign 0.583 +- 0.0097 | picks a' 0.27 | gain a choice -1.15 +- 0.23
+   life's own critic       belief's landing   error/true 0.982 +- 0.003 | means out 1.001 +- 0.0033 | corr 0.03 | sign 0.544 +- 0.01 | picks a' 0.34 | gain a choice -2.36 +- 0.32
+   same number everywhere                     error/true 0.930 +- 0.0076 | means out 1.001 +- 0.00022 | corr -0.13 | sign 0.631 +- 0.013 | picks a' 0.00 | gain a choice 0.00 +- 0
+NO FALL IN EITHER: 3650 pairs, true difference mean -4.45, root mean square 13.48, a' better in 0.37, the truth would gain 0.23 to 3.45 a choice
+   lived net               true landing       error/true 3.228 +- 0.64 | means out 3.560 +- 0.77 | corr 0.13 | sign 0.553 +- 0.011 | picks a' 0.35 | gain a choice -0.95 +- 0.22
+   lived net               belief's landing   error/true 2.493 +- 0.39 | means out 2.764 +- 0.49 | corr 0.01 | sign 0.492 +- 0.011 | picks a' 0.48 | gain a choice -2.12 +- 0.21
+   lived kernel            true landing       error/true 1.522 +- 0.21 | means out 1.704 +- 0.26 | corr 0.14 | sign 0.538 +- 0.0098 | picks a' 0.34 | gain a choice -1.17 +- 0.21
+   lived kernel            belief's landing   error/true 1.480 +- 0.18 | means out 1.660 +- 0.23 | corr 0.03 | sign 0.522 +- 0.011 | picks a' 0.35 | gain a choice -1.64 +- 0.21
+   other net               true landing       error/true 2.692 +- 0.55 | means out 3.018 +- 0.67 | corr 0.17 | sign 0.528 +- 0.011 | picks a' 0.39 | gain a choice -1.26 +- 0.22
+   other net               belief's landing   error/true 2.836 +- 0.54 | means out 3.128 +- 0.66 | corr 0.04 | sign 0.479 +- 0.011 | picks a' 0.50 | gain a choice -2.34 +- 0.24
+   other kernel            true landing       error/true 1.992 +- 0.34 | means out 2.153 +- 0.4 | corr 0.11 | sign 0.495 +- 0.012 | picks a' 0.51 | gain a choice -1.91 +- 0.24
+   other kernel            belief's landing   error/true 1.629 +- 0.22 | means out 1.710 +- 0.26 | corr 0.04 | sign 0.485 +- 0.011 | picks a' 0.51 | gain a choice -2.21 +- 0.26
+   reached net             true landing       error/true 2.197 +- 0.39 | means out 2.460 +- 0.48 | corr 0.18 | sign 0.576 +- 0.0084 | picks a' 0.39 | gain a choice -0.56 +- 0.2
+   reached net             belief's landing   error/true 3.548 +- 0.76 | means out 3.938 +- 0.92 | corr -0.05 | sign 0.500 +- 0.011 | picks a' 0.40 | gain a choice -2.02 +- 0.29
+   reached kernel          true landing       error/true 1.611 +- 0.26 | means out 1.799 +- 0.32 | corr 0.27 | sign 0.585 +- 0.0083 | picks a' 0.38 | gain a choice -0.48 +- 0.24
+   reached kernel          belief's landing   error/true 2.309 +- 0.43 | means out 2.558 +- 0.51 | corr -0.02 | sign 0.532 +- 0.014 | picks a' 0.40 | gain a choice -1.52 +- 0.3
+   life's own critic       true landing       error/true 0.888 +- 0.018 | means out 0.960 +- 0.015 | corr 0.16 | sign 0.577 +- 0.01 | picks a' 0.26 | gain a choice -0.69 +- 0.18
+   life's own critic       belief's landing   error/true 0.988 +- 0.012 | means out 1.049 +- 0.02 | corr -0.01 | sign 0.541 +- 0.011 | picks a' 0.33 | gain a choice -1.52 +- 0.26
+   same number everywhere                     error/true 0.892 +- 0.025 | means out 1.002 +- 0.00049 | corr -0.14 | sign 0.629 +- 0.013 | picks a' 0.00 | gain a choice 0.00 +- 0
+VALUE ITSELF at the tested true landings: error over spread^2, act taken | uniform acts; chance a fallen branch is ranked below an unfallen one, any two branches | taken against uniform at one place, just one of them fallen
+   lived net               true landing       0.418 | 0.469 | 0.945 | 0.789 +- 0.048 of 142
+   lived net               belief's landing   0.355 | 0.374 | 0.913 | 0.754 +- 0.043 of 142
+   lived kernel            true landing       1.540 | 1.393 | 0.965 | 0.831 +- 0.042 of 142
+   lived kernel            belief's landing   1.587 | 1.405 | 0.938 | 0.824 +- 0.026 of 142
+   other net               true landing       0.305 | 0.363 | 0.927 | 0.796 +- 0.038 of 142
+   other net               belief's landing   0.274 | 0.320 | 0.901 | 0.725 +- 0.043 of 142
+   other kernel            true landing       1.038 | 0.876 | 0.964 | 0.866 +- 0.035 of 142
+   other kernel            belief's landing   1.002 | 0.843 | 0.943 | 0.803 +- 0.041 of 142
+   reached net             true landing       0.095 | 0.144 | 0.925 | 0.852 +- 0.034 of 142
+   reached net             belief's landing   0.146 | 0.243 | 0.856 | 0.592 +- 0.054 of 142
+   reached kernel          true landing       0.041 | 0.103 | 0.960 | 0.873 +- 0.038 of 142
+   reached kernel          belief's landing   0.095 | 0.197 | 0.875 | 0.620 +- 0.044 of 142
+   life's own critic       true landing       5.226 | 4.486 | 0.905 | 0.817 +- 0.047 of 142
+   life's own critic       belief's landing   5.230 | 4.452 | 0.856 | 0.775 +- 0.047 of 142
+this life: lived net fails, lived kernel fails, other net fails, other kernel fails, reached net fails, reached kernel fails ; 989 s
+== value_cover.py 1 (job 48817)
+   net on lived: 10000 rows, 1750 steps, error / spread^2 on a fifth of its own episodes 2.741 (at the end 3.056); 18 s
+   kernel on lived: index 0.5, amplitude 1.3, noise 0.077 of the spread^2, evidence 0.384 a row, lengths 6.8 4.2 10 19 8.5 4.4 7.9 23 11 20 16 15 21 49 15 25 31; 204 s
+   net on other: 10000 rows, 250 steps, error / spread^2 on a fifth of its own episodes 1.491 (at the end 2.086); 218 s
+   kernel on other: index 0.5, amplitude 1.6, noise 0.085 of the spread^2, evidence 0.153 a row, lengths 7.5 3.7 17 23 18 11 7.3 14 7.6 10 7.3 14 14 15 12 18 34; 400 s
+   net on reached, fold 0: 10125 rows, 2000 steps, error / spread^2 on a fifth of its own episodes 0.088 (at the end 0.106); 416 s
+   net on reached, fold 1: 9750 rows, 2500 steps, error / spread^2 on a fifth of its own episodes 0.098 (at the end 0.119); 433 s
+   net on reached, fold 2: 10125 rows, 2750 steps, error / spread^2 on a fifth of its own episodes 0.089 (at the end 0.108); 449 s
+   kernel on reached, fold 0: index 1.5, amplitude 0.65, noise 0.033 of the spread^2, evidence 1.021 a row, lengths 4.4 1.9 13 42 40 16 11 22 3.3 8.2 5.1 8.4 9.2 35 6.9 23 36; 631 s
+   kernel on reached, fold 1: index 1.5, amplitude 0.6, noise 0.030 of the spread^2, evidence 1.092 a row, lengths 4 1.1 14 20 39 9.8 12 32 3.8 11 6.9 10 12 52 9.3 20 51; 808 s
+   kernel on reached, fold 2: index 1.5, amplitude 0.75, noise 0.038 of the spread^2, evidence 0.974 a row, lengths 5.2 1.8 16 34 40 12 12 27 3.9 8.8 6.4 11 9.4 55 8.5 22 56; 973 s
+== life 1: branches that fall, act taken 0.405, uniform acts 0.440; pairs with no fall 0.41
+ALL PAIRS: 4000 pairs, true difference mean -4.01, root mean square 13.54, a' better in 0.41, the truth would gain 1.63 to 3.04 a choice
+   lived net               true landing       error/true 1.058 +- 0.027 | means out 1.066 +- 0.032 | corr 0.13 | sign 0.512 +- 0.009 | picks a' 0.53 | gain a choice -1.46 +- 0.26 -> fails
+   lived net               belief's landing   error/true 1.054 +- 0.021 | means out 1.051 +- 0.023 | corr 0.11 | sign 0.504 +- 0.0097 | picks a' 0.55 | gain a choice -1.71 +- 0.28
+   lived kernel            true landing       error/true 1.067 +- 0.021 | means out 1.100 +- 0.022 | corr 0.02 | sign 0.513 +- 0.011 | picks a' 0.44 | gain a choice -1.72 +- 0.29 -> fails
+   lived kernel            belief's landing   error/true 1.062 +- 0.017 | means out 1.100 +- 0.018 | corr -0.03 | sign 0.509 +- 0.01 | picks a' 0.45 | gain a choice -2.02 +- 0.3
+   other net               true landing       error/true 1.245 +- 0.042 | means out 1.250 +- 0.056 | corr 0.00 | sign 0.490 +- 0.0096 | picks a' 0.54 | gain a choice -2.10 +- 0.26 -> fails
+   other net               belief's landing   error/true 1.229 +- 0.026 | means out 1.228 +- 0.032 | corr -0.06 | sign 0.466 +- 0.0095 | picks a' 0.55 | gain a choice -2.62 +- 0.33
+   other kernel            true landing       error/true 0.997 +- 0.017 | means out 1.032 +- 0.018 | corr 0.07 | sign 0.531 +- 0.011 | picks a' 0.41 | gain a choice -1.31 +- 0.27 -> fails
+   other kernel            belief's landing   error/true 1.001 +- 0.013 | means out 1.046 +- 0.013 | corr 0.00 | sign 0.534 +- 0.011 | picks a' 0.37 | gain a choice -1.49 +- 0.26
+   reached net             true landing       error/true 0.819 +- 0.055 | means out 0.897 +- 0.054 | corr 0.44 | sign 0.585 +- 0.011 | picks a' 0.38 | gain a choice -0.07 +- 0.14 -> fails
+   reached net             belief's landing   error/true 1.089 +- 0.056 | means out 1.131 +- 0.052 | corr 0.20 | sign 0.560 +- 0.012 | picks a' 0.45 | gain a choice -0.91 +- 0.22
+   reached kernel          true landing       error/true 0.581 +- 0.041 | means out 0.637 +- 0.038 | corr 0.56 | sign 0.629 +- 0.01 | picks a' 0.35 | gain a choice 0.33 +- 0.14 -> passes
+   reached kernel          belief's landing   error/true 0.971 +- 0.033 | means out 1.019 +- 0.033 | corr 0.21 | sign 0.563 +- 0.012 | picks a' 0.46 | gain a choice -0.85 +- 0.22
+   life's own critic       true landing       error/true 0.992 +- 0.0078 | means out 1.002 +- 0.0093 | corr 0.07 | sign 0.521 +- 0.011 | picks a' 0.48 | gain a choice -1.35 +- 0.21
+   life's own critic       belief's landing   error/true 1.026 +- 0.0058 | means out 1.035 +- 0.0066 | corr -0.06 | sign 0.483 +- 0.01 | picks a' 0.50 | gain a choice -2.42 +- 0.32
+   same number everywhere                     error/true 0.915 +- 0.016 | means out 1.002 +- 0.00044 | corr -0.20 | sign 0.591 +- 0.015 | picks a' 0.00 | gain a choice 0.00 +- 0
+NO FALL IN EITHER: 1659 pairs, true difference mean -1.91, root mean square 7.83, a' better in 0.42, the truth would gain 1.17 to 2.69 a choice
+   lived net               true landing       error/true 1.289 +- 0.11 | means out 1.331 +- 0.1 | corr 0.14 | sign 0.517 +- 0.016 | picks a' 0.51 | gain a choice -0.58 +- 0.17
+   lived net               belief's landing   error/true 1.303 +- 0.099 | means out 1.334 +- 0.092 | corr 0.10 | sign 0.505 +- 0.014 | picks a' 0.51 | gain a choice -0.67 +- 0.17
+   lived kernel            true landing       error/true 1.233 +- 0.11 | means out 1.298 +- 0.11 | corr 0.06 | sign 0.530 +- 0.019 | picks a' 0.41 | gain a choice -0.71 +- 0.15
+   lived kernel            belief's landing   error/true 1.205 +- 0.085 | means out 1.271 +- 0.08 | corr 0.02 | sign 0.506 +- 0.016 | picks a' 0.39 | gain a choice -0.87 +- 0.13
+   other net               true landing       error/true 1.677 +- 0.14 | means out 1.700 +- 0.14 | corr 0.03 | sign 0.492 +- 0.014 | picks a' 0.54 | gain a choice -1.00 +- 0.17
+   other net               belief's landing   error/true 1.765 +- 0.12 | means out 1.797 +- 0.13 | corr -0.06 | sign 0.469 +- 0.016 | picks a' 0.53 | gain a choice -1.27 +- 0.21
+   other kernel            true landing       error/true 1.061 +- 0.081 | means out 1.122 +- 0.078 | corr 0.12 | sign 0.533 +- 0.021 | picks a' 0.37 | gain a choice -0.55 +- 0.19
+   other kernel            belief's landing   error/true 1.058 +- 0.058 | means out 1.121 +- 0.052 | corr 0.06 | sign 0.525 +- 0.017 | picks a' 0.32 | gain a choice -0.61 +- 0.16
+   reached net             true landing       error/true 1.366 +- 0.2 | means out 1.452 +- 0.2 | corr 0.26 | sign 0.567 +- 0.015 | picks a' 0.40 | gain a choice -0.01 +- 0.14
+   reached net             belief's landing   error/true 1.540 +- 0.19 | means out 1.614 +- 0.17 | corr 0.15 | sign 0.555 +- 0.014 | picks a' 0.42 | gain a choice -0.21 +- 0.13
+   reached kernel          true landing       error/true 0.892 +- 0.078 | means out 0.946 +- 0.071 | corr 0.35 | sign 0.603 +- 0.015 | picks a' 0.37 | gain a choice 0.28 +- 0.14
+   reached kernel          belief's landing   error/true 1.187 +- 0.074 | means out 1.250 +- 0.07 | corr 0.14 | sign 0.550 +- 0.014 | picks a' 0.42 | gain a choice -0.29 +- 0.15
+   life's own critic       true landing       error/true 1.029 +- 0.019 | means out 1.041 +- 0.018 | corr 0.05 | sign 0.524 +- 0.011 | picks a' 0.48 | gain a choice -0.73 +- 0.15
+   life's own critic       belief's landing   error/true 1.078 +- 0.017 | means out 1.095 +- 0.017 | corr -0.05 | sign 0.489 +- 0.011 | picks a' 0.46 | gain a choice -1.10 +- 0.18
+   same number everywhere                     error/true 0.945 +- 0.017 | means out 1.004 +- 0.0016 | corr -0.17 | sign 0.577 +- 0.015 | picks a' 0.00 | gain a choice 0.00 +- 0
+VALUE ITSELF at the tested true landings: error over spread^2, act taken | uniform acts; chance a fallen branch is ranked below an unfallen one, any two branches | taken against uniform at one place, just one of them fallen
+   lived net               true landing       1.081 | 0.971 | 0.425 | 0.523 +- 0.018 of 1303
+   lived net               belief's landing   1.040 | 0.933 | 0.415 | 0.512 +- 0.018 of 1303
+   lived kernel            true landing       1.362 | 1.253 | 0.572 | 0.509 +- 0.018 of 1303
+   lived kernel            belief's landing   1.338 | 1.247 | 0.571 | 0.496 +- 0.018 of 1303
+   other net               true landing       1.104 | 0.971 | 0.426 | 0.498 +- 0.016 of 1303
+   other net               belief's landing   1.053 | 0.939 | 0.423 | 0.489 +- 0.019 of 1303
+   other kernel            true landing       1.302 | 1.207 | 0.568 | 0.531 +- 0.018 of 1303
+   other kernel            belief's landing   1.269 | 1.196 | 0.559 | 0.517 +- 0.018 of 1303
+   reached net             true landing       0.056 | 0.053 | 0.378 | 0.552 +- 0.014 of 1303
+   reached net             belief's landing   0.079 | 0.073 | 0.368 | 0.518 +- 0.017 of 1303
+   reached kernel          true landing       0.032 | 0.037 | 0.377 | 0.565 +- 0.018 of 1303
+   reached kernel          belief's landing   0.061 | 0.062 | 0.366 | 0.527 +- 0.018 of 1303
+   life's own critic       true landing       1.120 | 1.032 | 0.408 | 0.489 +- 0.017 of 1303
+   life's own critic       belief's landing   1.113 | 1.032 | 0.403 | 0.470 +- 0.016 of 1303
+this life: lived net fails, lived kernel fails, other net fails, other kernel fails, reached net fails, reached kernel passes ; 973 s
+== value_cover.py read
+VERDICT: undecided: from reached places [(1, 'kernel', 'passes')]

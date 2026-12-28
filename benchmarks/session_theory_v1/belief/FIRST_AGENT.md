@@ -135,7 +135,7 @@ Astra's checks, all on lived rows: the row just written must be foretold with no
 
 ## What HalfCheetah says about the two-act difference
 
-Everything above needs the difference in value between two acts. After 10,000 lived rows neither the ordinary critic nor the belief's landing scored by a learnt value of places can tell two far acts apart, in two lives (THEORY.md, acts_worth). Handing over the true landing hardly helps, so the weak part is the value of places away from the lived path, not the belief about the body. That was the present value only, without any worth of learning. Until this difference can be learnt, no form of critic above can be put to use.
+Everything above needs the difference in value between two acts. After 10,000 lived rows neither the ordinary critic nor the belief's landing scored by a learnt value of places can tell two far acts apart, in two lives (THEORY.md, acts_worth). Handing over the true landing hardly helps. True returns at the lived places don't help either. True returns at places other acts reach do, but only with the true landing; the belief's landing loses the gain again. So the value away from the lived path and the finest part of the belief are both in the way, and the thing asked for, the worth of one act, is very small beside the differences between places. That was the present value only, without any worth of learning. Until this difference can be learnt, no form of critic above can be put to use.
 
 ## Without a bound today
 
