@@ -145,3 +145,29 @@ What this suggests, untested: a law that is a straight line plus an unknown func
 **It is a sign, not yet a bound** (Astra). Foretelling single steps at the true places is not the promise a fixed body makes about a whole walk. *Example:* two signs are shown, paid 1 if equal, against a safe .75. They are independent; the belief says they are the same. Frozen at the start and told only the place, it gives each sign its right chances. Its promise is 1 and the truth ½. (z of the pay would catch this, the step scores do not.) What bounds the loss is the score of each step given all answers so far, summed along *both* ways compared. A life has the rows of one of them.
 
 *Limits.* Five related lives on one body, one learning run each, with overlapping freezes: the 12 cases are nearer to four. "100 turns on" is 200 rows starting there. Later rows come from the agent's own later gaits, not from an unrelated one: at a better gait from another life z was 3.5 and 6.1.
+
+## Measured: does scoring far ahead make a belief honest by itself? In part.
+
+(Neon, job 49289, guesses written first.) One belief now holds all three candidates, line, fading function and all weights of the net, and own rows set their shares. A sets them by the usual evidence. B sets them by what earlier versions of the belief, frozen at a fifth, two, three and four fifths of the past, said about all later rows of that past. Nothing after the freeze is used.
+
+| 12 improving cases, rows this much later | B beats A | miss over stated A / B | mean size of z of pay A / B |
+|---|---|---|---|
+| 100 | 1 | 1.27 / .99 | 1.1 / .8 |
+| 10,000 | 6 | 1.63 / 1.31 | 2.6 / 1.7 |
+| 40,000 | **11** | 2.17 / 1.68 | 4.4 / 2.9 |
+
+| better gait, belief frozen at | pay promised A / B | z of the pay difference A / B |
+|---|---|---|
+| first pair (true 10.0), 20,000 | 6.1 / 8.9 | 12.3 / **3.3** |
+| 40,000 | 7.8 / 9.1 | 8.3 / **4.2** |
+| 90,000 | 8.5 / 9.5 | 5.4 / 4.7 |
+| second pair (true 5.8), 20,000 | 3.9 / 3.9 | 10.9 / 8.5 |
+| 40,000 | 3.4 / 3.7 | 10.4 / 10.4 |
+| 90,000 | 3.6 / 3.6 | **8.1** / 9.8 |
+
+- **On its own later life the far score helps, reliably.** It takes nearly all weight off the net's part for pay.
+- **At a gait from another life it helps only where the life had itself improved.** The second pair starts from the stuck life, whose past holds no leap to learn from, and there B does nothing or harm.
+- **It does not do the job alone.** Without the line B beats A in 5 cases of 12 and promises the better gaits' pay 16 to 74% too low. Even with it B is less honest far ahead than line + function without the net's part (miss over stated 1.68 against about 1, on the same freezes and distance).
+- So a far score is better than a near one, and the form still matters. What a life has not met, no score of that life can teach.
+
+*Guesses.* The lead's: B wins at least 9 of 12 far ahead (held, 11); z at better gaits about halved (held in two of six, failed over all); without the line B still beats A (failed, 5 of 12) and promises too little (held). Neon's: the usual evidence gives most weight to the net (failed: 72 to 90% went to the line for landings), 9 to 12 of 12 (held), z at least halved for the first pair at 90,000 (failed), little gain for the second (held), without the line at least 8 of 12 (failed).
