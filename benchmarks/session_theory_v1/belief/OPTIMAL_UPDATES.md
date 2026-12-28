@@ -196,15 +196,15 @@ Suppose the old mean is kept but its spread C is replaced by C̃. Let the next r
 
 Only the gains on what the acts read matter, not how many rows are held. *Example*, for an act that reads θ₂ alone. θ₁ is already known exactly, θ₂ has variance 1, and the spread is reset to the identity. One exact row of θ₁ + θ₂ then moves θ₂ by half of what it should, a loss of 1/8 at every later use. Using an optimiser's scale in place of C has the same danger: that scale is not evidence.
 
-**Belief in the state does not by itself make the critic stable** (Astra; checked by hand, not refereed). It removes the feedback through *changing acts* and nothing else. For a fixed full-state write, changing the acts by u changes the worth of way p by
+**Belief in the state does not by itself make the critic stable** (Astra; refereed). It removes the feedback through *changing acts* and nothing else. For a fixed full-state write, changing the acts by u changes the worth of way p by
 
     dQ_i(z, a) = E_p Σ_{j>i} γ^{j−i} ∂Q_j/∂a (z_j, p_j) · u_j,
 
 at most the product of two root-mean-squares summed over the later visits: the slopes still standing, and the act changes. It goes to zero as the slopes do. The other feedback runs through the target's *value*, γ(X'WX)⁻¹X'WY, and stays.
 
-*Example with nothing unknown, a perfect actor and every place visited.* The first state has feature 1, pays −1 and leads to a last state with feature 2 − 1.5a², which is also its pay. Q = θ·feature is exact at θ = 1. The old row there has a = 1. Refitting fully to the held target gives θ⁺ = (−1 + 2θ + .25)/1.25, so an error grows 1.6 times each round. Solving the present way's own equation does not have this feedback. What the held-target fit would need is that the critic's family can express, over the rows, the backup of every contrast that matters.
+*Example with nothing unknown, a perfect actor and every place visited.* The first state has feature 1, pays −1 and leads to a last state with feature 2 − 1.5a², which is also its pay. Q = θ·feature is exact at θ = 1. The old row there has a = 1. Refitting fully to the held target gives θ⁺ = (−1 + 2θ + .25)/1.25, so an error grows 1.6 times each round. Solving the present way's own equation does not have this feedback. What would be enough for the held-target fit is that the critic's family can express, over the rows, the backup of every contrast that matters.
 
-**How little of the belief has to be carried depends on what comes later** (Astra; checked by hand, not refereed). The two-turn body with unknown carry: the first act a costs ka²/2, then Y = αX + βa is seen, X = ±1 known. The worth of a against 0 is, given the belief:
+**How little of the belief has to be carried depends on what comes later** (Astra; refereed). The two-turn body with unknown carry: the first act a costs ka²/2, then Y = αX + βa is seen, X = ±1 known. The worth of a against 0 is, given the belief:
 
 | last turn | contrast | has to be carried |
 |---|---|---|
@@ -214,14 +214,14 @@ at most the product of two root-mean-squares summed over the later visits: the s
 
 So no fixed summary is right for every body, and the correlation of act with place on the tape is not one: it belongs to the experiment and not to the belief. If later acts still learn from Y, the summary must also be enough to update itself; answering today's contrast is not enough.
 
-**What a lossy memory costs has two parts** (Astra; checked by hand, not refereed). Let Z be the full next state, C the code the agent keeps of it (place and time included), H the true later worth, h = E_μ[H | C] over the reference visits μ. A given change of acts shifts the law of the next state by ν, with density s against μ.
+**What a lossy memory costs has two parts** (Astra; refereed). Let Z be the full next state, C the code the agent keeps of it (place and time included), H the true later worth, h = E_μ[H | C] over the reference visits μ. A given change of acts shifts the law of the next state by ν, with density s against μ.
 
 1. *Pricing a given change wrongly.* Exactly ν(H − h) = E_μ Cov(s, H | C), at most the rms of what C does not tell about s times the rms of what it does not tell about H. A critic with ĥ in place of h adds ν(h − ĥ). Any part of ν where μ never goes is not covered. So C needs to be right only for the shifts the agent will compare, not for all of the later worth.
-2. *Not being able to choose differently.* Even with perfect prices given C, the agent loses E[max_a Q(Z, a) | C] − max_a E[Q(Z, a) | C] at each choice. Let a fair sign θ be shown and then forgotten, and the last act earn aθ − a²/2. The first part is 0 there, and the loss is 1/2.
+2. *Not being able to choose differently.* Even with perfect prices given C, the agent loses E[max_a Q(Z, a) | C] − max_a E[Q(Z, a) | C] at each choice (Q the best worth with full memory, averaged over the agent's own visits; summed, a lower bound on the loss). Let a fair sign θ be shown and then forgotten, and the last act earn aθ − a²/2. The first part is 0 there, and the loss is 1/2.
 
 A memory judged by the first part alone can look perfect and still lose.
 
-**How stale may an exact solve be?** (Astra; checked by hand, not refereed.) Keep the critic's features, the rows and their weights fixed, Q_θ(s', a) = c(a) + y(a)'θ. For way p let A_p = X'W(X − γY_p), b_p = X'W(r + γc_p), and A_p θ_p = b_p. The stored solve used at each row i its own older next act p̄_i: Ā θ̄ = b̄. Then exactly
+**How stale may an exact solve be?** (Astra; refereed.) Keep the critic's features, the rows and their weights fixed, Q_θ(s', a) = c(a) + y(a)'θ. For way p let A_p = X'W(X − γY_p), b_p = X'W(r + γc_p), and A_p θ_p = b_p. The stored solve used at each row i its own older next act p̄_i: Ā θ̄ = b̄. Then exactly
 
     A_p (θ_p − θ̄) = γ X'W [Q_θ̄(p) − Q_θ̄(p̄)].
 
@@ -230,52 +230,55 @@ A memory judged by the first part alone can look perfect and still lose.
 - *Cost:* u needs only the change of Q at the rows' next places, no new solve, but it is still a sum over the rows.
 - *Not covered:* features that move. In a network they do, and that brings a first-order error of its own. Nothing here says the solution itself is good where the rows read A badly.
 
-**When the rows read the solve badly: two causes** (Astra; checked by hand, not refereed).
+**When the rows read the solve badly: two causes** (Astra; refereed).
 
 1. *The test is blind though the rows are not.* Change the 1.6 example: the last feature and pay are 1.25 − ε − (.75 − ε)a², the first feature is 1 and pays −.25 + ε, the last act was recorded at 1 and is best at 0. Then X = (1, .5), V = (−.25 + ε, .5), so X'V = ε while V'V ≥ .25. At ε = 0 the projected equation X'(Vθ − r) = 0 says nothing, yet the two rows give θ = 1 exactly. With a stored next act off by d the projected answer is ε/[ε + (.75 − ε)d²], so any small d can ruin it, even with slope 0 at the best act. Using V as the test cures this here, because both rows are exact.
 2. *The rows really do not say.* If Vz = 0 and l'z ≠ 0, θ and θ + z agree on every row and differ on the slope l'θ. Only a prior can fill this, and the doubt that remains should be kept.
 
-*For a body with sure physics (lead).* The Gaussian write feeds the actor back only through (dV)'We, e the miss left over. If the rows are exact and the family can fit them, e = 0 and that feedback is gone too, without the blind spot of case 1. So on HalfCheetah the write on V has the better claim in principle, as far as the critic can really fit its rows. With chance in the landing this argument fails.
+*For a body with sure physics (lead; repaired by the referee).* The Gaussian write feeds the actor back only through (dV)'We. If the rows are exact, the family can fit them, **and V fixes every weight**, that is gone too, without the blind spot of case 1. With fewer independent rows than weights it is not: the fit stays exact while the unseen directions move with the way. One exact row cθ₁ − γpθ₂ = r − γkp²/2 with p = θ₂/k and a N(0, 1) prior has miss 0 in every round, yet an error in θ₂ is multiplied by −γr/(c²k), 4 at c = k = γ = 1, r = −4. A network has more weights than independent rows, so this case is ours. And for γ near 1 and slow features V is small, so V'V can be badly read too. With chance in the landing the argument fails altogether.
 
 **Which contrasts have to be right together.** For a fixed way with law P and a wanted read LQ, the smallest set of linear reads that repeated backups keep closed, for any pay, is the span of L, LP, LP², … to the horizon. It can be one direction, if an act's effect dies in a turn. It can be as many as the turns left, if the effect keeps moving to new places. So the slope at the present act alone is not in general a cheaper thing to learn.
 
 ## A critic and actor kept exact at every row, with no learning rate
 
-(Astra's construction; the algebra checked by hand and by number. Not yet refereed.)
+(Astra's construction; refereed. Most of it is known: recursive least-squares TD, least-squares policy iteration, and policy iteration as Newton's method, Kleinman 1968 for the linear-quadratic case; from memory. The running sum U, which re-prices all old rows under a new greedy way, we do not recognise.)
 
-Let the critic be Q_w(z, a) = h(z)'w + a'B(z)u − ½a'K(z)a, with fixed features, a known bend K, and u = Lw the r numbers through which any contrast between acts depends on the d weights. Inside the limits the best act is K⁻¹Bu, and the next place is worth h'w + ½u'Tu, T = B'K⁻¹B. For each row let x be its feature including the act, y its pay plus the act's known cost, z = x − γh_next. Keep D = A⁻¹ with A = Σxz', and f = D Σxy, U = γD Σx⊗T. One new row changes them exactly:
+Let the critic be Q_w(z, a) = h(z)'w + a'B(z)u − ½a'K(z)a, with fixed features, a known bend K of the *whole* worth (what comes later included, the strongest assumption here), and u = Lw the r numbers through which any contrast between acts depends on the d weights. Inside the limits the best act is K⁻¹Bu, and the next place is worth h'w + ½u'Tu, T = B'K⁻¹B. For each row let x be its feature including the act, y its pay plus the act's known cost, z = x − γh_next. Keep D = A⁻¹ with A = Σxz', and f = D Σxy, U = γD Σx⊗T. One new row changes them exactly:
 
     k = Dx/(1 + z'Dx),   D ← D − k z'D,   f ← f + k(y − z'f),   U ← U + k⊗(γT − z'U).
 
-With a₀ = Lf and M = LU, the greedy critic solves u = a₀ + ½M[u, u]. The exact worth of the way now greedy at u is given by
+With a₀ = Lf and M = LU, the greedy critic solves u = a₀ + ½M[u, u]. The exact solution of the projected equation for the way now greedy at u, its true worth only if the family holds it, is given by
 
     (I − M[u, ·]) u⁺ = a₀ − ½M[u, u],   and then exactly   u* − u⁺ = ½ (I − M[u, ·])⁻¹ M[u* − u, u* − u].
 
 - **Every old row is re-priced under the present actor without being read again.** Nothing goes stale, there is no step size, and near the solution errors square at each step.
 - *Cost per row:* about d² + d r² + r³, the same at row ten and row ten million.
-- *Check by number* (d = 9, r = 3, two motors, 400 rows): the running sums agree with a batch solve to 1e-10; the error from u = 0 goes 2e-2, 7e-6, 3e-9 (rounding).
-- *Assumed:* features that do not move, a known bend, acts inside the limits, an invertible A. A limit reached changes the sums. r counts directions of slope over all places, not motors.
+- *Check by number* (d = 9, r = 3, two motors, 400 rows): the running sums agree with a batch solve to 1e-10; the error from u = 0 goes 2e-2, 7e-6, 3e-9 (this last from the starting A = 1e-6·I).
+- *Assumed:* features that do not move, a known bend, acts inside the limits, an invertible A. A is not symmetric, so 1 + z'Dx can pass near 0 and D blow up; the small starting A is no prior. A limit reached changes the sums. r counts directions of slope over all places, not motors.
 
 **The way can be dropped altogether** (lead; by hand and number). The trouble above was that a belief about *one way's* worth changes its meaning when the way does. The best way's worth has no way in it. For sure physics each row says one thing about it, once and for all:
 
     z'w − ½γ u'Tu = y.
 
-So a single fixed prior on w is one consistent starting point, and each row is read once, as a slightly curved equation. In the same body with a N(0, 1) prior, nine rows for nine unknowns give w to 1e-6, twelve to 1e-7.
+A fixed prior on w is one consistent starting point, if w is taken as independent of the landings, which is odd for a real body. The rows enter through fixed sums over (w, uu'), inside the limits. Fitting it by Gauss–Newton is not a new method: it is the Gaussian write above, redone at each new greedy way. The belief can have several humps, and a fit finds the one its start leads to. In twelve such bodies, nine rows for nine unknowns left 2 to 6 exact solutions (a start at 0 found the true one in 7), ten rows left one. In the one-weight example above, for s < −3k this one belief has two humps with 0 between them; for s > 3k only the step is too long.
 
 Limits of this second form:
 - It is the best worth in the *known* body. It does not value learning. For that, place must become (place, belief); the landing is then a matter of chance under the belief, squaring the miss is biased again, and the first form, which allows chance, is the one to use.
 - It leaves out what the landing says about the body beyond this equation.
-- The curved equation can have more than one solution when rows are few.
+- A fit gives a peak, not the mean, and the mean of w prices the best way as if the body were already told. With one row θ₁ − θ₂²/2 = −4, N(0, 1) priors and a last act earning aθ₂ − a²/2, the fit picks θ₂ = ±2.45 and earns −3 on average; the mean, 0, earns 0.
+- With chance in the landing its error does not go away (.42, .39, .41 at 400, 4,000 and 40,000 rows); that of the first form does (.16, .04, .01).
 
-**With the belief in the state, the running sums aim at the Bayes equation itself** (Astra; checked by hand, not yet refereed). Fix the full state (place, belief), the features and the prior before the row. If the Bayes worth lies in the family, with weights w* and u* = Lw*, then given everything up to and including the act taken, on average under the belief's own law of the landing
+**With the belief in the state, the running sums aim at the Bayes equation itself** (Astra; refereed). Fix the full state (place, belief), the features and the prior before the row. If the Bayes worth lies in the family, with weights w* and u* = Lw*, then given everything up to and including the act taken, on average under the belief's own law of the landing
 
     E[ x (y − z'w* + (γ/2) u*'T_next u*) ] = 0.
 
 The best act is taken *after* the landing, so its worth enters linearly through T and one landing per row is enough: no double draw, however the acts were chosen. One tape gives a noisy sample of this equation. It still takes rows that part the contrasts that matter, noise that averages out, a family that fits, and the right one of several roots. The w fitted on the same rows cannot be put in w*'s place in the line above.
 
+Two cautions (referee). The average is over bodies as the belief holds them: in one life the body is fixed, and the misses need not average to 0 over other lives of that same body; a wrong prior shifts the equation itself. And **one life says little about worth along the belief.** For a coin with a uniform prior, the summed squared spread of the belief's mean was .37, .71, 1.04 and 1.41 after 10², 10³, 10⁴ and 10⁵ turns: it grows like log n, where a place's grows like n. So the form aims at the right target, but one life may never pin it down along the belief. That part has to come from structure known beforehand.
+
 **Two different things, then.** With the prior on bodies given, the best worth over (place, belief) is one fixed function: finding w is *working out*, not finding out. What is found out about the body lives in the carried belief, written once per row. So the remark above on "one fixed prior on w" is about a starting point for the working out. Such a prior need not give the right chances for pay and landing, and it does not carry what a landing tells about other acts. Dropping the way takes away one moving target; it does not replace the belief about the body.
 
-**Acts at their limits** (Astra; checked by hand, not yet refereed). At the next place of row i let H_i(u) be the most of a'B_iu − ½a'K_ia over the box. For a bend k on each motor alone, with s = b'u, it is Σ [s² − (|s| − k)₊²]/(2k), and the act is clip(s/k). With l_i = γLDx_i the greedy critic solves u = a₀ + Σ l_i H_i(u). Let v be the exact worth of the way now greedy at u:
+**Acts at their limits** (Astra; refereed). At the next place of row i let H_i(u) be the most of a'B_iu − ½a'K_ia over the box. For a bend k on each motor alone, with s = b'u, it is Σ [s² − (|s| − k)₊²]/(2k), and the act is clip(s/k). With l_i = γLDx_i the greedy critic solves u = a₀ + Σ l_i H_i(u). Let v be the exact worth of the way now greedy at u:
 
     J(u)(v − u) = a₀ + Σ l_i H_i(u) − u,   J(u) = I − Σ l_i ∇H_i(u)'.
 
@@ -284,4 +287,4 @@ Then for any solution u*, however many limits are met or left on the way,
     J(u)(u* − v) = Σ l_i [H_i(u*) − H_i(u) − ∇H_i(u)'(u* − u)],   each bracket between 0 and ½|B_i(u* − u)|² in K_i⁻¹.
 
 - So the error still squares at each step, with no smoothing and no margin from the limits needed. J may still be singular.
-- *Price:* no fixed list of running sums answers this for every u, since each row's switching point matters. The rows' (l_i, B_i, K_i) have to be kept. D and A do not change when a limit is met.
+- *Price:* no fixed list of running sums answers this for every u, since each row's switching point matters. The rows' (x_i, B_i, K_i) have to be kept; l_i changes whenever D does. D and A do not change when a limit is met.
