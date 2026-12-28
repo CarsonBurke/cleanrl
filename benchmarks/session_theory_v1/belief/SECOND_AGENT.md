@@ -1173,11 +1173,11 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
 | lives at 100,000 turns | share of the last 90,000 turns on the back | pay |
 |---|---|---|
 | 7 lives (v5 1 of 4, without reach 4 of 4, with reach 2 of 4) | .94 to .99 | 1161 to 1967 |
-| 16 other lives, by the end mostly upright | early, .0 to .7 | 2991 to 7666 |
+| 22 other lives, upright by the end | mostly early, .0 to .7 by tenths | 2991 to 7666 |
 | 1 life (32 turns, g = .997) | falls back late, .9 | 338 |
 
 - Every episode starts upright. These seven lives turn over, learn to run on the back, and do so for 90 episodes or more, though the same learner earns three to four times as much upright. None of the seven came back.
-- So the comparisons above, four lives each, mostly count who fell over early. "Above v5 on four of four" stands as a count and says little about the lesson. Among lives that end upright, v5 has 5356 / 5911 / 5747, stretches of 8 or 32 turns 5703 to 7666 and one slow life at 4370. That is a hint, no more.
+- So the comparisons above, four lives each, mostly count who fell over early. "Above v5 on four of four" stands as a count and says little about the lesson. Among lives that end upright, v5 has 5356 / 5911 / 5747. With one turn and no discount there are 4083 to 6281 (four lives), and with stretches 2991 to 7666 (fifteen lives, middle one 5835). No ranking follows.
 - This is the case the whole work is about. The loss is some 4,000 a thousand turns for as long as the life lasts, and what is missing is knowledge the agent could get by acting: its critic says the back is best, from rows of its own clumsy upright turns. An agent that counts what it would learn, over the turns it has left, should pay a few poor episodes to find out. A better critic of the present rule cannot tell it that.
 
 **What this says about the agent.**
