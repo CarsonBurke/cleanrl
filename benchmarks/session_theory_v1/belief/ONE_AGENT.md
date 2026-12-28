@@ -53,27 +53,36 @@ For one row with loading v and variance S, let d = Pv/√S: the row takes dd' of
       d⁺ = (d − Ky)/√(1 + y'S⁺y),   or 0 if y is outside the range of S.
 
   So d is carried along with the write and the same b is summed. Exact for linear Gaussian readings on a common later schedule.
-- *They can differ entirely.* If the same fact is told again before any act can use it, the first telling has the whole share and nothing is lost without it. **Only the second is what an act is worth for its news.** A later reading can also turn d towards what matters more, so a trace factor on the share is not a substitute.
+- *They can differ entirely.* If the same fact is told again before any act can use it, the first telling has the whole share and nothing is lost without it. **Only the second can enter what an act is worth for its news:** as the difference between the row it brings and the row the greedy act would bring, later rows held the same. A later reading can also turn d towards what matters more, so a trace factor on the share is not a substitute.
 - *What this leaves out:* a different act also changes the places and rows that follow. And d has no summary in a few numbers that serves every use.
 
 ## When the objective itself leaves the top
 
-*Astra's closed form, the lead's consequence; checked by number in `checks/leaving_the_top.py`, not refereed.* Take one row, all others held fixed. For a later use j let P_j be the covariance from every other row before j, M_j = P_jB_jP_j, S_j = R + v'P_jv, R the variance of the reading. In units of pay the row brings exactly
+*Astra's closed form, the lead's consequence; checked by number in `checks/leaving_the_top.py`; refereed, repaired.* Take one row, all others held fixed. For a later use j let P_j be the covariance from every other row before j, M_j = P_jB_jP_j, S_j = R + v'P_jv, R the variance of the reading. In units of pay the row brings exactly
 
     F = Σ_j γ^j v'M_jv / (2S_j).
 
-The act moves v, by U = ∂v/∂a, which at an inner top is K times the slope of the top in the weights. So two cases:
+The act moves v, by U = ∂v/∂a, which at an inner top is K times the slope of the top in the weights, less the change of ∂V(s')/∂w that comes from the act moving the landing. The first alone is right only if the landing stays, or V's slope there is known. Two cases:
 
-- *The greedy row already says something about the top* (D_jP_jv ≠ 0). Then news has in general a slope at the greedy act, while the cost has none. If that slope is not 0, the greedy act is not best: a small enough departure pays.
-- *It says nothing* (D_jP_jv = 0 for all j). Then news has slope 0 and bend Σγ^j U'M_jU/S_j. **The greedy act stops being best, even locally, as soon as this bend exceeds K in some direction.**
+- *The greedy row already says something about the top* (D_jP_jv ≠ 0). Then news has in general a slope at the greedy act, while the cost has none. If that slope is not 0, a small enough departure pays, with all else held; the gain is second order in the uncertainty unless the row's own variance is small. The places the act moves add a slope of the same order, which can add or cancel.
+- *It says nothing* (D_jP_jv = 0 for all j). Then news has slope 0 and bend Σγ^j U'M_jU/S_j. **When this bend exceeds K in some direction, resting at the top for ever is not the best way:** one small departure, then going on as before, does better, if places and later rows are no worse for it.
 
 With one act number, a level g independent of the top θ, pay g + Kθa − ½Ka², C the variance of θ, S₀ that of the greedy row and n later uses that teach nothing themselves, this reads
 
     n (KC)² > S₀.
 
-KC is twice what not knowing the top costs a turn. So the objective leaves its best act when that cost, over the square root of the uses left, stands out from what is unknown about the level. No spread, bonus or schedule is put in, and near the end of a life it stops by itself.
+KC is twice what not knowing the top costs a turn, and with a discount n is the discounted count. So resting for ever loses when KC times the square root of the uses left exceeds √S₀, the spread of what is unknown in the greedy row.
 
-- **In a sure world a level once known makes news almost free.** As S₀ → 0 the news of a departure does not shrink with the departure: with K = C = 1 and level variance 1e-8, an act .001 off costs 5e-7 and brings .495 a later use. So at a place that comes back, resting at the top for ever is never best. What makes departures dear on HalfCheetah would be places that do not come back exactly, and what is unknown about their levels.
+**This does not say that this turn is the one to depart, and the reverse is not true either** (both the referee's):
+
+- *Condition met, waiting better.* K = C = S₀ = 1, exact rows, two later uses. Judged alone a = .644 gains .086. But a greedy act now shows the level, and a tiny contrast next turn then gains .5.
+- *Condition not met, a pair pays.* Level nearly known, reading noise 1, n(KC)² = 1.5. One departure beside a greedy row has news bend .75 against a cost of 1. Two opposite ones have 1.5 each.
+
+So rows must be priced together, over the way that follows. No spread, bonus or schedule is put in, and near the end of a life it stops by itself.
+
+- **In a sure world a level once known makes news cheap.** As S₀ → 0 the news of a departure does not shrink with the departure: with K = C = 1 and level variance 1e-8, an act .001 off costs 5e-7 and brings .495 a later use, if the landing's worth is known. So resting for ever is not best at a place that returns exactly, has later uses, a top inside the motor box that is still uncertain, and smooth pay, if a small departure does not stop the place from returning. No smallest best departure exists there: precision and roughness set the size.
+- **On HalfCheetah two things set the price.** *How much the level changes between near-returns:* with variance q the news fails once n(KC)² < q; at a = .1, cost .005, a use gains .25 for q = .01, .005 for q = 1, .0002 for q = 20. *The unknown worth of the moved landing:* with the level nearly known and landing-slope variance 0, 1, 10 it gains .495, .249, .045. This comes back in full if the whole loop closes, since the loop's pay is then read.
+- *Where it fails altogether:* fine ripples or a kink at the top, a cliff that any departure falls off, a top surely beyond the motor limit.
 - *Limits.* Only this row's own effect, with a quadratic later loss. Dropped: that another act leads to other places, other later rows and other later uses, and that behaviour answers to the news. With an exact row, the tiny departure is only as good as the assumed smoothness near the top: an error of the quadratic form counts as R, and it must be small against the square of the departure's effect. At a motor limit a departure has a first-order cost too.
 - *This says when, from the memory's own write.* It is a condition and not yet a rule for the act in a body with many places.
 
@@ -94,6 +103,8 @@ KC is twice what not knowing the top costs a turn. So the objective leaves its b
 | g learnt beside Q, no discount | [differential Q-learning](https://arxiv.org/abs/2006.16318), R-learning |
 | a greedy choice settling on a wrong answer | [incomplete learning](https://www0.gsb.columbia.edu/faculty/azeevi/PAPERS/incomplete-learning_FINAL.pdf) |
 | both sides of the row move | residual gradients, advantage learning |
+| an act priced for what it teaches | dual control (Feldbaum) |
+| news flat at an act that says nothing | Radner and Stiglitz's nonconcavity |
 | acting on one draw | Thompson sampling, PSRL, randomized value functions |
 
 From search summaries and memory, not from reading the papers. The parts are known. What may be new is their union with fixed unknown levels, and the price P:B read from the same weights.
