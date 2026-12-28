@@ -996,6 +996,21 @@ B the range of pay a turn, H a bound on the turns to a refutation or a return, u
 
 It asks for exact returns and exact equalities. A body like HalfCheetah may never return exactly, and a net that is only near would be refuted at every turn. So it answers the question for small sure bodies, not for ours. It is not Bayes-optimal either.
 
+**The worth of learning still to come, one turn at a time** (Astra; checked by hand; not refereed). Let p be a way that learns, B its memory, b the true law given the past, π_B the way with its weights frozen as they are now, and U_n(x, b; π) the mean pay of a frozen way over n turns. Write the worth of p as
+
+    V_n(x, B)  =  U_n(x, b; π_B)  +  N_n(x, B),
+
+the worth if learning stopped now, plus the worth of the learning still to come. After a row takes B to B' and b to b', let D be the told gain of that one write,
+
+    D  =  U_{n−1}(x', b'; π_{B'})  −  U_{n−1}(x', b'; π_B).
+
+Then exactly N_n(x, B) = E[D + N_{n−1}(x', B')], with N_0 = 0. An act a is worth E[pay + U_{n−1}(x', b'; π_B)] + E[D + N_{n−1}(x', B')]: what it brings by itself, and what its row will do for the way.
+
+- *Both sides of D use the new law b' at the lived landing.* Lead had split it otherwise and called the change of a frozen way's worth zero in the mean. That holds at a landing fixed beforehand, not at the lived one, since the landing itself is news. Let θ = ±1 be a fair sign, x' = θ, then pay θx'. The worth at the lived place moves from 0 to 1 for sure, and nothing was gained by learning: U had it already, and D = 0.
+- D is at least 0 only if the new frozen way is better than the old one under b' from x', as when it is an exact best answer in a class that holds the old one. A write by descent has no such promise.
+- The agent's own code gives both ways, π_B and π_{B'}. It does not give the worth of either: a critic must, and its error enters D.
+- *Open:* D in closed form for our writes, and what lets N be learnt in one life, where no B comes twice.
+
 **What this says about the agent.**
 
 - *What the law of the body ties together decides the order of the loss, before any question of how to try things out.* If levels and slopes share their unknowns across places, ordinary living teaches slopes. If each place has a level of its own, only departures do. The tie must be true: a wrong one gives a lasting slope error.
