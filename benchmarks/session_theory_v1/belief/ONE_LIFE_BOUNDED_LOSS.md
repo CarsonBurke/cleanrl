@@ -471,3 +471,11 @@ by plain least squares, and act by clip(Jw/λ). If the act is at a limit and the
 *What it doesn't give.* It counts the places this learner visited. Other weights would have led elsewhere, and that part can be as large as the life: there is a body where the learner stands still, reads every slope exactly and loses half a unit a turn. It assumes fixed features and one fixed best set of weights. Slopes read under an older memory keep their vote; reading them again has an exact price, given in the note.
 
 **A limit for every such writer.** Take any deterministic rule that leaves the weights alone when its acts are already best. Then there is a slowly moving problem on which its loss has no bound, though the movement has a finite sum of p-th powers for every p > 1. So for these rules the length of the target's path is what counts.
+
+## One correction for old rows and for noisy acts
+
+A value fitted by Bellman residuals on rows with noisy acts is biased even in a body without chance: the next place moves with the act's noise, so the regressor and the residual share it. Take b = act taken − act the current rule would take. The first-order corrected row
+
+    r − ρ_a·b = average pay + h(s) − [h(s') − ∇h(s')·B b]
+
+removes that bias to first order, by the same step that lets rows from older rules speak about the current one. What is left grows like |b|². In a small linear body with the true slopes the relative error of h fell from .0136 to .0011 at noise .1, from .055 to .014 at .2, and only from .30 to .21 at .4 (`bamdp/corrected_no_double_sample.py`). It isn't tested with learnt slopes yet, or on HalfCheetah.
