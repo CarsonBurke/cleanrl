@@ -143,3 +143,40 @@ For total future pay one can stop the sum before a later command τ and include 
 The forecast here must be fixed by τ. Training it on the very future under judgment needs another argument. If the future behaviour is changing, carry the memory that will determine its continuation. Replacing the historical memory on replay by today's changes the question.
 
 The identity is local to the supplied change and the histories in support. An observed per-use advantage g gives g times expected uses if the conditional mean effect is g given that use at each later date. An error at most ε in those conditional means then costs at most ε times expected uses. For a counterexample, take two bodies with identical observations for the first k uses of the new commands. Only in one body does use k+1 reveal a fair sign. The learner earns +1 per remaining use on the good sign and safely returns to zero otherwise. In the other body it earns zero. Through k the same memories, widths and short contrasts are compatible with a difference of (n−k−1)/2. Whether short practice leads to sustained use and whether its gains persist are additional facts.
+
+## 6. How an intervening turn can erase the option
+
+Now include the current command in the critic input C_i. The memory summary may be incomplete. On the real path put G_i=Σ_{j≥i} r_j, W_i=G_i/n_i−r_i and w_i*=E[W_i | C_i]. The exact sample equality for W_i in (1) continues to hold. At the population means, the right side of the regression in (1) minus w_i* is
+
+    −(n_i−1)/n_i E[W_{i+1}−w*_{i+1} | C_i].                               (11)
+
+This vanishes at every age if and only if the full-return conditional means solve every one-step equation. The proof is substitution followed by backward induction, with W_{T−1}=0. The next residual having zero mean given C_{i+1} does not supply (11).
+
+For example, at the opening pay −C once and learn a fair sign, or wait for zero and learn nothing. Both choices have positive probability. On the second turn a neutral command pays zero and the critic sees identical place, command, age and width in all cases. For the rest of the life the actual learner earns 1 per turn after a good sign and zero otherwise. Its memory **does** retain the relevant information. The true gain is (n−2)/2−C. The stepwise regression gives the same second-turn prediction in both arms. Consequently n times the opening difference of predicted mean reward plus w equals −C, even with unlimited data. Suppose subsequent critic inputs suffice from the third turn on. A single bit at the neutral turn saying whether practice occurred restores the correct opening mean. It need not identify the sign at that turn, although the actor needs it later.
+
+### Which part of the old command must survive?
+
+Fix a supplied scalar contrast s_i measurable from C_i, for example a centred command score, zero outside the decisions of interest. Let T_i=Σ_{j≤i} s_j. Take functions ŵ_i(C_i) with ŵ_{T−1}=0 and define
+
+    Y_i = n_i (r_i+ŵ_i),
+    d_i = n_i ŵ_i − (n_i−1)(r_{i+1}−r_i+ŵ_{i+1}),      d_{T−1}=0.
+
+Since d_i=(Y_i−G_i)−(Y_{i+1}−G_{i+1}), there is an exact pathwise equality
+
+    Σ_i s_i(Y_i−G_i) = Σ_i T_i d_i.                                       (12)
+
+No assumptions on the state or the updates enter. In expectation the current r_i in the left side can be replaced by E[r_i | C_i]. If instead it is a fitted mean, include that fit's contrast error separately.
+
+Let Z_i contain the full sufficient state including command, with C_i a function of it, and assume that conditional on Z_i the law of (r_i,r_{i+1},C_{i+1}) does not depend on the past contrast. Let u_i=E[T_i | Z_i]. Then the expected right side of (12) equals Σ_i E[u_i d_i]. For a population stepwise fit with E[d_i | C_i]=0, its exact error on the supplied contrast is therefore
+
+    Σ_i E[(u_i−E[u_i | C_i]) E[d_i | Z_i]].                               (13)
+
+The absolute value is bounded by the product of the two root sums of mean squares. In particular a single additional scalar carrying u_i for this contrast suffices if the augmented equations are solved exactly and the conditional independence holds also for the augmented next input. A full Markov state with the joint transition of rewards and memory suffices. It is enough to match the single aggregate moment E Σ_i u_i d_i=0 when only this contrast is wanted. Different contrasts can require different coordinates.
+
+For one random opening I with fixed conditional chance p and score (I−p)/[p(1−p)] only at the opening, this scalar reduces to
+
+    u_i = [Pr(I=1 | Z_i)−p]/[p(1−p)].
+
+It asks what the current state and memory still reveal about how the learner got there. The statistic is necessary if protection at that date is required against *every* square-integrable conditional residual b(Z_i) with E[b | C_i]=0. Indeed E[u_i b]=0 for all such b implies u_i=E[u_i | C_i], by taking b=u_i−E[u_i | C_i]. For a restricted family of misses or cancellations across dates that stronger premise need not be necessary.
+
+For a Markov full state the statistic satisfies u_0=s_0 and u_{i+1}=s_{i+1}+E[u_i | Z_{i+1}], by conditioning past the intervening state. In a memory that records every old command u_i may equal the full running sum. That sum can have prohibitive variance. A conditional expectation on the compressed place alone does not in general satisfy (13)'s premise. Nor is an estimated u_i a predictable instrument merely because it was fitted on the same tape. These statements identify the error in an equation. They do not make the needed future influence observable at an unvisited state.
