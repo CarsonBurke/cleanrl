@@ -1285,6 +1285,25 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
 - *Where being nearly right does need the birth belief* (Astra; checked by hand). Of M doors one pays 1 a visit and the rest nothing, with T visits. Whatever a learner does without a birth belief, for some door it loses at least L − L(L+1)/2M, with L the smaller of T and M: 49.5 of 100 for 100 doors and 95 of 100 for 1,000. An agent born knowing the door loses nothing. The doors can be smooth bumps along one act, ruled by one unknown number. So few unknowns do not mean few tries.
   - Taken together: without a birth belief the loss is small when the cost of a try times the number of separate tries needed is small against what the good way pays over the turns left. Otherwise a birth belief is needed, and it helps only as far as it is right and narrow; an even belief over the doors does no better than none. The .025 above also takes the edge at ½ as known. Trying a = 1 without knowing it costs .1, still the same for every number of episodes.
 - *What one failed try says of another.* In a Gaussian linear law it is the share of the other's variance that the failed rows explain, anywhere from none to all. That both happen in one body fixes nothing. For HalfCheetah's upright tries this link is not known.
+- **What practice is worth, measured in replayed lives** (`cleanrl/one_life_handover_v1.py`, jobs 49511–49519; `update_price/handover_read.py`; rows checked again by Neon). A stuck life is replayed to the bit up to episode 50. A supplied rule then acts for a while, the life's own unchanged learner learns from the rows, and the life acts alone to episode 100. "Up" means on its back for less than half the turns of the last 20 episodes. The untouched lives are never up after the fork.
+
+  | what acted from episode 50 | lives up at the end |
+  |---|---|
+  | clumsy upright runner (1,774 an episode), 10 episodes | 7 of 7 |
+  | the same, 3 episodes | 2 of 3 (carry1 n0 got up and fell back) |
+  | the same, 1 episode | 5 of 5 |
+  | the same, 100 turns | 1 of 1 (118 upright turns in a row) |
+  | another life's back rule, 10 episodes | 0 of 5 |
+  | the life's own rule, fresh noise, 10 episodes | 0 of 1 |
+  | the life's own rule, noise 1.0, 10 episodes | 0 of 5 |
+  | the rule the life was born with (it stands), 1 or 3 episodes, noise .1 to 1.0 | 0 of 8 |
+
+  - *It goes through what is learnt.* With the learner frozen, the stuck rule falls back in 128 of 128 episodes after every handoff of up to 300 turns, in all seven lives (Neon, 49506–49510).
+  - *It looks like a mistake at first.* After one clumsy episode in nudge2 the first episode alone pays 280 less than the untouched one, and the rest of the life 83,000 more. With one episode the running sum fell at worst 1,144 behind.
+  - *More upright rows are not what matters.* Wild acts gave 444 to 1,766 upright turns, one of them 1,005 in a row, and standing gave up to 3,000. None helped. Rows of running upright did, from 118 turns on. The rows have to show pay that the back must compete with.
+  - *More practice can be worse than less.* In all three lives with both, ten episodes left a poorer rest of life after release than three (Astra).
+  - *What it does not show.* The runner came from another life, so nothing here found it. The lives differ by tiny changes of one step size, on one task, and each arm is a single realised life. What a failed try costs with a rule like this is not known, so no break-even chance is claimed.
+- **A smaller number to learn for pay that comes from learning** (Astra; checked by hand). With n episodes left, let U_e be the expected pay to the end of the life, learning included, and w_e = U_e/n − E_e R_e. Then w_last = 0 and w_e = (n−1)/n · E_e[R_{e+1} − R_e + w_{e+1}]. So one number read from memory says how much later episodes will improve on this one, and two neighbouring episodes give its label. The act's worth is then pay to the end of the episode plus (n−1)(R_{e+1}+w_{e+1}). At the true w the misses of episodes two apart are uncorrelated, so the equation can be graded within one life. It does not make a kind of practice never lived predictable: two bodies can agree on every row so far and differ in what that practice brings.
 - *What this asks of the next agent.* Two things our critic lacks: a birth belief that keeps some chance on directions its rows have not touched, and a price on a finite amount of practice, bold or spread. The rows cannot set the first by themselves. They can inform it only under some further premise: a shared unknown, a symmetry of the body, or that attempts to come resemble those made. The last looks weak for a stuck life (Neon): it has seen only small gains, so it would grow surer that nothing better exists.
 
 **What this says about the agent.**
