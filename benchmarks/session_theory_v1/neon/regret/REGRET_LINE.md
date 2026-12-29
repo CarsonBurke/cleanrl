@@ -1457,6 +1457,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 138. **From the write to its true finite gain** (Astra; checked by hand). A given write changes the program by a finite amount; law and starts stay the same. W_t is the likelihood ratio new/old of the walk before act t, d_t = W_{t+1} − W_t, q = E_old Σs_td_t, χ² = E_old(W_T − 1)², and s, I, b, C, C_write are as in 137.
    - *The true gain,* changed future visits included, is E_old Σd_tA_t, since each A_t has mean 0 given the past.
    - *The critic's error in it* splits into a part the small-write grade sees and a rest: |E_old Σd_t(B_t − A_t) − qᵀI†b| ≤ √(χ² − qᵀI†q) · √(C − C_write). Proof: project d and B − A on the same space {s_tᵀu}; the increments d_t are uncorrelated, so Σ E d_t² = χ². The bound can be met with equality.
+   - *In Lean* (`IssuedScore.lean`): that C_write is the least such number, also when I is singular; what a write recovers of the squared error; and the finite bound, given the two normal equations. That d is the increments of the likelihood ratio is by hand.
+   - *Which luck may be shared.* If a write to the memory sees the act noise, keep the unclipped command fixed and work out z = (command − m)/σ anew under each program; holding both fixed can make the two laws singular. Scores given the clipped act are enough when the lost part of z touches neither later pay nor the write.
    - *Reading.* C_write settles the matter only while the write acts like its first-order part (χ² near qᵀI†q). Past that, errors the write grade ignores come back in.
    - *Limit.* χ² can be huge or infinite over long walks. This says how far the write grade may be trusted; it does not make large moves gradable from one life.
 
