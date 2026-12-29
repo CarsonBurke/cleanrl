@@ -2254,7 +2254,24 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *The step falls out* (lead). The reader that attains A moves a group's forecast by 1/(m + 3) of its miss after m earlier marks there. That is what is still unsettled there over that plus the luck of one mark. It is no rate picked by hand: it is large at a new group, small at a settled one, side by side in the same turn. A net with one rate for all directions can't do both.
    * Forecasts by a mixture, not by one trained net.
 
-**Rules of the contest** (user's wish, from here on). Every claim has two rivals set on breaking it by a counterexample, a proof or a number, and best of all by something better. Rival predictions are written before each run and scored here. Beaten so far: lead's 210 for mixed labels by Astra (214), lead's gloss on 208 by Astra (211), lead's attack on 203 by Astra (209), lead's bar of .25 on slope (197), lead's new and own critic guesses (197), lead's repair of 200 by Astra, lead's "coherence finds it" in 204 by Astra (206), Neon's and lead's .5 for 37,200 updates (197), Neon's range for the smaller batch (197), scoring Neon's split by its parts by Astra (206). Stood so far: 203 on the whole-life total (lead's attack), 210 for marks seen one by one (Astra's attack), 212 (lead's 12,000 chains). Open to attack: 199's worth of a turn, 204's one-life limit, 207's design, 210's shared chance, Neon's critic to the end of the life.
+216. **One common step costs a power of the life; the belief's own step costs a logarithm** (lead's claim, proved by Astra; lead checked the proofs and measured, `one_rate_two_groups.py`). An old, settled group of questions, and a new one opening late and met now and then. A step big enough for the new one shakes the old. Over M questions, in units of k²/4:
+       any calendar of common rates: at least of order √M, reached by a constant rate;
+       a common rate that may read all the past but not which group comes today: at least of order M^(1/3);
+       Adam with its own state for each group and the best constant base rate: at least of order M^(1/3);
+       1/(m + 3) for each group's own count m: log M.
+     If the rate may see which group is up, it can copy that group's count, and nothing is lost. So what matters is that the step knows *where* it is, not that there are many numbers.
+   * *Measured,* every rule but the last given its best constant in hindsight:
+
+     | questions | plain gradient | Adam | Adagrad | own count |
+     |---|---|---|---|---|
+     | 1,000 | 2.0 | 1.8 | 1.9 | 2.9 |
+     | 8,000 | 5.6 | 4.6 | 4.7 | 4.3 |
+     | 64,000 | 15.8 | 11.1 | 10.0 | 5.9 |
+
+   * *How much to make of it.* On short lives Adam is the better one; at 64,000 questions the own count is about twice as good. With two groups that is no large gain at the length of our lives. (The old group starts right here, which flatters small rates.) It should grow with the number of groups that open through a life; not measured. Adam with a changing base rate or a learnt rescaling is not covered.
+   * Still open: does it survive when the groups come from a summary that is itself being learnt? Moving the summary changes what the old counts mean.
+
+**Rules of the contest** (user's wish, from here on). Every claim has two rivals set on breaking it by a counterexample, a proof or a number, and best of all by something better. Rival predictions are written before each run and scored here. Beaten so far: lead's 210 for mixed labels by Astra (214), lead's gloss on 208 by Astra (211), lead's attack on 203 by Astra (209), lead's bar of .25 on slope (197), lead's new and own critic guesses (197), lead's repair of 200 by Astra, lead's "coherence finds it" in 204 by Astra (206), Neon's and lead's .5 for 37,200 updates (197), Neon's range for the smaller batch (197), scoring Neon's split by its parts by Astra (206). Stood so far: lead's 'the step, not the calendar' (216, first half), 203 on the whole-life total (lead's attack), 210 for marks seen one by one (Astra's attack), 212 (lead's 12,000 chains). Open to attack: 199's worth of a turn, 204's one-life limit, 207's design, 210's shared chance, Neon's critic to the end of the life.
 
 ## Measured on saved lives
 
