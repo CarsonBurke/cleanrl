@@ -79,7 +79,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    What follows from it (Astra; by hand, checked):
 
    * *An unknown start costs nothing* if it is seen before the first act. If it is not, regret can grow as `sqrt L` with no noise in the turns at all, and a body with ever fresh, unrelated places can make it grow as `L`. So noise is not the only thing that makes regret grow, as I had written.
-   * *Budget by ways, not by the best pay.* One unknown bit that says which of two ways pays leaves the best pay at 1 whatever it is, and still costs. The sum, over what is unknown of the one-turn law, of the most each can change *any fixed way's* pay, with all that follows from it, does work.
+   * *Budget by ways, not by the best pay.* One unknown bit that says which of two ways pays leaves the best pay at 1 whatever it is, and still costs. The sum, over what is unknown of the one-turn law, of the most each can change *any fixed way's* pay, with all that follows from it, does work. Here pay is taken as it is: a level may be taken off first only if what was lived tells that level.
    * *Nearly sure, nearly linear.* If each turn is linear in `d` unknowns of size at most `R` but for an error `η`, at most about `d log(1 + R² / (d η²))` episodes can hold a turn that is really news. On every other episode each turn is foretold to within about `η sqrt(d log ...)`, and `ε` is the sum over the walk of what an error of that size does to the pay after it.
    * *That last factor cannot be dropped.* With one-turn errors as small as one likes, a body that magnifies them can cost nearly the whole pay at every episode.
 
