@@ -390,6 +390,20 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    * *What follows, and its limits* (lead). The candidate named after (32), a critic told only what was lived near the present place, is dropped: what was just learnt must still be in the state when the agent has moved on. That leaves the state as first set, place and *all* that is known (the weights). (32) stands against teaching the worth of that by act noise, and nothing here gets round it. The counts in (a) are for these two estimators with independent events; a critic that takes the other places' pay off the sum mixes less, and is not covered. That both failures of (b) hold on HalfCheetah is likely (one body everywhere, acts steer) but was not measured. The next-visit backup needs places cut apart by hand and an unchanged count of visits, so it is a device of the proof and not a method.
 
+**37. On one and the same tape TD7's networks do not judge untried acts better in any way that would explain (34)** (`same_tape_two_nets.py`, job 49983, 108 s; design sharpened by Astra). 16 saved lives cut at episodes 10 and 39; three forms of critic taught the same lessons on the same rows for the same saved rule, then graded in the simulator on the same acts. `c` is the claimed gap between an act and the rule's own, `Y` the real one, score `2cY - c^2`; `b` is the real pay and landing of the turn, read with the critic from there on.
+
+   | cut 39 | v5's net | TD7's shape | TD7's with encoder | the last less v5 |
+   |---|---|---|---|---|
+   | far acts, score of `c` (mean `Y^2` 6,676) | 289 ± 71 | 115 ± 68 | 443 ± 73 | +154 ± 66, 12 of 16 |
+   | far acts, score of `b` | 1,151 ± 312 | 694 ± 159 | 1,141 ± 303 | -9 ± 102 |
+   | acts moved by .3, score of `c` (`Y^2` 1,303) | 3.0 ± 1.6 | -3.7 ± 4.8 | -4.6 ± 5.8 | -8 ± 6 |
+   | far acts, correlation of `c` with `Y`, median life | .077 | .070 | .075 | -.04 ± .06 |
+
+   * The one gain, on far acts late in life, is of size and not of order: v5's net claims gaps four times too small, TD7's one and a half times, and they rank alike. At episode 10 TD7's is no better (-176 ± 264, worse in 11 of 16), nor on nearer or lived acts at either age.
+   * In all forms the critic values a far act much better from its real landing than from the act itself. Part of that is the real pay of the turn, which was not split off.
+   * Guesses: 12 of 16 on far acts held, just; that the gain sits in the landings failed; level on lived acts held; encoder over shape held on far acts at 39 (+329 ± 87).
+   * *Limits.* The lives are not 16 separate ones (some share a birth). 150 copies at .99 reach only .78 of a steady worth, which is the bias of about -100 seen in every form, so long gaps are read short by all three. How much of `Y^2` any critic could tell is unknown, as each gap was lived once. It says nothing of the networks of the *actor*, nor of TD7 on its own tape (Astra). It gives no reason to change our critic's form, and none is changed.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
