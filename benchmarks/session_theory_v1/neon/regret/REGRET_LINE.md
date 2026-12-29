@@ -775,6 +775,22 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *The general linear form.* With one joint unknown for (critic's error, act effect), one likelihood on the raw one-turn misses gives every slope correction as one matrix read; the fade of 63 is a row of it.
    * *Rows may be used once.* If the critic was a proper belief's mean from these rows, their misses hold nothing more for it. So correcting a critic from its own tape is coherent only as a repair of a fit that was NOT the belief it stands for, or as one refit from before the rows. *Corrected (Astra):* item 62's tape reading does not show that the fit is no proper belief. See the correction under 62; its fresh reading is the evidence.
 
+65. **Measured: adding the lived misses back does not make a better step; this form is dropped** (`lived_correction_step.py`, job 50042, 3 min; rule and guesses fixed before the run).
+   * The correction is a linear reading of the later misses against the act noise, with prior widths set by the evidence of each life's rows. All steps have one size (.1), the same critic, the same noise; 24 real episodes a life, 23 lives; standing pay 3,958.
+
+     | step along | share of the slope read as false, mean (median) | cosine with own, median | real gain | over own, paired |
+     |---|---|---|---|---|
+     | the critic's own slope | | | +129 +- 65 | |
+     | corrected, tape rows, L = 4 | .02 (.00) | .97 | +161 +- 64 | +32 +- 32, better in 11 of 23 |
+     | corrected, tape rows, L = 32 | .09 (.00) | .70 | +103 +- 70 | -26 +- 33, better in 7 |
+     | corrected, 48 fresh walks, L = 4 | .42 (.39) | .53 | +26 +- 80 | -103 +- 61, better in 8 |
+     | corrected, 48 fresh walks, L = 32 | .43 (.20) | .67 | +40 +- 66 | -89 +- 53, better in 10 |
+
+   * By the rule fixed beforehand: neither is better by 2 SE, so do not build it. Guesses: false share on fresh rows .4 (held), tape gain 0 +- 60 (held), fresh gain +50 (wrong; if anything it is worse).
+   * What it adds: fresh rows read about two fifths of the slope as false, the tape's own rows almost none. That fits the correction under 62: a tape cannot grade the step made from it.
+   * *Reading, not proved.* Knowing THAT a promise is too high is one number and can be read from fresh rows. Knowing WHICH WAY is better is a hundred, and 48 episodes of act noise do not carry them. So honest promises (61) and better steps are two different goods, and the first does not bring the second.
+   * *Limits.* The evidence step treats overlapping sums as separate rows, so its widths are a working fit. One size of step, one age, one linear form.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).

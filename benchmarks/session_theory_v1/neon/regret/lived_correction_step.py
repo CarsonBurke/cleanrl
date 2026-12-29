@@ -1,4 +1,4 @@
-"""Does the lived correction make a better step? (item 63; the lesson of item 61 in its quietest form)
+"""Does the lived correction make a better step? (item 65; the lesson of item 61 in its quietest form)
 
 Item 62: the critic's misses follow the act noise that led to them. So the true slope is
     g(s) + k(s) / sigma,   where   E[later misses | s, z] = b(s) + k(s) . z,
