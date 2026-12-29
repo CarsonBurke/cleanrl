@@ -1767,6 +1767,22 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What the weights must supply (lead). If the actor no longer learns, two weight settings that issue the same acts on every state that will be met have the same later pay. So those acts are a complete input, and unlike the raw weights they do not depend on parameterisation. If the actor goes on learning, this fails: two nets may issue the same acts now and move differently under the same next lesson. Then how the acts respond to a write is needed too.
    * Critics that take the policy's outputs on probe states are known (PeVFA and policy fingerprints). Which states to use is open.
 
+171. **What the critic needs of the weights: the acts they will issue, through all later writes** (Astra; lead checked). Memories b and c at the same landing, the body's law not depending on memory given the act. π_j^b(H) is the act law of turn j after b has made its writes on the real rows H.
+   * KL(path_b ‖ path_c) = Σ_j E_b KL(π_j^b(· | H_j) ‖ π_j^c(· | H_j)). So for all bounded pays, the smallest complete summary is equality of issued laws on almost every history that is reached. For one pay of range R₀ the gap in worth is at most R₀√(KL/2). This makes 170's reading exact, learning included.
+   * To first order with Gaussian acts: F_b = Σ_j E_b J_j′Σ⁻¹J_j, J_j the slope of the issued mean at turn j in the memory now, taken through the later writes with the rows held fixed. Then |∂_v E Y| ≤ sd(Y)√(v′F_b v), and a direction v changes no path pay iff F_b v = 0. One life samples F_b; it does not show which directions are null, since a rare state may carry them.
+   * It does not cover a memory that also predicts the body: two that act alike may predict different pay.
+   * **Measured (job 50130, `actor_age_v1.py`, four lives, no later writes).** Mean KL per turn between today's act law and the actor moved back along the straight line to the one 50 episodes earlier; laws before clipping, so an upper bound:
+
+     | moved back by | KL per turn, four lives | turns until the bound says nothing (KL = 2) |
+     |---|---|---|
+     | 1 episode | .006 .009 .016 .002 | 348, 235, 122, 962 |
+     | 5 | .14 .21 .39 .05 | 14, 10, 5, 40 |
+     | 10 | .53 .82 1.5 .19 | 4, 2, 1, 10 |
+     | 50 | 11 19 31 4.5 | under 1 |
+
+   * Guesses held (one episode .002–.02; fifty > 2). By the rule fixed beforehand (ten episodes back empty within 30 turns, in all four lives), nothing here guarantees that a critic may use its whole life unless it is told which actor wrote each row. An empty bound is not a measured harm: in 152 one episode of drift moved ten-turn worth by at most .04, fifty by 1.1.
+   * The straight line is a floor. An actor that wanders is further from its recent past than this.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
