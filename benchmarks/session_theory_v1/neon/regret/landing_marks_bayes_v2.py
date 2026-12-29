@@ -23,7 +23,7 @@ PER = 2                                    # lives solved at once
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--exp-name", default="landing_marks_bayes_v1"); args = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--exp-name", default="landing_marks_bayes_v2"); args = ap.parse_args()
     configure_runtime(); dev = torch.device("cuda"); t0 = time.time()
     tr = torch.load(f"{RUN}/traj_life.pt", map_location="cpu", weights_only=False)
     life = tr["life"].to(dev); L, T = life.shape[:2]; nE = T // EP; nK, nl, ns = len(KS), len(LAMS), len(SETS)
