@@ -51,16 +51,18 @@ def main():
         x = ((obs[:, :e + 1] - mu) / sd).clamp(-10, 10)
         xn = ((aft[:, :e] - mu) / sd).clamp(-10, 10)
         # the tie: b_k solved in a row from finished rows, for each ridge size; the size used is the one whose past forecasts of G were best
-        phb = feats(2, x); f = phb.shape[-1]; now_ = phb[:, :e].reshape(L, -1, f); nxt = feats(2, xn).reshape(L, -1, f); r = pay[:, :e].reshape(L, -1, 1); rm = r.mean(1, keepdim=True)
+        phb = feats(2, x); f = phb.shape[-1]; now_ = phb[:, :e].reshape(L, -1, f); r = pay[:, :e].reshape(L, -1, 1); rm = r.mean(1, keepdim=True)
         M = torch.bmm(now_.mT, now_).double()[:, None] + lamb[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
         ch = torch.linalg.cholesky(M); c0 = torch.cholesky_solve(torch.bmm(now_.mT, r - rm).double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
-        Tr = torch.cholesky_solve(torch.bmm(now_.mT, nxt).double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
+        cross = sum(torch.bmm(phb[:, q].mT, feats(2, xn[:, q])) for q in range(e))
+        Tr = torch.cholesky_solve(cross.double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
         lead = berr.argmin(-1) if e > 1 else torch.ones((L, nK), device=dev, dtype=torch.long)
         wk, prv, Bl, Y = c0, torch.zeros_like(c0), [], []; at = torch.arange(L, device=dev)
         for k in range(1, max(KS) + 1):
             if k in KS:
                 j = KS.index(k); Bl.append((phb[:, None, e] @ wk.float())[..., 0] + k * rm)   # [L,nb,EP]
-                Y.append((r - rm + nxt @ prv[at, lead[:, j]].float() - now_ @ wk[at, lead[:, j]].float())[..., 0])
+                wp = prv[at, lead[:, j]].float()
+                Y.append((r - rm + torch.stack([feats(2, xn[:, q]) @ wp for q in range(e)], 1).reshape(L, -1, 1) - now_ @ wk[at, lead[:, j]].float())[..., 0])
             prv = wk; wk = c0 + Tr @ wk
         Bl = torch.stack(Bl, 1); b = Bl[at[:, None], torch.arange(nK, device=dev)[None], lead]
         Y = (z[:, :e].reshape(L, -1, 1, A) * torch.stack(Y, -1)[..., None]).view(L, e, EP, nK, A)      # landing marks
@@ -72,8 +74,8 @@ def main():
                 ph = feats(s, x); f = ph.shape[-1]; old, new = ph[:, :e].reshape(L, e * EP, f), ph[:, e]; got = []
                 for k in range(nK):
                     w = (wt[:, :, None, k] * (torch.ones(EP, device=dev) if kind else ok[:, k])).reshape(L, -1, 1); ow = (old * w).mT
-                    Mx = torch.bmm(ow, old)[:, None] + lam[None, :, None, None] * torch.eye(f, device=dev)
-                    beta = torch.cholesky_solve(torch.bmm(ow, mk[:, :, :, k].reshape(L, -1, A))[:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx))
+                    Mx = torch.bmm(ow, old).double()[:, None] + lam[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
+                    beta = torch.cholesky_solve(torch.bmm(ow, mk[:, :, :, k].reshape(L, -1, A)).double()[:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx)).float()
                     got.append(torch.einsum("ltf,lnfo->lnto", new, beta))
                 ps.append(torch.stack(got, 1))
         P = torch.cat(ps + [torch.zeros_like(ps[0][:, :, :1])], 2)                                    # [L,K,nexp,EP,A]
