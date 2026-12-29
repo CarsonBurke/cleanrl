@@ -1759,6 +1759,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Limit of that: summed over all n acts in the direction the weights kept, D and the plain reading are identical. The saving is only in telling merged acts apart (checked at n = 20: contrasts between acts lose the pay noise, the common sum keeps all of it).
    * This is the orthogonal (doubly robust) estimation identity; l̂ is the hindsight score of Harutyunyan et al. 2019.
 
+170. **Which summary of the memory is enough: no smallest one for a single test, but the value itself for a single continuation** (Astra; lead checked). Fix the past. R is the full state after landing and write, u(R) the mean later pay, g(R) = E[s | R] for the vector of actor scores. Learning through W = f(R) drops B(W) = E[(g − E[g | W])(u − E[u | W])].
+   * B = 0 alone picks out no least W. In 168 with R = (X, XZ), W = X passes and W = XZ passes; all they share is a constant, and that fails by αβ.
+   * To be right for every way of going on, the coarsest W is g(R) itself: the memory must keep what it knows of the act taken. To give the right level for one way of going on, the coarsest W is u(R), the value. For a family of ways of going on, it is R up to equality of all their values.
+   * Two nearly right summaries: |d·B| ≤ rms(d·(g − l)) · rms(u − m). This is sharp. Shrinking a summary is safe only as far as one factor stays small.
+   * Reading (lead). There is no separate summary to design for a critic held to one continuation: whatever keeps its value right is enough, so it can be learnt by the critic's own loss from the full (obs, weights). It is not enough once the continuation itself improves, since the summary for today's actor may merge states that tomorrow's actor needs apart.
+   * What the weights must supply (lead). If the actor no longer learns, two weight settings that issue the same acts on every state that will be met have the same later pay. So those acts are a complete input, and unlike the raw weights they do not depend on parameterisation. If the actor goes on learning, this fails: two nets may issue the same acts now and move differently under the same next lesson. Then how the acts respond to a write is needed too.
+   * Critics that take the policy's outputs on probe states are known (PeVFA and policy fingerprints). Which states to use is open.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
