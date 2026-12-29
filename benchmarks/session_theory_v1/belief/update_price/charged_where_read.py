@@ -1,16 +1,19 @@
 """Charge the critic's error where it is read: old rows taken as often as today's rule would choose their acts.
 
 used_up_or_out_of_date.py: rows of today's rule teach the late critic more than rows of an older one, seen or not.  The
-actor reads q only at the acts of today's rule, so the error that matters is E over a ~ p_now(.|s) of the squared miss,
-which on the tape is R = p_now(a|s) / p_then(a|s) times it.  Rows are drawn in proportion to R; nothing else changes.
-No window: a row counts for as long as today's rule might have made it.  The places are still the tape's own (their
-ratio is not known and is left out).  The lives did not keep p_then, so its mean is fitted here to the tape, given the
-place and the time (noise .1 known; its residual is printed); a life could keep it.  Densities are those of the issued
-act, a limit holding the whole tail beyond it.
+actor reads q only at the acts of today's rule, so the error that matters is E over a ~ p_now(.|s) of the squared miss.
+The tape's acts at a place come from the MIX of the rules the life has had, p_mix = the mean of p_k over its 50
+episodes, today's among them; so rows are drawn in proportion to R = p_now(a|s) / p_mix(a|s), at most 50.  Nothing else
+changes.  No window: a row counts for as long as today's rule might have made it.  Left out: how often each rule came
+by the place.  The lives did not keep their rules, so their means are fitted to the tape, given place and time (noise
+.1 known; the residual is printed); a life could keep them.  Densities are those of the issued act, a limit holding
+the whole tail beyond it.
+First tried (jobs 49719, 49720, crashed before living anything) with p_then of the row's own episode alone in place of
+p_mix: one row took the whole draw.  The rule moves by 1.4 sigmas a joint in ten episodes, so that was to be expected.
 Critics, all the saved one of 49 taught on by SETTLE one-turn updates, the rule still: the tape | the tape by R | its
 last ten episodes by R | ten fresh episodes of the rule of 49 (the simulator measures; not a method).
-Guesses fixed before running (lead, 28 Dec), natural lives, gain at .03: tape by R over tape by more than 50 (45%); by
-more than half of what fresh own has over the tape (35%).
+Guesses fixed before running (lead, 28 Dec, after seeing the collapse and no pay), natural lives: rows that count under
+3,000 in the middle life (70%); at .03 tape by R over tape by more than 50 (25%).
 Argument: natural (lives of one_life_natural from birth) or old.
 """
 import glob
@@ -136,9 +139,9 @@ def main():
     x_then, a_then = torch.cat((norm(tS[:, :N], i), when.expand(J, -1, -1)), 2), tA[:, :N]
     torch.manual_seed(2)
     with torch.enable_grad():
-        nets = [make_mlp(28, (256, 256), 6, zero_last=True).to(dev) for _ in range(J)]
-    B = {k: v.detach().clone() for k, v in stack_module_state(nets)[0].items()}
-    means = lambda p, x: functional_call(nets[0], (p, {}), (x,))
+        olds = [make_mlp(28, (256, 256), 6, zero_last=True).to(dev) for _ in range(J)]
+    B = {k: v.detach().clone() for k, v in stack_module_state(olds)[0].items()}
+    means = lambda p, x: functional_call(olds[0], (p, {}), (x,))
     down = vmap(torch.func.grad(lambda p, x, y: (means(p, x).clamp(-1.2, 1.2) - y).square().mean()))
     M1, M2 = ({k: torch.zeros_like(v) for k, v in B.items()} for _ in range(2))
     for t in range(1, TURNS + 1):
@@ -154,7 +157,9 @@ def main():
         z = (a - m) / SIG
         return torch.where(a >= 1, torch.special.log_ndtr((m - 1) / SIG), torch.where(a <= -1, torch.special.log_ndtr((-1 - m) / SIG), -z * z / 2)).sum(-1)
 
-    log_R = (log_p(a_then, m_now) - log_p(a_then, m_then)).double()
+    now = log_p(a_then, m_now).double()
+    mix = [now] + [log_p(a_then, vmap(means)(B, torch.cat((x_then[:, :, :17], when[k * 1000 + 500].expand(J, N, -1)), 2)).clamp(-1, 1)).double() for k in range(N // 1000 - 1)]
+    log_R = now - torch.stack(mix).logsumexp(0)
     inner = a_then.abs() < 1
     print(f"   residual of the fitted old rule, inside the box: {((a_then - m_then)[inner]).square().mean().sqrt():.3f} (.1 if exact); today's rule from it, rms: whole tape {(m_now - m_then).square().mean().sqrt():.3f}, last ten episodes {(m_now - m_then)[:, -10000:].square().mean().sqrt():.3f}")
     chance = torch.zeros(4, J, A, dtype=torch.double, device=dev)
