@@ -1279,6 +1279,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *With restarts* (lead). Labels then reach only to the episode's end, so the error falls with the number of episodes, about d·a²/(episodes) for a missed power a² a turn. That is the size guessed for arm D of 113's follow-up. It rests on the restart, which one real life need not have.
    - *Why one-turn rows escape:* the landing's level closes the row, so later acts never enter. The price is 114's: errors of that level across nearby landings go straight into the act claim. Neither lesson is free of both faults.
 
+117. **One belief over levels and acts, in place of a chosen lesson** (question by lead; answers by Astra, checked by hand). In ONE fixed sure body θ, with the full state (memory and write included), every lived row is exact: r = DV_θ + A_θ, D the first difference with death at 0.
+   - *Whose V.* If V is the mean under the present belief, r + V(next) − Q is news and not zero. A belief may condition on these equations for the fields of each possible body, not for their averages before the row.
+   - *The answer when all is Gaussian,* r = Dv + Xw + η, η the act effects the features miss, covariances V, K, U: E[w|rows] = w₀ + KXᵀ(XKXᵀ + DVDᵀ + U)†(r − Dv₀ − Xw₀). Here how much levels and missed effects are trusted sets the mix, with no window.
+   - *Lead's guess was wrong* that 116 is the limit of wide-open unrelated levels. If every level, the first included, is unrelated and wide open, the belief goes back to its prior on w: nothing is learnt. If w is made flat first, the answer solves another least squares. Two rows, X = (1,1), r = (1,0), baselines 0: 116 gives 1/3, that one 2/5, known end levels alone 1/2. The order of limits is itself a premise. The other end held: known levels give plain one-turn regression.
+   - *Known work* (as reported by Astra): Engel, Mannor & Meir 2003 and 2005 hold a Gaussian prior on value with rewards seen through the difference operator. Not covered there: a prior on value that is the image of a prior on the body of an agent that goes on learning.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
