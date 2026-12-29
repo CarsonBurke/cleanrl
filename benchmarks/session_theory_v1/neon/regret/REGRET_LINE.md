@@ -1994,6 +1994,13 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    * What is still only assumed, in one sentence: that useful differences between future histories lean lightly on the rows, in a representation where the one-turn law, the answer to the write included, is shared. 181 says what this means. Nothing here says how it is acquired.
 
+188. **Weighing many ties by their forecasts: what it buys** (question by lead, corrected by Astra; lead checked). M_i is the mixture's forecast of row i's one-turn law (pay, landing, own write), made before the row; P_i the law under the true tie, prior mass π; k_i = KL(P_i ‖ M_i).
+   * E Σk_i ≤ log(1/π) over the whole life, whatever the acts were. And |(P_i − M_i)f|² ≤ osc(f)²·k_i/2 for all f at once, so also for a child fitted later, if it is held as one fixed function on both sides. No list of maps is needed for this, unlike 185.
+   * This is loss against someone **told** the true tie. Against Bayes with the same prior the mixture's forecast has no error at all: it is that Bayes' forecast. A perfect forecast in this sense still goes with a poor way of acting.
+   * It does not replace 185 for a critic taught on received pay. A fair coin known to be fair has log(1/π) = 0, yet a child free to fit each row, f_i(y) = 1 when y = y_i, turns every label into 1 instead of 1/2. Either the conditional mean is read from the belief itself, or the distance between the fitted critic and that mean must be bounded separately.
+   * It holds for forecasts made before the row. A forecast refreshed after seeing the row has no such bound.
+   * For accounts only: nothing here is a rule for acting, nor a call to train on invented rows.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
