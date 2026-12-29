@@ -320,6 +320,17 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    So only a floor under `m3` is wanted: that good places are not, on the whole, slight and common while bad ones are rare and very bad. With no such floor pairs give `m3 >= -rho (1 - rho)` and no more. Up to `rho = 1/3` that leaves open a body in which no place pays. And up to `rho = 1/3` is just where one good sign does not yet make a second try pay. *Pairs fall short in exactly the bodies where one try does.*
 
+   *How many places* (Astra; tails checked by computer). Take the body of (21), `rho = 1/4`, and the tie `m3 = 0` as known. Whether trying twice pays over `n` more episodes turns on `rho` being over `(n + 4)/(5n - 4)`. To tell this with 5% false alarms and four finds in five takes, in places tried twice:
+
+   | `n` | enough | at least, however one goes about it |
+   |---|---|---|
+   | 21 | 1,000,000 | 583,940 |
+   | 40 | 10,000 | 5,541 |
+   | 100 | 4,000 | 2,229 |
+   | without end | 2,500 | 1,454 |
+
+   It does not matter that second tries follow good firsts only; it would if pairs were picked by the second. These bodies lie near the line where trying just pays; one far over it is told sooner. And a learner need not be so sure before it acts: this prices proof, not choice.
+
    So what is lived to a depth of two says what two tries show, and what lies deeper is said by the tie or not at all. A body being one and the same all life long is not tie enough. The exact demand: bodies that agree on all the learner does come to see must agree on what it needs to know. Whether half-cheetah is such a body is a fact about it, which no proof here gives.
 
 ## Measured on saved lives
