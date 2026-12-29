@@ -653,6 +653,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What would show an error a little way off the path is rows lived a little way off it, in the directions asked about, or a tie that carries the lived equations there. The end anchor is neither.
    * With acts off the rule in the rows, a worth of places alone has a residual at the truth too: what the act was really worth over the rule. It must be taken out, and then the gate tests the pair, not the loss alone.
 
+**56. The way a critic is taught is a belief about what is unknown** (Astra; checked by hand; linear in weights, sure body, plain descent run to its end from nought). `H` turns, one weight `u_i` for the worth at each turn, nought paid on the way, and one row at the end where an odd act was taken: worth of the place `v = u_H` and of the act `b`, with `v + b = 1` seen. How much of the 1 belongs to the place?
+
+   * *Two-sided lesson:* `v = 1/(H+1)`. *One-sided:* `v = 1/2`. Both fit every row exactly, both are anchored at the end, and the truth is within reach of both. A little way off the tape the error is in proportion to `v - v_true`, so either can win.
+   * *Each is exactly the belief's mean, under its own prior.* The two-sided one if the worths of the `H` turns are unknown each on its own. The one-sided one if what is unknown each on its own is what the *links pay*, and the worth at the end.
+   * In general the two-sided lesson picks, of all answers that fit, the one nearest the birth weights; the one-sided adds the same facts up with other things tied.
+
+   *Reading* (lead). What is unknown is the body: what turns pay and where they lead. Worths are what follows from it. A prior that holds the worths of a thousand turns in a row to be a thousand separate unknowns is odd, and it makes a worth that lasts look unlikely in proportion to how long it lasts. So of the two, the one-sided lesson has the sounder belief behind it here. A net that shares its weights over the turns ties those thousand together and may lose most of the difference; and Adam on a net need follow neither rule. This says what to ask of a lesson: *whose belief is its answer the mean of?*
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
