@@ -343,3 +343,17 @@ Standard MLP (`2×128 SiLU`) is positive ONLY at `n = 1` (`+0.002 ± 0.001` natu
 * A law by which the further term of (7) can be known for acts that have hardly been tried.
 * Multi-turn / worth-contrast `τ` (one-turn raw and act-contrast MacKay-df `τ` on unsure features are now measured and calibrated, but one-turn act contrast measures 1-step motor impulse ~2.0 regardless of gait; episode/worth-contrast `τ` and fast online updates remain open).
 * No agent has been built on any of this. None of it is evidence of a better score.
+
+**Are there gains to carry, and do they tell what earned them?** (`gains_traced_saved.py`, job 49966, 16 natural lives of 11 families; 49963 used a wrong null and is not to be read for traces.) Gains are pay against the level just before, not against a learner that holds still, which no life shows.
+
+| episodes | mean gain, next 5 | mean gain, 21 to 40 on | the later at least as large | rank correlation over lives, levels from different episodes |
+|---|---|---|---|---|
+| 5-19 | 536 | 2,064 | .96 | .40 |
+| 20-39 | 158 | 985 | .95 | .39 |
+| 40-59 | 124 | 882 | 1.00 | .17 |
+
+So these lives are not at the cold start of (27): gains are there, and most stay. A short gain says something of a long one, less so later in life; eleven families make this rough.
+
+*What earned them: not settled.* All sixteen lives drew the same act noise, so noise gives far fewer than 1,300 separate cases. Against noise drawn afresh, the control (noise on the pay of its own episode, known to be there) is not seen: 1.3% held out, reached by 29% of fresh draws. So the .9% on later gain, reached by 4%, says nothing either way. How an episode differed from the five before foretells later gain (7.8%), but no better than its own pay does (9.1%), and adds nothing to it. That is what one sees if the change was already made and simply lasts. Guesses: later at least as large, held; correlation over .3, held early and not late; the control, failed; the rest cannot be judged.
+
+No new lives were run for it. (13) already puts the episodes needed to tell one way from another in the hundreds at least, so a clearer null would not change what to do: the news of which way teaches cannot be looked for in whole-episode gains.
