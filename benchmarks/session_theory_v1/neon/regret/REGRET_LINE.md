@@ -512,6 +512,16 @@ The user's line: weight updates as regret, short experience of regret carried to
    * It is for one fixed way of carrying on. The best way of carrying on changes with the length left (35), and nothing here closes the gap in (31).
    * Whether gains from learning in our lives have this form. Not measured.
 
+**45. Two holes in (44), and the same wall as (31) to (33) from another side** (Astra; checked by hand).
+
+   *The form in (44) does not outlive one improvement.* A hidden fair sign; *safe* pays 0 and shows nothing; a guess pays 1 if right, -2 if not. The old rule guesses only when told, so being told is worth `h` over `h` turns: one part, never fading. Made greedy once, the rule guesses untold too when `h ≥ 2`; it is then the best there is, and being told is worth `min(h, 3/2)`. The increments 1, 1/2, 0 fit no sum of fading parts, of any signs. So (44) speaks for a way of carrying on that is held, not for one that learns.
+
+   *One life may not show what its own writing was worth.* One place. The agent writes `m = t/N` and acts `(m, t/N)`. Body A pays the first part, body B the second. Every row lived is the same in both. Leaving out one write costs `h/N` in A and nothing in B.
+   * *Exact test, worth linear in weights:* take from the lived differences of the features that read the memory all that place and age can explain; what is left, squared, is `G`. The worth of a write is settled by the life if and only if its feature change lies in the range of `G`. One free level per age makes `G = 0`.
+   * *What B needs* (lead): pay that follows the clock, or an act rule that does. A body whose law does not age, with an agent that acts by place and memory alone, rules out this pair. It does not say which part of a memory that moves all together did the good.
+
+   *The wall.* With (31), an agent right about its own life to come may be stuck; with (32) and (33), one life shows the worth of learning only through something shared. This is the same thing a third time. More statements of it will not help. What is left to ask is a matter of fact, not proof: which sharing holds on the body we have.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
