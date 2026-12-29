@@ -1917,6 +1917,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    * 180 satisfies this with z = |X| and constant c.
    * Relatives: homomorphisms and bisimulation of decision processes, with a unit added.
 
+182. **What a life can check about its own lessons** (Astra; lead checked). A life can refute a tie (181) and size its errors on the contrasts it has tried. It cannot confirm the tie where no such contrast has occurred.
+   * Being right on average is no check. Pay a or −a under a fair act a = ±1: the forecast 0 is right on average and misses the act's effect completely. Weigh the miss by the act's centred score s, and by any reading f fixed before the act: E[f s(Y − Q̂) | past] = f · (missed slope). f should look at age, memory and how the acts respond, since misses of opposite sign cancel otherwise.
+   * Y must be the pay of the program judged, with the critic saved before the act (157). Against a held lower head, a one-turn target checks that turn's equation only. Later learning does not grade a claim about a program held still.
+   * For separate completed outcomes D_i with fair forecasts d_i and noise bounded in the sub-Gaussian sense by v_i, exp{λΣ(D_i − d_i) − λ²Σv_i/2} is a supermartingale, so the check may run all life long. A shift Δ needs about σ²/Δ² separate occurrences (167). Overlapping later pays share surprises and must not be counted as separate.
+   * Two bodies alike in all that was lived, with opposite signed response at the next new scale, give every test the same data. There the squared forecast error is at least D² in the worse of the two, and a fair guess loses D/2. So the link to unseen scales must be put in beforehand, as part of the prior.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
