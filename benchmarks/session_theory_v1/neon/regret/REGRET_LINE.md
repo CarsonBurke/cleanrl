@@ -1026,6 +1026,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Short stretches can refute.* Two memories taken as alike are not, if their mean pays over k turns differ, or what follows does. *They cannot confirm.* Agreement over any k says nothing of what shows only at k + 1, however many such stretches are seen.
    - *What makes short turn into long* is a premise and not a finding: that later cases are like cases already lived, so that one-turn tests cover them. Then the errors add up as in 87 and 88. The premise can fail unseen, so the bound is always "if alike". What makes it likely is the belief we start from; a net brings one with it, not written down.
 
+90. **A memory that never comes back can still teach its own future** (Astra; checked by hand. The lead's worry that this is always a reach beyond the lived was wrong.)
+   - Set-up of 88 with exact closure and the SAME c, A at every age (an extra premise; with free coefficients at each remaining length one life has one row for each, and tells nothing). X_i = φ(z_i); means of Y_i = r + F′ − F and X_{i+1} are c′X_i and A X_i. d counts φ, not z.
+   - Without noise, rows tell c and A on the span S_n of X_0 … X_{n−1}, and only there. Once X_n lies in S_n, after d rows at the latest, A keeps S_n in itself, so all later G on that walk is settled. It never needs to return, nor to fill the space.
+   - With bounded news the question is how sure the forecast is in the directions used, not return. Noise in Y does not help; news in X does, if it reaches those directions. Enough (not needed): ‖X‖ ≤ 1 and E[X_{i+1}X_{i+1}′ | past] ≥ μI. Then over m rows the least eigenvalue of the row sum is at least mμ/4, save with chance (1 + 16/μ)^d exp(−mμ/8).
+   - So one life suffices when a few numbers close the memory, the law among them does not change with age, and the walk's news stirs them. Whether any such φ is there for a net's memory is the open point; nothing here finds it.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
