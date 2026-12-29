@@ -470,9 +470,21 @@ The user's line: weight updates as regret, short experience of regret carried to
      No price on acts, no condition on how soon errors show (both needed in 38), and the sum left has nothing in it but the agent's own two heads at places it stood.
    * *In numbers,* 300 lives that learn the body: the 113 with shortfall under 1 lost .49 (median), the 121 with shortfall over 10 lost 59.
 
-   *What is left, said exactly.* The worth of the learnt body itself, when the weights can hold it, has no shortfall and breaks no cut, since the body is right on every row lived. But it is not the centre, and acting on it is acting as if the body were known, which can lose for ever (38's unknown motor). The centre has the log bound, and may claim more than the learnt body can reach: worth is thought to be there, and the body as learnt does not say by which act. So the open matter is whether one state can be central and have no lasting shortfall. That is where exploring sits in this account.
+   *What is left, said exactly.* The worth of the learnt body itself, when the weights can hold it, has no shortfall and breaks no cut, since the body is right on every row lived. But it is not the centre, and acting on it is acting as if the body were known, which can lose for ever (38's unknown motor). The centre has the log bound, and may claim more than the learnt body can reach: worth is thought to be there, and the body as learnt does not say by which act. So the open matter is whether one state can be central and have no lasting shortfall. (42: not at any fixed depth.) That is where exploring sits in this account.
 
    *Limits.* Sure body; `k` counts features of the true law, and at contacts that may be large; noise breaks the exact fit and the deterministic cuts; worths linear with the truth among them; the factor `5d` is dear; nothing on computing the centre or on trained nets.
+
+**42. The middle claim can lose for ever when the body is unknown, so (41) is a certificate and not a learner** (Astra; checked by hand and in numbers, `centre_loses_check.py`). Answers what (41) left open, for rules of this kind.
+
+   * *Body.* Two turns. *Safe* pays 0 and lands at `y = 0`; *across* pays `-c` and lands at `y = 1`. The last pay is `θy`, `θ` 0 or 1. Claims `h₁ = wy`, `h₂ = (1-c)w`, `w` in `[0, 1]`; the truth is among them either way.
+   * With `c = 3/4` the middle claim `w = 1/2` stays safe. The rows lived there never cut, so nothing changes: loss 1/4 an episode for ever if `θ = 1`, own shortfall 1/8 an episode, no forecast error, whatever the body fit. For any fixed depth of claim, `c = 1 - depth/2` does the same.
+   * Holding `w = 0` on that same losing life makes the shortfall nought. So a small shortfall with a claim that is not central certifies nothing.
+   * *The other way round* (lead). If `θ = 0` nothing is lost by staying safe, yet the middle claim's shortfall is again 1/8 for ever. So the sum in (41) can be large with no loss, and making it small is not the same as making the loss small. It is not yet an objective.
+   * *Not shown:* that no rule for the state works. The true pair meets every cut. What fails is a depth fixed without regard to how much life is left: one crossing costs at most `c` once, staying costs up to `1 - c` in every episode to come, and a claim about one episode has no place for that.
+
+   *Noise* (Astra; by hand and in numbers). For the ridge fit, mean forecast errors weighted by what was known sum in squares to at most `λ|θ - θ₀|² + s² E log det(A_N/A₀)`, so their plain sum grows as `√(N k log N)`. The raw errors hold fresh noise and grow as `N`. And one noisy row used as a cut can throw the truth out, so (40) and (41) need cuts on means, or an allowance.
+
+   (38) is now in Lean with clipping and the delay: `ForceRegret.lean`, `ForceDisclosure.lean`.
 
 ## Measured on saved lives
 
