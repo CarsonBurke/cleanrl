@@ -568,6 +568,28 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *It does not change the verdict of (32).* With 108 numbers and a share `r` of 1%, even the top count of 33 leaves some 330 episodes, and a life has 100.
    * *Guess* (lead): held rules show two thirds of the slope or more. Early about that (.66), late wrong (.28).
 
+**49. How unsettled a forecast is does not say, by itself, what learning is worth** (Astra; checked by hand). Let the agent's forecast of something be `m`, and `L` how unsettled it is. A reading lowers `L` by `d` and moves `m` by a random `√d Z`.
+
+   * *Example.* One last act pays `2aθ - a² - cθ²`. The best worth is `m² - c(m² + L)`. Its slope in `L` is `-c`, where `c` is anything at all and no act can touch it. The reading is worth `d` if the act may follow it and nought if not; `c` is in neither.
+   * *What is right:* the change along the whole write, forecast and `L` together. In the mean that is `∫₀^d E[(½V_mm - V_L)(m + √u Z, L - u)] du`. It is nought on any level no act can change, as (9) asks.
+   * *So* (lead) `L` is not to be rewarded, nor its slope read. A critic fed both, and taught by the plain one-turn lesson through the write that was really made, prices the write with neither being taken out. That is what (47) does: there "known here" held the forecast as well.
+   * *A test on rows* (Astra). With `V = ψ·a - βL` and one-turn differences, take from the differences of `L` all that those of `ψ` (place, age, act, `m`, `m²`) can explain, both seen through what was known before each row. `G`, the square of what is left, is nought when the life does not settle `β`. Otherwise effects left out cost at most (their size)/`√G`, of either sign, and noise about `σ√(log det)/√G`. The size of what is left out cannot be seen. To diagnose with, not to act by.
+
+**50. "Known here, not known there" does not keep coming back along our lives** (`unsettled_comes_back.py`, job 49991; 4 saved lives, 1,000 fixed random kinks of place and act, two scales, two ridges; a measurement on features picked by hand and scaled with whole-life means). `L` as a share of its size at birth, kink scale 1, ridge .1; the other scale at that ridge gives the same picture, and the small ridge lower numbers throughout.
+
+   | episodes lived before | acts lived: median (10th, 90th) | same places, acts from the whole box: median |
+   |---|---|---|
+   | 1 | .0091 (.0049, .0183) | .0330 |
+   | 10 | .0034 (.0020, .0064) | .0176 |
+   | 50 | .0014 (.0008, .0031) | .0083 |
+   | 99 | .0008 (.0005, .0018) | .0042 |
+
+   * Along the acts lived, `L` mostly slides with age: 11 times down from episode 1 to 99, against a spread of some 3 to 4 times within an episode. (47) needs cheap tries at unsettled acts to recur; after the first episode or two such acts are hardly lived.
+   * Acts from the box are nearly always less settled than the one taken, some 4 to 6 times. So there is something not known at every place, and the agent does not go there.
+   * An act from the box at episode 50 is about as unsettled as a lived act was in episode 1. So lessons at that level exist, all from the start of life, where all else was different too: the slide with age that (45) warns of.
+
+   *Not shown:* that what is unsettled there is worth anything, or how this looks in features the agent learns. *Guesses:* lived median under .05 by episode 10, right; box over three times lived at episode 50, right; 90th over 10th percentile above 5 within an episode, wrong (about 4).
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
