@@ -1434,12 +1434,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    | 30 | .39 | .50 | .31 .82 .45 .13 | .14 |
    | 100 | too noisy to read | – | – | .03 |
 
-   - *Effects are partly rough at this noise, and more so further ahead.* A reader with the right slope in every state would leave about .37 at k = 10 and .61 at 30. So the bars of 131 (.50 at 3 and 10, .70 at 100 and 1000) may be out of reach far ahead.
-   - *The critics are still at fault at 10.* They leave .98 where .25–.37 is allowed.
+   - *Effects are partly rough at this noise, and more so further ahead.* For the FIRST act of a walk, the right slope in every state would leave about .37 at k = 10 and .61 at 30. So the bars of 131 (.50 at 3 and 10, .70 at 100 and 1000) may be out of reach far ahead.
+   - *Corrected (Astra).* These shares are not the floor for C/S, which adds up all k acts of a walk. With slopes that depend on the state, what is left there is 1 − Σ_t E[variance explained at the state met, with its own turns to go]/S; one first-act share gives only the bound 1 − .63·V1/S. The last column does add up whole walks: one slope per start and age already leaves only about .52 at 10. A critic that remembers the start can do at least that well; one that sees the state alone need not.
+   - *The critics still do badly at 10.* They leave .98 where about .52 is reached by straight slopes. An earlier version of this note said .25–.37 was allowed: not shown.
    - *Lead's guesses:* line above .9 at 3 and 10, above .7 at 30, one set of slopes above .7 at 10: all wrong. One set below .4 at 100: held.
-   - *Limits.* Four starts a life (two at 100), one run, one noise size. Each turn is the first of its walk, so shares are for acts exactly k turns before the end. What is left after products of two may still be smooth.
+   - *Limits.* Four starts a life (two at 100), one run, one noise size. Each turn is the first of its walk, so shares are for acts exactly k turns before the end. What is left after products of two may still be smooth. A least-squares line on clipped acts need not equal the slope in the commanded mean used in 137.
 
-135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. The allowed floor is .25–.37 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows.
+135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. Straight slopes per start and age leave about .52 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows.
 
 136. **How far ahead must an act be judged?** (Astra; checked by hand.)
    - *Horizon as a question, not as age.* If body and program do not depend on the age, every row (state with memory) teaches V_h = E[r + V_{h−1}(next)] for every h: N rows for each h, though still only N pieces of news shared between them. A known finite end does not forbid it. Rows cut by a reset need care.
@@ -1452,6 +1453,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Least error measure.* C_write = bᵀI†b is the smallest number with |uᵀb|² ≤ (uᵀIu)·C_write for every write u. It is the part of B − A that the weights can express, so C_write ≤ C. The signal to hold it against is gᵀI†g and not S. In pay, for a small step with the true bend K, the loss is ½bᵀK⁻¹b.
    - *So C/S near 1 does not by itself mean the actor is steered wrongly.* Errors in bends, in even effects and in anything the weights cannot do cost a small write nothing. Items 111, 113, 131, 133 and 135 grade single acts and are stricter than needed.
    - *Limits.* First order only: no word on step size, on other visits after a large step, or on the noise of one real write. Clipped acts need the projected score.
+
+138. **From the write to its true finite gain** (Astra; checked by hand). A given write changes the program by a finite amount; law and starts stay the same. W_t is the likelihood ratio new/old of the walk before act t, d_t = W_{t+1} − W_t, q = E_old Σs_td_t, χ² = E_old(W_T − 1)², and s, I, b, C, C_write are as in 137.
+   - *The true gain,* changed future visits included, is E_old Σd_tA_t, since each A_t has mean 0 given the past.
+   - *The critic's error in it* splits into a part the small-write grade sees and a rest: |E_old Σd_t(B_t − A_t) − qᵀI†b| ≤ √(χ² − qᵀI†q) · √(C − C_write). Proof: project d and B − A on the same space {s_tᵀu}; the increments d_t are uncorrelated, so Σ E d_t² = χ². The bound can be met with equality.
+   - *Reading.* C_write settles the matter only while the write acts like its first-order part (χ² near qᵀI†q). Past that, errors the write grade ignores come back in.
+   - *Limit.* χ² can be huge or infinite over long walks. This says how far the write grade may be trusted; it does not make large moves gradable from one life.
 
 ## Measured on saved lives
 
