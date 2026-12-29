@@ -10,6 +10,9 @@ hidden layer of an untrained net of the place; A in (g, g left), g that of an un
 mean over the rule's acts (32 draws).  Three sizes (V, A, errors) by the likelihood of the rows alone, on a grid of factors 10,
 the errors' in closed form.  `apart` that; `tied` the same with one untrained net of (place, act) for Q and no
 parting, by differences (32 draws at the next place), sizes by the likelihood too: what the parting itself is worth.
+How the belief splits a steady cost, exactly and whatever the pay (Astra): for the longest spell down of a life, u and w the
+sums over its n rows of the place's and the act's design, N the posterior's precision, f = N^-1 (u + w): of a constant
+over the spell u'f/n goes to the place, w'f/n to the acts, the rest to the errors.
 Graded as solved_on_its_rows.py, on the same marked real episodes.
 Guesses fixed before running (lead, 28 Dec), `apart`: down less upright within a factor 1.5 of the real cost at 300 to
 900 left, natural (45%), old (50%); the mean far act over half its cost, natural (45%), old (40%); median place-centred
@@ -101,6 +104,18 @@ def main():
     dV, dA, dQ = 2 * WIDTH + 2, 2 * WIDTH, 2 * WIDTH + 2
     grams = {"apart": torch.zeros(J, dV + dA + 1, dV + dA + 1, device=dev, dtype=torch.double), "tied": torch.zeros(J, dQ + 1, dQ + 1, device=dev, dtype=torch.double)}
     y = (R.double() - rho)[..., None]  # the turns left times the usual pay is the mean at birth
+    lying, spell = (S[..., 1].abs() > 1.5).cpu().numpy(), np.zeros((J, ROWS), bool)
+    for j in range(J):
+        long, start = 0, None
+        for ep0 in range(0, ROWS, 1000):
+            edge = np.flatnonzero(np.diff(np.concatenate(([0], lying[j, ep0 : ep0 + 1000].astype(int), [0]))))
+            for x0, x1 in zip(edge[::2], edge[1::2]):
+                if x1 - x0 > long:
+                    long, start = x1 - x0, ep0 + x0
+        if long:
+            spell[j, start : start + long] = True
+    spell = torch.from_numpy(spell).to(dev)
+    sums, turns = torch.zeros(J, dV + dA, device=dev, dtype=torch.double), spell.sum(1).cpu().numpy()
     for i in range(0, ROWS, 1250):
         w = slice(i, i + 1250)
         s, a, n, k = S[:, w], A[:, w], N[:, w], left[:, w]
@@ -113,11 +128,13 @@ def main():
         whole = torch.cat((g, one1, kk, g * kk), 2) - torch.cat((m1, one1, k1, m1 * k1), 2) * go
         for name, x in (("apart", torch.cat((V, g - m0, (g - m0) * kk, y[:, w]), 2)), ("tied", torch.cat((whole, y[:, w]), 2))):
             grams[name] += x.mT @ x
+            if name == "apart":
+                sums += (x[..., :-1] * spell[:, w, None]).sum(1)
     solved, note, size = {}, [], torch.tensor(SIZES, device=dev, dtype=torch.double)
     for name, gram in grams.items():
         d = gram.shape[1] - 1
         kinds = [slice(0, dV), slice(dV, d)] if name == "apart" else [slice(0, d)]
-        bs, picks = [], []
+        bs, picks, shares = [], [], []
         for j in range(J):
             M, v, yy = gram[j, :d, :d], gram[j, :d, d], gram[j, d, d]
             unit = [ROWS / M[k, k].diagonal().sum() for k in kinds]  # so that size is the kind's mean square part of a row
@@ -131,11 +148,17 @@ def main():
                 var = (yy - v @ b) / ROWS
                 score = -.5 * ROWS * var.log() - L.diagonal().log().sum() + .5 * pre.log().sum()
                 if best is None or score > best[0]:
-                    best = (score, b, combo.log10().tolist(), var.sqrt().item())
+                    best = (score, b, combo.log10().tolist(), var.sqrt().item(), L)
             bs.append(best[1])
+            if name == "apart" and turns[j] >= 50:
+                f = torch.cholesky_solve(sums[j, :, None], best[4])[:, 0]
+                shares.append([turns[j], *[(sums[j, k] @ f[k]).item() / turns[j] for k in kinds], -(sums[j, kinds[0]] @ best[1][kinds[0]]).item() / turns[j]])
             picks.append([*best[2], best[3]])
         solved[name] = torch.stack(bs)
         note.append(f"   {name}: sizes over the errors', powers of ten, and the errors' rms a turn (medians): {np.round(np.median(picks, 0), 2)}; ranges {np.round(np.min(picks, 0), 2)} to {np.round(np.max(picks, 0), 2)}")
+        if shares:
+            x = np.array(shares)
+            note.append(f"   {name}: {len(x)} lives with a spell down of 50 turns or more, longest of each (median {np.median(x[:, 0]):.0f}): of a constant over it, to the place {np.median(x[:, 1]):+.2f} ({x[:, 1].min():+.2f} to {x[:, 1].max():+.2f}), to the acts {np.median(x[:, 2]):+.2f} ({x[:, 2].min():+.2f} to {x[:, 2].max():+.2f}); price a turn of its entry less its end {np.median(x[:, 3]):.2f}")
     del grams
     e = torch.cat([R[:, w].double() + (q(home(N[:, w])) - q(feats(S[:, w], A[:, w]))) - rho for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
     acts_part = torch.cat([(of_act(S[:, w], A[:, w], left[:, w], usual(S[:, w])) @ solved["apart"][:, dV:, None])[..., 0] for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
