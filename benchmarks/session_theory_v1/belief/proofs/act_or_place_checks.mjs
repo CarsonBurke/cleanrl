@@ -149,4 +149,29 @@ for(const n of [1,3,6]) {
     close("predictable centering",drift,0);
     close("martingale variance",m2,predicted);
 }
+// The marginal evidence is identical for every allocation of the shared
+// variance when the sum is recorded alone. Independent centered departures
+// give a second sufficient reading.
+for(const n of [2,4,11])for(const pi of [.1,.25,.8])for(const s2 of [.2,1.8]) {
+    const a2=1.7,tau=pi*a2,omega=(1-pi)*a2,one=ones(n);
+    const base=plus(times(a2,mat(n,n,()=>1)),diag(s2,n));
+    const M=plus(plus(times(tau,mat(n,n,()=>1)),times(omega,mat(n,n,()=>1))),diag(s2,n));
+    eqm("same covariance",base,M);
+    close("same scores different split",tau*dot(one,mv(inv(M),scale(-4,one))),-4*tau/(a2+s2/n));
+    const t=arr(n,i=>.3*(i-(n-1)/2)),W=dot(t,t);
+    const X=tp([one,add(one,t)]),Z=[[1,1],[0,1]];
+    const law=[[tau,0],[0,omega]],y=arr(n,i=>Math.sin(i)+i/5);
+    const from=(X,Y,R)=>mv(law,mv(tp(X),mv(inv(plus(gram(X,law),R)),Y)));
+    eqv("two projections",from(X,y,diag(s2,n)),from(Z,[mean(y),dot(t,y)/W],[[s2/n,0],[0,s2/W]]));
+    const sign=[-1,0,1],mass=[1/6,2/3,1/6];
+    const B=[[.7,-1.1],[-1.1,-.3]];
+    let second=0;
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+        const x=[sign[i]*Math.sqrt(3),sign[j]*Math.sqrt(3)];
+        const score=(dot(x,mv(B,x))-B[0][0]-B[1][1])/2;
+        second+=mass[i]*mass[j]*score*score;
+    }
+    const BB=mul(B,B);
+    close("score information",second,(BB[0][0]+BB[1][1])/2);
+}
 console.log({count,errors});

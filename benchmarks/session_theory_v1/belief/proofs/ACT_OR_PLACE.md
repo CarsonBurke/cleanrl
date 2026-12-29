@@ -129,4 +129,38 @@ For linked rows u reads the entry less the end, provided adjacent copies of the 
 
 Equation (9) is a statement about the actual fitted linear map, conditional on its design. It is valid even for a Gaussian working model that is wrong about the body. One may report separately where the fitted model would put a coherent deficit and whether its observed price is actually driven by that deficit. This is a decomposition of recorded centered pay, holding the estimated baseline fixed. Re-estimating the baseline, features or hyperparameters changes the map.
 
+## 8. What evidence can distinguish
+
+The equations for known prior scales and the identifiability of those scales are separate. In the common rate example suppose every observed act exposes one shared effect u, so
+
+    y_i=b+u+ξ_i,         Var b=π a²,        Var u=(1−π)a²,       Var ξ_i=s².
+
+Take independent centered Gaussian unknowns and independent row noise. For fixed design the row law is N(0,a²11′+s²I_n) for **every** π in [0,1]. At y=−c1 the posterior rate is −cπ a²/(a²+s²/n). The entire likelihood, including its determinant, is indifferent to how the cost is divided. Exact rows are obtained by setting s=0 with the probability law on its support. An empirical choice that picks a particular π here is not evidence for that split.
+
+To see precisely what breaks the tie take observed effects (1+t_i)u with Σt_i=0 and W=Σt_i²>0. Conditional on the supplied design, all the information on b and u is now in
+
+    ȳ = b+u+ε₀,       Σ t_i y_i/W = u+ε₁,
+
+with independent Gaussian errors of variances s²/n and s²/W. This follows by projecting the row noise on two orthogonal axes. The remaining noise-only components can inform s². A long tape can teach the sum well while adding little precision about the split if W is small. For the common-slope question there is no substitute for a difference of exposures or an informative prior. If the same body is observed indefinitely, precise observations of b and u still constitute one pair for estimating a population law.
+
+More generally, in a fixed Gaussian design with row covariance M(t)=M₀+tB≻0 and zero mean, the expected squared slope of the log likelihood in t equals
+
+    ½ tr(M⁻¹ B M⁻¹ B).
+
+Differentiate the log density. After whitening the score is half a centered Gaussian quadratic form with eigenvalues of M^{-1/2} B M^{-1/2}. Its squared expectation follows from independence and Var(Z²)=2 for standard normal Z. For a trade between two variance components B is the difference of their row covariance shapes at the chosen normalization. Equality of the shapes on the tape gives zero. This checks a specified contrast of models. An unknown overall scale can only lower the information after projection on its score. A fixed-design Fisher calculation does not establish calibration under model misspecification or data-dependent selection of the current rule.
+
+## 9. A check that permits hindsight in the final linear weights
+
+Suppose f_i(s_i,a) is a feature map fixed before the ith command, μ_i the actual conditional command law, and H_i a predictable scalar inclusion. At any later read, with a possibly data-dependent policy p and w, decompose
+
+    Σ H_i [f_i(a_i)−p_i f_i]′w = (M+Δ)′w,
+    M=Σ H_i[f_i(a_i)−μ_i f_i],       Δ=Σ H_i(μ_i−p_i)f_i.
+
+For any fixed positive matrix Σ₀,
+
+    E ‖M‖²_{Σ₀} = E Σ H_i² tr[Σ₀ Cov_{μ_i} f_i],
+    |M′w| ≤ ‖M‖_{Σ₀} ‖w‖_{Σ₀⁻¹}.
+
+The first identity is vector martingale orthogonality. The second is pathwise for every w, including one fitted afterwards. For example, with n specified rows and each trace at most s², the probability that **any** read of norm at most B has |M′w|/n≥c is at most B²s²/(nc²), by Markov. A large fitted norm can make this bound empty. B is a property being checked, not a proposed cap. The drift Δ can be large even for a small norm. A feature trunk refitted on the same future rows, or a retrospective normalization of its inputs, requires separate control of feature selection.
+
 [Finite checks](act_or_place_checks.mjs)
