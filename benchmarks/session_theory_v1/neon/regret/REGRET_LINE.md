@@ -292,6 +292,14 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Limits.* `e_t` is measured against the best way to go on for `j` episodes, learning included, not against holding today's ways for `j`. No record shows it directly. Where the first `j` episodes are too few to learn anything of use, `R_j` is `j` times the whole worth of being told, and the first term says nothing.
 
+**32. The act noise of one life cannot teach what learning is worth, act by act** (Neon; the counting checked by hand). The noise in each act is drawn apart from all else, so it could show which acts lead to better pay later. But the pay of a later episode is one number for all the thousand turns of an earlier one. Summed over them, the score per turn *is* the score per episode, and the thousand cancels. Let `r` be the share of later pay that all the noise of an episode accounts for. Then it takes more than `d / r` episodes to fit `d` numbers, and to see at two standard errors a gain of `r'` in that share takes `16 / r'` episodes, even for one who knows the answer.
+
+   If `r` is 1% and knowing `κ` adds half as much again: over 21,000 episodes to fit 108 numbers, 3,200 to see it if handed them. At .1%, ten times that. A life here is 100. Within an episode, effects are seen to about 3 turns, and are then of the act on the body, not of what was learnt.
+
+   *Judgment, not proof.* That `r` is 1% at most, and likelier a tenth of that or less, is a reading of (13) and of a run that could not see its own control. That teaching from one turn to the next does not help rests on this: a place comes back many times in a life and lends its rows to others, while the learner's whole weights never come back. A net that carries over well between unlike weights might do better than the count for a straight line; nothing here shows one that does.
+
+   *What it leaves.* `κ` as the whole weights, taught by act noise in one life, is given up. What is known has to be something that *comes back*: known here, not known there, many times over in one life. The way out is not larger or more ordered noise put in by hand.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
