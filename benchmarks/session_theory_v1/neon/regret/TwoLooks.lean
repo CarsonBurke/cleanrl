@@ -8,6 +8,9 @@ times in four. One good try does not make it worth taking; two do. Claim that le
 worth anything. The claim is right at the end of life, and the learner that acts on it sees no
 inconsistency in the life it leads, yet it never tries, and loses at least `L/8 - 9/4`.
 
+`1` and `-5` are means. Let the pay seen be `4` after a favourable sign and `-8` after the other:
+the means and the odds are as written, and the pay tells no more than the sign (Astra).
+
 `Qhat` already credits what one try is worth to every later episode, so this is not the
 failure of a learner that looks at present pay alone.
 -/

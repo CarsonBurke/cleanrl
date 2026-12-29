@@ -12,9 +12,14 @@ linear `θ` and known features `φ`. Then
 * the whole unseen part is `θ` of ONE vector, the summed features of the best learner's path;
 * if that vector lies in the span of the lived features, consistency on the lived rows alone
   makes the learner lose nothing;
-* if it does not, some `θ` agrees with every lived row and gives the unseen part any value;
+* if it does not, some `θ` agrees with every lived row and gives that vector any value. This is a
+  statement on the record alone: a learner that acts on its claims stays on the same path only
+  for some of these `θ` (`course_gap_eq`, Astra);
 * within the span, the unseen part is at most the root sum of squares of the lived errors, times
   the size of the weights that make the vector out of the lived ones.
+
+`mixture_le_of_lived_consistent` asks less: any mixture of courses whose mean feature sum lies in
+the lived span earns no more than the learner (Astra).
 
 The linear form is assumed, not derived. The best learner's path is not known to the learner.
 -/
@@ -145,6 +150,83 @@ theorem optimal_of_lived_consistent (Ghat : ℕ → Belief Ω → ℝ) (π πsta
   rw [map_sub, unseen_zero_of_mem hspan θ hS,
     unseen_zero_of_mem (M.featSum_mem_span π φ L b) θ hS] at h
   linarith [M.V_pol_le_W π L b]
+
+/-- What course `σ` gives up, by the claims, against the way the claims prefer. -/
+noncomputable def forgone (Ghat : ℕ → Belief Ω → ℝ) (σ : Policy Ω X) : ℕ → Belief Ω → ℝ :=
+  M.polSum σ (fun k b => M.T_boot Ghat k b - M.Qhat Ghat k b (σ k b)) (fun _ => 0)
+
+lemma forgone_nonneg (Ghat : ℕ → Belief Ω → ℝ) (σ : Policy Ω X) (L : ℕ) (b : Belief Ω) :
+    0 ≤ M.forgone Ghat σ L b := by
+  have h := M.polSum_mono σ (f₁ := fun _ _ => 0) (t₁ := fun _ => 0) (t₂ := fun _ => 0)
+    (fun k b' => sub_nonneg.mpr (M.Qhat_le_T_boot Ghat k b' (σ k b'))) (fun _ => le_rfl) L b
+  rwa [M.polSum_zero] at h
+
+lemma forgone_greedy (Ghat : ℕ → Belief Ω → ℝ) {π : Policy Ω X} (hπ : M.IsGreedyFor Ghat π)
+    (L : ℕ) (b : Belief Ω) : M.forgone Ghat π L b = 0 := by
+  have : (fun k b' => M.T_boot Ghat k b' - M.Qhat Ghat k b' (π k b')) = fun _ _ => 0 := by
+    funext k b'; rw [hπ k b', sub_self]
+  rw [forgone, this, M.polSum_zero]
+
+lemma claim_sub_course (Ghat : ℕ → Belief Ω → ℝ) (σ : Policy Ω X)
+    (φ : ℕ → Belief Ω → V) (θ : V →ₗ[ℝ] ℝ) (h0 : ∀ b, Ghat 0 b = 0)
+    (hslack : ∀ k b, M.T_boot Ghat k b - Ghat (k + 1) b = θ (φ k b)) :
+    ∀ (L : ℕ) (b : Belief Ω),
+      Ghat L b - M.G_pol σ L b = M.forgone Ghat σ L b - θ (M.featSum σ φ L b)
+  | 0, b => by simp [h0, G_pol_zero, forgone, polSum, featSum]
+  | L + 1, b => by
+      have hq : M.Qhat Ghat L b (σ L b) - M.G_pol σ (L + 1) b =
+          M.after (fun b' => Ghat L b' - M.G_pol σ L b') b (σ L b) := by
+        rw [M.G_pol_succ σ L b, M.after_sub]; unfold Qhat; ring
+      have ih : (fun b' => Ghat L b' - M.G_pol σ L b') =
+          fun b' => M.forgone Ghat σ L b' - θ (M.featSum σ φ L b') :=
+        funext (claim_sub_course Ghat σ φ θ h0 hslack L)
+      rw [ih, M.after_sub] at hq
+      have hf : M.forgone Ghat σ (L + 1) b = M.T_boot Ghat L b - M.Qhat Ghat L b (σ L b) +
+          M.after (M.forgone Ghat σ L) b (σ L b) := rfl
+      have hθ : θ (M.featSum σ φ (L + 1) b) = θ (φ L b) +
+          M.after (fun b' => θ (M.featSum σ φ L b')) b (σ L b) := by
+        simp only [featSum, after, map_add, map_sum, map_smul, smul_eq_mul]
+      rw [hf, hθ, ← hslack L b]
+      linarith
+
+/-- **Exact gap between any course and the learner that is run** (Astra). -/
+theorem course_gap_eq (Ghat : ℕ → Belief Ω → ℝ) (π σ : Policy Ω X) (hπ : M.IsGreedyFor Ghat π)
+    (φ : ℕ → Belief Ω → V) (θ : V →ₗ[ℝ] ℝ) (h0 : ∀ b, Ghat 0 b = 0)
+    (hslack : ∀ k b, M.T_boot Ghat k b - Ghat (k + 1) b = θ (φ k b)) (L : ℕ) (b : Belief Ω) :
+    M.V_pol σ L b - M.V_pol π L b =
+      θ (M.featSum σ φ L b - M.featSum π φ L b) - M.forgone Ghat σ L b := by
+  have h1 := M.claim_sub_course Ghat σ φ θ h0 hslack L b
+  have h2 := M.claim_sub_course Ghat π φ θ h0 hslack L b
+  rw [M.forgone_greedy Ghat hπ] at h2
+  unfold G_pol at h1 h2
+  rw [map_sub]; linarith
+
+/-- **A learner consistent on its own path earns at least any mixture of courses whose mean
+feature sum lies in the span of what it lived** (Astra). None of them need lie there alone. -/
+theorem mixture_le_of_lived_consistent {J : Type*} [Fintype J]
+    (Ghat : ℕ → Belief Ω → ℝ) (π : Policy Ω X) (hπ : M.IsGreedyFor Ghat π)
+    (φ : ℕ → Belief Ω → V) (θ : V →ₗ[ℝ] ℝ) (h0 : ∀ b, Ghat 0 b = 0)
+    (hslack : ∀ k b, M.T_boot Ghat k b - Ghat (k + 1) b = θ (φ k b)) (L : ℕ) (b : Belief Ω)
+    (hlived : ∀ s ∈ M.Lived π L b, θ (φ s.1 s.2) = 0)
+    (σ : J → Policy Ω X) (m : J → ℝ) (hm : ∀ j, 0 ≤ m j) (hm1 : ∑ j, m j = 1)
+    (hspan : ∑ j, m j • M.featSum (σ j) φ L b ∈
+      Submodule.span ℝ ((fun s => φ s.1 s.2) '' M.Lived π L b)) :
+    ∑ j, m j * M.V_pol (σ j) L b ≤ M.V_pol π L b := by
+  have hS : ∀ v ∈ (fun s => φ s.1 s.2) '' M.Lived π L b, θ v = 0 := by
+    rintro _ ⟨s, hs, rfl⟩; exact hlived s hs
+  have hmix := unseen_zero_of_mem hspan θ hS
+  simp only [map_sum, map_smul, smul_eq_mul] at hmix
+  have hown := unseen_zero_of_mem (M.featSum_mem_span π φ L b) θ hS
+  have hterm : ∀ j, m j * M.V_pol (σ j) L b ≤
+      m j * M.V_pol π L b + m j * θ (M.featSum (σ j) φ L b) := fun j => by
+    have h := M.course_gap_eq Ghat π (σ j) hπ φ θ h0 hslack L b
+    rw [map_sub, hown] at h
+    rw [← mul_add]
+    exact mul_le_mul_of_nonneg_left (by linarith [M.forgone_nonneg Ghat (σ j) L b]) (hm j)
+  calc ∑ j, m j * M.V_pol (σ j) L b
+      ≤ ∑ j, (m j * M.V_pol π L b + m j * θ (M.featSum (σ j) φ L b)) :=
+        sum_le_sum fun j _ => hterm j
+    _ = M.V_pol π L b := by rw [sum_add_distrib, ← sum_mul, hm1, hmix]; ring
 
 end EpisodicBayesModel
 end SelfBootstrapRegret

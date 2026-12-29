@@ -128,12 +128,17 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 **21. The end of life is not enough either, and what more it takes** (proved in `TwoLooks.lean`, `LivedSpan.lean`).
 
-   *A faultless life that loses.* One way pays nought. The other pays 1 or -5, evenly likely, and each try tells which only three times in four. One good try does not make it worth taking; two do. Claim that learning beyond the next try is worth nothing. That is right at the end of life, and (1) credits what one try is worth to every later episode besides. Still the learner never tries, meets no inconsistency at all in the life it leads, and over `L + 2` episodes loses at least `L/8 - 9/4`. Its error shows only after one good try, which it never makes. So no score of a claim against the learner's own life, however exact, can by itself rule this out.
+   *A faultless life that loses.* One way pays nought. The other pays 1 or -5 in the mean, evenly likely, and each try tells which only three times in four (the pay seen being 4 or -8, so that it tells no more; Astra). One good try does not make it worth taking; two do. Claim that learning beyond the next try is worth nothing. That is right at the end of life, and (1) credits what one try is worth to every later episode besides. Still the learner never tries, meets no inconsistency at all in the life it leads, and over `L + 2` episodes loses at least `L/8 - 9/4`. Its error shows only after one good try, which it never makes. So no score of a claim against the learner's own life, however exact, can by itself rule this out.
 
    *When a life lived does settle it.* Let the inconsistency at a situation be `θ` of its features, with `θ` linear and unknown: what is learnt in one place then speaks for others. The part of the loss never seen is `θ` of a single vector, the features summed along the best learner's path.
 
    * If that one vector lies in the span of the features lived, and the claims are right at the end of life and consistent on the learner's own path, the learner loses *nothing*. No situation of the best path need have been lived.
-   * If it does not, some `θ` fits every lived row without fault and gives the unseen part any value one likes. So within linear carrying over this is the exact dividing line.
+   * If it does not, some `θ` fits every lived row without fault and gives that vector any value one likes. That is true of the rows alone. *I first called this the exact dividing line for the learner, and it is not* (Astra): one that acts on its claims would leave its path under many such `θ`. For any course `σ` against the learner `π`, exactly:
+
+     pay of `σ` - pay of `π` = `θ` (features summed along `σ`, less those along `π`) - (what `σ` gives up, by the claims, against the ways the claims prefer).
+
+     The last part is never below nought. So on the best path `θ` of the difference is at least the loss, and cannot be anything one likes.
+   * Less is enough, too (Astra). If *some mixture* of courses has its mean summed features in the span lived, a learner consistent on its own path earns at least what that mixture earns, though none of them lies there alone. The best course need not be among them; then it is shown to be nearly as good as the best only so far as the mixture is.
    * Within the span, the unseen part is at most the size of the weights that make the vector from lived rows, times the root of the summed squared inconsistencies on them.
 
    *What it does not give.* The linear form is assumed. The learner does not know the best path, so it cannot check the condition. The features here are of what is known as well as of place; which features carry worth of learning over in a real body is not shown, nor measured.
