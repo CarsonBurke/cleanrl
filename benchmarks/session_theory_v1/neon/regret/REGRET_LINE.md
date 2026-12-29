@@ -1837,6 +1837,21 @@ The user's line: weight updates as regret, short experience of regret carried to
    * How much the slope grows from 30 to 100 turns: 1.7, 2.3, 2.7, 1.2 in size. No rule from the spread of pay or of values gives it (these follow slow parts of the state no act controls, and make things much worse). Projecting on the acts' own score comes close, but gains nothing over leaving the critic as it is.
    * One scale from act effects is exact only if all states' effects are remade at the same rate (Neon's two-state example: 2.6 against a true 5).
 
+175. **A critic of state and act, taught reach by reach on finished lessons, steers well from 50 old episodes and needs no body model** (Neon: jobs 50140–50142, 50144; lead regraded the saved nets with other code against a true slope from 1,536 other episodes: job 50145, `direct_q_check_v1.py`). Course of 172: 50 slowly changing actors, one episode each. Q_h(s, a) = pay + mean over today's next acts of the finished Q_{h−1}, a net per reach, h = 1..30. Grades at 30 turns for today's actor, equal-life means over three repeats, lead's regrade (Neon's in brackets):
+
+     | asked through | 50 old episodes: cosine, mends | 50 of today's actor: cosine, mends |
+     |---|---|---|
+     | the learnt body's landing | .65, .53 (.57, .44) | .79, .71 (.75, .68) |
+     | the landing really lived | .86, .79 (.80, .71) | .93, .90 (.94, .91) |
+     | Q_30(s, a) directly, no body | .75 ± .03, .60 ± .06 (.76, .63) | .89 ± .01, .83 ± .02 (.90, .85) |
+
+   * Before: best from old rows .51 and about 0 (172), .48 and .09 (173); fresh rows with real pay .72, .58.
+   * **The learnt body was a main source of error**, even taught on 900 episodes of today's actor. It is why life 3 looked hopeless: there old rows give cosine .04–.09 through the body, .64–.67 directly. The grades of 142, 155, 163 and 172–174 were all taken through that body, so they mix its error with the critic's. They stand as grades of the pair, not of the critic alone; "blind critic" there may be partly the body.
+   * Old rows still cost something against fresh ones: cosine −.14 ± .02, mends −.22 ± .05 asked directly, in all lives.
+   * Finished lessons matter: the same direct question to Q with its own moving value (173) gives cosine .44 and mends −.07 on old rows, .28 and −.08 on fresh. Two things changed at once there (a finished net per reach; the mean over eight next acts), so which one did it is not known.
+   * The rule fixed beforehand was for asking through the body, and it just failed on cosine (+.07 ± .04 over told age, +.09 ± .05 over moving Q). The direct question was a named second reading and Neon guessed it would do worse. So its size is well measured, on this course; it was not the prediction.
+   * Not shown: a real life with its own changing actor, and any gain in pay. Reach 30 is set by hand, supported by 174 only for these gaits.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
