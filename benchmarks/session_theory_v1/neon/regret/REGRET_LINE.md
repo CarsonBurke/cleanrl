@@ -1448,6 +1448,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *What may be ignored.* Replacing a later part of life by its mean under today's belief, act by act, changes no comparison of expected pay. Dropping it is free only if those means do not differ between acts. Noise, roughness, delay or present ignorance are NOT reasons: an act that writes down a hidden sign can be worth 1 later although every fixed later act is worth 0 today.
    - *So the reach that comes out of the belief* is how fast these mean differences fade. Usually there is no sharp cut. Lead's suggestion that rough effects far ahead may be left out holds for the scatter around the mean, not for the mean.
 
+137. **What to grade a critic by: the write, not the act** (Astra; checked by hand). A small change u of the program's weights moves the commanded mean by J_tu, with Gaussian noise z_t of size σ; s_t = J_tᵀz_t/σ, I = EΣs_ts_tᵀ, g = EΣs_tA_t the true gain per weight, b = EΣs_t(B_t − A_t) the critic's error in it.
+   - *Least error measure.* C_write = bᵀI†b is the smallest number with |uᵀb|² ≤ (uᵀIu)·C_write for every write u. It is the part of B − A that the weights can express, so C_write ≤ C. The signal to hold it against is gᵀI†g and not S. In pay, for a small step with the true bend K, the loss is ½bᵀK⁻¹b.
+   - *So C/S near 1 does not by itself mean the actor is steered wrongly.* Errors in bends, in even effects and in anything the weights cannot do cost a small write nothing. Items 111, 113, 131, 133 and 135 grade single acts and are stricter than needed.
+   - *Limits.* First order only: no word on step size, on other visits after a large step, or on the noise of one real write. Clipped acts need the projected score.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
