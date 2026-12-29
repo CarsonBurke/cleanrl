@@ -172,6 +172,16 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    What tells the bodies apart is whether two ways teach the same thing or two things. No row lived so far says so. A learner that knew what each way would teach could tell, so this limits grading by lived rows, not learning as such. It means (22) cannot be turned, as it stands, into a score for an update reckoned from lived rows only. Whatever is used instead has to rest on something carried over to ways not lived, and on the error being met and mended once such a way is.
 
+**24. What does bound it: lived rows, and how far the claims themselves have moved** (Astra; checked by hand, not yet in Lean). Up to the first place where the new claims would choose otherwise, the old life and the new are one and the same, so old rows show how often that place is met. From there on use only the spread of the move: `l_j`, the most by which the change `G2 - G1` for `j` episodes differs between any two states of knowledge. With `k` episodes left after that place, the cost in (22) is at most, in the mean over the old life,
+
+     (is there such a place) x [the move between the two ways there + the sum of `l_j` over `j < k`].
+
+   `l` is a matter of the agent's own two sets of weights; no body enters. So the two halves of "move as little as possible" both come out of regret: seldom change what is done, and where it is changed, move the claims little *everywhere*, not just on lived rows. In the example of (23) the claims moved far at places not lived, and this bound sees it.
+
+   *Exactly*, the cost is the difference between the new life and the old in the mean sum of one quantity: the change in the claim now, less the change in the claim after the old way, as expected. On old rows that has an honest label, if both claims were fixed before the row was seen.
+
+   *Limits.* It bounds the cost in (22), so it needs the cover asked for there; the peek in (22) shows a small move losing without it. The largest spread over all knowledge may be hard to reckon for a net, and the sum over `j` may make the bound too large to be of use in a long life. Neither has been looked at.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
