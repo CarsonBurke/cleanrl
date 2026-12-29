@@ -1923,6 +1923,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    * For separate completed outcomes D_i with fair forecasts d_i and noise bounded in the sub-Gaussian sense by v_i, exp{λΣ(D_i − d_i) − λ²Σv_i/2} is a supermartingale, so the check may run all life long. A shift Δ needs about σ²/Δ² separate occurrences (167). Overlapping later pays share surprises and must not be counted as separate.
    * Two bodies alike in all that was lived, with opposite signed response at the next new scale, give every test the same data. There the squared forecast error is at least D² in the worse of the two, and a fair guess loses D/2. So the link to unseen scales must be put in beforehand, as part of the prior.
 
+183. **One account of the total loss of one life, first part: an exact identity** (Astra; lead checked). Cut the life into blocks no longer than the critic's reach. The cuts are for the proof only; the agent acts and learns every turn as before. At each block's real start freeze the critic it has then: F_h, with V_h = max_a F_h, V_0 = 0, on (history with all real writes, act). Put
+
+     L_h = V_h − F_h (what the act taken lacks by that critic),   D_h = F_h − E[pay + V_{h−1} at the next history] (the critic's one-turn miss).
+
+   With μ_j, μ*_j the laws of (history, act) j turns into the block, under the agent and under same-prior Bayes from the same start, ν and ν* the laws at its end, and U* the Bayes worth of what follows:
+
+     total loss = E Σ_blocks [ Σ_j { μ_j L_h − μ*_j L_h + (μ_j − μ*_j) D_h } + (ν* − ν)U* ].
+
+   * Nothing is assumed: any critic, any acting rule, learning going on inside the block. −μ*L is never positive and may be dropped for a bound.
+   * **What costs is not that the critic is wrong, but that its miss differs between where the agent goes and where Bayes would go.** Bayes' places are in the account even if the agent never visits them.
+   * The first term charges acting against that critic, which includes following a slope only and having changed since the block began. It is read on the agent's own rows.
+   * The last term is what the block leaves behind: knowledge and place. It is 0 only at the end of the life, or when both ends promise the same. A critic of limited reach never sees it. This is where the worth of long learning sits.
+   * It is the usual difference-of-performance identity, on histories. Still to come: bounds for the terms from the agent's rows.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
