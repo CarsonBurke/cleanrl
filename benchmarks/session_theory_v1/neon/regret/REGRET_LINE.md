@@ -1881,6 +1881,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What remains even with a perfect such critic: it judges the program it was given. It says nothing of courses through memories never reached, nor of what learning is worth past H.
    * Open: the tie. In one life today's memory is always new, so every question put to this critic is outside the rows it was taught on.
 
+179. **Where the chain lets a noisy life learn what finding out is worth** (Astra; lead checked by hand). A question starts with its sign on file (X = ±1) or open (X = 0). The first act may put it on file, which the landing records. Then the reader answers v = wX′, w = ±1 from its weights before the pay. Pay is βvX′ + ε, noise σ, β = ±Δ the same for all questions.
+   * The lower head has one shared input, vX′. Every question answered from a mark gives a reading of β, however the mark got there, and also when w changes from row to row. The upper head then prices the act that puts a mark on file through that finished head.
+   * So the rare act of finding out need not pay for its own lesson. If answers from a mark come at rate p and marks made by the act only at rate q ≪ p, the questions needed fall from order σ²/(qΔ²) to σ²/(pΔ²). This is the way past 167, by the split of 168.
+   * After M questions, with chance at least p of a marked answer after every past, the chance of the wrong sign of β is at most ½[1 − p(1 − exp(−Δ²/(2σ²)))]^M. It holds when what is tried depends on what was seen.
+   * It rests on the shared response: a mark found by the act must be worth what a mark already on file is worth. If marks made by the act follow their own wiring, the gain is gone. That acts do change the mark must still be learnt from rows where they did.
+   * For given courses only. 175 does not show that our body has such a shared response.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
