@@ -264,6 +264,13 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Limits.* Proved in the episodic Bayes setting (`Belief Ω` without an exogenous state `s`, finite `Ω, X, O, K`); the `2 L ε_c + L(L-1) D_c ε_P` upper bound is meaningful only in the small-error regime `L ε_P ≪ 1` (true loss is always trivially `≤ L D_c`). `V_K` and `kappaStar` are exact analytical objects defined from the model's `payContrast` and `pushProb`, not an algorithm for learning `κ` online.
 
+**30. Where this leaves the method** (a summing up, not a theorem; the last two points are judgment).
+
+   * *Settled.* One objective: pay to come over `h`, right at `h = 0`, choosing the best. With it, claims met along one's own life are kept (26), a learner cannot deceive itself about the life it leads (28), and with the law of length it cannot hide putting off (28).
+   * *Settled the other way.* No score reckoned from lived rows alone can show a claim too low about ways not lived: not by consistency (21, 26), not by grading moves (23, 24), not by learning what to remember (29). Any learner that does well there does so by what it carries over, and that is a bet on the body, not a consequence of the objective.
+   * *The laws of (27) are bets that cannot be lost*, being true of every `G`; but they carry a rise and never start one. They hold for whole episodes from fresh starts, at a fixed state of knowledge. Within an episode, turn by turn, the law of length need not hold.
+   * *So what is left is to be measured:* whether a critic told what the learner knows carries its own gains from learning to later in the same life, better than one not told, and better than a line drawn through its pay.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
