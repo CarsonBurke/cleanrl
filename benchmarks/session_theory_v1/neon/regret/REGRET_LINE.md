@@ -628,6 +628,25 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Reading* (lead). This is (30) with a price on it. What is never lived is settled by how the nets carry over, and no lesson on lived rows, however made, removes that.
 
+**55. Two proposals for an agent, and the first one stopped before building** (`critic_foretells_step.py`, job 49998, 77 s). Asked of each peer apart: what should the carrying-over from lived to unlived be, and what cheap measurement could kill it?
+
+   *Astra:* a worth of the agent's own weights, its slope passed back through the real writes as a critic's is through places; one objective, all pay of the life. In its cheap form that slope is read as (change of acts) x (slope of pay + worth of the landing), taken over from places lived. *Test, rule set beforehand by Astra:* from the old checkpoint alone, foretell what the next saved rule gains a turn; compare across 16 lives within an age; drop it if `2cY - c²` is not above nought even without falls. The body was fitted on earlier rows only and tells .98 or more of the next 1,000.
+
+   | claim read from the old rule's critic, no falls | score, share of what could be had | correlation |
+   |---|---|---|
+   | landing, slope (the proposal) | -.36 (-1.22 to .28) | .30 (.20 to .54) |
+   | landing, whole move | -.67 (-1.16 to -.32) | .18 (.06 to .31) |
+   | act, slope (control) | .06 (-.21 to .41) | .34 (.07 to .64) |
+   | act, whole move (control) | -1.20 (-2.66 to -.36) | .06 (-.09 to .27) |
+
+   *By its rule it is dropped.* The claim leans the right way across lives but is three times too large in its differences, and carries less than no claim. (One control, act slope from episode 15 without falls, scores .31 (.10 to .53). It is one cell of sixteen, looked at afterwards.)
+
+   *What stands out:* asked about the whole move at the old places, the old critic says in five or more of the seven ages, by either reading, that the new acts are *worse*, while the new rule in fact earned .4 to .7 a turn more in the first six ages. Its slope says better. Either it bends down too sharply off its own acts, or the gain lies in the places the new rule goes to, which this sum leaves out. The two are not told apart here.
+
+   *Not shown:* that a worth of the weights is wrong as an idea, or its derivative identity. Only that this cheap reading of it, from these critics and over moves of some episodes, does not carry. *Guesses:* lead, correlation under .3 on all places, right (.22); score at or under nought, right.
+
+   *Neon:* the loss to go after is plain worth carried badly from lived places and acts to new ones, not missing exploration: TD7 earns nearly twice as much late with no act noise. Its critic is a worth of places alone, nought at the end of the episode, taught by the two-sided one-turn residual. That acts are judged by their landing is not new here and was not enough (`belief/SECOND_AGENT.md`, `one_life_landing_v1`). One gate is set: put in place of the saved critic, it must at least halve the loss from one-turn misses at the places a changed rule goes to (-446 at episode 39 and -715 at 49, for a move of .1). The bare form is tested first, without the parts set by hand.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
