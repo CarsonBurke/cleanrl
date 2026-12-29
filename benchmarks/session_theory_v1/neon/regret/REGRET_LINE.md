@@ -1671,6 +1671,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Reading before teaching does not cure it.* Act X = ±1 pays X, then nothing. A critic that starts at 0 and takes over X from the first row adds a second X at the far end: slope 2 where the truth is 1. The first lesson came before the reading, though the reading came before the second lesson.
    - *Cure without holding rows out.* Judge act t with the critic, baseline and weights as saved before act t, at the state really reached. The live critic goes on learning from every row. Only the judge is held, never the state or the agent's writes. Its ordinary error stays. The cheap one-trace bound of 145 assumed one judge for all acts, so different saved versions need their own count.
 
+158. **The noise of overlapping readings, turn by turn** (Astra; checked by hand and on drawn tapes). ξ_j is the true news of turn j, a_j the news in act j's own reading, h_j = Σ_{t<j}p_{t,j−t}s_t the trace of earlier scores (one decaying sum when λ is fixed).
+   - *Exact for the part made of true news.* With V_j, c_j, q_j the variance of a_j, its covariance with ξ_j and the variance of ξ_j, given the past, the summed write has covariance EΣ_j(V_j + h_jc_jᵀ + c_jh_jᵀ + q_jh_jh_jᵀ). News of different turns does not mix, so nothing else is needed. Treating readings as separate rows drops all but V_j.
+   - *Not in it:* the critic's error at the far end, and drift of the slope. Neither is fresh noise; both come with their cross terms. V, c and q need a stated law or repeats.
+   - *Do not count the tape twice.* If the belief of the body has already learnt from every row, a finished multi-turn reading is a function of the same rows and adds no evidence to it. It may be used to READ a slope, not as one more observation.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
