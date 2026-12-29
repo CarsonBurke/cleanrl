@@ -858,6 +858,22 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Contacts and hidden chance.* A kink is harmless in the mean where the map is continuous and its derivative is bounded; near the kink a body right to `eps` in level can have a slope wrong by the whole step. A jump whose place is random has slope 0 almost surely and not in the mean. And the mean derivative times the slope at the landing leaves out how the two vary together, if chance enters the landing; with a sure body, the full state and the act really made, that part is nought.
    * So one number decides: how right the learnt derivatives are along what an act really sets going. Being measured (`carried_act.py`, job 50046).
 
+70. **Measured: one act's effect does not fade along the walk, it grows; the learnt body follows it for about two turns** (`carried_act.py`, job 50046, 38 s; 23 lives, ep 39, about 360 starts a life; guesses fixed before the run).
+   * The first act is moved by +-.02, then the standing rule acts with the same noise in every copy. Real effect from the simulator (measurement only); fitted effect from the derivatives of the learnt one-turn body taken along the real walk. Medians.
+
+     | turns after the act | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+     |---|---|---|---|---|---|---|---|
+     | size of the effect on the place, real | 3.9 | 4.0 | 4.7 | 13 | 39 | 72 | 104 |
+     | the same, fitted | 3.8 | 3.7 | 3.2 | 4.3 | 8.9 | 34 | 840 |
+     | cosine of the two | .99 | .92 | .65 | .24 | .01 | .00 | .00 |
+     | pay summed so far: correlation of the two | .96 | .78 | .35 | .14 | .01 | .00 | .01 |
+
+   * Guesses: size at 16 turns .2 of that at 1 (it was ten times it: badly wrong); cosine .6 at 8 and .2 at 32 (.24 and 0); pay correlation .7 at 8 and .3 at 64 (.14 and .01).
+   * *Where I had gone wrong.* The act's TRACE is gone from the place by some 16 turns. I read that as the effect dying out. It is the other thing: two walks that differ by a hair come apart, and where they end up says nothing of the act. What fades is the mean effect over the noise, not the effect on one walk.
+   * *What it means for 69.* There is no fading `rho` on single walks, so its good case does not hold here. The slope of worth that the actor needs is one of a MEAN over noise. A long product of derivatives along one walk does not give it, however good the body.
+   * *What it does not say.* It does not refute a one-turn slope lesson. That uses one derivative (cosine .99, pay .96) and then the critic's own slope at the landing, which is already a mean. But its targets may be large and rough, and any error in the critic's slope is passed on by the same growing factors, to be cut only by averaging over rows.
+   * *Limits.* The nudge is not vanishingly small: by 8 turns the two copies are about half a unit apart, so later real figures are no longer derivatives. The reading rule fixed beforehand spoke of the turn "where the effect has faded"; there is none, so it gives no verdict.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
