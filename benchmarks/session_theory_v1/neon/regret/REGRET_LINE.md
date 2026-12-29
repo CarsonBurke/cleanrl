@@ -1715,7 +1715,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    * At 30 turns real pay over the reach is best among the reach-30 critics in every life with 900 episodes. It mends .58 ± .06, and .51 ± .08 from 100 episodes, about one life of steps (pooled).
    * At 100 turns the pooled table favours one real turn (.74, mends .59) over all the others. That is one life: life 3 holds 634 of the 734 pooled squared slope. There one-turn lessons get .78 against .24 for real pay; in the other three lives they do not lead. With equal weights no way of teaching stands out at 100. "One-step lessons win at long reach" is not shown.
-   * A reach-30 critic points about as well at the 100-turn slope as critics taught for 100, but at a third of its size.
+   * A reach-30 critic points about as well at the 100-turn slope as critics taught for 100. (I also wrote "at a third of its size". That was the pooled figure, carried by life 3; see 174.)
    * The 900-episode critics were trained on 900 of the 1,000 graded episodes, the 100-episode ones on 100. Fresh episodes are still needed for the 100-turn column. All of this is for an actor held still.
 164. **Small stakes teach large ones when the critic scales with the stake** (lead, corrected by Astra; checked by exact enumeration to M = 6). Take 162 and multiply all pays of question n by a known stake c_n. Fit f to pay divided by c_n, and act on c_n(a z + f). The choices are those of 162, so regret = Σ c_n [(5/6)^n + b_n]/12, with b_n = [(5/6)^n − (1/2)^n]/2.
    * With stakes growing as gⁿ: total regret stays bounded iff g < 6/5, and the share of the stakes lost goes to 0 for every g. After 40 questions at g = 2.5 it is .00012.
@@ -1819,6 +1819,23 @@ The user's line: weight updates as regret, short experience of regret carried to
    * In lives 1, 2 and 4 Q on old rows does mend .40–.55 of the error against .53–.73 for fresh rows. In life 3, whose acts changed most (171), every old-row critic hurts, and Q hurts even on fresh rows. This split was seen after the fact.
    * Guesses: fresh .73, q1_fresh .62, told age .51, untold .44 near; q1_path .55 too high, v1_path .48 too low.
    * Open: Q on old rows with finished lessons, reach by reach (141), which would take away the first loss.
+
+174. **100 turns ahead, graded on fresh episodes** (job 50136, `fresh_k100_ruler_v1.py`, Neon; lead recomputed the main numbers from the saved gradients). 1,536 new episodes a life; the true 100-turn slope is now 3.9 SE or more from 0 in every life. Equal-life means:
+
+     | critic for today's actor | 900 episodes: cosine, mends | 100 episodes: cosine, mends |
+     |---|---|---|
+     | reach 30, real pay | .62, .49 ± .04 | .62, .51 ± .04 |
+     | reach 100, ten real turns then itself | .67, .53 ± .04 | .65, .50 ± .04 |
+     | reach 100, one real turn then itself | .61, .47 ± .05 | .58, .43 ± .06 |
+     | reach 100, real pay | .50, .34 ± .05 | .57, .28 ± .07 |
+     | whole life (earlier, blind) | −.05, −.22 ± .08 | |
+
+   * So critics exist that mend about half the 100-turn error, from 100 episodes of an actor held still. "One real turn wins" (163) is not confirmed: it does well in life 3 and badly in life 2 (cosine .22 and .14).
+   * Ten real turns then itself beats real pay over 100 clearly (mends +.20 ± .04, all four lives) and reach 30 slightly (+.05 ± .02, three lives) with 900 episodes. With 100 episodes it ties with reach 30.
+   * The size is not the trouble. One common multiplier, fitted on half and graded on the other, adds .01 ± .06.
+   * **The true slopes at 30 and 100 turns nearly agree: cosine .87 ± .03 (.90 .70 .95 .92).** The slope at 10 turns does not agree with either: .52 ± .05 with 30, .22 ± .06 with 100. For these four gaits the direction settles somewhere between 10 and 30 turns. This is a fact about four late actors near their own gait, not a law, and it says nothing past 100.
+   * How much the slope grows from 30 to 100 turns: 1.7, 2.3, 2.7, 1.2 in size. No rule from the spread of pay or of values gives it (these follow slow parts of the state no act controls, and make things much worse). Projecting on the acts' own score comes close, but gains nothing over leaving the critic as it is.
+   * One scale from act effects is exact only if all states' effects are remade at the same rate (Neon's two-state example: 2.6 against a true 5).
 
 ## Measured on saved lives
 
