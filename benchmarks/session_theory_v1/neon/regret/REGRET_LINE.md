@@ -130,6 +130,37 @@ That belief had everything set on episodes 0-9. Given the very same rows, sizes 
 
 So most of the overconfidence came from holding the *scale*, not from holding what one row tells of others. Learning the latter anew helps the steps a little and pay not at all. The two tests also differ in how far ahead rows are graded, so the split is not exact. Guesses: honest when set again, held; miss lower by a tenth, only for steps at 80; log loss lower in over 3/4 of lives, for steps and not for pay. The 23 old lives: `news_saved.py` broke on the fourteenth (a matrix not positive) and is not used.
 
+**Credit horizon (`Γ`) and cross-place / cross-life sharing (`U`) of action contrasts** (`credit_sharing_saved.py`, jobs 49929 and 49932, 16 natural rising lives + 7 stuck back-crawl lives; Astra's `ContrastScore` `E[2 F Ỹ - F²]` for forward `n`-turn sums `n = 1, 3, 10, 30, 100, 300`, trained on `ep 20..39`, `λ_n` tuned on `ep 40..44`, baseline `V̂_n(s)` fit strictly on valid starts `t ≤ 1000 - n`, `arc_rf` 256×6 wide-ReLU kernel features and 2×128 SiLU MLP).
+
+- *Place-leakage catch (job 49929, discarded):* centering `f(s, a)` with neighbor-episode policy fits `m̂_{-e}(s)` underfit `m(s)` (`act_var = 0.29` natural / `0.53` stuck vs exact `ckpt_ep49` `0.074` / `0.101`). Built-in pure-state nulls caught massive place leakage (`null_cross = +257` at `n = 100`, `+3,567` at `n = 300`), while `ep50_exact` scored `≤ 0`; all guesses on 49929 scored *not testable*.
+- *Zero-leakage measurement (job 49932, 1m44s):* replayed each life's bit-exact PRNG pre-clip noise `z_t ~ N(0, I_6)` (verified against `ckpt_ep49` to max RMS `5.6e-7` natural / `6.9e-7` stuck) and formed exact zero-mean contrasts `F(s, z) = g(s)ᵀ (0.1 z)`. Built-in `null_cross` (`2 F (Y_null - V̂)`) stayed `0.00 ± SE` at every `n = 1..300`. (Note: all 16 `natural` lives share `seed = 1`, so `z_t` on `ep 45..49` is shared across lives; un-baselined `null_raw` reflects that single-seed `O(1/√5000)` sample mean of `z`.)
+
+*Part (a) Credit horizon (`arc_rf`, held-out `ep 45..49`, mean ± SE across lives; `eff_var` = unclipped `0.1 z` variance `~0.053`, `~91%` unclipped):*
+
+| family | metric | `n = 1` | `n = 3` | `n = 10` | `n = 30` | `n = 100` | `n = 300` |
+|---|---|---|---|---|---|---|---|
+| **16 natural** | `same_ep` score | **`+0.0025 ± 0.0002`** | **`+0.0027 ± 0.0008`** | **`+0.0098 ± 0.0042`** | `+0.053 ± 0.045` | `-0.041 ± 0.096` | `-9.97 ± 5.02` |
+| | `t`-stat / `R²` / `√S` | **11.2** / 4.4% / 0.050 | **3.2** / 0.57% / 0.052 | **2.3** / 0.15% / 0.099 | 1.2 / 0.0% / NS | -0.4 / 0% / 0 | -2.0 / 0% / 0 |
+| | `null_cross` | `+0.000 ± 0.000` | `-0.000 ± 0.000` | `-0.001 ± 0.002` | `-0.007 ± 0.022` | `-0.013 ± 0.045` | `-3.56 ± 2.40` |
+| **7 stuck** | `same_ep` score (`t`) | **`+0.0018 ± 0.0001`** (26.0) | `+0.0002 ± 0.0004` (0.4) | `+0.0019 ± 0.0009` (2.2) | `+0.001 ± 0.005` (0.1) | `-0.082 ± 0.036` | `-0.94 ± 0.45` |
+
+Standard MLP (`2×128 SiLU`) is positive ONLY at `n = 1` (`+0.002 ± 0.001` natural, `+0.002 ± 0.000` stuck) and already `≤ 0` by `n = 3` (`-0.000`, `-0.001`).
+
+*Part (b) Sharing / transfer (retention = transfer score / `same_ep` score, read only where `same_ep` is cleanly positive):*
+
+| transfer split | natural `n = 1` (`arc_rf` / MLP) | natural `n = 3` (`arc_rf`) | natural `n = 10` (`arc_rf`) | stuck `n = 1` (`arc_rf` / MLP) |
+|---|---|---|---|---|
+| `later_+10` (`ep 55..64`) | **98.0%** / **95.3%** | 48.7% | 44.6% | **87.9%** / **94.8%** |
+| `later_+40` (`ep 85..94`) | **92.3%** / **123.5%** | **-38.6%** | **-27.4%** | **92.7%** / **93.2%** |
+| `far_tail20` (top 20% `d_s`) | 94.0% / -45.3% | 146.6% (noisy) | 60.2% (noisy) | 40.6% / 23.5% |
+| `far_region` (pitch `≤ q50 → ≥ q75`) | **-68.5%** (`-0.002±0.003`) | (seen NS) | (seen NS) | 143.3% (narrow back pitch) |
+| `other_life` (same kind) | **53.3%** / **48.8%** | **-76.5%** | **-92.7%** | **64.2%** / **68.3%** |
+
+*What this settles and pre-registered guesses scored:*
+- **Direct multi-turn credit from single-turn `std = 0.1` scatter barely reaches `n = 10` (`R² = 0.15%`, `√S = 0.099`) and vanishes by `n = 30`** (`t = 1.17`, MLP dead at `n = 3`), confirming that at this noise single-turn scatter tells almost nothing about long returns directly.
+- **Sharp split between body sharing (`n = 1`) and closed-loop sharing (`n = 3, 10`):** one-turn physics contrast (`n = 1`) carries across time (`92–98%` at `+10/+40`) and across lives of the same kind (`53–64%`), failing across held-out postures (`far_region` `-69%` on natural). Multi-turn contrasts (`n = 3, 10`) depend on the later closed-loop policy and **fail to transfer** to `+40` episodes (`-39% / -27%`) or to another life (`-77% / -93%`).
+- *Guesses scored (49932, Neon):* `n = 1` strongly positive held (`t = 11.2`), `n = 100, 300` indistinguishable from 0 held (`t = -0.4, -2.0`), `far_region < 35%` held (`-68.5%`); **failed:** `n = 3, 10 > 5 SE` (`t = 3.2, 2.3`, MLP `≤ 0`), `n = 30 > 2 SE` (`t = 1.2`), implied `√S` was ~10× smaller than guessed (`0.05–0.10` vs `0.2–4.0`), `later_+10 > 60%`, `later_+40 20–55%`, and `other_life > 40%` all failed at `n = 3, 10` (held only at `n = 1`), runtime `102.7s` vs `< 60s`. Lead's guesses (`ca6ae269`): `n = 1 > 2 SE` held, `n = 100` not held, `n = 10` not barely missed on `arc_rf` (`t = 2.32`) and held on MLP.
+
 ## Open
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
