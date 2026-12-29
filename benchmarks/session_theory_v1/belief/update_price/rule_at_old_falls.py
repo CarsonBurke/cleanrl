@@ -9,8 +9,8 @@ Measurement only: nothing here is or may be used by an agent.  First the lived a
 Guesses fixed before running (lead, 28 Dec), longest spell of each life, medians, old: from the middle the real pay to the end is under half
 the claim (70%), from the start too (45%); from the middle it gets up (10 turns running) within 500 turns in under half the plays (65%).
 Natural lives, from the middle, under half the claim (65%).
-Added before running: Astra's bound on the chance of being up within d turns is for the first upright turn with no fall after, not for ten
-running, so the first is printed too; with falls after it neither is bound by the claim, and the turns down are the fair comparison.  Argument: natural or old.
+Added before running: Astra's bound on the chance of being up within d turns is for the first upright turn, though it fall again, not for ten
+running, so the first is printed too; the turns down, claimed and real, are the straight comparison.  Argument: natural or old.
 """
 import os
 import sys
