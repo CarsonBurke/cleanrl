@@ -1032,7 +1032,21 @@ The user's line: weight updates as regret, short experience of regret carried to
    - With bounded news the question is how sure the forecast is in the directions used, not return. Noise in Y does not help; news in X does, if it reaches those directions. Enough (not needed): ‖X‖ ≤ 1 and E[X_{i+1}X_{i+1}′ | past] ≥ μI. Then over m rows the least eigenvalue of the row sum is at least mμ/4, save with chance (1 + 16/μ)^d exp(−mμ/8).
    - *How fast* (Astra; checked by hand). B = [c′; A], V = λI + Σ X_iX_i′, B̂ the ridge fit on the n lived rows, news of coordinate l sub-Gaussian with size s_l given the past. With chance 1 − δ, for all n at once, |w′(B̂ − B)u| ≤ β‖w‖‖u‖ in V⁻¹, β = √λ‖B‖_F + ‖s‖√(log det(V/λI) + 2 log((d + 1)/δ)). The two surprises of one row may be tied. With d̂_h = ĉ + Â′d̂_{h−1}, |G_h(X_n) − d̂_h′X_n| ≤ β Σ_{j<h} √(1 + ‖d̂_{h−1−j}‖²) · ‖E_n X_{n+j}‖ in V⁻¹, along the course's true future. Well spread rows, bounded d̂ and fixed h, d: about h √(log n / n). If d̂ grows with h it can be h². No rate from n alone: what counts is how well the rows cover the directions still ahead.
    - *Where it stays out of reach* (Astra; checked by hand). The place returns every turn, F is honest, two features (1, x) close exactly, news is bounded; yet no number of rows helps. Each turn a hint of the next hidden sign comes with chance 1/2 + x or 1/2 − x, by the law, and x doubles each turn from very near 0, reaching 1/4 at turn n. The n rows lived differ between the laws by at most 1/3 in total variation, for any n, while G for the two turns left is 3/4 or 1/4. So every estimate is off by at least 1/6 on average under one of them. A direction that was too small to read while it was lived and then grows is told by nothing in the life. Resets of the place do not mend that. It is for the belief to say.
+   - *What resets give, and the least a starting belief must say* (Astra; checked by hand). Split the row features into place columns S and memory columns M. With independent noise s², what the rows say of the memory part once any place fit is allowed is M′(I − Π_S)M / s²: only memory changing between like places counts. A memory held for H turns gives H readings only if their noise is independent. In the noiseless case with A known and g = Σ_{j<h} A^j X_n, the rows S fix c′Π_S g and leave c′(I − Π_S)g. So the belief need bound that one number, not every hidden coefficient. With A unknown too, two systems the rows cannot tell apart cost half the gap between their G.
    - So one life suffices when a few numbers close the memory, the law among them does not change with age, and the walk's news stirs them. Whether any such φ is there for a net's memory is the open point; nothing here finds it.
+
+91. **A life's own past returns do not say what its later updates will add; other lives do** (lead, `own_past_foretells_gain.py`; 42 saved lives, 12 settings; guess and rule set beforehand).
+
+   | root mean square error of G, in return | episode 30 | 50 | 70 |
+   |---|---|---|---|
+   | say nought will be added | 1,483 | 905 | 515 |
+   | fit on the life's own past, run forward | 8,622 | 2,046 | 654 |
+   | straight line through its last 20 returns | 2,787 | 1,373 | 687 |
+   | what lives of other settings did from a like place | 633 | 458 | 496 |
+
+   - G: mean return of the episodes to come (to 100) less the present level. The own-past fit is that of 90 on (last return, means of last 5 and last 15), fitted only on episodes before. By setting it does not beat "nought" at any age (+3,809 ± 2,182, +162 ± 211, +65 ± 64). Guessed so.
+   - Other lives beat it at 30 and 50 (−719 ± 163, −406 ± 82 in mean absolute error) and not clearly at 70 (−72 ± 52). Part of that is only knowing that lives tend to rise; the rest is that G goes with the present state across lives (correlation .60, .63).
+   - *Reading.* As 89 and 90 foresee: what carries short to long here is what lives have in common, a starting belief, and not the one life's own trend. The other lives share the body and are near kin of the agent, so that is a generous case, and it is a measurement: no agent of ours may learn from other lives. Returns are a thin shadow of the memory: this speaks against this summary, not against all. 30 to 70 rows is few.
 
 ## Measured on saved lives
 
