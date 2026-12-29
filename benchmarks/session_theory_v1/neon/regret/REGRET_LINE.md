@@ -590,6 +590,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Not shown:* that what is unsettled there is worth anything, or how this looks in features the agent learns. *Guesses:* lived median under .05 by episode 10, right; box over three times lived at episode 50, right; 90th over 10th percentile above 5 within an episode, wrong (about 4).
 
+**51. Comparing two acts at one place does not free early lessons from the rest of what is known: the fallback counts** (Astra; checked by hand). Asked after (50): place, age and skill are the same for both acts, so might the contrast hang on the two acts' own forecasts and unsettledness alone? No.
+
+   * *Example.* `X` and `C` are hidden fair signs, apart from each other. Act A shows `X` and pays 0; act B pays 1/4 and shows nothing; both lead to one place, where one takes `X` or `C`. With `z` what is expected of `C`, the best worth of A less that of B is `1/4 - |z|/2`: `+1/4` while `C` is unknown, `-1/4` once it is known, of either sign. Nothing about `X`, A or B has changed. It happens within one life of four turns with both signs kept (1.25 against 1 at the start, gap `-1/4` later).
+   * *Exactly:* the contrast stays as it was if and only if the rest improves what comes after A and what comes after B by the same amount in the mean. Enough for that: the rest adds to pay on its own, with its own acts, and goes on alike after both. If what follows is local + rest + a mixed part no larger than `ε`, the contrast moves by at most `4ε`, plus any difference in what the rest does after the two.
+   * *Reading* (lead). Learning about `X` is worth something only as far as it may beat what one would do otherwise. So as an agent gets better its fallback rises, and the same unsettled act is worth less: early lessons, carried over as they are, would say *try* too often. In the example the fallback `z` is all of the rest that matters. In general it need not be.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
