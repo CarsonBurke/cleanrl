@@ -598,6 +598,15 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *How (47) to (51) are to be used* (lead). Forecast, unsettledness, fallback and turns left are names in proofs, not a list of inputs to build in. The state is the agent's own, observation and weights. The results say what a summary of it must not merge; which summary is formed is for the one objective to settle.
 
+**52. What any summary of the agent's state must keep, and what merging costs** (Astra; checked by hand, not in Lean). `κ` is any function of observation and weights, `D` the best worth of act `a` less that of `b`.
+
+   * *Exactly:* the contrast can be read from `κ` if and only if `D` is the same on all states `κ` merges. To act rightly it is enough that they share a best act.
+   * *Cost.* Among these two acts, any choice made from `κ` alone loses at least `min(E[D₊ | κ], E[(-D)₊ | κ])`, under the learner's own visits. Merging `+u` with `-u` half and half costs `u`; merging equal signs costs nothing.
+   * *Enough* (widens (29)). Take the worth `F` of any held rule. Suppose `κ` settles, for each act, (i) the mean of pay `+ F(next) - F(now)`, and (ii) the law of its own next value after the real write. Then every best contrast, at every length of life, can be read from `κ`. `F` itself need not be in `κ`: a level all acts share may be forgotten. If merged states differ by `ε_j` in (i) and `δ_j` in (ii), contrasts differ by at most `2 Σ_j (ε_j + δ_j · span(V*_{j-1} - F_{j-1}))`.
+   * *The fallback is not enough, in two turns.* A shows a fair sign `X` for nothing, B pays 1/4 and shows nothing; then *safe* pays 0 or *use* pays `X - k`. With `k` known, 1/4 or 3/4, the fallback is 0 both times, yet the contrast is `+1/8` or `-1/8`. What counts is also how far the act now passed over falls short. My guess, that this needs two unknowns worth more together, was wrong.
+
+   *Reading* (lead). (i) and (ii) name no feature. They ask a summary to foretell the one-turn surprise in pay, act by act, and itself: a condition that closes on itself, in the form of a lesson from one turn to the next. It is a condition and not yet an objective. It is asked *for each act*, and by (50) our lives hold few rows of unsettled acts, so what `κ` says of those still comes from how the nets carry over. A summary may also meet it only by keeping nearly everything.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
