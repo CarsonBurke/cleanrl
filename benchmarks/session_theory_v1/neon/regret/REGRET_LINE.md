@@ -147,7 +147,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *What it does not give.* The linear form is assumed. The learner does not know the best path, so it cannot check the condition. The features here are of what is known as well as of place; which features carry worth of learning over in a real body is not shown, nor measured.
 
-**22. The least regret budget is itself the dual of `G`, and handles shrinking odds** (Neon, proved in `RegretBudgetDual.lean`). Set `budgetDual(b, ε) := Φ_cont(b, EVPI(b) - ε) = sup_{t ≥ 0} (regretCont(t, b) - t ε)`, the least surprise budget holding per-episode residual regret to `ε` across all horizons.
+**22a. The least regret budget is itself the dual of `G`, and handles shrinking odds** (Neon, proved in `RegretBudgetDual.lean`). Set `budgetDual(b, ε) := Φ_cont(b, EVPI(b) - ε) = sup_{t ≥ 0} (regretCont(t, b) - t ε)`, the least surprise budget holding per-episode residual regret to `ε` across all horizons.
 
    * *Exact regret-bill biconjugation.* At every integer `L` and belief `b`, `bayesRegret(L, b) ≤ budgetDual(b, ε) + L ε` whenever finite, and some `ε* ∈ [0, EVPI(b)]` meets equality with zero gap (`bayesRegret_le_budgetDual`, `exists_budgetDual_attains`). `budgetDual` is convex, antitone in `ε`, vanishes for `ε ≥ EVPI(b)`, and is invariant to unknown act-independent world levels (`levelled_budgetDual`).
    * *One-step budget inequality (`OneStepBudget`) with no hand-chosen potential.* Under `ε = EVPI(b) - y`, the expected learning yield cancels identically via the EVPI martingale identity, yielding a horizon-free one-step inequality over mixtures `q` and outcome-split tolerances `∑ q_x P(o|b,x) ε'_{x,o} = ε`: `inf_{q, ε'} (E_q[instRegret] + E_{q,o}[U(b'_{x,o}, ε'_{x,o})]) ≤ U(b, ε) + ε`. Every solution `U` bounds continuous regret at every real `t ≥ 0` (`oneStepBudget_regretCont_le`) and hence satisfies `budgetDual(b, ε) ≤ U(b, ε)` with zero discretization gap (`budgetDual_le_of_oneStepBudget`). Conversely, `budgetDual` itself solves this one-step inequality at every `ε ≥ EVPI(b)`, every point where `budgetDual = ∞`, and every interior finite point — in particular at every `ε > 0` whenever Bayes regret is sublinear (`budgetDual_solves_oneStep_interior`, `budgetDual_solves_oneStep_of_sublinear`).
@@ -194,6 +194,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Lean counterexample to bounding (22) from old rows alone (`moved_small_on_lived_loses_arbitrarily`).* On a single 2-world 3-action body (`burnBody C`) with exact old claims `G₁ = G = 0` (`θ = 0` everywhere, so every span premise holds vacuously), for any `δ, C > 0` there is a horizon-4 move `G₂` satisfying `G₂ 0 = G₂ 1 = 0`, monotonicity, and discrete convexity in `k` that vanishes on `Lived π 4 fairPrior` and satisfies `|G₂ - G₁| ≤ δ` and `|moved| ≤ δ / 2` across all 1-step neighbors under every action, yet every greedy `ρ` for `G₂` loses `C / 2` (`forgone G₁ ρ 4 fairPrior = C / 2`), matching (23) in Lean on one fixed body.
 
    *Limits.* By `Qhat_sub_evpi`, greedy execution in `G_of_budget U` / `G_priced Γ I` acts by `argmin_x [instRegret b x + after (min (L * evpi) √(Γ L I)) b x]`, which requires exact one-step posterior expectations `after`, exact `evpi`, and a universally valid budget/sub-solution across all `(k, b)` (dual to `T_boot Ĝ ≤ Ĝ` in (20)); exact `G_iter k` needs depth-`(k + 1)` belief-tree backups (so a depth-`d` barrier needs `k = d - 1`). Thus (25) closes the value-bound vs executed-policy gap inside exact belief models, not model-free function approximation.
+
+   *A bound, not a rule to act by.* The policies built from budgets above choose by a closed form for what being told is worth, and `G_iter` by a tree of all that might be learnt. They show that such learners exist and what they lose. No agent of ours is to choose its acts so.
+
+**26. One's own life can show that a claim is kept, never that it is as high as it could be** (proved in `KeptClaims.lean`, from Neon's identity in (20)). Let the claims be right with no episodes left. Then exactly:
+
+     loss = (how far the claim falls short of the true `G`) + (inconsistency summed along the learner's own life).
+
+   * If, at the situations the learner itself can meet, no claim is more than the next step bears out, it earns at least what it claims. Nothing is asked of ways not taken, which (25) did ask. Both sides are means under the belief, so one life gives a noisy label, not the thing itself.
+   * So claiming too much is found out by living; claiming too little is not. In (21) the claim of nought is kept to the letter, and loses. The waiting learners of (20) and (24) claim too much, and it shows from the first episode.
+
+   What is left of the problem is thus one-sided: *how a claim comes to be raised where the life led gives no sign that it is too low.*
 
 ## Measured on saved lives
 
