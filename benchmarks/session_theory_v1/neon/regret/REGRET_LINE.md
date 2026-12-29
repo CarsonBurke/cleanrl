@@ -70,6 +70,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What is unknown of the worth of *all* ways of acting together, however many, is at most what is unknown of the one-turn law. Ways multiply; the unknown does not.
    * One lived row moves the claims of every way that passes through it, by exactly the variance of its effect on each. That may be nought: if a worth hangs on two unknown rows as an exclusive-or, one of them alone tells nothing of it.
    * Where nothing is random, a way is settled once its rows have been lived, though the way as a whole was never tried; living them again costs and teaches nothing.
+   * So where nothing is random, starts are fixed and places are finitely many, the best learner's whole regret, over a life of any length, is at most the range of an episode's pay times the number of place-and-act pairs still unknown (Astra; proof checked by hand). Any way whose pay is still in doubt must meet a first unknown pair, and living it settles that pair. Were each way's pay a fact of its own, the count would be of ways, which can be exponentially many more. The bound fails with a hidden state, random turns, or places that never repeat.
    * *Nothing is guaranteed at a place not visited.* In a continuous body no place comes twice, so one law alone gives no carrying over at all. How far rows tell of other rows is a fact about the body, to be measured.
 
 ## Measured on saved lives
