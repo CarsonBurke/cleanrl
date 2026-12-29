@@ -1500,7 +1500,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    (one standard error: about .05 on cos and .01–.08 on mends for the first act; .03 and .04 for every act)
    - *C/S near 1 does hide real differences.* Four critics that look equally blind on single acts mend from 3% to 41% (first act). By the rule (cos ≥ .7 and mends ≥ .5) the last two pass when every act shifts, and none passes for the first act alone.
-   - *The whole-life critic, the kind our agents use, adds almost nothing at ten turns.* At 100 turns the walks were too few to read anything.
+   - *The whole-life critic adds almost nothing at ten turns, asked in the last ten turns of life.* That is about 1% of what it was taught, so this does not say how it steers in mid-life (job 50125 asks that). At 100 turns the walks were too few to read anything.
    - *Caution.* "Every act" averages 1…10 turns to go, so part of its better figures is the easy near reaches. Weight space is measured plainly; a step scaled by I could rank critics otherwise. Lead's guess for "short 1–30" (cos ≥ .7 at 10) was wrong.
 
 143. **A budget for reach without any mixing rate** (Astra; checked by hand). Settled course on the complete state, start law d, ρ mean pay, and a square-integrable relative value h with r − ρ = h − Ph. A_k is the act's effect on k pays, A∞ the limit.
@@ -1612,12 +1612,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *When it stalls.* If the critic's error never fades and never changes (a = 1, no fresh noise), rows show only Hθ + ce₀. Then p stops at p₀c²P_ee/(H²p₀ + c²P_ee) however long the life. So a fixed critic error that looks like a slope is worse than a noisy one: it must be made to fade by pay that was really received.
    - *Two different λ.* In the settled filter an old reading of the critic's error is carried on by λ_f = (aR − cS)/(c²x + R), x its settled spread. For a level read through its differences this is exactly the λ of 121. It weighs PAST evidence. The λ of 145 weighs LATER pay in the write, and is set by Nē²/σ²: it goes to 0 only if that product does, stays put if it settles, and goes to 1 if a fixed critic error remains while comparable rows pile up. So a critic that has stopped improving calls for longer credit, not shorter. No single λ is shown to do both jobs.
    - *Not a cause of 147.* There the actor was frozen; what moved were the critic's own values. Nothing measured so far shows how much a moving actor adds.
-   - *When moving less is right* (Astra). Not because of a lag or a poor critic, but only if a switch itself costs pay. Example: pay −H(Z − Y)²/2, landing Z = u + b(u − x)X with x the previous command and X a coin. Every b gives the same data and the same pay for a held command. With n turns left the best move is the share (1 + s_{n−1})/(1 + b² + s_{n−1}) of the way to the posterior mean, s_n = b²(1 + s_{n−1})/(1 + b² + s_{n−1}), s₀ = 0; in the long run 1/(1 + s), s = (√(1 + 4b²) − 1)/2. Nothing read with the command held shows b.
+   - *When moving less is right* (Astra). If a switch itself costs pay. Or if later writes are bound to a rule that lags: with two turns left and tomorrow's write fixed as today's stale error, the best move is half the way, though if tomorrow's write may be told of today's it is the whole way. Example of the first: pay −H(Z − Y)²/2, landing Z = u + b(u − x)X with x the previous command and X a coin. Every b gives the same data and the same pay for a held command. With n turns left the best move is the share (1 + s_{n−1})/(1 + b² + s_{n−1}) of the way to the posterior mean, s_n = b²(1 + s_{n−1})/(1 + b² + s_{n−1}), s₀ = 0; in the long run 1/(1 + s), s = (√(1 + 4b²) − 1)/2. Nothing read with the command held shows b.
    - *Limits.* H and D known, a straight-line reading, Gaussian noise, and knowledge that does not depend on the acts chosen. If D is not known, or a write changes what is seen, speed can cost knowledge.
 
 152. **Telling the critic about the write** (Astra; checked by hand). Let L_t(w) be the change of the outlook U_t along an incoming change w of the weights, at the same lived history, and w′ = D_bWrite_t·w the change after the agent's own next write.
    - *What it must know:* L_t(w) = E_t[score_t(w)·(r_t + U_{t+1} − baseline_t) + L_{t+1}(w′)], 0 at the end. Real landing, real write, nothing imagined. For weights that no longer learn, w′ = w. A net's own derivative in the weights is right only if it has learnt that family to first order.
-   - *When it pays.* Let f be the critic's error against the old program, Δ = U_new − U_old, D the true derivative, D̂ the one held, d the write. Untold, the error is E(f − Δ)². Told, its root is at most √(E f²) + rms((D̂ − D)d) + M·√(E‖d‖⁴)/2, M bounding the bend. Telling wins over m fresh rows if it is below a^{2m}E(f − Δ)² + QΣ_{i<m}a^{2i}, at equal cost.
+   - *When it pays.* Let f be the critic's error against the old program, Δ = U_new − U_old, D the true derivative, D̂ the one held, d the write. Untold, the error is E(f − Δ)². Told, its root is at most √(E f²) + rms((D̂ − D)d) + M·√(E‖d‖⁴)/2, M bounding the bend. Telling wins over m fresh rows if the square of that is below a^{2m}E(f − Δ)² + QΣ_{i<m}a^{2i}, at equal cost.
    - *Measured* (job 50123, `actor_drift_v1.py`, rule fixed beforehand). Same four lives, actor after 100 episodes against the same actor moved back towards its state after 50. Spread over states of the change in k-turn pay (a common shift removed), median of four:
 
      | moved back by | k = 1 | 3 | 10 |
@@ -1626,8 +1626,24 @@ The user's line: weight updates as regret, short experience of regret carried to
      | of five episodes | .014 | .033 | .07 (0–.14) |
      | of all 50 | .13 | .29 | 1.1 |
 
-     The good critic of 141 misses its one-step lesson at reach 10 by about .5 (root mean square, held out). So at ten turns one episode of learning moves the target far less than the critic already misses: nothing worth telling. Over fifty episodes it moves it more. By the rule, the actor's motion is no cause of blindness at ten turns, if the critic forgets within some tens of episodes. At 100 turns the reading is too noisy.
+     For scale, one act's effect over ten turns is about .26. (The .5 by which the critic of 141 misses its one-step lesson is no fair yardstick: it holds the luck of pay and landing, which a perfect critic misses too. The critic's own level error f was not measured.) So one episode of learning moves the target by much less than one act does, fifty episodes by more. By the rule, the actor's motion is no cause of blindness at ten turns, if the critic forgets within some tens of episodes. At 100 turns the reading is too noisy.
    - *Limits.* Net drift along a straight line; the real path may wander further. One agent design with its own step sizes: a faster learner would move the target more. The older actor is read through the later one's input scaling.
+
+153. **Real pay over the reach does as well as finished lessons** (Neon, job 50122, `lam_td_shared_v1.py`; guesses fixed beforehand). Setting of M in 147, 900,000 rows, frozen actors. C/S at ten turns, median:
+
+   | lessons | 20k updates | 40k | 80k | 160k |
+   |---|---|---|---|---|
+   | own moving values (M) | .95 | .89 | .83 | .77 |
+   | mixed by a measured λ | .86 | .82 | .77 | .74 |
+   | real pay of all the turns up to the reach | .78 | .72 | .70 | .70 |
+   | finished values (R) | .76 | .72 | .70 | .67 |
+
+   - *With this many rows real pay wins over moving values,* in all four lives and at every mark, and nearly equals finished values. It needs nothing finished, so an agent could use it from the first turn.
+   - *The measured λ beats M but not real pay.* It fell from .6 to .1 while real pay stayed better. It is a rule of thumb, not a test of 145 (Astra): it counts all 137,000 weights of the critic as separate directions, which that theorem does not say, and its reading of ē² mixes two ages of the critic. With 900,000 rows and one direction 145 itself would ask for λ near 1.
+   - *Why 133 found lessons from later pay blind:* there each reach was taught by 900 rows only, and up to a whole life ahead.
+   - *Limits.* Ten turns, frozen actors, many rows. Pay noise grows with reach and hurts more with few rows; not measured here.
+
+154. **The reach budget is in Lean** (Astra; `ReachBudget.lean`, `LateContrast.lean`, compiled by lead, standard axioms only). For a settled finite body: the squared misses of all reaches sum to at most the spread of the relative value (143), the same between any two finite lengths with no long-run premise, and a body in which exactly one late reach misses and all others are right.
 
 ## Measured on saved lives
 
