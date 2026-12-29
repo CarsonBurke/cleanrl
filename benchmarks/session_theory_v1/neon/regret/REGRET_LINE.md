@@ -1340,6 +1340,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Reading.* An exact law of landings and an exact mean critic, each learnt well by itself, are not enough: the tie between them has to be in the belief. At a REAL landing it comes in through the write made on that row, if that write is the honest one. For acts not taken nothing on the row supplies it.
    - *Limits.* A good forecasting score does not by itself give this tie at landings not seen, nor turn forecasts into pay.
 
+124. **How many rows an act effect h turns ahead needs** (Astra; checked by hand). Z_a(θ) is the true worth of act a in body θ under the given rule.
+   - *Least error.* C_n = ½ E_{a,b}Var_D[Z_a − Z_b]. With known landing laws p_a it is ½ E(p_a−p_b)ᵀK_n(p_a−p_b), K_n the posterior covariance of the levels: only differences between landings count, never whole levels.
+   - *Rows.* For an honest linear row law Y_i = H_iᵀθ + noise of variance s² and one wanted direction l_hᵀθ, the remaining variance is min_c[‖l_h − Σc_iH_i‖²_{P₀} + s²Σc_i²] = s²d_h/n. So the rows lived must combine to give this contrast, with little left over and little noise taken in.
+   - *Against 111.* At its signal, two standard errors need n ≥ 24·d_h·s²/a² rows. The suffix lesson pays 24h: 240 rows at h = 10, 2,400 at h = 100. One-step lessons could stay near 24 at either h, but only if d_hs² ≈ a².
+   - *Limits.* d_h depends on the tape, the prior and the question, and nothing measured so far gives it. A critic's mean squared one-step miss may not be put in for s²: a fixed misfit is not fresh noise and does not average away. The question is fixed beforehand (120).
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
