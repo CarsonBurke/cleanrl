@@ -75,11 +75,36 @@ theorem binary (Q : S → Bool → ℝ) :
   simp [score, ← mul_div_assoc, mul_add, mul_sub, ← sum_div, sum_add_distrib, sum_sub_distrib]
   ring
 
+/-- Equal visits to opposite margins u and −u cost u per pair, hence u/2 per visit. -/
+theorem fair_pair (Q : Bool → Bool → ℝ) {u : ℝ} (hu : 0 ≤ u)
+    (h₁ : Q true true - Q true false = u)
+    (h₂ : Q false true - Q false false = -u) :
+    cost (fun _ => (1 / 2 : ℝ)) (fun _ => ()) Q = u / 2 := by
+  rw [binary]
+  simp only [Fintype.sum_bool, h₁, h₂, abs_neg, abs_of_nonneg hu]
+  rw [show (1 / 2 : ℝ) * u + 1 / 2 * -u = 0 by ring, abs_zero]
+  ring
+
+/-- Seeing a fair sign X costs the alternative payment 1/4. The final choice
+is between zero and X minus a known cost. Without the reading the best
+continuation is zero at both costs. -/
+def exercise (cheap read : Bool) : ℝ :=
+  let k : ℝ := if cheap then 1 / 4 else 3 / 4
+  if read then (max 0 (1 - k) + max 0 (-1 - k)) / 2 else 1 / 4 + max 0 (0 - k)
+
+theorem exercise_cost :
+    cost (fun _ => (1 / 2 : ℝ)) (fun _ => ()) exercise = 1 / 16 := by
+  rw [fair_pair exercise (u := 1 / 8) (by norm_num) (by norm_num [exercise])
+    (by norm_num [exercise])]
+  norm_num
+
 #print axioms split
 #print axioms lower
 #print axioms attained
 #print axioms cost_nonneg
 #print axioms binary
+#print axioms fair_pair
+#print axioms exercise_cost
 
 end
 end MergeCharge
