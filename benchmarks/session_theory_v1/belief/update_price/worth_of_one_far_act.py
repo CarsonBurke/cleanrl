@@ -1,20 +1,22 @@
 """Does a life's critic know what one act far from its rule's is worth, the rule going on after it?
 
 The learnt body tells the landing of far acts (reach_of_small_acts.py).  Left open is the worth of where they land.
-Real episodes of the saved rule (act noise .1), begun anew, no setting back.  At two turns of each, u and u + 450, u
-even over 50..449, a coin decides: the rule's own noisy act, or one drawn evenly from the whole motor box.  Y is the pay
+Real episodes of the saved rule (act noise .1), begun anew, no setting back.  Two turns of each are marked, u and u +
+450, u even over 50..449; with even chances the first, the second or neither has its act drawn evenly from the whole
+motor box in place of the rule's own noisy act.  A mark counts only if the other mark was left to the rule (Astra), so
+every one is at a place the rule reached and the rule alone goes on after it.  Y is the pay
 from that turn to the end less a line in place, turn, turn squared and the critic's worth of the rule there, fitted on
-the other half of the episodes, coin included.  The act is drawn without regard to the place, so for any claim c(s, a)
+the other half of the episodes, which act it was included.  The act is drawn without regard to the place, so for any claim c(s, a)
 made without these episodes and centred over evenly drawn acts at s,
   E[2 c Y - c^2] = E A^2 - E (A - c)^2,   A the act's true worth about the mean far act there,
-and E[c Y] / E[c^2] is the factor that would serve the claim best.  Claims, all with the critic whole (no slope):
+and E[c Y] / E[c^2] is the factor that would serve the claim best; c^2 is a product under separate draws of the smoothing noise.  Claims, all with the critic whole (no slope):
   act      the critic at the far act itself
   body     the learnt body's pay and landing, then the critic at the rule's act there
   lived    the pay and landing that came, then the critic there; centred by the body's mean over acts, so its
            level at a place is not exactly centred and it is only read beside `body`
   pay      the learnt body's pay of the one turn alone
-Level: what the mean far act costs against the rule's act, real (coin) and claimed.  By fifths of the claim against
-the rule's act: claimed and real, the real one against coin-tails turns.
+Level: what the mean far act costs against the rule's act, real and claimed.  By fifths of the claim against
+the rule's act: claimed and real, the real one against turns left to the rule.
 What each outcome would say: claims near true: what the lives lack is not the worth of one far act but of many in a
 row, a rule that differs for long.  Claims poor with landings known: the critic past the landing is the lack already
 one turn off the rule.
@@ -64,7 +66,7 @@ def main():
     for r in range(ROUNDS):
         o = env.reset(seed=[700000 + r * J * EPS + e for e in range(J * EPS)])[0]
         when = torch.randint(50, 450, (J * EPS, 1), device=dev, generator=gen) + 450 * two
-        coin = torch.rand(J * EPS, 2, device=dev, generator=gen) < .5
+        coin = torch.randint(0, 3, (J * EPS, 1), device=dev, generator=gen) == two
         box = torch.rand(J * EPS, 2, 6, device=dev, generator=gen) * 2 - 1
         at, act, to = (torch.zeros(J * EPS, 2, k, device=dev) for k in (17, 6, 18))
         pay = torch.empty(1000, J * EPS, device=dev)
@@ -86,6 +88,8 @@ def main():
     M = S.shape[1]
     ep = torch.arange(M, device=dev) // 2
     n0 = norm(S)
+    keep = ~far.view(J, -1, 2).flip(2).flatten(1)  # the other mark was the rule's
+    f, t = (far & keep).double(), (~far & keep).double()
 
     def settled(W, n1):
         """The critic at the rule's act there, over the act noise."""
@@ -98,7 +102,7 @@ def main():
 
     names = ("act", "body", "lived", "pay")
     say = lambda x: f"{np.mean(x):8.2f} ± {np.std(x, ddof=1) / len(x) ** .5:5.2f} (median {np.median(x):7.2f}, up {(np.asarray(x) > 0).sum()}/{len(x)})"
-    print(f"{sys.argv[1]}, {J} lives, {M // 2} real episodes and {M} turns each, pay of an episode so disturbed {G.mean():.0f} from the turn on")
+    print(f"{sys.argv[1]}, {J} lives, {M // 2} real episodes and {M} marks each, pay of an episode so disturbed {G.mean():.0f} from the turn on")
     for mind in ("saved", "tape"):
         W = minds[mind]
         V = settled(W, n0)
@@ -107,38 +111,38 @@ def main():
         for h in (0, 1):
             there, here = ep % 2 != h, ep % 2 == h
             x, y = X[:, there], G[:, there]
-            k = torch.linalg.solve(x.mT @ x + 1e-3 * torch.eye(x.shape[2], device=dev, dtype=x.dtype), x.mT @ y[..., None])[..., 0]
-            k[:, -1] = 0  # the coin's own part is left in
+            q = keep[:, there, None] * x
+            k = torch.linalg.solve(q.mT @ x + 1e-3 * torch.eye(x.shape[2], device=dev, dtype=x.dtype), q.mT @ y[..., None])[..., 0]
+            k[:, -1] = 0  # the far act's own part is left in
             Y[:, here] = G[:, here] - (X[:, here] @ k[..., None])[..., 0]
-        mean = sum(claims(W, torch.rand(J, M, 6, device=dev, generator=gen) * 2 - 1) for _ in range(DRAWS)) / DRAWS
+        means = [sum(claims(W, torch.rand(J, M, 6, device=dev, generator=gen) * 2 - 1) for _ in range(DRAWS)) / DRAWS for _ in range(2)]
         usual = sum(claims(W, (rule(n0) + SIG * torch.randn(J, M, 6, device=dev, generator=gen)).clamp(-1, 1)) for _ in range(8)) / 8
-        said = claims(W, A)
-        came = to[..., 17] + disc * settled(W, norm(to[..., :17]))
-        full = torch.stack((said[0], said[1], came, said[2])).double()
-        mid, home = (torch.stack((m[0], m[1], m[1], m[2])).double() for m in (mean, usual))
-        f, t = far.double(), 1 - far.double()
+        four = lambda m, lived: torch.stack((m[0], m[1], lived, m[2])).double()
+        fulls = [four(claims(W, A), to[..., 17] + disc * settled(W, norm(to[..., :17]))) for _ in range(2)]
+        mids, home = [four(m, m[1]) for m in means], four(usual, usual[1])
+        full, mid = sum(fulls) / 2, sum(mids) / 2
         ave = lambda x, w: (x * w).sum(-1) / w.sum(-1)
         real = (ave(Y, f) - ave(Y, t)).cpu().numpy()
-        err = ((Y - ave(Y, f)[:, None]) ** 2).mean(1).sqrt().median().item()
+        err = ave((Y - ave(Y, f)[:, None]) ** 2, f).sqrt().median().item()
         Yf = Y - ave(Y, f)[:, None]
-        print(f" critic: {mind}; spread of Y {err:.0f} (median life)\n  mean far act less the rule's, real {say(real)}; error within a life {2 * err / M ** .5:.0f}")
+        print(f" critic: {mind}; spread of Y {err:.0f} (median life)\n  mean far act less the rule's, real {say(real)}; error within a life {err * (1 / f.sum(1) + 1 / t.sum(1)).sqrt().median().item():.0f}")
         for i, n in enumerate(names):
-            c = full[i] - mid[i]
-            xy, xx = (ave(v, f).cpu().numpy() for v in (c * Yf, c * c))
-            one_e = (ave((2 * c * Yf - c * c - ave(2 * c * Yf - c * c, f)[:, None]) ** 2, f) / f.sum(1)).sqrt().median().item()
+            c, cc = full[i] - mid[i], (fulls[0][i] - mids[0][i]) * (fulls[1][i] - mids[1][i])
+            xy, xx = (ave(v, f).cpu().numpy() for v in (c * Yf, cc))
+            one_e = (ave((2 * c * Yf - cc - ave(2 * c * Yf - cc, f)[:, None]) ** 2, f) / f.sum(1)).sqrt().median().item()
             level = ave(mid[i] - home[i], f).cpu().numpy()
             print(f"  {n:6s} claimed level {say(level)} | spread claimed {np.median(xx) ** .5:6.1f} | score {say(2 * xy - xx)} [± {one_e:.0f}] | best factor: median {np.median(xy / xx):+.2f}, all lives together {xy.sum() / xx.sum():+.2f}")
         print("  far acts by fifths of the claim against the rule's act, worst to best: claimed / real, mean of lives (± over lives)")
         for i in (0, 1):
             d = full[i] - home[i]
             row = []
-            order = torch.where(far, d, torch.inf).argsort(1).argsort(1)
-            count = far.sum(1, keepdim=True)
+            order = torch.where(f > 0, d, torch.inf).argsort(1).argsort(1)
+            count = f.sum(1, keepdim=True)
             for q in range(5):
                 w = ((order >= count * q / 5) & (order < count * (q + 1) / 5)).double()
                 g = (ave(Y, w) - ave(Y, t)).cpu().numpy()
                 row.append(f"{ave(d, w).mean().item():+.0f} / {g.mean():+.0f} ± {g.std(ddof=1) / J ** .5:.0f}")
-            up = ((d > 0) & far).double()
+            up = (d > 0) * f
             print(f"   {names[i]:5s} " + " | ".join(row) + f" || claimed above the rule: {up.sum().item() / f.sum().item():.1%} of far acts; there, all lives together, claimed {(d * up).sum().item() / max(up.sum().item(), 1):+.0f}, real {((Y - ave(Y, t)[:, None]) * up).sum().item() / max(up.sum().item(), 1):+.0f} ± {err / max(up.sum().item(), 1) ** .5:.0f}")
 
 
