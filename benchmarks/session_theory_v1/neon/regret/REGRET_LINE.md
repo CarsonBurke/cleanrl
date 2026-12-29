@@ -65,6 +65,13 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    So the cost of learning a tie does not simply add to the cost of what is left (my guess). And small cases alone never show whether the large one keeps the same relation: flip it there only, and every small row is the same.
 
+**16. What one body guarantees without any assumed relation** (Astra; identities checked by hand). Let the place be fully seen and the law of one turn be fixed.
+
+   * What is unknown of the worth of *all* ways of acting together, however many, is at most what is unknown of the one-turn law. Ways multiply; the unknown does not.
+   * One lived row moves the claims of every way that passes through it, by exactly the variance of its effect on each. That may be nought: if a worth hangs on two unknown rows as an exclusive-or, one of them alone tells nothing of it.
+   * Where nothing is random, a way is settled once its rows have been lived, though the way as a whole was never tried; living them again costs and teaches nothing.
+   * *Nothing is guaranteed at a place not visited.* In a continuous body no place comes twice, so one law alone gives no carrying over at all. How far rows tell of other rows is a fact about the body, to be measured.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
