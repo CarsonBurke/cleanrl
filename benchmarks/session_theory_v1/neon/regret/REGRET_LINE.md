@@ -538,9 +538,9 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *The long part is one thing: falls.* On its back a rule earns nothing (-.15 a turn against 4.1) and mostly stays there. In the last 100 turns 1.8% of late rollouts are down under the old rule, 4.2% under the new. The last column picks places by what happened later, so it is a diagnosis and not a forecast.
    * *It is small in pay:* 4% down is about 4% of the pay. It decides which late change ranks above which; it does not explain the plateau.
 
-   *Reading.* There is no one length `ℓ` for held rules here: some 30 turns for the gait, the rest of the episode for a fall. The second is seen in the place itself, so a worth of places can carry it; a long stretch of pay is not needed, though one that counts 100 turns ahead counts a fall as cheaper than it is.
+   *Reading.* There is no one length `ℓ` for held rules here: some 30 turns for the gait, the rest of the episode for a fall. The second is seen in the place itself, so a worth of places can carry it; a long stretch of pay is not needed. A worth that counted only 100 turns ahead would count a fall as cheaper than it is; those of these lives do not.
 
-   *Not shown:* anything on learning that goes on, on places the new rule alone would meet, or on single updates (a pair here is 3 to 10 episodes of them). The rules come from learners taught with a 100-turn discount, so changes good only in the long run may never have been made.
+   *Not shown:* anything on learning that goes on, on places the new rule alone would meet, or on single updates (a pair here is 3 to 10 episodes of them). The learners that made these rules had no discount (`gamma` 1, the pay rate taken off, in all 16; I first wrote a 100-turn discount here, which was wrong), so the short reach is not of their making.
 
    *Guesses:* 10 turns under 65% right on sign, wrong (92%); 100 turns over 80%, right but empty; .9 of the ceiling at 30 to 100 turns, wrong (about 200); late worse than early, right; gains slow to come on, right; falls over half of what 100 turns miss late, right.
 
