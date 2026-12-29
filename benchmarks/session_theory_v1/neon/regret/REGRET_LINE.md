@@ -892,6 +892,10 @@ The user's line: weight updates as regret, short experience of regret carried to
    * **In a sure body whose place and act are fully seen, `d_j = 0`, so this floor is nought.** What is wrong with our critic there is not noise that more repeats would average away. It is the gaps between places never met twice. The "luck of the rows" in 66 is then mostly luck in WHERE the rows lie. (The body net foretells .99 of a turn, so this is nearly our case and not quite.)
    * So 57, 64, 71 and 72 come to one question: by what right does a row at one place speak for another?
 
+   * *How fast gaps close if smoothness is all one has* (Astra; both sides checked by hand). First act `X ~ N(0, sigma^2)` lands at `X`, the last turn pays `f(X)` exactly, `f'` changes by at most `L` per unit, `n` starts. For `f'(0)` the best worst-case squared error lies between `pi L^2 sigma^2 / (256 n^2)` and `3 pi L^2 sigma^2 / ((n-2)(n-3))`; the line through the two nearest rows reaches it. If places differ in `d` directions that matter, the floor is of the order `n^(-2/d)`: at `d = 1` ten times the rows cut the squared error a hundredfold, at `d = 10` by less than two.
+   * With exact levels and unknown bend, wider act noise HURTS this reading; with noisy levels and a straight worth (71) it helps. Smoothness alone cannot say which case one is in.
+   * It is a statement about lessons that see levels only. A true one-turn derivative at the row does not have to wait for a neighbour, which is the case for the slope lesson, if the body's derivatives are right (69).
+
    *A candidate answer, not proved or tested* (lead). Two places are alike so far as the rule's own act noise can turn the one's future into the other's. If small shifts `c_i` of the next few acts bring the walk from `s'` onto the walk from `s`, the two worths differ by at most the pay difference on the way plus (range of later pay) x `1/2 sqrt(E sum |c_i|^2 / sigma^2)`. The distance is set by the body, the rule and its noise; nothing is chosen by hand. It is the known coupling by change of measure, and the matching formula for the slope of a mean is Bismut's.
 
 ## Measured on saved lives
