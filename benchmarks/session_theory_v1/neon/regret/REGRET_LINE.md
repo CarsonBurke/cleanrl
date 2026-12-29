@@ -661,6 +661,15 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Reading* (lead). What is unknown is the body: what turns pay and where they lead. Worths are what follows from it. A prior that holds the worths of a thousand turns in a row to be a thousand separate unknowns is odd, and it makes a worth that lasts look unlikely in proportion to how long it lasts. So of the two, the one-sided lesson has the sounder belief behind it here. A net that shares its weights over the turns ties those thousand together and may lose most of the difference; and Adam on a net need follow neither rule. This says what to ask of a lesson: *whose belief is its answer the mean of?*
 
+**57. The worth of a held rule under a belief about the body: on lived rows the plain lesson is already right, off them it needs what no row holds** (Astra; checked by hand).
+
+   * *Pay unknown, landings known.* With pay `φ·θ` and a Gaussian birth, the mean worth is the worth under the mean pay. As a lesson: the least change of `θ`, measured by the birth, that makes the one-turn differences `φ` agree with the pay seen. A plain net taught one-sidedly tests with the features of the *worth* and not of the pay, and settles what the rows leave open by its own shape. The two agree where the rows leave nothing open.
+   * *Landings unknown too.* The same body is met on every later turn, so the mean of the worth is not the worth of the mean body. For a landing `x + K(θ - m)`, `C` the belief's spread, the lesson lacks, to first order in `C`, `½ KCK' : V_xx + KC : V_xθ`. The second part is the reuse of one body: with landing `aθ` and last pay `±yθ` the mean landing and the mean last pay are nought, and the first act is worth `±a·var θ`.
+   * *At a place and act really lived, on a sure body, `KC = 0`:* both parts vanish exactly, contacts or not.
+   * *Anywhere else* `KC` is known from the fit, but `V_xθ` hangs on ways no row went. The belief about the body fixes it; the lived rows do not. Neither way of teaching settles even its sign.
+
+   *Reading* (lead). On the rows lived there is nothing to add to the one-turn lesson: no bonus, no correction for being unsure. All of the belief's work is in what is said just off them, and that is set by what the agent takes to be alike. (30), (54), (55) and this say so in four ways. For half-cheetah pay is learnt nearly at once, so what is unknown is where acts lead at contacts and in postures not met.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
