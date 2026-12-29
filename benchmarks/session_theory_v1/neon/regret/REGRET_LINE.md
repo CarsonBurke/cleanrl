@@ -1121,6 +1121,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Short to long.* The martingale's steps are uncorrelated, so with the true V at the joints the lessons of short windows add up exactly to the lesson of the whole course. With a wrong V̂ at the joints, their misses come in through Y, where agreeing misses cost T-fold.
    - *Limits.* These are averages over lives. One life gives one whole-course equation for T advantages; windows give more equations but need V at the joints; and likeness between histories (89, 90) is still needed. The course is q's own, so the gap Q^b − Q^q of 97 stays.
 
+99. **Regret bounded by the agent's own lag and own critic error, at the price of coverage** (Astra; proof checked by hand). q is the issued course, b a given comparator with the same command noise, d = m_b − m_q at each history, f(v) = E_{m_q+v}Q^q. Assume f(d) − f(0) ≤ ∇f(0)·d − κ‖d‖²/2. Let ℓ be the size of the slope Â still claims at the issued mean, L = Σ E_q ℓ², C = Σ E_q Var_a(Â − A^q) (98: the return's residual variance less start and landing luck), W_t = db/dq of the history before the act, N = Σ E_b‖d‖², M = Σ E_q W_t²‖d‖². Then for N > 0
+   J_b − J_q ≤ √M(√L + √C/σ) − κN/2 ≤ [M/(2κN)] (√L + √C/σ)².
+   Everything is q's OWN continuation, so the critic's lesson is the one of 98.
+   - *What is left of Q^b − Q^q* is exactly the change of visits: E_q Σ(b−q)(Q^b−Q^q) = (E_b − E_q)Σ(b−q)Q^q. Going on learning changes nothing here, if histories include every write and there is one physical law.
+   - *When no lag and no own error means no regret* (lead, read off the bound). L = C = 0 gives J_b ≤ J_q for every b with M finite, under the bend premise. The example a² of 97 fails that premise (it bends upward). So under this bound two things can leave a course losing with no slope and no error of its own: value that does not bend downward in the act, and places b visits that q hardly ever does (M large or infinite).
+   - *Limits.* It certifies a pair of courses. M is unknown and depends on b, so this is not a training objective, and M is not to be estimated and installed as a price. The bend premise is about Q^q at every history b reaches, and is not known to hold for a walking body.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
