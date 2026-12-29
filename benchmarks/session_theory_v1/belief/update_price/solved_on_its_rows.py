@@ -10,6 +10,8 @@ episode is Q = q_saved + rho left + b'x, no discount, nothing after the end, b s
                  rule's own act there (mean over act noise);
          `diff`  least squares of the one-turn misses, the row's own difference as direction, which is unbiased here
                  as the body has no luck of its own (Astra);
+         `cross` the same with the noise of the mean over the next acts taken out: the products of rows are between two
+                 halves of the draws, as a rare way of getting up can otherwise swamp the price (Astra);
          `pay`   least squares on the pay that really followed, by the rules of then.
 Ridge towards the saved critic, its size by the held-out episodes' misses (4 folds; for `pay` the held-out pay; for `td`
 the part of the held-out misses that its features tell, since that is what it sets to nought).
@@ -78,7 +80,8 @@ def main():
     left = (1000 - turn).expand(J, -1)
     out, bias = W["9.weight"][:, 0].double(), W["9.bias"].double()
     F0 = torch.cat([feats(S[:, i : i + 5000], A[:, i : i + 5000]) for i in range(0, ROWS, 5000)], 1)
-    F1 = torch.cat([home(N[:, i : i + 5000], 32) for i in range(0, ROWS, 5000)], 1)
+    Fa, Fb = (torch.cat([home(N[:, i : i + 5000], 16) for i in range(0, ROWS, 5000)], 1) for _ in range(2))
+    F1 = (Fa + Fb) / 2
     more = (left > 1).double()
     rho = R[:, -10000:].double().mean(1, True)  # a turn's usual pay of late
     q = lambda f: (f.double() @ out[..., None])[..., 0] + bias
@@ -88,13 +91,19 @@ def main():
     fold = (torch.arange(ROWS, device=dev) // 1000) % 4
     solved, note, sizes = {}, [], torch.tensor(RIDGE, device=dev, dtype=torch.double)
     for form, d in (("plain", 258), ("aged", 514)):
-        for how in ("td", "diff", "pay"):
+        for how in ("td", "diff", "cross", "pay"):
             bs, miss, lams = [], [], []
             for j in range(J):  # a life at a time, to keep the memory small
                 x, z = wide(F0[j], left[j])[:, :d], (wide(F1[j], left[j] - 1) * more[j, :, None])[:, :d]
-                L, T, y = {"td": (x, x - z, e[j]), "diff": (x - z, x - z, e[j]), "pay": (x, x, G[j] - q0[j])}[how]
+                L, T, y = {"td": (x, x - z, e[j]), "diff": (x - z, x - z, e[j]), "cross": (x - z, x - z, e[j]), "pay": (x, x, G[j] - q0[j])}[how]
                 parts = [(L[fold == i], T[fold == i], y[fold == i]) for i in range(4)]
                 M, v = torch.stack([a.mT @ b for a, b, _ in parts]), torch.stack([a.mT @ c for a, _, c in parts])
+                if how == "cross":  # what the halves differ by, a quarter of its square a row, is the noise of the mean
+                    h = (wide(Fa[j] - Fb[j], left[j] - 1) * more[j, :, None])[:, :d]
+                    h[:, 256:258] = 0  # the constant and the turns left are the same in both halves
+                    dq = -((Fa[j] - Fb[j]).double() @ out[j]) * more[j]  # the halves' misses with the saved critic, first less second, sign turned
+                    H = [(h[fold == i], dq[fold == i]) for i in range(4)]
+                    M, v = M - torch.stack([a.mT @ a for a, _ in H]) / 4, v - torch.stack([a.mT @ b for a, b in H]) / 4
                 ridge = sizes[:, None, None] * x.square().sum(0).diag_embed()
                 m = torch.zeros(len(RIDGE), device=dev, dtype=torch.double)
                 was = 0
@@ -103,6 +112,11 @@ def main():
                     off = torch.cat((c[:, None], c[:, None] - b @ w.mT), 1)
                     if how == "td":  # its own yardstick: what of the held-out misses its features can tell
                         off = torch.linalg.cholesky(a.mT @ a + 1e-6 * x.square().sum(0).diag_embed()).inverse() @ (a.mT @ off)
+                    if how == "cross":
+                        a, b = H[i]
+                        n = (b[:, None] - a @ torch.cat((torch.zeros_like(w[:1]), w)).mT).square().sum(0) / 4
+                        n = off.square().sum(0) - n
+                        off = torch.where(n > 0, n, torch.inf).sqrt()[None]  # nought or less: no fit but an unbounded solve
                     was, m = was + off[:, 0].square().sum(), m + off[:, 1:].square().sum(0)
                 k = m.nan_to_num(torch.inf).argmin()
                 bs.append(torch.linalg.solve(M.sum(0) + ridge[k], v.sum(0)))
