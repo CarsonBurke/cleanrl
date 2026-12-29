@@ -26,6 +26,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 **10. When small events teach what a large one is worth** (Astra, by hand). If equal reads `z` give equal shortfall, equal rise, and the same law of the next read, the unit moving with it, then every forecast carries over at every length. For all reads this is needed as well as enough. No body symmetry gives it alone: belief, reset, what is seen and the learner's own write must go along.
 
+**11. A short stretch already bounds the loss of a long life** (Lead, from Astra's label below; proved in `ShortStretch.lean`). Learn for `k` episodes, then hold the rule. The best learner for `k` alone suffers, over any longer life `L`, at most `L / k` times its regret in `k`, so at most `L / k` times the regret of the best learner for the whole life. Half a life of learning is within twice the least regret there can be. If those `k` episodes are chosen for `L` itself, the loss is exactly the mean `G` still left when they end. The `L / k` cannot be bettered for every learner that is best at `k`: in Neon's example with `k = 3`, holding and trying once tie at three; the first loses `L / 2`, the second never more than `3/2`. So learn over a short stretch, but *price it at the life's length*.
+
+   *What it needs and does not.* It needs fresh starts each episode, exact beliefs, and a learner that is truly best over `k`. It needs no law that carries from place to place. The arithmetic under it asks still less (by hand): any learner at all, whose pay over `k` episodes sums to `S`, earns `(L / k) S` over `L` if it then holds a rule paying at least its own mean so far. How to find the good learner is not touched.
+
+**12. A label made of lived pay alone** (Astra; by hand, being formalised). With `r_i` the pay of episode `i`, `r_0 + ... + r_{k-1} + (L - k) r_k` has a mean no higher than the best value for `L`, for every `k` fixed ahead: it is what learning for `k` episodes and then repeating the next one, from the weights as they then were, would earn. No claim, critic or `ℓ` is in it. It is a true price of (11)'s stretches, but the last episode's noise comes in `L - k` times over, and taking the best `k` after looking is biased upward.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
@@ -39,10 +45,13 @@ A belief whose features are fixed after training is far too sure of an episode's
 | same places, acts drawn evenly | .46, .73, .71 | 15, 22, 29 | 8.2, 17, 25 | 1.9, 1.25, 1.11 |
 
 It orders directions well over all cells (median rank correlation 0.67), and is out in size in a way that has one cause to be seen: the life moves on. What it now lives in, it leaves, so doubt there lasts longer than told; where it is going, doubt goes sooner than told. That is the premise of (6) failing as it says it would, on lives that move only by ordinary learning. `ζ` here is taken on pay at one place and act, not on contrasts (9); the belief is about one turn's pay, not about worth.
-Guesses: median rank correlation over .6, held; true over foretold between .5 and 2 on places lived now, not held (3.4, 2.2, 2.0); the same on evenly drawn acts, held (I gave it 35%). The 23 old lives are waiting to run.
+Guesses: median rank correlation over .6, held; true over foretold between .5 and 2 on places lived now, not held (3.4, 2.2, 2.0); the same on evenly drawn acts, held (I gave it 35%).
+
+The 23 old lives (job 49911) say the same: rank correlation .68, .78, .74 where life now is, .40, .64, .65 forty episodes on, .52, .69, .72 on even acts; true over foretold 3.1, 2.2, 2.1, then .66, .75, .77, then 2.0, 1.3, 1.1. Same guesses held and failed.
 
 ## Open
 
+* How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
 * A law by which the further term of (7) can be known for acts that have hardly been tried.
 * `τ` with honest leverage; with a fixed noise term, repeats still add up as `log N` (Neon).
