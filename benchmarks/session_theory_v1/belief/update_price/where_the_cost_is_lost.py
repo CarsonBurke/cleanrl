@@ -8,6 +8,9 @@ the real cost says after which turn the critic knows.
 Down: the trunk's pitch beyond 1.5 either way AFTER = 100 turns past the mark.  How much oftener is that after a far act, and how
 much of the cost is it?  At those places and at the upright ones: real pay from there to the end, less the upright
 ones' at like age, against the critic's difference; and the same by turns left, which the critic is not told.
+The gap taken apart exactly (Astra): with h the critic's mean worth of a place, C = r_0 + g h(s_1), G_g the pay at the
+critic's own gamma g to the end H turns on, G = C + (G - G_g) - g^H h(s_H) + (G_g + g^H h(s_H) - C): what the discount
+leaves out, what the critic claims beyond the end, and the critic's one-turn misses along the walk.
 Guesses fixed before running (lead, 28 Dec), natural lives, saved critic: down oftener by over .02 (70%); the marks then
 down hold over half of the real cost (65%); the claim at k = 100 still under half of the real cost (65%); the critic's
 difference down less upright under half the real one (75%).
@@ -43,11 +46,12 @@ def main():
     oneq = WorthNet(17, 6, C[0]["args"]["q_width"]).to(dev).net
     call, worth = (vmap(lambda p, x, n=n: functional_call(n, (p, {}), (x,))) for n in (one, oneq))
     om, sd = (torch.stack([c[k].float() for c in C])[:, None] for k in ("obs_mean", "obs_std"))
+    disc = torch.tensor([c["args"].get("gamma") or 1.0 for c in C], device=dev)[:, None]
     norm = lambda s: ((s - om) / sd).clamp(-10, 10)
     rule = lambda n: call(P, n).clamp(-1, 1)
     gen = torch.Generator(device=dev).manual_seed(321)
 
-    kept = [[] for _ in range(6)]  # coin, turn, pay from there on, place at the mark, pay in the k turns, place after them
+    kept = [[] for _ in range(8)]  # coin, turn, pay from there on, place at the mark, pay in the k turns, place after them, pay on at the critic's gamma, last place
     env = make_mujoco_vector_env("HalfCheetah-v4", J * EPS, num_threads=8)
     every, two, ks = torch.arange(J * EPS, device=dev)[:, None], torch.arange(2, device=dev), torch.tensor(KS, device=dev)
     for r in range(ROUNDS):
@@ -60,16 +64,20 @@ def main():
             s = P1[t] = torch.from_numpy(np.asarray(o, np.float32)).to(dev)
             a = (rule(norm(s.view(J, EPS, 17))) + SIG * torch.randn(J, EPS, 6, device=dev, generator=gen)).clamp(-1, 1).flatten(0, 1)
             a = torch.where(((when == t) & coin).any(1, keepdim=True), box, a)
-            o, p, _, _, _ = env.step(a.cpu().numpy())
+            o, p, _, _, info = env.step(a.cpu().numpy())
             pay[t] = torch.from_numpy(np.asarray(p, np.float32)).to(dev)
         G = torch.cat((pay.double().flip(0).cumsum(0).flip(0), torch.zeros(1, J * EPS, device=dev)))
+        P1[1000] = torch.from_numpy(np.stack(info["final_observation"]).astype(np.float32)).to(dev)
+        g, own = disc.expand(-1, EPS).flatten().double(), pay.double()
+        for t in range(998, -1, -1):
+            own[t] += g * own[t + 1]
         to = when[..., None] + ks
         past = to >= 1000  # nothing is left then: the claim is the pay
         g0, g1 = G[when, every], G[to.clamp(max=1000), every[..., None]]
-        for k, v in zip(kept, (coin, when, g0, P1[when, every], g0[..., None] - g1, torch.where(past[..., None], torch.nan, P1[to.clamp(max=999), every[..., None]]))):
+        for k, v in zip(kept, (coin, when, g0, P1[when, every], g0[..., None] - g1, torch.where(past[..., None], torch.nan, P1[to.clamp(max=999), every[..., None]]), own[when, every], P1[1000][:, None].expand(-1, 2, -1))):
             k.append(v.view(J, EPS, 2, *v.shape[2:]))
     env.close()
-    far, turn, G, S, came, to = (torch.cat(k, 1).flatten(1, 2) for k in kept)
+    far, turn, G, S, came, to, Gown, last = (torch.cat(k, 1).flatten(1, 2) for k in kept)
     M = S.shape[1]
     ep = torch.arange(M, device=dev) // 2
     keep = ~far.view(J, -1, 2).flip(2).flatten(1)  # the other mark was the rule's
@@ -111,9 +119,12 @@ def main():
             c = cost(came[:, :, i] + at[i])
             print(f"   after {k:3d} turns: pay so far {say(cost(came[:, :, i]))} | with the critic from there {say(c)} | of the real cost, lives together {c.sum() / real.sum():+.2f}")
         one_g = np.array([(c["args"].get("gamma") or 1.0) == 1 for c in C])
-        if not one_g.all():
-            c = cost(came[:, :, 0] + at[0])
-            print(f"   lives of gamma 1 ({one_g.sum()}): real {say(real[one_g])}, claimed after 1 turn {say(c[one_g])}; gamma below 1: real {say(real[~one_g])}, claimed {say(c[~one_g])}")
+        C1, end = came[:, :, 0] + disc.double() * at[0], disc.double() ** (1000 - turn) * settled(W, norm(last)).double()
+        split = {"claimed after the first landing": C1, "left out by the discount": G - Gown, "claimed beyond the end, taken off": -end, "misses along the walk": Gown + end - C1}
+        split = {k: cost(v) for k, v in split.items()}
+        for name, w in (("gamma 1", one_g), ("gamma below 1", ~one_g)):
+            if w.sum() > 1:
+                print(f"   {name}, {w.sum()} lives: real {say(real[w])} = " + " | ".join(f"{k} {say(v[w])}" for k, v in split.items()))
         Y = less(G)
         d = down.double()
         pf, pu = ave(d, f).cpu().numpy(), ave(d, u).cpu().numpy()
