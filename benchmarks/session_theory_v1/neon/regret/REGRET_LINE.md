@@ -218,6 +218,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Unifying limit (cold-start zero symmetry).* All four structural laws are *zero-preserving (homogeneous) positive propagators*: `Ĝ ≡ 0` satisfies all four simultaneously and has zero lived slack on every stuck policy. Thus no combination of length convexity, contrast scaling, belief convexity, or Blackwell monotonicity can ever seed the first nonzero rise out of a pure `0` record; they can only propagate and amplify an already-activated positive rise from an easier regime into an unlived harder one.
 
+   *What this leaves, and what it does not.* A first rise need not be made up: it is lived whenever an episode's learning raises what the learner then earns, and its claim of that can carry to longer stretches and other scales by the laws above. The true cold start is a learner that has never gained by learning, or one whose gains tell nothing of the way before it. Which of these a real life is near has not been measured. The laws hold for the true `G` as a function of the belief itself; a critic that sees some summary of its weights has them only so far as the summary stands for the belief. And they say how high a claim should be at a state of knowledge, not by themselves which way leads to a better one.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
