@@ -95,6 +95,16 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    Each change has mean nought for an honest belief; their *product* need not. So the first loss of any learner is this sum, plus what it gives up against the weighting `p_x`. The first part is nought whenever a turn's surprise says nothing of which way is best, which is far less to ask than that every body foretell the same. Lived misses alone, signed or squared, never show it: one factor is about ways, not about pay. The weights are algebra here and no advice on how to act.
 
+**19. The loss of the learner that is really run** (Astra; identity and examples checked by hand). It joins (17) and (18). As there, `p` is the chance under the belief that a way is best, `J` its expected pay, and `w` the part of the fall of the budget `U` that living it is charged with. Let the learner act by any law `q` whatever. Then its loss in an episode, against one told the body, is exactly
+
+   (`w` under its own acts) + (what the news of (18) costs beyond `w` under `p`) + (sum over ways of `(p - q)(J + w)`).
+
+   Over a life the first part sums to at most `U`, since each fall is paid once. The second is at most `ε` an episode if the bill of (17) holds only in the mean over ways that might be best, which asks less than (17) did. The third is the learner's own doing. For one that takes the best-looking way the pay in it never counts against it; what can is `w`: news it would have had from ways that may be best and that it does not live.
+
+   *It can last for ever.* A safe way pays nought. Another pays +1 with chance 1/4, else -1, fixed for life. The learner that takes the best-looking way stays with the safe one and loses 1/4 each episode, all its forecasts exact. The best learner tries once and loses at most 3/4 in all.
+
+   `p`, `w` and `U` are terms of a proof. They are not a bonus to add nor a law to act by. What the line says of an objective is only this: *pay as now expected, however honest, leaves out one term, and that term is what learning is worth.* In (1) the same term is there already, as `G` after the act.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
@@ -210,7 +220,7 @@ Standard MLP (`2×128 SiLU`) is positive ONLY at `n = 1` (`+0.002 ± 0.001` natu
 - *Pre-registered guesses scored (`prereg_surprise_bill.md`):* **Lead:** L1 (`|A| < B/3`, 75%) held in medians across all arms (`67–100%` of episodes); L2 (`top1% > 10%`, 55%) held strongly on running lives (`10.5–25.4%`, failed on `stuck` `5.9%`); L3 (`B/ret` falls `≥ 50%` ep 10→49 on rising lives, 50%) **failed on `natural`** (`ratio 0.991`, confounded by `sd(V_saved)` rising `4×`) and **held on `old`** (`ratio 0.265`). **Neon:** N1 (`|A| < B/3`, `|A|/C ∈ [1.0, 3.5]`) mostly held (`|A|/C` slightly higher on `natural` `V_saved` `4.90`); N3 (`B(mlp/rf) ∈ [0.35, 0.75]`) held (`0.56–0.67`); **failed:** N2 (`V_new1 ≥ 2.5× V_saved`, `0.57×` natural / `1.03×` old — though `corr(new1, new2) > 0.35` held at `+0.60/+0.66`), N4 (`natural V_saved < 10%` failed at `14.5%`; `eVel > 1.5×` failed at `1.01–1.07×`), N5 (`natural B/ret ≤ 0.50` failed at `0.991`), N6 (`V_saved` `lateR ∈ [0.85, 1.15]` failed on `natural` `V_new1` `0.47`), N7 (`< 45s` failed at `84.6s`).
 
 ## Open
-* A bound like (17) for the learner that is really run, which takes the best-looking way by its own belief: what it does not try, nothing bills.
+* (19) says what the learner that is really run loses, not how small its third part is for one that acts on its own learnt claims of `G` (Neon, under way).
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
