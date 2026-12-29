@@ -404,6 +404,15 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Guesses: 12 of 16 on far acts held, just; that the gain sits in the landings failed; level on lived acts held; encoder over shape held on far acts at 39 (+329 ± 87).
    * *Limits.* The lives are not 16 separate ones (some share a birth). 150 copies at .99 reach only .78 of a steady worth, which is the bias of about -100 seen in every form, so long gaps are read short by all three. How much of `Y^2` any critic could tell is unknown, as each gap was lived once. It says nothing of the networks of the *actor*, nor of TD7 on its own tape (Astra). It gives no reason to change our critic's form, and none is changed.
 
+**38. A learner with small loss, where what an act pays does not hang on the place it leads to** (Astra; algebra checked by hand, and `shared_force_check.py`: 3,000 random small bodies, none breaks it, the loss up to .93 of the bound). Pay is `v⁺ - c|a|²/2`, acts in a box, and `v⁺ = λv + d(s) + aᵀB(s)θ` with `θ` unknown and fixed, the rest known. `w_t` counts how often an impulse now is paid in the turns left; `A_t = w_t B(s_t)`.
+
+   * *Learner:* keeps the least-change fit `m` of `θ` to all rows lived, and acts by `clip(A_t m / c)`. No bonus, no noise, no stage. `λ` is a fact of the body.
+   * *Bound, on every life, against a controller told `θ`:* loss `≤ Σ D_t + Σ |A_t(θ - m_t)|²/(2c)`. `D_t` is how much the best thrust to be had, `max_a [w_t(d + aᵀBθ) - c|a|²/2]`, varies over the places one could be at.
+   * The second sum is met only on the agent's own path. If each error there is shown by its own rows within `d` turns, it is at most `d·max|A|²·|θ - m₀|²/(2c)`, whatever the length of life.
+   * *It fails* where nothing is shown: one motor of unknown sign and a birth fit of nought issues nought for ever.
+
+   *Where it stands on our question* (lead). It is the first bound here with a learner, no exploring by hand and no growth with the length of life. But it puts the whole matter of (30) into `D_t`: what better places the best controller would be at. In walking that is likely most of the pay, since a leg is swung now to push later, and thrust is large in stance and nothing in flight. A hint, not a test: with the true simulator as its forecast, a planner that looks 10 turns ahead earned 1,756 and one that looks 20 ahead some 6,100 to 6,700 (`hc_ceiling_v1/results.md`, one weak search each, no worth at the end of the look-ahead). So the learner as it stands is not to be built for HalfCheetah. What is worth keeping is the second sum: an error costs only where one acts on it, and acting on it is what shows it.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
