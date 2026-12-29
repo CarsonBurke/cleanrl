@@ -308,6 +308,14 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *What it leaves.* `κ` as the whole weights, taught by act noise in one life, is given up. What is known has to be something that *comes back*: known here, not known there, many times over in one life. The way out is not larger or more ordered noise put in by hand.
 
+**33. What was lived elsewhere can show the worth of a second try here, given a tie; without one it cannot** (Astra; the example checked exactly, the rest by hand, not yet in Lean). Many places, each with something hidden of its own that stays; one law, not known, of what tries show.
+
+   *When it can.* Let what is hidden be a fair sign, the same kind at each place, and tries at a place be drawn alike given the sign. Then the law of *two* tries running, learnt over many places, fixes the law of any number of tries. So rows of two tries lived elsewhere tell what a third and a tenth would show here. The learner need not be told which sign is which, nor what the signs of success look like. It knows then what there is to gain; this is no cheap way to reckon it.
+
+   *When it cannot.* Give up only that the sign is fair. In one body half the places pay 1 a try and half pay -5. In another four fifths pay -1/2 and one fifth pay -8. The law of what one try shows, and two, is the same in both, to the letter, over however many places. Yet in the second no place is ever worth trying, and in the first one loses by never trying in proportion to life. After two good signs the next try pays .4 in the one and -.5 in the other. Three tries running tell them apart.
+
+   So what is lived to a depth of two says what two tries show, and what lies deeper is said by the tie or not at all. A body being one and the same all life long is not tie enough. The exact demand: bodies that agree on all the learner does come to see must agree on what it needs to know. Whether half-cheetah is such a body is a fact about it, which no proof here gives.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
