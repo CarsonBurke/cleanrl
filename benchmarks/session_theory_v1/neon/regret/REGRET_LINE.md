@@ -1509,6 +1509,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *A budget, not a cutoff.* Pay the oldest of D stored commands: every reach up to D misses the effect wholly. Pay the oldest minus the second oldest: only the reach D misses. So no single k can be called safe from Var h alone.
    - *Limits.* Settled course only, so nothing yet about a life in which the agent is still learning. That g∞ is the slope of the settled mean pay needs an interchange of limits.
 
+144. **The budget for reach in a life that is still learning** (Astra; averaging step by lead; checked by hand). No settled course, no mixing. H_t is everything before command t, D_tY what command t alone adds to the forecast of Y, and U_j the expected pay from turn j to the end given H_j, under the actual program with its writes. For an unknown end, pad with zero pay and keep survival in H; do not condition on when the end comes.
+   - *Exact.* Judging act t on i pays only leaves out D_tU_{t+i}.
+   - *Bound.* Group by where the judged stretch ends, j = t + i. Then Σ_{i=1}^{min(k,j)} E(D_{j−i}U_j)² ≤ B²_{j,k} := E Var(U_j | H_{(j−k)₊}). Proof: the forecast of the one quantity U_j moves by uncorrelated steps over the last k turns, and commands make only some of them.
+   - *Averaging the reaches 1…k.* The omitted part of act t is then the mean of k such terms, so over n turns its mean square is at most (1/(nk))·Σ_jB²_{j,k}. By 137 the shared write per turn is off by at most the root of that, in the metric of the scores per turn.
+   - *Learning as such costs nothing.* What counts is how much the outlook U_j was moved by the last k turns beyond what was expected. A rise in pay that was foreseen costs zero, however large.
+   - *What does cost.* An act that writes something lasting moves U_j by an amount that grows with the life left, so B grows with it and the bound gives nothing for small k. That is as it must be (136).
+   - *Limits.* B is a property of the true U; an agent holds only its critic's version, and a blind critic would report too small a spread. A growing B can also come from luck in the body and not from acts, so it does not prove that reach is needed. Accounting for a given course, no rule for acting.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
