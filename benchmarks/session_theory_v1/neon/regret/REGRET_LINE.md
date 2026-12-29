@@ -113,6 +113,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    So regret today is the price of less regret after, with no other term, and what a real learner loses beyond the best is the error of its claims of `G`, compared *between ways*. `w*` takes for granted that one knows how to go on best afterwards.
 
+   *Which other budgets would do?* (Astra, `ClaimContrast.lean`.) One priced by its own expected fall sets every gap between ways right exactly when its error against regret, in the mean after a way, is the same for every way.
+
    `p`, `w` and `U` are terms of a proof. They are not a bonus to add nor a law to act by. What the line says of an objective is only this: *pay as now expected, however honest, leaves out one term, and that term is what learning is worth.* In (1) the same term is there already, as `G` after the act.
 
 **20. A learner that acts on its own claims of `G`** (Neon, proved in `BootstrappedLearnerError.lean`; the third point Astra, `ClaimContrast.lean`). It takes the best way by expected pay plus what it claims for after.
@@ -120,9 +122,21 @@ The user's line: weight updates as regret, short experience of regret carried to
    * It loses, against the best learner, at most the sum of its one-step inconsistencies along its own life and along the best learner's. The first could in principle be met in its own life, in the mean; the second it never sees. If its claims are never too low in the sense of the recursion, for *every* way, the second part goes. That condition cannot be checked from the life lived either.
    * With true claims it loses nothing. Errors of size `Δ` in the claims cost at most `2 Δ` an episode, an upper bound.
    * Only errors *between* the best way and the one taken count, less the margin by which the learner preferred its own. An error common to both costs nothing.
-   * *Being consistent with oneself is not enough.* In the example of (1), claim the same constant worth of learning at every length, the end of life too, whenever nothing is known yet. No step then shows any inconsistency, and the learner puts off trying for ever: "I shall learn later". Set the claim right at the end only and it still puts it off, but now the inconsistency shows along its own life, and adds up to more than the loss. So what holds bootstrapped claims to the truth is the end of life, where learning is worth nought, and nothing else does.
+   * *Being consistent with oneself is not enough.* In the example of (1), claim the same constant worth of learning at every length, the end of life too, whenever nothing is known yet. No step then shows any inconsistency, and the learner puts off trying for ever: "I shall learn later". Set the claim right at the end only and it still puts it off, but now the inconsistency shows along its own life, and adds up to more than the loss. So claims made only from claims need the end of life, where learning is worth nought, to hold them. It is needed; (21) shows it is not enough.
 
    *What it says of our critics.* One taught as if life had no end has no such place to be held by.
+
+**21. The end of life is not enough either, and what more it takes** (proved in `TwoLooks.lean`, `LivedSpan.lean`).
+
+   *A faultless life that loses.* One way pays nought. The other pays 1 or -5, evenly likely, and each try tells which only three times in four. One good try does not make it worth taking; two do. Claim that learning beyond the next try is worth nothing. That is right at the end of life, and (1) credits what one try is worth to every later episode besides. Still the learner never tries, meets no inconsistency at all in the life it leads, and over `L + 2` episodes loses at least `L/8 - 9/4`. Its error shows only after one good try, which it never makes. So no score of a claim against the learner's own life, however exact, can by itself rule this out.
+
+   *When a life lived does settle it.* Let the inconsistency at a situation be `θ` of its features, with `θ` linear and unknown: what is learnt in one place then speaks for others. The part of the loss never seen is `θ` of a single vector, the features summed along the best learner's path.
+
+   * If that one vector lies in the span of the features lived, and the claims are right at the end of life and consistent on the learner's own path, the learner loses *nothing*. No situation of the best path need have been lived.
+   * If it does not, some `θ` fits every lived row without fault and gives the unseen part any value one likes. So within linear carrying over this is the exact dividing line.
+   * Within the span, the unseen part is at most the size of the weights that make the vector from lived rows, times the root of the summed squared inconsistencies on them.
+
+   *What it does not give.* The linear form is assumed. The learner does not know the best path, so it cannot check the condition. The features here are of what is known as well as of place; which features carry worth of learning over in a real body is not shown, nor measured.
 
 ## Measured on saved lives
 
