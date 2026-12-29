@@ -1268,6 +1268,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *The quietest level is not quite the state's worth.* With U_t the mean of the reading still to come, b*_t = V_t + E_t[h_t((P_t+h_t)e_t + U_{t+1})]/E_th_t². Case: fair commands X, Y, only the second pays, gY, f = 0. V = 0 leaves the reading g + gXY; b₂ = gX makes it the constant g.
    - *So the lesson quiets itself* (lead): its noise in a sure body comes only from level error and from its own claims' errors, and goes as they do. It does not say how fast, or that a net gets there.
 
+116. **Act contrasts from one tape by one linear solve** (Astra; checked by hand and on random tapes in `one_tape_advantage.py`). Claims f_t = φ_tᵀw, φ_t centred under the real noisy rule. Ask that 98's lesson be at rest when the later acts are subtracted with these SAME claims, held. With P_j = Σ_{t≤j}φ_t:
+   Mw = Σ_j[P_jr_j − φ_jb_j],  M = Σ_jP_jφ_jᵀ.
+   - *Always solvable.* With G = Σφφᵀ and s = Σφ, M + Mᵀ = G + ssᵀ, so there is exactly one answer on what the tape spans. It builds up row by row, going forward. No step length, no window, no learnt body, no rollouts.
+   - *Error, exactly.* If the course's own advantage is φᵀw* in a sure body, then up to any turn n, with s·b_n added on the right, M(w − w*) = Σφ_t(V_t − b_t) − s(V_n − b_n). In the norm H = G + ssᵀ the error is at most 2‖Σφ_t(V_t − b_t)‖_{H†} + 2|V_n − b_n|. With right levels every spanned contrast is right from ONE tape, and a wrong last level is charged once.
+   - *Rate.* With levels fixed before the act, rms error ≤ B, ‖φ‖ ≤ 1 and G ≥ (n/d)I, the mean squared error on the tape is at most 4dB²/n at death and 8(d+1)B²/n before it. On random tapes (d = 40, B = 10) it was .63 at n = 10⁴ and .079 at 10⁵, about 1.6 to 2 times dB²/n.
+   - *Why it is not the square of 98:* that takes the slope through both sides and has one equation a tape; this holds the target and has one for each number in w. It is an estimating equation, not the slope of a loss.
+   - *What it rests on.* A fixed set of centred features that holds the program's own advantage, through its later learning. If it does not, Σ_tP_t(A_t − φ_tᵀw*) is added: every act the features miss disturbs all earlier labels, so B is then at least about the spread of the unexplained rest of the life (around 100 in 111), not the level error alone.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
