@@ -10,6 +10,8 @@ GUESSES (lead, before running), share of the true square, turns 30k-100k: EXACT 
 at 10, SUMMED far below both at 10. Astra's rival: the equations are met in sample long before the slope is right; past 10 turns the slope, not luck, limits.
 SECOND QUESTION (after job 50369; --features 512 and 8192): late in a life the fit misses rows it learnt from nearly as badly as new ones, so is the "noise" a
 function too small for its equations? GUESS (lead): EXACT at 3 turns, 30k-100k, goes from .07 to .35 or more with 8192 and below nought with 512.
+THIRD QUESTION (--last 3, 10, 30: learn from the last episodes only; a diagnosis, not a window to install): does the function run out because it must also fit
+the states and acts of long-gone actors? GUESS (lead): at 3 turns, 30k-100k, 2048 features: .30 with the last 10 (all: .08), less with 3.
 By hand (measuring): reaches, features, ridges, 16 draws for the own-luck mean (+- pairs), 16 episodes graded.
 """
 import argparse, os, sys, time
@@ -29,7 +31,7 @@ TRUE = (.00325, .0065, .113, 2.25, 15.)
 
 def main():
     global KS, LAMB
-    ap = argparse.ArgumentParser(); ap.add_argument("--exp-name", default="exact_rows_v1"); ap.add_argument("--features", type=int, default=2048); ap.add_argument("--ridges", type=float, nargs=5, default=LAMB); ap.add_argument("--reaches", type=int, default=5)
+    ap = argparse.ArgumentParser(); ap.add_argument("--exp-name", default="exact_rows_v1"); ap.add_argument("--features", type=int, default=2048); ap.add_argument("--ridges", type=float, nargs=5, default=LAMB); ap.add_argument("--reaches", type=int, default=5); ap.add_argument("--last", type=int, default=100)
     args = ap.parse_args(); LAMB = tuple(args.ridges); KS = KS[:args.reaches]; FB = args.features; PER = 2 if FB <= 2048 else 1
     configure_runtime(matmul_precision="highest", allow_tf32=False); dev = torch.device("cuda"); t0 = time.time()
     tr = torch.load(f"{RUN}/traj_life.pt", map_location="cpu", weights_only=False); lay = FlatLayout(O, (128, 128), A)
@@ -49,16 +51,16 @@ def main():
     for l0 in range(0, L, PER):
         sl = slice(l0, l0 + PER); at = torch.arange(PER, device=dev); past = torch.zeros(PER, len(ARMS), nK, nb, device=dev, dtype=torch.float64)
         for n_, e in enumerate(EPS):
-            nm = norms[e - 1][sl]; mu, sd = nm[:, None, None, :O], nm[:, None, None, O:]
+            s0 = max(0, e - args.last); nm = norms[e - 1][sl]; mu, sd = nm[:, None, None, :O], nm[:, None, None, O:]
             pol = lay.unpack(acts[e][sl].to(dev))
             def mean(x): return mlp_fwd_only(*pol, x.flatten(1, 2)).view(*x.shape[:-1], A).clamp(-1, 1)
-            x = ((obs[sl, :e] - mu) / sd).clamp(-10, 10); xn = ((aft[sl, :e] - mu) / sd).clamp(-10, 10); mn = mean(xn)
-            ph = phi(x, act[sl, :e]); own = sum(phi(xn, (mn + .1 * d).clamp(-1, 1)) for d in draws) / DRAWS
-            nxt = torch.cat([act[sl, :e, 1:], mn[:, :, -1:]], 2); lived = phi(xn, nxt)      # the last landing of an episode has no act of its own
-            f = ph.shape[-1]; r = pay[sl, :e]; rm = r.mean((1, 2, 3)); rc = r - rm[:, None, None, None]
+            x = ((obs[sl, s0:e] - mu) / sd).clamp(-10, 10); xn = ((aft[sl, s0:e] - mu) / sd).clamp(-10, 10); mn = mean(xn)
+            ph = phi(x, act[sl, s0:e]); own = sum(phi(xn, (mn + .1 * d).clamp(-1, 1)) for d in draws) / DRAWS
+            nxt = torch.cat([act[sl, s0:e, 1:], mn[:, :, -1:]], 2); lived = phi(xn, nxt)      # the last landing of an episode has no act of its own
+            f = ph.shape[-1]; r = pay[sl, s0:e]; rm = r.mean((1, 2, 3)); rc = r - rm[:, None, None, None]
             S = gram(ph, ph); rhs = gram(ph, rc); Ws = [reach_weights(S, gram(ph, q), rhs, lamb, max(KS))[:, ks] for q in (own, lived)]      # [L,K,f,nb]
             keep = EP - max(KS) + 1; p2 = ph[:, :, :keep]; Li = factor(gram(p2, p2)[:, None] + lamb[:, None, None] * torch.eye(f, device=dev, dtype=torch.float64))
-            Ws.append((Li.mT @ (Li @ gram(p2, G[sl, :e, :keep] - ks * rm[:, None, None, None])[:, None].float())).permute(0, 3, 2, 1).double())
+            Ws.append((Li.mT @ (Li @ gram(p2, G[sl, s0:e, :keep] - ks * rm[:, None, None, None])[:, None].float())).permute(0, 3, 2, 1).double())
             W = torch.stack(Ws, 1).float()                                                         # [L,arm,K,f,nb]
             del own, lived, ph, p2, S, Li
             xe = ((obs[sl, e:e + 1] - mu) / sd).clamp(-10, 10); m = mean(xe); xe, m = xe[:, 0], m[:, 0]; flat = W.permute(0, 3, 1, 2, 4).reshape(PER, f, -1)
