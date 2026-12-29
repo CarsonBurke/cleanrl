@@ -1162,6 +1162,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *What it leaves standing* (Astra). The one objective, the life's pay; a function that falls when both move together; and other joint writes.
    - *The same case with both moving* (lead). m′ = αw, w′ = −β(w+m) has λ² + βλ + αβ = 0, stable for all rates α, β > 0, without swinging once β ≥ 4α. So there is no failure to learn here, only no shared loss for separate moves.
    - *Where the clash comes from* (lead). The critic's answer w = −m goes stale as m moves. A critic that took m as an input and had learnt how its answer depends on it would move with the actor, and the actor's step alone would then lower ½m². That is the state (obs, weights) asked for by the governing direction; what it costs to learn that dependence from one life is open.
+   - *In Lean* (Astra; compiled by lead, standard axioms, no sorry): `BlurredLevels` (96), `CoveragePrice` (the two inequalities of 99, and this item), `WindowPrice` and `SuffixCredit` (98). `CoveragePrice` works on finite sums and takes the per-history gain bound as its premise; the step from the pay of two courses to that sum is by hand.
 
 ## Measured on saved lives
 
