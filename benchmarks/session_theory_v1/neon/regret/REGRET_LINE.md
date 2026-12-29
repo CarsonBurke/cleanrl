@@ -1958,6 +1958,25 @@ The user's line: weight updates as regret, short experience of regret carried to
    * **The maps must be named in advance.** A child just refitted on the same rows is not. This is the caution of 184: for a net one needs a bound over all children it could have produced, a child taught on rows the head does not use, or separate evidence. One row used by H heads is not H rows.
    * Fixed features in fixed dimension are the setting here, not a net that learns its features.
 
+186. **Fourth part: every bill is needed, and when it grows with the life** (Astra; lead checked each example). Stakes bounded.
+
+     | bill | stays bounded if | smallest case where it grows with the life |
+     |---|---|---|
+     | waiting | needed rows keep coming at a rate p > 0 | 162 without the +2 price: nobody ever tries |
+     | noise | a fixed margin | 167: √N in the worst case, when the margin is about σ/√N |
+     | fitting | the miss along l dies out | an optimiser that stays at −1 for an arm worth +1, whatever the rows say |
+     | moved copy | the labels settle along l | a lower child that swaps sign each turn, its copy one turn late: always opposite |
+     | wrong next act | the child's acts approach its best | entering costs ε and then offers 0 or 1; a child that always takes 0 makes entering look worthless, a loss of 1 − ε |
+     | tie | ε fades | 168's second way to pay, left out; or a known 0 against an unseen ±ε: Nε at full coverage |
+     | acting | the act approaches the critic's best | 156: a smooth local step stays in the worse region with exact pay |
+     | tail | both ends promise the same, memory included | a small cost now whose return comes only after the reach, again and again |
+
+   * The rule: a fixed average bias, lag, greedy gap or tail each gives a loss in proportion to the life. The share lost goes to 0 only if the bills along the needed directions, summed, grow slower than the life.
+   * The wrong next act is a hidden one: the head is then exactly right for the program it was given. The gap to the child's own best shows it, unless the child does not know the better pay either.
+   * Part of the acting bill can belong to the proof only: an agent that always looks H ahead disagrees with heads that count down to a block's end.
+   * Starting an episode afresh does not make the tail 0, since the memory goes on.
+   * Terms have signs and may cancel, so small bills are enough for a small loss but not needed.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
