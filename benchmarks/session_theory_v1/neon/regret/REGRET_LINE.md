@@ -486,6 +486,18 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    (38) is now in Lean with clipping and the delay: `ForceRegret.lean`, `ForceDisclosure.lean`.
 
+**43. The certificate is not the objective, and against a plain yardstick (40) and (41) say little** (examples Astra, yardstick lead; by hand, not in Lean or in numbers).
+
+   *No converse to (41).* Let `Φ = R·cuts + 5d·falls`, with claims also held equal to the known body's worth wherever that body is known.
+   * `d` places met once each, every act there paying the same unknown amount: nothing can be lost, yet the falls come to `d/8`, so `Φ ≥ 5d²/8`. Surprise about a level no act can change. (This beats `d log N` only through the weight `5d`; the falls alone do not.)
+   * One place, more acts than episodes, all paying within a hair of each other: next to nothing can be lost, yet the falls grow as `N`. The full belief, which knows the pays are close, escapes this; the cuts alone do not.
+
+   *The yardstick* (lead). Sure body, linear in `k` unknowns, episodes from one start. While some row not yet in the span of those lived can be reached by known steps, go there; each such episode settles at least one more unknown. After at most `k` episodes all that can be reached is known, and the best plan is known with it. So **loss `≤ kR`, whatever the length of life**, by looking at everything first.
+   * (41) carries `5dkE` with `E` up to about `R`: *worse* than that. (40) has the law given, where the best plan could be worked out outright with no loss. What the two have over the yardstick is only that nothing is set to explore and nothing planned, and (42) shows that in (41) this does not even make a learner.
+   * With `k` fixed and life long, then, the sure linear question is easy and does not need the belief. If `k` is large beside life, `kR` and (41) are both empty. A life worth caring about is the second kind, or noisy: what is met must speak for what is not, and no count of unknowns can say how well it does.
+
+   *So this line stops here* as a source of the objective. Kept: errors cost only where acted on (38); a claim about one episode cannot weigh one payment against all the episodes left (42); the noisy sum (42), whose `log det` counts what the rows lived really taught rather than all the unknowns there are.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
