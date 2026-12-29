@@ -314,6 +314,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *When it cannot.* Give up only that the sign is fair. In one body half the places pay 1 a try and half pay -5. In another four fifths pay -1/2 and one fifth pay -8. The law of what one try shows, and two, is the same in both, to the letter, over however many places. Yet in the second no place is ever worth trying, and in the first one loses by never trying in proportion to life. After two good signs the next try pays .4 in the one and -.5 in the other. Three tries running tell them apart.
 
+   *How little of a tie will do* (Astra; checked by hand). In this family let `U` be the hidden mean sign of a place, nought on the whole, `rho` its mean square and `m3` its mean cube. Pairs give `rho`. To try, try again if the first was good, and stay after two good ones earns over `n` episodes
+
+     [(5n - 4) rho - (n + 4) + 3 (n - 2) m3] / 2.
+
+   So only a floor under `m3` is wanted: that good places are not, on the whole, slight and common while bad ones are rare and very bad. With no such floor pairs give `m3 >= -rho (1 - rho)` and no more. Up to `rho = 1/3` that leaves open a body in which no place pays. And up to `rho = 1/3` is just where one good sign does not yet make a second try pay. *Pairs fall short in exactly the bodies where one try does.*
+
    So what is lived to a depth of two says what two tries show, and what lies deeper is said by the tie or not at all. A body being one and the same all life long is not tie enough. The exact demand: bodies that agree on all the learner does come to see must agree on what it needs to know. Whether half-cheetah is such a body is a fact about it, which no proof here gives.
 
 ## Measured on saved lives
