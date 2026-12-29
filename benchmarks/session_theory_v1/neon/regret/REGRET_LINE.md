@@ -282,7 +282,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Better still, grade the slope* (Astra; checked by hand). With `u_j = j - (H+1)/2` and `A = H(H^2-1)/12`, take for each life `Y = sum u_j (pay of episode e+j) / A`, and from its forecasts `f = [(H-1) C(H)/2 - sum_{j<H} C(j)] / A`; score pairs as above. A steady skill, however well foretold, and a course of learning common to all lives now both score nought: only foretelling *which life gets better faster* wins. With 16 lives and 590 of noise an episode, taken as independent, true slopes must spread by about 29, 10 or 7 an episode at `H` of 20, 40 or 50 to be seen four times in five; more if later learning is correlated.
 
-**31. Short to long, for any learner that is really run** (Astra; proof checked by hand, not yet in Lean). Let `R_j(b)` be the least regret over `j` episodes from knowledge `b`. Take any learner whatever, changing its weights as it likes. At each episode let `e_t` be how far its act falls short of the best act for the next `j` episodes only (or for those left, if fewer), at what it then knows. Then for every `j` up to `L`:
+**31. Short to long, for any learner that is really run** (Astra; proved in `ShortActionRegret.lean`). Let `R_j(b)` be the least regret over `j` episodes from knowledge `b`. Take any learner whatever, changing its weights as it likes. At each episode let `e_t` be how far its act falls short of the best act for the next `j` episodes only (or for those left, if fewer), at what it then knows. Then for every `j` up to `L`:
 
      regret over the life  <=  (L / j) * R_j(at birth)  +  sum of e_t along its own life, in the mean.
 
@@ -291,6 +291,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    *Why.* Charge the learner, as it goes, with the regret still owed over `j - 1` episodes. Each episode then costs `e_t` and the step from `R_{j-1}` to `R_j`. That step is at most `R_j / j`, since regret grows ever more slowly with length, and in the mean what is known only lowers it.
 
    *Limits.* `e_t` is measured against the best way to go on for `j` episodes, learning included, not against holding today's ways for `j`. No record shows it directly. Where the first `j` episodes are too few to learn anything of use, `R_j` is `j` times the whole worth of being told, and the first term says nothing.
+
+   *Can one's own continuation stand in for the best one?* (Astra; checked by hand.) Let `q_x` be what the learner itself would earn over the stretch after way `x`, learning as it does, and `B_x` how much better the best learner would go on from there. With `a` the way taken and `s_x` how far `q_x` trails the best of the `q`, exactly:
+
+     e  =  (max q - q_a)  +  max over x of [B_x - B_a - s_x].
+
+   The first part is a matter of one's own life to come. The second is nought for one episode, and what all ways have in common drops out of it. But it does not go away. In the body of (21), a learner that looks only at present pay sees no better way of its own at any row, over any length, were every `q` handed to it exactly: after one good sign it would go back to the safe way, so one try is worth nothing *to it*. It loses all there is to lose. Its own record of trying once and going on is the same as in a body where trying is hopeless; only two tries running tell them apart.
+
+   So a learner may be right about everything it would do, and stuck, because the worth of a first step hangs on a second it would not take.
 
 **32. The act noise of one life cannot teach what learning is worth, act by act** (Neon; the counting checked by hand). The noise in each act is drawn apart from all else, so it could show which acts lead to better pay later. But the pay of a later episode is one number for all the thousand turns of an earlier one. Summed over them, the score per turn *is* the score per episode, and the thousand cancels. Let `r` be the share of later pay that all the noise of an episode accounts for. Then it takes more than `d / r` episodes to fit `d` numbers, and to see at two standard errors a gain of `r'` in that share takes `16 / r'` episodes, even for one who knows the answer.
 
