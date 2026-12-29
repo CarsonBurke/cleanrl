@@ -1539,6 +1539,34 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Not the λ of 121.* That one has the same root with q(1 − ρ)²/(qρ + Q) in place of σ²/(Nē²), from a two-sided reading of drifting levels. The two are not equal in general.
    - *Limits.* The sum adds a worst-case squared bias to a variance: a least upper bound within this family, not the true least error. N assumes nearly one program. ē is not read off the critic's own claims (144). The oracle is noisy too. b must not be fitted on what came after the cut.
 
+146. **What gives a wrong critic away** (Astra; checked by hand). Notation of 145.
+   - *The size of its surprises does not.* Fair acts X_t = ±1, critic Û = 0. Pay X_t now, or pay the previous X_{t−1}, which can be seen in the place. The surprises are the same fair coin flips in both bodies. In the first the critic is right; in the second its level error is 1 and reach 1 reads a slope of 0 where the truth is about 1.
+   - *Over k turns:* E(Σd)² = kσ² + E(e_{t+k} − e_t)² + 2E[(Σξ)e_{t+k}]. The last term need not vanish: a landing can teach the level. Only if errors are settled, unrelated to news and forgotten in time does the intercept over long k show 2·Var e. An error that is constant over the life never shows.
+   - *Surprises that go with EARLIER acts do.* For l ≥ 1 the true news of turn t + l has mean 0 given the past, so E Σx_td_{t+l} is purely the critic's error: exactly the slope gained by going from reach l to l + 1. It can be added up as the pay comes in. In the second body above it is 1 at l = 1.
+   - *Limit.* Differences between reaches are seen, the total is not: a delayed effect can sit beyond every lag tried so far. That needs an end, or a law for the tail.
+
+147. **Moving lessons are what blinds the critic at ten turns** (jobs 50117, 50118, `mix_rest_more_v1.py`; rule and guesses fixed beforehand). Same rows as 141, all with 16,000 updates per reach. C/S, median of four lives:
+
+   | critic | lessons read off | k = 3 | k = 10 |
+   |---|---|---|---|
+   | a net per reach, in turn (141) | finished values | .50 | .63 |
+   | one shared net (R) | finished values of 141 | .64 | .67 |
+   | one shared net (M) | its own moving values | .64 | .76 |
+   | ten nets at once (S) | each other's moving values | .51 | .83 |
+
+   - *By the rule:* R ≤ .70 and M > .70, so moving lessons are at fault. Sharing one net costs little at 10 and something at 3.
+   - *Learning time matters too.* M goes .93, .90, .88, .76 at 20k, 40k, 80k and 160k updates; much of the last step may be the shrinking step size. R is at .76 after 20k.
+   - *Guesses.* Lead: M .80, R .72 held; S .70 wrong. Neon (before seeing them): R in .62–.78 held, M in .78–.96 just missed, S in .64–.80 missed, S better than M wrong.
+   - *Limits.* One run, one set of step sizes. R's lessons come from 141's nets, which were made with the same rows.
+
+148. **Why, and how to have finished lessons at every step** (Neon; lag formula and contraction checked numerically by lead). V_h = φᵀw_h, all reaches learning together from one stream with step size η.
+   - *Lag.* The start's error at reach h after n rows is Σ_m P(Bin(n, η) = m)·T^m e_{h−m}: it hardly falls until ηn > h. Reach h must wait about h times as long as reach 1, and directions seldom seen wait longest. With step sizes falling as c/t the wait is of order exp(h/c).
+   - *Noise* of all lessons below is passed up the chain; it grows with h on slow directions and settles on those that fade.
+   - *One memory solves all reaches at once.* Keep G = Σφφᵀ, B = Σφφ′ᵀ, c = Σφr. Then w_h = G⁻¹(c + Bw_{h−1}) for every h, with no lag and no step size, and rank-one updates keep it current. (This is batch fixed-horizon LSTD.)
+   - *It can blow up, and the cure needs no ridge.* ‖G^{−½}BG^{−½}‖ can exceed 1 when landings go where few rows start. Counting each course's last state in G as well makes it ≤ 1 on every data set (Cauchy–Schwarz). In 3,000 drawn sets the largest was 15.8 without and 1.0 with.
+   - *Weights over reaches.* 143 holds for any p ≥ 0 with Σp = 1: error ≤ ‖p‖·√Var h. Against estimation noise C of the reaches the least bound is p ∝ (Var h·I + C)⁻¹1 when that is ≥ 0. No reach may be stopped early because it looks flat (143, 146).
+   - *Limits.* The exact solve is for fixed features. If φ is itself learning, the lag of the features stays.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
