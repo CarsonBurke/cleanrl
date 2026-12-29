@@ -133,4 +133,79 @@ The second follows by subtracting 2Q−D from the first. If C=0 then Q=0 and the
 
 **Scope of a rejection.** For a fixed real body and repeated random tapes, these statements concern optimal prediction under that evaluation law. Indeed if the full query and held rule are specified, conditioning on a fixed body makes g a function of the query. Under that law the projection error in (9) equals total risk, which says nothing by itself about identification across possible bodies. A correct Bayesian read averaged over its own prior need not pass after conditioning on one particular body. Conversely a calibration failure under the real law can be due to a wrong prior, an approximate write, or aiming at a different target. A posterior for discounted return is not being tested on its own target if the score uses undiscounted pay. Equations (8)–(10) are population statements. Form differences on matched queries and average before squaring a discrepancy. Noisy estimates of C can be negative. A median over lives does not in general preserve any of the identities.
 
+## 7. A same-tape grade for information in the landing
+
+In this section the question is narrower. How much could a scalar one-turn regression gain or lose from using additional coordinates of the **same** raw observation? A solvable model gives a test without fresh episodes, even when a coordinate that looks like a useful correction carries some of the true slope.
+
+Use a fixed design D with level and action columns, and let R project orthogonally off D, with ν=rank R. Let U be the n scalar targets with a correct child. Let V be an n by k array of other raw landing contrasts. The rows of (U,V) have independent Gaussian errors with common covariance. Their mean columns belong to the span of D. The row law may describe permanent offsets across distinct contexts on a deterministic body. Exact repetitions of one context do not produce new independent draws of its offset. The design here is fixed before these errors are observed. Conditioning on an outcome-selected design need not restore the hypotheses.
+
+Take a fixed slope read A=w′U, where Rw=0 and E A=g, and put B=V′w. For example with an intercept and one action column, w is the centered action column divided by its squared norm. Denote by s² the noise variance of U, by Σ the positive definite covariance of the auxiliary noises and by c their cross-covariance with U. Write
+
+    β=Σ⁻¹c,             τ²=s²−c′Σ⁻¹c,             h=E B,             d=ν−k−1>0.
+    b=(V′RV)⁻¹ V′RU,    A_corr=A−b′B.
+
+All the inputs to the following grade come from those same n rows.
+
+    I=2‖w‖² [ ‖RU‖²/ν − ‖R(U−Vb)‖²/(ν−k) ] − (b′B)²,
+    E I = E[(A−g)²−(A_corr−g)²].                                            (11)
+
+**Proof.** In orthonormal coordinates of the residual subspace, the k covariates have ν independent centered Gaussian rows. The conditional noise of the scalar response is independent with variance τ² about the linear prediction with coefficient β. Consequently E b=β. The two residual sums divided by their degrees of freedom have expectations s² and τ². Because Rw=0, Gaussian orthogonality gives independence of the entire residual regression from (A,B). Thus
+
+    E[(A−g)b′B]=‖w‖² β′c=‖w‖²(s²−τ²).
+
+Expand the two squares. No condition h=0 entered this proof. In particular the last term in (11) charges the possibility of subtracting a genuine slope.
+
+**How big is the fitting cost?** The exact mean squared error is
+
+    E(A_corr−g)² = ‖w‖² τ²(1+k/d) + (β′h)² + τ² h′Σ⁻¹h/d.                       (12)
+
+Indeed b given the residual covariates has covariance τ²(V′RV)⁻¹. Whitening the k columns reduces its expected inverse Gram to that of a ν by k standard normal matrix. The j-th inverse diagonal is the reciprocal squared length of column j after projection off the other k−1 columns, by the Schur complement. That squared length is chi-squared with ν−k+1 degrees of freedom, whose reciprocal has mean 1/d by integrating the density. Off-diagonals average to zero by column-sign symmetry. Undoing the whitening gives Var b=τ²Σ⁻¹/d. Conditional on b, the squared bias of the correction is (b′h)² and the variance is ‖w‖²[τ²+(b−β)′Σ(b−β)]. Averaging gives (12). A genuine auxiliary slope with β′h≠0 leaves a constant bias even as the ordinary read becomes exact.
+
+If b is already supplied independently of the graded rows, Gaussianity can be dropped. With the same fixed means, common row covariance and uncorrelated rows, the grade
+
+    2 ‖w‖² b′V′RU/ν − (b′B)²
+
+is unbiased for the improvement, conditionally on b. This follows from E[V′RU]=νc.
+
+**A sure two-turn body.** At each distinct initial context i a command a_i lands at two observable coordinates
+
+    y_ij=m_j+(g/2)a_i+u_ij,                    j=1,2.
+
+The u_ij are fixed once per context at birth, independent normal offsets with variances f S² and (1−f)S². Pay on arrival is exactly U=y₁+y₂ and the episode ends. A one-turn critic with the true terminal read sees the sum. The other available contrast is V=y₁−y₂. Assume n>4 distinct contexts with supplied centered exposure X=Σ(a_i−ā)²>0. Then h=0, β=2f−1 and τ²=4f(1−f) S². The ordinary slope error is S²/X. Reading the two coordinates under the shared-slope law gives the diffuse-prior variance 4f(1−f) S²/X, by independent precision addition with the two intercepts projected out. Estimating β on the same tape multiplies this last risk by only 1+1/(n−4).
+
+For every f the entire scalar pay law given the design is identical. At f=1/2 there is no improvement and estimating the extra coefficient costs something. At f=.99 an ordinary slope error of 7.5 becomes .297 before the small fitting cost. The example shows how an efficient scalar fit can waste raw information even with a correct child. It does not imply that a particular motor has two such measurements. A false child, a moving feature system and correlated fixed discrepancies all require their own analysis. In particular (11) on a misspecified child can grade the wrong target precisely.
+
+## 8. What a derivative of the learner's write can grade
+
+There is a related identity when the reader uses the outcomes nonlinearly. Suppose the complete raw observation vector Y is Gaussian with mean μ and **known** fixed covariance Ω. Let the desired scalar slope satisfy g=h′μ for a supplied linear contrast h. Its noisy measurement h′Y may be much less accurate than the fitted read T(Y). For a weakly differentiable write with integrable derivatives, Gaussian integration by parts gives the same-data estimate
+
+    E(T−g)² = E[(T−h′Y)² + 2 h′Ω ∇_Y T − h′Ω h].                              (13)
+
+Indeed E[(Y−μ)T]=Ω E∇T. The covariance term prices reuse of this very row in the answer eventually given. The derivative includes the dependence through the body, critic, features and every replay of the row. A derivative of just the last layer generally misses part of the term.
+
+Even a **moving query** h=h(Y) admits a difference test if its true target is still h(Y)′μ. Let e_i=T_i(Y)−h(Y)′Y for two supplied reads and use the same query for both. Under integrability of the products and derivatives,
+
+    E[(T₁−g)²−(T₂−g)²]
+      = E[e₁²−e₂² + 2 div_Y{Ω h(Y)(T₁−T₂)}].                                (14)
+
+The square of h(Y)′(Y−μ) cancels between the two reads. Apply integration by parts to the remaining cross term. Differentiating h is essential if the reader selected the query in response to the rows. Equations (13) and (14) require a genuine Gaussian observation law with an identified target contrast. Gaussian action noise alone does not turn a nonlinear body's response into such a law. Neither formula recovers a target component absent from the mean of the raw observations.
+
+## 9. A score for what the actor can actually issue
+
+A pointwise read and the actor's use of it can merit very different grades. Use the inner product ⟨u,v⟩=E u(s)′v(s) on today's query distribution. Suppose the gain for feasible changes u in a fixed linear subspace W is the quadratic ⟨g,u⟩−‖u‖²_H/2, with H a positive definite bend and ‖u‖²_H=⟨u,Hu⟩. One example is W the range of the held actor's Jacobian, assuming the tangent describes the move. This calculation concerns the quadratic model. For an actual finite policy change, the visiting distribution and any higher derivatives can change it.
+
+Let Π be projection onto W in the H metric. Completing the square shows that the quadratic move for a supplied slope S is u_S=Π H⁻¹S. Its shortfall from the best feasible quadratic move is exactly
+
+    gain(u_g)−gain(u_S) = ½ ‖Π H⁻¹(S−g)‖²_H.                                  (15)
+
+A common scalar H gives ‖Π(S−g)‖²/(2H). For a closed convex feasible set in place of W, define p_g, p_S by projection of the two inverse-bend reads on that set. The shortfall equals
+
+    ½ ‖p_g−p_S‖²_H + ⟨g−H p_g,p_g−p_S⟩.
+
+The last term is nonnegative by optimality at p_g. Expanding around p_S instead and using optimality there bounds the shortfall by ⟨g−S,p_g−p_S⟩−‖p_g−p_S‖²_H/2. Completing the square gives (15) as an upper bound with W the span of feasible differences. This includes active motor constraints when H is valid on those differences.
+
+For scalar H the §4 score of S splits into the scores of ΠS and (I−Π)S, by orthogonality. Only the first equals 2H times the quadratic gain of the shared move. At two equally weighted places with one common act, g=(1,1), S=(4,−2) give a per-place score of −8 and a population multiplier ⟨S,g⟩/‖S‖²=.10. Nevertheless ΠS=g. Conversely g=(11,−9) and S=(9,−11) score 97 out of a possible 101 and give an actor moving entirely the wrong way.
+
+No projection needs to be fitted to **check** the directional calibration of a move u supplied by the actual write. Grade M=E u′Y and compute P=E u′S. If u is available to the predictor on old information alone, then (M−P)²/E‖u‖² lower-bounds avoidable slope error by (5) for nonzero denominator. The ratio M/P when P≠0 is the delivered fraction of the first-order promise in that direction. A noisy ratio near a zero denominator is uninformative. None of this identifies the bend or the finite gain. A projection or a direction selected on future grading places may use information about earlier grading noise. Supply it before grading or use independent episodes for that fit.
+
 [Arithmetic checks for the scalar laws and projections](AstraDriftCreditChecks.mjs)
