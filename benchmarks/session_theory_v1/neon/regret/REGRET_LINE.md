@@ -1020,6 +1020,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Not given:* that such a φ exists for a net, or how to find it. The condition is on means after the write; having the numbers does not grant it.
    - *Why it matters here.* F is what our critics try to be. All that the agent lacks (a reason to learn for later) sits in G, and G has the same form of one-turn equation as F, with "how much did this turn's update add" in the place of pay. So one objective can hold both; nothing need be added from outside. It is an accounting, not yet a method.
 
+89. **What short stretches of a life can and cannot say of a long one** (Astra; checked by hand).
+   - *Example.* k + 1 fair signs are shown one a turn, no pay. Then one act ±1 locks in ±C for the T − k − 1 turns left. In one context C is the product of the signs, in the other a fair sign of its own; the memory knows which. The actor always goes by its present mean of C (ties to +). For the first k turns everything agrees between the contexts in law: what is seen, the actor, and the whole action worth of the actor held fixed. The last sign then tells C in one and nothing in the other. The worths of the course differ by T − k − 1.
+   - So present worths, and how they have moved so far, are not enough for G (88), even in an honest memory. What was missing: which later write will change a forecast, given the earlier ones. That is again a tie among many things at once (83).
+   - *Short stretches can refute.* Two memories taken as alike are not, if their mean pays over k turns differ, or what follows does. *They cannot confirm.* Agreement over any k says nothing of what shows only at k + 1, however many such stretches are seen.
+   - *What makes short turn into long* is a premise and not a finding: that later cases are like cases already lived, so that one-turn tests cover them. Then the errors add up as in 87 and 88. The premise can fail unseen, so the bound is always "if alike". What makes it likely is the belief we start from; a net brings one with it, not written down.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
