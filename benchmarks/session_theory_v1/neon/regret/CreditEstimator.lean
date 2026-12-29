@@ -9,7 +9,7 @@ conditional mean at every row. This gives an estimator with root k error.
 At perfect credit its upper bound matches the lower bound up to a constant.
 We specify no method of generating or modifying the supplied commands.
 
-The result uses the stated observation model. If the tag is unrelated to
+The reading uses the stated reliability α and the actual commands. If the tag is unrelated to
 the cause of pay, the conditional mean vanishes and the upper bound gives
 no control. The size of a paycheck alone cannot certify credit.
 -/
@@ -67,6 +67,22 @@ variable {H Y : Type} [Fintype Y]
 def accumulate (g : (i : ℕ) → Tape Y i → Y → ℝ) : (k : ℕ) → Tape Y k → ℝ
   | 0, _ => 0
   | k+1, x => accumulate g k x.1 + g k x.1 x.2
+
+theorem tape_mean (K : Experiment H Y) (h : H)
+    (g : (i : ℕ) → Tape Y i → Y → ℝ) (k : ℕ) (μ : ℝ)
+    (hm : ∀ i x, (K i x h).avg (g i x) = μ) :
+    (K.run h k).avg (accumulate g k) = k * μ := by
+  induction k with
+  | zero => simp [accumulate, Law.avg]
+  | succ k ih =>
+    change ((K.run h k).append (fun x => K k x h)).avg
+      (fun x : Tape Y k × Y => accumulate g (k+1) x) = _
+    rw [Law.avg_append]
+    have he (x : Tape Y k) :
+        (K k x h).avg (fun y => accumulate g (k+1) (x,y)) = accumulate g k x + μ := by
+      simp only [accumulate, add_comm (accumulate g k x), Law.avg_add_const, hm]
+    rw [funext he, Law.avg_add_const, ih, Nat.cast_succ]
+    ring
 
 /-- The yield can depend on earlier outcomes through the whole tape. Only
     its first two conditional moments have to be shared. -/
@@ -155,7 +171,7 @@ def decode (v : ℝ) : ℝ := if v < 0 then -1 else 1
 theorem decode_range (v : ℝ) : |decode v| ≤ 1 := by unfold decode; split <;> norm_num
 
 theorem decode_error (b : Bool) (u v : ℝ) :
-    u * (1 - sign b * decode v) ≤ 2 * |v - u * sign b| := by
+    u * (1 - sign b * decode v) ≤ |v - u * sign b| - sign b * (v - u * sign b) := by
   have h1 := le_abs_self (v - u * sign b)
   have h2 := neg_le_abs (v - u * sign b)
   cases b <;> simp only [sign, decode, Bool.false_eq_true, ite_true, ite_false] at * <;>
@@ -174,7 +190,7 @@ theorem estimate_variance (a : Commands I (I × Bool)) (h : I → Bool) (j : I) 
 theorem coordinate_error (a : Commands I (I × Bool)) (h : I → Bool) (j : I) (k : ℕ) :
     k * (C.α*C.u / d I) * (1 - sign (h j) *
       ((C.taggedRows a).run h k).avg (fun x => decode (C.totalReading a j k x))) ≤
-        2 * Real.sqrt (k * C.scatter I) := by
+        Real.sqrt (k * (C.scatter I - (C.α*C.u / d I)^2)) := by
   let P := (C.taggedRows a).run h k
   let g := C.totalReading a j k
   let c := k * (C.α*C.u / d I)
@@ -185,35 +201,40 @@ theorem coordinate_error (a : Commands I (I × Bool)) (h : I → Bool) (j : I) (
     simp only [mul_sum, sum_mul]
     congr 1
     exact sum_congr rfl fun i _ => by ring
+  have hm : P.avg g = c * sign (h j) := by
+    unfold P g totalReading c
+    rw [mul_assoc (k:ℝ)]
+    exact Experiment.tape_mean (C.taggedRows a) h _ k _
+      (fun i x => C.reading_mean (a i x) h j)
+  have hz : ∑ x, P.p x * (sign (h j) * (g x - c * sign (h j))) = 0 := by
+    simp only [mul_left_comm (P.p _) (sign (h j)), ← mul_sum, mul_sub,
+      sum_sub_distrib, ← sum_mul, P.total, one_mul]
+    rw [show ∑ x, P.p x * g x = _ from hm, sub_self]
   rw [eq]
   calc
-    _ ≤ ∑ x, P.p x * (2 * |g x - c * sign (h j)|) :=
+    _ ≤ ∑ x, P.p x * (|g x - c * sign (h j)| - sign (h j) * (g x - c * sign (h j))) :=
       sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (decode_error _ _ _) (P.nonneg x)
-    _ = 2 * P.avg (fun x => |g x - c * sign (h j)|) := by
-      rw [Law.avg, mul_sum]
-      exact sum_congr rfl fun i _ => by ring
-    _ ≤ 2 * Real.sqrt (k * C.scatter I) := by
-      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+    _ = P.avg (fun x => |g x - c * sign (h j)|) := by
+      simp only [mul_sub (P.p _) (|_|) _, sum_sub_distrib, hz, sub_zero, Law.avg]
+    _ ≤ _ := by
       apply (P.abs_expectation (fun x => g x - c * sign (h j))).trans
-      apply Real.sqrt_le_sqrt
       dsimp only [P, g, c]
       rw [mul_assoc (k:ℝ), C.estimate_variance]
-      exact mul_le_mul_of_nonneg_left (sub_le_self _ (sq_nonneg _)) (Nat.cast_nonneg _)
 
 /-- A finite-sample guarantee for every fixed sign vector and every supplied
-    course. The per-use gap is at most 2 sqrt((d−1+α²)/k) / α. No factor
+    course. The per-use gap is at most sqrt((d−1+α²(1−u²))/k) / α. No factor
     involving the number of possible joint commands enters. -/
 theorem estimator_bound (a : Commands I (I × Bool)) (h : I → Bool)
     (k : ℕ) (hk : 0 < k) (ha : 0 < C.α) :
     C.u / d I * shortfall (fun u => (C.taggedRows a).run u k)
         (fun j x => decode (C.totalReading a j k x)) h ≤
-      2 * Real.sqrt ((d I - 1 + C.α^2) / k) / C.α := by
+      Real.sqrt ((d I - 1 + C.α^2 * (1-C.u^2)) / k) / C.α := by
   have hd := d_pos I
   have hk' : 0 < (k:ℝ) := by positivity
   have hs := sum_le_sum (s := univ) (fun j _ => C.coordinate_error a h j k)
   rw [← mul_sum, sum_const, card_univ, nsmul_eq_mul] at hs
-  have ha1 : d I * Real.sqrt (k * C.scatter I) =
-      (k:ℝ) * Real.sqrt ((d I - 1 + C.α^2) / k) := by
+  have ha1 : d I * Real.sqrt (k * (C.scatter I - (C.α*C.u / d I)^2)) =
+      (k:ℝ) * Real.sqrt ((d I - 1 + C.α^2 * (1-C.u^2)) / k) := by
     rw [← Real.sqrt_sq hd.le, ← Real.sqrt_mul (sq_nonneg _)]
     rw [Real.sqrt_sq hd.le]
     conv_rhs => lhs; rw [← Real.sqrt_sq hk'.le]
@@ -221,12 +242,14 @@ theorem estimator_bound (a : Commands I (I × Bool)) (h : I → Bool)
     congr 1
     unfold scatter
     field_simp
+    ring
   rw [le_div_iff₀ ha]
   apply le_of_mul_le_mul_left _ hk'
   unfold shortfall
   simp only [d, div_eq_mul_inv] at hs ha1 ⊢
   linarith only [hs, ha1]
 
+#print axioms Experiment.tape_mean
 #print axioms Experiment.tape_variance
 #print axioms reading_mean
 #print axioms reading_square
