@@ -11,6 +11,10 @@ both for a unit of rms of u.  Real over claimed is 1 for a calibrated update.  B
 (E w.Y over |w|^2, a unit of its rms).
 Guesses fixed before running (lead, 28 Dec), natural lives, saved critic, ratio of the medians: the update's is over
 twice the slope's own (60%); it is over .5 (35%).  Old lives: update's between .7 and 1.4 (50%).
+Second form: the first (jobs 49754, 49755) taught the net's raw outputs towards commands cut to the motors' range, which
+drags every output past a limit back to it, whatever the critic says; that common drift was most of u (cosine with the
+slope .1, the same real gain for all four critics).  Now an output is asked for its change only.  The cosine of u with
+the asked change on the tape and its size are printed, and slopes are read at all ages.
 The simulator only measures; none of this is a method.  Argument: natural or old.
 """
 import os
@@ -104,6 +108,7 @@ def main():
         c = MOVE / g.square().mean((1, 2), True).sqrt()
         aim = (stand + c * g).clamp(-1, 1)
         ask = aim - stand
+        aim = call(P, norm(tape)) + ask  # a command held by a limit is asked for nothing
         W = {n: v.clone() for n, v in P.items()}
         M1, M2 = ({n: torch.zeros_like(v) for n, v in W.items()} for _ in range(2))
         for t in range(1, STEPS + 1):
@@ -115,23 +120,23 @@ def main():
                 W[n] -= lr * (M1[n] / (1 - .9 ** t)) / ((M2[n] / (1 - .999 ** t)).sqrt() + 1e-8)
         moved[k] = W
         got = rule_of(W, norm(tape)) - stand
-        factor[k] = ((got * ask).sum((1, 2)) / ask.square().sum((1, 2))).cpu().numpy()  # share of the asked change it makes
+        dot, a2, g2 = (y.sum((1, 2)) for y in (got * ask, ask * ask, got * got))
+        factor[k] = np.stack([q.cpu().numpy() for q in (dot / a2, dot / (a2 * g2).sqrt(), (g2 / a2).sqrt())])  # share of the asked change it makes
     real, claim, size = (np.zeros((len(names), J, EPS)) for _ in range(3))
-    own_real, own_size, claim_n = np.zeros((len(names), J, SOME)), np.zeros((len(names), J)), np.zeros((len(names), J))
+    own_real, own_size, claim_n = (np.zeros((len(names), J)) for _ in range(3))
     for t in range(1000):
         x, y = norm(S[t]), Z[t] * left[t][..., None] / SIG
         m = rule(x)
-        some = S[t][:, :SOME]
-        zs = [noise(some) for _ in range(2)]
+        some = slice(t % 4 * SOME // 4, (t % 4 + 1) * SOME // 4)
+        zs = [noise(S[t][:, some]) for _ in range(2)]
         for i, k in enumerate(names):
             u = rule_of(moved[k], x) - m
             real[i] += (u * y).mean(2).cpu().numpy() / 1000
             size[i] += u.square().mean(2).cpu().numpy() / 1000
-            if t % 4 == 0:
-                a, b = (reading(minds[k], some, z, 0) for z in zs)
-                claim_n[i] += (u[:, :SOME] * (a + b) / 2).mean((1, 2)).cpu().numpy() / 250
-                own_real[i] += ((a + b) / 2 * y[:, :SOME]).mean(2).cpu().numpy() / 250
-                own_size[i] += (a * b).mean((1, 2)).cpu().numpy() / 250
+            a, b = (reading(minds[k], S[t][:, some], z, 0) for z in zs)
+            claim_n[i] += (u[:, some] * (a + b) / 2).mean((1, 2)).cpu().numpy() / 1000
+            own_real[i] += ((a + b) / 2 * y[:, some]).mean((1, 2)).cpu().numpy() / 1000
+            own_size[i] += (a * b).mean((1, 2)).cpu().numpy() / 1000
     say = lambda x: f"{x.mean():7.2f} ± {x.std(ddof=1) / len(x) ** .5:5.2f} (median {np.median(x):6.2f}, up {(x > 0).sum()}/{len(x)})"
     print(f"{sys.argv[1]}, {J} lives, {EPS} real episodes each, pay {G[0].mean():.0f}; slopes a joint for a unit of rms of the field")
     for who in dict.fromkeys(names.values()):
@@ -140,8 +145,8 @@ def main():
         re, cl = (real[i].mean(2) / rms).mean(0), (claim_n[i] / rms).mean(0)
         se = np.median(real[i].std(2, ddof=1) / rms) / EPS ** .5
         o = np.sqrt(np.maximum(own_size[i], 1e-9))
-        ore, ocl = (own_real[i].mean(2) / o).mean(0), o.mean(0)
-        print(f"   {who:8s} UPDATE makes {np.median(np.stack([factor[k] for k in names if names[k] == who])):.2f} of the change asked; real {say(re)} [± {se:.2f} a life], claimed {say(cl)}, ratio of medians {np.median(re) / np.median(cl):+.2f}, median of ratios {np.median(re / cl):+.2f}")
+        ore, ocl = (own_real[i] / o).mean(0), o.mean(0)
+        print(f"   {who:8s} UPDATE on the tape: part of the ask, cosine, size {np.median(np.concatenate([factor[k] for k in names if names[k] == who], 1), 1).round(2)}; real {say(re)} [± {se:.2f} a life], claimed {say(cl)}, ratio of medians {np.median(re) / np.median(cl):+.2f}, median of ratios {np.median(re / cl):+.2f}")
         print(f"            SLOPE  real {say(ore)}, claimed {say(ocl)}, ratio of medians {np.median(ore) / np.median(ocl):+.2f}")
 
 
