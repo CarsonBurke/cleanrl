@@ -135,6 +135,9 @@ def main():
     for (k, _), (c, l) in zip(pairs.items(), CL):
         a = L[names.index(k)] - L[0]
         print(f"   {k:8s} C {say(c)} | L {say(l)} | A {say(a)} | A - C - 3L/2 {say(a - c - 1.5 * l)}")
+        q, d = (a + c + l / 2) / 2, c + l
+        f = np.array([np.median(np.delete(q / d, j)) for j in range(J)])
+        print(f"            one such critic, its change from the saved one times {np.median(f):+.2f} (best for the other lives), less the change whole: {say(2 * f * q - f * f * d - 2 * q + d)}; less no change: {say(2 * f * q - f * f * d)}")
 
 
 if __name__ == "__main__":
