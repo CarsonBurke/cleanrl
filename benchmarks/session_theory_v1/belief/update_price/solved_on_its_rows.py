@@ -138,7 +138,7 @@ def main():
             return q(f)
         x = wide(f, left)
         b = solved[name]
-        return q(f) + rho * left + (x[..., : b.shape[1]] @ b)[..., 0]
+        return q(f) + rho * left + (x[..., : b.shape[1]] @ b[..., None])[..., 0]
 
     kept = [[] for _ in range(8)]  # coin, far draw, turn, pay to the end, place, pay of the turn, landing, place AFTER turns on
     env = make_mujoco_vector_env("HalfCheetah-v4", J * EPS, num_threads=8)
