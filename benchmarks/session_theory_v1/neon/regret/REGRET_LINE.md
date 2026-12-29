@@ -979,6 +979,20 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 84. **How much one life's score can show** (lead; 42 saved lives of 100 episodes, 12 settings, copies differing only by a nudge at birth). Spread of log total return .43 a life, .61 between two lives; the last 50 episodes the same. One pair of lives cannot show even a doubling with any safety; 8 pairs show about +50%. So lessons are to be compared by readings inside the life (promise against real rise, start value against return) or on paired steps, and score claims need copies. Earlier single-life comparisons on score in this work should be read so.
 
+85. **One size a coordinate cannot serve both a gap and a fall; what separates them looks like evidence** (small known case; Neon's `sobolev_ut1_cov_v1.py`, job 50058; lead's `sobolev_ut1_where_v1.py`, 50059, and `sobolev_ut1_unseen_v1.py`, 50060).
+
+   | lesson, 2,000 steps | start value | fall | value error near s0 = −1 | slope rms at rows, near 3 / near −1 |
+   |---|---|---|---|---|
+   | learnt sizes | .86 | .66 | −559 | .9 / 2.0 |
+   | (b) level size a tenth | .99 | .65 | −75 | 1.5 / 2.6 |
+   | (a) no learnt sizes, C = spread of rows | 1.00 | 1.01 | −566 | 2.3 / 3.1 |
+   | (c) as (b), slope in s1 left out | 1.00 | .93 | −26 | .3 / 13.3 |
+
+   - (a) fails by the reading set beforehand and at the rows too, so it is dropped. The lead's guess (slopes good at the rows) was wrong. Its slope errors of several hundred lie where no row is.
+   - Under the present rule the value near −1 can be had only across the empty stretch (rows there have the old rule's acts), so firm slopes help there. The fall is a jump, so a firm slope across it hurts. In s1 the rows hold only 0 and 1: nothing seen tells the slope between, yet the lesson was given it as sure.
+   - (c) leaves out just that slope. The fall goes from .65 to .93 and values come right elsewhere. It misses its bar twice: fall under .95, and slopes near −1 worse (rms 13.3, median 3.4). So the account is backed in the main and not complete. The row was picked out by hand: a diagnosis, not a rule.
+   - *What follows from 76.* The size of a slope row should be the body's own uncertainty of that derivative, row by row, from its rows. To be tested in HalfCheetah: does what the body has seen say where its derivatives are wrong?
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).

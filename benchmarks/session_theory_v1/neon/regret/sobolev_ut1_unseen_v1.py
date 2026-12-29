@@ -1,0 +1,241 @@
+"""Does the fall come back when the slope row nobody could have learnt is left out? (items 76, 81, 85)
+
+Small known case. s1 is only ever 0 or 1 in the rows, so no body learnt from them knows how the next turn changes with s1;
+the lesson was handed that slope as if sure of it. Item 76: the size of a slope row is how unsure the body is of that
+derivative, so here the s1 row should have no weight and the s0 row, which the rows do teach, a firm one.
+Lane 1 is contrast (b) (level size held at a tenth of the learnt one) with the s1 slope row left out. Diagnosis on a case whose
+answer is known, with the row picked out by hand; no rule for an agent. 2,000 steps, as before.
+
+Guess (lead, before the run): start value .99, fall .97, value error near s0 = -1 about -75, slope rms at rows about as in (b).
+Reading: start value and fall within .95 to 1.05 and slope rms at both upright groups no worse than (b) (1.48, 2.59) by more than
+a quarter -> the learnt sizes fail by being sure of a slope without evidence; work out row sizes from the body's evidence next.
+Fall still lost -> that account is wrong.
+
+Usage: .venv/bin/python -u benchmarks/session_theory_v1/neon/regret/sobolev_ut1_unseen_v1.py
+"""
+import math
+import os
+import sys
+import time
+
+import numpy as np
+import torch
+import torch.nn as nn
+from torch.func import functional_call, stack_module_state, vmap
+
+sys.path[:0] = [os.getcwd(), "/var/tmp/oab/neon"]
+from cleanrl.one_life_neural_v5_lives import make_mlp  # noqa: E402
+from cleanrl.shared.runtime import configure_runtime  # noqa: E402
+
+DEV = torch.device("cuda")
+H_EP = 1000
+EMA_BETA = 0.02
+VAR_FLOOR = 1e-4
+L2_LAMBDA = 1e-4
+
+
+class BareVANet(nn.Module):
+    def __init__(self, obs_dim: int = 2, act_dim: int = 1, width: int = 64):
+        super().__init__()
+        self.v_net = make_mlp(obs_dim + 1, (width, width, width), 1, zero_last=True)
+        self.a_net = make_mlp(obs_dim + 1, (width, width, width), act_dim, zero_last=True)
+
+
+def bare_va_value_fn(mod: BareVANet, p: dict, ns: torch.Tensor, h: torch.Tensor) -> torch.Tensor:
+    v_p = {k[len("v_net."):]: v for k, v in p.items() if k.startswith("v_net.")}
+    return (h * functional_call(mod.v_net, (v_p, {}), (torch.cat((ns, h / float(H_EP)), dim=-1),))).squeeze(-1)
+
+
+def bare_va_da_fn(mod: BareVANet, p: dict, ns: torch.Tensor, h: torch.Tensor, da: torch.Tensor) -> torch.Tensor:
+    a_p = {k[len("a_net."):]: v for k, v in p.items() if k.startswith("a_net.")}
+    g_a = functional_call(mod.a_net, (a_p, {}), (torch.cat((ns, h / float(H_EP)), dim=-1),))
+    return (h * (g_a * da).sum(dim=-1, keepdim=True)).squeeze(-1)
+
+
+def adam_step(params, grads, m1, m2, t, lr, grad_clip=10.0):
+    norm = sum(g.reshape(g.shape[0], -1).square().sum(1) for g in grads.values()).sqrt() + 1e-8
+    cut = (grad_clip / norm).clamp(max=1.0)
+    b1, b2 = 1.0 - 0.9 ** t, 1.0 - 0.999 ** t
+    for k, g in grads.items():
+        g = g * cut.view(-1, *([1] * (g.dim() - 1)))
+        m1[k].lerp_(g, 0.1)
+        m2[k].lerp_(g * g, 0.001)
+        params[k].sub_(lr * (m1[k] / b1) / ((m2[k] / b2).sqrt() + 1e-8))
+
+
+@torch.no_grad()
+def main():
+    t0 = time.time()
+    configure_runtime()
+    torch.manual_seed(7)
+    H, n_ep = H_EP, 24
+    S_l, A_l, R_l, Sn_l, Ht_l, Rj_l, Jn_l = [], [], [], [], [], [], []
+    for ep in range(n_ep):
+        s0, s1 = float(torch.empty(1).uniform_(-0.5, 1.5)), 0.0
+        old_pol, fall_ep = ep < 10, ep >= 18
+        for t in range(H):
+            h = H - t
+            if fall_ep and t == 200:
+                a, s0n, s1n, r, rj, jn = -0.5, 0.0, 1.0, -0.5, [0.0, 0.0], [[0.0, 0.0], [0.0, 0.0]]
+            elif s1 > 0.5:
+                a = float(torch.empty(1).uniform_(-0.6, 0.0))
+                s0n, s1n, r, rj, jn = 0.0, 1.0, -0.15, [0.0, 0.0], [[0.0, 0.0], [0.0, 1.0]]
+            else:
+                base_a = -0.4 if old_pol else 0.4
+                a = max(-1.0, min(1.0, base_a + 0.1 * float(torch.randn(1))))
+                s0n, s1n, r = 0.9 * s0 + 0.1 + 0.5 * a, 0.0, 5.0 + s0 - 0.1 * a * a
+                rj, jn = [1.0, 0.0], [[0.9, 0.0], [0.0, 1.0]]
+            S_l.append([s0, s1]); A_l.append([a]); R_l.append(r); Sn_l.append([s0n, s1n])
+            Ht_l.append(float(h)); Rj_l.append(rj); Jn_l.append(jn)
+            s0, s1 = s0n, s1n
+
+    S = torch.tensor(S_l, device=DEV)[None]
+    A = torch.tensor(A_l, device=DEV)[None]
+    R = torch.tensor(R_l, device=DEV)[None]
+    Sn = torch.tensor(Sn_l, device=DEV)[None]
+    Ht = torch.tensor(Ht_l, device=DEV)[None, :, None]
+    Hn = Ht - 1.0
+    om, os_ = S.mean(1, True), S.std(1, keepdim=True).clamp(min=1e-3)
+    ns_all, nsn_all = ((S - om) / os_).clamp(-10, 10), ((Sn - om) / os_).clamp(-10, 10)
+    da_all = A - 0.4
+    rj_ns = torch.tensor(Rj_l, device=DEV)[None] * os_
+    jn_ns = torch.tensor(Jn_l, device=DEV)[None] * (os_[:, :, None, :] / os_[:, :, :, None])
+    N = S.shape[1]
+
+    # Exact row covariance C = Cov(ns) in normalized inputs (correlation matrix; set by hand per 7f2ae0af)
+    ns_c = ns_all[0] - ns_all[0].mean(0, keepdim=True)
+    C_cov = (ns_c.T @ ns_c) / float(N)
+    print(f"UT1 row covariance C = Cov(ns) (SET BY HAND, N={N}):")
+    print(f"  [[{C_cov[0,0].item():+.4f}, {C_cov[0,1].item():+.4f}], [{C_cov[1,0].item():+.4f}, {C_cov[1,1].item():+.4f}]]")
+
+    # Unit check: coordinate-invariance of g' C g under random invertible linear map M
+    M = torch.tensor([[1.7, -0.6], [0.4, 2.3]], device=DEV, dtype=torch.float64)
+    g_chk = torch.tensor([3.2, -1.9], device=DEV, dtype=torch.float64)
+    C64 = C_cov.double()
+    q_orig = float(g_chk @ C64 @ g_chk)
+    g_rot = torch.linalg.solve(M.T, g_chk)
+    C_rot = M @ C64 @ M.T
+    q_rot = float(g_rot @ C_rot @ g_rot)
+    assert abs(q_orig - q_rot) < 1e-12 * max(abs(q_orig), 1.0), f"Invariance check failed: {q_orig} vs {q_rot}"
+    print(f"[CHECK] Linear-coordinate invariance of g'Cg: |orig - rot| = {abs(q_orig - q_rot):.2e}")
+
+    torch.manual_seed(11)
+    with torch.enable_grad():
+        tpl = BareVANet(2, 1, 64).to(DEV)
+    P_init1 = {k: v.detach().clone() for k, v in stack_module_state([tpl])[0].items()}
+
+    def vbg_one(p_d, nsn, hn):
+        def fv(x):
+            v = bare_va_value_fn(tpl, p_d, x, hn)
+            return v.sum(), v
+        vg, v = torch.func.grad(fv, has_aux=True)(nsn)
+        return v, vg
+    vbg_fn = vmap(vbg_one)
+
+    s_up = torch.tensor([[[3.0, 0.0]]], device=DEV)
+    s_up2 = torch.tensor([[[3.5, 0.0]]], device=DEV)
+    s_bk = torch.tensor([[[0.0, 1.0]]], device=DEV)
+    s_grid = torch.stack([torch.linspace(0.0, 4.0, 41, device=DEV), torch.zeros(41, device=DEV)], dim=-1)
+    ns_grid = ((s_grid - om[0]) / os_[0]).clamp(-10, 10)
+    h_grid = torch.full((41, 1), 500.0, device=DEV)
+    true_v, true_fall, true_sl = 7984.0, -4067.0, 10.0
+
+    def eval_arm(p0, label, extra, elapsed):
+        ev = lambda sr, hv: float(bare_va_value_fn(tpl, p0, ((sr - om) / os_).clamp(-10, 10)[0], torch.full((1, 1), float(hv), device=DEV)).item())
+        v1000 = ev(s_up, 1000)
+        fall500 = ev(s_bk, 500) - ev(s_up, 500)
+        sl = (ev(s_up2, 500) - ev(s_up, 500)) / 0.5
+        def fv_g(x):
+            return bare_va_value_fn(tpl, p0, x, h_grid).sum()
+        g_grid = torch.func.grad(fv_g)(ns_grid)[:, 0] / os_[0, 0, 0]
+        sl_rmse = float((g_grid - true_sl).square().mean().sqrt().item())
+        res_ev = (bare_va_value_fn(tpl, p0, ns_all[0], Ht[0])
+                  + bare_va_da_fn(tpl, p0, ns_all[0], Ht[0], da_all[0])
+                  - R[0] - bare_va_value_fn(tpl, p0, nsn_all[0], Hn[0]))
+        res_rms = float(res_ev.square().mean().sqrt().item())
+        print(f"  {label:28s}: V_up(1000)={v1000:7.0f} ({v1000/true_v:.3f}x) | fall(500)={fall500:7.0f} ({fall500/true_fall:.3f}x) | dV/ds0={sl:+6.2f} (grid_rmse={sl_rmse:4.2f}) | res_rms={res_rms:5.2f}{extra} ({elapsed:.1f}s)")
+        up = S[0, :, 1] < 0.5
+        ho = Ht[0, :, 0]
+        def fv_r(x):
+            return bare_va_value_fn(tpl, p0, x, Ht[0]).sum()
+        g_r = torch.func.grad(fv_r)(ns_all[0])[:, 0] / os_[0, 0, 0]
+        v_r = bare_va_value_fn(tpl, p0, ns_all[0], Ht[0]).reshape(-1)
+        t_g = 10.0 * (1.0 - 0.9 ** ho)
+        t_v = torch.where(up, 7.984 * ho + (S[0, :, 0] - 3.0) * t_g, -0.15 * ho)
+        for nm, mk in (("upright near 3", up & (S[0, :, 0] > 2.0)), ("upright near -1", up & (S[0, :, 0] < -0.5)),
+                       ("upright between", up & (S[0, :, 0] <= 2.0) & (S[0, :, 0] >= -0.5)), ("fallen", ~up)):
+            eg = (g_r - t_g)[mk].abs() if nm != "fallen" else g_r[mk].abs()
+            ev_ = (v_r - t_v)[mk]
+            print(f"      rows {nm:16s} n={int(mk.sum()):5d} | slope err rms={eg.square().mean().sqrt().item():8.2f} med={eg.median().item():6.2f} p99={eg.quantile(0.99).item():8.2f} | value err mean={ev_.mean().item():+8.1f} rms={ev_.square().mean().sqrt().item():7.1f}")
+        near = torch.stack([(S[0, up & ((ho - 500).abs() < 50), 0] - x).abs().min() for x in s_grid[:, 0]])
+        w = torch.argsort((g_grid - true_sl).abs(), descending=True)[:4]
+        print("      worst grid s0:", [(round(s_grid[k, 0].item(), 1), round(g_grid[k].item(), 1), f"nearest row {near[k].item():.2f}") for k in w])
+        on = near < 0.1
+        print(f"      grid places with a row within .1: {int(on.sum())}/41, slope rmse there {(g_grid[on] - true_sl).square().mean().sqrt().item():.2f}, elsewhere {(g_grid[~on] - true_sl).square().mean().sqrt().item():.2f}")
+        return dict(v_rat=v1000 / true_v, f_rat=fall500 / true_fall, sl_rmse=sl_rmse, res_rms=res_rms)
+
+    print(f"\n=== UT1 CONTRASTS (a) & (b) (True: V_up(1000)={true_v:.0f}, fall(500)={true_fall:.0f}, dV/ds0={true_sl:+.2f}) ===")
+    results = {}
+
+    # 1. Run learnt + (b) tenth_sig0 paired in J=2 vmap (exact same seed=17 draws as J=1!)
+    def loss_weighted(p, ns, da, ht, tl, tg, iv):
+        def fl(x):
+            y = bare_va_value_fn(tpl, p, x, ht) + bare_va_da_fn(tpl, p, x, ht, da)
+            return y.sum(), y
+        lg, ll = torch.func.grad(fl, has_aux=True)(ns)
+        ms = torch.cat(((ll - tl).square().mean().unsqueeze(0), (lg - tg).square().mean(0)))
+        reg = sum(v.square().sum() for k, v in p.items() if k.endswith(".weight") and v.ndim >= 2)
+        return 0.5 * (iv * ms).sum() + 0.5 * L2_LAMBDA * reg, ms.detach()
+    g_weighted = vmap(torch.func.grad(loss_weighted, has_aux=True))
+
+    def loss_cov(p, ns, da, ht, tl, tg):
+        def fl(x):
+            y = bare_va_value_fn(tpl, p, x, ht) + bare_va_da_fn(tpl, p, x, ht, da)
+            return y.sum(), y
+        lg, ll = torch.func.grad(fl, has_aux=True)(ns)
+        e = ll - tl
+        dg = lg - tg
+        quad = ((dg @ C_cov) * dg).sum(-1)
+        reg = sum(v.square().sum() for k, v in p.items() if k.endswith(".weight") and v.ndim >= 2)
+        return 0.5 * (e.square() + quad).mean() + 0.5 * L2_LAMBDA * reg, torch.stack((e.square().mean(), quad.mean())).detach()
+    g_cov = vmap(torch.func.grad(loss_cov, has_aux=True))
+
+    for tag, steps in (("1x (2k)", 2000),):
+        # Paired J=2: lane 0 = learnt, lane 1 = (b) tenth_sig0 (var0_use = 0.01 * ema_v[0])
+        ts = time.time()
+        P = {k: v.expand(2, *v.shape[1:]).clone() for k, v in P_init1.items()}
+        M1 = {k: torch.zeros_like(v) for k, v in P.items()}
+        M2 = {k: torch.zeros_like(v) for k, v in P.items()}
+        ema_v = torch.ones(2, 3, device=DEV)
+        gen = torch.Generator(device=DEV).manual_seed(17)
+        for t in range(1, steps + 1):
+            at1 = torch.randint(N, (1, 512), generator=gen, device=DEV)
+            at2 = at1.expand(2, 512)
+            ns_b, nsn_b = ns_all[0, at2], nsn_all[0, at2]
+            da_b, r_b = da_all[0, at2], R[0, at2]
+            ht_b, hn_b = Ht[0, at2], Hn[0, at2]
+            vn, vg = vbg_fn({k: v.detach() for k, v in P.items()}, nsn_b, hn_b)
+            tl = (r_b + vn).detach()
+            tg = (rj_ns[0, at2] + torch.einsum("jbki,jbk->jbi", jn_ns[0, at2], vg)).detach()
+            var_use = ema_v.clamp(min=VAR_FLOOR).clone()
+            var_use[1, 2] = 1e12  # the s1 slope row, on which the rows hold no evidence
+            var_use[1, 0] = (0.01 * ema_v[1, 0]).clamp(min=VAR_FLOOR)  # (b): sig0_use = 0.1 * learnt sig0
+            g, ms = g_weighted(P, ns_b, da_b, ht_b, tl, tg, 1.0 / var_use)
+            ema_v.copy_(ms) if t == 1 else ema_v.lerp_(ms, max(EMA_BETA, 1.0 / t))
+            lr = 2e-3 * 0.5 * (1.0 + math.cos(math.pi * (t - 1) / steps)) + 1e-5
+            adam_step(P, g, M1, M2, t, lr)
+        dt = time.time() - ts
+        results[f"learnt_{tag}"] = eval_arm(
+            {k: v[0] for k, v in P.items()}, f"learnt     {tag}",
+            f" | sig={np.round(ema_v[0].sqrt().cpu().numpy(), 3).tolist()}", dt,
+        )
+        results[f"tenth_{tag}"] = eval_arm(
+            {k: v[1] for k, v in P.items()}, f"(c) no s1  {tag}",
+            f" | sig={np.round(ema_v[1].sqrt().cpu().numpy(), 3).tolist()}", dt,
+        )
+
+    print(f"Total time: {time.time() - t0:.1f}s")
+
+
+if __name__ == "__main__":
+    main()
