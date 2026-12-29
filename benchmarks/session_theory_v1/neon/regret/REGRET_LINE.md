@@ -1666,6 +1666,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Why.* 151 assumed one bowl for the regret and evidence that does not depend on the acts. Exploring is where both fail. Reading the write over a reach that includes the agent's own learning (108, 145) does price learning, but only for small changes of what it already does.
    - *What is not at fault.* The objective: J itself ranks u = .8 above 0. A critic that is exact for far acts too would say so. What is missing is knowledge of far acts and a move that uses it, not another term in the objective.
 
+157. **A critic taught by the very act it later judges** (Astra; checked by hand). Act t is judged by real pay up to turn j and the critic F_{t,j}(X_j) beyond, X_j the state really reached, all the agent's own writes included.
+   - *Exact bias* of the slope, with weights fixed before act t: EΣw_{ti}s_t(F_{t,j}(X_j) − U_j) − EΣs_tb_t. Against the critic as it was before act t, F⁻_t, reuse adds EΣw_{ti}s_t(F_{t,j} − F⁻_t)(X_j).
+   - *Reading before teaching does not cure it.* Act X = ±1 pays X, then nothing. A critic that starts at 0 and takes over X from the first row adds a second X at the far end: slope 2 where the truth is 1. The first lesson came before the reading, though the reading came before the second lesson.
+   - *Cure without holding rows out.* Judge act t with the critic, baseline and weights as saved before act t, at the state really reached. The live critic goes on learning from every row. Only the judge is held, never the state or the agent's writes. Its ordinary error stays. The cheap one-trace bound of 145 assumed one judge for all acts, so different saved versions need their own count.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
