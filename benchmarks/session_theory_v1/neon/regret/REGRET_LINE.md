@@ -278,6 +278,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *How to grade forecasts of pay so that a clock scores nought* (Astra; checked by hand). Take lives of separate noise at one age, each forecast made from its own past only. For each pair score `2 (f_i - f_j)(Y_i - Y_j) - (f_i - f_j)^2`. Whatever is common to an age drops out, however it is held. If the past tells nothing beyond the age, the mean score is not above nought. Lives, not pairs, are the units. This still lets weights win by carrying the pay so far, unless pairs are matched on it; and it speaks of forecasts, not of choices. Not run: neither outcome would change what is done next.
 
+   *Better still, grade the slope* (Astra; checked by hand). With `u_j = j - (H+1)/2` and `A = H(H^2-1)/12`, take for each life `Y = sum u_j (pay of episode e+j) / A`, and from its forecasts `f = [(H-1) C(H)/2 - sum_{j<H} C(j)] / A`; score pairs as above. A steady skill, however well foretold, and a course of learning common to all lives now both score nought: only foretelling *which life gets better faster* wins. With 16 lives and 590 of noise an episode, taken as independent, true slopes must spread by about 29, 10 or 7 an episode at `H` of 20, 40 or 50 to be seen four times in five; more if later learning is correlated.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
