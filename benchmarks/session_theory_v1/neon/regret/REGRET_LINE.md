@@ -1441,6 +1441,13 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. The allowed floor is .25–.37 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows.
 
+136. **How far ahead must an act be judged?** (Astra; checked by hand.)
+   - *Horizon as a question, not as age.* If body and program do not depend on the age, every row (state with memory) teaches V_h = E[r + V_{h−1}(next)] for every h: N rows for each h, though still only N pieces of news shared between them. A known finite end does not forbid it. Rows cut by a reset need care.
+   - *Only differences between acts need to settle.* For a given course with mean pay r and transition P, A_h = r_a − r + Σ_{j≤h−2}(P_a − P)P^jr. If these terms shrink by a factor ρ a turn, stopping at k costs at most Bρ^{k−1}/(1−ρ), and the limit is the differential advantage: no discount. If an act can change something that lasts, one bit in the write is enough, A_h grows with h and no finite reach is right.
+   - *"No known end" does not by itself say what is to be maximised.* Either every finite stretch is asked for, or a long-run measure must be stated.
+   - *What may be ignored.* Replacing a later part of life by its mean under today's belief, act by act, changes no comparison of expected pay. Dropping it is free only if those means do not differ between acts. Noise, roughness, delay or present ignorance are NOT reasons: an act that writes down a hidden sign can be worth 1 later although every fixed later act is worth 0 today.
+   - *So the reach that comes out of the belief* is how fast these mean differences fade. Usually there is no sharp cut. Lead's suggestion that rough effects far ahead may be left out holds for the scatter around the mean, not for the mean.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
