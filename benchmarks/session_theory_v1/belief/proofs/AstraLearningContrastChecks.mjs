@@ -166,4 +166,38 @@ for(const w of [.01,.12,.49,.5,.61,.95,.999,1]){
     le("admissible mixture action",w*loss,1-w);
     le("variation comparison",loss,2*(1-w));
 }
+// Three-turn observable write and its one-contrast rank test.
+{
+    const c=1/8;
+    const tables=[1/8,-1/8].map(gamma=>{
+        const beta=1/4-gamma;
+        const tapes=arr(8,id=>{
+            let u=0,total=0;const obs=[],e=[],f=[],x=[],claims=[];
+            for(let i=0;i<3;i++){
+                const h=3-i,s=sign(id,i),o=beta+gamma*s, r=u-c*(s>0);
+                const q=h*u-c*(s>0)-(h-1)*c/2, next=(h-1)*(u+o-c/2);
+                const error=r+next-q;
+                close("frozen discrepancy",error,(h-1)*o);
+                obs.push(o);claims.push(q);e.push(error);f.push(h-1);x.push((h-1)*s);
+                total+=r;u+=o;
+            }
+            const scale=dot(f,x)/dot(f,f),PX=x.map((a,i)=>a-f[i]*scale);
+            const B=dot(PX,PX);
+            if(sign(id,0)!==sign(id,1)){
+                const lambda=PX.map(z=>4*z/B);
+                close("contrast only",dot(lambda,e),4*gamma);
+                close("leverage",dot(lambda,lambda),16/B);
+            }else close("no rank",B,0);
+            return {first:sign(id,0),obs,claims,total};
+        });
+        const G=avg(tapes.filter(x=>x.first>0),x=>x.total)-avg(tapes.filter(x=>x.first<0),x=>x.total);
+        close("action ranking",G,4*gamma-c);
+        return {G,tape:tapes[7]};
+    });
+    const a=tables[0].tape,b=tables[1].tape;
+    close("same paid life",a.total,b.total);
+    a.obs.forEach((o,i)=>close("same observations",o,b.obs[i]));
+    a.claims.forEach((q,i)=>close("same forecasts",q,b.claims[i]));
+    examples.sameTape=tables.map(x=>x.G);
+}
 console.log({count,maxError:Math.max(...Object.values(errors)),examples});

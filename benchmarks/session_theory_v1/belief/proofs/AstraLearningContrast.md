@@ -175,3 +175,35 @@ For w<1 write M^a=wP^a+(1−w)N^a separately for each policy a. Optimality under
 The bound is sharp up to ties. On [0,1] give A and B respective pay 0 and min{1,(1−w)/w} under P, and 1 and 0 under N. The mixture can choose A. In contrast, variation distance alone gives the valid bound 2R(1−w). The crossover with a separate bound L√(2T log(1/w)) is at L=R min{1,(1−w)/w}/√(2T log(1/w)) for 0<w<1. There is no weight-independent crossover constant.
 
 These premises concern both policies, including ones never executed. A law fitted for sequential prediction along one actual path need not satisfy them. A guarantee for the optimal decision under M also requires that the critic actually implements that decision. Nothing here computes it by generating other histories.
+
+## 7. Exactly what a single deterministic record can settle
+
+There is a different answer if a **pointwise** sharing premise is defensible. Fix the body. Assume all responses and writes are deterministic given the history and private command, so ε_i=0. If there is independent reset noise this condition needs revisiting. Suppose
+
+    N_i = f_i′β,              l_i(A_i)=x_i′γ,           E[x_i | H_i]=0,
+
+with the same coefficients throughout. For example x_i may be a known centered function of the private command times a pre-command feature. The first representation concerns the common level, the second only the contrast. To use the result for a supplied new comparison, the second relation must hold there as well. This is an explicit extra premise. Equation (4) becomes an equation on **each row**, even under adaptive collection,
+
+    e = Fβ + Xγ,      F_i=(f_i−f_{i+1})′,       X_i=x_i′.
+
+Write P=I−FF⁺ for orthogonal projection off the changes in the common level. For one supplied contrast t′γ, only the part of X left after projection matters. Set B=X′PX. If t lies in the range of B then
+
+    λ=PX B⁺t,       t′γ=λ′e,       ‖λ‖²=t′B⁺t.                                   (17)
+
+Indeed λ′F=0 and λ′X=t′. If t is outside the range, some vector in the kernel of B changes t′γ while its X contribution is in the columns of F. These linear equations alone then cannot determine the answer. Additional facts about the body, the code or the sharing law may still do so. The rank test covers the specified comparison even when the rest of the critic is undetermined. Giving every visited memory its own level makes F span all the rows and P zero.
+
+If the combined row error is ξ with ‖ξ‖≤s, Cauchy gives an error at most s√(t′B⁺t). More precisely let s₀ be the norm of the residual after projection on the columns of [F,X]. That unavoidable part of ξ is perpendicular to λ. The bound improves to √[(s²−s₀²)t′B⁺t]. Error of the representation at the new comparison is separate. A fitted residual supplies s₀, not an upper bound s. No noise level is inferred by counting a repeated fixed misfit as a fresh sample. With fresh response innovations and adaptive X the solve need not be unbiased.
+
+### Three turns, with a known update
+
+At each turn issue (u_i,x_i). The first coordinate is the current actor weight, initially zero. The second is a fair private sign. Pay is u_i−c·1{x_i=+1}. Observe the scalar response o_i=β+γx_i and apply the known write u_{i+1}=u_i+o_i. Take c=1/8 and no write after death. For h turns left the frozen claim is
+
+    q_i = h u_i − c·1{x_i=+1} − (h−1)c/2.
+
+Results on the actual learning path are
+
+    e_i = (h−1)o_i,        N_i = h(h−1)β/2,        l_i=(h−1)γx_i.
+
+At the first turn the frozen comparison of + against − is −1/8. The true comparison is −1/8+4γ. If the first two signs differ, both β and γ are recovered from the two responses, exactly as in (17). If both signs are +, the two bodies (β,γ)=(1/8,1/8) and (3/8,−1/8) have identical first two responses, writes, claims, drift and pay. The true comparison is +3/8 or −5/8. To have identical complete observations as well take the last sign +, or let the terminal row carry only its pay. In both bodies practice never lowers u. Merely knowing this monotonicity leaves opposite answers possible.
+
+This calculation and (10) use different information. A linear common level alone gives a population identity. Exact separation on one deterministic tape needs the extra representation of the command contrast or an equivalent restriction. A mean landing at the commands already issued supplies neither restriction by itself.
