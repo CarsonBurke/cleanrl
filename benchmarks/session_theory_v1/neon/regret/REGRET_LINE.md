@@ -2769,7 +2769,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    | saved lives, episode 99 | 8,409 | 1.42 | 1.44 | 0 of 8 |
    | best saved policy (TD7) | 18,466 | 1.27 | 1.27 | 0 of 16 |
    - The agent's own luck does not cause it. "A good walk settles, so its acts read cleanly" (lead's hope) is dead here: no actor comes near 1. Better walks do grow differences more slowly, in these three tiers; the tiers differ in much else, so nothing says why.
-   - Even so the best policy's pay a turn over 500 turns differs by only .25% between 16 starts. Single walks part, their sums do not.
+   - Even so the best policy's pay a turn over 500 turns differs by only .25% between 16 starts. Single walks part, their sums do not. This holds WITHOUT act luck only: with luck .1 the spread between starts is 5.3 a turn, a hundred times more, and pay falls from 18,466 to 13,218. Growth of small differences is the same in both, so luck costs this walk by some other way, perhaps by now and then losing its gait (not looked at).
    - Guesses. Lead: 1.4 or more early held; 1.2-1.4 at episode 99 just missed; 1.0-1.15 for the best lost. Neon: its two on settling into cycles lost.
    Limits: growth of the largest direction, from differences of 1e-6. An act's push is far larger, so it stops being a small difference much sooner. Growth of the state gap is not growth of the pay gap, and a steady sum for a fixed policy does not by itself show that the worth of a CHANGE of policy can be read; 271's smooth parabola is the evidence for that, on one kind of change.
 
