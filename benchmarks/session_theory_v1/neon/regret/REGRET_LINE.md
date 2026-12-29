@@ -180,7 +180,11 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Exactly*, the cost is the difference between the new life and the old in the mean sum of one quantity: the change in the claim now, less the change in the claim after the old way, as expected. On old rows that has an honest label, if both claims were fixed before the row was seen.
 
-   *Limits.* It bounds the cost in (22), so it needs the cover asked for there; the peek in (22) shows a small move losing without it. The largest spread over all knowledge may be hard to reckon for a net, and the sum over `j` may make the bound too large to be of use in a long life. Neither has been looked at.
+   *Limits.* It bounds the cost in (22), so it needs the cover asked for there; the peek in (22) shows a small move losing without it. The largest spread over all knowledge may be hard to reckon for a net.
+
+   *The sum over the episodes left is really paid* (Astra; by hand). In the example of (1) let the old claims be the true `G`, and the new ones say that with `h` episodes left learning is worth `(h - 1)/2` while nothing is known: wrong by at most 1 anywhere the learner can come. Yet it waits for ever, giving up 1/2 at every turn, `(L - 3)/2` in all. So a bounded move of the claims can cost in proportion to life, and no bound by one `l` can hold for all moves. One `l_k` does do if the change is an increasing function of the length times something that does not fall, in the mean, as one learns by the old way. The worth of being told everything does fall; raising a claim shaped like it is the case that is paid again and again. (`l_k` may itself grow with `k`.)
+
+   *But the sum is paid by a learner that does not mend.* In that example the new claims are inconsistent by 1/2 at each episode of the very life then led, from the first. The bound takes the new claims as frozen for the rest of life. One that learns at every turn meets the error at once. What it loses then is not bounded here: that mending one row mends the next is again a matter of what carries over.
 
 ## Measured on saved lives
 
