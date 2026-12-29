@@ -329,7 +329,7 @@ def run_unit_tests():
     lay_u, P_u = make_flat_mlp_params(1, 6, (64, 64), 1, [101], last_gain=0.1)
     m1_u, m2_u = torch.zeros_like(P_u), torch.zeros_like(P_u)
     pow_u = torch.ones(2, device=DEV)
-    for _ in range(1500):
+    for _ in range(2500):
         idx = torch.randint(0, N_syn - 5000, (1, 256), generator=g, device=DEV)
         sb, mb, ab, yb = s_syn[0, idx[0]].unsqueeze(0), m_syn[0, idx[0]].unsqueeze(0), a_syn[0, idx[0]].unsqueeze(0), y_noisy[0, idx[0]].unsqueeze(0)
         zh = torch.randn(M_TRAIN_C // 2, 2, generator=g, device=DEV) * SIG
