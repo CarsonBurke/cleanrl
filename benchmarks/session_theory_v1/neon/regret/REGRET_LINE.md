@@ -71,8 +71,19 @@ The user's line: weight updates as regret, short experience of regret carried to
    * One lived row moves the claims of every way that passes through it, by exactly the variance of its effect on each. That may be nought: if a worth hangs on two unknown rows as an exclusive-or, one of them alone tells nothing of it.
    * Where nothing is random, a way is settled once its rows have been lived, though the way as a whole was never tried; living them again costs and teaches nothing.
    * So where nothing is random, starts are fixed and places are finitely many, the best learner's whole regret, over a life of any length, is at most the range of an episode's pay times the number of place-and-act pairs still unknown (Astra, proved in `SureRows.lean`). Any way whose pay is still in doubt must meet a first unknown pair, and living it settles that pair. Were each way's pay a fact of its own, the count would be of ways, which can be exponentially many more. The bound fails with a hidden state, random turns, or places that never repeat.
-   * The same holds with places without end if rows are linear in the unknown: then the count is the number of directions of the unknown still open (`finite_rank`, same file). So in a sure body regret need not grow with the length of life at all; the `sqrt L` of (13) and (14) is the price of noise. HalfCheetah has no noise but its reset, yet its law is not known to be linear in anything small, and the proof leaves out unknown starts.
+   * The same holds with places without end if rows are linear in the unknown: then the count is the number of directions of the unknown still open (`finite_rank`, same file). So in such a body regret need not grow with the length of life at all. HalfCheetah has no noise but its reset, yet its law is not known to be linear in anything small.
    * *Nothing is guaranteed at a place not visited.* In a continuous body no place comes twice, so one law alone gives no carrying over at all. How far rows tell of other rows is a fact about the body, to be measured.
+
+**17. Regret is at most what the body can still surprise with** (Astra; proved by Lead in `SurpriseBill.lean`). Let `U` be a budget in units of pay. Suppose that, for every way of acting and every body still possible, what the way would earn there beyond what is expected of it is paid by the mean fall of `U` when the way is lived, but for `ε`. Then the best learner's regret over `L` episodes is at most `U + L ε`. A level common to all ways in a body may be taken off first. All the counts of (16) are ways to supply `U`.
+
+   What follows from it (Astra; by hand, checked):
+
+   * *An unknown start costs nothing* if it is seen before the first act. If it is not, regret can grow as `sqrt L` with no noise in the turns at all, and a body with ever fresh, unrelated places can make it grow as `L`. So noise is not the only thing that makes regret grow, as I had written.
+   * *Budget by ways, not by the best pay.* One unknown bit that says which of two ways pays leaves the best pay at 1 whatever it is, and still costs. The sum, over what is unknown of the one-turn law, of the most each can change *any fixed way's* pay, with all that follows from it, does work.
+   * *Nearly sure, nearly linear.* If each turn is linear in `d` unknowns of size at most `R` but for an error `η`, at most about `d log(1 + R² / (d η²))` episodes can hold a turn that is really news. On every other episode each turn is foretold to within about `η sqrt(d log ...)`, and `ε` is the sum over the walk of what an error of that size does to the pay after it.
+   * *That last factor cannot be dropped.* With one-turn errors as small as one likes, a body that magnifies them can cost nearly the whole pay at every episode.
+
+   So, for a body of this kind, regret is (episodes with real news) times (range of pay), plus life times (one-turn error, times how strongly the pay after hangs on it, along the walk). That is a bound for the best learner, not yet for one that takes the best-looking way.
 
 ## Measured on saved lives
 
@@ -128,7 +139,7 @@ That belief had everything set on episodes 0-9. Given the very same rows, sizes 
 | 80 | pay | 1.3 / 1.3 | 1.07 | 5 of 8 |
 | 80 | steps | 1.5 / 1.3 | .83 | 8 of 8 |
 
-So most of the overconfidence came from holding the *scale*, not from holding what one row tells of others. Learning the latter anew helps the steps a little and pay not at all. The two tests also differ in how far ahead rows are graded, so the split is not exact. Guesses: honest when set again, held; miss lower by a tenth, only for steps at 80; log loss lower in over 3/4 of lives, for steps and not for pay. The 23 old lives: `news_saved.py` broke on the fourteenth (a matrix not positive) and is not used.
+So most of the overconfidence came from holding the *scale*, not from holding what one row tells of others. Learning the latter anew helps the steps a little and pay not at all. The two tests also differ in how far ahead rows are graded, so the split is not exact. Guesses: honest when set again, held; miss lower by a tenth, only for steps at 80; log loss lower in over 3/4 of lives, for steps and not for pay. On the 23 old lives both scripts stopped at a matrix that was not positive, and nothing is used from them.
 
 **Credit horizon (`Γ`) and cross-place / cross-life sharing (`U`) of action contrasts** (`credit_sharing_saved.py`, jobs 49929 and 49932, 16 natural rising lives + 7 stuck back-crawl lives; Astra's `ContrastScore` `E[2 F Ỹ - F²]` for forward `n`-turn sums `n = 1, 3, 10, 30, 100, 300`, trained on `ep 20..39`, `λ_n` tuned on `ep 40..44`, baseline `V̂_n(s)` fit strictly on valid starts `t ≤ 1000 - n`, `arc_rf` 256×6 wide-ReLU kernel features and 2×128 SiLU MLP).
 
@@ -161,7 +172,10 @@ Standard MLP (`2×128 SiLU`) is positive ONLY at `n = 1` (`+0.002 ± 0.001` natu
 - **Sharp split between body sharing (`n = 1`) and closed-loop sharing (`n = 3, 10`):** one-turn physics contrast (`n = 1`) carries across time (`92–98%` at `+10/+40`) and across lives of the same kind (`53–64%`), failing across held-out postures (`far_region` `-69%` on natural). Multi-turn contrasts (`n = 3, 10`) depend on the later closed-loop policy and **fail to transfer** to `+40` episodes (`-39% / -27%`) or to another life (`-77% / -93%`).
 - *Guesses scored (49932, Neon):* `n = 1` strongly positive held (`t = 11.2`), `n = 100, 300` indistinguishable from 0 held (`t = -0.4, -2.0`), `far_region < 35%` held (`-68.5%`); **failed:** `n = 3, 10 > 5 SE` (`t = 3.2, 2.3`, MLP `≤ 0`), `n = 30 > 2 SE` (`t = 1.2`), implied `√S` was ~10× smaller than guessed (`0.05–0.10` vs `0.2–4.0`), `later_+10 > 60%`, `later_+40 20–55%`, and `other_life > 40%` all failed at `n = 3, 10` (held only at `n = 1`), runtime `102.7s` vs `< 60s`. Lead's guesses (`ca6ae269`): `n = 1 > 2 SE` held, `n = 100` not held, `n = 10` not barely missed on `arc_rf` (`t = 2.32`) and held on MLP.
 
+*Reading of 49932 (Lead).* Shown: an act's own scatter tells its next turn's pay, and that lesson keeps over 40 episodes and in part in another life. Not shown to keep in unlike postures. Past three turns the scatter tells next to nothing. The negative shares for three and ten turns rest on scores themselves only 2 to 3 standard errors from nought, so they show no carrying over rather than a reversal; that the changed way of acting is the cause is likely but was not tested. And it is a finding about noise of .1 and regression on it, not about what a belief of the one-turn law could tell.
+
 ## Open
+* A bound like (17) for the learner that is really run, which takes the best-looking way by its own belief: what it does not try, nothing bills.
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
