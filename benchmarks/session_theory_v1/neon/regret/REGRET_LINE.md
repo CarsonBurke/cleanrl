@@ -320,6 +320,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    So only a floor under `m3` is wanted: that good places are not, on the whole, slight and common while bad ones are rare and very bad. With no such floor pairs give `m3 >= -rho (1 - rho)` and no more. Up to `rho = 1/3` that leaves open a body in which no place pays. And up to `rho = 1/3` is just where one good sign does not yet make a second try pay. *Pairs fall short in exactly the bodies where one try does.*
 
+   *What pairs do settle with no tie at all* (Astra; checked by hand). With `n` tries to be had at a fresh place, pairs show that idling costs, in every body that fits them, just when `(n - 1)(3 rho - 1) > 2`: one good sign must be enough to stay on. This is against idling; trying another place as promising may cost nothing. And the law shared by all places has itself to be learnt over many: one fresh pair foretold right does not show it.
+
    *How many places* (Astra; tails checked by computer). Take the body of (21), `rho = 1/4`, and the tie `m3 = 0` as known. Whether trying twice pays over `n` more episodes turns on `rho` being over `(n + 4)/(5n - 4)`. To tell this with 5% false alarms and four finds in five takes, in places tried twice:
 
    | `n` | enough | at least, however one goes about it |
