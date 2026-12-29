@@ -229,6 +229,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Mending can hide the error whole.* In the example of (1) let the learner put its claim for the present length right just before every choice. Then `S` is nought at every row, for ever. It still waits for ever and loses `(L - 3)/2`: `D` is -1/2 at each episode. With the first claim and the choices given, the sum is given too, however often one refits. So mending lowers the loss only by changing what is done.
 
+   *Claims that keep the law of length cannot hide it so* (Astra; checked by hand). The refit above breaks that law of (27): the true `G` gains at least as much with each episode more. Let the claims in force at each choice keep it, with nought for one episode. Let the learner wait, by a way that pays the present rate and teaches nothing, with `k > 1` episodes to come after. Then its claim at that very row is too high by at least `1/(k - 1)` of what it claims for *any* other way, by its own reckoning. That holds afresh after every change of weights. In the example of (1) it is 1/4 or more at each wait with `k` of 3 or more, if claims once told are not below nought. So waiting for what one try would show is found out at the row, by a law that is true of `G` and not chosen. It is no help where the claim for the first try is itself too low, as in (21).
+
    *What follows for the critic* (mine, a reading of the identity, to be attacked). The usual target reads the next place with the weights held now. That is `S` alone, and can be nought while the claims are wrong. The identity asks for
 
      C_t(h, b)  =  mean of  r + C_{t+1}(h-1, b'),
