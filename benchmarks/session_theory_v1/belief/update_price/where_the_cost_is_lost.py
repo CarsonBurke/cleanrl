@@ -110,6 +110,10 @@ def main():
         for i, k in enumerate(KS):
             c = cost(came[:, :, i] + at[i])
             print(f"   after {k:3d} turns: pay so far {say(cost(came[:, :, i]))} | with the critic from there {say(c)} | of the real cost, lives together {c.sum() / real.sum():+.2f}")
+        one_g = np.array([(c["args"].get("gamma") or 1.0) == 1 for c in C])
+        if not one_g.all():
+            c = cost(came[:, :, 0] + at[0])
+            print(f"   lives of gamma 1 ({one_g.sum()}): real {say(real[one_g])}, claimed after 1 turn {say(c[one_g])}; gamma below 1: real {say(real[~one_g])}, claimed {say(c[~one_g])}")
         Y = less(G)
         d = down.double()
         pf, pu = ave(d, f).cpu().numpy(), ave(d, u).cpu().numpy()

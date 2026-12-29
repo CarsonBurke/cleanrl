@@ -20,6 +20,10 @@ the rule's act: claimed and real, the real one against turns left to the rule.
 What each outcome would say: claims near true: what the lives lack is not the worth of one far act but of many in a
 row, a rule that differs for long.  Claims poor with landings known: the critic past the landing is the lack already
 one turn off the rule.
+Second form (jobs after 49774; Astra): the fifths and the acts claimed above the rule were first set against all turns
+left to the rule, though such claims are commoner at some places.  Now the unused far draw of a mark left to the rule is
+labelled too, and far is set against rule within the label, cut points from the other half of the episodes.  And the
+real cost is given again with each critic's own gamma, in lives of gamma 1 and below 1 apart.
 Guesses fixed before running (lead, 28 Dec), median natural life: body's score above 0 (65%); its best factor in
 .5 to 1.5 (45%); claimed level cost within a factor 2 of the real one (55%); the fifth claimed best is really no better
 than the rule (85%); lived scores above body (60%).
@@ -60,7 +64,7 @@ def main():
     rule = lambda n: call(P, n).clamp(-1, 1)
     gen = torch.Generator(device=dev).manual_seed(321)
 
-    kept = [[] for _ in range(6)]  # place, act, coin, turn, pay from there on, pay of the turn and landing
+    kept = [[] for _ in range(7)]  # place, far draw (used or not), coin, turn, pay from there on, pay of the turn and landing, pay on at the critic's gamma
     env = make_mujoco_vector_env("HalfCheetah-v4", J * EPS, num_threads=8)
     every, two = torch.arange(J * EPS, device=dev)[:, None], torch.arange(2, device=dev)
     for r in range(ROUNDS):
@@ -68,7 +72,7 @@ def main():
         when = torch.randint(50, 450, (J * EPS, 1), device=dev, generator=gen) + 450 * two
         coin = torch.randint(0, 3, (J * EPS, 1), device=dev, generator=gen) == two
         box = torch.rand(J * EPS, 2, 6, device=dev, generator=gen) * 2 - 1
-        at, act, to = (torch.zeros(J * EPS, 2, k, device=dev) for k in (17, 6, 18))
+        at, to = (torch.zeros(J * EPS, 2, k, device=dev) for k in (17, 18))
         pay = torch.empty(1000, J * EPS, device=dev)
         for t in range(1000):
             s = torch.from_numpy(np.asarray(o, np.float32)).to(dev)
@@ -78,13 +82,16 @@ def main():
             o, p, _, _, _ = env.step(a.cpu().numpy())
             pay[t] = torch.from_numpy(np.asarray(p, np.float32)).to(dev)
             n = torch.from_numpy(np.asarray(o, np.float32)).to(dev)
-            at, act = torch.where(now[..., None], s[:, None], at), torch.where(now[..., None], a[:, None], act)
+            at = torch.where(now[..., None], s[:, None], at)
             to = torch.where(now[..., None], torch.cat((n, pay[t][:, None]), 1)[:, None], to)
         G = pay.double().flip(0).cumsum(0).flip(0)[when, every]
-        for k, v in zip(kept, (at, act, coin, when, G, to)):
+        g, own = disc.expand(-1, EPS).flatten().double(), pay.double()
+        for t in range(998, -1, -1):
+            own[t] += g * own[t + 1]
+        for k, v in zip(kept, (at, box, coin, when, G, to, own[when, every])):
             k.append(v.view(J, EPS, 2, *v.shape[2:]))
     env.close()
-    S, A, far, turn, G, to = (torch.cat(k, 1).flatten(1, 2) for k in kept)  # lives, events, ...
+    S, A, far, turn, G, to, Gown = (torch.cat(k, 1).flatten(1, 2) for k in kept)  # lives, events, ...
     M = S.shape[1]
     ep = torch.arange(M, device=dev) // 2
     n0 = norm(S)
@@ -132,18 +139,31 @@ def main():
             one_e = (ave((2 * c * Yf - cc - ave(2 * c * Yf - cc, f)[:, None]) ** 2, f) / f.sum(1)).sqrt().median().item()
             level = ave(mid[i] - home[i], f).cpu().numpy()
             print(f"  {n:6s} claimed level {say(level)} | spread claimed {np.median(xx) ** .5:6.1f} | score {say(2 * xy - xx)} [± {one_e:.0f}] | best factor: median {np.median(xy / xx):+.2f}, all lives together {xy.sum() / xx.sum():+.2f}")
-        print("  far acts by fifths of the claim against the rule's act, worst to best: claimed / real, mean of lives (± over lives)")
+        cut = (ave(Gown, f) - ave(Gown, t)).cpu().numpy()
+        for name, w in (("gamma 1", disc[:, 0] == 1), ("gamma below 1", disc[:, 0] < 1)):
+            w = w.cpu().numpy()
+            if w.sum() > 1:
+                lev = ave(mid[1] - home[1], f).cpu().numpy()[w]
+                print(f"  {name}, {w.sum()} lives: real {say(real[w])} | real at the critic's gamma {say(cut[w])} | claimed, body {say(lev)}")
+        print("  far less rule at marks of like claim (its far draw against the rule's act), by fifths, worst to best: claimed / real, mean of lives (± over lives)")
         for i in (0, 1):
             d = full[i] - home[i]
+            label = torch.empty_like(d, dtype=torch.long)
+            for h in (0, 1):
+                a, b = ep % 2 != h, ep % 2 == h
+                cuts = torch.quantile(d[:, a], torch.tensor([.2, .4, .6, .8], device=dev, dtype=d.dtype), dim=1).mT.contiguous()
+                label[:, b] = torch.searchsorted(cuts, d[:, b].contiguous())
             row = []
-            order = torch.where(f > 0, d, torch.inf).argsort(1).argsort(1)
-            count = f.sum(1, keepdim=True)
             for q in range(5):
-                w = ((order >= count * q / 5) & (order < count * (q + 1) / 5)).double()
-                g = (ave(Y, w) - ave(Y, t)).cpu().numpy()
+                w = (label == q).double()
+                g = (ave(Y, w * f) - ave(Y, w * t)).cpu().numpy()
                 row.append(f"{ave(d, w).mean().item():+.0f} / {g.mean():+.0f} ± {g.std(ddof=1) / J ** .5:.0f}")
-            up = (d > 0) * f
-            print(f"   {names[i]:5s} " + " | ".join(row) + f" || claimed above the rule: {up.sum().item() / f.sum().item():.1%} of far acts; there, all lives together, claimed {(d * up).sum().item() / max(up.sum().item(), 1):+.0f}, real {((Y - ave(Y, t)[:, None]) * up).sum().item() / max(up.sum().item(), 1):+.0f} ± {err / max(up.sum().item(), 1) ** .5:.0f}")
+            up = (d > 0).double()
+            nf, nt = (up * f).sum(1), (up * t).sum(1)
+            ok = (nf >= 5) & (nt >= 5)
+            g, v = (ave(Y, up * f) - ave(Y, up * t))[ok], ave((Y - ave(Y, f)[:, None]) ** 2, f)[ok]
+            n = nf[ok] / nf[ok].sum()
+            print(f"   {names[i]:5s} " + " | ".join(row) + f" || claimed above the rule: {nf.sum().item() / f.sum().item():.1%}; there, {ok.sum().item()} lives weighed by such acts, claimed {(ave(d, up * f)[ok] * n).sum().item():+.0f}, real {(g * n).sum().item():+.0f} ± {(n ** 2 * v * (1 / nf[ok] + 1 / nt[ok])).sum().sqrt().item():.0f}")
 
 
 if __name__ == "__main__":
