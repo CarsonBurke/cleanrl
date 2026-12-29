@@ -1008,6 +1008,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - The body's slopes are rough: next-state share explained .99, slopes only .29 when pooled, which the large ones rule; the median slope is off by .30 of its size. The gain in 75 came in spite of that.
    - *So* the 17 learnt sizes can give way to row sizes from the body, with one common factor still to be found, and the price of level still open (76). Not yet shown to make a better critic or a better step.
 
+87. **The worth of a whole course, read from a statement of the memory** (question by the lead, answers by Astra; checked by hand).
+   - *The lead's premise was wrong in part.* For U(s, b), the mean over the belief of all that is still to be earned on a given course, the lived row is no hard condition, real landing or not. Body with a sign not yet shown that pays ±1 at the last act: U = 0 and the row misses by ±1. What holds is that the miss is news: mean nought given the past, on the agent's own course and under the right belief. It is nought row by row only once the outcome is settled. The hard level of 76 is a statement about the true worth of a fixed rule in one sure body, not about a mean over bodies.
+   - *Set-up.* X a full enough history, z = z(X), the acts part of the course: either the learner acts alike at like z, or pay and next-z law are taken after averaging over its acts. Let u_h = r̄_h + P̄_h u_{h−1}, u_0 = 0, on z alone, and b_h(x) the one-turn error of that at x. Then exactly U_T(x) − u_T(z) = E_x Σ_{t<T} b_{T−t}(X_t).
+   - So with pay off by at most e_r and the next-z law off by e_z on the worths in play, the gap is at most T e_r + (T − 1) e_z. Or, less wasteful, the sum of errors along the walk it really takes. If all that is known is a total-variation gap δ and pays in a range R, it is δ R T(T − 1)/2: quadratic. Errors have to be counted on worths, not on laws, for short to serve long cheaply.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
