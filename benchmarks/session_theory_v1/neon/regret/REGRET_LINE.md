@@ -1519,6 +1519,16 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Can B be read off a tape?* From above, yes: for any forecast b fixed at turn j − k, B² ≤ E[(real pay from j on − b)²], which also counts future luck; or B ≤ rms(Û_j − b) + rms(Û_j − U_j). The critic's own small claims alone certify nothing.
    - *Limits.* B is a property of the true U; an agent holds only its critic's version, and a blind critic would report too small a spread. A growing B can also come from luck in the body and not from acts, so it does not prove that reach is needed. Accounting for a given course, no rule for acting.
 
+145. **From short to long, exactly** (identity and first two points Astra; reach from noise by lead; checked by hand). As in 144, with s_t the full score of command t, Z_{j,k} the sum of the scores of the last k commands before turn j, and b any forecast fixed by turn (j − k)₊:
+
+       g = ḡ_k + (1/k) Σ_j E[ Z_{j,k} (U_j − b_{j,k}) ].
+
+   ḡ_k is the write in which each act is judged on 1…k real pays, evenly averaged. The rest is one term: did the outlook at turn j move together with the last k commands?
+   - *A held critic in place of U.* With Û_j for U_j the slope along u is off by at most √(uᵀIu)·√(Σ_jE(Û_j − U_j)²/k). So the critic's LEVEL error is divided by √k, and it need not see single acts at all. (Known relative: averaged n-step returns, as in GAE; there the weights are chosen by hand.)
+   - *A large spread does not prove a long reach is needed.* The first command writes a lasting sign H. With H = sign(z₀) the slope lost at reach 1 grows with the life; with H = sign(|z₀| − median) the spread is the same and nothing is lost. A lasting error of order one per turn forces B̄² of order k, not the other way round.
+   - *Reach out of the noise.* Let ē² be the critic's mean square level error, σ² the variance of its one-turn surprise, and N the turns lived while the program is nearly the same. If surprises are uncorrelated and unrelated in size to the scores, averaging 1…k leaves tape noise of about kσ²/(3N) against a squared error of at most ē²/k (both per uᵀIu/N). Their sum is least at k* = √(3N)·ē/σ. A better critic shortens the reach, a noisier body too, more rows under one program lengthen it. Nothing here is a taste for the near.
+   - *Limits.* k* balances a worst case against an average and rests on the two assumptions; ē is not read off the critic's own claims (144). One tape, a given program. b must not be fitted on what came after the cut.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
