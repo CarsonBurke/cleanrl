@@ -223,9 +223,9 @@ def drive (A : ℕ → Ω → ℝ) (D t : ℕ) (x : Ω) : ℝ :=
   (∑ i ∈ range (min D (t + 1)), A (t - i) x) / D
 
 omit [IsProbabilityMeasure μ] in
-theorem drive_energy {D t : ℕ} {A : ℕ → Ω → ℝ} {σ : ℝ}
-    (hi : ∀ i j, Integrable (fun x => A i x * A j x) μ)
-    (hm : ∀ i j, (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0) :
+theorem drive_energy {D t T : ℕ} {A : ℕ → Ω → ℝ} {σ : ℝ} (ht : t < T)
+    (hi : ∀ i j, i < T → j < T → Integrable (fun x => A i x * A j x) μ)
+    (hm : ∀ i j, i < T → j < T → (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0) :
     Integrable (fun x => drive A D t x ^ 2) μ ∧
     (∫ x, drive A D t x ^ 2 ∂μ) = ↑(min D (t + 1)) * σ ^ 2 / (D : ℝ) ^ 2 := by
   let s := range (min D (t + 1))
@@ -235,34 +235,35 @@ theorem drive_energy {D t : ℕ} {A : ℕ → Ω → ℝ} {σ : ℝ}
     unfold drive
     rw [div_pow, sq, sum_mul]
     simp only [mul_sum, s]
+  have lt (i : ℕ) : t - i < T := (Nat.sub_le t i).trans_lt ht
   have hr (i : ℕ) : Integrable (fun x => ∑ j ∈ s, A (t-i) x * A (t-j) x) μ :=
-    integrable_finsetSum s (fun j _ => hi (t-i) (t-j))
+    integrable_finsetSum s (fun j _ => hi (t-i) (t-j) (lt i) (lt j))
   rw [he]
   refine ⟨(integrable_finsetSum s (fun i _ => hr i)).div_const _, ?_⟩
   rw [integral_div, integral_finsetSum s (fun i _ => hr i)]
   have hk (i : ℕ) (h : i ∈ s) :
       (∫ x, ∑ j ∈ s, A (t-i) x * A (t-j) x ∂μ) = σ ^ 2 := by
-    rw [integral_finsetSum s (fun j _ => hi (t-i) (t-j)), sum_eq_single_of_mem i h]
-    · simp [hm]
+    rw [integral_finsetSum s (fun j _ => hi (t-i) (t-j) (lt i) (lt j)), sum_eq_single_of_mem i h]
+    · simpa using hm (t-i) (t-i) (lt i) (lt i)
     · intro j hj hji
       have h1 := mem_range.mp h
       have h2 := mem_range.mp hj
-      rw [hm, ite_eq_right (show t - i ≠ t - j by omega)]
+      rw [hm _ _ (lt i) (lt j), ite_eq_right (show t - i ≠ t - j by omega)]
   rw [sum_congr rfl hk]
   simp [s]
 
 omit [IsProbabilityMeasure μ] in
 theorem moving_energy (R : Record μ) {A : ℕ → Ω → ℝ} {σ : ℝ} {D T : ℕ}
     (hd : 0 < D) (ht : D ≤ T) (hp : ∀ x, R.power x = ∑ t ∈ range T, drive A D t x ^ 2)
-    (hi : ∀ i j, Integrable (fun x => A i x * A j x) μ)
-    (hm : ∀ i j, (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0) :
+    (hi : ∀ i j, i < T → j < T → Integrable (fun x => A i x * A j x) μ)
+    (hm : ∀ i j, i < T → j < T → (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0) :
     R.energy = σ ^ 2 * T * share D T / D := by
   have hd' : 0 < (D : ℝ) := by positivity
   unfold Record.energy
   simp_rw [hp]
   rw [integral_finsetSum (range T)
-    (fun t _ => (drive_energy (D := D) (t := t) hi hm).1)]
-  simp_rw [(drive_energy (D := D) (t := _) hi hm).2]
+    (fun _ h => (drive_energy (D := D) (mem_range.mp h) hi hm).1)]
+  rw [sum_congr rfl (fun t h => (drive_energy (D := D) (t := t) (mem_range.mp h) hi hm).2)]
   rw [← sum_div, ← sum_mul, row_count hd ht]
   field_simp
 
@@ -290,8 +291,8 @@ The pay likelihood still has to be that of the entire record. -/
 theorem pay_floor (R : Record μ) {A : ℕ → Ω → ℝ} {σ τ : ℝ} {D T : ℕ} {read : Ω → ℝ}
     (hd : 0 < D) (ht : D ≤ T) (hs : 0 < σ) (hn : 0 < τ)
     (hp : ∀ x, R.power x = ∑ t ∈ range T, drive A D t x ^ 2)
-    (hi : ∀ i j, Integrable (fun x => A i x * A j x) μ)
-    (hm : ∀ i j, (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0)
+    (hi : ∀ i j, i < T → j < T → Integrable (fun x => A i x * A j x) μ)
+    (hm : ∀ i j, i < T → j < T → (∫ x, A i x * A j x ∂μ) = if i = j then σ ^ 2 else 0)
     (valid : let b := amplitude D T σ τ
              R.Valid (-2 * b) (τ ^ 2) (b * share D T) (-(b * share D T)) read) :
     let b := amplitude D T σ τ
