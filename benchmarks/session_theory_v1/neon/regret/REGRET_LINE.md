@@ -1527,8 +1527,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    ḡ_k is the write in which each act is judged on 1…k real pays, evenly averaged. The rest is one term: did the outlook at turn j move together with the last k commands?
    - *A held critic in place of U.* With Û_j for U_j the slope along u is off by at most √(uᵀIu)·√(Σ_jE(Û_j − U_j)²/k). So the critic's LEVEL error is divided by √k, and it need not see single acts at all. (Known relative: averaged n-step returns, as in GAE; there the weights are chosen by hand.)
    - *A large spread does not prove a long reach is needed.* The first command writes a lasting sign H. With H = sign(z₀) the slope lost at reach 1 grows with the life; with H = sign(|z₀| − median) the spread is the same and nothing is lost. A lasting error of order one per turn forces B̄² of order k, not the other way round.
-   - *Reach out of the noise.* Let ē² be the critic's mean square level error, σ² the variance of its one-turn surprise, and N the turns lived while the program is nearly the same. If surprises are uncorrelated and unrelated in size to the scores, averaging 1…k leaves tape noise of about kσ²/(3N) against a squared error of at most ē²/k (both per uᵀIu/N). Their sum is least at k* = √(3N)·ē/σ. A better critic shortens the reach, a noisier body too, more rows under one program lengthen it. Nothing here is a taste for the near.
-   - *Limits.* k* balances a worst case against an average and rests on the two assumptions; ē is not read off the critic's own claims (144). One tape, a given program. b must not be fitted on what came after the cut.
+   - *What a tape adds, exactly* (Astra). Scores x_t along one direction, mean square 1; ξ_t the true news of turn t; e_t = Û_t − U_t; d_t the critic's one-turn surprise; weight w_i on reach i, Σw_i = 1, p_l = Σ_{i>l}w_i. Judging act t by Σ_l p_l d_{t+l} differs from an oracle with the same baseline, mean of x_t(ξ_t − e_t), by exactly
+         (1/N) Σ_j [ (Σ_{l≥1} p_l x_{j−l}) ξ_j + (Σ_{i≥1} w_i x_{j−i}) e_j ].
+     If the news has the same variance σ² whatever came before (uncorrelated is not enough), the first part has variance B·Σ_{l≥1}p_l², B = σ²/N. The squared bias of the second is at most A·Σw_i², A = ē² the mean of e_j², reached when e lines up with the past scores.
+   - *Best weights* (lead and Astra, apart). A·Σw_i² + B·Σp_l² is least for p_l = λˡ with
+
+         λ + 1/λ = 2 + σ²/(N ē²),
+
+     and the least value is A(1 − λ): the sum equals A(1 − λ) + (A/λ)·Σ(p_i − λp_{i−1})². So the geometric weights of TD(λ) and GAE come out, with λ fixed by news, level error and rows under one program, not tuned. Even weights over 1…k give k* ≈ √(3N)·ē/σ. A perfect critic gives λ = 0, a poor one or many rows give λ near 1. Nothing here is a taste for the near.
+   - *If the two parts may be correlated* (Astra; needs Σe_j² ≤ NA on every tape), the bound ē‖w‖ + (σ/√N)‖p‖ on the RMS gap is again least for geometric weights, with λ = max(0, 1 − σ/(ē√N)). For λ near 1 both rules agree: the reach 1/(1 − λ) is about ē√N/σ. Near the end of a life both sums carry a factor (1 − i/N) and the weights are no longer geometric.
+   - *Not the λ of 121.* That one has the same root with q(1 − ρ)²/(qρ + Q) in place of σ²/(Nē²), from a two-sided reading of drifting levels. The two are not equal in general.
+   - *Limits.* The sum adds a worst-case squared bias to a variance: a least upper bound within this family, not the true least error. N assumes nearly one program. ē is not read off the critic's own claims (144). The oracle is noisy too. b must not be fitted on what came after the cut.
 
 ## Measured on saved lives
 
