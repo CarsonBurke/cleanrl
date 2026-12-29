@@ -458,6 +458,22 @@ The user's line: weight updates as regret, short experience of regret carried to
    * The worths must be linear in the weights, with the truth among them, age and place in the features.
    * The centre is of the set left by these one-sided cuts. It is not in general the belief's mean given all that was seen (Astra; I had put it so), and nothing is said of computing it, nor that a taught net sits near it.
 
+**41. With the body unknown too: what is left of the loss is one shortfall the agent can see in itself** (first half Astra, second half lead; by hand and in numbers, `disappointment_check.py`: 1,200 lives of small random bodies, none breaks it, loss up to .15 of the bound; not in Lean). Set-up of (40), but the law is not known and is never used in a cut.
+
+   * *The cut needs only the row as lived* (Astra). `Z_t(w) = pay + h(place reached; w) - h(place left; w)` has coefficients that are seen, whatever chose the act, and at the truth it is `-g_t`. The proof of (40) never uses that the act was greedy. So for **any** actor, with `m_t` the centre and a *fall* `(-Z_t(m_t))₊`, the pay and worth reached lying under the worth claimed:
+     `loss ≤ 4.3 R d log(J/δ) + 5d [ Nδ + Σ falls ]`.
+     A certificate, not a learner: an actor that draws blindly loses for ever and falls for ever. But the falls are the agent's own, seen on its own rows.
+   * *Splitting a fall* (lead). Let the act be greedy on the body as learnt so far. Then
+     `fall ≤ own shortfall + own forecast error on that row`,
+     where *own shortfall* is how far the claim held at the place exceeds the best act there by the learnt body and the same claims. If the body is sure, linear in `k` unknowns and fitted exactly, a row is forecast wrongly at most `k` times in the whole life. So
+     `loss ≤ 4.3 R d log(J/δ) + 5d [ Nδ + k E + Σ own shortfalls ]`, `E` the largest single error.
+     No price on acts, no condition on how soon errors show (both needed in 38), and the sum left has nothing in it but the agent's own two heads at places it stood.
+   * *In numbers,* 300 lives that learn the body: the 113 with shortfall under 1 lost .49 (median), the 121 with shortfall over 10 lost 59.
+
+   *What is left, said exactly.* The worth of the learnt body itself, when the weights can hold it, has no shortfall and breaks no cut, since the body is right on every row lived. But it is not the centre, and acting on it is acting as if the body were known, which can lose for ever (38's unknown motor). The centre has the log bound, and may claim more than the learnt body can reach: worth is thought to be there, and the body as learnt does not say by which act. So the open matter is whether one state can be central and have no lasting shortfall. That is where exploring sits in this account.
+
+   *Limits.* Sure body; `k` counts features of the true law, and at contacts that may be large; noise breaks the exact fit and the deterministic cuts; worths linear with the truth among them; the factor `5d` is dear; nothing on computing the centre or on trained nets.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
