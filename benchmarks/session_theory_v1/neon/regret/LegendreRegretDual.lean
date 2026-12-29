@@ -1,4 +1,5 @@
 import HorizonFreeLines
+import OnlyContrasts
 
 /-!
 # Horizon-Free Legendre-Fenchel Duality for Cumulative Regret (`G_cont` and `Φ`)
@@ -1202,6 +1203,95 @@ theorem lsc_T_dual_eq_phiCont (b : Belief Ω) (y : ℝ) :
       exact M.phiCont_mono b (by linarith)
   · rw [← M.lscLeft_phiCont b y]
     exact iSup_mono fun ⟨ε, _⟩ => M.phiCont_le_T_dual b (y - ε)
+
+/-- **Only contrasts matter for the dual (`OnlyContrasts.lean`):**
+    adding any world-dependent act-invariant level `h ω` leaves `G_cont` and `phiCont` identically unchanged. -/
+lemma levelled_rate (h : Ω → ℝ) : ∀ (c : Course X O) (b : Belief Ω),
+    (M.levelled h).rate c b = M.rate c b + level h b
+  | .stop, b => M.levelled_greedyPay h b
+  | .go x next, b => by
+      simp only [rate, levelled_obsProb, levelled_post, levelled_rate h, mul_add, sum_add_distrib]
+      rw [M.level_martingale h b x]
+
+lemma levelled_rateGain (h : Ω → ℝ) (c : Course X O) (b : Belief Ω) :
+    (M.levelled h).rateGain c b = M.rateGain c b := by
+  unfold rateGain
+  rw [M.levelled_rate h c b, M.levelled_greedyPay h b]
+  ring
+
+lemma levelled_cost (h : Ω → ℝ) : ∀ (c : Course X O) (b : Belief Ω),
+    (M.levelled h).cost c b = M.cost c b
+  | .stop, _ => rfl
+  | .go x next, b => by
+      simp only [cost, levelled_obsProb, levelled_post, levelled_cost h, M.levelled_rate h,
+        levelled_meanPay]
+      have hm := M.level_martingale h b x
+      have hsum : ∑ o, M.obsProb b x o * (M.cost (next o) (M.post b x o) + (M.rate (next o) (M.post b x o) + level h (M.post b x o))) =
+          (∑ o, M.obsProb b x o * (M.cost (next o) (M.post b x o) + M.rate (next o) (M.post b x o))) + level h b := by
+        have hterm : ∀ o, M.obsProb b x o * (M.cost (next o) (M.post b x o) + (M.rate (next o) (M.post b x o) + level h (M.post b x o))) =
+            M.obsProb b x o * (M.cost (next o) (M.post b x o) + M.rate (next o) (M.post b x o)) +
+            M.obsProb b x o * level h (M.post b x o) := fun o => by ring
+        simp_rw [hterm, sum_add_distrib, hm]
+      rw [hsum]
+      ring
+
+theorem levelled_G_cont (h : Ω → ℝ) (t : ℝ) (b : Belief Ω) :
+    (M.levelled h).G_cont t b = M.G_cont t b := by
+  unfold G_cont courseLine
+  simp_rw [M.levelled_rateGain h, M.levelled_cost h]
+
+theorem levelled_phiCont (h : Ω → ℝ) (b : Belief Ω) (y : ℝ) :
+    (M.levelled h).phiCont b y = M.phiCont b y := by
+  unfold phiCont
+  simp_rw [M.levelled_G_cont h]
+
+/-! ### Short-Stretch Restriction in the Dual (`Φ_k ≥ Φ`, `ShortStretch.lean`) -/
+
+/-- Continuous-horizon learning value restricted to courses ending within `k` episodes. -/
+noncomputable def G_cont_within (k : ℕ) (t : ℝ) (b : Belief Ω) : ℝ :=
+  sSup (Set.range fun c : {c : Course X O // c.Within k} => M.courseLine t b c.1)
+
+lemma courseLine_within_bddAbove (k : ℕ) {t : ℝ} (ht : 0 ≤ t) (b : Belief Ω) :
+    BddAbove (Set.range fun c : {c : Course X O // c.Within k} => M.courseLine t b c.1) :=
+  ⟨t * M.evpi b, by rintro _ ⟨⟨c, _⟩, rfl⟩; exact M.courseLine_le_evpi ht b c⟩
+
+lemma G_cont_within_le_G_cont (k : ℕ) {t : ℝ} (ht : 0 ≤ t) (b : Belief Ω) :
+    M.G_cont_within k t b ≤ M.G_cont t b := by
+  refine csSup_le ⟨0, ⟨.stop, trivial⟩, M.courseLine_stop t b⟩ ?_
+  rintro _ ⟨⟨c, _⟩, rfl⟩
+  exact M.courseLine_le_G_cont ht b c
+
+/-- Dual cost-of-gain curve when learning is restricted to stretches of length at most `k`. -/
+noncomputable def phiCont_within (k : ℕ) (b : Belief Ω) (y : ℝ) : ℝ≥0∞ :=
+  ⨆ t : {t : ℝ // 0 ≤ t}, ENNReal.ofReal (t.1 * y - M.G_cont_within k t.1 b)
+
+/-- Restricting to `k`-episode stretches raises the dual cost curve: `Φ ≤ Φ_k`. -/
+theorem phiCont_le_phiCont_within (k : ℕ) (b : Belief Ω) (y : ℝ) :
+    M.phiCont b y ≤ M.phiCont_within k b y := by
+  refine iSup_le fun ⟨t, ht⟩ => ?_
+  refine le_trans ?_ (le_iSup (fun s : {s : ℝ // 0 ≤ s} =>
+    ENNReal.ofReal (s.1 * y - M.G_cont_within k s.1 b)) ⟨t, ht⟩)
+  exact ENNReal.ofReal_le_ofReal (by linarith [M.G_cont_within_le_G_cont k ht b])
+
+/-- **Dual Short-Stretch Loss Bound (Horizon-Free Cost Gap):**
+    At ANY horizon `L : ℕ`, if `y*` is the optimal target rate gain for `L` (`G L b = L * y* - Φ(y*)`)
+    and `Φ_k(y*) < ⊤` (some `k`-stretch or mixture achieves rate gain `y*`), then the total loss of
+    limiting learning to `k` episodes is bounded by the horizon-free dual cost gap
+    `Φ_k(b, y*) - Φ(b, y*)` — independent of `L`! -/
+theorem short_stretch_loss_le_phi_gap (k L : ℕ) (b : Belief Ω) {y : ℝ}
+    (hopt : (L : ℝ) * y - (M.phiCont b y).toReal = M.G L b)
+    (hfin_k : M.phiCont_within k b y ≠ ⊤) :
+    M.G L b - M.G_cont_within k (L : ℝ) b ≤
+      (M.phiCont_within k b y).toReal - (M.phiCont b y).toReal := by
+  have hle : ENNReal.ofReal ((L : ℝ) * y - M.G_cont_within k (L : ℝ) b) ≤ M.phiCont_within k b y :=
+    le_iSup (fun s : {s : ℝ // 0 ≤ s} => ENNReal.ofReal (s.1 * y - M.G_cont_within k s.1 b))
+      ⟨(L : ℝ), Nat.cast_nonneg L⟩
+  have hreal : (L : ℝ) * y - M.G_cont_within k (L : ℝ) b ≤ (M.phiCont_within k b y).toReal := by
+    by_cases hpos : 0 ≤ (L : ℝ) * y - M.G_cont_within k (L : ℝ) b
+    · have := ENNReal.toReal_mono hfin_k hle
+      rwa [ENNReal.toReal_ofReal hpos] at this
+    · linarith [ENNReal.toReal_nonneg (a := M.phiCont_within k b y)]
+  linarith
 
 end EpisodicBayesModel
 
