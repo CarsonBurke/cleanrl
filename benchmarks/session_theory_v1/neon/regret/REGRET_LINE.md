@@ -1201,6 +1201,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *So* a summary must hold how the memory will respond to Y, not only what it now claims, and getting "how much will be learnt" right does not show that a summary is good enough.
    - *Limits.* The coupling between Y and the signs is given by the starting belief. An agent with no evidence for it cannot make it up.
 
+108. **What a change in today's weights does to the rest of the life, read from lived rows** (Astra; checked by hand). Change the memory by u at an unchanged true history. With the physical rows held fixed, carry it through the program's own writes: u₀ = u, u_{t+1} = D_bW_t(b_t, row_t)u_t, v_t = D_bm_t u_t. Then
+   - *how much the life changes:* u′Iu = E Σ‖v_t‖²/σ², the Fisher form of all later commands. ½u′Iu is their KL to second order;
+   - *how much the life's pay changes:* ∂_uJ = E Σ (z_t·v_t/σ)A_t, learning included, with |∂_uJ − E Σ(z_t·v_t/σ)Â_t| ≤ √(u′Iu)·√C, C the critic error of 98–99.
+   - *No slope of the body is needed,* learnt or real: only the program's own writes, along rows really lived. In a blank v_t may be zero now and not later, so this form keeps the sign of 104 where 106's present-place read drops it. The least local size that keeps the law of the lived course to first order is rank I; keeping only R's rows loses ((1−Π)u)′I((1−Π)u). For clipped acts use the score at the act really made, which gives at most this when the write sees only the clipped act.
+   - *The two halves of the user's reading of an update* (lead). "Move as little as possible" has here a natural measure, the change in the whole later life and not in the weights, and "lower the loss most, in sum" is ∂_uJ. The exchange rate between them is not given by this, and must not be set by hand and called derived.
+   - *Limits* (Astra). It grades the given program: one that for ever ignores a useful fact has zero cost for forgetting it and may have large regret. It is the slope for changing the store at the same true history, not D_bQ across histories where the body's law differs. The product of write slopes can be large and unstable, and one tape is one noisy reading.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
