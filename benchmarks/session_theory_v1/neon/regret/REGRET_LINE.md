@@ -747,6 +747,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *The sum.* If on the moves really made the gain is at least `(a+b)·Mg - beta g·Mg` with `beta < 1`, and the finite promise at most `(1+gamma) g·Mg`, then the positive excess over a whole life is at most `[(beta+gamma) (range of J) + (1+gamma) (sum of positive linear excess)] / (1-beta)`. With the linear excess nought this does not grow with the number of steps. The flip in 60 has `beta = 1`. So the step's bend is a real condition, not a nicety.
    * *What it does not give.* It prices what is promised, not the moves never thought of: it is about honesty, not about regret. And it is about means. Later pay times act noise is the noisiest read there is. Fitting the sample moment exactly can fit luck: one act of +-1, constant pay, `n` episodes, and the claim is the mean act, with an excess of `step / n` where the truth is nought. Squaring row by row instead of squaring the mean is a different equation.
 
+62. **Measured: the critic's misses do follow the act noise that led to them** (`misses_know_the_slope.py`, job 50038, 2 min; the twin critics of 59, 23 lives; reading and guesses fixed before the run).
+   * Sum an episode for the critic's own .1 step, first order, `L` later misses. Mean +- SE over lives; [sd of the 23-life mean under noise taken from other episodes].
+
+     | rows | promise read off real landings | L = 2 | L = 4 | L = 32 (main) |
+     |---|---|---|---|---|
+     | fresh walks of the same rule, 48 a life | +1,596 +- 296 | -846 +- 272 [338] | -551 +- 239 [256] | **-1,180 +- 393 [437]** |
+     | the tape it was taught on, 40 episodes | +1,803 +- 376 | -375 +- 265 [243] | -801 +- 251 [315] | **-1,325 +- 542 [576]** |
+     | the tape's last 10 | +1,402 +- 410 | -382 +- 280 [380] | -205 +- 349 [492] | +71 +- 796 [651] |
+
+   * By the rule fixed beforehand this is "the tape holds the error and the lesson does not ask for it". It is 2.7 null spreads on fresh rows and 2.3 on the tape, so it is likely and not certain. The last 10 episodes alone say nothing. Astra's plain-miss row on fresh walks agrees (-1,200 +- 387), so clipping is not the cause.
+   * Guesses: fresh -400 (it was three times that), tape -150 (wrong), twin .75 of own (.79 and .75: held).
+   * Most of the fresh sum is there after 2 to 4 turns. So the false part of the promise shows almost at once, and a short trace, the quiet one, is where to look.
+   * *Limits.* First order and at the old places: -1,180 is not the -600 of 59, though the two are within the noise. One life cannot read even this one direction: its own SE at L = 32 is about 730 on 48 fresh episodes and 1,660 on the tape (at L = 4 on the tape 810, against a signal of 800). The tape came from earlier rules, and the step was picked from the same noise. Life by life the tape's reading goes with 59 (correlation +.51) but the quieter fresh reading does not (-.10), so no weight should be put on the +.51.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
