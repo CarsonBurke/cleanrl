@@ -222,3 +222,39 @@ The function being evaluated in d_E was known at the start, even though the chos
                               [Γ(u;K_c)+log(1+v)+2 log(1/δ)]}.                   (11)
 
 Here a is restricted to E. This prices past selection by the actual change of mean projected on the selected rows, and subsequent selection by the remaining effective dimension. The first term is essential. The conditional check grants all information revealed before the episode, even a highly improbable earlier event. It complements rather than replaces the full test from the freeze. The per-episode upper bounds (8)–(9) require no cross blocks. The conditional calculation in (11) generally does.
+
+## 8. A shortcut when most of the sum points in directions known at the freeze
+
+Suppose the original kernel has high rank, and we have the scored block but no matrices for intervening blocks. A fixed, low-dimensional projection gives a second test. It uses the **number** of earlier rows, without their values or covariances. The condition that makes it useful concerns the variance of the sum, rather than the variance of the individual rows.
+
+Under (1), fix r supported Gaussian directions of the field at the freeze. For instance, fix a single linear functional such as the average of the latent errors over the training inputs. Whiten these coordinates into U with law N(0,I_r). The field then has the decomposition
+
+    f(x)=b(x)′U+g(x),          U independent of g,          Cov(g)=k_res.
+
+Here b(x)=Cov(U,f(x)). The directions can depend on the data already known at the freeze. Do not choose them after seeing the later course. As in §1 a selects a fixed episode with n total scalar observations since the freeze through its end. Count any additional informative channels in the joint model. At the realized inputs let
+
+    ζ = a′K_res a / V.
+
+This number is the fraction of the frozen **total sum variance** due to the latent residual, excluding fresh noise. There exist independent chi-squares X and Y with r+1 and n degrees of freedom such that, pathwise,
+
+    √T ≤ √((1−ζ)X) + √(ζ Y).                                                    (12)
+
+Use simultaneous upper quantiles for X,Y. The realized ζ may depend on both. For instance use the 1−δ/2 quantile of each. For a fully explicit, slightly looser choice set t=log(2/δ) and replace each χ²_j by j+2√(jt)+2t. This follows by Chernoff's inequality using log E exp(λ(χ²_j−j)) ≤ jλ²/(1−2λ) at λ=√t/(√j+2√t). Without fresh noise the first term needs r degrees of freedom, with deterministic zero if r=0.
+
+**Proof.** Use the generative interpretation in §1. Condition on U, all future independent row noises, and the independent random numbers the learner and design use. The remaining input sequence is predictable from past evaluations of g. Successive noiseless Gaussian conditioning gives
+
+    (g(x_i))_{i≤n} = L_g z,              L_g L_g′=K_res,
+
+where z has independent standard normal entries conditionally on those fixed quantities. The triangular factors on later rows can depend on earlier entries of z. A zero pivot is an exact linear dependence and its column can be zero, with an unused independent standard normal for that coordinate in the proof. This is the usual sequential Gram factorization applied to the latent residual, even though the learner never sees it separately. Equivalently a law specified only by the Gaussian conditionals of §1 has an equivalent representation using independent seeds for the design's actual history kernels and (1). The conditional densities on every prefix agree by the chain rule. No numerical generation is involved.
+
+Now the contribution of g to the sum is bounded by ‖L_g′a‖ ‖z‖ = √(ζ V) ‖z‖. The other contribution is a projection of (U,Z) with Z=a′ε/(σ‖a‖), of squared coefficient norm (1−ζ)V. Thus X=‖U‖²+Z², Y=‖z‖² give (12). This does not condition on the final Gram. The forced example in §5 explains the n in the residual cost.
+
+**Saved rows.** In §3's unscaled notation let C=LL′=κ(X,X)+σ²I for the training inputs X, and take fixed columns P specifying averages of f(X). With A=L⁻¹P and W_e=L⁻¹k_e′, the frozen posterior gives
+
+    C₀ = Cov(P′f(X)) = σ²(P′P−σ² A′A),
+    H_e = Cov(f(X_e), P′f(X)) = σ² W_e′ A,
+    ζ = [1′K_ee 1 − (H_e′1)′ C₀⁺ (H_e′1)] / V_e,           r=rank C₀.          (13)
+
+These follow by substituting κ(X,X)=C−σ²I in the posterior covariance. Only A and the already used row sum W_e 1 are needed in addition to §3's scalar reductions. A single column of ones in P costs one training triangular solve. For anchors elsewhere use the actual posterior cross-covariances instead. When the training inputs have an additional observation term not included in the later σ², use the training noise in C₀,H_e and the actual later noise in V_e.
+
+The test can help when the unknown part of the episode average is essentially a fixed shared direction, even when many local deviations affect the individual readings. It buys little for large ζ. For illustration, n=42,000, r=1 and δ=.05 give an explicit limit about 35 for T at ζ=10⁻⁴, against a limit above 42,000 if the latent residual accounts for everything. This is a calculation under a stated share, not a measurement on the lives. A small trace of pointwise training error alone does not establish that share.

@@ -177,4 +177,39 @@ for(let mask=0;mask<16;mask++) {
         le("conditional triangle",Math.abs(sum(t)),Math.abs(sum(d))+Math.abs(sum(e)));
     }
 }
+
+// The covariance of fixed latent training aggregates, computed two ways.
+for(const s of [.001,.1,2]) for(const r of [1,2]) {
+    const data=[[1,.2,0],[1,-1,1],[1,0,1],[1,.3,.2]];
+    const query=[[1,1,2],[1,-1,.8],[1,.1,.3]];
+    const G=gram(data,I(3)), k=mul(query,tp(data));
+    const C=plus(G,diag(s,4)), W=inv(C);
+    const P=mat(4,r,(i,j)=>j===0?1:i-1.5);
+    const C0=gram(tp(P),minus(G,gram(G,W)));
+    const H=mul(minus(k,mul(mul(k,W),G)),P);
+    const C0a=times(s,gram(tp(P),minus(I(4),times(s,W))));
+    const Ha=times(s,mul(k,mul(W,P)));
+    eqm("latent anchors",C0,C0a);
+    eqm("anchor cross block",H,Ha);
+    const K=minus(gram(query,I(3)),gram(k,W)), a=ones(3);
+    const q=form(a,K), m=form(mv(tp(H),a),inv(C0));
+    le("projected variance",m,q);
+    le("residual fraction",(q-m)/(q+3*s),1);
+}
+
+// In a triangular factorization some pivots can be zero. Later rows may
+// depend on previous arguments. Check the two separate Cauchy steps.
+for(let bits=0;bits<32;bits++) {
+    const n=5, z=arr(n,i=>(bits>>i&1?1:-1)*(1+i/4));
+    const eps=arr(n,i=>i%2===0?.3:-.4), U=[.6,-1.2], a=[0,0,1,1,1];
+    const X=mat(n,2,(i,j)=>j===0?1:sum(z.slice(0,i)));
+    const L=mat(n,n,(i,j)=>j===2||j>i?0:i===j?1:z[i-1]*.5);
+    const y=add(mv(X,U),add(mv(L,z),eps));
+    const noiseShare=dot(a,eps)**2/dot(a,a);
+    const q=form(a,gram(L,I(n)));
+    const V=q+form(a,gram(X,I(2)))+dot(a,a);
+    const zeta=q/V;
+    const limit=Math.sqrt((1-zeta)*(dot(U,U)+noiseShare))+Math.sqrt(zeta*dot(z,z));
+    le("split projection",Math.abs(dot(a,y))/Math.sqrt(V),limit);
+}
 console.log({count,maxError:Math.max(...Object.values(errors)),examples});
