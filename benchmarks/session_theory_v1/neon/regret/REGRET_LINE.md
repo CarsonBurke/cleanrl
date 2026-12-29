@@ -124,7 +124,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Only errors *between* the best way and the one taken count, less the margin by which the learner preferred its own. An error common to both costs nothing.
    * *Being consistent with oneself is not enough.* In the example of (1), claim the same constant worth of learning at every length, the end of life too, whenever nothing is known yet. No step then shows any inconsistency, and the learner puts off trying for ever: "I shall learn later". Set the claim right at the end only and it still puts it off, but now the inconsistency shows along its own life, and adds up to more than the loss. So claims made only from claims need the end of life, where learning is worth nought, to hold them. It is needed; (21) shows it is not enough.
 
-   *What it says of our critics.* One taught as if life had no end has no such place to be held by.
+   *What it says of our critics.* One taught as if life had no end has no such place to be held by. The end meant is the claim for *no episodes left to count*, not the last day. Claims told how many episodes to count, each length taught from the one before, are held at every row lived, on the first day too. `one_life_neural_v5_lives.py` has no length in its critic, and gives it place and act but not what is known. So it can hold no claim of `G` that differs with what is known, right or wrong, and its own header says it does not count what an act will teach. Giving it both would let it state such claims. By (21) to (23) that alone would not make them right for ways not lived.
 
 **21. The end of life is not enough either, and what more it takes** (proved in `TwoLooks.lean`, `LivedSpan.lean`).
 
