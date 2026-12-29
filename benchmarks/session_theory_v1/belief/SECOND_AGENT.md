@@ -1775,6 +1775,19 @@ Last ten episodes of 100,000 turns, over four starts that differ only by a last-
     - *The life has gone past the best point of its own move*, in 21 of 23 lives. Part of that is what any walk with chance in it shows along its own last step. By the two slopes, stepping back would earn some 70 an episode.
   - *Each critic favours the rule that was trained on it (`update_price/foresight_or_hindsight.py`, job 49621).* The gain between two rules is exactly the old rule's true worth, read at the new rule's places and acts, and also the new one's read at the old places. With the saved critics in their stead, over 120 pairs of rules whose gain or loss is beyond 2 errors: the old critic calls the new rule worse in 108 of the 109 gains, the new critic calls it better in all 109, and also in 10 of the 11 losses. So the sign says who trained on whom, not what the critic knows, and my guess that hindsight would have it right in 3 of 4 cannot be scored by it. What stands: the old critic is wrong about nearly every gain (median claim -526 against a true +558).
     - *So a life climbs by its critic changing its mind*, not by its actor walking up a hill the critic already sees.
+  - *The climb the critic does not see is in its own misses, and a good part of it in the first one (`update_price/climb_in_the_misses.py`, job 49622; 23 lives, 48 fresh episodes of each rule).* Slope of an episode's pay along the move from the rule at 39 to the rule at 49, mean over lives:
+
+    | | at 39 | sign right | at 49 | sign right |
+    |---|---|---|---|---|
+    | true | +1,174 ± 214 | | -676 ± 125 | |
+    | critic alone | +104 ± 25 | 19/23 | +88 ± 17 | 5/23 |
+    | with 1 miss | +417 ± 55 | 22/23 | -283 ± 64 | 18/23 |
+    | with 2 | +477 ± 60 | 22/23 | -361 ± 68 | 19/23 |
+    | with 8 | +535 ± 142 | 19/23 | -463 ± 118 | 20/23 |
+    | with 16 | +603 ± 208 | 19/23 | -566 ± 191 | 14/23 |
+
+    - My guesses: over a third back from one miss at 39 (it was .29) and over two thirds from sixteen (.47, with an error too wide to settle it) both failed; that sixteen turn the mean at 49 negative held.
+    - *Limits.* The direction is known only in hindsight, and 48 episodes are more rows than the life had lived. The noise in one life is some 100 for one miss, so about 220 for ten episodes against a signal of 300 to 370. Past two misses the noise grows as fast as what is added.
   - *So the open question moves* from how a stuck life could be freed to how fast pay can rise per turn lived, before and after running starts.
 - *Early lived pay foretells the kind of life, but slower movement does not (Neon, saved lives).* Level running against the back, leaving out whole settings: AUROC .91 at turn 500, .975 at turn 2,000, .994 at turn 3,000. The mean first fall is at turn 210 in back lives and 598 in level ones. Lives that moved their rule less early did not run more often. This is not a causal test: 11 of 12 settings share one actor step size, and all lives come from birth seed 1. The windows v3 and v5 carry-1 settings run the same algorithm and gave 4/4 and 1/4 level lives, so at this size luck outweighs most differences between settings.
 - *Short fresh tries are a weak bar* (`update_price/fresh_tries.py`; saved lives drawn again as separate tries, each with its own memory, keeping the one that paid best in its last episode; 100 episodes in all). In v5 (4 lives) the mean goes from 364k to at most 374k; the tenth from below reaches 353k with two tries of ten episodes, where the worst single life earned 160k. In windows carry 1 (8 lives) every mix lowers the mean (315k to 209–300k). In carry 0 (4 lives, all stuck) every mix lowers it too. Many mixes were looked at and the lives are few, so the small v5 gain in the mean is not evidence of a gain. Telling level from back early is not the same as picking the best payer early.
