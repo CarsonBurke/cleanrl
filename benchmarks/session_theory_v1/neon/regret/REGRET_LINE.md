@@ -105,6 +105,14 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Only the sum is the loss; how it splits hangs on the budget chosen* (Astra, against my first reading). Let the untried way pay 1 with so small a chance that trying it is not worth it in `L` episodes. The learner that holds the true `G` rightly never tries, and loses under 3/8 in its whole life. Yet with the least budget that (17) allows, the third part is 1/2 at *every* episode, and the second is about -1/2 and pays it back. So a large third part is not proof of loss, unless the second is not below nought. What holds for every budget: summed over a life, the third part is at most the best learner's regret, plus what the errors of the claims cost, plus whatever the second part falls below nought.
 
+   *One budget is not chosen but given: regret itself* (Astra; checked by hand, being proved). With `k` episodes left after this one, charge a way with `w*`: the best learner's regret over those `k` from here, less its mean from where the way leaves one. Then:
+
+   * `w*` is never negative, and is just what (1) already pays for learning: `k` times the mean rise in rate, plus the mean change of `G`. So expected pay plus `w*` orders the ways as the one objective does. Nothing is added to it.
+   * Along any learner's life the `w*` it lives sum in the mean to no more than the best learner's regret.
+   * For a learner that takes the best way by its own claims of `G`, the third part is at most the error of those claims, as weighed between the ways that might be best and the way taken. With true claims it is never above nought.
+
+   So regret today is the price of less regret after, with no other term, and what a real learner loses beyond the best is the error of its claims of `G`, compared *between ways*. `w*` takes for granted that one knows how to go on best afterwards.
+
    `p`, `w` and `U` are terms of a proof. They are not a bonus to add nor a law to act by. What the line says of an objective is only this: *pay as now expected, however honest, leaves out one term, and that term is what learning is worth.* In (1) the same term is there already, as `G` after the act.
 
 ## Measured on saved lives
