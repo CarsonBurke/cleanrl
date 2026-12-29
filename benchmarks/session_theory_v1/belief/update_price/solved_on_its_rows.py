@@ -78,7 +78,7 @@ def main():
     left = (1000 - turn).expand(J, -1)
     out, bias = W["9.weight"][:, 0].double(), W["9.bias"].double()
     F0 = torch.cat([feats(S[:, i : i + 5000], A[:, i : i + 5000]) for i in range(0, ROWS, 5000)], 1)
-    F1 = torch.cat([home(N[:, i : i + 5000]) for i in range(0, ROWS, 5000)], 1)
+    F1 = torch.cat([home(N[:, i : i + 5000], 32) for i in range(0, ROWS, 5000)], 1)
     more = (left > 1).double()
     rho = R[:, -10000:].double().mean(1, True)  # a turn's usual pay of late
     q = lambda f: (f.double() @ out[..., None])[..., 0] + bias
