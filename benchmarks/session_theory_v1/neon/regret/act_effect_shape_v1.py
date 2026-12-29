@@ -3,8 +3,8 @@
 Four frozen actors, common starts, many walks of k turns, act noise .1. Revised after Astra's review, before it ran.
 first   Walks come in pairs with the SAME first act and fresh luck after. V1 = Cov(G1,G2) is the variance of the
         first act's true effect, whatever its shape. 'line' = the part that is a straight line in that act.
-        line/V1 near 1: at the state where it is issued the act needs only a slope. Well below 1: the effect bends or
-        is rough within the noise, and no critic smooth over the noise can give it.
+        line/V1 near 1: at the state where it is issued the act needs only a slope. Below 1: it bends; 'with
+        bends too' adds all 21 products of two acts. If that is low as well, the effect is finer than the noise.
 fixed   Share of the whole return variance that is a straight line in ALL acts with slopes fixed by the start
         (adjusted R^2; acts centred at the clipped mean where issued). High: slopes hardly change along the walk.
         Low says nothing on smoothness: slopes may just vary with the state (x then xy).
@@ -66,13 +66,16 @@ def pooled(v):
 
 H = R // 2
 for k, src, off, starts, reps in ((3, 3, 0, 4, 2), (10, 10, 0, 4, 6), (30, 100, 70, 4, 6), (100, 100, 0, 2, 4)):
-    full, line, V1, S = [], [], [], []
+    full, line, bend, V1, S = [], [], [], [], []
+    iu = torch.triu_indices(6, 6, device=fa.DEV)
     for si in range(starts):
         o = [walk(gb[src]["S"][:, si, 0, off], k) for _ in range(reps)]
         g1, g2 = (torch.cat([v[0][:, c] for v in o], 1) for c in (slice(0, H), slice(H, R)))
         x0 = torch.cat([v[1][:, :H, :6] for v in o], 1)
         gm = (g1 + g2) / 2
         line.append(adj(x0, gm) * gm.var(1))
+        xq = torch.cat((x0, x0[..., iu[0]] * x0[..., iu[1]] / fa.SIG), -1)
+        bend.append(adj(xq, gm) * gm.var(1))
         V1.append(((g1 - g1.mean(1, keepdim=True)) * (g2 - g2.mean(1, keepdim=True))).sum(1) / (g1.shape[1] - 1))
         S.append((g1.var(1) + g2.var(1)) / 2)
         # one walk of each pair, so rows are independent
@@ -81,6 +84,6 @@ for k, src, off, starts, reps in ((3, 3, 0, 4, 2), (10, 10, 0, 4, 6), (30, 100, 
     ln, v1, sv, fu = pooled(line), pooled(V1), pooled(S), pooled(full)
     se = np.round(torch.stack(S, 1).square().sum(1).sqrt().cpu().numpy() / starts / n**0.5, 4)
     print(f"k={k} ({n} pairs x {starts} starts, {time.time() - t0:.0f}s)\n   line {ln}  V1 {v1} (se about {se})\n"
-          f"   line/V1 {np.round(ln / v1, 3)}  pooled {ln.sum() / v1.sum():.3f}\n"
+          f"   line/V1 {np.round(ln / v1, 3)}  pooled {ln.sum() / v1.sum():.3f}  with bends too {pooled(bend).sum() / v1.sum():.3f}\n"
           f"   fixed-slope share {fu} median {np.median(fu):.3f}\n   S {sv}  line*k/S {np.round(ln * k / sv, 3)}", flush=True)
 env.close()
