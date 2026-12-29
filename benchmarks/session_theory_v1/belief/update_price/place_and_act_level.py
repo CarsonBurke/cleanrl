@@ -13,6 +13,11 @@ the shares of place and acts are read by one solve under the same errors.
 Guesses fixed before running (lead, 28 Dec), `level`: k above 0 in 9 of 10 lives (90%); down less upright within a factor
 1.5 of the real cost at 300 to 900 left, natural (35%), old (35%), and over a third of it in both (60%); the mean far act
 over half its cost in natural lives (30%); median place-centred score above the saved critic's in old lives (35%).
+Amended before either job had started, after a proof by Astra: k cannot move the share between place and acts, only the
+sizes can (place t, act u, a turn's error over the spell 1/I: t / (t + u + 1/I), and I falls with k); and at fixed sizes
+over the turn's error both heads go to nought as k grows, so "goes over into the fit of the pay that followed" above
+holds only for sizes growing with k.  So the grid for A is widened to 10^6, and t and u, the belief's own variance at birth of a
+mean over the spell, are printed.  The guesses above stand as fixed; I now think the first two on price less likely (20%).
 The simulator only grades.  Argument: natural or old.
 """
 import os
@@ -28,7 +33,7 @@ from cleanrl.shared.mujoco_env import make_mujoco_vector_env  # noqa: E402
 from cleanrl.shared.runtime import configure_runtime  # noqa: E402
 
 HOME, SIG, EPS, ROUNDS, AFTER, ROWS, dev = "/var/tmp/oab/lead", .1, 256, 4, 100, 50000, torch.device("cuda")
-WIDTH, SIZES, LEVELS = 512, ((0, 2, 4, 6, 8), (-1, 0, 1, 2)), (0.0, 1.0, 1e2, 1e3, 1e4, 1e5, 1e6)  # prior variance of a kind's part of a turn's pay, over the errors'
+WIDTH, SIZES, LEVELS = 512, ((0, 2, 4, 6, 8), (0, 1, 2, 4, 6)), (0.0, 1.0, 1e2, 1e3, 1e4, 1e5, 1e6)  # prior variance of a kind's part of a turn's pay, over the errors'
 
 
 @torch.no_grad()
@@ -148,15 +153,15 @@ def main():
                         score = -.5 * ROWS * var.log() - L.diagonal().log().sum() + .5 * pre.log().sum() + known
                         if best is None or score > best[0]:
                             f = torch.cholesky_solve(tell[:, None], L)[:, 0]
-                            best = (score, b, [big, small, np.log10(max(LEVELS[h], .1)), var.sqrt().item()], f)
+                            best = (score, b, [big, small, np.log10(max(LEVELS[h], .1)), var.sqrt().item()], f, pre)
             bs.append(best[1])
             picks.append(best[2])
             if turns[j] >= 50:
-                shares.append([turns[j], *[(sums[j, c] @ best[3][c]).item() / turns[j] for c in kinds], -(sums[j, kinds[0]] @ best[1][kinds[0]]).item() / turns[j]])
+                shares.append([turns[j], *[(sums[j, c] @ best[3][c]).item() / turns[j] for c in kinds], -(sums[j, kinds[0]] @ best[1][kinds[0]]).item() / turns[j], *[((sums[j, c].square() / best[4][c]).sum() / turns[j] ** 2).log10().item() for c in kinds]])
         solved[name] = torch.stack(bs)
         x, p = np.array(shares), np.array(picks)
         note.append(f"   {name}: powers of ten of the sizes of V and A, of k (-1 is none), and s_x: medians {np.round(np.median(p, 0), 2)}, from {np.round(p.min(0), 2)} to {np.round(p.max(0), 2)}; k above 0 in {(p[:, 2] >= 0).sum()}/{J}")
-        note.append(f"      {len(x)} lives, longest spell down (median {np.median(x[:, 0]):.0f}): of a constant over it, to the place {np.median(x[:, 1]):+.2f} ({x[:, 1].min():+.2f} to {x[:, 1].max():+.2f}), to the acts {np.median(x[:, 2]):+.2f} ({x[:, 2].min():+.2f} to {x[:, 2].max():+.2f}); price a turn of its entry less its end {np.median(x[:, 3]):.2f}")
+        note.append(f"      {len(x)} lives, longest spell down (median {np.median(x[:, 0]):.0f}): of a constant over it, to the place {np.median(x[:, 1]):+.2f} ({x[:, 1].min():+.2f} to {x[:, 1].max():+.2f}), to the acts {np.median(x[:, 2]):+.2f} ({x[:, 2].min():+.2f} to {x[:, 2].max():+.2f}); price a turn of its entry less its end {np.median(x[:, 3]):.2f}; at birth, power of ten of the variance of a mean over it, over the turn's error's: place {np.median(x[:, 4]):+.1f}, acts {np.median(x[:, 5]):+.1f}, place less acts {np.median(x[:, 4] - x[:, 5]):+.1f} ({(x[:, 4] - x[:, 5]).min():+.1f} to {(x[:, 4] - x[:, 5]).max():+.1f})")
     del grams
     e = torch.cat([R[:, w].double() + (q(home(N[:, w])) - q(feats(S[:, w], A[:, w]))) - rho for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
     acts_part = torch.cat([(of_act(S[:, w], A[:, w], left[:, w], usual(S[:, w])) @ solved["level"][:, dV:, None])[..., 0] for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
