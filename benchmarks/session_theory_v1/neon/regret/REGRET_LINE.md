@@ -886,6 +886,14 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *A mistake of method in 58 to 67* (lead). All those tests graded a step of rms .1. The runs of 58 had smaller ones too: for the one-sided critic at episode 39 a step of .03 gained +151 +- 41 and one of .10 +104 +- 64; for the saved critic +159 +- 31 and +147 +- 81; at episode 49 +95 +- 33 against +11 +- 87 and +144 +- 27 against -48 +- 100. So .1 is already past the useful size, and it is read with two to three times the noise. The critic parts there are those of too long a step: at .03 the one-sided critic's miss was -268, not -697. An agent that updates every turn lives on the slope, so .03 is the fairer size. The verdicts of 59 to 67 stand for .1 only.
 
+72. **The noise floor of the landing slope in general, and why it is nought for our body** (Astra; checked by hand by the lead).
+   * Let `l` be the score of the first act, `U_j(s) = E[l | s_j = s]` what a place `j` turns on still tells of it, and `d_j` the one-turn miss of the true worth at the place and act met. For a finite world with nothing assumed of the unknown rows, `n` repeats under one rule, the least variance any regular read of the mean slope can have is `(1/n) E sum_j U_j(s_j)^2 d_j^2` for large `n`. Averages of pay plus next worth over like rows reach it.
+   * `U_j` is the shift of places of item 60: the question the one-turn lesson did not ask is also the best weight for a row. It fades as the place forgets the act, whatever single walks do (70, 71).
+   * **In a sure body whose place and act are fully seen, `d_j = 0`, so this floor is nought.** What is wrong with our critic there is not noise that more repeats would average away. It is the gaps between places never met twice. The "luck of the rows" in 66 is then mostly luck in WHERE the rows lie. (The body net foretells .99 of a turn, so this is nearly our case and not quite.)
+   * So 57, 64, 71 and 72 come to one question: by what right does a row at one place speak for another?
+
+   *A candidate answer, not proved or tested* (lead). Two places are alike so far as the rule's own act noise can turn the one's future into the other's. If small shifts `c_i` of the next few acts bring the walk from `s'` onto the walk from `s`, the two worths differ by at most the pay difference on the way plus (range of later pay) x `1/2 sqrt(E sum |c_i|^2 / sigma^2)`. The distance is set by the body, the rule and its noise; nothing is chosen by hand. It is the known coupling by change of measure, and the matching formula for the slope of a mean is Bismut's.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
