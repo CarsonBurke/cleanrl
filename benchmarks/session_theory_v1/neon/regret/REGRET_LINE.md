@@ -331,6 +331,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    It does not matter that second tries follow good firsts only; it would if pairs were picked by the second. These bodies lie near the line where trying just pays; one far over it is told sooner. And a learner need not be so sure before it acts: this prices proof, not choice.
 
+   *From one act to another* (Astra; checked by hand). Let each place hide one fair sign, read in its own way by each act. What act `a` shows then says something of act `c` only if both were lived at the same places, or a chain of acts joins them, each lived together with the next and each telling something of the sign. If the acts fall into two sets never lived together, the tie between the sets may be turned about without changing anything lived, however long each was tried by itself. So it is not enough that places recur: unlike acts have to meet at one and the same unknown. A chain through an act that tells very little is sound only in principle; the estimate goes to pieces there.
+
    So what is lived to a depth of two says what two tries show, and what lies deeper is said by the tie or not at all. A body being one and the same all life long is not tie enough. The exact demand: bodies that agree on all the learner does come to see must agree on what it needs to know. Whether half-cheetah is such a body is a fact about it, which no proof here gives.
 
 ## Measured on saved lives
