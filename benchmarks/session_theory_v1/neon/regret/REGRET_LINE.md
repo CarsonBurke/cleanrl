@@ -977,6 +977,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    - So the belief need not hold every detail of the body: only the contrasts of worth between next places that the rules in question use. In 82's pair the present rule's worths are all nought, so the span is empty and nothing is carried.
    - *Bearing.* Our critic already takes the length left as an input, so it has this form. But the statement is about the exact function in each body, at all acts, not about its mean over a belief, and our critic knows acts only near the rule. How much of V^q our span covers is not measured.
 
+84. **How much one life's score can show** (lead; 42 saved lives of 100 episodes, 12 settings, copies differing only by a nudge at birth). Spread of log total return .43 a life, .61 between two lives; the last 50 episodes the same. One pair of lives cannot show even a doubling with any safety; 8 pairs show about +50%. So lessons are to be compared by readings inside the life (promise against real rise, start value against return) or on paired steps, and score claims need copies. Earlier single-life comparisons on score in this work should be read so.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
