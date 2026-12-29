@@ -1873,6 +1873,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    * So heads should not share their draw of rows when it can be avoided. It costs nothing, and removes the part of the shared error that comes from the draw. The part that comes from all heads having the same few rows stays. An equal shift of all values does not touch the slope.
    * v and r must be known apart. The size of the residual gives neither. No universal copy speed follows.
 
+178. **The chain with memory in it** (Astra; lead checked). Judge the whole program, act rule and learning rule together: Q̂_h(s, b_before, a) = pay + Q̂_{h−1}(s′, b_after, a′), b_after the write that row really made, a′ the act of the program there. This is the user's state (obs, weights) in the chain of 175. No extra term is added for finding out: a write that leads to better later acts shows up as later pay.
+   * The top head must not be given b_after when the act is chosen, since it is not known yet (165: before the write, not the write).
+   * A summary of b is enough if pay and the next summary have a law that depends only on (summary, act). Agreeing on today's value is not enough.
+   * **175's free use of old rows does not carry over.** There a row is valid for any actor because the body's answer depends only on (s, a). A row at an old memory is an honest sample for that memory. It must not be relabelled with today's memory, which already contains its outcome: that is an old coin counted as a fresh one. So b_before and b_after must be saved with the row, and something must tie old memories to today's.
+   * If the critic's own weights are part of the memory that writes, finished lessons need not settle. First act x = ±1 pays 0, the program writes b′ = −wx, later acts b′ for pay b′, and Q_w(x) = wx: exact refitting gives w ← −w for ever. The program being judged must hold its weights fixed as an argument, apart from the ones being fitted.
+   * What remains even with a perfect such critic: it judges the program it was given. It says nothing of courses through memories never reached, nor of what learning is worth past H.
+   * Open: the tie. In one life today's memory is always new, so every question put to this critic is outside the rows it was taught on.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
