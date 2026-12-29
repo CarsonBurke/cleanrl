@@ -84,4 +84,15 @@ for(const t of [-.6,0,.5,1.2])for(const b of [-.7,0,.7]){
     const U=[[2,t],[t,1]], A=[[1,b],[b,3]], R=prod(prod(A,U),A);
     close("two-dimensional equality",covBound(U,R),tr(prod(A,U)));
 }
+// A row can reveal two signs while the read varies only with the first.
+{
+    const rows=[];
+    for(const i of [-1,1])for(const j of [-1,1]){
+        rows.push({p:.25,z:[i,j],u:[i,i],visible:[i,0]});
+    }
+    const U=cov(rows,r=>r.u), R=cov(rows,z), Ru=cov(rows,r=>r.visible);
+    close("conditional reduction",tr(cov(rows,r=>r.u,z)),tr(cov(rows,r=>r.u,r=>r.visible)));
+    close("visible bound",covBound(U,Ru),1);
+    close("complete bound",covBound(U,R),Math.sqrt(2));
+}
 console.log({count,maxError:Math.max(...Object.values(errors)),largestRatio});

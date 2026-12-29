@@ -1,6 +1,6 @@
 # When a landing changes the belief about its own worth
 
-This note isolates the dependence term in [the one-step gap identity](AstraGapsAtLandings.md). Hold one query and one continuation fixed. Condition on the current history **and the issued command** before observing a row O. Write Y for its landing. It may be only one part of O. The physical law given the current information is shared between this row and future pay. All expectations below use this law.
+This note isolates the dependence term in [the one-step gap identity](AstraGapsAtLandings.md). Hold one query and one continuation fixed. Condition on the current history **and the issued command** before observing a row O. Write Y for its landing. It may be only one part of O. The physical law given the current information is shared between this row and future pay. All expectations below use this law. V^θ(y) must have a common definition across the body–landing pairs entering V̄(y), including pairs that the supplied command cannot produce in that body. Without this premise only the joint value E V^θ(Y) is intrinsic. The attribution to a fixed-place mean and a dependence term then depends on how the value was extended.
 
 ## One command
 
@@ -24,6 +24,8 @@ Finite second moments suffice. Because Y is observed, conditioning on O gives
 
 To see the bound, write the cross covariance as U^(1/2) T R^(1/2). The operator norm of T is at most one by scalar Cauchy applied to the two whitened vectors on their supports. Null directions have zero cross covariance. The trace of the cross block is at most the sum of singular values of R^(1/2) U^(1/2). This proves (2) in singular cases too. The bound is sharp given the two marginal covariance matrices alone. A joint Gaussian with the whitened coordinates aligned by their singular vectors attains it. For example the row may reveal both vectors and Z can include an independent unrevealed part of covariance C−R.
 
+For a sharper version replace R by R_u=Cov(E[Z|u(Y)]). The signed term is unchanged by conditioning on u(Y), and R_u≤R in positive semidefinite order by conditional total variance. This also preserves the upper bounds for actual sequential writes below.
+
 Thus the amount resolved about *directions where this landing changes the read* matters. Uncertainty that the row cannot remove contributes zero. A constant u also gives zero, however much is learned. An exactly known deterministic row repeated in the same situation has both R=0 and U=0. For a random command integrate this conditional analysis over the supplied command law. The variation of a private command coin should not be counted as learning the body.
 
 For a two-sign example, let Y=εθ, Z=θ/ε with θ=±1 equally likely, and u(y)=y. Then U=ε², R=1/ε² and Γ=1 despite a constant zero current mean V̄. Reversing the sign of Z changes Γ to −1 with the same U and R. A small landing error and separate variances do not, without a tie, tell the sign.
@@ -44,7 +46,7 @@ Suppose a common vector Z suffices for the representations being compared along 
 
     v_i=tr(C₀ U_i),       r_i=tr(C₀⁺ R_i).
 
-A direction outside the support of C₀ cannot change in posterior mean. Apply Cauchy in that fixed metric in (2). It gives Γ_i²≤v_i r_i. Conditional total variance and telescoping now give, up to any bounded stopping time at completed rows,
+Every direction in ker C₀ has unchanged posterior mean. Apply Cauchy in that fixed metric in (2). It gives Γ_i²≤v_i r_i. Conditional total variance and telescoping now give, up to any bounded stopping time at completed rows,
 
     E Σ_{v_i>0} Γ_i²/v_i
       ≤ tr[C₀⁺ (C₀−E C_end)] ≤ rank C₀,                                      (4)
