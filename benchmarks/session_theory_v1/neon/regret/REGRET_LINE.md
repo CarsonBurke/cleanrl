@@ -596,6 +596,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Exactly:* the contrast stays as it was if and only if the rest improves what comes after A and what comes after B by the same amount in the mean. Enough for that: the rest adds to pay on its own, with its own acts, and goes on alike after both. If what follows is local + rest + a mixed part no larger than `ε`, the contrast moves by at most `4ε`, plus any difference in what the rest does after the two.
    * *Reading* (lead). Learning about `X` is worth something only as far as it may beat what one would do otherwise. So as an agent gets better its fallback rises, and the same unsettled act is worth less: early lessons, carried over as they are, would say *try* too often. In the example the fallback `z` is all of the rest that matters. In general it need not be.
 
+   *How (47) to (51) are to be used* (lead). Forecast, unsettledness, fallback and turns left are names in proofs, not a list of inputs to build in. The state is the agent's own, observation and weights. The results say what a summary of it must not merge; which summary is formed is for the one objective to settle.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
