@@ -1249,8 +1249,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *By turns to go, ep 99 (plain, slope):* 1 turn .06, .02; 3 turns .75, .69; 10 turns 1.01, .99; from 30 to 1,000 turns .90 to 1.20. The same from the middle of an episode with the horizon input cut, so it is not an effect of episode ends.
    - *Direction, not size:* the best single rescaling still leaves .86 to .99 of the error from 10 turns on.
    - *Plain against slope:* log ratio −.89 ± .44 on one set of starts, carried by two pairs, and −.36 ± .23 on fresh starts. No claim.
-   - *112's mechanism is not what is seen.* Var(Σδ)/ΣVar(δ) is below 1 in 15 of 16 lives (medians .24 and .40), where Neon guessed 2.5 to 15 and lead leant the same way. Misses at neighbouring turns cancel: the claimed level is rough from one place to the next, 13 to 26 a turn, where one act is worth about 3 to 5. So the one-turn loss is mostly taken up by level error that does no harm to acts. The finite centring draws bias this ratio towards 1, too little to matter here.
+   - *112's mechanism is not what is seen.* Var(Σδ)/ΣVar(δ) is below 1 in 15 of 16 lives (medians .24 and .40), where Neon guessed 2.5 to 15 and lead leant the same way. Misses at neighbouring turns cancel; one miss has sd 13 to 26, where one act is worth about 3 to 5. *Corrected (114):* this does not show that the loss goes on level error that is harmless to acts. The finite centring draws bias this ratio towards 1, too little to matter here.
    - *Not separated yet:* (a) too few rows, or an actor and net that keep moving; (b) the lesson, which pays for level and act part alike; (c) the form V = h·f(s, h/1000), set by hand, in which 2 and 10 turns to go are almost the same input. (c) could explain the loss at 3 to 10 turns and not by itself the loss at 1,000.
+
+114. **When claims about acts come through the level, the act error is the roughness of the level's ERROR over the landings of one act's noise** (Astra; checked by hand). F the learnt level, f = F − V, y the real landing, Q̂ = r̂ + F′(ŷ), d = r̂ − r + F′(ŷ) − F′(y) the body's part, m = E_aQ̂ − F, A the true advantage, η = Â − A.
+   - *Exactly:* η is f′(y) + d less its mean over acts, so C = ½ΣE[(f′(y_a) − f′(y_b) + d_a − d_b)²] for two independent ordinary acts. With an exact body, C = ΣE Var(f′ | present). A rough F that matches V does no harm; a rough f does.
+   - *The raw one-turn miss* B = Q̂ − F has B − A = m + η, so ΣE(B−A)² = ΣE m² + C. But A is not seen, and ΣE B² = ΣE m² + ΣE Â²: at the same m, claiming no act differences at all lowers the raw loss by all of ΣE Â².
+   - *The miss measured in 113* is a third thing: b = d − m′(y), tomorrow's level-equation error. With g = f + m, Σν² = C + ΣE Var(g − g′|start) − 2ΣE ηg′, and the last term can have either sign. So Σν² is not "C plus harmless level", and a ratio below 1 says only that the misses' net covariance is negative.
 
 ## Measured on saved lives
 
