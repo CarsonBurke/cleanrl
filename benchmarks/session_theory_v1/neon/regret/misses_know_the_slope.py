@@ -16,6 +16,10 @@ How it will be read (fixed before the run; L = 32 is the main row, since a singl
   fresh below nought, tape near nought       : the fit hides it on its own rows; it takes rows not taught on.
   both near nought with a tight spread       : not a first-order fault; it lives at the new places (or the bend).
 Guesses: fresh OWN at L=32 about -400 (59 has -600 for the finite step); tape OWN about -150; TWIN about .75 of OWN.
+"OWN plain" (Astra, added before the run; not the grade): the later misses without the act term, r + V' - V. The act
+term has a mean of its own where acts are clipped, and on the tape it also holds the drift of the rule. The fresh plain
+row is the clean read of the critic part. On the tape the rule was another and the step was picked from this same noise,
+so tape against fresh alone cannot tell "hidden by the fit" from "another rule".
 Null: the same sums with the noise of another episode (all lives share one noise stream, so lives are not
 independent on the tape; the null's spread includes that).
 
@@ -361,9 +365,9 @@ def main():
     keep = {}
     print("\nSums an episode for the .1 step, first order. 'own turn' = the critic's promise read off real landings; L = later misses. mean +- SE over lives (median)")
     for nm, D, M, O, Zu, eps in (("tape all 40", DT, MT, OT, ZT, slice(0, nE)), ("tape last 10", DT, MT, OT, ZT, slice(nE - 10, nE)), ("fresh 48", DF, MF, OF, ZF, slice(0, EPF))):
-        for who in ("OWN", "TWIN"):
+        for who in ("OWN", "TWIN", "OWN plain"):
             def both(Zq):
-                return sum(read(D[c][:, eps], M[c if who == "OWN" else 1 - c][:, eps], Zq[:, eps], O[c if who == "OWN" else 1 - c][:, eps]) for c in (0, 1)) / 2
+                return sum(read(D[c][:, eps], (O if who == "OWN plain" else M)[1 - c if who == "TWIN" else c][:, eps], Zq[:, eps], O[1 - c if who == "TWIN" else c][:, eps]) for c in (0, 1)) / 2
             v = both(Zu)
             per = v.mean(1).cpu().numpy()                                       # (J, 1+L)
             within = (v.std(1) / v.shape[1] ** .5).cpu().numpy()
