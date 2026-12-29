@@ -1905,6 +1905,18 @@ The user's line: weight updates as regret, short experience of regret carried to
    * It carries to ever smaller writes, not to longer delays: here every answer is paid at once. It also needs θ and the memory to keep resolving; a fixed finest grain ends it.
    * Supplied, and this is the whole content of the tie: that |X| is the right quantity, a calibrated belief, and the linear form. A critic given (left, right, T) raw would have to find it. Whether a net's memory has such a quantity for our body is open.
 
+181. **The exact condition for a lesson to carry over, one turn of the chain** (Astra; lead checked). x = (obs, memory before the write). Write Q_h(x, a) = B_h(x) + c_h(x)·q_h(z(x), a), c > 0: B a level common to all acts, c the unit, z what the critic shares across memories. With x′ the landing and write that follow and a′ the act issued there, let
+
+     R_x^a = E[(pay + B_{h−1}(x′) − B_h(x))/c_h(x)],   K_x^a(D) = E[(c_{h−1}(x′)/c_h(x))·1{(z′, a′) in D}].
+
+   Then q_h = R_x^a + ∫q_{h−1} dK_x^a. Memories with the same z may share act contrasts, whatever the later heads are, iff the differences R^a − R^{a₀} and K^a − K^{a₀} are equal for them, for every act.
+   * c is the reward norm of 164, here also allowed to change from turn to turn. c′/c weighs the next head against today's: it takes the place a discount would have, but follows from the units. B is the part that costs nothing in a contrast today; it still has to be carried, since tomorrow's level can depend on today's act.
+   * It is a statement about the body and the program, to be shown or tested. Giving two memories the same z in a net is no evidence for it, and closing the recursion does not give coverage.
+   * What looks enough and is not. The size of 171's response F: two answer states issuing N(b, 1) and N(−b, 1) have the same F, and the same write moves their pay by +d and −d. The signed response of the acts: fails if the body pays the opposite way in the two places. The same total stake: a write that makes the next output +1 and the one after −1 gains 1 under pays (2, 1) and loses 1 under (1, 2).
+   * So length of reuse does not reduce to one number. When the pay comes, and how the acts respond at each turn, both count. That is the exact form of the question about ℓ.
+   * 180 satisfies this with z = |X| and constant c.
+   * Relatives: homomorphisms and bisimulation of decision processes, with a unit added.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
