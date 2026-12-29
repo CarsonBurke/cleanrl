@@ -1696,6 +1696,33 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *η is not derived.* With exact worths larger is always better. A finite one must come from switching costs, a stated law of the error, or a real KL limit.
    - *What is left.* Bodies that reveal something out there and bodies that do not look alike until the act is tried. Only what is believed beforehand about untried acts can make trying them worth it. So the belief must stay open where nothing was lived; a critic that extends near lessons with full confidence breaks this.
 
+162. **A critic that sees whether the question is still open can learn, from pay alone, when trying is worth it** (Astra; lead checked by exact enumeration). One life of M questions with two turns each. A hidden fair sign H is already known from an earlier cue with chance 1/2. A posted pay z is −2, −1/2 or +2, equally likely. Act 1 earns z and shows H, act 0 earns 0; then the answer pays vH, v the belief's mean. Critic Q = a z + f(O, a), O = "still open", f the least-squares fit to the real pay that followed (0 where nothing was seen); take the larger. No bonus, no imagined outcomes, no designated first tries.
+   * Exact regret to Bayes: (3/4)[1 − (5/6)^M] − (1/12)[1 − (1/2)^M] < 2/3 for every M. Any chooser that sees only z and what the earlier questions held loses at least M/12.
+   * Why no act has to be forced: the +2 questions get tried for their own pay, and teach what trying does. The cost is the wait for one. If +2 has chance p and −1/2 chance q, the open part is q[1 − (1 − p/2)^M]/(2p); at p = 0 it is Mq/4, so without that overlap the loss is again linear.
+   * What the input must hold: the mean pay each act leads to after the real write, up to a common level. How unsure the forecast of the next signal is does not suffice. Two commands with equally uncertain signals, one showing H and one an unrelated bit, differ by a whole unit of later pay; merging them loses .25 a question. The input must say how this landing would change what the later act needs.
+   * Given, not learnt: how signals are read into the belief, the right answer, that z adds, and that one f serves all questions. If questions share no f, nothing carries over. Nats of prior do not convert to pay at a fixed rate: one bit can be worth order √M.
+   * Neighbours: costly feature acquisition by Q-learning (Janisch et al. 1711.07364), greedy learning under enough context diversity (Bastani et al. 1704.09011), RL² and variBAD (which train over many tasks), PeVFA (2010.09536). The worked numbers are ours, the general idea is not new.
+163. **Critics for 30 and 100 turns (job 50126, Neon), with a cheaper ruler.** Ruler: every turn of the 1,000 saved episodes, exact score of the clipped act, a critic of the state alone (from other episodes) as baseline, so no bias from the baseline. It agrees with the fresh-simulator ruler at 10 and 30 turns. Direction (cosine) averaged with equal weight over the four lives:
+
+     | lessons | 30 turns, 900 ep | 30, 100 ep | 100 turns, 900 ep | 100, 100 ep |
+     |---|---|---|---|---|
+     | reach 30, real pay | .82 | .78 | .64 | .64 |
+     | reach 30, ten real turns then itself | .76 | .74 | .60 | .60 |
+     | reach 30, one real turn then itself | .67 | .65 | .58 | .53 |
+     | reach 100, real pay | .63 | .65 | .57 | .67 |
+     | reach 100, ten real turns then itself | .76 | .73 | .65 | .66 |
+     | reach 100, one real turn then itself | .70 | .73 | .62 | .64 |
+
+   * At 30 turns real pay over the reach is best among the reach-30 critics in every life with 900 episodes. It mends .58 ± .06, and .51 ± .08 from 100 episodes, about one life of steps (pooled).
+   * At 100 turns the pooled table favours one real turn (.74, mends .59) over all the others. That is one life: life 3 holds 634 of the 734 pooled squared slope. There one-turn lessons get .78 against .24 for real pay; in the other three lives they do not lead. With equal weights no way of teaching stands out at 100. "One-step lessons win at long reach" is not shown.
+   * A reach-30 critic points about as well at the 100-turn slope as critics taught for 100, but at a third of its size.
+   * The 900-episode critics were trained on 900 of the 1,000 graded episodes, the 100-episode ones on 100. Fresh episodes are still needed for the 100-turn column. All of this is for an actor held still.
+164. **Small questions teach large ones exactly when the critic is taught in units of the stake** (lead; checked by exact enumeration to M = 6). Take 162 and multiply all pays of question n by a known stake c_n. Fit f to pay divided by c_n, and act on c_n(a z + f). The choices are those of 162, so regret = Σ c_n [(5/6)^n + b_n]/12, with b_n = [(5/6)^n − (1/2)^n]/2.
+   * With stakes growing as gⁿ: total regret stays bounded iff g < 6/5, and the share of the stakes lost goes to 0 for every g. After 40 questions at g = 2.5 it is .00012.
+   * Fit the same f to raw pay instead. For g > 2 the average of past stakes is always under half the present one, so at z = −1/2 it never tries an open question. It loses exactly 1/12 of the stakes for ever (enumerated: .0833 at M = 1, 3, 6). Same data, same critic; only the unit differs. For g = 1.1 the two agree up to M = 6.
+   * This is the reward norm τ at work, and one exact reason small experience of regret can teach large: the relation between openness and later pay is the same once the unit is divided out. That sameness is assumed, not found (item 15).
+   * The same holds if c_n is the number of later turns ℓ that reuse the answer, provided the price scales too. If the price does not scale, or one look settles only part of the answer, worth per reuse changes with ℓ and exact carrying-over fails; the critic must then see ℓ.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
