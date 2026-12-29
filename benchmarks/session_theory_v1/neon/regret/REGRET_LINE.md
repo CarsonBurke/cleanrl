@@ -1604,6 +1604,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *When it does buy something* (Astra). Let the body really carry z: z′ = λz + (1−λ)X, pay βX + θz + noise, commands X fair and Gaussian. Then the one-turn likelihood of actual pay teaches β, θ and λ, and with h pays left the command's slope is β + θ(1 − λ^{h−1}): far effects are read from near ones without waiting for them. What is learnt is a shared law of what a push does later.
    - *Verdict.* Short experience reaches long effects only through such a tie: a law of the body, or places that are alike. One objective gives all the parts in this order: the forecast score of what is lived teaches the belief; pay over the life, under that belief, prices the write. The forecast score alone never says to seek pay, and a perfect slope alone gives no step length (110).
 
+151. **How far to move when the critic's error is moved by the write itself** (Astra; checked by hand and on 200,000 drawn lives). Program weight u, unknown best weight θ, regret H(u − θ)²/2 a turn with H known. Premise: a row reads y = H(θ − u) + ce + ε, and the critic's error goes e′ = ae − Dd + η, d = u′ − u, D known, (ε, η) fresh and jointly Gaussian.
+   - *The write.* Track (θ, e) together by the exact filter, tell it the known push −Dd, and set u′ to the new mean of θ. If u was the old mean, the move is the gain times the surprise. No learning rate is left over.
+   - *Speed costs no knowledge here.* The push is known, so it can be taken out of the readings, and what is learnt is the same for every write. Regret splits into H/2·[spread of θ + (u − mean)²]: going all the way at once is best at every turn. Slowing the actor "to let the critic keep up" only loses.
+   - *Not a cause of 147.* There the actor was frozen; what moved were the critic's own values. Nothing measured so far shows how much a moving actor adds.
+   - *Limits.* H and D known, a straight-line reading, Gaussian noise, and knowledge that does not depend on the acts chosen. If D is not known, or a write changes what is seen, speed can cost knowledge.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
