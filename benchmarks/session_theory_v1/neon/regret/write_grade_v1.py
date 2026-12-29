@@ -10,8 +10,13 @@ over states of J' w), then compared:
 Squared norms come from products of independent halves of the states, so noise does not inflate them.
 Critics: 'all' (50108: every row teaches h to 30), 'slope'/'plain' (50111), 'A avg' (50103, whole-life one-step critic).
   'body' = body model alone, value 0 after the first turn: what a critic knowing only the next pay would do.
+Every arm holds the same body part h, so a high cos can hide a critic that makes things worse (Astra). With c = ghat - h:
+  mends  (2<g-h,c> - |c|^2) / |g-h|^2: share of the body's squared slope error the critic takes away. 1 = all, 0 = none,
+         below 0 = worse than no critic. Added before the run; it outranks cos. Lead's guess for 'all' at k=10: .3-.7.
+  adds   <g,c> / <g,h>: first-order gain the critic adds at the same step size, over what the body alone gains.
+All in plain weight units (a Euclidean step); a natural-gradient step could rank the critics otherwise.
 Guesses before the run: cos at k=10 for 'all' >= .7 (60%), 'body' <= .4 (60%); 'A avg' at k=100 .3-.6 (50%).
-Reading: cos >= .7 while C/S ~ 1 means our single-act grade was the wrong ruler for this k.
+Reading: cos >= .7 and mends >= .5 while C/S ~ 1 means our single-act grade was the wrong ruler for this k.
 """
 import os
 import time
@@ -100,10 +105,19 @@ for k, names, nb in ((3, [n for n in crit if n != "A avg"], 16), (10, list(crit)
         st = torch.cat((st, p), -1)
         return st[:, 0] / (st[:, 1].clamp_min(1e-12) * st[:, 2].clamp_min(1e-12)).sqrt(), (st[:, 2].clamp_min(0) / st[:, 1].clamp_min(1e-12)).sqrt()
 
+    def gains(x):  # x[0] true, x[1] body alone; pooled over lives
+        ip = lambda u, v: ((u[0] * v[1]).sum() + (u[1] * v[0]).sum()) / 2
+        g, h = x[0], x[1]
+        return torch.stack([torch.stack(((2 * ip(g - h, q - h) - ip(q - h, q - h)) / ip(g - h, g - h), ip(g, q - h) / ip(g, h))) for q in x[2:]])
+
     c, z = cos(stats(tot / nb))
+    gn = gains(tot / nb)
+    gj = torch.stack([gains((tot - b[i]) / (nb - 1)) for i in range(nb)])
+    gs = ((nb - 1) / nb * (gj - gj.mean(0)).square().sum(0)).sqrt()
     jk = torch.stack([cos(stats((tot - b[i]) / (nb - 1)))[0] for i in range(nb)])
     se = ((nb - 1) / nb * (jk - jk.mean(0)).square().sum(0)).sqrt()
     print(f"k={k}, {nb * M} states a life ({time.time() - t0:.0f}s)   true |g|^2 " + " ".join(f"{v:.3g}" for v in stats(tot / nb)[0, 1].tolist()))
     for i, n in enumerate(names):
-        print(f"   {n:6s} cos " + " ".join(f"{v:.2f}" for v in c[i, :L].tolist()) + f" | pooled {c[i, L]:.3f} +- {se[i, L]:.3f} | size {z[i, L]:.2f}", flush=True)
+        print(f"   {n:6s} cos " + " ".join(f"{v:.2f}" for v in c[i, :L].tolist()) + f" | pooled {c[i, L]:.3f} +- {se[i, L]:.3f} | size {z[i, L]:.2f}"
+              + (f" | mends {gn[i - 1, 0]:.3f} +- {gs[i - 1, 0]:.3f} adds {gn[i - 1, 1]:.3f} +- {gs[i - 1, 1]:.3f}" if i else ""), flush=True)
 env.close()
