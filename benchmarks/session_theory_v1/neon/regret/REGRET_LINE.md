@@ -2098,6 +2098,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    * **Pay and grade disagree, and that is not explained.** At episode 24 the slope was .20 at 100 turns and .28 at 30. Pay plus the value at the real landing did better (.43, .48). Either a weak slope is enough where it counts, or the grade at one frozen moment misses what drives the gain, or the gain comes from something else that differs from plain, such as the 512 rows. Not to be credited to steering yet.
    * It has no memory input, a top reach of 100, an even draw over reaches and fixed act noise, all set by hand. By 162 and 178 it cannot price finding out. It tests a critic, not the full problem.
 
+198. **How one life can teach the reading of 196 with no feature named** (Astra; lead checked the proof and tried to break it, `delayed_pool_check.py`).
+   * Forecast the real pay Y at delay j from memory before the write, the act and j, before Y arrives. Write the forecast as level u(memory, j) plus an act part whose mean under the rule that issues acts is 0. Then for every setting of the weights the expected extra square splits into (u − E Y)² + (act part − [E(Y | act) − E Y])². The second target is a row of 196, all later writes included. So **a plain square loss on real pay already asks for that reading**, and nothing has to say what in memory matters. A net on (memory, act, j) without this split has the same best answer; the split only shows what is being learnt. Whether an optimiser finds it is another matter (191).
+   * What it costs in one life: pool learning programs i (each may train its own encoder on all labels that have arrived) with weights ∝ π_i·exp(−η·losses arrived). With pays and forecasts in [0,1], d = j + 1 and η = 1/(5d), on every tape
+       pooled loss ≤ loss of program i + 5d·log(1/π_i).
+     No split of the data, no independence. After subtracting pure luck this bounds the summed squared error of level and act effect together.
+   * Finding the reading thus costs about delay × length of its description, and the factor of the delay is needed: one hidden bit repeated through a block is missed the whole block.
+   * It promises no tie: if no short program forecasts well early, the bound is large. A net is not shown to match the pool. An exception that comes once, late, is paid for before it can be learnt.
+   * This is about forecasts, so 189 applies: it bounds errors on the course lived, not those of the working out off it.
+   * In Lean: `SharedGain.no_mode` (194), `SharedSpread.grows` (the runaway of 195 at every copy speed), `ForecastUnit` (the unit of 195).
+   * Tried on a fixed actor (lead, one repeat): critic = level net + act net centred over 8 of today's acts, lesson = pay + level at the next place, unit of 195, 37,200 updates. Mean of the six cosines .69 against .66 for one plain net half the size; .74 was guessed. So the mixing of level and act effect is not the main brake, and this split is not worth carrying for that reason.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
