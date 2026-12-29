@@ -1784,7 +1784,8 @@ The user's line: weight updates as regret, short experience of regret carried to
      | 50 | 11 19 31 4.5 | under 1 |
 
    * Guesses held (one episode .002–.02; fifty > 2). By the rule fixed beforehand (ten episodes back empty within 30 turns, in all four lives), nothing here guarantees that a critic may use its whole life unless it is told which actor wrote each row. An empty bound is not a measured harm: in 152 one episode of drift moved ten-turn worth by at most .04, fifty by 1.1.
-   * The straight line is a floor. An actor that wanders is further from its recent past than this.
+   * The straight line is neither a floor nor a ceiling for a given age (Astra; my first text said floor). The actor may have made its whole change early and then stood still, or have wandered. So these are the figures for an evenly spread change, not guarantees for the real life.
+   * A summary that forgets part of the write, to first order (Astra, `FutureCredit.lean`). Let δ be the forgotten part and r = d·(s − l). What is dropped along the way from "no δ" to δ starts as E[v_W·∇E Y], v_W = E[rδ | W]. Its largest square per unit E Y² is E[v_W′F v_W]. The average is taken before squaring, so a large forgotten write can cost nothing at first order; it may still cost at second order.
 
 172. **Telling the critic who acted repairs the size of effects from old rows, not clearly their direction** (jobs 50131–50134, `told_actor_critic_v1.py`). Supplied course, not an agent: 50 actors on the straight line from episode 50 to today's each live one real episode. Critics for today's actor, real pay, reach 30; graded at 30 turns on episodes none of them saw. Equal-life means over three repeats (new births, episodes, draws):
 
@@ -1800,7 +1801,24 @@ The user's line: weight updates as regret, short experience of regret carried to
    * A first run gave a bare pass for the told place (2.0 SE of the ruler only) and a fail for the told act, the main arm. The repeats, with their rule fixed before them, do not confirm the pass: over "not told" the cosine gain is .065 ± .043 (SE of repeats). Over the last 10 it is .17 ± .01.
    * The size gain is clear: mends +3.5 ± .2 over "not told", in all four lives. But it only comes up to the body alone (0). None of the old-row critics is useful as it stands.
    * A likely reason for the wrong size, not tested: along the path the pay rises and the visited states change together, so a critic that is not told credits the states with what the better actor did.
-   * The path is smooth and short of real drift, so a real life should be harder. Guesses: fresh .74 held; told act .66, not told .62, last 10 .52 were all too high.
+   * The path is smooth and evenly spread; a real life may differ either way. Guesses: fresh .74 held; told act .66, not told .62, last 10 .52 were all too high.
+
+173. **Judging state and act makes old rows valid for one turn, but that alone does not win** (jobs 50137–50139, `old_rows_q_v1.py`; same course, ruler and three repeats as 172). The body's answer to an act does not depend on who chose it, so Q_h(s, a) = pay + Q_{h−1}(s′, today's act) holds on every old row. Equal-life means at 30 turns:
+
+     | critic | episodes | cosine | mends, lives 1–4 | mends, mean |
+     |---|---|---|---|---|
+     | V, real pay over the reach | 50 of today's actor | .72 | .73 .53 .39 .65 | .58 |
+     | Q, one turn then itself | 50 of today's actor | .58 | .66 .60 −.24 .69 | .43 |
+     | Q, one turn then itself | 50 old | .48 | .55 .40 −1.0 .40 | .09 |
+     | V, one turn then itself | 50 old | .56 | .46 −.37 −1.0 −.21 | −.29 |
+     | V, real pay, told the age | 50 old | .50 | .34 −.20 −.94 .51 | −.08 |
+     | V, real pay, not told | 50 old | .43 | −2.0 −4.4 −4.6 −3.4 | −3.6 |
+
+   * The rule fixed beforehand fails: Q on old rows does not beat "told the age" (cosine −.02 ± .08) or "not told" (+.05 ± .06).
+   * Where the loss comes from: with rows of today's actor, learning one turn at a time from its own moving value already costs .15 ± .03 of cosine. Old rows cost about another .10. The first part is the trouble of 147, not of old rows.
+   * In lives 1, 2 and 4 Q on old rows does mend .40–.55 of the error against .53–.73 for fresh rows. In life 3, whose acts changed most (171), every old-row critic hurts, and Q hurts even on fresh rows. This split was seen after the fact.
+   * Guesses: fresh .73, q1_fresh .62, told age .51, untold .44 near; q1_path .55 too high, v1_path .48 too low.
+   * Open: Q on old rows with finished lessons, reach by reach (141), which would take away the first loss.
 
 ## Measured on saved lives
 

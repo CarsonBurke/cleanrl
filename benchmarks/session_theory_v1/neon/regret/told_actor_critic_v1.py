@@ -9,8 +9,7 @@ today's (after 100) each live one real episode. Critics for TODAY's actor, reach
   fresh               50 episodes of today's actor (what old rows would be worth at best)
 Grade: steering at 30 turns on the 1,000 saved episodes of today's actor (163's ruler; no critic here has seen them).
 Same births, steps and draws for all arms. By hand: width, steps, learning rate, reach 30, act noise.
-The straight line is smooth and a floor on real drift, so telling is easier here than in a life: a failure here is telling,
-a success must still be shown on a real life. Within one path told_age carries as much as any description of the actor.
+The straight line is smooth and evenly spread, which a real life need not be: a success must still be shown on a real life. Within one path told_age carries as much as any description of the actor.
 
 Main number: cosine with the true slope, equal weight per life; differences with paired jackknife SE over 20 blocks.
 Rule fixed before running: telling is worth taking to a real life iff told_act beats BOTH untold and recent10 by > 2 SE in the

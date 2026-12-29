@@ -4,7 +4,7 @@ Same four lives. Per-turn KL between today's act law (after 100 episodes) and th
 to the one after 50 episodes, on states today's actor lives. Laws taken before clipping, so KL is an upper bound (clipping
 can only lose information). Path KL over k turns = k * KL per turn (mean over lived states). Total variation <= sqrt(KL/2),
 so rows are nearly today's while k * KL << 1 and the bound is empty from k * KL = 2.
-Limits: straight line is a floor for the real walk; both actors read states through today's scaling (item 152); the actor
+Limits: the straight line is an evenly spread change, neither floor nor ceiling for the real walk at a given age; both actors read states through today's scaling (item 152); the actor
 is compared with none of its later learning, so this is the "no more writes" case.
 Guesses: one episode back: KL per turn .002-.02 (65%), i.e. empty after 100-1000 turns; 50 episodes back: > 2 (75%), empty
 within one turn. Reading: if ten episodes back is already empty within 30 turns, a critic using the whole life must be told
