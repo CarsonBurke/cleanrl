@@ -858,7 +858,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Contacts and hidden chance.* A kink is harmless in the mean where the map is continuous and its derivative is bounded; near the kink a body right to `eps` in level can have a slope wrong by the whole step. A jump whose place is random has slope 0 almost surely and not in the mean. And the mean derivative times the slope at the landing leaves out how the two vary together, if chance enters the landing; with a sure body, the full state and the act really made, that part is nought.
    * So one number decides: how right the learnt derivatives are along what an act really sets going. Being measured (`carried_act.py`, job 50046).
 
-70. **Measured: one act's effect does not fade along the walk, it grows; the learnt body follows it for about two turns** (`carried_act.py`, job 50046, 38 s; 23 lives, ep 39, about 360 starts a life; guesses fixed before the run).
+70. **Measured: one act's effect does not fade along the walk, it grows; the learnt body follows it, walk by walk, for about two turns** (`carried_act.py`, job 50046, 38 s; 23 lives, ep 39, about 360 starts a life; guesses fixed before the run).
    * The first act is moved by +-.02, then the standing rule acts with the same noise in every copy. Real effect from the simulator (measurement only); fitted effect from the derivatives of the learnt one-turn body taken along the real walk. Medians.
 
      | turns after the act | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
@@ -873,6 +873,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *What it means for 69.* There is no fading `rho` on single walks, so its good case does not hold here. The slope of worth that the actor needs is one of a MEAN over noise. A long product of derivatives along one walk does not give it, however good the body.
    * *What it does not say.* It does not refute a one-turn slope lesson. That uses one derivative (cosine .99, pay .96) and then the critic's own slope at the landing, which is already a mean. But its targets may be large and rough, and any error in the critic's slope is passed on by the same growing factors, to be cut only by averaging over rows.
    * *Limits.* The nudge is not vanishingly small: by 8 turns the two copies are about half a unit apart, so later real figures are no longer derivatives. The reading rule fixed beforehand spoke of the turn "where the effect has faded"; there is none, so it gives no verdict.
+   * *It could not have given one* (Astra; checked by hand). Agreement on single walks does not grade the MEAN slope. With a start `H = +-1` seen and a later fair sign `U`, the true slope on a walk is `H + 3U`. A fit `H - 3U` has every mean right and correlation -.8; a fit `-H + 3U` has every mean reversed and correlation +.8. To grade the mean, follow two walks with separate later noise from each start and multiply across them. By the spreads seen here that could be read to about 4 turns with these 8,000 starts, and is drowned by 8. Not run: the slope lesson's own real gain is the more direct test.
 
 ## Measured on saved lives
 
