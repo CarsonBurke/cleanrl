@@ -1412,7 +1412,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *What acts really ask of the misses.* For any centred act test z_t and act weights λ_t, exactly ΣE λ_tz_t(B_t − A_t) = −ΣE m_t·Σ_{i<t}λ_iz_i. Each miss has to be judged by all EARLIER acts that led to it, and no weighting of single rows can do that in general. Falling weights can be arbitrarily bad (first sign x, last pay x, levels constant by age: C_w = w₀ while D_w = w₁).
    - *Reading (lead).* The right side is a running trace: carry forward the sum of past act tests and multiply it by today's miss. That is the suffix lesson written turn by turn, with no window and nothing stored but the trace (known ground: eligibility traces). With the realised miss δ_t it has the same slope as the suffix lesson on every path (baseline V̂ + m), so the same noise; only the true conditional mean m_t in its place would change that.
    - *The suffix lesson is different in kind.* With exact centring its population objective IS C − S, so in that example it lands on the right answer. It pays with noise, and does not cure a class that cannot express the act effects, a wrong body, or poor fitting.
-   - *Measured (job 50099, `one_step_miss_v1.py`): not what binds here.* On real landings the live critics have ΣE δ² = 7–11 S at k = 10 and 1.7–4.9 S at k = 1,000, far above the floor (about .1 and below .1). Their misses are large and mostly cancel: a coarse fit, not a hidden slow pattern.
+   - *Measured (job 50099, `one_step_miss_v1.py`): not what binds here.* On real landings the live critics have ΣE δ² = 7–11 S at k = 10 and 1.7–4.9 S at k = 1,000, far above the floor (about .1 and below .1). Their misses are large and mostly cancel: a coarse fit, not a hidden slow pattern. Qualified (Neon): with averaged weights (job 50103) the misses at k = 100 and 1,000 fall to about .2–1.2 S in most lives while C/S stays near 1, so C exceeds them there; far ahead, agreeing misses are part of it.
    - *Prediction, before the result.* If agreeing misses are what blinds the critics in 131, the suffix arms should do clearly better at k = 10 and 100 with 1M rows. If they do not, the net, its fitting or the noise is to blame.
 
 133. **Three ordinary suspects cleared, and what overlapping suffix lessons cost.**
@@ -1438,6 +1438,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *The critics are still at fault at 10.* They leave .98 where .25–.37 is allowed.
    - *Lead's guesses:* line above .9 at 3 and 10, above .7 at 30, one set of slopes above .7 at 10: all wrong. One set below .4 at 100: held.
    - *Limits.* Four starts a life (two at 100), one run, one noise size. Each turn is the first of its walk, so shares are for acts exactly k turns before the end. What is left after products of two may still be smooth.
+
+135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. The allowed floor is .25–.37 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows.
 
 ## Measured on saved lives
 
