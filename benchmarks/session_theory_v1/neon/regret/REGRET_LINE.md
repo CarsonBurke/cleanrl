@@ -2170,6 +2170,7 @@ The user's line: weight updates as regret, short experience of regret carried to
      Nothing is paid per delay as such: what counts is how many paydays one row can revise at once. In 198's hidden bit K² = d, giving .35d where at least .25d is needed. A reader not consistent with itself adds its own foreseeable part to the root of this.
    * *All delays small does not make their sum small* (Astra). Hidden sign H, a sign z issued once, then T pays, each a coin of bias zH/√T. Against a reader told H, the squared error summed over delays is 1/4 and that of the whole-life effect is T/4, though K² < 4. The actor needs the whole-life effect, so the price must be asked for the sum itself: there one row's push on the total forecast takes the place of L.
    * *What it doesn't give.* b_t is a mean and can't be read off one row; the squared one-turn miss holds it plus plain luck. A net must still earn its consistency, and that at memories still to come, which is the open question of 199. π and L are premises, not measured.
+   * In Lean (`PaymentRevisions.lean`, rebuilt by the lead, finite worlds): the identity, the allowance and the joint price for all paydays, taking the link from belief gap to forecast gap (Pinsker, chain rule for KL) as given. K² is at most the greatest row sum of L times its greatest column sum. Written out in `PaymentRevisions.md`.
 
 204. **Split the life forecast in two: going on as now, and what is still to be gained** (Neon; lead checked, with two limits and an estimate).
    * *The split.* Forecast of all later pay = Q^rem (pay of the rest of the life if today's rule were held) + G (the rest). Put into 203, if the first part has no foreseeable revision, then
@@ -2187,6 +2188,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *In HalfCheetah* the body adds no luck of its own. If replay draws are counted as acts, the third term is 0: every squared surprise about the whole life pays for uncertainty about the body, at the start or in what an act does. It needs no range, no reach and no unit, and what acts teach is inside.
    * *It ties to the user's question on surprise and confidence.* Surprise at the life forecast is not a bonus to be added; its expected size is the gap to an agent that knows the body, on the same course.
    * *Limits.* It is an average over the belief, true for right conditional forecasts only. A net's jitter also makes revisions and is not ignorance. The gap is to a told agent on the course lived, not to the best course. It is no rule for choosing acts.
+   * In Lean (`ToldBody.lean`, rebuilt by the lead), also for a tape cut short. Its premise is stronger than 203's: here both forecasts must be right conditional means, there any reader will do and its drift is charged.
 
 ## Measured on saved lives
 
