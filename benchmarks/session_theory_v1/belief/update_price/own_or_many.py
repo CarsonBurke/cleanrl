@@ -200,7 +200,7 @@ def main():
     m = rule_(norm_(S))
     e = SIG * torch.randn_like(m)
     g = plain(S, m, e)
-    unit = {"plain": g, "bent": bent(S, m, e, g)}
+    unit = {"plain": g, "bent": torch.cat([bent(*part) for part in zip(*(y.split(125, 1) for y in (S, m, e, g)))], 1)}
     alike = torch.cosine_similarity(unit["plain"].flatten(1), unit["bent"].flatten(1), dim=1).view(J, C).mean(0)
     unit = {k: 1 / v.square().mean((1, 2), True).sqrt() for k, v in unit.items()}
     size = torch.tensor([z for _, z in WAYS], device=dev).view(1, K, 1, 1)
