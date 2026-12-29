@@ -205,3 +205,43 @@ For the speed body take two command coordinates and
     α = +.8 or −.8.
 
 All commands used on the first axis, even large ones selected from earlier readings, have identical joint laws for either sign. The second-axis marginal is also the same. After the first axis reveals θ=y the two laws price a unit second-axis push at ±.8 G_h y before known cost. The record learns the magnitude of the first response exactly and nothing about which signed relation applies. Grading many distances down the original direction cannot repair an incorrect belief about that relation.
+
+## 7. A moving reference and a selected comparison
+
+Two changes can be conflated when applying the correction to a life that learns.
+
+**The reference changes.** In (8) the pinned origin is part of the stipulated prior. If the actual reference becomes u, subtract its learned value y. Under P the expected unknown push advantage of u+x over u is then
+
+    G_h (1−exp(−λx))(b−y).
+
+When y>b this gets more negative with distance. Re-anchoring the law as if it had been born at the successful command would silently change the law. In the speed body a single distant mean cannot converge simultaneously to two unequal current reference values. A zero conditional increment beyond a moving outermost reading is possible under a different law, for example independent centered spatial increments on that ray. Under a general feedback policy, changing the reference can also change all subsequent actions.
+
+**The question is selected after news.** Fix a comparison D(x) defined in the true body, with the **same** frozen reference throughout. The question x can contain a place, age and supplied command. Write μ_j(x) for its conditional mean given the learner's information at j. A later question X may depend on all information available just before its answer is observed. Include in that information any private selection coin, but not the response. Then
+
+    E₀[D(X)−μ₀(X)] = E₀[μ_t(X)−μ₀(X)].                                      (14)
+
+This is conditional expectation at t applied to the question now selected. For each fixed x the expected revision is zero, yet the right side of (14) can be systematically positive. For a law over bodies, a conditional expectation of frozen worth must still be updated with the news used to select which comparison to make.
+
+Take a fixed unknown fair sign θ. A pays zero and B pays θ−¼. The initial correct mean lead of B is −¼. A subsequent free signal reveals θ and the program takes B only when θ is positive. Initial forecasts at the selected commands average −⅛ and actual pay averages +⅜. The old belief has made no error about any predesignated command under its information.
+
+There is an exact scale for this effect in a linear-quadratic problem. Let the last pay be u′θ−u′Ku/2 with known positive definite K, and m_j,C_j the conditional mean and covariance of θ. For a supplied old command u₀ and later command u_t satisfying Ku₀=m₀ and Ku_t=m_t, direct substitution gives
+
+    μ₀(u_t)−μ₀(u₀) = −½ ‖m_t−m₀‖² in K⁻¹,
+    μ_t(u_t)−μ_t(u₀) = +½ ‖m_t−m₀‖² in K⁻¹.
+
+Here μ prices the last pay. The expected magnitude is ½ tr[K⁻¹(C₀−E₀ C_t)] by total covariance. These formulas require the stated interior relations. For arbitrary supplied motion d=u_t−u₀ the difference of the two forecasts is d′(m_t−m₀) regardless of those relations. In one Gaussian write with d=d₀+Lν, where d₀ and L are fixed before the observation, the expected revision is tr(L′CH′) by (2) for nonsingular S, with the same trace on the supported range if S is singular.
+
+More generally if D(x)=a(x)+b(x)′θ, the actual posterior revision of a selected question at t for one linear-Gaussian law is
+
+    μ_t(X)−μ₀(X) = Σ_{i<t} b(X)′ C_i H_i′ S_i⁺ ν_i.
+
+For a mixture there is also the change of weights in (3). This uses the actual prior innovations once. One can apply the difference to a held reference's leads at each visited history. Comparing its initially frozen forecast against a later adaptive course can reveal a large shortfall even under an exact initial law. Reconditioning first, and then scoring the next raw row, is the required correction. Treating the delayed shortfall as another independent likelihood factor would count the evidence twice and can penalize a correct law.
+
+The signed action errors in equation (1) of AstraLevelOrChoice.md concern a fixed body and a frozen point forecast. Equation (14) explains why their **direction on the selected course** need not show a failure of the initial distribution over bodies. What a pre-command life-value critic should predict, what a fixed-reference policy is worth, and what the agent learns between selecting two questions are separate conditional quantities.
+
+**Places select too.** Suppose b is a completely fixed later policy, p is the frozen reference, θ is the unknown fixed body, and d^b_θ(x) is the expected mass of visits under b to x=(age,place,command). On a finite space the expected shortfall of old posterior mean leads, given the earlier information, is exactly
+
+    E₀ Σ_x d^b_θ(x) [A^p_θ(x)−E₀ A^p_θ(x)]
+       = Σ_x Cov₀(d^b_θ(x),A^p_θ(x)).                                         (15)
+
+The inner E₀ at a specified x does not condition on reaching it. This covariance can be nonzero without a changed command. A fair sign θ sends the body to place s=θ. Last pay is u sθ, the reference issues 0 and the other policy always issues 1. At either place specified independently of θ the initial mean lead of 1 is zero. At the place reached it is always one. An entire fixed rule's predicted starting return, averaged jointly over its visits and the body, is a valid forecast. Replacing every lead in that comparison by its separate initial mean at the later place is a different operation.
