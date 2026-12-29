@@ -1751,6 +1751,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    * So a critic that learns through its own summary trades noise for a bias that does not fade, and pay over the reach is what can expose that bias. Compare 145, where the best mix depends on exactly these two sizes. In 163 real pay beat own values at 30 turns, which would fit a summary or value error that costs more than the noise there, but moving lessons (147) would give the same picture.
    * Known relatives: mediation (front-door) estimates and surrogate outcomes in statistics. The state value in one-step learning is the same split.
 
+169. **What the split drops, and a reading that survives one wrong fit** (Astra; lead checked by hand and numerically). At a given past, s is the act's centred score, W what the landing and the write kept, Y later pay, m(W) = E[Y | W], l(W) = E[s | W].
+   * E[sY] = E[l m] + E[(s − l)(Y − m)]. The last term is exactly what learning through W leaves out. It is 0 if W carries all of the act's effect on later pay.
+   * In that case D = s m̂(W) + l̂(W)(Y − m̂(W)), with both fits held before the row, has bias E[(l − l̂)(m̂ − m)]. Either fit being right is enough. With both right, Var(sY) − Var(D) = E[Var(s | W) Var(Y | W)]: the pay noise times the part of the score that W has forgotten.
+   * If W misses something, the bias above gains minus the dropped term. The product (s − l̂)(Y − m̂) can be read on later lived rows, only for the acts really taken and only as finely as the pay noise allows.
+   * **Where it can help here** (lead). The saving needs W to have forgotten part of the act. The next body state nearly gives the act away, so with W = the next state l ≈ s and D is about the plain reading: almost nothing is saved. One-step learning is quieter there only because it drops the second term, and it pays for that with the error in m̂. The weights are different, since each write is merged with many others. If W is the scaled sum of n equal independent scores, one act keeps 1/n of W, and D removes a share 1 − 1/n of the noise term.
+   * Limit of that: summed over all n acts in the direction the weights kept, D and the plain reading are identical. The saving is only in telling merged acts apart (checked at n = 20: contrasts between acts lose the pay noise, the common sum keeps all of it).
+   * This is the orthogonal (doubly robust) estimation identity; l̂ is the hindsight score of Harutyunyan et al. 2019.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
