@@ -1,14 +1,15 @@
 import ShortStretch
 
 /-!
-# Two ways to need less of a life: credit and sharing
+# The regret of the best learner, from what is unknown and the price of learning it
 
 `U b` is any measure of what is still unknown under belief `b` that does not rise in the mean (entropy of the right way to
-act is one).  `Γ` prices credit: at every belief *some* mixture of acts has squared mean shortfall
+act is one).  `Γ` is a price: at every belief *some* mixture of acts has squared mean shortfall
 at most `Γ` times the mean fall of `U`.
 
 1. `regret_le_sqrt`: the best learner's regret over `L` is at most `sqrt (Γ * L * U b)`.  The number of unknown choices enters
-   only through `U` (what sharing makes small) and `Γ` (what credit makes small), as a product under one root.
+   only through the product of `Γ` and `U`.  Neither means anything alone: scaling `U` scales `Γ` back.  `Γ` holds both how
+   well pay is told apart by act and how much one try says of acts not tried (Astra's counterexamples, `REGRET_LINE.md`).
 2. `short_stretch_le_sqrt`: with `ShortStretch`, learning for `k` and then holding suffers at most `L * sqrt (Γ * U b / k)`.
 3. `two_part`: if `U` splits into what ties the choices and what is left once tied, both sit under the same root.
 
