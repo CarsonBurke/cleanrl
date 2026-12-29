@@ -1075,6 +1075,18 @@ The user's line: weight updates as regret, short experience of regret carried to
    - Lean: `QuadraticEvidence.lean` has 92's exact case and the equality of squared moves. When the rule keeps up with what is known, G = ½ Σ_j E‖m_j − m_0‖² in H⁻¹: later gain is half the squared distance the belief will have moved from where it stands now.
    - *Limits.* It must be asked of a thing that stays fixed: the body's pay and next place at set probes, not the worth of a rule that changes. R = 1 is needed, not enough: a net that never moves, or one with the wrong starting belief, may pass or not be told. The mean is over what the belief allows; one body with many probes is a rough stand-in.
 
+94. **Why the body's evidence is ten times too sure of its slopes** (lead, `body_evidence_size.py`, job 50074; 23 lives, episode 39; reading rule set beforehand).
+
+   | slopes | share | true error / foretold, median slope | slopes explained by the net |
+   |---|---|---|---|
+   | all | 1 | 11.6 | .12 |
+   | smooth (steps of .02 and .005 agree within a tenth) | .49 | 10.0 | .45 |
+   | not smooth | .51 | 13.1 | .10 |
+
+   - Contacts are not the cause of the median: smooth slopes are as badly sized (guess 6, was 10). They do hold .96 of all squared slope error. Half of all slopes are not smooth at this scale.
+   - LEVELS are sized right: real over foretold miss on the next 2,000 rows .95. The rows are not counted twice either: misses 1 to 20 turns apart are not alike (−.01 to .00).
+   - By the rule the fixed features become the main suspect. But a nearer one shows: 99% of the foretold level miss is put down as noise. The body has none (set at a row the simulator gives it back to 3e−8). What is called noise is the net's own misfit: a fixed function of the place that changes fast. As noise it has the right size for levels and, by construction, no slope. As a function it has slopes of about its size over the distance on which it changes. So a belief can be right about every level it is asked and ten times too sure of every slope.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
