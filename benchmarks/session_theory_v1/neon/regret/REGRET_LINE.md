@@ -83,6 +83,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Nearly sure, nearly linear.* If each turn is linear in `d` unknowns of size at most `R` but for an error `η`, at most about `d log(1 + R² / (d η²))` episodes can hold a turn that is really news. On every other episode each turn is foretold to within about `η sqrt(d log ...)`, and `ε` is the sum over the walk of what an error of that size does to the pay after it.
    * *That last factor cannot be dropped.* With one-turn errors as small as one likes, a body that magnifies them can cost nearly the whole pay at every episode.
 
+   * *Honest forecasts are not enough* (Astra, against my guess). In judging one given way, one-turn misses with mean nought cancel to first order, and only the curvature of the worth is left. In regret they do not: the bill sets each possible body against what is expected, and which way is best depends on the body. Let one of `N` ways pay `η` and the rest nought. Every forecast can be exactly right in the mean and no worth be bent, and still nearly `η` is lost each episode until the way is found. So misses that cancel over a life say that the ways *lived* are judged well, and nothing of ways not lived.
+
    So, for a body of this kind, regret is (episodes with real news) times (range of pay), plus life times (one-turn error, times how strongly the pay after hangs on it, along the walk). That is a bound for the best learner, not yet for one that takes the best-looking way.
 
 ## Measured on saved lives
