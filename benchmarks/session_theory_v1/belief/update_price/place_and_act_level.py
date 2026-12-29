@@ -13,8 +13,8 @@ the shares of place and acts are read by one solve under the same errors.
 Guesses fixed before running (lead, 28 Dec), `level`: k above 0 in 9 of 10 lives (90%); down less upright within a factor
 1.5 of the real cost at 300 to 900 left, natural (35%), old (35%), and over a third of it in both (60%); the mean far act
 over half its cost in natural lives (30%); median place-centred score above the saved critic's in old lives (35%).
-Amended before either job had started, after a proof by Astra: k cannot move the share between place and acts, only the
-sizes can (place t, act u, a turn's error over the spell 1/I: t / (t + u + 1/I), and I falls with k); and at fixed sizes
+Amended before either job had started, after a proof by Astra: where a steady rate of the place and one of the
+acts lie on the same rows, k cannot move the share between them, only the sizes can (place t, act u, a turn's error over the spell 1/I: t / (t + u + 1/I), and I falls with k); and at fixed sizes
 over the turn's error both heads go to nought as k grows, so "goes over into the fit of the pay that followed" above
 holds only for sizes growing with k.  So the grid for A is widened to 10^6, and t and u, the belief's own variance at birth of a
 mean over the spell, are printed.  The guesses above stand as fixed; I now think the first two on price less likely (20%).
