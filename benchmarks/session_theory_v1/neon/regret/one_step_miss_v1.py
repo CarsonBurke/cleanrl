@@ -68,7 +68,11 @@ def run(name, form, P, body, grades, c0=0.0):
               f"   B2/S {f(sx / SA)} m2/S {f((L - sx) / SA)} 1/(k-1) {1 / (k - 1):.3g} pay-model/S {f(perr / SA)}", flush=True)
 
 
-run("live", "A", live["v_P0"], live["body_P0"], sv["grades"]["A_warm"][0])
-run("armB", "B", sv["vB_f0"].to(fa.DEV), sv["body_fresh"].to(fa.DEV), sv["grades"]["B"]["best"],
-    sv["c0_f0"].to(fa.DEV)[:, None])
-print(f"{time.time() - t0:.1f}s")
+if __name__ == "__main__":
+    run("live", "A", live["v_P0"], live["body_P0"], sv["grades"]["A_warm"][0])
+    run("armB", "B", sv["vB_f0"].to(fa.DEV), sv["body_fresh"].to(fa.DEV), sv["grades"]["B"]["best"],
+        sv["c0_f0"].to(fa.DEV)[:, None])
+    print(f"{time.time() - t0:.1f}s")
+    sv = torch.load(f"{fa.SAVE_ROOT}/frozen_actor_td_1M.pt", map_location=fa.DEV, weights_only=False)
+    run("armB-1M", "B", sv["vB_f0"].to(fa.DEV), sv["body_fresh"].to(fa.DEV), sv["grades"]["B"]["best"],
+        sv["c0_f0"].to(fa.DEV)[:, None])
