@@ -1852,6 +1852,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    * The rule fixed beforehand was for asking through the body, and it just failed on cosine (+.07 ± .04 over told age, +.09 ± .05 over moving Q). The direct question was a named second reading and Neon guessed it would do worse. So its size is well measured, on this course; it was not the prediction.
    * Not shown: a real life with its own changing actor, and any gain in pay. Reach 30 is set by hand, supported by 174 only for these gaits.
 
+   * What did it (Neon, 50148–50150, three repeats of training on the same four lives; cos / mends):
+
+     | | 50 old episodes | 50 fresh |
+     |---|---|---|
+     | one net per reach, lessons finished, one next act | .73 / .58 | .88 / .82 |
+     | the same, mean of eight next acts | .74 / .58 | .89 / .82 |
+     | one net for all reaches, own moving copy, one next act | .39 / −.19 | .32 / −.03 |
+     | the same, mean of eight | .41 / −.17 | .32 / −.04 |
+
+     Eight next acts buy nothing. "One net per reach" and "lessons finished before the next reach starts" changed together here, so this does not say which of them did it.
+
 176. **Exact account of the error in a chain of reaches** (Astra; lead checked). π is today's actor, P_π f the mean of f at the next place and π's next act, Q̂_h the fitted heads, Q̂_0 = 0. Head h was taught by a copy B_{h−1} of the head below, with next acts from π_h. The error put in at head h is
 
      δ_h = [Q̂_h − pay − P_{π_h}B_{h−1}] + P_{π_h}(B_{h−1} − Q̂_{h−1}) + (P_{π_h} − P_π)Q̂_{h−1},
@@ -1996,10 +2007,27 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 188. **Weighing many ties by their forecasts: what it buys** (question by lead, corrected by Astra; lead checked). M_i is the mixture's forecast of row i's one-turn law (pay, landing, own write), made before the row; P_i the law under the true tie, prior mass π; k_i = KL(P_i ‖ M_i).
    * E Σk_i ≤ log(1/π) over the whole life, whatever the acts were. And |(P_i − M_i)f|² ≤ osc(f)²·k_i/2 for all f at once, so also for a child fitted later, if it is held as one fixed function on both sides. No list of maps is needed for this, unlike 185.
+   * **A finite surprise does not make the summed miss finite** (Astra). Collect every use u of forecast i into f_i = Σ_u l_{iu}f_{iu}. Then E|Σ(P_i − M_i)f_i| ≤ √(log(1/π)/2 · EΣ osc(f_i)²): for one child of range R a turn, R√(N log(1/π)/2). So it is of order √N, the same rate as 185, with no named maps and no logarithm of the dimension. Heads may share one forecast, but summed uses cost more, and one bad old forecast used N times can cost N.
+   * The √N is nearly reached. A true fair coin against an equally likely one with chance 1/2 + 1/(10√i·log(i + 2)): the surprise stays below log 2, the misses all lean the same way, and their sum grows as √N/log N (lead simulated: summed miss .34, .70, 1.5, 3.5 at 10², 10³, 10⁴, 10⁵ turns; summed surprise only .009). To stay bounded takes a margin, as in 179.
    * This is loss against someone **told** the true tie. Against Bayes with the same prior the mixture's forecast has no error at all: it is that Bayes' forecast. A perfect forecast in this sense still goes with a poor way of acting.
    * It does not replace 185 for a critic taught on received pay. A fair coin known to be fair has log(1/π) = 0, yet a child free to fit each row, f_i(y) = 1 when y = y_i, turns every label into 1 instead of 1/2. Either the conditional mean is read from the belief itself, or the distance between the fitted critic and that mean must be bounded separately.
    * It holds for forecasts made before the row. A forecast refreshed after seeing the row has no such bound.
    * For accounts only: nothing here is a rule for acting, nor a call to train on invented rows.
+
+189. **Bayes' own path: the forecast part is paid there too, the rest is not** (Astra; lead checked, exact sums in `two_course_check.py`).
+   * Take 183 over the whole life with the live critic on each history, 0 at the end. Then total loss = μL − μ*L + (μ − μ*)D, with no block ends. The worth left beyond the critic's reach is not gone: it now sits inside D.
+   * D_t = [F_t − M_t(pay + V_{t+1})] + (M_t − P_t)(pay + V_{t+1}). The second bracket is error of forecast, the first is error of working out: the head does not say what the agent's own forecast implies.
+   * **The forecast bracket needs no coverage.** If M is a mixture updated on the rows of whatever history it stands in, the chances of the acts cancel, so EΣKL(P_i ‖ M_i) ≤ log(1/π) along any course that chooses from its history, Bayes' included. With R the range of pay + V_{t+1}, the two courses together cost at most R√(2N log(1/π)). R is the range of the whole critic, so this says little unless what the critic says differs little between landings.
+   * It is not a promise for a net taught on the real tape and asked about histories whose writes it never made. And by blocks the surprise is charged anew at each start, since a question never opened stays open.
+   * **The working-out bracket e does need coverage.** With Δ = μ − μ*, the least C in |Δe|² ≤ C·μ[e²] is d′G†d for misses linear in φ (d = Δφ, G = μ[φφ′]; infinite if d is outside the range of G), and χ² of μ* against μ for free misses. That C is finite is one more premise about the misses. A prior on forecasts does not give it.
+   * Two examples. (a) An act pays +1 or −1 for ever, good with chance 1/4, safe pays 0. A perfect one-turn forecast with a one-turn reach never tries it; Bayes earns N/4 − 3/4. That is reach. (b) Questions that each cost c, show a sign, and pay 1 for the right answer. The one-turn law is known and the reach is full, but the last head was never taught off the tape and says 0. The first head then reads −c, the agent never enters, every lived miss is 0, and each question loses 1 − c. That is working out, and no lived row shows it.
+
+190. **What of log(1/π) is the price of finding the representation, and what one net keeps** (Astra; lead checked).
+   * For a true tie i and the tape H of a given course: log(1/π_i) = KL(P_i ‖ M on the tape) + E log(1/posterior of i). The second part is what is still unsettled, not something paid.
+   * On average over the prior, with Z the representation and θ the numbers within it, the excess surprise over someone told both is I(Z;H) + I(θ;H | Z). Only the first is the price of finding the representation, and it depends on how laws are grouped under Z. Giving one law a thousand names worsens the bound by log 1000 and costs nothing.
+   * One net that issues a forecast N_t before the row pays I(Z,θ;H) + EΣKL(M_t ‖ N_t). The extra is squeezing the mixture into one net plus imperfect learning. The usual gradient rule, replay, or a good fit afterwards bounds none of it.
+   * With a continuous prior no single law has mass. Then KL(P ‖ M) ≤ inf_Q {KL(Q ‖ prior) + E_Q KL(P ‖ P_θ)}: nearby laws may stand in for the true one. For exact noiseless readings this can be infinite.
+   * So one honest running score, taken before each row, does price a net's forecasts, representation included. It prices only paths actually scored and says nothing of the first bracket in 189.
 
 ## Measured on saved lives
 
