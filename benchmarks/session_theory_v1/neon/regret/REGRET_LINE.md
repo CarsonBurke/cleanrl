@@ -1333,6 +1333,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Effects that last: not safe.* A sign S is shown, H is hidden, E[H|S] = ρS with ρ = .25 or .75 equally likely. One choice for life: .6 a turn, or SH a turn. The mixture expects .5 and takes .6; told ρ = .75 one takes SH. The loss is .15T although the forecast excess is 0 on the safe life. A floor p on each act leaves .15(1−2p)T.
    - *How to read it.* That loss is against an agent TOLD the reach. The mixture's choice is the Bayes-optimal one here, so this is the price of ignorance and not a fault to repair. It does show that good forecasts on lived rows cannot certify the pay of a lasting choice.
 
+123. **When acts change where one lands** (Astra; the reading by lead; checked by hand). D is the record before acting, y = (pay r, landing s′), b′ the memory after the agent's real write, V_θ the rest of life in body θ, for a fixed program.
+   - *No separate advantage is needed.* Q_D(a) = ∫[r + E_{θ|D,a,y}V_θ(s′,b′)] P_D(dy|s,a), then centre by the mean of Q_D over the program's acts (subtracting the value at the mean act does not centre it in general).
+   - *Which belief values the landing matters.* It is the belief AFTER seeing the landing. Using the belief from before leaves out the covariance, over what is unknown, between how likely a landing is and what it is worth.
+   - *That can flip the sign.* Hidden fair θ = ±1, act a = ±1, s′ = θa, last pay κθs′. For κ = +1 and −1 the landing law and the law of the whole level field are the same, and each fixed place is worth 0 on average. Yet Q_D(a) = κa. After the landing is seen θ = as′ is known, and the value comes out right.
+   - *Reading.* An exact law of landings and an exact mean critic, each learnt well by itself, are not enough: the tie between them has to be in the belief. At a REAL landing it comes in through the write made on that row, if that write is the honest one. For acts not taken nothing on the row supplies it.
+   - *Limits.* A good forecasting score does not by itself give this tie at landings not seen, nor turn forecasts into pay.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
