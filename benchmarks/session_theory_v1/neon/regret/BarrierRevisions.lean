@@ -155,10 +155,24 @@ lemma pick_safe (F : ℕ → Belief Bool → ℝ) (k : ℕ) (hf : ∀ i, F k (po
 lemma free_wait (k : ℕ) : pick free k b₀ = false :=
   pick_safe free k (by simp [free, no_value_told]) rfl
 
-/-- Repair only the head for the current horizon. All other readings remain unchanged.
-At the prior, this sets the head exactly to its own greedy backup. -/
+/-- Repair each head once, as the clock reaches it. Earlier repairs are kept.
+At the prior, this sets the new head exactly to its own greedy backup. -/
 def repaired (w j : ℕ) (b : Belief Bool) : ℝ :=
-  if j = w then ((j - 2 : ℕ) : ℝ) * barrierModel.evpi b else free j b
+  if w ≤ j then ((j - 2 : ℕ) : ℝ) * barrierModel.evpi b else free j b
+
+/-- Passing from clock k+1 to k changes no other head, even off course. -/
+lemma keeps_other_heads (k j : ℕ) (b : Belief Bool) (hne : j ≠ k) :
+    repaired k j b = repaired (k+1) j b := by
+  unfold repaired
+  split_ifs <;> first | rfl | omega
+
+/-- On the observed safe self-loop the new head is exactly a one-row backup at the
+new length using the same row. The true and claimed greedy rate here are both zero. -/
+lemma backup_same_safe_row (j : ℕ) :
+    repaired (j+1) (j+1) b₀ = barrierModel.meanPay b₀ false +
+      repaired (j+2) j (barrierModel.post b₀ false false) := by
+  rw [safe_mean, safe_post, zero_add]
+  simp [repaired, free, Nat.succ_sub_succ_eq_sub]
 
 def learner : ClaimProcess Bool Bool Bool ℕ where
   claim := repaired
@@ -238,6 +252,8 @@ theorem refit_loss (n : ℕ) :
 
 #print axioms move_bounded
 #print axioms pick_greedy
+#print axioms keeps_other_heads
+#print axioms backup_same_safe_row
 #print axioms mended
 #print axioms revision_price
 #print axioms refit_loss
