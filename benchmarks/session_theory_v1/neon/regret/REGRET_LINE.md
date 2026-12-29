@@ -1676,6 +1676,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Not in it:* the critic's error at the far end, and drift of the slope. Neither is fresh noise; both come with their cross terms. V, c and q need a stated law or repeats.
    - *Do not count the tape twice.* If the belief of the body has already learnt from every row, a finished multi-turn reading is a function of the same rows and adds no evidence to it. It may be used to READ a slope, not as one more observation.
 
+159. **How far to move when the bend is not known** (Astra; checked by hand). J(u) = const + Bu − Hu²/2 with a joint belief over B and H, E H > 0, and evidence that does not depend on u.
+   - *Target:* E B/E H, which is E[Hθ]/E H and usually not the mean of the best point θ = B/H. If (H, θ) is (1, 2) or (9, 0) with equal odds, the target is .2 while the mean of θ is 1. So 151's "move to the posterior mean" holds only for a known bend; else sharp cases count more. The move after new evidence is (ΔE B − u·ΔE H)/E_new H.
+   - *What a tape says about H.* Slopes read at one place say nothing about it: with B = 1 at u = 0, H = 1 or 4 look alike and the best moves are 1 and .25. It takes slopes at different u, or the second score of the act noise (110).
+   - *Open.* A mean bend that is not positive sets no length, and clipping it would be a patch. If u changes what the next row teaches about H, 151 no longer applies. No step that is best at every turn has been derived from the tape alone.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
