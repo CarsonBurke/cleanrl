@@ -153,15 +153,20 @@ def main():
                         score = -.5 * ROWS * var.log() - L.diagonal().log().sum() + .5 * pre.log().sum() + known
                         if best is None or score > best[0]:
                             f = torch.cholesky_solve(tell[:, None], L)[:, 0]
-                            best = (score, b, [big, small, np.log10(max(LEVELS[h], .1)), var.sqrt().item()], f, pre)
+                            best = (score, b, [big, small, np.log10(max(LEVELS[h], .1)), var.sqrt().item()], f, pre, grams[h, j, d + 1, d + 1])
             bs.append(best[1])
             picks.append(best[2])
             if turns[j] >= 50:
                 shares.append([turns[j], *[(sums[j, c] @ best[3][c]).item() / turns[j] for c in kinds], -(sums[j, kinds[0]] @ best[1][kinds[0]]).item() / turns[j], *[((sums[j, c].square() / best[4][c]).sum() / turns[j] ** 2).log10().item() for c in kinds]])
+                xi = [10 ** v for v in shares[-1][4:6]]
+                write = [(best[4][c] * best[3][c].square()).sum().item() for c in kinds]
+                shares[-1] += [(v * w) ** .5 for v, w in zip(xi, write)] + [.5 * (v * best[5].item()) ** .5 for v in xi]
         solved[name] = torch.stack(bs)
         x, p = np.array(shares), np.array(picks)
         note.append(f"   {name}: powers of ten of the sizes of V and A, of k (-1 is none), and s_x: medians {np.round(np.median(p, 0), 2)}, from {np.round(p.min(0), 2)} to {np.round(p.max(0), 2)}; k above 0 in {(p[:, 2] >= 0).sum()}/{J}")
         note.append(f"      {len(x)} lives, longest spell down (median {np.median(x[:, 0]):.0f}): of a constant over it, to the place {np.median(x[:, 1]):+.2f} ({x[:, 1].min():+.2f} to {x[:, 1].max():+.2f}), to the acts {np.median(x[:, 2]):+.2f} ({x[:, 2].min():+.2f} to {x[:, 2].max():+.2f}); price a turn of its entry less its end {np.median(x[:, 3]):.2f}; at birth, power of ten of the variance of a mean over it, over the turn's error's: place {np.median(x[:, 4]):+.1f}, acts {np.median(x[:, 5]):+.1f}, place less acts {np.median(x[:, 4] - x[:, 5]):+.1f} ({(x[:, 4] - x[:, 5]).min():+.1f} to {(x[:, 4] - x[:, 5]).max():+.1f})")
+        turn = x[:, 1:3] / x[:, 6:8]
+        note.append(f"      ceilings on the shares: from the width at birth alone, place {np.median(x[:, 8]):.4f}, acts {np.median(x[:, 9]):.4f}; with the size of the write, {np.median(x[:, 6]):.4f}, {np.median(x[:, 7]):.4f}; share over the latter, a cosine, {np.median(turn[:, 0]):+.2f}, {np.median(turn[:, 1]):+.2f}")
     del grams
     e = torch.cat([R[:, w].double() + (q(home(N[:, w])) - q(feats(S[:, w], A[:, w]))) - rho for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
     acts_part = torch.cat([(of_act(S[:, w], A[:, w], left[:, w], usual(S[:, w])) @ solved["level"][:, dV:, None])[..., 0] for w in (slice(i, i + 5000) for i in range(0, ROWS, 5000))], 1)
