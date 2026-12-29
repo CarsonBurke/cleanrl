@@ -1328,6 +1328,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Reach of credit.* Deep inside a long tape the weights that read an act's effect from neighbouring pays die off as lam^|k|, lam + 1/lam = (q(1+ρ²) + 2Q)/(qρ + Q), so ρ ≤ lam < 1. The reach is set by the levels AND by how large act effects are against level steps: ρ = .905 gives lam .978, .926, .906 at q/τ² = .01, .3, 10 (measured the same). Neighbours count on both sides, before and after.
    - *Not shown.* Acts here have fresh one-turn effects and never move the levels. That is the part the real critic fails at (113), so this is no recipe yet.
 
+122. **From bounded forecast loss to pay, when the reach is not known** (Astra; last point by lead; checked by hand). The agent mixes reaches, with prior mass π on the true one.
+   - *Effects of one turn: safe.* Pay range B, finitely many acts, each taken with probability at least p. The errors in one-turn mean pay satisfy Σ_t E Σ_a e_t(a)² ≤ B² log(1/π)/(2p). Choosing the best immediate pay on these same histories then loses at most B√(T log(1/π)/p) against the agent told the reach, or B² log(1/π)/(pΔ) if every wrong act is worse by at least Δ. It says nothing about different later visits.
+   - *Effects that last: not safe.* A sign S is shown, H is hidden, E[H|S] = ρS with ρ = .25 or .75 equally likely. One choice for life: .6 a turn, or SH a turn. The mixture expects .5 and takes .6; told ρ = .75 one takes SH. The loss is .15T although the forecast excess is 0 on the safe life. A floor p on each act leaves .15(1−2p)T.
+   - *How to read it.* That loss is against an agent TOLD the reach. The mixture's choice is the Bayes-optimal one here, so this is the price of ignorance and not a fault to repair. It does show that good forecasts on lived rows cannot certify the pay of a lasting choice.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
