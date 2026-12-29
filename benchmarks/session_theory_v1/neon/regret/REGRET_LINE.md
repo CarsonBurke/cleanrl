@@ -168,6 +168,10 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Limits.* It is an upper bound: a changed choice may be a better one. It reads the new claims only through the choices they make, so it says what the old evidence still promises, not that the new claims are right. The new course must itself be covered by the old rows, up to what `σ` shares with it; a move into the unlike is not covered, and nothing is promised there. The linear form is assumed as in (21), for the old claims only. It is no rule for updating yet: the sum runs along a life not yet led.
 
+**23. Old rows alone cannot bound that cost** (Astra; numbers checked by hand). Two bodies, four episodes. The learner stays safe under its old claims, which is best in both, and on every row it can live so, pays, beliefs, claims, and the mean move of the claims after *each* way are the same in both. The cover asked for in (22) holds. Under the new claims it takes in both a first way that costs `ε/2`. In one body a second way then only repeats what the first told, and it is let be. In the other it tells something new, which the claims prize wrongly, and it is taken for 1/4. The losses are `ε/2` and `ε/2 + 1/4`. As `ε` goes to nought every move seen from the old rows goes to nought, and one loss stays.
+
+   What tells the bodies apart is whether two ways teach the same thing or two things. No row lived so far says so. A learner that knew what each way would teach could tell, so this limits grading by lived rows, not learning as such. It means (22) cannot be turned, as it stands, into a score for an update reckoned from lived rows only. Whatever is used instead has to rest on something carried over to ways not lived, and on the error being met and mended once such a way is.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
