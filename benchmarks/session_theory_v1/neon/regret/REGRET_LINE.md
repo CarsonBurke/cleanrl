@@ -1259,6 +1259,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Which lesson needs fewer rows: neither always* (Astra; checked by hand). A fair x = ±1 lands at x with no pay, then one forced pay c + gx. Level claim F(x) = w(2+x), so the act claim is wx, the true one gx, C = (w−g)²; z is the sample mean of x over n tries. One-turn least squares with a held next claim gives w − g = (c−2g)(2+z)/(5+4z). 98's suffix lesson with a baseline B fixed beforehand gives w − g = (c−B)z, mean C = (c−B)²/n. With B = c = 0 the suffix is exact at every n and one-turn stays wrong by 16g²/25 for ever; with B = 0, c = 2g one-turn is exact from ONE row and the suffix costs 4g²/n.
    - *What decides it:* the tie the network makes between level and act contrast. A right tie teaches acts from levels for free; a wrong one bends them for ever. The suffix lesson does not use the tie: never bent, and noisy unless its baseline is good.
 
+115. **The lesson of 98 among its kind, and its quietest form** (Astra; checked by hand).
+   - *Is C the only one?* If the price of a wrong claim must be C itself, yes, up to terms with mean zero. If only the right answer matters, no: for any convex φ, with f = Â, the score fφ′(f) − φ(f) − [φ′(f) − E_aφ′(f)]Z has excess E[φ(A) − φ(f) − φ′(f)(A − f)], which also charges act differences alone. The square is the one that matches the regret bound of 99.
+   - *Quietest baseline.* For the summed score or its slope L₀, with h_t the centred factor in front of the label, the best level fixed before the act is b*_t = E[h_tL₀|history]/E[h_t²|history]. Any other costs exactly ΣE h_t²(b_t − b*_t)² more variance. It looks at the whole sum L₀; the best level for each label by itself is in general not it.
+   - *No best one can be computed from the past alone.* One row, h = ±1, pay an unknown constant c: the best level is c, and the earlier rows can be the same for c = 1 and c = −1. It needs a law or likeness, as everything here does (89, 103).
+   - *So* the state value comes back as a way to quiet the lesson and not as something acts are judged by: a wrong level then costs noise and never bends the claim.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
