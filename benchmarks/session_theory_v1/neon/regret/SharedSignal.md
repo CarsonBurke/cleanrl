@@ -111,3 +111,86 @@ For zero effects the cutoff becomes \(2dv\log(1/\delta)\). To prove it, conditio
 Multiply the compensated exponentials within each of the \(d\) residue classes, then use Hölder across classes. Take \(\eta=1/(4v)\), or \(1/(2v)\) at the null, directly from the zero-mean inequality. If the choice among predictors is made after the tape, a union bound costs \(\log(1/\pi)\) extra inside the logarithmic budget for a predictor assigned prior mass \(\pi\). The bound requires no independence across residue classes.
 
 The delay factor can matter. Take \(d\) fair sign innovations and one independent later fair sign \(\xi\). The delayed pay for each is \(z_i\xi\), so \(X_i=\xi\) for all \(i\). No information from those pending rewards is available before any of the \(d\) acts. Every true effect is zero, yet for \(p_i=1\) the score is \(d\) with probability \(1/2\). With standard normal innovations take delayed pay \(\operatorname{sign}(z_i)\xi\). Then \(X_i=|z_i|\xi\) is itself standard normal given the pre-act record. Taking \(p_i=\sqrt{2/\pi}\), \(S/d\) converges to \(2/\pi\) on the positive-sign branch. The delay in the statement counts until the reading is available **before** a new act. If it arrives after that act, the count must include another turn. Products of Gaussian noise and random pay need not be sub-Gaussian, so this confidence statement is not automatic for physical trajectories.
+
+## Products after the earlier payoff arrives
+
+There is a useful middle case between exogenous repeats and a completely new effect. Select \(m\ge2\) starts on one course, each from its pre-act record. Each previous mark must have been fully paid before the next selected act. Fix \(m\) in advance and suppose all \(m\) starts occur. Conditioning afterwards on their having occurred can select outcomes and invalidate the calculation.
+
+Let \(X_i=z_i(G_i-b_i)\) in any supplied scalar direction, with an arbitrary predictable baseline. Let \(\mathbb E_i\) condition on the entire record before the selected act. For now suppose
+\[
+ \mathbb E_i X_i = a,\qquad \mathbb E_i(X_i-a)^2\le v
+\]
+for a common constant \(a\). The noise and the places can change with the past. The online read requires just the two raw sums and the count,
+\[
+ U=\frac{(\sum_i X_i)^2-\sum_i X_i^2}{m(m-1)},\qquad
+ \mathbb E U=a^2,\qquad
+ \operatorname{Var} U\le
+ B_m=\frac{4a^2v}{m}+\frac{2v^2}{m(m-1)}.
+\]
+Write \(\epsilon_i=X_i-a\) and \(S_{j-1}=\sum_{i<j}\epsilon_i\). Then
+\[
+ U-a^2=\sum_j\left(\frac{2a}{m}+\frac{2S_{j-1}}{m(m-1)}\right)\epsilon_j.
+\]
+The coefficients are predictable, so the summands are orthogonal. Use \(\mathbb E S_{j-1}=0\) and \(\mathbb E S_{j-1}^2\le(j-1)v\). Equality holds throughout for constant conditional variance \(v\). No fourth moment or noise estimate is needed. The squared error falls as \(1/m^2\) at a zero effect and as \(1/m\) at any fixed nonzero effect and positive constant variance.
+
+### A sharp delayed example with bounded pay
+
+Consider \(n\) starts and pay that arrives after the \(d\)-th act counting the start as the first. Let the last labels mature. A sequence that waits for each label can take starts \(1,1+d,\ldots\), hence \(m=\lceil n/d\rceil\) readings. A body making these the only independent readings has one hidden variable \(H_b\) for each consecutive block of \(d\) starts. For a fair sign innovation \(z_i\), pay \(z_i H_b\) at the required delay. The first such pay is released after all acts of that block have been issued. Extra observations and any rule used to process those observations must be conditionally uninformative given the block variables. Seeing act and pay separately still gives just the \(m\) independent block values and extraneous luck.
+
+Fix \(v>0\) and a reference \(a\). For all sufficiently small real \(t\), give \(H_b=a\pm\sqrt v\) probabilities \((1\pm t\sqrt v)/2\). The mean is \(a+tv\), the variance \(v-t^2v^2\le v\), and the support stays fixed. At \(t=0\) put \(\epsilon_b=H_b-a\), \(S=\sum_b\epsilon_b\) and \(Q=S^2-\sum_b\epsilon_b^2\). The likelihood ratio is
+\(\prod_b(1+t\epsilon_b)=1+tS+t^2 Q/2+\cdots\).
+For any statistic \(T\) unbiased for \((a+tv)^2\) in a neighbourhood, comparing coefficients gives
+\[
+ \mathbb E[(T-a^2)S]=2av,\qquad
+ \mathbb E[(T-a^2)Q]=2v^2.
+\]
+Substitute \(U-a^2=(2a(m-1)S+Q)/(m(m-1))\). The cross moment \(\mathbb E[(T-a^2)(U-a^2)]=B_m\) gives
+\[
+ \mathbb E(T-a^2)^2=B_m+\mathbb E(T-U)^2.
+\]
+Thus \(B_m\) is sharp over unbiased reads even if the variance ceiling is supplied. This bound places no restriction on shrinkage estimators that accept bias.
+
+For Gaussian innovation \(z\), take \(w=z^2/(z^2+c)\) and \(Y=Hz/[(z^2+c)\mathbb E w]\) with \(c>0\). The observed \(X=zY=wH/\mathbb E w\) has the correct conditional mean, and \(H\) is recovered from the pair almost surely. At the null, \(\operatorname{Var}(X)/v=\mathbb E w^2/(\mathbb E w)^2\to1\) by dominated convergence. Taking the block variance just below the desired ceiling and restricting the parameter neighbourhood accordingly approaches the same lower constant. Each fixed example has a bounded smooth payoff. The bound on pay is not uniform as \(c\) tends to zero.
+
+### What a change of the state does to this read
+
+Now \(a_i=\mathbb E_i X_i\) may vary. Redefine \(\epsilon_i=X_i-a_i\) and \(S_{j-1}=\sum_{i<j}\epsilon_i\). Relative to the average squared predictable effect, the bias for any common reference \(a\) fixed beforehand is
+\[
+ \mathbb E U-\frac{1}{m}\sum_j\mathbb E a_j^2
+ =
+ -\frac{\sum_{i<j}\mathbb E(a_i-a_j)^2}{m(m-1)}
+ +\frac{2\sum_j\mathbb E\,S_{j-1}(a_j-a)}{m(m-1)}.
+\]
+Expand each ordered pair and condition the later noise on its past. An earlier noise can still change the later effect. If \(\delta^2=m^{-1}\sum_j\mathbb E(a_j-a)^2\), the first magnitude is at most \(m\delta^2/(m-1)\) by the sum of squared deviations about the sample mean. The second is at most \(\sqrt{2v\delta^2/(m-1)}\) by Cauchy–Schwarz.
+
+The sign can go either way. Take \(m=8\), independent fair noise signs and \(a_j=1/2\pm S_{j-1}/8\). The target is \(39/128\) in both cases. The two terms are \(-3/128\) and \(\pm1/8\), so \(\mathbb E U\) is \(52/128\) or \(20/128\). Equality holds in the second bound. Waiting for each earlier payoff removes the overlap ambiguity but leaves this response to the past.
+
+[MaturePairs.lean](MaturePairs.lean) proves the upper bound, the adaptive bias identity before division, and the lower inequality with an explicit likelihood assumption. The bounded block construction and the Gaussian limiting argument above explain the scope of that assumption.
+
+## Exactly how later forecasts quiet an earlier mark
+
+Fix an end \(e\). For starts \(j\le e\) put
+\[
+ R_j=\sum_{l=j}^e r_l-b_{j:e},\quad
+ q_j=p_{j:e}^{\top}z_j,\quad L_j=R_j-\sum_{l=j+1}^e q_l,\quad
+ S_j=2q_jL_j-\|p_{j:e}\|^2 .
+\]
+The forecasts \(b,p\) must precede the act innovation at \(j\). Write each expression using the same forecasts, including inside the score. Expanding the square gives the pathwise equality
+\[
+ R_i^2-L_i^2-\sum_{j=i+1}^e S_j =
+ \sum_{j=i+1}^e\left[2q_j(R_i-R_j)+\|p_{j:e}\|^2-q_j^2\right].
+\]
+The difference \(R_i-R_j\) contains only already observed pay and the two known forecasts. Thus the right-hand terms have mean zero conditional on the record at \(j\) if \(z_j\) is conditionally centred with identity covariance. The reduction in expected squared error of pay equals the sum of later, shorter scores. The score of a badly learned forecast can be negative and increase noise. For squared norm of the mark use the weight \(\|z_i\|^2\), and for the variance of its projection on a proposed forecast use \((p_{i:e}^{\top}z_i)^2\). Both weights are known by each \(j>i\). A fall in unweighted pay noise need not imply a fall under these weights.
+
+The price of overlap for this identity is also explicit. Sum the discrepancy over any supplied intervals with weights \(w_{ie}\) already known at every included later act. Set
+\[
+ g_j=\sum_{i<j\le e} w_{ie}(R_{i:e}-R_{j:e})p_{j:e},
+ \qquad H_j=\sum_{i<j\le e} w_{ie}p_{j:e}p_{j:e}^{\top}.
+\]
+The total discrepancy is the sum over \(j\) of
+\(2z_j^\top g_j+\operatorname{tr}H_j-z_j^\top H_j z_j\).
+With conditionally standard normal \(z_j\), its predictable variance is
+\[
+ \sum_j \big(4\|g_j\|^2+2\|H_j\|_F^2\big).
+\]
+The linear and centred quadratic parts are orthogonal. For square-integrable increments the expectation of the display is the variance of the total discrepancy. This controls the difference between two measurements. Both can share substantial noise about the true signal. It does not replace the delay term in the confidence bound above.
