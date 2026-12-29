@@ -1948,6 +1948,16 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Moving copies are billed by how far they move the labels along l, not by how far the weights move.
    * Not free (lead): the child f was fitted on the same rows, so ξ_i(f) need not average to 0 given the past. A bound must either hold for all children the fit could have produced, or use rows the child has not seen. And d contains Bayes' path, so no single life can read it off.
 
+185. **Third part: the noise and waiting bills over a long life** (Astra; lead checked). In 184 let ξ_i be σ-sub-Gaussian given all before it, φ_i known before its outcome. For M maps (features, level, unit, child) named in advance, at all times at once and for any d, except with chance α:
+
+     |Σ l_iξ_i| ≤ σ·√(d′G†(G + λI)G†d)·√(log det(I + G/λ) + 2 log(M/α)),  any λ > 0 (in the proof only).
+
+   * If ordinary paying rows feed every needed direction at rate p a turn, in fixed dimension, the bill per head is of order σ√(log n/(pn)), and over N turns σ√(N log N/p): it grows, but its share of the life goes to 0. Where the right act wins by a fixed margin and the evidence is separate, as in 179, it stays bounded.
+   * Waiting for a direction not yet covered costs at most the pay range of a block plus the spread of its tail, for about 1/p blocks (m/p for m rows). With p = 0 it can grow in proportion to the life, and one mistake that cannot be undone can cost all that is left.
+   * Noise and waiting meet in G. The same missing rows must not be charged twice.
+   * **The maps must be named in advance.** A child just refitted on the same rows is not. This is the caution of 184: for a net one needs a bound over all children it could have produced, a child taught on rows the head does not use, or separate evidence. One row used by H heads is not H rows.
+   * Fixed features in fixed dimension are the setting here, not a net that learns its features.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
