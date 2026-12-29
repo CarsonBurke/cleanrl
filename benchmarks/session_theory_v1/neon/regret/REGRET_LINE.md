@@ -1239,6 +1239,9 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Total ignorance:* the claimed advantage is 0, so C/ΣE A² = 1. The true one is A_h = εK_{h−1} cos s · sin ε · a, K_j = Σ_{i<j}cos^i ε, and with h/T → α its mean square goes to 2(1 − e^{−α/2})². So C grows like T.
    - *Why:* the misses keep their sign for about 1/ε² turns, so they add up, while the one-turn loss squares each by itself. This is 98's T-fold case in a plain moving body.
    - *What it asks of our critic* (lead). By 98, C ≤ Var(Y), Y the SUM of misses along the course. If the summed misses vary far more than the root sum of their squares, this is at work in it. If not, 111 has another cause. To be measured.
+   - *The exact relation* (Astra; checked by hand). V̂_t = E_aQ̂_t under the real rule, Â = Q̂ − V̂, δ_t = r_t + V̂_{t+1} − Q̂_t, V̂_T = 0. Then Σδ = G − V̂₀ − ΣÂ, and in a sure body C = E Var(Σδ_t | H₀) = Σν_t² + 2Σ_{t<j}E[η_tη_j], with η_t = δ_t − E[δ_t|H₀] and ν_t² = Eη_t². The one-turn loss sees the first sum (and the level). ALL the rest of the critic error that regret charges is in how misses at different turns agree.
+   - *What governs the second sum:* how the rule carries the critic's MEAN miss m_j(X) = E[δ_j|X] forward, not how fast two bodies part. If what is left of it falls by ρ a turn in rms, C ≤ (1 + 2/(1−ρ))Σν_t²; for misses fixed before the act the factor is (1+ρ)/(1−ρ), which can be reached.
+   - *Limits* (Astra). One life does not show an episode's conditional mean from that episode alone; uncentred, E(Σδ)² is still an upper bound but may count a plain level. With a V-only critic use the miss fixed before the act, as the raw one also holds the claimed advantage. Fitting old rows after seeing what followed breaks the premise.
 
 ## Measured on saved lives
 
