@@ -145,3 +145,80 @@ For a fixed schedule the last sum is χ² on d+1 degrees of freedom. This is dom
 It follows by applying Cauchy to the latent component and the triangle inequality in episode space. The realized shares may be random. Use simultaneous bounds on the two chi-squares, without conditioning on those shares. A large white-noise share sharply reduces what selecting directions of a persistent latent error could have achieved.
 
 The number of training rows in a kernel regression is generally **not** d. Even after conditioning on a finite training set, new evaluations of a full Gaussian field can contain independent residual directions. Equations (3)–(9) use the conditional covariance of the actual later observations and do not identify its rank with the training count.
+
+## 5. What selection can and cannot explain
+
+### One later row can incur the full price
+
+Take a body with no choices. Its first d inputs are the basis vectors. The corresponding observations are y_i=θ_i+ε_i with θ standard Gaussian in d dimensions and the white errors of (1). The body then goes to x=y/‖y‖, using any fixed unit vector in the probability-zero case y=0. Only this last row x′θ+ε is scored. All inputs have unit norm and each was determined before its response. The frozen mean is zero and the frozen variance 1+σ².
+
+Given y, θ has mean y/(1+σ²) and covariance σ²I/(1+σ²). The expected ratio on the last row is therefore
+
+    E T = 1 + (d−1)/(1+σ²)².
+
+As σ² decreases to zero it approaches d. At zero the ratio is exactly ‖θ‖². The Gram of the scored block is one-dimensional. Thus previsibility of the inputs alone does not make the frozen ratio have expectation one, or permit charging only the last block. A small effective dimension since freeze, a small latent share, or restrictions on the directions accessible to the later course can help. The theorem is an upper bound and can be loose. For instance, if K=κI for every realized path, each response is independent new information and T is exactly χ²₁ despite a large trace in (3).
+
+### Exactly which covariance is needed
+
+In a finite Gaussian model write the standardized unknowns including the tested noise direction as G, with covariance I at the freeze, and R=b′G, V=b′b. Let X record the selected design. Correct conditional first and second moments for this particular frozen projection require
+
+    b′ E[G | X]=0,           b′ E[GG′ | X] b = b′b.
+
+Selection can invalidate either statement even if the original prior was exactly right. The Gaussian field bound above does not assume these equalities after selection. For externally supplied fixed rows the projected variance only needs the scalar quadratic form for that direction. A law that must price all sums exactly needs its covariance on the span of the queries. If it must price all single queries and all their pair sums, polarization recovers every pairwise covariance from these variances. In general there is no diagonal shortcut for this requirement. A low-rank factor, a kernel, or a structured conditional law can represent the needed covariance without storing a dense matrix in weight space.
+
+A weaker requirement for an upper bound is a dominating covariance on the specified query subspace, together with a law controlling selection. For example suppose residual uncertainty is bounded by τ² in spectral norm on the unrepresented directions. Let b_r be the residual feature vector of a fixed sum and V₀ its variance from the represented part. Zero cross-covariance permits the upper variance V₀+τ²‖b_r‖². With unknown cross-covariance use (√V₀+τ‖b_r‖)² by Cauchy. A bound on residual **pointwise** variances alone allows perfect alignment of the residuals. With pointwise standard deviations s_i the safe contribution to the variance of a fixed sum can then be as large as (Σ_i |a_i|s_i)². These statements concern a fixed query. They do not undo the selection effect.
+
+### What a one-row write can explain about the original sum
+
+Let S_i=Σ_{j≤i}a_j y_j with S₀=0. Suppose, before response i, the belief can give the revised conditional mean m_i and variance v_i of the **original** residual y_i. These need not equal zero and k(x_i,x_i)+σ². Let V_i be the original frozen covariance quadratic for the partial sum, at the inputs realized so far. Its increment is known before the current response,
+
+    ΔV_i = a_i²[k(x_i,x_i)+σ²] + 2a_i Σ_{j<i} a_j k(x_i,x_j).
+
+Write
+
+    B_i = 2 S_{i−1} a_i m_i + a_i²(m_i²+v_i) − ΔV_i.
+
+Assume the conditional moments are accurate and the displayed terms integrable, for example E[S_i²+V_i]<∞ at every fixed i with deterministic sum weights. Then S_n²−V_n−Σ_i B_i is a martingale from zero. Indeed B_i is the conditional expectation of the corresponding increment of S_i²−V_i. For conditionally Gaussian responses the conditional variance of that centered increment is
+
+    4a_i² (S_{i−1}+a_i m_i)² v_i + 2a_i⁴ v_i².
+
+The identity follows by writing y_i=m_i+√v_i z_i and using the orthogonality of z_i and z_i²−1. In particular E[S_n²−V_n]=EΣ B_i. This is not in general a formula for E[S_n²/V_n] since V_n can be random. It separates the predictable change in a squared sum from the uncertainty in the next response using scalar reads. It does not independently validate the original variance, which cancels algebraically after this compensation.
+
+## 6. Scope for the saved data
+
+For a model trained on a subset of the learner's rows, (1) asserts that the fitted law is conditionally valid given everything the learner will use at the freeze. Treating the omitted rows as irrelevant is a substantive assumption. If those rows tell the learner additional facts about the pay function, the assumption fails even if the GP would have been correct for a different observer. A model chosen using episodes 50–51 can be graded prospectively after that choice. Calling those two episodes untouched forecast trials of the selected model would be invalid.
+
+Other model choices matter as well. A permanent miss on a repeated place and command is not independent noise, a joint landing can carry information about pay, and a random start may reveal information about the body. All informative channels must enter the conditioning. When they are observed in a joint Gaussian model, stack them and let a pick out only the pay coordinates of interest. For known nonidentity positive definite noise covariance, whiten in the fixed observations or row blocks, and transform the sum coefficients accordingly. The observation transformation must preserve the chronological filtration.
+
+The bound is a conditional rejection tool for the specified law. An observed ratio below its upper limit does not establish calibration. An exceedance does not isolate which of the law's features, scales, noise structure or information assumptions failed.
+
+## 7. Predictable weights, changing noise and stopping
+
+A sum chosen row by row requires different normalization from (7). Suppose the fixed field still has covariance K. Let the independent standard normal noise on row i be multiplied by a positive scale σ_i chosen before that response. Write N=diag(σ_i²), Σ=K+N, and allow a_i to be chosen before response i as well. Require the corresponding Gaussian conditional hypothesis of §1. Set
+
+    h=Na,      s=a′Na,      V=a′Σa,      R=a′y,
+    Γ_N(u)=log det[(1+u)K+N]−log det[K+N].
+
+For fixed u,c>0, with probability at least 1−δ, simultaneously at all prefixes,
+
+    R² ≤ (V+a′Ka/u+c) [Γ_N(u)+log(1+s/c)+2 log(1/δ)].                         (10)
+
+Proof. Replace Δ in (6) by uK+hh′/c. This describes the extra covariance of one scalar Gaussian with predictable coefficient h_i/√c. Each prefix uses the same coefficients on earlier rows. The row densities therefore form a consistent likelihood ratio process even for adaptive a and σ. In the factor proof use Σa=Ka+h. The two blocks cost a′Ka/u+c. The determinant price on the extra column is at most log(1+h′N⁻¹h/c)=log(1+s/c). Now use the nonnegative martingale maximal inequality. Γ_N is exactly (3) for the whitened Gram N^−½ K N^−½ at noise variance one, so the same block bounds apply.
+
+When s is known in advance, setting c=s/v recovers (4) at the chosen end. Substituting a random final s into c would generally invalidate the proof. On this event one may even select an earlier prefix retrospectively. Omitting a row after seeing it and then resuming the sum is not covered.
+
+This also explains when the selection price can be much smaller than a kernel trace suggests. If the law gives a part of the latent variance that is genuinely fresh and independent on every selected row, move that part into N and charge Γ_N only on what remains shared. With pure independent noise, constant variance and a fixed schedule, T has exactly the χ²₁ law. Predictability of a place does not make a permanent, unobserved local effect fresh again on its second visit. The split must be valid for the sequential law, not chosen by inspecting the completed Gram.
+
+### A separate check conditional on the start of the scored episode
+
+Return to constant noise and fixed weights for the scored episode, chosen along with the episode and the test parameters before its outcomes. For predictable weights use (10) conditionally instead. If the joint blocks are available, condition the frozen field on all informative data B between the freeze and the start of episode E. On its realized inputs define
+
+    d_E = K_EB (K_BB+σ²I)⁻¹ y_B,
+    K_c = K_EE − K_EB (K_BB+σ²I)⁻¹ K_BE,     V_c = a′(K_c+σ²I)a.
+
+The function being evaluated in d_E was known at the start, even though the chosen evaluation points need not have been. Apply (4) inside that episode, with the conditional covariance K_c and its share ℓ_c. For its ORIGINAL sum,
+
+    |R| ≤ |a′d_E| + √{V_c (1+ℓ_c/u+(1−ℓ_c)/v)
+                              [Γ(u;K_c)+log(1+v)+2 log(1/δ)]}.                   (11)
+
+Here a is restricted to E. This prices past selection by the actual change of mean projected on the selected rows, and subsequent selection by the remaining effective dimension. The first term is essential. The conditional check grants all information revealed before the episode, even a highly improbable earlier event. It complements rather than replaces the full test from the freeze. The per-episode upper bounds (8)–(9) require no cross blocks. The conditional calculation in (11) generally does.
