@@ -95,7 +95,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    Each change has mean nought for an honest belief; their *product* need not. So the first loss of any learner is this sum, plus what it gives up against the weighting `p_x`. The first part is nought whenever a turn's surprise says nothing of which way is best, which is far less to ask than that every body foretell the same. Lived misses alone, signed or squared, never show it: one factor is about ways, not about pay. The weights are algebra here and no advice on how to act.
 
-**19. The loss of the learner that is really run** (Astra; identity and examples checked by hand). It joins (17) and (18). As there, `p` is the chance under the belief that a way is best, `J` its expected pay, and `w` the part of the fall of the budget `U` that living it is charged with. Let the learner act by any law `q` whatever. Then its loss in an episode, against one told the body, is exactly
+**19. The loss of the learner that is really run** (Astra; proved in `ChoiceBill.lean`, `ExecutedBill.lean`, `RegretPrice.lean`, `ClaimContrast.lean` on Neon's definition of a learner that is run; the small-chance example by hand). It joins (17) and (18). As there, `p` is the chance under the belief that a way is best, `J` its expected pay, and `w` the part of the fall of the budget `U` that living it is charged with. Let the learner act by any law `q` whatever. Then its loss in an episode, against one told the body, is exactly
 
    (`w` under its own acts) + (what the news of (18) costs beyond `w` under `p`) + (sum over ways of `(p - q)(J + w)`).
 
@@ -105,7 +105,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Only the sum is the loss; how it splits hangs on the budget chosen* (Astra, against my first reading). Let the untried way pay 1 with so small a chance that trying it is not worth it in `L` episodes. The learner that holds the true `G` rightly never tries, and loses under 3/8 in its whole life. Yet with the least budget that (17) allows, the third part is 1/2 at *every* episode, and the second is about -1/2 and pays it back. So a large third part is not proof of loss, unless the second is not below nought. What holds for every budget: summed over a life, the third part is at most the best learner's regret, plus what the errors of the claims cost, plus whatever the second part falls below nought.
 
-   *One budget is not chosen but given: regret itself* (Astra; checked by hand, being proved). With `k` episodes left after this one, charge a way with `w*`: the best learner's regret over those `k` from here, less its mean from where the way leaves one. Then:
+   *One budget is not chosen but given: regret itself* (Astra; proved in `RegretPrice.lean`). With `k` episodes left after this one, charge a way with `w*`: the best learner's regret over those `k` from here, less its mean from where the way leaves one. Then:
 
    * `w*` is never negative, and is just what (1) already pays for learning: `k` times the mean rise in rate, plus the mean change of `G`. So expected pay plus `w*` orders the ways as the one objective does. Nothing is added to it.
    * Along any learner's life the `w*` it lives sum in the mean to no more than the best learner's regret.
@@ -114,6 +114,15 @@ The user's line: weight updates as regret, short experience of regret carried to
    So regret today is the price of less regret after, with no other term, and what a real learner loses beyond the best is the error of its claims of `G`, compared *between ways*. `w*` takes for granted that one knows how to go on best afterwards.
 
    `p`, `w` and `U` are terms of a proof. They are not a bonus to add nor a law to act by. What the line says of an objective is only this: *pay as now expected, however honest, leaves out one term, and that term is what learning is worth.* In (1) the same term is there already, as `G` after the act.
+
+**20. A learner that acts on its own claims of `G`** (Neon, proved in `BootstrappedLearnerError.lean`; the third point Astra, `ClaimContrast.lean`). It takes the best way by expected pay plus what it claims for after.
+
+   * It loses, against the best learner, at most the sum of its one-step inconsistencies along its own life and along the best learner's. The first could in principle be met in its own life, in the mean; the second it never sees. If its claims are never too low in the sense of the recursion, for *every* way, the second part goes. That condition cannot be checked from the life lived either.
+   * With true claims it loses nothing. Errors of size `Δ` in the claims cost at most `2 Δ` an episode, an upper bound.
+   * Only errors *between* the best way and the one taken count, less the margin by which the learner preferred its own. An error common to both costs nothing.
+   * *Being consistent with oneself is not enough.* In the example of (1), claim the same constant worth of learning at every length, the end of life too, whenever nothing is known yet. No step then shows any inconsistency, and the learner puts off trying for ever: "I shall learn later". Set the claim right at the end only and it still puts it off, but now the inconsistency shows along its own life, and adds up to more than the loss. So what holds bootstrapped claims to the truth is the end of life, where learning is worth nought, and nothing else does.
+
+   *What it says of our critics.* One taught as if life had no end has no such place to be held by.
 
 ## Measured on saved lives
 
@@ -230,7 +239,7 @@ Standard MLP (`2×128 SiLU`) is positive ONLY at `n = 1` (`+0.002 ± 0.001` natu
 - *Pre-registered guesses scored (`prereg_surprise_bill.md`):* **Lead:** L1 (`|A| < B/3`, 75%) held in medians across all arms (`67–100%` of episodes); L2 (`top1% > 10%`, 55%) held strongly on running lives (`10.5–25.4%`, failed on `stuck` `5.9%`); L3 (`B/ret` falls `≥ 50%` ep 10→49 on rising lives, 50%) **failed on `natural`** (`ratio 0.991`, confounded by `sd(V_saved)` rising `4×`) and **held on `old`** (`ratio 0.265`). **Neon:** N1 (`|A| < B/3`, `|A|/C ∈ [1.0, 3.5]`) mostly held (`|A|/C` slightly higher on `natural` `V_saved` `4.90`); N3 (`B(mlp/rf) ∈ [0.35, 0.75]`) held (`0.56–0.67`); **failed:** N2 (`V_new1 ≥ 2.5× V_saved`, `0.57×` natural / `1.03×` old — though `corr(new1, new2) > 0.35` held at `+0.60/+0.66`), N4 (`natural V_saved < 10%` failed at `14.5%`; `eVel > 1.5×` failed at `1.01–1.07×`), N5 (`natural B/ret ≤ 0.50` failed at `0.991`), N6 (`V_saved` `lateR ∈ [0.85, 1.15]` failed on `natural` `V_new1` `0.47`), N7 (`< 45s` failed at `84.6s`).
 
 ## Open
-* (19) says what the learner that is really run loses, not how small its third part is for one that acts on its own learnt claims of `G` (Neon, under way).
+* (20) says what errors in learnt claims of `G` cost, not how a learner comes by claims good enough between ways it has hardly tried.
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
