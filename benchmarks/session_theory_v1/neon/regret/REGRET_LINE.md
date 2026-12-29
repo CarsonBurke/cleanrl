@@ -30,6 +30,17 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
 
+**Does one episode show how long a reading there stays of use?** (`reuse_horizon_saved.py`, job 49910, 16 natural lives.) `ζ`, the share of doubt one ordinary row takes away, read from the last episode before a checkpoint, foretells `ℓ` by (6); graded by the doubt really left as the life's own next 40 episodes come in. `ℓ` in episodes, medians over lives, checkpoints at episodes 5, 19, 49:
+
+| place and act | rank correlation | `ℓ` true | `ℓ` foretold | true over foretold |
+|---|---|---|---|---|
+| lived in the last episode | .70, .71, .68 | 13, 14, 21 | 3.8, 5.7, 9.4 | 3.4, 2.2, 2.0 |
+| lived 40 episodes later | .55, .65, .65 | 4.3, 7.4, 13 | 8.6, 12, 18 | .43, .63, .66 |
+| same places, acts drawn evenly | .46, .73, .71 | 15, 22, 29 | 8.2, 17, 25 | 1.9, 1.25, 1.11 |
+
+It orders directions well over all cells (median rank correlation 0.67), and is out in size in a way that has one cause to be seen: the life moves on. What it now lives in, it leaves, so doubt there lasts longer than told; where it is going, doubt goes sooner than told. That is the premise of (6) failing as it says it would, on lives that move only by ordinary learning. `ζ` here is taken on pay at one place and act, not on contrasts (9); the belief is about one turn's pay, not about worth.
+Guesses: median rank correlation over .6, held; true over foretold between .5 and 2 on places lived now, not held (3.4, 2.2, 2.0); the same on evenly drawn acts, held (I gave it 35%). The 23 old lives are waiting to run.
+
 ## Open
 
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
