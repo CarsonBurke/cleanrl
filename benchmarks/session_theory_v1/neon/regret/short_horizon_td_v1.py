@@ -95,4 +95,5 @@ def main():
     torch.save(dict(P=P.detach().cpu(), avg=avg.cpu()), f"{fa.SAVE_ROOT}/short_horizon_td_v1.pt")
 
 
-main()
+if __name__ == "__main__":
+    main()
