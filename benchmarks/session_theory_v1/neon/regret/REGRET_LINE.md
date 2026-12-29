@@ -235,6 +235,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    the next claim read *after* the learner has learnt from the row. Claims that meet this at every situation the life can meet are the true worth of the life led, learning in it included. No bonus is added and nothing is chosen by hand: a learner that will do better for having seen this row reads higher afterwards, and the claim before is taught to expect it. A change of claims one could have foreseen is an error, and it is seen at every turn, not only in an episode's pay.
 
+   *It is a condition to be met, not a step to take* (Astra; checked exactly). If the way of writing is given and the claims meet it wherever this learner can come, its weights there included, then working back from `h = 0` they are its true worth: no false claim can confirm itself. But a write whose target is read *after that same write* need not exist. One act, pay 1 each turn, claim `h w`, truth `w = 1`: at length 2 and rate 1/2 no `w` solves it; at rate 2/5 each pass over the two rows multiplies the error by -9/5, where the target read beforehand multiplies it by 3/25. No noise, and the truth within reach.
+
+   *So what is known has to be an input, not only the weights that do the reading.* If the claim is told what the learner knew before the row and after it, the same weights can read both sides, the target is held as usual, and the gain from learning comes in through the change of that input. Then `D` from the weights may be nought even where learning is worth much. Without such an input both sides are read as if nothing had been learnt. What that input should be is open; weights of the learner themselves are one, a list chosen by hand is not wanted.
+
+   *Acts.* `Q` for the act, meeting the condition, holds all that `E[D | act]` could tell. A claim of the place alone does not.
+
    *Limits.* The mean is over what could have happened at that knowledge; a life gives one draw. The claims must be able to see what is known, or a rise all along life is only averaged. Claims rising because they were taught from claims risen by mistake are held only by `h = 0` and by pay. It says what the life led is worth, not that a better one is near: the first bracket stays out of sight, as in (26).
 
 ## Measured on saved lives
