@@ -1786,6 +1786,22 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Guesses held (one episode .002–.02; fifty > 2). By the rule fixed beforehand (ten episodes back empty within 30 turns, in all four lives), nothing here guarantees that a critic may use its whole life unless it is told which actor wrote each row. An empty bound is not a measured harm: in 152 one episode of drift moved ten-turn worth by at most .04, fifty by 1.1.
    * The straight line is a floor. An actor that wanders is further from its recent past than this.
 
+172. **Telling the critic who acted repairs the size of effects from old rows, not clearly their direction** (jobs 50131–50134, `told_actor_critic_v1.py`). Supplied course, not an agent: 50 actors on the straight line from episode 50 to today's each live one real episode. Critics for today's actor, real pay, reach 30; graded at 30 turns on episodes none of them saw. Equal-life means over three repeats (new births, episodes, draws):
+
+     | taught on | cosine | mends |
+     |---|---|---|
+     | last 5 episodes | .19 | −3.2 |
+     | last 10 | .33 | −1.5 |
+     | all 50, not told | .44 | −3.5 |
+     | all 50, told the place on the path | .51 | −.03 |
+     | all 50, told the act its own actor would issue here | .46 | −1.35 |
+     | 50 episodes of today's actor | .73 | .61 |
+
+   * A first run gave a bare pass for the told place (2.0 SE of the ruler only) and a fail for the told act, the main arm. The repeats, with their rule fixed before them, do not confirm the pass: over "not told" the cosine gain is .065 ± .043 (SE of repeats). Over the last 10 it is .17 ± .01.
+   * The size gain is clear: mends +3.5 ± .2 over "not told", in all four lives. But it only comes up to the body alone (0). None of the old-row critics is useful as it stands.
+   * A likely reason for the wrong size, not tested: along the path the pay rises and the visited states change together, so a critic that is not told credits the states with what the better actor did.
+   * The path is smooth and short of real drift, so a real life should be harder. Guesses: fresh .74 held; told act .66, not told .62, last 10 .52 were all too high.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
