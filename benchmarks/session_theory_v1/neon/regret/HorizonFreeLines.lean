@@ -8,7 +8,7 @@ Built on `SelfBootstrapRegret`.  "Episode" is the model's unit of time.
 1. **Lines.**  A stretch of learning (`Course`: what to do next given what was seen, ended when it likes) has two
    numbers that name no horizon: `rate`, the mean pay an episode of the greedy rule held once it has ended, and `cost`,
    what the stretch gave up against that final rate.  They obey one-step recursions (Astra's pair).  With `L`
-   episodes left, `L * rate - cost <= W L` for *every* `L` at least the stretch's length, and some stretch attains it.
+   episodes left, `L * rate - cost <= W L` for *every* stretch and every `L`, and some stretch of length `L` attains it.
    So the best value is the upper envelope of lines.  The horizon enters only as the place where they are read.
 2. **The activation barrier is no barrier to lines.**  In `barrierModel`, where `G L = 0` for all `L <= 3`, a stretch
    of length one already shows the line `L / 2 - 3 / 2`, which is `G` at every `L >= 3`.
@@ -76,23 +76,7 @@ lemma line_go (x : X) (next : O → Course X O) (b : Belief Ω) (L : ℕ) :
   simp only [rate, cost]
   ring
 
-/-- **A short stretch prices every longer life.** -/
-theorem line_le_W : ∀ (c : Course X O) (L : ℕ) (b : Belief Ω), c.Within L →
-    (L : ℝ) * M.rate c b - M.cost c b ≤ M.W L b
-  | .stop, L, b, _ => by
-      have h := M.learningValue_nonneg L b
-      simp only [G] at h
-      simp only [rate, cost]
-      linarith
-  | .go _ _, 0, _, h => h.elim
-  | .go x next, L + 1, b, h => by
-      rw [M.line_go]
-      refine le_trans ?_ (M.W_succ_ge L b x)
-      gcongr with o
-      · exact M.obsProb_nonneg b x o
-      · exact line_le_W (next o) L (M.post b x o) (h o)
-
-/-- **Some stretch attains the best value**, so `W L` is the upper envelope of the lines of length at most `L`. -/
+/-- **Some stretch attains the best value**, so `W L` is the upper envelope of the lines. -/
 theorem exists_line_eq_W : ∀ (L : ℕ) (b : Belief Ω),
     ∃ c : Course X O, c.Within L ∧ (L : ℝ) * M.rate c b - M.cost c b = M.W L b
   | 0, b => ⟨.stop, trivial, by simp [rate, cost, W]⟩
@@ -131,10 +115,28 @@ theorem cost_nonneg : ∀ (c : Course X O) (b : Belief Ω), 0 ≤ M.cost c b
       simp only [cost]
       linarith [M.meanPay_le_greedyPay b x]
 
+/-- **A stretch prices every life**, even one shorter than itself (Neon): what is not yet repaid only counts against it. -/
+theorem line_le_W : ∀ (c : Course X O) (L : ℕ) (b : Belief Ω), (L : ℝ) * M.rate c b - M.cost c b ≤ M.W L b
+  | .stop, L, b => by
+      have h := M.learningValue_nonneg L b
+      simp only [G] at h
+      simp only [rate, cost]
+      linarith
+  | .go x next, 0, b => by
+      have := M.cost_nonneg (.go x next) b
+      simp only [Nat.cast_zero, zero_mul, W]
+      linarith
+  | .go x next, L + 1, b => by
+      rw [M.line_go]
+      refine le_trans ?_ (M.W_succ_ge L b x)
+      gcongr with o
+      · exact M.obsProb_nonneg b x o
+      · exact line_le_W (next o) L (M.post b x o)
+
 /-- **When a stretch is worth its cost.**  A gain in rate, once seen, pays at every life long enough. -/
-theorem learningValue_ge_line (c : Course X O) (L : ℕ) (b : Belief Ω) (h : c.Within L) :
+theorem learningValue_ge_line (c : Course X O) (L : ℕ) (b : Belief Ω) :
     (L : ℝ) * (M.rate c b - M.greedyPay b) - M.cost c b ≤ M.G L b := by
-  have := M.line_le_W c L b h
+  have := M.line_le_W c L b
   simp only [G]
   linarith
 
@@ -202,7 +204,7 @@ theorem tryOnce_line :
 /-- That line bounds the best value of every longer life from below. -/
 theorem tryOnce_prices_every_life (L : ℕ) :
     ((L : ℝ) + 1 - 3) / 2 ≤ barrierModel.W (L + 1) fairPrior := by
-  have h := barrierModel.line_le_W tryOnce (L + 1) fairPrior (tryOnce_within L)
+  have h := barrierModel.line_le_W tryOnce (L + 1) fairPrior
   rw [tryOnce_line.1, tryOnce_line.2] at h
   push_cast at h
   linarith
