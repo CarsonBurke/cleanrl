@@ -498,6 +498,20 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *So this line stops here* as a source of the objective. Kept: errors cost only where acted on (38); a claim about one episode cannot weigh one payment against all the episodes left (42); the noisy sum (42), whose `log det` counts what the rows lived really taught rather than all the unknowns there are.
 
+**44. One way short gains speak for long ones: when the gain is a sum of parts that each die out** (first half Astra, second half lead; by hand and in numbers, `short_to_long_check.py`; not in Lean). `D_h` is the difference in pay over `h` turns between carrying on with one memory and with another, and `u_t = D_{t+1} - D_t` what turn `t` adds.
+
+   *Premise.* `u_t = Σ c_i x_i^t` with rates `x_i` in `[0, 1]`, not known: say, separate lacks in what is known, each with its own chance per turn of being made good anyway. It is an assumption. It fails for a gain that comes on late, and for one that swings.
+
+   * *Any signs, exact reads* (Astra). `j+1` short lengths give `D_H` to within `2CH exp(-j²/H)`, `C = Σ|c_i|`. So about `√(2N log N)` lengths speak for a life of `N`, with no count of unknowns in it. But the reads enter with large weights of both signs: for `H = 100` from 11 lengths, noise is multiplied by up to 4e7. Not usable on anything learnt.
+   * *All parts of one sign* (lead). Then `u` only falls, and `u_{t+1}/u_t` only rises. With `r = u_j/u_{j-1}`:
+     `D_{j+1} + u_j (r + r² + … + r^(H-j-1)) ≤ D_H ≤ D_{j+1} + (H-j-1) u_j`.
+     No weights of both signs. In 20,000 drawn cases, 100 turns from at most 10, none broke it: floor / truth .83 (median; .25 at the 5th percentile), ceiling / truth 1.8 (7.1 at the 95th). In words: a gain from learning seen over a short stretch does not turn into a loss later, and goes on at least at the rate it was fading.
+
+   *What it does not give.*
+   * Where the short `D_h` come from. They compare two memories at one place, and one life lives one of them (32, 33). Time alone supplies no such pair.
+   * It is for one fixed way of carrying on. The best way of carrying on changes with the length left (35), and nothing here closes the gap in (31).
+   * Whether gains from learning in our lives have this form. Not measured.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
