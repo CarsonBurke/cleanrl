@@ -1097,6 +1097,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *So* .5 against 1.24 is a likeness of sizes in this body and not a rule. To book the misfit as a function with the floor's slope is a starting belief like any other, in plain need of a reason. 72 again: the gap between places is the question.
    - Held out, the net's miss is .64 (root of the sum over 18 outputs) and the likeness beyond the nearest pairs does not fade to nought: a part of it is broad (the net's lean), not only local.
 
+96. **The slope the actor needs is well posed: levels right under the agent's own act noise bound it** (Astra; checked by hand; last two points the lead's reading).
+   - Act a = clip(m + σz), the past held fixed. e = error of a level read on that row (say r + V(s′) less its forecast, V fixed), b anything known before z. Then D_m E e = E[z(e − b)]/σ, and σ²‖D_m E e‖² ≤ E(e − b)². All six slopes together cost ONE mean square (the z's are orthonormal). Clipping and contacts are allowed. For a finite step d of the mean, the error of the change is at most sd(e)·√(exp(‖d‖²/σ²) − 1).
+   - So 95's trouble (any slope fits the levels) is one of POINT slopes. The mean over the act noise has none of it. The accuracy must hold under the real noise at that place, not only at the one row.
+   - *Slopes in the place* are reached only through acts: for v fixed before z_t, the slope of the mean of the next miss δ_{t+1} along v is E[(v·z_t)δ_{t+1}]/σ, 62's first lag. It tests where acts can push the landing, and no more. A place coordinate no act touches keeps any slope whatever. The 17 point slopes the lesson asks for are thus more than the agent can ever check, and more than its step uses. The old trouble of much spread from one tape stays.
+   - *What to grade.* b may be the mean error at the place. So the actor's slope is hurt only by the part of the critic's error that VARIES WITH THE ACT at a fixed place, over σ. An error in level shared by all acts is free. That is why the sagging levels of 75 need not spoil the step.
+   - *And what the slope lesson may be doing.* Not supplying facts about point slopes (the body's are off by a third at the median, 86), but carrying what is known from row to row along the body. That is a belief about likeness, and its gain in 75 speaks for it only as such.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
