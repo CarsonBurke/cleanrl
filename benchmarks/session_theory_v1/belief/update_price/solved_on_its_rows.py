@@ -11,7 +11,8 @@ episode is Q = q_saved + rho left + b'x, no discount, nothing after the end, b s
          `diff`  least squares of the one-turn misses, the row's own difference as direction, which is unbiased here
                  as the body has no luck of its own (Astra);
          `pay`   least squares on the pay that really followed, by the rules of then.
-Ridge towards the saved critic, its size by the held-out episodes' misses (4 folds; for `pay` the held-out pay).
+Ridge towards the saved critic, its size by the held-out episodes' misses (4 folds; for `pay` the held-out pay; for `td`
+the part of the held-out misses that its features tell, since that is what it sets to nought).
 Graded on the marked real episodes of worth_of_one_far_act.py: the mean cost of a far act, act claimed and after its real
 landing; the place-centred score of the act claims; down against upright 100 turns on, by turns left.
 Guesses fixed before running (lead, 28 Dec).  Old lives: `aged diff` prices down over half as dear as it is (60%), the
@@ -96,12 +97,16 @@ def main():
                 M, v = torch.stack([a.mT @ b for a, b, _ in parts]), torch.stack([a.mT @ c for a, _, c in parts])
                 ridge = sizes[:, None, None] * x.square().sum(0).diag_embed()
                 m = torch.zeros(len(RIDGE), device=dev, dtype=torch.double)
-                for i, (_, b, c) in enumerate(parts):
+                was = 0
+                for i, (a, b, c) in enumerate(parts):
                     w = torch.linalg.solve(M.sum(0) - M[i] + ridge, (v.sum(0) - v[i])[None, :, None].expand(len(RIDGE), -1, 1))[..., 0]  # sizes, d
-                    m += (c[:, None] - b @ w.mT).square().sum(0) / ROWS
+                    off = torch.cat((c[:, None], c[:, None] - b @ w.mT), 1)
+                    if how == "td":  # its own yardstick: what of the held-out misses its features can tell
+                        off = torch.linalg.cholesky(a.mT @ a + 1e-6 * x.square().sum(0).diag_embed()).inverse() @ (a.mT @ off)
+                    was, m = was + off[:, 0].square().sum(), m + off[:, 1:].square().sum(0)
                 k = m.nan_to_num(torch.inf).argmin()
                 bs.append(torch.linalg.solve(M.sum(0) + ridge[k], v.sum(0)))
-                miss.append((m[k] / y.square().mean()).item())
+                miss.append((m[k] / was).item())
                 lams.append(np.log10(RIDGE[int(k)]))
             solved[f"{form} {how}"] = torch.stack(bs)
             note.append(f"   {form} {how:4s}: held-out miss, squared, of the saved critic's {np.median(miss):.3f} | ridge 1e{np.median(lams):+.0f} (median life)")
