@@ -89,6 +89,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    So, for a body of this kind, regret is (episodes with real news) times (range of pay), plus life times (one-turn error, times how strongly the pay after hangs on it, along the walk). That is a bound for the best learner, not yet for one that takes the best-looking way.
 
+**18. What honesty misses, exactly** (Astra; checked by hand; kin to Russo and Van Roy's splitting). Let `p_x` be the chance, under the belief, that `x` is the best way. Told the body, one would earn, beyond the mean pay of the ways weighted by `p_x`, the sum over ways and turns of
+
+   (change of the claim that `x` is best) times (change of the forecast of its pay), in the mean, along `x` itself.
+
+   Each change has mean nought for an honest belief; their *product* need not. So the first loss of any learner is this sum, plus what it gives up against the weighting `p_x`. The first part is nought whenever a turn's surprise says nothing of which way is best, which is far less to ask than that every body foretell the same. Lived misses alone, signed or squared, never show it: one factor is about ways, not about pay. The weights are algebra here and no advice on how to act.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
