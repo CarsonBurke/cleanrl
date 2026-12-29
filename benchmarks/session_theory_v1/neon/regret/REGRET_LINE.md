@@ -1462,6 +1462,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Reading.* C_write settles the matter only while the write acts like its first-order part (χ² near qᵀI†q). Past that, errors the write grade ignores come back in.
    - *Limit.* χ² can be huge or infinite over long walks. This says how far the write grade may be trusted; it does not make large moves gradable from one life.
 
+139. **Teaching the critic how value changes between landings does not open its eyes** (job 50111, `short_horizon_slope_v1.py`; guesses and rule fixed beforehand). Same rows and net as 135, h = 1…10, 20,000 updates. The slope arm also gets the one-step equation differentiated along the difference of two landings (a one-turn derivative of the learnt body, value read at the real landing).
+
+   | turns ahead | level lesson alone | with the slope lesson |
+   |---|---|---|
+   | 3 | .72 | .71 |
+   | 10 | 1.00 | .96 |
+
+   - *By the rule fixed beforehand* (≥ .85): not learnable from one-step lessons with this net and body. Lead's guesses: plain .9 held roughly, slope ≤ .65 was wrong.
+   - *What it does not show.* The added lesson hardly took: the one-step slope miss, as a share of its target, ended at .33–.74 against .38–.81 without it. So this is no test of what a critic with right one-step slopes would do. Either the net cannot fit these slopes, or the noise of the actor and body derivatives sets their floor.
+
+140. **One act shifted, or all of them** (Astra; checked by hand). g_j(d) is the gradient when only the first command from starts d is shifted and j pays follow. For a held rule with no memory of age, shifting every command gives Σ_{t<k} g_{k−t}(dPᵗ).
+   - *At settled starts* that is Σ_{j=1}^k g_j(d): per turn, the mean of the first-act gradients over 1…k turns to go, not g_k. The two can differ in sign: pay −a + 1.5s, s′ = a gives g₁ = −1, g₂ = +.5, and both acts shifted together −.5. If g_j settles as j grows, g_k is the right rate in the limit.
+   - *How settled lived starts are.* For starts drawn evenly over N ages, dPᵗ differs from d by at most t/N in total variation, so for slopes of range B the cost at k = 10, N = 1000 is at most .0045·B. This is about the law of lives, not one finite set of rows.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
