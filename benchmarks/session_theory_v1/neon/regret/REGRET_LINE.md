@@ -1264,6 +1264,9 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Quietest baseline.* For the summed score or its slope L₀, with h_t the centred factor in front of the label, the best level fixed before the act is b*_t = E[h_tL₀|history]/E[h_t²|history]. Any other costs exactly ΣE h_t²(b_t − b*_t)² more variance. It looks at the whole sum L₀; the best level for each label by itself is in general not it.
    - *No best one can be computed from the past alone.* One row, h = ±1, pay an unknown constant c: the best level is c, and the earlier rows can be the same for c = 1 and c = −1. It needs a law or likeness, as everything here does (89, 103).
    - *So* the state value comes back as a way to quiet the lesson and not as something acts are judged by: a wrong level then costs noise and does not move what the lesson aims at. *Scope* (Astra): this is about the expected score with right centring, clipping included. The class of claims can still miss, and a fit chosen on the data need not be unbiased.
+   - *What makes the lesson noisy* (Astra; checked by hand). For one slope direction, h_t = ∂f_t, e_t = A_t − f_t, P_t = Σ_{i<t}h_i, later acts subtracted with the same held f. In a sure body the whole reading is Σ[h_t(V_t − b_t) + (P_t + h_t)e_t]. With f = A and b = V it has no noise at all. P_te_t is how one wrong claim disturbs every earlier label.
+   - *The quietest level is not quite the state's worth.* With U_t the mean of the reading still to come, b*_t = V_t + E_t[h_t((P_t+h_t)e_t + U_{t+1})]/E_th_t². Case: fair commands X, Y, only the second pays, gY, f = 0. V = 0 leaves the reading g + gXY; b₂ = gX makes it the constant g.
+   - *So the lesson quiets itself* (lead): its noise in a sure body comes only from level error and from its own claims' errors, and goes as they do. It does not say how fast, or that a net gets there.
 
 ## Measured on saved lives
 
