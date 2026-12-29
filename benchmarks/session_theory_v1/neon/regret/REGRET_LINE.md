@@ -903,6 +903,10 @@ The user's line: weight updates as regret, short experience of regret carried to
    * No scale is set by hand. It chooses no acts; it says which places share evidence. Known parts: coupling by change of measure, Bismut's formula.
    * *The least-norm price is only a floor* (Astra; checked by hand). To first order the gap `D` goes `D <- J D - B c`. Solving for the least shifts along a walk already lived uses its later noise, which an allowed shift may not know. Example: gap 1, then a factor 0 or `sqrt 2` with even chance shown between two shifts: with foresight 1/3, without it at least 1/2. In a one-turn body `(1 + s) a` a shift would have to equal the noise itself: no allowed shift does it, though the least-norm price is 1. So a large floor kills exact merging; a small one does not prove it cheap (fixed so before the result was seen).
    * *Growth is no bar here either:* for a gap that grows by a fixed factor `g > 1` a turn, closing it in many turns costs only `g^2 - 1`. And the least cost never rises with `k`, so it cannot by itself say how far to look.
+   * *The exact slope of worth along a gap `D`, read from lived rows* (Astra; checked by hand). Shifts `c_i`, fixed before `z_i`, that close the gap by turn `k`; `M_j` the running sum of `c_i·z_i / sigma`; `h` any fixed critic, nought at the end; `d_j` its one-turn miss; a dash for the derivative along the shifted walk. Then
+     `slope of V = slope of h + E sum_{j<k} (d_j' + M_j d_j) + E[ M_{k-1} x sum_{j>=k} d_j ]`.
+     All products of derivatives stop at `k`. The weight `M_j` belongs on the early misses too. If the critic has no misses the critic's own slope is right; if it has, this says how they correct it. Needs a smooth body along the walk (jumps add terms).
+   * The last weight may be replaced by its mean given the place reached: that is the weight of least variance, the same for every shift that works, and it fades with later turns. No way is given of having it exactly without knowing the law of places reached.
    * It is empty if bringing walks together costs much: `sqrt(I) / 2` must be well under 1. Being measured (`merge_cost.py`).
 
 ## Measured on saved lives
