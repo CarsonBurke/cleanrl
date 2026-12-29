@@ -522,6 +522,27 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *The wall.* With (31), an agent right about its own life to come may be stuck; with (32) and (33), one life shows the worth of learning only through something shared. This is the same thing a third time. More statements of it will not help. What is left to ask is a matter of fact, not proof: which sharing holds on the body we have.
 
+**46. How long a stretch tells whether a learnt change was good: some 30 turns, but for falls** (`short_tells_long.py`, jobs 49987 and 49988, 22 s of simulator each; rules held, not learning on). 16 saved lives, 112 neighbouring pairs of saved rules, 24 places each from the old rule's last two episodes, 1,000 turns, noise .1 and the same draws for both. The newer rule is better over 1,000 turns in 96% of pairs, so getting the sign right says nothing here; what counts is whether a stretch ranks the changes as 1,000 turns do.
+
+   Likeness to the 1,000-turn gain, noise taken out by halves:
+
+   | turns | early pairs (to episode 15) | late pairs (from 15) | late, only places where neither rule fell on its back |
+   |---|---|---|---|
+   | 10 | .74 | .55 | .84 |
+   | 30 | .89 | .63 | .97 |
+   | 100 | .95 | .79 | 1.00 |
+   | 300 | .98 | .92 | 1.00 |
+
+   * *The form in (44) is not what is seen, even for held rules.* The gain comes on late: none in the first 3 turns, .17 a turn in turns 3 to 10, .35 to 20, .47 to 30, then level near .5 to the end. In a third turn's reading most late improvements look like losses.
+   * *The long part is one thing: falls.* On its back a rule earns nothing (-.15 a turn against 4.1) and mostly stays there. In the last 100 turns 1.8% of late rollouts are down under the old rule, 4.2% under the new. The last column picks places by what happened later, so it is a diagnosis and not a forecast.
+   * *It is small in pay:* 4% down is about 4% of the pay. It decides which late change ranks above which; it does not explain the plateau.
+
+   *Reading.* There is no one length `ℓ` for held rules here: some 30 turns for the gait, the rest of the episode for a fall. The second is seen in the place itself, so a worth of places can carry it; a long stretch of pay is not needed, though one that counts 100 turns ahead counts a fall as cheaper than it is.
+
+   *Not shown:* anything on learning that goes on, on places the new rule alone would meet, or on single updates (a pair here is 3 to 10 episodes of them). The rules come from learners taught with a 100-turn discount, so changes good only in the long run may never have been made.
+
+   *Guesses:* 10 turns under 65% right on sign, wrong (92%); 100 turns over 80%, right but empty; .9 of the ceiling at 30 to 100 turns, wrong (about 200); late worse than early, right; gains slow to come on, right; falls over half of what 100 turns miss late, right.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
