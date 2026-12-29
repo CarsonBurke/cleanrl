@@ -29,3 +29,15 @@ for i, ep in enumerate(z["eps"]):
     s = np.array([c.argsort().argsort() @ np.arange(len(later)) for c in C[:, i][:, later]])
     p = np.array([(null >= x).mean() for x in s])
     print(f"{sys.argv[1]}, checkpoint {ep}: exact one-sided chance, by life: median {np.median(p):.4f}, largest {p.max():.4f}; at or under .05 in {(p <= .05).sum()}/{len(p)}, under .001 in {(p < .001).sum()}")
+
+# A whole life at once (Astra): lags from 2 up to the next checkpoint, no episode used twice.  Under a level miss alone each block, given those
+# before it, has every order equally likely though the checkpoint changes; the count of pairs in rising order then has an exact law.
+eps = list(z["eps"])
+blocks = [[L.index(k) for k in (2, 3, 5, 10, 20, 40) if k <= (eps[i + 1] - e if i + 1 < len(eps) else 40)] for i, e in enumerate(eps)]
+law = np.ones(1)
+for b in blocks:
+    for m in range(1, len(b) + 1):
+        law = np.convolve(law, np.ones(m) / m)
+up = np.array([sum(c[i, b[y]] > c[i, b[x]] for i, b in enumerate(blocks) for y in range(len(b)) for x in range(y)) for c in C])
+tail = np.array([law[u:].sum() for u in up])
+print(f"{sys.argv[1]}, whole life, {sum(map(len, blocks))} episodes, {len(law) - 1} pairs, {np.arange(len(law)) @ law:.1f} by chance: rising {sorted(up.tolist())}, median {np.median(up)}; chance by life: median {np.median(tail):.1e}, largest {tail.max():.3f}, at or under .02 in {(tail <= .02).sum()}/{len(tail)}")
