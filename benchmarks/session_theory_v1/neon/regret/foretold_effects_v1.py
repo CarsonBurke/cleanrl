@@ -134,7 +134,7 @@ def main():
         if n % 20000 == 0: print(f"  {n} turns, {time.time() - t0:.0f}s, vram {torch.cuda.max_memory_allocated() / 2**30:.1f}G", flush=True)
 
     a = acc.cpu().numpy().reshape(nE, G, L, K, 7); np.save(f"{RUN}/{args.exp_name}.npy", a)
-    assert np.isfinite(a).all()
+    a = np.where(np.isfinite(a).all((0, 2, 3, 4), keepdims=True), a, np.nan)  # an arm that blew up shows as nan
     tag = int(time.time())
     for g, (off, lr) in enumerate(arms):
         w = SummaryWriter(f"runs/HalfCheetah-v4__{args.exp_name}_{'off' if off else 'plain'}_lr{lr:g}__1__{tag}")
