@@ -68,7 +68,6 @@ def main():
     om = [torch.stack([L["om"][i] for L in lives])[:, None] for i in (0, 1)]
     os_ = [torch.stack([L["os"][i] for L in lives])[:, None] for i in (0, 1)]
     norm = lambda s, i: ((s - om[i]) / os_[i]).clamp(-10, 10)
-    rule = lambda s, i: call(P[i], norm(s, i)).clamp(-1, 1)
 
     i = 0  # the rule of 49; 1 is the rule of 39
     oneq = lives[0]["q"][i].net
@@ -168,7 +167,7 @@ def main():
                     much[j] += 999 * k
         return G.reshape(J, C, eps).mean(2)
 
-    pay, told, size = [live(EPS, 60000, False)], [], []
+    pay, size = [live(EPS, 60000, False)], []
     for turn in range(ROUNDS):
         at = much - 1 - torch.arange(NEAR, device=dev)[None]
         n0 = X[lane, at][..., :17]
