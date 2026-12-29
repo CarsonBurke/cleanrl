@@ -2118,6 +2118,19 @@ The user's line: weight updates as regret, short experience of regret carried to
    * In Lean: `SharedGain.no_mode` (194), `SharedSpread.grows` (the runaway of 195 at every copy speed), `ForecastUnit` (the unit of 195).
    * Tried on a fixed actor (lead, one repeat): critic = level net + act net centred over 8 of today's acts, lesson = pay + level at the next place, unit of 195, 37,200 updates. Mean of the six cosines .69 against .66 for one plain net half the size; .74 was guessed. So the mixing of level and act effect is not the main brake, and this split is not worth carrying for that reason.
 
+199. **A turn of learning pays off far past 100 turns, so a memory critic must reach to the end of the life** (lead; `turn_of_learning_worth.py`, read off the saved full run of 197, no new run). Suppose the pay rate depends on how many turns have been learnt from. A life that skips the learning of turn t then lives the same curve one turn late and loses rate(t + H) − rate(t) within a reach of H turns.
+
+     | learnt turn at episode | pay that turn | worth over the rest of the life | share of it within 100 turns |
+     |---|---|---|---|
+     | 5 | 1.8 | 4.8 ± .3 | .5% |
+     | 10 | 2.9 | 3.7 ± .3 | .5% |
+     | 25 | 4.8 | 1.9 ± .2 | .5% |
+     | 50 | 5.9 | .7 ± .1 | .3% |
+
+   * Early on, learning from a turn is worth more than the pay of that turn, and a critic of reach 100 sees almost none of it. Giving such a critic the memory cannot test pricing of what acts teach.
+   * This is the whole turn, its row and its updates, averaged over acts. What one act teaches beyond another is some part of it and is not measured. The premise is not tested, and the end rate is that of this agent, not of a better learner.
+   * **What short to long then has to mean.** At turn n of T the finished lessons are the pairs (memory at t, reach h) with t + h ≤ n; the question asked is (memory at n, reach T − n), which is never among them. Length alone is not the obstacle: a chain of one-turn lessons gives any reach where memories recur. Memories to come do not recur as whole weight vectors. So everything hangs on a reading of the memory under which what lies ahead looks like what has been lived, such as a question open here now and one that was open elsewhere before and has since closed (162, 196). This is the working-out bracket of 189; no bound for it yet.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
