@@ -32,6 +32,19 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 **12. A label made of lived pay alone** (Astra; by hand, being formalised). With `r_i` the pay of episode `i`, `r_0 + ... + r_{k-1} + (L - k) r_k` has a mean no higher than the best value for `L`, for every `k` fixed ahead: it is what learning for `k` episodes and then repeating the next one, from the weights as they then were, would earn. No claim, critic or `ℓ` is in it. It is a true price of (11)'s stretches, but the last episode's noise comes in `L - k` times over, and taking the best `k` after looking is biased upward.
 
+**13. What one life can tell, and what must be shared** (Astra for one choice; Lead for many; by hand, `many_signs.py` agrees). An episode's pay has noise `s`; `k` episodes are lived, `L - k` are left. Let one unknown sign decide which of two ways is better, by `s / (2 sqrt k)` either side of the middle. No reading of the tape is wrong less than .3085 of the time, whatever was done, so the way then held falls short of the better one by at least `.3085 s (L - k) / sqrt k` in the mean.
+
+   Now let `d` such choices be independent, nothing learnt of one telling of another. Each episode afterwards then loses, in units of `s / sqrt k`:
+
+   | what is seen | least loss an episode |
+   |---|---|
+   | only the episode's total | at least `.3085 d` |
+   | each choice's own pay, the noise split evenly among them | `.3085 sqrt d` |
+
+   With `B` the pay there is to be had between worst and best, that puts the number of choices one life can settle at about `B sqrt k / s` from totals, and about the *square* of that when each choice's own pay is seen. So there are two ways to need less of a life, and they are different: tell which act earned what, and make many places share one choice. For scale only: the 119 saved lives have an episode noise near 80 (robust) to 240, so with `k = 50` and `B = 10,000` totals settle some 300 to 900 choices, and own pays some 90,000 to 800,000.
+
+   *Limits.* The loss is against the better way as someone told the world would hold it, not against the best learner `W`: with a known prior the best learner may rightly suffer it (Astra). Independent signs, even noise and a perfect split of pay are a worst case and an ideal; a real body is neither. That noise figure also holds changes in the agent itself.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
