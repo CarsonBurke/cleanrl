@@ -1208,6 +1208,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *The two halves of the user's reading of an update* (lead). "Move as little as possible" has here a natural measure, the change in the whole later life and not in the weights, and "lower the loss most, in sum" is ∂_uJ. The exchange rate between them is not given by this, and must not be set by hand and called derived.
    - *Limits* (Astra). It grades the given program: one that for ever ignores a useful fact has zero cost for forgetting it and may have large regret. It is the slope for changing the store at the same true history, not D_bQ across histories where the body's law differs. The product of write slopes can be large and unstable, and one tape is one noisy reading.
 
+109. **One learning life solved exactly: the right memory loses a bounded total, a memory that drops one sign loses every episode** (Astra; checked by hand, and on drawn lives in `one_sign_regret.py`). J = ±1 is drawn once for the life. Each episode is 107's with b₀ = ρJ, b₁ = b, 0 < ρ < 1−b, and its last row shows H₀, H₁ whatever was done. With m = E[J|past], A = YH₀, R = YH₁, t = ρ/(1+bR), the program is x = ρbm/(1−b²), u = Y(ρm + bx), write m′ = (m + At)/(1 + mAt).
+   - *It is Bayes-best at every length,* because no act changes the evidence. Its mean pay an episode is cm², c = ρ²/[2(1−b²)].
+   - *Bounded total:* its loss to a course told J is c(1−m²) an episode, which is at most what the row teaches about J. That sums to at most log 2, in pay, however long the life. The constant cannot be lowered (long life first, then ρ → 0).
+   - *Dropping one sign:* any first act that cannot tell the past A's from their mirror image loses at least b²c every episode, even with J handed back for the last act. With ρ = b = 1/3 that is N/144, so its loss to the Bayes course is at least N/144 − log 2.
+   - *Limits.* The free last row is essential: without it, starting from m = 0, x = u = 0 for ever and pay shows nothing. So this is learning with no price on evidence, the easy half of the problem. The bound is a device of the proof and never a pay to the actor.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
