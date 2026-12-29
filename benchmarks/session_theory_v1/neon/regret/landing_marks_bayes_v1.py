@@ -19,6 +19,7 @@ from foretold_effects_v1 import RUN, O, A, EP, redraw_luck, check_luck  # noqa: 
 KS = (1, 3, 10, 30, 100); LAMB = (1., 30., 1000.)
 LAMS = (1., 30., 300., 3e3, 1e5)
 SETS = ("constant", "straight", "wide")
+PER = 2                                    # lives solved at once
 
 
 def main():
@@ -27,74 +28,80 @@ def main():
     tr = torch.load(f"{RUN}/traj_life.pt", map_location="cpu", weights_only=False)
     life = tr["life"].to(dev); L, T = life.shape[:2]; nE = T // EP; nK, nl, ns = len(KS), len(LAMS), len(SETS)
     z = redraw_luck(L, T, dev); assert min(check_luck(tr, z, life[..., :O], life[..., O:O + A], dev)) > .95
-    z = z.view(L, nE, EP, A); obs = life[..., :O].reshape(L, nE, EP, O); aft = life[..., O + A:2 * O + A].reshape(L, nE, EP, O); lamb = torch.tensor(LAMB, device=dev, dtype=torch.float64); pay = life[..., 40].reshape(L, nE, EP)
     norms = torch.as_tensor(tr["s_norms_eps"], device=dev).float()
-    c = torch.cat([torch.zeros(L, nE, 1, device=dev), pay.cumsum(2)], 2); tt = torch.arange(EP, device=dev)
-    G = torch.stack([c[:, :, (tt + k).clamp(max=EP)] - c[:, :, :EP] for k in KS], -1)      # pay over k turns
-    ok = torch.stack([(tt + k <= EP).float() for k in KS], -1)                               # whole window in the episode [EP,K]
-    gen = torch.Generator(device=dev).manual_seed(1)
-    F = 512; w1 = torch.randn(O, F, device=dev, generator=gen); b1 = torch.randn(F, device=dev, generator=gen)
-    def feats(s, x):
-        one = torch.ones_like(x[..., :1])
-        if s == 0: return one
-        lin = torch.cat([one, x], -1) / (O + 1) ** .5
-        if s == 1: return lin
-        h = torch.nn.functional.silu(x @ w1 * ((.5, 1.)[s - 2] / O ** .5 * 2) + b1) / F ** .5
-        return torch.cat([lin, h], -1) / 2 ** .5
-    lam = torch.tensor(LAMS, device=dev)
-    B = torch.zeros(L, nE, EP, nK, device=dev)                       # pay foretold before the act
-    X = torch.zeros(L, nE, EP, nK, A, device=dev); var = torch.ones(L, nE, nK, device=dev)
-    nh = ns * nl; nexp = 2 * nh + 1; logw = torch.zeros(L, nK, nexp, device=dev, dtype=torch.float64); berr = torch.zeros(L, nK, len(LAMB), device=dev, dtype=torch.float64)
-    out = torch.zeros(nE, L, nK, nexp + 3, 3, device=dev, dtype=torch.float64)   # [.., experts, none, MIX][score, P.X, P^2] a turn
-    for e in range(1, nE):
-        nm = norms[e - 1]; mu, sd = nm[:, None, None, :O], nm[:, None, None, O:]
-        x = ((obs[:, :e + 1] - mu) / sd).clamp(-10, 10)
-        xn = ((aft[:, :e] - mu) / sd).clamp(-10, 10)
-        # the tie: b_k solved in a row from finished rows, for each ridge size; the size used is the one whose past forecasts of G were best
-        phb = feats(2, x); f = phb.shape[-1]; now_ = phb[:, :e].reshape(L, -1, f); r = pay[:, :e].reshape(L, -1, 1); rm = r.mean(1, keepdim=True)
-        M = torch.bmm(now_.mT, now_).double()[:, None] + lamb[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
-        ch = torch.linalg.cholesky(M); c0 = torch.cholesky_solve(torch.bmm(now_.mT, r - rm).double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
-        cross = sum(torch.bmm(phb[:, q].mT, feats(2, xn[:, q])) for q in range(e))
-        Tr = torch.cholesky_solve(cross.double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
-        lead = berr.argmin(-1) if e > 1 else torch.ones((L, nK), device=dev, dtype=torch.long)
-        wk, prv, Bl, Y = c0, torch.zeros_like(c0), [], []; at = torch.arange(L, device=dev)
-        for k in range(1, max(KS) + 1):
-            if k in KS:
-                j = KS.index(k); Bl.append((phb[:, None, e] @ wk.float())[..., 0] + k * rm)   # [L,nb,EP]
-                wp = prv[at, lead[:, j]].float()
-                Y.append((r - rm + torch.stack([feats(2, xn[:, q]) @ wp for q in range(e)], 1).reshape(L, -1, 1) - now_ @ wk[at, lead[:, j]].float())[..., 0])
-            prv = wk; wk = c0 + Tr @ wk
-        Bl = torch.stack(Bl, 1); b = Bl[at[:, None], torch.arange(nK, device=dev)[None], lead]
-        Y = (z[:, :e].reshape(L, -1, 1, A) * torch.stack(Y, -1)[..., None]).view(L, e, EP, nK, A)      # landing marks
-        ps = []
-        for kind in range(2):
-            mk = Y if kind else X[:, :e]; vr = (mk.square().mean(-1) * (1 if kind else ok)).mean(2) + 1e-12 if kind else var[:, :e]
-            wt = 1 / vr; wt = wt / wt.mean(1, keepdim=True)
-            for s in range(ns):
-                ph = feats(s, x); f = ph.shape[-1]; old, new = ph[:, :e].reshape(L, e * EP, f), ph[:, e]; got = []
-                for k in range(nK):
-                    w = (wt[:, :, None, k] * (torch.ones(EP, device=dev) if kind else ok[:, k])).reshape(L, -1, 1); ow = (old * w).mT
-                    Mx = torch.bmm(ow, old).double()[:, None] + lam[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
-                    beta = torch.cholesky_solve(torch.bmm(ow, mk[:, :, :, k].reshape(L, -1, A)).double()[:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx)).float()
-                    got.append(torch.einsum("ltf,lnfo->lnto", new, beta))
-                ps.append(torch.stack(got, 1))
-        P = torch.cat(ps + [torch.zeros_like(ps[0][:, :, :1])], 2)                                    # [L,K,nexp,EP,A]
-        g = G[:, e].permute(0, 2, 1); m = ok.T[None]
-        B[:, e] = b.permute(0, 2, 1)
-        xe = z[:, e][:, None] * (g - b)[..., None]; X[:, e] = xe.permute(0, 2, 1, 3)         # [L,K,EP,A]
-        non = torch.full_like(logw, -torch.inf); mixes = []
-        for sl in ((0, nh), (nh, 2 * nh), (0, 2 * nh)):
-            q = non.clone(); q[..., sl[0]:sl[1]] = logw[..., sl[0]:sl[1]]; q[..., -1] = logw[..., -1]; mixes.append(torch.einsum("lkn,lknta->lkta", torch.softmax(q, -1).float(), P))
-        P = torch.cat([P, torch.stack(mixes, 2)], 2)
-        n = m.sum(-1); px = ((P * xe[:, :, None]).sum(-1) * m[:, :, None]).sum(-1) / n[..., None]
-        pp = (P.square().sum(-1) * m[:, :, None]).sum(-1) / n[..., None]
-        out[e] = torch.stack([2 * px - pp, px, pp], -1).double()
-        var[:, e] = (xe.square().mean(-1) * m).sum(-1) / n
-        prev = var[:, e - 1] if e > 1 else var[:, e]
-        logw += (out[e, :, :, :nexp, 0] * n[..., None] / (2 * prev[..., None])) if e > 1 else 0
-        berr += (((g[:, :, None] - Bl) ** 2 * m[:, :, None]).sum(-1) / n[..., None] / prev[..., None]).double()
-        if e == 1: var[:, 0] = var[:, 1]
-        if (e + 1) % 25 == 0: print(f"  episode {e + 1}, {time.time() - t0:.0f}s, vram {torch.cuda.max_memory_allocated() / 2**30:.1f}G", flush=True)
+    nh = ns * nl; nexp = 2 * nh + 1
+    def fit(life, z, norms):      # lives are solved apart from each other; a few at a time only saves memory
+        L = life.shape[0]
+        z = z.view(L, nE, EP, A); obs = life[..., :O].reshape(L, nE, EP, O); aft = life[..., O + A:2 * O + A].reshape(L, nE, EP, O); lamb = torch.tensor(LAMB, device=dev, dtype=torch.float64); pay = life[..., 40].reshape(L, nE, EP)
+        c = torch.cat([torch.zeros(L, nE, 1, device=dev), pay.cumsum(2)], 2); tt = torch.arange(EP, device=dev)
+        G = torch.stack([c[:, :, (tt + k).clamp(max=EP)] - c[:, :, :EP] for k in KS], -1)      # pay over k turns
+        ok = torch.stack([(tt + k <= EP).float() for k in KS], -1)                               # whole window in the episode [EP,K]
+        gen = torch.Generator(device=dev).manual_seed(1)
+        F = 512; w1 = torch.randn(O, F, device=dev, generator=gen); b1 = torch.randn(F, device=dev, generator=gen)
+        def feats(s, x):
+            one = torch.ones_like(x[..., :1])
+            if s == 0: return one
+            lin = torch.cat([one, x], -1) / (O + 1) ** .5
+            if s == 1: return lin
+            h = torch.nn.functional.silu(x @ w1 * ((.5, 1.)[s - 2] / O ** .5 * 2) + b1) / F ** .5
+            return torch.cat([lin, h], -1) / 2 ** .5
+        lam = torch.tensor(LAMS, device=dev)
+        B = torch.zeros(L, nE, EP, nK, device=dev)                       # pay foretold before the act
+        X = torch.zeros(L, nE, EP, nK, A, device=dev); var = torch.ones(L, nE, nK, device=dev)
+        logw = torch.zeros(L, nK, nexp, device=dev, dtype=torch.float64); berr = torch.zeros(L, nK, len(LAMB), device=dev, dtype=torch.float64)
+        out = torch.zeros(nE, L, nK, nexp + 3, 3, device=dev, dtype=torch.float64)   # [.., experts, none, MIX][score, P.X, P^2] a turn
+        for e in range(1, nE):
+            nm = norms[e - 1]; mu, sd = nm[:, None, None, :O], nm[:, None, None, O:]
+            x = ((obs[:, :e + 1] - mu) / sd).clamp(-10, 10)
+            xn = ((aft[:, :e] - mu) / sd).clamp(-10, 10)
+            # the tie: b_k solved in a row from finished rows, for each ridge size; the size used is the one whose past forecasts of G were best
+            phb = feats(2, x); f = phb.shape[-1]; now_ = phb[:, :e].reshape(L, -1, f); r = pay[:, :e].reshape(L, -1, 1); rm = r.mean(1, keepdim=True)
+            M = torch.bmm(now_.mT, now_).double()[:, None] + lamb[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
+            ch = torch.linalg.cholesky(M); c0 = torch.cholesky_solve(torch.bmm(now_.mT, r - rm).double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
+            cross = sum(torch.bmm(phb[:, q].mT, feats(2, xn[:, q])) for q in range(e))
+            Tr = torch.cholesky_solve(cross.double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
+            lead = berr.argmin(-1) if e > 1 else torch.ones((L, nK), device=dev, dtype=torch.long)
+            wk, prv, Bl, Y = c0, torch.zeros_like(c0), [], []; at = torch.arange(L, device=dev)
+            for k in range(1, max(KS) + 1):
+                if k in KS:
+                    j = KS.index(k); Bl.append((phb[:, None, e] @ wk.float())[..., 0] + k * rm)   # [L,nb,EP]
+                    wp = prv[at, lead[:, j]].float()
+                    Y.append((r - rm + torch.stack([feats(2, xn[:, q]) @ wp for q in range(e)], 1).reshape(L, -1, 1) - now_ @ wk[at, lead[:, j]].float())[..., 0])
+                prv = wk; wk = c0 + Tr @ wk
+            Bl = torch.stack(Bl, 1); b = Bl[at[:, None], torch.arange(nK, device=dev)[None], lead]
+            Y = (z[:, :e].reshape(L, -1, 1, A) * torch.stack(Y, -1)[..., None]).view(L, e, EP, nK, A)      # landing marks
+            ps = []
+            for kind in range(2):
+                mk = Y if kind else X[:, :e]; vr = (mk.square().mean(-1) * (1 if kind else ok)).mean(2) + 1e-12 if kind else var[:, :e]
+                wt = 1 / vr; wt = wt / wt.mean(1, keepdim=True)
+                for s in range(ns):
+                    ph = feats(s, x); f = ph.shape[-1]; old, new = ph[:, :e].reshape(L, e * EP, f), ph[:, e]; got = []
+                    for k in range(nK):
+                        w = (wt[:, :, None, k] * (torch.ones(EP, device=dev) if kind else ok[:, k])).reshape(L, -1, 1); ow = (old * w).mT
+                        Mx = torch.bmm(ow, old).double()[:, None] + lam[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
+                        beta = torch.cholesky_solve(torch.bmm(ow, mk[:, :, :, k].reshape(L, -1, A)).double()[:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx)).float()
+                        got.append(torch.einsum("ltf,lnfo->lnto", new, beta))
+                    ps.append(torch.stack(got, 1))
+            P = torch.cat(ps + [torch.zeros_like(ps[0][:, :, :1])], 2)                                    # [L,K,nexp,EP,A]
+            g = G[:, e].permute(0, 2, 1); m = ok.T[None]
+            B[:, e] = b.permute(0, 2, 1)
+            xe = z[:, e][:, None] * (g - b)[..., None]; X[:, e] = xe.permute(0, 2, 1, 3)         # [L,K,EP,A]
+            non = torch.full_like(logw, -torch.inf); mixes = []
+            for sl in ((0, nh), (nh, 2 * nh), (0, 2 * nh)):
+                q = non.clone(); q[..., sl[0]:sl[1]] = logw[..., sl[0]:sl[1]]; q[..., -1] = logw[..., -1]; mixes.append(torch.einsum("lkn,lknta->lkta", torch.softmax(q, -1).float(), P))
+            P = torch.cat([P, torch.stack(mixes, 2)], 2)
+            n = m.sum(-1); px = ((P * xe[:, :, None]).sum(-1) * m[:, :, None]).sum(-1) / n[..., None]
+            pp = (P.square().sum(-1) * m[:, :, None]).sum(-1) / n[..., None]
+            out[e] = torch.stack([2 * px - pp, px, pp], -1).double()
+            var[:, e] = (xe.square().mean(-1) * m).sum(-1) / n
+            prev = var[:, e - 1] if e > 1 else var[:, e]
+            logw += (out[e, :, :, :nexp, 0] * n[..., None] / (2 * prev[..., None])) if e > 1 else 0
+            berr += (((g[:, :, None] - Bl) ** 2 * m[:, :, None]).sum(-1) / n[..., None] / prev[..., None]).double()
+            if e == 1: var[:, 0] = var[:, 1]
+            if (e + 1) % 25 == 0: print(f"  episode {e + 1}, {time.time() - t0:.0f}s, vram {torch.cuda.max_memory_allocated() / 2**30:.1f}G", flush=True)
+        return out, var, logw, berr
+    parts = [fit(life[q:q + PER], z[q:q + PER], norms[:, q:q + PER]) for q in range(0, L, PER)]
+    out = torch.cat([q[0] for q in parts], 1); var, logw, berr = (torch.cat([q[i] for q in parts]) for i in (1, 2, 3))
     a, v, W = out.cpu().numpy(), var.sqrt().cpu().numpy(), torch.softmax(logw, -1).cpu().numpy()
     np.savez(f"{RUN}/{args.exp_name}.npz", out=a, spread=v, weights=W); assert np.isfinite(a).all()
     tag = int(time.time())
