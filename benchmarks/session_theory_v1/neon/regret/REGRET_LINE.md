@@ -1195,6 +1195,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *The blanked sign must pass* (lead). During the blank the sign moves no act worth at that place, so T and S there are zero along it, and a read built only from the present place would drop it. What is dropped must be harmless to every later read THROUGH the later writes. So the set of kept numbers has to close under the write (90), not only serve the present act.
    - *Limits.* First order only: nothing follows for merging memories that are far apart. The ranks say how many numbers, not which ones or how to get them; that needs Q's slopes in b, which one tape need not identify.
 
+107. **A small exact case that can refute a proposed summary of the memory** (Astra; numbers checked by hand). The old history gives b = (b₀,b₁); the label Y and signs H₀, H₁ have mass [1 + Y(b₀H₀ + b₁H₁)]/8. First act x pays −x²/2 and is carried by the place; the landing shows Y whatever x is; then a blank; the write gives m_i = E[H_i|Y] = b_iY; the last act u = m₀ + xm₁ pays u(H₀ + xH₁) − u²/2. So Q(x;b) = −x²/2 + (b₀ + xb₁)²/2.
+   - *Held memory sees nothing:* frozen before the label, u = 0 and every first-act value is −x²/2. The held values and acts are the same for all b.
+   - *Right on the level, wrong on the choice.* At x = 0 what the write is worth is b₀²/2, the same for ±b₀, but the true slopes are ±|b₀|b₁. With b₀ = ±1/3 equally likely and b₁ = 1/3, first acts ±1/8 earn 1/16 on average; any one first act for both earns at most 1/18, less by 1/144, even with the full memory given back for the last act.
+   - *So* a summary must hold how the memory will respond to Y, not only what it now claims, and getting "how much will be learnt" right does not show that a summary is good enough.
+   - *Limits.* The coupling between Y and the signs is given by the starting belief. An agent with no evidence for it cannot make it up.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
