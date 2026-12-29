@@ -768,6 +768,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *A tension to settle.* With the critic itself as the unknown this likelihood is a two-sided one on the misses, with the act effect counted as noise. Items 56 and 58 found the two-sided lesson worse in nets: it did not price falls (-8 against -844). Either the prior of a net under that lesson is the wrong one, or the fit had not settled. Until that is known this is a rule for reading a FIXED critic's error, not a lesson for the critic.
    * Old parts: Gaussian-process TD and the smoothing view of TD(lambda) are close; citations to check.
 
+64. **No such weight can be had without saying what is alike** (Astra; checked by hand).
+   * *Counterexample, with a sure smooth landing, Gaussian act noise and known pay.* An act lands at `x`; the last turn pays `h(x) + B + C cos x + K sin x`, the coefficients drawn once per place with variances `1-q, q, q`. Each place is met once. The miss seen has the same law, N(0,1), for every `q`, so no number of such visits tells `q`. Yet the belief's slope correction is in proportion to `q sin(x)` times the miss: nought for `q = 0`, all of it for `q = 1`. Any one rule is worse than the right belief, for one of the two, by at least a fixed amount. A second, different landing from the SAME place does carry the evidence.
+   * So the sizes in 63 could be read off one path only because its law had told us how errors at different places hang together. This is 57 again from another side: all rests on what the agent takes to be alike.
+   * *The general linear form.* With one joint unknown for (critic's error, act effect), one likelihood on the raw one-turn misses gives every slope correction as one matrix read; the fade of 63 is a row of it.
+   * *Rows may be used once.* If the critic was a proper belief's mean from these rows, their misses hold nothing more for it. So correcting a critic from its own tape is coherent only as a repair of a fit that was NOT the belief it stands for, or as one refit from before the rows. Item 62's tape reading, if real, says the first: the fitted critic is not a proper belief even on its own rows.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
