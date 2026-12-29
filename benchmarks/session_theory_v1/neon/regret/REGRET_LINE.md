@@ -220,6 +220,23 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *What this leaves, and what it does not.* A first rise need not be made up: it is lived whenever an episode's learning raises what the learner then earns, and its claim of that can carry to longer stretches and other scales by the laws above. The true cold start is a learner that has never gained by learning, or one whose gains tell nothing of the way before it. Which of these a real life is near has not been measured. The laws hold for the true `G` as a function of the belief itself; a critic that sees some summary of its weights has them only so far as the summary stands for the belief. And they say how high a claim should be at a state of knowledge, not by themselves which way leads to a better one.
 
+**28. A learner whose claims change as it lives** (Astra; checked by hand, not yet in Lean). Let `C_t(h, b)` be what the learner at turn `t` claims for `h` episodes at knowledge `b`, pay and learning's worth together, nought for `h = 0`. It chooses by `C_t`, sees `r` and comes to `b'`, then changes its weights. Two errors:
+
+     S = [r + C_t(h-1, b')] - C_t(h, b)          in the mean: inconsistency of the claims held at the choice
+     D = C_{t+1}(h-1, b') - C_t(h-1, b')         what the change of weights did to the claim, at the same knowledge
+
+   Then exactly: loss = (how far the *first* claim fell short of the best) - (sum of `S + D` along the life, in the mean). Along any one life the two add up to pay less the first claim.
+
+   *Mending can hide the error whole.* In the example of (1) let the learner put its claim for the present length right just before every choice. Then `S` is nought at every row, for ever. It still waits for ever and loses `(L - 3)/2`: `D` is -1/2 at each episode. With the first claim and the choices given, the sum is given too, however often one refits. So mending lowers the loss only by changing what is done.
+
+   *What follows for the critic* (mine, a reading of the identity, to be attacked). The usual target reads the next place with the weights held now. That is `S` alone, and can be nought while the claims are wrong. The identity asks for
+
+     C_t(h, b)  =  mean of  r + C_{t+1}(h-1, b'),
+
+   the next claim read *after* the learner has learnt from the row. Claims that meet this at every situation the life can meet are the true worth of the life led, learning in it included. No bonus is added and nothing is chosen by hand: a learner that will do better for having seen this row reads higher afterwards, and the claim before is taught to expect it. A change of claims one could have foreseen is an error, and it is seen at every turn, not only in an episode's pay.
+
+   *Limits.* The mean is over what could have happened at that knowledge; a life gives one draw. The claims must be able to see what is known, or a rise all along life is only averaged. Claims rising because they were taught from claims risen by mistake are held only by `h = 0` and by pay. It says what the life led is worth, not that a better one is near: the first bracket stays out of sight, as in (26).
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
