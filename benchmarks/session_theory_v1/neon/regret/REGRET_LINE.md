@@ -1660,6 +1660,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *At 100 turns nothing can be read* even from 20,480 paired walks a life: the size of the true slope is not told from 0. A finer ruler is needed before any claim about long reach.
    - *Guesses:* V9 at 30 .5, V29 .3, life .1: only the second held.
 
+156. **The weakest link of the assembled agent: following a slope is not reaching the optimum** (Astra; checked by hand and numerically). The assembly: a belief of body and pay taught by forecasts, a level critic taught by real pay, a write read over reaches 1…k, moves without a rate (151).
+   - *Example.* Fresh two-turn sites, each with its own hidden fair sign θ. The first command X ~ N(u, .01) costs .1X² and shows θ if |X| > .5, otherwise nothing. The second pays θv − v²/2, v the mean of θ given what was seen. With the learning included, a first command centred on u is worth J(u) = −.1(u² + .01) + ½Pr(|X| > .5).
+   - *What goes wrong.* At u = 0 the slope is 0 and the bend points inwards, so an exact critic, an exact slope and the true bend all say "stay". A program that centres on u = .8 earns .43 more at every site. So the loss against the Bayes-optimal agent grows in proportion to life.
+   - *Why.* 151 assumed one bowl for the regret and evidence that does not depend on the acts. Exploring is where both fail. Reading the write over a reach that includes the agent's own learning (108, 145) does price learning, but only for small changes of what it already does.
+   - *What is not at fault.* The objective: J itself ranks u = .8 above 0. A critic that is exact for far acts too would say so. What is missing is knowledge of far acts and a move that uses it, not another term in the objective.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
