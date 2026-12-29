@@ -56,9 +56,9 @@ def main():
             xn = ((aft[:, :e] - mu) / sd).clamp(-10, 10)
             # the tie: b_k solved in a row from finished rows, for each ridge size; the size used is the one whose past forecasts of G were best
             phb = feats(2, x); f = phb.shape[-1]; now_ = phb[:, :e].reshape(L, -1, f); r = pay[:, :e].reshape(L, -1, 1); rm = r.mean(1, keepdim=True)
-            M = torch.bmm(now_.mT, now_).double()[:, None] + lamb[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
+            d_ = phb[:, :e].double(); M = (d_.mT @ d_).sum(1)[:, None] + lamb[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
             ch = torch.linalg.cholesky(M); c0 = torch.cholesky_solve(torch.bmm(now_.mT, r - rm).double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
-            cross = sum(torch.bmm(phb[:, q].mT, feats(2, xn[:, q])) for q in range(e))
+            cross = sum(torch.bmm(d_[:, q].mT, feats(2, xn[:, q]).double()) for q in range(e))
             Tr = torch.cholesky_solve(cross.double()[:, None].expand(-1, len(LAMB), -1, -1), ch)
             lead = berr.argmin(-1) if e > 1 else torch.ones((L, nK), device=dev, dtype=torch.long)
             wk, prv, Bl, Y = c0, torch.zeros_like(c0), [], []; at = torch.arange(L, device=dev)
@@ -70,18 +70,24 @@ def main():
                 prv = wk; wk = c0 + Tr @ wk
             Bl = torch.stack(Bl, 1); b = Bl[at[:, None], torch.arange(nK, device=dev)[None], lead]
             Y = (z[:, :e].reshape(L, -1, 1, A) * torch.stack(Y, -1)[..., None]).view(L, e, EP, nK, A)      # landing marks
-            ps = []
+            # moments of each past episode, summed in float64 and shared by both marks and all reaches (float32 sums lose the ridge of 1)
+            wts, mks = [], []
             for kind in range(2):
-                mk = Y if kind else X[:, :e]; vr = (mk.square().mean(-1) * (1 if kind else ok)).mean(2) + 1e-12 if kind else var[:, :e]
-                wt = 1 / vr; wt = wt / wt.mean(1, keepdim=True)
-                for s in range(ns):
-                    ph = feats(s, x); f = ph.shape[-1]; old, new = ph[:, :e].reshape(L, e * EP, f), ph[:, e]; got = []
+                mk = Y if kind else X[:, :e]; vr = mk.square().mean(-1).mean(2) + 1e-12 if kind else var[:, :e]
+                wt = (1 / vr).double(); wts.append(wt / wt.mean(1, keepdim=True)); mks.append((mk if kind else mk * ok[:, :, None]).double())
+            got = [[], []]
+            for s in range(ns):
+                ph = feats(s, x); f = ph.shape[-1]; old, new = ph[:, :e].double(), ph[:, e]; S = old.mT @ old; eye = torch.eye(f, device=dev, dtype=torch.float64)
+                for kind in range(2):
+                    rhs = torch.einsum("lqtf,lqtko,lqk->lkfo", old, mks[kind], wts[kind]); gk = []
                     for k in range(nK):
-                        w = (wt[:, :, None, k] * (torch.ones(EP, device=dev) if kind else ok[:, k])).reshape(L, -1, 1); ow = (old * w).mT
-                        Mx = torch.bmm(ow, old).double()[:, None] + lam[None, :, None, None] * torch.eye(f, device=dev, dtype=torch.float64)
-                        beta = torch.cholesky_solve(torch.bmm(ow, mk[:, :, :, k].reshape(L, -1, A)).double()[:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx)).float()
-                        got.append(torch.einsum("ltf,lnfo->lnto", new, beta))
-                    ps.append(torch.stack(got, 1))
+                        cut = old[:, :, EP - KS[k] + 1:] if kind == 0 and KS[k] > 1 else None      # rows whose window leaves the episode
+                        Sk = S if cut is None else S - cut.mT @ cut
+                        Mx = torch.einsum("lqfg,lq->lfg", Sk, wts[kind][:, :, k])[:, None] + lam.double()[None, :, None, None] * eye
+                        beta = torch.cholesky_solve(rhs[:, k][:, None].expand(L, nl, f, A), torch.linalg.cholesky(Mx)).float()
+                        gk.append(torch.einsum("ltf,lnfo->lnto", new, beta))
+                    got[kind].append(torch.stack(gk, 1))
+            ps = got[0] + got[1]
             P = torch.cat(ps + [torch.zeros_like(ps[0][:, :, :1])], 2)                                    # [L,K,nexp,EP,A]
             g = G[:, e].permute(0, 2, 1); m = ok.T[None]
             B[:, e] = b.permute(0, 2, 1)
