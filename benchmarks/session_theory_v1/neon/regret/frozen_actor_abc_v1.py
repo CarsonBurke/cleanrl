@@ -798,6 +798,76 @@ def precompute_grade_body_landings(live: dict, body_P: torch.Tensor, grade_buf: 
 
 
 @torch.no_grad()
+def grade_v_net_batch(v_lay: FlatLayout, ck_dict: dict, form: str, grade_buf: dict, pre_land: dict) -> dict:
+    """Exact same grading as grade_v_net, batched across all checkpoints along dim 0 (4x faster)."""
+    keys = list(ck_dict.keys())
+    G = len(keys)
+    P_all = torch.cat([ck_dict[k] for k in keys], dim=0)
+    W_, b_, lw_, lb_ = v_lay.unpack(P_all)
+    out = {k: {} for k in keys}
+    for k_h, gb in grade_buf.items():
+        r_hat, nsl = pre_land[k_h]
+        K_s = r_hat.shape[1]
+        X_sum = np.zeros((G, L_N, K_s, R_ROLL), dtype=np.float64)
+        for si in range(K_s):
+            acc = torch.zeros(G * L_N, R_ROLL, device=DEV, dtype=torch.float64)
+            for j in range(k_h):
+                hn = k_h - 1 - j
+                rh = r_hat[:, si, :, j, :].repeat(G, 1, 1)
+                if hn == 0:
+                    q_all = rh
+                else:
+                    ns_j = nsl[:, si, :, j, :, :].reshape(L_N, R_ROLL * (M_CENTER + 1), O_DIM).repeat(G, 1, 1)
+                    if form == "A":
+                        hc = torch.full((G * L_N, ns_j.shape[1], 1), float(hn) / float(H_EP), device=DEV)
+                        v_j = float(hn) * mlp_fwd_only(W_, b_, lw_, lb_, torch.cat((ns_j, hc), dim=-1)).squeeze(-1)
+                    else:
+                        h_ten = torch.full((G * L_N, ns_j.shape[1], 1), float(hn), device=DEV)
+                        v_j = mlp_fwd_only(W_, b_, lw_, lb_, torch.cat((ns_j, phi_h_torch(h_ten)), dim=-1)).squeeze(-1)
+                    q_all = rh + v_j.reshape(G * L_N, R_ROLL, M_CENTER + 1)
+                acc += (q_all[:, :, 0] - q_all[:, :, 1:].mean(dim=-1)).double()
+            X_sum[:, :, si, :] = acc.reshape(G, L_N, R_ROLL).cpu().numpy()
+        for gi, k in enumerate(keys):
+            out[k][k_h] = grade_rollout_stats(gb["Z0"], X_sum[gi])
+    return out
+
+
+@torch.no_grad()
+def grade_c_direct_batch(live: dict, ck_dict: dict, grade_buf: dict) -> dict:
+    """Exact same grading as grade_c_direct, batched across all checkpoints along dim 0 (4x faster)."""
+    keys = list(ck_dict.keys())
+    G = len(keys)
+    P_all = torch.cat([ck_dict[k] for k in keys], dim=0)
+    aW, ab, alw, alb = live["act_lay"].unpack(live["act_P"])
+    W_, b_, lw_, lb_ = LAY_CDIR.unpack(P_all)
+    sm, ss = live["sm"], live["ss"]
+    out = {k: {} for k in keys}
+    for k_h, gb in grade_buf.items():
+        S_g, A_g, ec = gb["S"], gb["A"], gb["ec"]
+        K_s = S_g.shape[1]
+        X_sum = np.zeros((G, L_N, K_s, R_ROLL), dtype=np.float64)
+        for si in range(K_s):
+            acc = torch.zeros(G * L_N, R_ROLL, device=DEV, dtype=torch.float64)
+            for j in range(k_h):
+                h_now = k_h - j
+                s_t = torch.from_numpy(S_g[:, si, :, j, :]).to(DEV)
+                a_t = torch.from_numpy(A_g[:, si, :, j, :]).to(DEV)
+                ns_t = ((s_t - sm) / ss).clamp(-10.0, 10.0)
+                m_t = mlp_fwd_only(aW, ab, alw, alb, ns_t).clamp(-1.0, 1.0)
+                ac = (m_t[:, :, None, :] + ec[j][None, None, :, :]).clamp(-1.0, 1.0)
+                a_all = torch.cat((a_t[:, :, None, :], ac), dim=2).reshape(L_N, R_ROLL * (M_CENTER + 1), A_DIM)
+                ns_e = ns_t[:, :, None, :].expand(L_N, R_ROLL, M_CENTER + 1, O_DIM).reshape(L_N, R_ROLL * (M_CENTER + 1), O_DIM)
+                ph = phi_h_torch(torch.full((L_N, ns_e.shape[1], 1), float(h_now), device=DEV))
+                x_in = torch.cat((ns_e, a_all, ph), dim=-1).repeat(G, 1, 1)
+                q_all = mlp_fwd_only(W_, b_, lw_, lb_, x_in).reshape(G * L_N, R_ROLL, M_CENTER + 1)
+                acc += (q_all[:, :, 0] - q_all[:, :, 1:].mean(dim=-1)).double()
+            X_sum[:, :, si, :] = acc.reshape(G, L_N, R_ROLL).cpu().numpy()
+        for gi, k in enumerate(keys):
+            out[k][k_h] = grade_rollout_stats(gb["Z0"], X_sum[gi])
+    return out
+
+
+@torch.no_grad()
 def grade_v_net(v_lay: FlatLayout, v_P: torch.Tensor, form: str, grade_buf: dict, pre_land: dict) -> dict:
     W_, b_, lw_, lb_ = v_lay.unpack(v_P)
     out = {}
@@ -1104,6 +1174,8 @@ def stage_arm_c(live: dict, lbl: str):
             if st in CKPT_STEPS:
                 ck_b[st] = Pb[:L_N].detach().clone()
                 ck_d[st] = Pd[:L_N].detach().clone()
+            if st % 10000 == 0:
+                print(f"  [{lbl}] pass(G={G},off={off}) step {st}/{U_CRIT} ({time.time()-tp:.1f}s)", flush=True)
             if st % VAL_EVERY == 0:
                 vsb = eval_val_fast(LAY_VB, Pb, "C_body", vp_fresh)
                 vsd = eval_val_fast(LAY_CDIR, Pd, "C_direct", vp_fresh)
@@ -1160,25 +1232,96 @@ def stage_arm_c(live: dict, lbl: str):
     p2 = run_pass(1, Zb1_b, Zb1_d, [(0, n_tr * H_EP)], 600)
     print(f"[{lbl}] Item 98 ({U_CRIT} steps): Pass1(3x2) {p1['dt']:.1f}s best_b={p1['bs_b'][:L_N].tolist()} best_d={p1['bs_d'][:L_N].tolist()} | 2-fold Var(Z1)/Var(Z0): Cb={vrat_b:.3f} Cd={vrat_d:.3f} | Pass2 {p2['dt']:.1f}s best_b={p2['bs_b'].tolist()} best_d={p2['bs_d'].tolist()}", flush=True)
 
-    del S_ep, A_ep, R_ep, S_tr, A_tr, S_va, A_va, M_tr, H_tr, H_va, Zb_tr, Zb_va, Zb1_b, Zb1_d, At_b, At_d, data, vp_fresh
+    # Diagnostic (1) & (2) requested by Lead 8d7c4ea7 (saved rows only, zero effect on training/grading):
+    # (1) Target noise-to-signal ratio at k=100 & k=1000 (Pass 1 Z0-ch & Pass 2 Z1-ch)
+    # (2) Training-row fit vs held-out val-row fit of the act part (loss98, E[A^2], E[A*Y], normalized by S_A/k)
+    td_g = td_d["grades"]
+    sig_k = {kh: td_g["A"][U_CRIT][kh]["S_A"] / float(kh) for kh in (10, 100, 1000)}  # exact E[A_t^2] in window h<=k
+    SA_exact = {kh: td_g["A"][U_CRIT][kh]["S_A"] for kh in (10, 100, 1000)}
+    nsr_diag = {}
+    print(f"\n  --- [{lbl}] DIAG (1): TARGET NOISE-TO-SIGNAL (NSR = Var(Y) / (S_A/k)) from saved train rows (n_tr={n_tr} eps) ---", flush=True)
+    for y_lbl, Y_flat in (("Pass1(Z0-ch)", Zb_tr), ("Pass2_Cb(Z1-ch)", Zb1_b), ("Pass2_Cd(Z1-ch)", Zb1_d)):
+        Y_ep = Y_flat.reshape(L_N, n_tr, H_EP).double().cpu().numpy()
+        nsr_diag[y_lbl] = {}
+        for kh in (100, 1000):
+            Y_win = Y_ep[:, :, H_EP - kh :]                                 # (L_N, n_tr, kh)
+            var_pool = Y_win.var(axis=(1, 2))                               # total target variance in h<=k
+            var_at_k = Y_ep[:, :, H_EP - kh].var(axis=1)                    # target variance at exact h=k
+            nsr = var_pool / np.maximum(sig_k[kh], 1e-12)
+            eff_n = (n_tr * kh) / np.maximum(nsr, 1e-12)
+            lev_mult = var_at_k / np.maximum(SA_exact[kh], 1e-12)           # (Var(V(s,k)) + S_A(k)) / S_A(k)
+            nsr_diag[y_lbl][kh] = dict(var_pool=var_pool, var_at_k=var_at_k, sig=sig_k[kh], nsr=nsr, eff_n=eff_n, lev_mult=lev_mult)
+            print(f"    {y_lbl:15s} k={kh:4d}: Var(Y)={np.median(var_pool):9.1f}  E[A^2]={np.median(sig_k[kh]):7.2f}  NSR={np.median(nsr):7.0f} [{nsr[0]:.0f},{nsr[1]:.0f},{nsr[2]:.0f},{nsr[3]:.0f}] | eff_rows={np.median(eff_n):6.1f} [{eff_n[0]:.1f},{eff_n[1]:.1f},{eff_n[2]:.1f},{eff_n[3]:.1f}] | Var(Y_k)/S_A(k)={np.median(lev_mult):.2f}", flush=True)
+
+    # (2) Train-row vs held-out val-row fit of the act part (matched episode count: n_eval = min(n_val, 50) eps each)
+    n_eval = min(n_val, 50)
+    with torch.no_grad():
+        M_va_e = torch.empty(L_N, n_eval * H_EP, A_DIM, device=DEV, dtype=torch.float32)
+        for k in range(0, n_eval * H_EP, 10000):
+            M_va_e[:, k : k + 10000] = mlp_fwd_only(aW, ab, alw, alb, ((S_va[:, k : k + 10000] - live["sm"]) / live["ss"]).clamp(-10.0, 10.0)).clamp(-1.0, 1.0)
+        # Train subset (first n_eval eps) & Val subset (first n_eval val eps)
+        S_tr_e, A_tr_e, M_tr_e, H_tr_e = S_tr[:, : n_eval * H_EP], A_tr[:, : n_eval * H_EP], M_tr[:, : n_eval * H_EP], H_tr[:, : n_eval * H_EP]
+        S_va_e, A_va_e, H_va_e = S_va[:, : n_eval * H_EP], A_va[:, : n_eval * H_EP], H_va[:, : n_eval * H_EP]
+        Y_tr_map = {
+            "C_body0": Zb_tr[:, : n_eval * H_EP].reshape(L_N, n_eval, H_EP).double().cpu().numpy(),
+            "C_body1": Zb1_b[:, : n_eval * H_EP].reshape(L_N, n_eval, H_EP).double().cpu().numpy(),
+            "C_direct0": Zb_tr[:, : n_eval * H_EP].reshape(L_N, n_eval, H_EP).double().cpu().numpy(),
+            "C_direct1": Zb1_d[:, : n_eval * H_EP].reshape(L_N, n_eval, H_EP).double().cpu().numpy(),
+        }
+        Y_va_np = Zb_va[:, : n_eval * H_EP].reshape(L_N, n_eval, H_EP).double().cpu().numpy()
+
+        fit_diag = {}
+        print(f"\n  --- [{lbl}] DIAG (2): TRAIN vs VAL ACT-PART FIT ({n_eval} eps each; norm98 = 1 + E[A^2-2AY]/(S_A/k); <0 on train = memorizing target noise) ---", flush=True)
+        for sel_lbl, sel_k in (("BEST-VAL", "best"), (f"FINAL({U_CRIT})", U_CRIT)):
+            print(f"    [{sel_lbl}]", flush=True)
+            for an, kind, P_m, s_off in (
+                ("C_body0", "C_body", p1["ck_b"][sel_k], 901),
+                ("C_body1", "C_body", p2["ck_b"][sel_k], 902),
+                ("C_direct0", "C_direct", p1["ck_d"][sel_k], 903),
+                ("C_direct1", "C_direct", p2["ck_d"][sel_k], 904),
+            ):
+                ah_tr = score_fold(kind, P_m, S_tr_e, A_tr_e, M_tr_e, H_tr_e, seed_base + s_off).reshape(L_N, n_eval, H_EP).double().cpu().numpy()
+                ah_va = score_fold(kind, P_m, S_va_e, A_va_e, M_va_e, H_va_e, seed_base + s_off + 10).reshape(L_N, n_eval, H_EP).double().cpu().numpy()
+                for kh in (100, 1000):
+                    sl = slice(H_EP - kh, H_EP)
+                    a_t, y_t = ah_tr[:, :, sl], Y_tr_map[an][:, :, sl]
+                    a_v, y_v = ah_va[:, :, sl], Y_va_np[:, :, sl]
+                    sa_k = np.maximum(sig_k[kh], 1e-12)
+                    l98_t = (a_t * a_t - 2.0 * a_t * y_t).mean(axis=(1, 2))
+                    l98_v = (a_v * a_v - 2.0 * a_v * y_v).mean(axis=(1, 2))
+                    n98_t = 1.0 + l98_t / sa_k
+                    n98_v = 1.0 + l98_v / sa_k
+                    ea2_t = (a_t * a_t).mean(axis=(1, 2)) / sa_k
+                    ea2_v = (a_v * a_v).mean(axis=(1, 2)) / sa_k
+                    eay_t = (a_t * y_t).mean(axis=(1, 2)) / sa_k
+                    eay_v = (a_v * y_v).mean(axis=(1, 2)) / sa_k
+                    fit_diag[(an, sel_k, kh)] = dict(
+                        l98_t=l98_t, l98_v=l98_v, n98_t=n98_t, n98_v=n98_v,
+                        ea2_t=ea2_t, ea2_v=ea2_v, eay_t=eay_t, eay_v=eay_v,
+                        mean_ah_v=a_v.mean(axis=(1, 2)),
+                    )
+                    print(f"      {an:10s} k={kh:4d} | TRAIN norm98={np.median(n98_t):+6.2f} [{n98_t[0]:+.2f},{n98_t[1]:+.2f},{n98_t[2]:+.2f},{n98_t[3]:+.2f}] (E[A^2]/s={np.median(ea2_t):5.2f}, E[AY]/s={np.median(eay_t):+5.2f}) | VAL norm98={np.median(n98_v):+6.2f} [{n98_v[0]:+.2f},{n98_v[1]:+.2f},{n98_v[2]:+.2f},{n98_v[3]:+.2f}] (E[A^2]/s={np.median(ea2_v):5.2f}, E[AY]/s={np.median(eay_v):+5.2f})", flush=True)
+
+    del S_ep, A_ep, R_ep, S_tr, A_tr, S_va, A_va, M_tr, M_va_e, S_tr_e, A_tr_e, M_tr_e, H_tr_e, S_va_e, A_va_e, H_va_e, H_tr, H_va, Zb_tr, Zb_va, Zb1_b, Zb1_d, At_b, At_d, data, vp_fresh
     torch.cuda.empty_cache()
+    t_gr = time.time()
     pre_f = precompute_grade_body_landings(live, body_fresh, grade_buf)
     grades = {
-        "C_body0": {st: grade_v_net(LAY_VB, p1["ck_b"][st], "C_body", grade_buf, pre_f) for st in (*CKPT_STEPS, "best")},
-        "C_body1": {st: grade_v_net(LAY_VB, p2["ck_b"][st], "C_body", grade_buf, pre_f) for st in (*CKPT_STEPS, "best")},
-        "C_direct0": {st: grade_c_direct(live, p1["ck_d"][st], grade_buf) for st in (*CKPT_STEPS, "best")},
-        "C_direct1": {st: grade_c_direct(live, p2["ck_d"][st], grade_buf) for st in (*CKPT_STEPS, "best")},
+        "C_body0": grade_v_net_batch(LAY_VB, {st: p1["ck_b"][st] for st in (*CKPT_STEPS, "best")}, "C_body", grade_buf, pre_f),
+        "C_body1": grade_v_net_batch(LAY_VB, {st: p2["ck_b"][st] for st in (*CKPT_STEPS, "best")}, "C_body", grade_buf, pre_f),
+        "C_direct0": grade_c_direct_batch(live, {st: p1["ck_d"][st] for st in (*CKPT_STEPS, "best")}, grade_buf),
+        "C_direct1": grade_c_direct_batch(live, {st: p2["ck_d"][st] for st in (*CKPT_STEPS, "best")}, grade_buf),
     }
     del pre_f
 
     out_p = os.path.join(SAVE_ROOT, f"frozen_actor_arm_c_{lbl}.pt")
     torch.save(dict(budget=lbl, grades=grades, vrat_b=vrat_b, vrat_d=vrat_d,
+                    nsr_diag=nsr_diag, fit_diag=fit_diag,
                     bs_b0=p1["bs_b"][:L_N].tolist(), bs_d0=p1["bs_d"][:L_N].tolist(),
                     bs_b1=p2["bs_b"].tolist(), bs_d1=p2["bs_d"].tolist()), out_p)
 
     print_arm_tables(lbl, grades, ("C_body0", "C_body1", "C_direct0", "C_direct1"))
     # Direct Item 114 paired comparison against B and A from saved stage_td!
-    td_g = td_d["grades"]
     print(f"\n  --- [{lbl}] ITEM 114 KEY PAIRED LOG-RATIOS (best-val across p0..p3; neg = arm1 better) ---", flush=True)
     for kh in (3, 10, 100, 1000):
         parts = []
@@ -1192,7 +1335,7 @@ def stage_arm_c(live: dict, lbl: str):
             m, se = float(dl.mean()), float(dl.std(ddof=1) / math.sqrt(L_N))
             parts.append(f"{a1}/{a2}:{m:+.2f}±{se:.2f}({(dl<-0.25).sum()}/4)")
         print(f"    k={kh:4d}: " + " | ".join(parts), flush=True)
-    print(f"  Saved {out_p} | total stage_arm_c wall time {time.time()-t_all:.1f}s", flush=True)
+    print(f"  Saved {out_p} | total stage_arm_c wall time {time.time()-t_all:.1f}s (grade {time.time()-t_gr:.1f}s)", flush=True)
 
 
 def main():
