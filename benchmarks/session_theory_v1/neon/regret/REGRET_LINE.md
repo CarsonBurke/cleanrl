@@ -57,7 +57,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *But `Γ` is not credit and `U` is not sharing* (Astra, against my first reading; algebra checked). Only the two together mean anything: double `U` and `Γ` halves. Two measures of the unknown within a factor two of each other can have prices one and without bound, since one of them can stand still while something is learnt. And `Γ` holds the price of *access* too: let a safe way pay `1/2` and, with small chance `ε`, one of `N` others pay 1. Every try tells exactly what that way pays, so credit is perfect, and `U` goes to nought at `ε = 1 / sqrt N`; still `Γ` is at least of order `N / log N`, for each try says almost nothing of the rest. Where every way's pay is seen each episode there is no such case: with the entropy of the best way, `Γ` is at most half the squared range of pay. So there are three things, not two: which act earned what, what one try says of ways not tried, and how much is unknown at all.
 
-**15. What an unknown tie costs** (Astra; checked by hand). Small cases and large ones share an unknown sign `T`: what pays in the large case is `T` times what pays in the small. A small case read with reliability `r` and the large case read directly with reliability `s` leave a mean loss set by `max(s, r |t|)`, `t` being what the *other* pairs say of `T`. So:
+**15. What an unknown tie costs** (Astra; proved in `TieTransfer.lean`, sample counts by hand). Small cases and large ones share an unknown sign `T`: what pays in the large case is `T` times what pays in the small. A small case read with reliability `r` and the large case read directly with reliability `s` leave a mean loss set by `max(s, r |t|)`, `t` being what the *other* pairs say of `T`. So:
 
    * where the large case is itself read as well as the small, not knowing the tie costs nothing;
    * where the large case has never been lived, everything rests on the tie, and one unknown sign can cost the whole of the pay over any number of large cases;
@@ -70,7 +70,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What is unknown of the worth of *all* ways of acting together, however many, is at most what is unknown of the one-turn law. Ways multiply; the unknown does not.
    * One lived row moves the claims of every way that passes through it, by exactly the variance of its effect on each. That may be nought: if a worth hangs on two unknown rows as an exclusive-or, one of them alone tells nothing of it.
    * Where nothing is random, a way is settled once its rows have been lived, though the way as a whole was never tried; living them again costs and teaches nothing.
-   * So where nothing is random, starts are fixed and places are finitely many, the best learner's whole regret, over a life of any length, is at most the range of an episode's pay times the number of place-and-act pairs still unknown (Astra; proof checked by hand). Any way whose pay is still in doubt must meet a first unknown pair, and living it settles that pair. Were each way's pay a fact of its own, the count would be of ways, which can be exponentially many more. The bound fails with a hidden state, random turns, or places that never repeat.
+   * So where nothing is random, starts are fixed and places are finitely many, the best learner's whole regret, over a life of any length, is at most the range of an episode's pay times the number of place-and-act pairs still unknown (Astra, proved in `SureRows.lean`). Any way whose pay is still in doubt must meet a first unknown pair, and living it settles that pair. Were each way's pay a fact of its own, the count would be of ways, which can be exponentially many more. The bound fails with a hidden state, random turns, or places that never repeat.
+   * The same holds with places without end if rows are linear in the unknown: then the count is the number of directions of the unknown still open (`finite_rank`, same file). So in a sure body regret need not grow with the length of life at all; the `sqrt L` of (13) and (14) is the price of noise. HalfCheetah has no noise but its reset, yet its law is not known to be linear in anything small, and the proof leaves out unknown starts.
    * *Nothing is guaranteed at a place not visited.* In a continuous body no place comes twice, so one law alone gives no carrying over at all. How far rows tell of other rows is a fact about the body, to be measured.
 
 ## Measured on saved lives
@@ -115,6 +116,19 @@ The 23 old lives (job 49911) say the same: rank correlation .68, .78, .74 where 
 - **`τ` is NOT a settled constant within a life:** over `ep 5 → 19 → 49` on rising lives, `unsure_raw` grows `0.76 → 2.71 → 5.53` and `unsure_act` grows `0.84 → 1.08 → 1.96` (mixing real pay-range growth with RKHS-norm sharpening as `n` grows — not separated by 49919; dividing by a moving `τ` shifts targets unless propagated with Astra's `τ'/τ` factor).
 - **Neither one-turn raw nor act-contrast `τ` puts rising above stuck at ep 49** (`rising/stuck = 0.83×` raw, `0.99×` act): one-turn action contrast measures the 0.05s motor-impulse scale (~2.0/turn regardless of gait), not multi-turn worth contrast. At ep 5, stuck lives (`γ=0.99`, `v5/carry0/carry1`) read `2.31` raw / `1.39` act vs natural (`γ=1.0`) `0.76` raw / `0.84` act, which confounds learner settings rather than comparing matched twins before parting.
 - *Pre-registered guesses scored:* last-layer natural `+40` `q_ep > 50` held (`335`), unsure natural `+40` mean `q_ep` honest (`0.9`, median conservative `0.20`), stuck→clumsy unsure `< 15` held (`0.2`), stuck `unsure_raw` `ep99/ep10` in `[0.65, 1.45]` held (`1.22` `reml_mk`, `1.10` `mackay_fixed`), act-contrast much smaller and flat across stuck vs rising (`0.99×`) held; **failed:** raw `rising/stuck > 1.5×` failed (`0.83×`), last-layer clumsy `> 50` failed (`9.5`, blew up only on mature `789`), stuck `unw_fixed` `ep99/ep05 < 0.5` failed (`0.86`, since crawl sped up ep 5→10 before decaying `0.66` ep 10→99), and wall-clock `< 60s` failed (`10m` under 3-way GPU sharing + 3 fp64 Adam loops per checkpoint).
+
+**Does the body run out of news, and must what one row tells of others keep being learnt?** (`news_saved.py`, job 49927; `relearnt_relation.py`, job 49930; one turn ahead, rows in the order lived, natural lives.) The first question was badly put: told news of a row is the log of foretold spread over noise, and with next to no noise every row stays news. Its exponent (.96, both pay and steps) says nothing of the body. My guesses on it failed (exponents under .7 and .8; late news under a third of early: .92 and .95; late honesty between .5 and 2: 4.4 and 5.6).
+
+That belief had everything set on episodes 0-9. Given the very same rows, sizes set then or set again now, and the overall scale of misses kept up to date in both, medians over 8 lives:
+
+| graded after | what | squared miss over foretold, sizes of ep 10 / set again | squared miss, set again over ep 10 | log loss lower when set again |
+|---|---|---|---|---|
+| 40 episodes | pay | 1.6 / 1.4 | 1.00 | 5 of 8 |
+| 40 | steps | 1.7 / 1.6 | .91 | 7 of 8 |
+| 80 | pay | 1.3 / 1.3 | 1.07 | 5 of 8 |
+| 80 | steps | 1.5 / 1.3 | .83 | 8 of 8 |
+
+So most of the overconfidence came from holding the *scale*, not from holding what one row tells of others. Learning the latter anew helps the steps a little and pay not at all. The two tests also differ in how far ahead rows are graded, so the split is not exact. Guesses: honest when set again, held; miss lower by a tenth, only for steps at 80; log loss lower in over 3/4 of lives, for steps and not for pay. The 23 old lives: `news_saved.py` broke on the fourteenth (a matrix not positive) and is not used.
 
 ## Open
 
