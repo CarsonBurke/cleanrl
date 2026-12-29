@@ -896,7 +896,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    * With exact levels and unknown bend, wider act noise HURTS this reading; with noisy levels and a straight worth (71) it helps. Smoothness alone cannot say which case one is in.
    * It is a statement about lessons that see levels only. A true one-turn derivative at the row does not have to wait for a neighbour, which is the case for the slope lesson, if the body's derivatives are right (69).
 
-   *A candidate answer, not proved or tested* (lead). Two places are alike so far as the rule's own act noise can turn the one's future into the other's. If small shifts `c_i` of the next few acts bring the walk from `s'` onto the walk from `s`, the two worths differ by at most the pay difference on the way plus (range of later pay) x `1/2 sqrt(E sum |c_i|^2 / sigma^2)`. The distance is set by the body, the rule and its noise; nothing is chosen by hand. It is the known coupling by change of measure, and the matching formula for the slope of a mean is Bismut's.
+73. **Alike = what the rule's own act noise can turn into each other: the bound put right** (the idea is the lead's; its first form was wrong; the form below is Astra's, checked by hand).
+   * *Set-up.* Rule `a = clip(m(s) + sigma z)`, sure body. From `s'` give shifted commands `clip(m + sigma z_i - c_i)`, each `c_i` fixed BEFORE `z_i`, so that after `k` turns the walk from `s'` stands where the walk from `s` does. Let `I = E sum |c_i|^2 / sigma^2`.
+   * *The bound.* `|V(s') - V(s)| <= |difference of the ordinary mean pays of the first k turns| + (range of H) sqrt(I) / 2`, `H` the true mean worth of what remains. The first term is of the two ORDINARY walks. I had put the pay difference on the coupled walks there, and that is wrong: with pay `tanh(s + a)` and a shift that cancels `s' - s`, coupled pays match, nothing remains, and the worths differ.
+   * *A sharper end term:* the spread of `H` over the places reached times the spread of `E[W | place reached]`, `W` the likelihood ratio of the shifts. Both are spreads over `k` turns of the rule's own noise, not the range of a whole life's pay.
+   * No scale is set by hand. It chooses no acts; it says which places share evidence. Known parts: coupling by change of measure, Bismut's formula.
+   * It is empty if bringing walks together costs much: `sqrt(I) / 2` must be well under 1. Being measured (`merge_cost.py`).
 
 ## Measured on saved lives
 
