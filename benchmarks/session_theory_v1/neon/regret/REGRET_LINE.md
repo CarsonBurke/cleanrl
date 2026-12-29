@@ -845,6 +845,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What is firm: right about the walk (V0 within 2.5% of the pay) is not right about a change (next step -144 +- 78). One round, 10 episodes, one size of step.
    * Next (asked of Neon): ask the one-turn residual to vanish at the lived row and to first order around it, the derivative taken through the one-turn mean body at the real landing.
 
+68. **What a slope lesson can and cannot add** (Astra; checked by hand; before the run).
+   * *The right form.* The held equation is `V + A = pay + V(next)`, `A` the act term with mean nought. Differentiate both sides, `A` too: either with the act held fixed, or with the noise draw held fixed and the act moving with the rule. Dropping `A` is right only for a row without noise. With noise, `V` alone satisfies the averaged equation, not one for each row.
+   * *Its worth per row.* Given all earlier evidence and this row's level, let `d` be the slope reading, `G` the landing slope the actor uses, `S` the variance of `d` and `c` its covariance with `G`. The cut in the squared error of `G` is `c' S^-1 c`: the share of what is left of `G` that `d` explains. It is not "18 readings for 1". A slope write that takes its own noise for nought can do harm even under the right law.
+   * *Where it pays.* Along a direction in which the places hardly differ, level rows leave the slope nearly at its prior spread `P`; one honest slope reading of noise `t` cuts it by `P^2 / (P + t^2)`. In a sure, noiseless, linear class two different places settle it already, so "little spread" alone proves nothing.
+   * *No new evidence.* If the body's derivative is worked out from the whole tape, it tells a full belief nothing beyond that tape. Any gain is over a lesson that threw something away. So the learnt sizes of the 18 parts are a working choice of weights, not a likelihood of independent readings. Of 57 and 64: the question of what is alike is not answered here but handed to the body net, which has 18 targets a row to learn it from.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
