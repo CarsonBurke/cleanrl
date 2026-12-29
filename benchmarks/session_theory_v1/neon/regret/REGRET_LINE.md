@@ -1733,6 +1733,16 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Old labels are never changed, since they are received pay; this is why the moving reader does not blind the critic as moving lessons do in 147.
    * Still given: questions are many, separate and share one f; z adds; the mark is stored cleanly; the form v = wX; and which part of memory matters (X = 0 or not).
 
+166. **One body can hold many small questions: the condition** (Astra; lead checked the steps). What must recur is fresh uncertainty that later pay depends on, together with ordinary paying rows that exercise the same relation. Having many parameters, or a total uncertainty that shrinks, does not count questions.
+   * One number suffices as the body: θ uniform on [0, 1], its successive binary digits the hidden signs. The belief about θ narrows with every question and the next digit is still fair.
+   * Bound. Suppose a genie who knows the wiring and all earlier signs still has |E H_n| ≤ ε_n on open questions, and after every past the chances of "open, +2" and "known, −2" are each at least p. Nothing need be independent. Then the agent of 165 loses at most 2 + 5/p + Σ ε_n against that genie, at unit stakes. For stakes fixed in advance: Σ c_n[ε_n + Pr{Bin(n, p) < 5} + 2(1 − 2p)ⁿ].
+   * It fails if each scale brings its own unrelated code, or if the one large question is of a kind that never came up with ordinary pay before: nothing lived tells the right mark there from an irrelevant one.
+   * Not shown: that a HalfCheetah life meets the condition, or what p and ε would be there.
+167. **Noise in the pay: when a relation can be learnt from pay at all** (lead; exact, and simulated). 162–166 have pay without noise. Let the relation be worth ±Δ a question (fair sign, wrong side loses Δ) and let each question give one reading of it with Gaussian noise σ, whichever act is taken. The least possible mean loss over M questions is exactly Σ_{n<M} ΔΦ(−√n Δ/σ).
+   * Long life (MΔ² ≫ σ²): the total stays between σ²/(2Δ) and σ²/(2Δ) + Δ/2, however large M is.
+   * Short life (MΔ² ≪ σ²): it is about MΔ/2, the loss of a coin toss. No critic, whatever its input or form, learns the relation from those readings.
+   * So the count that matters is MΔ²/σ², not M. The worth of one act's information is likely small beside the noise of the pay that follows, so a net's critic may fall in the second case even with 166 satisfied. Then the relation must come from lower-noise lived signals (pay with a baseline removed, one-turn landings) or be shared over far more rows. Neither has been measured for our body.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
