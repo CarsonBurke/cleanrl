@@ -1852,6 +1852,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    * The rule fixed beforehand was for asking through the body, and it just failed on cosine (+.07 ± .04 over told age, +.09 ± .05 over moving Q). The direct question was a named second reading and Neon guessed it would do worse. So its size is well measured, on this course; it was not the prediction.
    * Not shown: a real life with its own changing actor, and any gain in pay. Reach 30 is set by hand, supported by 174 only for these gaits.
 
+176. **Exact account of the error in a chain of reaches** (Astra; lead checked). π is today's actor, P_π f the mean of f at the next place and π's next act, Q̂_h the fitted heads, Q̂_0 = 0. Head h was taught by a copy B_{h−1} of the head below, with next acts from π_h. The error put in at head h is
+
+     δ_h = [Q̂_h − pay − P_{π_h}B_{h−1}] + P_{π_h}(B_{h−1} − Q̂_{h−1}) + (P_{π_h} − P_π)Q̂_{h−1},
+
+   that is misfit, stale copy, stale actor.
+   * Q̂_H − Q_H = Σ_{j<H} P_π^j δ_{H−j}. For the first act's score s₀ on starts of today's actor, the slope error is exactly Σ_j E_π[s₀ δ_{H−j}(X_j)], X_j the place and act j turns on. So it adds over heads, each weighted by how far the first act still shows j turns later; nothing multiplies by itself.
+   * For j > 0 only the mean of δ over π's acts at that place counts. **Only the top head has to get the act's effect right; the heads below need the level at the places the first act leads to.**
+   * The stale-actor term at a next place is at most √χ²(π_h‖π) · sd_π(Q̂_{h−1}). It does not see a level common to all acts. Who wrote the old row does not enter, as long as the label uses today's acts: old rows can hurt only through the misfit where today's actor goes.
+   * In 175 the actor and the copies were finished, so only misfit was at work there. In a live agent all three are.
+   * This is the slope for the first act averaged over starts, not the derivative of a whole life.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
