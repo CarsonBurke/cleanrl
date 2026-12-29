@@ -82,6 +82,8 @@ With the entire noise covariance a nuisance, the same projection replaces \(D_zR
 \]
 Thus the choice of precision matters to efficiency, but misspecifying it does not bias the normalized read when \(A=KR\) and joint exogeneity holds. This formula does not make causal overlap harmless.
 
+Here the bound treats \(V\) as an **unknown nuisance**, with the efficient formula evaluated at its true value. If \(V\) is supplied exactly, there is no nuisance projection. Put \(B_0=D_z R D_z\) and replace \(B\) by \(B_0\) in the efficient score. The information is now \((F_P+\operatorname{tr}(P^2))/2\), since \(B_0=B+I\) and \(\mathbb E B=0\). The bound becomes \(2/(F_P+\operatorname{tr}(P^2))\). For a single observation it is \(2v^2/3\), compared with \(v^2\) when \(v\) is unknown.
+
 ## A check valid for changing, overlapping courses
 
 Now drop joint exogeneity and linear response. Let \(X_i=z_i(G_i-b_i)\) be a vector of readings at any supplied delays, with \(b_i\) fixed before the act, and let \(a_i=\mathbb E[X_i\mid\mathcal F_i]\) where \(\mathcal F_i\) is all pre-act information. For any prediction \(p_i\) measurable at that time,
