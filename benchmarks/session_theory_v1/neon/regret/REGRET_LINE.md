@@ -444,6 +444,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    * So (39)'s last step needs more than claims that agree: it needs a rule for *which* of the claims that agree is held. What was lived rules claims out; it does not choose among those left.
    * *A guess, not proved* (lead). That choice is what a belief is for. The middle of what is left loses nothing in the example above (one case; the least claim loses in all of 40 episodes). For claims linear in their weights a positive miss, "this place is worth more than you say", rules out a half-space, and a half-space that leaves out the centre of a convex set takes at least `1/e` of it (Grünbaum, from memory). That would allow only some `d log(1/ε)` such refutations. An overclaim does not rule out a half-space, so it is not covered.
 
+**40. Holding the middle of the claims still allowed: loss grows as the log of life, up to one's own overclaims** (Astra; every step checked by hand, one weight also in numbers, `centre_check.py`; not in Lean). A sure body whose pay and landing are known for every act at the place one stands; worths linear in `d` weights `w`; the true ones inside a convex birth set.
+
+   * *Learner:* on every row lived it keeps only the weights with `Z(w) = r + h_next(w) - h_now(w) ≤ δ`, for the act taken. It holds the centre `m` of what is left, and acts greedily on it. No bonus, noise, stage or chosen length.
+   * *Bound,* `N` rows in all, `R` the range of an episode's pay, `J` the birth width of `Z`:
+     `loss ≤ 4.3 R d log(J/δ) + 5d [ Nδ + Σ (own overclaim of a row) ]`, so with `δ = 1/N` all but the last sum grows as `log N`.
+   * *Why.* At the truth `Z = -g`, `g` what the act really loses. A cut through or past the centre of a convex set takes a fixed share of it. If `g` is large beside `δ` and the overclaim, drawing what is left towards the truth shows that the cut took over a fifth, *however small the miss*. That can happen only `d log(J/δ)` times, since the neighbourhood of the truth is never cut. On all other rows `g` is itself at most `5d(δ + overclaim)`.
+   * This answers the creeping start of (39): there the cut was kept and the *least* claim held. The rows without a miss must be kept as cuts too.
+
+   *What it does not give.*
+   * The last sum is not bounded here: a place claimed worth more than the best its landings offer. The cuts only ever push claims up at the place left.
+   * Pay and landing of untaken acts at lived places are known, so what is learnt is the worth and not the body. Read as claims on acts, `Q(s, a)` without that law, the row of the act taken does not show `g` at all, and (21) is back (lead).
+   * The worths must be linear in the weights, with the truth among them, age and place in the features.
+   * The centre is of the set left by these one-sided cuts. It is not in general the belief's mean given all that was seen (Astra; I had put it so), and nothing is said of computing it, nor that a taught net sits near it.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
