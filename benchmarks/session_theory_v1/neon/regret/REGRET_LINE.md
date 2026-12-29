@@ -1500,7 +1500,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    (one standard error: about .05 on cos and .01–.08 on mends for the first act; .03 and .04 for every act)
    - *C/S near 1 does hide real differences.* Four critics that look equally blind on single acts mend from 3% to 41% (first act). By the rule (cos ≥ .7 and mends ≥ .5) the last two pass when every act shifts, and none passes for the first act alone.
-   - *The whole-life critic adds almost nothing at ten turns, asked in the last ten turns of life.* That is about 1% of what it was taught, so this does not say how it steers in mid-life (job 50125 asks that). At 100 turns the walks were too few to read anything.
+   - *The whole-life critic adds almost nothing at ten turns, asked in the last ten turns of life.* That is about 1% of what it was taught, so this does not say how it steers in mid-life (see 155: no better). At 100 turns the walks were too few to read anything.
    - *Caution.* "Every act" averages 1…10 turns to go, so part of its better figures is the easy near reaches. Weight space is measured plainly; a step scaled by I could rank critics otherwise. Lead's guess for "short 1–30" (cos ≥ .7 at 10) was wrong.
 
 143. **A budget for reach without any mixing rate** (Astra; checked by hand). Settled course on the complete state, start law d, ρ mean pay, and a square-integrable relative value h with r − ρ = h − Ph. A_k is the act's effect on k pays, A∞ the limit.
@@ -1639,11 +1639,26 @@ The user's line: weight updates as regret, short experience of regret carried to
    | finished values (R) | .76 | .72 | .70 | .67 |
 
    - *With this many rows real pay wins over moving values,* in all four lives and at every mark, and nearly equals finished values. It needs nothing finished, so an agent could use it from the first turn.
-   - *The measured λ beats M but not real pay.* It fell from .6 to .1 while real pay stayed better. It is a rule of thumb, not a test of 145 (Astra): it counts all 137,000 weights of the critic as separate directions, which that theorem does not say, and its reading of ē² mixes two ages of the critic. With 900,000 rows and one direction 145 itself would ask for λ near 1.
+   - *The measured λ beats M but not real pay.* It fell from .6 to .1 while real pay stayed better. It is a rule of thumb, not a test of 145 (Astra): it counts all 137,000 weights of the critic as separate directions, which that theorem does not say, and its reading of ē² mixes two ages of the critic. Neon adds that its 64 fixed features saw almost none of the remaining error (.0003, where the held-out miss suggests about .1), which let λ collapse too early. With 900,000 rows and one direction 145 itself would ask for λ near 1.
    - *Why 133 found lessons from later pay blind:* there each reach was taught by 900 rows only, and up to a whole life ahead.
    - *Limits.* Ten turns, frozen actors, many rows. Pay noise grows with reach and hurts more with few rows; not measured here.
 
 154. **The reach budget is in Lean** (Astra; `ReachBudget.lean`, `LateContrast.lean`, compiled by lead, standard axioms only). For a settled finite body: the squared misses of all reaches sum to at most the spread of the relative value (143), the same between any two finite lengths with no long-run premise, and a body in which exactly one late reach misses and all others are right.
+
+155. **Steering in mid-life, held against 10, 30 and 100 turns of real pay** (job 50125, `write_grade_mid_v1.py`; rule and guesses fixed beforehand). Each critic makes one claim about an act at a random lived state; whole-life critic asked at 500 turns to go. First act shifted, pooled over four lives, ± one standard error:
+
+   | critic | cos, 10 turns | mends | cos, 30 turns | mends |
+   |---|---|---|---|---|
+   | body alone, next pay | .19 ± .04 | 0 | −.17 ± .11 | 0 |
+   | ten turns, finished lessons (147) | .90 ± .02 | .85 ± .03 | .13 ± .14 | .15 ± .12 |
+   | ten turns, real pay (153) | .87 ± .02 | .81 ± .03 | .07 ± .13 | .10 ± .11 |
+   | thirty turns, moving lessons (135) | .31 ± .04 | −1.0 ± .2 | .48 ± .16 | .34 ± .20 |
+   | whole life, moving lessons (133) | .23 ± .08 | −8 ± 5 | −.27 ± .15 | −2.7 ± 1.7 |
+
+   - *The whole-life critic does not steer in mid-life either.* By the rule (mends ≥ .3 at 30 or 100) it fails: its claims are 2 to 4 times too large and point nowhere near. In part it is held to a truth of 10 or 30 turns while it speaks of 500.
+   - *Ten turns of reach are not enough here.* A critic nearly right at ten turns has almost no agreement with the slope over thirty, and next pay alone may even point the wrong way. What an act does between turns 10 and 30 is as large as what it does before, or larger.
+   - *At 100 turns nothing can be read* even from 20,480 paired walks a life: the size of the true slope is not told from 0. A finer ruler is needed before any claim about long reach.
+   - *Guesses:* V9 at 30 .5, V29 .3, life .1: only the second held.
 
 ## Measured on saved lives
 
