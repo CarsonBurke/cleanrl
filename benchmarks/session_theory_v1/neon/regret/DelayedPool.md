@@ -33,6 +33,14 @@ interval. In physical units the smallest such bill is
 \(B^2(4j+2)\log(1/\pi_i)\). This statement concerns predictions, with the
 course held as given. In particular, it sets no speed for changing acts.
 
+[DelayedPool.lean](DelayedPool.lean) proves the upper bound for finite
+families. [DelayedCycle.lean](DelayedCycle.lean) uses the same pool and
+proves that every larger coefficient allows linear excess over both
+members of a fixed pair. The theorem `DelayedCycle.threshold` gives the
+equivalence already for two equally weighted readers and zero payments.
+The extension to countably many readers and the conditional-risk
+interpretation are given below in prose.
+
 ## Upper bound
 
 First work with one reader, dropping \(i\). Write \(l=d-1\) and
