@@ -1581,6 +1581,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Weights over reaches.* 143 holds for any p ≥ 0 with Σp = 1: error ≤ ‖p‖·√Var h. Against estimation noise C of the reaches the least bound is p ∝ (Var h·I + C)⁻¹1 when that is ≥ 0. No reach may be stopped early because it looks flat (143, 146).
    - *Limits.* The exact solve is for fixed features. If φ is itself learning, the lag of the features stays.
 
+149. **Finished lessons for the last layer alone do not give a blind critic sight** (job 50121, `shared_memory_v1.py`; rule and guesses fixed beforehand). The joint solve of 148 on the last hidden layer of nets we already had, 900,000 rows. C/S, median:
+
+   | features from | the net itself, k = 10 | solve, k = 3 | solve, k = 10 |
+   |---|---|---|---|
+   | whole-life one-step critic (133), asked at 500 turns to go | .98 | .93 | 1.08 |
+   | short reaches 1–30 (135) | .98 | .86 | .97 |
+   | M (147) | .76 | .88 | .82 |
+   | R (147) | .67 | .74 | .76 |
+   | the same net before learning | – | 1.23 | 1.63 |
+
+   - *By the rule (≥ .9):* the blind critics' top features are too coarse, not only their last weights. So moving lessons do their harm in the features, and a cheap exact solve on top does not undo it. Lead's guess for "blind" (.8) was wrong, as was the hope that one small memory makes finished lessons free.
+   - *Rows are not short for a given top layer:* from 10,000 to 900,000 rows R's solve only goes from .78 to .76.
+   - *Limits.* Top layer only, features read at one fixed number of turns to go (the nets themselves use a different one for each reach). A memory over all the weights is not tested.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
