@@ -1595,6 +1595,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Rows are not short for a given top layer:* from 10,000 to 900,000 rows R's solve only goes from .78 to .76.
    - *Limits.* Top layer only, features read at one fixed number of turns to go (the nets themselves use a different one for each reach). A memory over all the weights is not tested.
 
+150. **Letting the critic see a trace of past acts: only a longer trace in other words** (idea lead; broken by Astra; checked by hand and on a drawn tape). By 145 the critic's error hurts the write only through E[z_je_j], with z_j = (1−λ)Σ_{t<j}λ^{j−1−t}s_t. So add zᵀv to the critic, making that error vanish, and let v carry the long part of the write.
+   - *Taught by one-turn surprises it settles wrong.* Then E[z_jd_j] stands where (1 − λ)·E[z_j(U_j − V_j)] belongs, and the write reads E s_jd_j + (1 + λ)Σ_{i≥1}λ^{i−1}E[s_{j−i}d_j]. For a command paid i turns later the truth is 1 and it reads (1 + λ)λ^{i−1}: too much at one turn, nothing in the long run.
+   - *Taught by all later pay it is right, and nothing is won.* With L_j = Σ_{t≤j}λ^{j−t}s_t the short trace and P_j = Σ_{t≤j}s_t the full one, on every completed tape ΣL_jd_j + (Σzzᵀ)v = ΣP_jd_j. Same number, same noise as judging every act on all later pay. This holds for any fixed weights over reaches.
+   - *So* no split of the write into a short part and a carried part gets rid of tape noise by itself, when both come from the same tape. Something must be known beyond the tape: a body model, a critic shared between places, or a belief kept from earlier rows.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
