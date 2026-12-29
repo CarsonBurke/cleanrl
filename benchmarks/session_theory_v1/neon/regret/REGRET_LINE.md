@@ -1937,6 +1937,17 @@ The user's line: weight updates as regret, short experience of regret carried to
    * The last term is what the block leaves behind: knowledge and place. It is 0 only at the end of the life, or when both ends promise the same. A critic of limited reach never sees it. This is where the worth of long learning sits.
    * It is the usual difference-of-performance identity, on histories. Still to come: bounds for the terms from the agent's rows.
 
+184. **Second part: what the critic's miss in 183 is made of** (Astra; lead checked). Head h is F_h = B_h + c_h φ_h(z, a)·ŵ_h (181's level, unit and shared contrast, linear in given features). Old rows i keep their own memories before and after the write. y_i is the target in these units with the block's frozen child, y_i^used the one the head really learnt from. Premise: for each child f in use, E[y(f) | x, a] = φ·w(f) + e, |e| ≤ ε, |w| ≤ R. This is asked of one backup, not of the Bayes worth.
+   Let Δ = μ_j − μ*_j, d = Δ[cφ], G = Σφ_iφ_i′, l_i = φ_i·G†d, and d⊥ the part of d the rows do not span. Then exactly
+
+     Δ D_h = d⊥·(ŵ − w) + Σ_i l_i[(φ_i·ŵ − y_i^used) + (y_i^used − y_i) + ξ_i + e_i] − Δ[c e].
+
+   * Four bills: directions no row covers; fitting not finished; lesson taken from a moved copy, actor or max; noise of pay and landing, with the failure of the tie beside it.
+   * Per head only one direction has to be right: d, the difference between where the agent goes and where Bayes goes, in the critic's features. Ordinary paying rows can cover it. If they do not, that bill stays however good the fit, at most |d⊥·ŵ| + R|d⊥|.
+   * The tie's failure costs at most ε(Σ|l_i| + ∫c d|Δ|), so leaning hard on few rows enlarges even a small ε.
+   * Moving copies are billed by how far they move the labels along l, not by how far the weights move.
+   * Not free (lead): the child f was fitted on the same rows, so ξ_i(f) need not average to 0 given the past. A bound must either hold for all children the fit could have produced, or use rows the child has not seen. And d contains Bayes' path, so no single life can read it off.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
