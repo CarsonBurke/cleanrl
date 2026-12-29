@@ -156,6 +156,16 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *What it does not give.* `OneStepBudget` bounds the optimal Bayes regret `budgetDual`, not yet a practical online learner without exact belief updates; boundary behavior at `ε = 0` is only covered when `budgetDual = ∞` or `EVPI = 0`.
 
+**22. What moving the weights costs, read by the evidence held before the move** (proved in `MovedClaims.lean`). A learner had claims `G1`, moves its weights to claims `G2`, and acts on those. The rows it holds spoke of `G1`. Against any course `σ`, exactly:
+
+     pay of `σ` - pay of the new learner = `θ` (features summed along `σ`, less those along the new course) - (what `σ` gives up by the old claims) + (what the new learner gives up by the old claims).
+
+   So if the old claims were consistent on rows whose span holds that difference of features, the new learner falls short of `σ` by at most the last part. That part is met *only where the new choice differs from the old*. There it is at most how far the claims moved after the new way, less how far after the old way. A move that changes no choice costs nothing, however large; so does one that shifts all ways alike.
+
+   *"Move as little as possible", from regret alone.* The size of a step in the weights does not appear, nor does a rate. What a move risks is the change it makes in claims *between ways*, where that changes what is done, summed along the life then led. Against it stands what the move mends: inconsistency on lived rows.
+
+   *Limits.* It is an upper bound: a changed choice may be a better one. It reads the new claims only through the choices they make, so it says what the old evidence still promises, not that the new claims are right. The new course must itself be covered by the old rows, up to what `σ` shares with it; a move into the unlike is not covered, and nothing is promised there. The linear form is assumed as in (21), for the old claims only. It is no rule for updating yet: the sum runs along a life not yet led.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
