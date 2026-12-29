@@ -1399,6 +1399,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Limits.* Four actors from one run; one net size; one optimiser setting; act noise .1.
 
 132. **How a one-step critic can be blind with tiny misses** (Astra; checked by hand). Sure body, k turns, any critic with value 0 at death. δ_t = r_t + V̂_{t+1} − V̂_t, m_t its mean before the act, B_t = δ_t − m_t the act effect the critic claims, A_t the true one. S = ΣE A², C = ΣE(B−A)².
+   - *In Lean* (`ResidualCredit.lean`, `WeightedCredit.lean`): the identities, the floor, the bounds at rest, the weighted forms, the trace over earlier acts, and the minima of the two-context product. By hand: Λ, the smooth example, and the step that fits the learnt scale.
    - *Exact.* C = E Var(Σm_t | start): the loss on act effects is the variance of the SUMMED misses. The semi-gradient step sees only ΣE ∇V̂·m, so at its resting point m need only vanish in the directions the class can move.
    - *Sharp floor.* ΣE δ² ≥ C/(k−1) + (√S − √C)². Knowing nothing (C = S) is possible with a summed squared miss as small as S/(k−1). At k = 10 that is 1/9 of S; at 1,000, a thousandth. So a small one-step loss certifies less and less the further ahead one asks.
    - *When it does not get worse with k.* At a resting point C ≤ Λ·ΣE m², Λ the largest ratio E Var(Σf_t | start)/ΣE f_t² over patterns f the class cannot express. If those lose correlation by a factor ρ a turn, Λ ≤ (1+ρ)/(1−ρ). One slow pattern the class misses is enough for Λ = k−1.
