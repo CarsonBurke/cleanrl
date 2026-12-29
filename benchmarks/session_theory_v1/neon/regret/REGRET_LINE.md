@@ -647,6 +647,12 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Neon:* the loss to go after is plain worth carried badly from lived places and acts to new ones, not missing exploration: TD7 earns nearly twice as much late with no act noise. Its critic is a worth of places alone, nought at the end of the episode, taught by the two-sided one-turn residual. That acts are judged by their landing is not new here and was not enough (`belief/SECOND_AGENT.md`, `one_life_landing_v1`). One gate is set: put in place of the saved critic, it must at least halve the loss from one-turn misses at the places a changed rule goes to (-446 at episode 39 and -715 at 49, for a move of .1). The bare form is tested first, without the parts set by hand.
 
+   *Before that gate's numbers: is there a reason it should pass?* (Astra; checked by hand.) Not from the loss as such.
+   * On a sure body, one whole tape under the held rule, worth linear in weights, nought at the end in both: if the net can fit the tape exactly, the one-sided and the two-sided lesson have the same solutions, and plain descent from the same start ends at the same one, off the tape too. Between nets that can differ, it is the shape of the net, its penalty and the road taken that choose.
+   * If it cannot fit exactly, either may be nearer the truth. Two turns, a tape at `x = 0`, last pay `2 + cx`, one weight: the two-sided fit gives 1, the one-sided 2/3, on the same tape. The body with `c = 1` makes the first right just off the tape, `c = 2/3` the second. The two-sided fit has the smaller residual in both.
+   * What would show an error a little way off the path is rows lived a little way off it, in the directions asked about, or a tie that carries the lived equations there. The end anchor is neither.
+   * With acts off the rule in the rows, a worth of places alone has a residual at the truth too: what the act was really worth over the rule. It must be taken out, and then the gate tests the pair, not the loss alone.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
