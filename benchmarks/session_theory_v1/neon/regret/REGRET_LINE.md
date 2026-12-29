@@ -792,6 +792,52 @@ The user's line: weight updates as regret, short experience of regret carried to
    * *Reading, not proved.* Knowing THAT a promise is too high is one number and can be read from fresh rows. Knowing WHICH WAY is better is a hundred, and 48 episodes of act noise do not carry them. So honest promises (61) and better steps are two different goods, and the first does not bring the second.
    * *Limits.* The evidence step treats overlapping sums as separate rows, so its widths are a working fit. One size of step, one age, one linear form.
 
+66. **T1 — Separate even/odd halves (`twin_halves_v1.py`, Neon; job `50044`, 3m24s, ep 39, 23 old lives, 24 eps/life, rms `0.10`, whole-tape body): luck of the specific rows is a major share of the critic error, while ~30–46% persists across disjoint halves.**
+   * *Setup & checks:* Exact item 59 harness (`bare_1side`, whole-tape `(512, 512)` body on all 40 eps, `next-2000 R²`: `ds 0.9866`, `pay 0.9951`), dropping the random arm. `A` trains only on the 20 even episodes (`20,000` rows), `B` only on the 20 odd episodes (`20,000` rows), equal `6,000` steps (`B = 256`), independent birth (`init cos = +0.0038`) and row-order seeds. (First attempt `50039` hit float32 1,000-turn rounding `0.0213 > 0.02`; `50044` accumulates all sums in float64: `set-then-step max |do| = 0.00e+00`, `max |dr| = 0.00e+00`, 4-term Astra identity `max err = 3.64e-11`.)
+   * *Agreement:* `corr(V_A, V_B)` on `S_cal` stays `0.9931` (med `0.9993`), while **`cos(g_A, g_B)` drops in half** from item 59's `+0.809` (med `+0.866`) to **`+0.404 ± 0.040` (med `+0.412`, range `+0.056..+0.771`) on `S_cal` and `+0.387 ± 0.043` (med `+0.391`) on `X0`**.
+   * *Exact 4-term split (mean ± SE and median over 23 lives; pooled rows average symmetrically per life):*
+
+     | arm (eval on move) | `gain` | `promise (at p)` | `places × prom` | `whole miss` | `BODY d_q(D - D̂)` | **`CRITIC (d_q - d_p)m`** | `D_real_q` |
+     |---|---|---|---|---|---|---|---|
+     | `A_even` on `step_A` | `-114 ± 197 (+31)` | `+1509 ± 240 (+1083)` | `+734 ± 1225 (-271)` | `-2357 ± 1357 (-625)` | `-342 ± 193 (-69)` | **`-2015 ± 1233 (-523)`** | `+1900 ± 1057 (+729)` |
+     | `B_odd` on `step_A` | `-114 ± 197 (+31)` | `+632 ± 110 (+524)` | `-130 ± 162 (-61)` | `-616 ± 307 (-175)` | `-156 ± 104 (-56)` | **`-461 ± 226 (-165)`** | `+346 ± 73 (+193)` |
+     | `B_odd` on `step_B` | `+7 ± 107 (+42)` | `+1739 ± 469 (+1125)` | `-458 ± 473 (-97)` | `-1273 ± 350 (-662)` | `-337 ± 112 (-120)` | **`-937 ± 244 (-605)`** | `+944 ± 186 (+600)` |
+     | `A_even` on `step_B` | `+7 ± 107 (+42)` | `+764 ± 134 (+503)` | `-95 ± 215 (-58)` | `-661 ± 250 (-383)` | `-237 ± 104 (-99)` | **`-424 ± 153 (-323)`** | `+431 ± 62 (+405)` |
+     | **`OWN (A→A, B→B)`** | **`-53 ± 147 (-33)`** | `+1624 ± 326 (+1223)` | `+138 ± 761 (-247)` | `-1815 ± 800 (-671)` | **`-339 ± 124 (-103)`** | **`-1476 ± 699 (-595)`** | `+1422 ± 570 (+677)` |
+     | **`TWIN (B→A, A→B)`** | **`-53 ± 147 (-33)`** | `+698 ± 108 (+596)` | `-113 ± 179 (-117)` | `-639 ± 265 (-314)` | **`-197 ± 91 (-63)`** | **`-442 ± 183 (-274)`** | `+389 ± 55 (+300)` |
+
+   * *Verdict & outlier check (compared to item 59's same-tape `TWIN/OWN` `CRITIC` ratio `0.743`, `|med| 0.785`):*
+     - **All 23 lives:** `CRITIC` `TWIN - OWN = +1,033 ± 529` (med `+292`), **`|mean| ratio = 0.300`**, **`|med| ratio = 0.461`**, `mean(|.|) ratio = 0.370` (smaller `19/23`, **halved `11/23`** vs `1/23` in item 59). `CRITIC` still dominates `BODY` (`81.3%` of `OWN` whole miss).
+     - **Outlier check (`22/23` excluding `v5_g99_nudge3`, where half-tape `OWN = -16,318`, `TWIN = -3,949`):** `OWN -801 ± 193 (med -590)` vs `TWIN -283 ± 93 (med -267)`, `TWIN - OWN = +518 ± 124` (`t = 4.2`), **`|mean| ratio = 0.353`**, **`|med| ratio = 0.453`**, `mean(|.|) ratio = 0.483`.
+     - *Caveat:* each half has half the rows (`20k` vs `40k`), inflating `OWN` row variance (visible in `22/23` `OWN` rising `-600 → -801` and `nudge3`'s blow-up). Even so, the drop from `0.743` (`|med| 0.785`) to `0.300–0.461` (`cos 0.809 → 0.404`) is large: **luck of the specific rows is a real, major component (~35–45% on top of ~26% seed luck)**, while ~30–46% still persists across disjoint episodes.
+   * *Pre-registered guesses scored:* Neon `T1-P1` `cos ∈ [0.52, 0.74]` failed (dropped further to `0.404`), `corr(V) > 0.95` held (`0.993`); `T1-P2` ratio `[0.42, 0.65]` dropped even lower in mean (`0.300` / `0.353` excl. `nudge3`) while `|med| = 0.461` landed inside; `T1-P3` `|BODY|/|CRITIC| < 0.35` held (`0.23`), all-23 `OWN` missed via `nudge3` (`-801` excl. `nudge3`); `T1-P4` runtime `2.5–4m` held (`3m24s`). Lead's guess (`~0.55`) was also conservative vs `0.300–0.461`.
+
+67. **T2 — Living `A`'s step for `n = 10` episodes (`live_the_step_v1.py`, Neon; job `50040`, 5m57s, ep 39, 23 old lives, `EPS_grade = 16`, rms `0.10`): living `q` mends `q`'s own walk cleanly, and the critic error moves right on to the next chosen step `q_next`.**
+   * *Setup & checks:* From `BASE` (`40k` rows, `A_0`, `F_0`), define deterministic `q(x, h)` via fixed symmetric `±0.1` stencil (`cos` with stochastic `slope_one = 0.9906`, min `0.9714`). Collect `n = 10` ordinary episodes of `q` (`LIVE`, mean return `4,084 ± 201`) and `p` (`STAY`, `3,923 ± 250`) on disjoint seeds (`10000..10009`) and noise (`seed 777`; `ds_998/999 = 3.22/3.23`, zero auto-reset leak), append to tape (`50k` rows each), re-teach body and `bare_1side` critic from birth (`dA` centered on `q` for `LIVE`, on `p` for `STAY`), and grade `BASE (p→q)`, `STAY (p→p_next)`, and `LIVE (q→q_next)` on `16` fresh episodes (`seeds 5000..5015`, `Z seed 9`; `set-then-step max |do| = 0.00e+00`, telescoping `max err = 1.83e-03`, 4-term identity `max err = 4.21e-03`; post-clip step rms on own last-5k places: `BASE 0.0689`, `STAY 0.0716`, `LIVE 0.0828`).
+   * *Standing-walk accuracy on fresh episodes (is `C_LIVE` right where it has now lived?):*
+
+     | critic on fresh walk | true return | `V0(s_0, 1000)` (`V0/ret` med) | `∑ m` (`= G - V0`) | `∑ |m|` | `rms(m)` mean (med) |
+     |---|---|---|---|---|---|
+     | `BASE A_0` on `p` (40k) | `3,960` | `3,505` (`0.90`) | `+455 ± 81 (+448)` | `4,037 ± 562` | `19.96 (11.79)` |
+     | `STAY C_s` on `p` (+10 `p`) | `3,960` | `3,785` (`0.96`) | `+175 ± 37 (+146)` | `3,646 ± 407` | `17.84 (11.23)` |
+     | **`LIVE C_l` on `q` (+10 `q`)** | **`4,092`** | **`3,996` (`0.97`)** | **`+96 ± 41 (+110)`** | **`2,211 ± 262`** | **`9.32 (4.46)`** |
+     | *Ref:* `A_0` old-rule `m` at `q`'s places (before living `q`) | `4,092` | — | `-119 ± 124 (+37)` (`-574` vs `p`) | — | — |
+
+     Living 10 episodes of `q` makes `C_LIVE` tightly calibrated on fresh episodes of `q` (`V0/ret = 0.97`, `∑_q m = +96 ± 41`, median per-turn `rms(m) = 4.46` — less than half of `STAY`'s `11.23`; `|∑_q m|` cut `55%` vs `A_0`, smaller `16/23`, halved `11/23`).
+   * *Next-step 4-term split (mean ± SE and median over 23 lives):*
+
+     | arm (next step, rms `0.10`) | `gain` | `promise (at stand)` | `places × prom` | `whole miss` | `BODY d_q(D - D̂)` | **`CRITIC (d_q - d_p)m`** | `D_real_q` |
+     |---|---|---|---|---|---|---|---|
+     | `BASE (p → q, 40k)` | `+132 ± 60 (+151)` | `+1645 ± 292 (+1448)` | `-801 ± 273 (-467)` | `-712 ± 130 (-699)` | `-138 ± 31 (-68)` | **`-574 ± 109 (-563)`** | `+706 ± 97 (+631)` |
+     | `STAY (p → p_next, 50k)` | `+6 ± 127 (+83)` | `+1564 ± 198 (+1431)` | `-206 ± 402 (-394)` | `-1352 ± 419 (-647)` | `-363 ± 195 (-88)` | **`-989 ± 272 (-583)`** | `+995 ± 162 (+805)` |
+     | **`LIVE (q → q_next, 50k)`** | **`-144 ± 78 (-128)`** | `+745 ± 89 (+668)` | `+500 ± 322 (+118)` | `-1389 ± 337 (-1015)` | `-146 ± 135 (-168)` | **`-1243 ± 301 (-968)`** | `+1100 ± 245 (+753)` |
+
+   * *Verdict:* **Living `q` does NOT mend the critic miss on the next choice — the error moves straight on to `q_next`.**
+     - Paired `LIVE vs STAY` on `CRITIC`: `diff = -254 ± 386` (med `-167`), **`|mean| ratio = 1.257`**, `mean(|.|) ratio = 1.239`, **`|med| ratio = 1.660`** (`-968` vs `-583`), smaller in only `7/23` (halved `3/23`). Trimmed `19/23` (`|S|,|L| < 3000`): `STAY -596 ± 126` vs `LIVE -788 ± 90`, ratio **`1.321`**. Even adjusting linearly for `LIVE`'s slightly larger post-clip step rms (`0.0828` vs `0.0716`, `1.16×`), `LIVE` stays `≥ 1.09×` mean / `1.44×` median of `STAY`.
+     - `CRITIC` dominates `BODY` across all three (`80.6%` `BASE`, `73.2%` `STAY`, `89.5%` `LIVE`). Adding 10 extra episodes of `p` (`STAY` vs `BASE`) did not shrink `CRITIC` either (`med -583` vs `-563`; mean rose `-574 → -989` on two sharp cliff lives `nudge0/nudge3`).
+     - *Joint reading of 59, 66 (T1), 67 (T2), and 56/65:* `bare_1side` fits whatever rule it has lived tightly (`med rms(m) = 4.46` on `q`), yet on every finite tape its `3×256` ridge-TD MLP leaves fresh, row-sample-dependent off-manifold bumps (`T1`: `cos 0.40`, `TWIN/OWN 0.30–0.46`) in unvisited state directions; living `q` flattens the bump along `q` only for the greedy landing slope to climb a fresh off-manifold illusion at `q_next` (`D_real_q = +1,100`, true `gain = -144`, `CRITIC = -1,243`).
+   * *Pre-registered guesses scored:* Neon `T2-P1` (`V0/ret ∈ [0.88, 1.05]`, `|∑_q m| < 250`) held (`0.97`, `+96`); `T2-P2` (`|L|/|S| ∈ [0.75, 1.25]`) held on verdict (`1.257`, barely above `1.25` upper edge); `T2-P3` `STAY/BASE ≤ 1.05` failed in mean (`1.723`, held in median `1.036`), `|BODY|/|CRITIC| < 0.35` held on `BASE`/`LIVE` (`0.24`/`0.12`), barely missed on `STAY` (`0.37`); `T2-P4` gains held (`+6`, `-144`), `LIVE` promise `+745` missed lower bound `+1000`; `T2-P5` runtime `4–6m` held (`5m57s`). Lead's guess (`LIVE ≥ 0.8 × STAY` with `q`'s walk well priced) held decisively.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
