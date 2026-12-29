@@ -22,6 +22,7 @@ Guesses before the run: cos at k=10 for 'all' >= .7 (60%), 'body' <= .4 (60%); '
 Reading: cos >= .7 and mends >= .5 while C/S ~ 1 means our single-act grade was the wrong ruler for this k.
 """
 import os
+import sys
 import time
 
 import mujoco
@@ -53,6 +54,13 @@ f = f"{root}/short_horizon_slope_v1.pt"
 if os.path.exists(f):
     P = torch.load(f, map_location=fa.DEV, weights_only=False)
     crit |= {"plain": short(P[:L, :nv].contiguous()), "slope": short(P[L:, :nv].contiguous())}
+if "--more" in sys.argv:  # the critics of 50113 and mix_rest_more_v1, on the same walks as before
+    apart = lambda P, form: lambda s, h: (h if form else 1) * fa.mlp_fwd_only(*(sh.LAY_V if form else bi.LAY_VS).unpack(P[int(h) - 1]), torch.cat((miss.norm(s), sh.feat(torch.full((*s.shape[:2], 1), float(h), device=fa.DEV))), -1)[..., : None if form else fa.O_DIM]).squeeze(-1)
+    load = lambda f: torch.load(f"{root}/{f}", map_location=fa.DEV, weights_only=False)
+    import backward_induction_v1 as bi
+
+    Vs, sd, ap = load("backward_induction_v1.pt")["Vs_avg"], load("mix_rest_more_shared_v1.pt"), load("mix_rest_more_apart_v1.pt")
+    crit = {"body": crit["body"], "BI": apart(torch.stack([Vs[h].to(fa.DEV) for h in range(1, 11)]), False), "M": short(sd[:L].contiguous()), "R": short(sd[L:].contiguous()), "S": apart(ap.view(10, L, -1), True)}
 R = 2 * M
 env = fa.make_mujoco_vector_env("HalfCheetah-v4", L * R, num_threads=8)
 env.reset(seed=list(range(L * R)))
@@ -103,7 +111,7 @@ def batch(k, names):
     return torch.stack(out).double() / (M // 2)  # [2 questions x (1+names), half, life, weights]
 
 
-for k, names, nb in ((3, [n for n in crit if n != "A avg"], 16), (10, list(crit), 24), (100, ["body", "A avg"], 6)):
+for k, names, nb in ((3, [n for n in crit if n != "A avg"], 16), (10, list(crit), 24), (100, ["body", "A avg"], 6))[: 2 if "--more" in sys.argv else 3]:
     both = torch.stack([batch(k, names) for _ in range(nb)])
     for ask, b in zip(("first", "all k"), both.chunk(2, 1)):
         tot = b.sum(0)
