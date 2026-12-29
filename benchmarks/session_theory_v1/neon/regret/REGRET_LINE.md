@@ -1890,7 +1890,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 180. **Early lessons that hold for memories never seen before: one body, a belief that shrinks for ever** (Astra; lead derived the exact loss and simulated it, `shrinking_belief_check.py`). The body is one number θ in an interval. Each question posts a cut T uniform in the interval that still holds θ, and a price z = 2, −2 or −1/2. Act 1 earns z and shows which side H θ is on; the answer v pays βvH, β = 1 unknown to the agent; then H becomes public and the interval shrinks. No memory ever comes twice.
    * The belief about the side is X = 2(T − left)/length − 1. Finding out is worth it when z + 1 > |X|. The upper head is fitted on a and (1 − a)|X| to the finished worth of the answers after the acts really taken. One row of each act fixes it, and then it is right at every later interval, however small. Both kinds of row come from acts taken for their own pay (z = 2, z = −2).
-   * Exact total loss against Bayes: 1/6 for any long life. A critic that does not see |X| loses at least 1/24 a question, for ever.
+   * Exact loss after M questions against an agent told β: [1 + 3(1 − (2/3)^{M−1})]/24, at most 1/6 (Astra).
+   * Without the memory: at least 1/24 a question, for ever. For this to hold even when the chooser sees the raw cut, the interval's length and its age, put the first interval at a uniform random place on a circle, shown once at birth (Astra). A chooser whose weights kept that place and the cuts does have a memory and is not bound by this.
 
      | questions | 5 | 10 | 20 | 40 |
      |---|---|---|---|---|
@@ -1901,6 +1902,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
      (40,000 lives, SE .004 or less. After 40 questions the middle interval is 2·10⁻⁹ of the first.)
    * **Why it carries:** the worth of knowing depends on the memory only through how settled the answer already is, and that quantity means the same at every size of the interval. The absolute memory (left, right, T) is always new; the relation is not.
+   * It carries to ever smaller writes, not to longer delays: here every answer is paid at once. It also needs θ and the memory to keep resolving; a fixed finest grain ends it.
    * Supplied, and this is the whole content of the tie: that |X| is the right quantity, a calibrated belief, and the linear form. A critic given (left, right, T) raw would have to find it. Whether a net's memory has such a quantity for our body is open.
 
 ## Measured on saved lives
