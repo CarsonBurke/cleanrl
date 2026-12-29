@@ -2181,6 +2181,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    * **One life can hardly read what acts teach from later pay alone** (lead, estimate, `one_life_reads_teaching.py`). Take one feature of the act's own luck, fixed beforehand, and let one standard deviation of it be worth a share c of a whole turn's learning (199). Fit real later pay on it over all 100,000 turns, with the smooth part of each life's own pay curve taken out. The standard error of c is about 7 if episodes vary apart, and about 1 with the kindest baseline. So an effect must be some 2 to 14 whole turns' worth of learning to show at two standard errors, for one number.
      So 198's plain lesson on real later pay is right in what it asks for, but in one life it can teach only large or quick teaching effects. Smaller ones have to come from the forecaster agreeing with itself about what it would learn (203's consistency), which rests on what it held true at birth, not on labels.
 
+205. **In a sure body, a right believer's surprise is exactly its ignorance of what acts do** (Astra; lead checked the proof, and by exact sums, `surprise_is_ignorance_check.py`). One belief over bodies, one given program. F is the believer's forecast of the whole life's pay, G the forecast of a referee who is also told the body. Both see the same acts, landings and pays, and the act's luck is fresh. Write Δ for a revision. Then
+       E(G₀ − F₀)² + Σ_acts E(ΔG − ΔF)² + Σ_landings E(ΔG)² = Σ_landings E(ΔF)².
+     Read: error about the start + error about every act's effect + plain luck of the body = the believer's own squared surprises at landings and pays.
+   * *In HalfCheetah* the body adds no luck of its own. If replay draws are counted as acts, the third term is 0: every squared surprise about the whole life pays for uncertainty about the body, at the start or in what an act does. It needs no range, no reach and no unit, and what acts teach is inside.
+   * *It ties to the user's question on surprise and confidence.* Surprise at the life forecast is not a bonus to be added; its expected size is the gap to an agent that knows the body, on the same course.
+   * *Limits.* It is an average over the belief, true for right conditional forecasts only. A net's jitter also makes revisions and is not ignorance. The gap is to a told agent on the course lived, not to the best course. It is no rule for choosing acts.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
