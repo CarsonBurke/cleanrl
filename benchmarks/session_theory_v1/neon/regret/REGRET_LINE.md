@@ -103,6 +103,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *It can last for ever.* A safe way pays nought. Another pays +1 with chance 1/4, else -1, fixed for life. The learner that takes the best-looking way stays with the safe one and loses 1/4 each episode, all its forecasts exact. The best learner tries once and loses at most 3/4 in all.
 
+   *Only the sum is the loss; how it splits hangs on the budget chosen* (Astra, against my first reading). Let the untried way pay 1 with so small a chance that trying it is not worth it in `L` episodes. The learner that holds the true `G` rightly never tries, and loses under 3/8 in its whole life. Yet with the least budget that (17) allows, the third part is 1/2 at *every* episode, and the second is about -1/2 and pays it back. So a large third part is not proof of loss, unless the second is not below nought. What holds for every budget: summed over a life, the third part is at most the best learner's regret, plus what the errors of the claims cost, plus whatever the second part falls below nought.
+
    `p`, `w` and `U` are terms of a proof. They are not a bonus to add nor a law to act by. What the line says of an objective is only this: *pay as now expected, however honest, leaves out one term, and that term is what learning is worth.* In (1) the same term is there already, as `G` after the act.
 
 ## Measured on saved lives
