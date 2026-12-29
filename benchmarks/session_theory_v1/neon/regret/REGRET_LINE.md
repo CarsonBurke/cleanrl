@@ -1381,6 +1381,23 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Worth with the memory in the state: yes, for the one learning program.* If the rule is "act and write as the program does with memory b", then Q(s,b,a) with the real write to b′ is ONE function for the whole life, and old rows at their old b agree with it (sure body). Putting today's b on an old row is a different claim.
    - *Reading.* A critic of the observation alone chases a target that every update moves. With (observation, weights) as the state the target stands still, and the change of the agent is inside what is being learnt. It does not say how to give a net its own weights, nor that a net would generalise over them.
 
+131. **Frozen actors: one-step critics stay blind with ten times the rows** (Neon's jobs 50093–50096, `frozen_actor_abc_v1.py`; guesses and rule fixed beforehand). Four actors saved from plain lives of 50076, held fixed; 100k or 1M rows each; 40,000 updates. Score: squared error of act effects over their true size, k turns before the end, median of four (1 = knows nothing; good ≤ .50 at 3 and 10, ≤ .70 at 100 and 1000; bad ≥ .85).
+
+   | critic | rows | k=1 | 3 | 10 | 100 | 1000 |
+   |---|---|---|---|---|---|---|
+   | one-step, from the live critic | 100k | .02 | .73 | .89 | .95 | 1.04 |
+   | | 1M | .02 | .80 | .91 | .95 | 1.00 |
+   | one-step, fresh | 100k | .06 | .69 | .99 | 1.03 | 1.08 |
+   | | 1M | .06 | .75 | 1.00 | .97 | .98 |
+   | one-step, richer turns-left input | 100k | .06 | 1.07 | 2.62 | 1.33 | 1.04 |
+   | | 1M | .06 | .80 | 1.56 | 1.11 | .96 |
+   | direct solve, fixed features (range of six) | 1M | – | – | 2e3–3e3 | 12–61 | .93–1.25 |
+
+   - *What it rules out.* A changing actor as the only cause, and too few rows as the main one between 100k and 1M: the first two critics have mostly levelled off and do not improve with ten times the rows. The richer turns-left input is no cure (not settled at every k).
+   - *What it leaves.* The one-step lesson, or what this net fitted by descent can express. The suffix-lesson critics separate the two.
+   - *Lead's guess for the direct solve, .3–.7 at 1M, was wrong.* By the reading fixed beforehand its features are at fault. Its two arms with 256 value-net features are numerically poor (condition number up to 1e17).
+   - *Limits.* Four actors from one run; one net size; one optimiser setting; act noise .1.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
