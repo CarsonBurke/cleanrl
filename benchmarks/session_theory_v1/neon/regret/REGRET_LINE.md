@@ -1681,6 +1681,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *What a tape says about H.* Slopes read at one place say nothing about it: with B = 1 at u = 0, H = 1 or 4 look alike and the best moves are 1 and .25. It takes slopes at different u, or the second score of the act noise (110).
    - *Open.* A mean bend that is not positive sets no length, and clipping it would be a patch. If u changes what the next row teaches about H, 151 no longer applies. No step that is best at every turn has been derived from the tape alone.
 
+160. **What the belief wins over any trace, on one row** (Astra; checked by hand and on drawn rows). Command X = u + σZ pays −HX²/2, then pays XY, Y = Hθ + noise of variance R; θ has mean m, variance p. The surprise at the end is X(Y − Hm).
+   - *The belief* divides it by X, since every Y speaks of the same θ: slope correction a(Y − Hm), a = H²p/(H²p + R), and the move is that over H.
+   - *A score trace* multiplies it by Z/σ instead. Its best fixed weight is a/(3 + u²/σ²), at least three times smaller, and it can never equal the belief's write. With H = 1.5, u = .4, σ = .7, p = .6, R = .8 the squared slope error is 1.35 with no lesson, 1.09 with the best trace and .50 with the belief.
+   - *So* traces are for reading a slope where no tie is known. Where the body's law ties rows together, the likelihood of what was seen does better from the same row, and the two must not be added up.
+   - *In Lean* (compiled by lead, standard axioms): `EndpointCredit.lean`, the split of 144 and the identity of 150; `SwitchWrite.lean`, the switching cost and the stale half-way move of 151.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
