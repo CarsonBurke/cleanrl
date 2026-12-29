@@ -8,7 +8,11 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 **2. Learning is a set of lines** (Lead, with Astra's recursion; proved in `HorizonFreeLines.lean`). Any stretch of learning has a final rate `R` and a cost `C` against that rate. Neither names a horizon. With `L` turns left the best value is the largest of `L R - C`, over all stretches, and every stretch is a lower bound at every `L`. In Neon's example where `G` is nought up to three, one try already shows the true line. `L` is only the place where the lines are read.
 
-**3. The same with no list of stretches** (Neon; by hand, Lean under way). Let `Φ(y)` be the least cost that buys a lasting gain `y` in rate. It obeys a recursion of its own without any horizon. With `L` turns left one buys until the next bit of gain costs `L`.
+**3. The same with no list of stretches** (Neon, proved in `LegendreRegretDual.lean`). Extend `G` to real horizons `t ≥ 0` via the global course envelope `G_cont t b = sup_c (t (rate c b - greedyPay b) - cost c b)` (equals `G L b` at every integer `L`, vanishes on `[0, 1]`, obeys exact continuous Bellman `G_cont_bellman`). Its Legendre-Fenchel dual `Φ_cont(b, y) = sup_{t ≥ 0} (t y - G_cont t b)` is the least cost buying lasting rate gain `y`:
+   - *Exact biconjugation & marginal rule:* at every integer `L`, `G L b = max_{y ≥ 0} (L y - Φ_cont(b, y))` with zero error (`biconjugate_nat_exact`), and `y*` is optimal at remaining life `t` iff `t ∈ ∂Φ_cont(b, y*)` (`marginal_optimality_iff`).
+   - *Horizon-free dual Bellman recursion:* `Φ_cont` satisfies `lscLeft (T_dual Φ_cont b) y = Φ_cont b y` for all `y : ℝ` (`T_dual_eq_phiCont_interior`, `lsc_T_dual_eq_phiCont`) with neither `L` nor a menu of courses (boundary condition `Ψ = 0` on `y ≤ 0` excludes additive shifts `Ψ + c`). Discrete `Φ_disc` differs strictly from `Φ_cont` at fractional action crossings (`halfCrossing_strict_gap`: `1/2 < 5/8`).
+   - *Finiteness & domain boundary:* whenever Bayes regret is sublinear (`R*(L, b) = o(L)`), `Φ_cont(b, y) < ∞` for every `y < EVPI(b)` (`phiCont_finite_of_sublinear_regret`, with explicit `C²/(4(EVPI - y))` bound under `C √L` regret) even when asymptotic total regret `C* = ∞`; under uninformative observations `Φ_cont(b, y) = ∞` for all `y > 0` (`uninformative_phiCont_top`), so the attainable asymptotic rate `g_∞(b)` is the true boundary.
+   - *Links to (9) and (11):* `Φ_cont` is invariant to any unknown act-independent world level (`levelled_phiCont`), and restricting learning to `k`-episode stretches raises `Φ` to `Φ_k ≥ Φ` with total loss at any horizon `L` bounded by the horizon-free cost gap `Φ_k(b, y*) - Φ(b, y*)` (`short_stretch_loss_le_phi_gap`).
 
 **4. A learning reward that cannot be farmed** (Lead, proved in the same file). Pay each turn, less the claimed rate, plus the change of the claim times the turns left. For any claims, true or false, a life's sum is its pay less `L` times the first claim. Paid for rises alone, a life without any pay earns without bound.
 
@@ -30,7 +34,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *What it needs and does not.* It needs fresh starts each episode, exact beliefs, and a learner that is truly best over `k`. It needs no law that carries from place to place. The arithmetic under it asks still less (by hand): any learner at all, whose pay over `k` episodes sums to `S`, earns `(L / k) S` over `L` if it then holds a rule paying at least its own mean so far. How to find the good learner is not touched.
 
-**12. A label made of lived pay alone** (Astra; by hand, being formalised). With `r_i` the pay of episode `i`, `r_0 + ... + r_{k-1} + (L - k) r_k` has a mean no higher than the best value for `L`, for every `k` fixed ahead: it is what learning for `k` episodes and then repeating the next one, from the weights as they then were, would earn. No claim, critic or `ℓ` is in it. It is a true price of (11)'s stretches, but the last episode's noise comes in `L - k` times over, and taking the best `k` after looking is biased upward.
+**12. A label made of lived pay alone** (Astra; proved in `LivedLines.lean`). With `r_i` the pay of episode `i`, `r_0 + ... + r_{k-1} + (L - k) r_k` has a mean no higher than the best value for `L`, for every `k` fixed ahead: it is what learning for `k` episodes and then repeating the next one, from the weights as they then were, would earn. No claim, critic or `ℓ` is in it. It is a true price of (11)'s stretches, but the last episode's noise comes in `L - k` times over, and taking the best `k` after looking is biased upward.
 
 **13. What one life can tell, and what must be shared** (Astra for one choice; Lead for many; by hand, `many_signs.py` agrees). An episode's pay has noise `s`; `k` episodes are lived, `L - k` are left. Let one unknown sign decide which of two ways is better, by `s / (2 sqrt k)` either side of the middle. No reading of the tape is wrong less than .3085 of the time, whatever was done, so the way then held falls short of the better one by at least `.3085 s (L - k) / sqrt k` in the mean.
 
@@ -43,7 +47,7 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Seeing every pay is not enough* (Astra's counterexample; algebra checked). Let the ways chosen move the next place, which then pays slot by slot, all of it seen. If each choice moves every slot alike, the slots' differences are noise alone and the whole record tells no more than its total: back to `.3085 d`. In between, a choice moving its own slot by a share `α` and all slots alike by the rest, the floor is `.3085 d / sqrt(1 + (d - 1) α²)`; there it is a floor only. What counts is how separately the choices show in what is seen, set against its noise, not how many pays are written down. That is a fact of the body and of the ways tried, which no critic can mend.
 
-   *The same with bounded pay and one body* (Astra; checked by hand, being formalised). Each episode one of the `d` choices, drawn afresh, decides the pay, `+B` or `-B`, its mean leaning by `d δ` towards the right way. The pay has one law whether or not the learner is shown *which* choice decided it. Shown only the pay, some signing costs every learner an amount an episode of order `min(B, B d / sqrt k)`; shown which, of order `min(B, B sqrt(d / k))`, and there a plain average of signed pays gets within a constant of it, whatever ways were tried. A label that has nothing to do with the choice gives nothing. So the gain from credit is real, can be had without choosing what to try, and lies wholly in the part of the record that foretells the difference between ways.
+   *The same with bounded pay and one body* (Astra; proved in `TapeLimits.lean`, `ComponentCredit.lean`, `CreditEstimator.lean`; compiled again by Lead). Each episode one of the `d` choices, drawn afresh, decides the pay, `+B` or `-B`, its mean leaning by `d δ` towards the right way. The pay has one law whether or not the learner is shown *which* choice decided it. Shown only the pay, some signing costs every learner an amount an episode of order `min(B, B d / sqrt k)`; shown which, of order `min(B, B sqrt(d / k))`, and there a plain average of signed pays gets within a constant of it, whatever ways were tried. A label that has nothing to do with the choice gives nothing. So the gain from credit is real, can be had without choosing what to try, and lies wholly in the part of the record that foretells the difference between ways. If the label is right only with chance `α`, the same average is within order `B sqrt(d / k) / α`, and the floor is of order `B d / sqrt(k (1 + (d - 1) α²))`; the two agree in order once `α` is above `1 / sqrt d`.
 
    *Scale, as ceilings.* If the mean pay between all choices wrong and all right spans at most `B`, `k` episodes cannot surely settle more than about `B sqrt k / s` choices from totals, nor more than about its square with every choice seen apart. These say what is out of reach, not what will be reached. With the 119 saved lives' episode noise (80 robust, 240 plain), `k = 50` and a supposed `B = 10,000`: some 300 to 900, and 90,000 to 800,000.
 
@@ -66,10 +70,34 @@ Guesses: median rank correlation over .6, held; true over foretold between .5 an
 
 The 23 old lives (job 49911) say the same: rank correlation .68, .78, .74 where life now is, .40, .64, .65 forty episodes on, .52, .69, .72 on even acts; true over foretold 3.1, 2.2, 2.1, then .66, .75, .77, then 2.0, 1.3, 1.1. Same guesses held and failed.
 
+**Honest-leverage reward unit `τ`: raw pay vs act-contrast pay, last-layer MLP vs unsure features** (`honest_tau_saved.py`, job 49919, strictly causal fits on 7 stuck back-crawl lives and 16 natural rising lives; exact Harville REML with flat intercept, unit-diagonal softmax/sigmoid arc-cosine + linear kernel).
+
+*Unit-test findings (`UT1–UT5`, all passed):*
+- Exact affine equivariance under `r ↦ c r + d` (`rel < 1e-10`, kernel hyperparameters invariant to `3.7e-14`); MacKay `‖f‖_K² / df_eff` matches REML `q/(n-1)` to `6e-8` at interior `λ*`.
+- *Deterministic-repeat jitter-floor trap (`UT3`, +1,000 noiseless repeats of 2 points appended to 20):* both `unw_fixed` AND standard profile-REML `q/(n-1)` at `λ_reml` collapse to **0.137** (`√(19/1019)`) because noiseless repeats drive `λ_reml` onto any numerical jitter floor `λ_min > 0` while `q/(n-1)` still divides by `n - 1`. Sequential `∑ w_i` creeps down (`0.787`, `log N` drift); `∑ w_i²` stays bounded (`0.967`); **MacKay effective-df `reml_mk` and `mackay_fixed` (`‖f‖_K² / df_eff`) hold exact `1.000`**.
+- *State-level invariance (`UT5`, adding `+50 s_0`):* raw `τ` blows up `28.5×`, while LOO state-residualized act-contrast `τ` stays at `1.015×`.
+
+*HalfCheetah results (medians across lives; `q_ep` = episode-summed squared miss / foretold variance, `1` = honest):*
+
+| regime & features | `τ` (`reml_mk`, ep 49) | stuck `ep99/ep10` (`unw` / `seq` / `reml_mk`) | `ep 49 → +40` `q_ep` (mean) | stuck `ep 49 →` clumsy / mature `q_ep` |
+|---|---|---|---|---|
+| **7 stuck** `last_layer` | 2.75 | 1.36 / 1.44 / 1.96 | 10.3 (11.9) | 9.5 / **789.2** |
+| **7 stuck** `unsure_raw` | 6.62 | 0.66 / 0.90 / **1.22** | 0.3 (1.0) | **0.2** (1.4) / **7.1** (5.1) |
+| **7 stuck** `unsure_act` | 1.99 | 0.84 / 1.03 / 1.75 | 0.5 (1.6) | **0.1** (0.5) / **2.9** (15.6) |
+| **16 natural** `last_layer` | 4.44 | — | **335.4** (491.4) | — |
+| **16 natural** `unsure_raw` | 5.53 | — | **0.20** (0.9) | — |
+| **16 natural** `unsure_act` | 1.96 | — | **0.27** (0.9) | — |
+
+*What this settles and what guesses failed:*
+- **Last-layer MLP fails catastrophically on episode sums** (`q_ep` 335 on natural `+40`, 789 on stuck→mature running); unsure features stay honest on both raw pay (mean `q_ep` 0.9 on natural `+40`, 1.4 on stuck→clumsy upright, 5.1 on stuck→mature) and act-contrast pay (mean `q_ep` 0.9 on natural `+40`, 0.5 on stuck→clumsy).
+- **~90% of one-turn raw `τ²` is shared state level (`OnlyContrasts`):** stripping `v̂_LOO(s)` cuts `τ` from `6.62 → 1.99` (stuck) and `5.53 → 1.96` (natural).
+- **Neither one-turn raw nor one-turn act-contrast `τ` orders rising above stuck lives** (`rising/stuck = 0.83×` raw, `0.99×` act-contrast): one-turn action contrast measures the 0.05s torque-impulse unit of the body (~2.0/turn regardless of gait), not the multi-turn worth contrast between gaits.
+- *Pre-registered guesses scored:* last-layer natural `+40` `q_ep > 50` held (`335`), unsure natural `+40` mean `q_ep` honest (`0.9`, median slightly conservative `0.20`), stuck→clumsy unsure `< 15` held (`0.2`), stuck `unsure_raw` `ep99/ep10` in `[0.65, 1.45]` held (`1.22` `reml_mk`, `1.10` `mackay_fixed`), act-contrast much smaller and flat across stuck vs rising (`0.99×`) held; **failed:** raw `rising/stuck > 1.5×` failed (`0.83×`), last-layer clumsy `> 50` failed (`9.5`, only blew up on mature `789`), stuck `unw_fixed` `ep99/ep05 < 0.5` failed (`0.86`, since crawl speed grew ep 5→10 before decaying `0.66` ep 10→99), and wall-clock `< 60s` failed (`10m` under 3-way GPU sharing + 3 fp64 Adam loops per checkpoint).
+
 ## Open
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
 * A law by which the further term of (7) can be known for acts that have hardly been tried.
-* `τ` with honest leverage; with a fixed noise term, repeats still add up as `log N` (Neon).
+* Multi-turn / worth-contrast `τ` (one-turn raw and act-contrast MacKay-df `τ` on unsure features are now measured and calibrated, but one-turn act contrast measures 1-step motor impulse ~2.0 regardless of gait; episode/worth-contrast `τ` and fast online updates remain open).
 * No agent has been built on any of this. None of it is evidence of a better score.
