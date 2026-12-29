@@ -121,3 +121,29 @@ Whiten \(C\), rotate the whitened \(b\) to the first coordinate and let \(W\) be
 Minimise the scalar quadratic. For \(N\le d+3\) the unregularised inverse is singular or its second moment diverges for nonzero \(b\). This is a limitation of that particular estimation family, not a lower bound on every method.
 
 A thousand correlated delays of one effect are not a thousand independent profiles. A changing program, selection by the same noise, unmodelled drift in the slope, or unknown noise covariance each needs its own justification. None of these results converts a readable effect on the supplied continuation into a guarantee against a different program.
+
+## When the noise covariance is also unknown
+
+One reading per effect cannot separate the two covariances from the marginal distribution alone. In two dimensions put \(u=(1,1)/\sqrt2\), \(z=(1,-1)/\sqrt2\). Let \(K=uu^\top,V=zz^\top\), or interchange them, with centred independent Gaussian signal and noise. Both laws give \(N(0,I)\) for every observed vector, even with the same individual noise variances. The total is \(\mathbf1^\top y\) in the first law and zero in the second. For any read the mean of its two squared errors is at least \(\mathbb E(\mathbf1^\top y)^2/4=1/2\). Neither a longer record of such vectors nor correct marginal variances fix \(V\mathbf1\).
+
+Suppose instead there are two natural readings \(y^\pm=a+e^\pm\) of the same effect with conditionally centred errors. Write
+\[
+ y=(y^++y^-)/2,\quad d=(y^+-y^-)/2 .
+\]
+For any \(u\) fixed before this pair, the observable quantity
+\[
+ (u^\top y)^2-2(u^\top d)(\mathbf1^\top d)
+\]
+has expectation equal to the excess squared error of \(\mathbf1^\top y-u^\top y\) over \(\mathbf1^\top y\) if the two errors are uncorrelated. More precisely, its bias is \(u^\top(M+M^\top)\mathbf1\), where \(M=\mathbb E[e^+(e^-)^\top]\). This follows by subtracting the two second moments of the average error and half-difference. If the effects themselves differ, that difference enters \(d\) too. Two slices of one evolving trajectory do not automatically meet either condition.
+
+**Cost of estimating the noise in the Gaussian case.** Take \(N\) independent earlier pairs. Suppose all signals have the same centred Gaussian law, and the two errors are independent of each other and of the signal with common law \(N(0,2V)\). Then \(y,d\) are independent with covariances \(C,V\). In the preceding full-coordinate inverse estimate substitute
+\[
+ \widehat b=\frac1N\sum_i d_i(d_i^\top\mathbf1),\quad
+ v=\mathbf1^\top V\mathbf1,\quad r=\operatorname{tr}(C^{-1}V),\quad
+ \alpha=\frac{m(m-3)}{(m-1)(N-1)}.
+\]
+Use the same deterministic \(c=m(m-3)/(N-1)\) as before. Its improvement over the raw sum on a fresh averaged profile is exactly
+\[
+ \alpha\left[(1-1/N)B-\frac{vr}{N}\right].
+\]
+Indeed the Gaussian fourth moments give \(\mathbb E\widehat b=b\) and \(\operatorname{Cov}(\widehat b)=(vV+bb^\top)/N\). In the whitened calculation the expected linear benefit remains \(2\alpha B\), since the difference profiles are independent of the scatter. The quadratic cost is now \(\alpha\mathbb E[\widehat b^\top C^{-1}\widehat b]\), giving the formula. The improvement can be negative even when the inverse has a finite second moment. This is an account of that particular correction, not a switching rule.
