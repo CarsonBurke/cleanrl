@@ -1861,7 +1861,7 @@ The user's line: weight updates as regret, short experience of regret carried to
      | one net for all reaches, own moving copy, one next act | .39 / −.19 | .32 / −.03 |
      | the same, mean of eight | .41 / −.17 | .32 / −.04 |
 
-     Eight next acts buy nothing. "One net per reach" and "lessons finished before the next reach starts" changed together here, so this does not say which of them did it.
+     Eight next acts buy nothing. The shared net failed for another reason than being shared: its lessons came from itself with no slow copy (191).
 
 176. **Exact account of the error in a chain of reaches** (Astra; lead checked). π is today's actor, P_π f the mean of f at the next place and π's next act, Q̂_h the fitted heads, Q̂_0 = 0. Head h was taught by a copy B_{h−1} of the head below, with next acts from π_h. The error put in at head h is
 
@@ -2030,6 +2030,37 @@ The user's line: weight updates as regret, short experience of regret carried to
    * One net that issues a forecast N_t before the row pays I(Z,θ;H) + EΣKL(M_t ‖ N_t). The extra is squeezing the mixture into one net plus imperfect learning. The usual gradient rule, replay, or a good fit afterwards bounds none of it.
    * With a continuous prior no single law has mass. Then KL(P ‖ M) ≤ inf_Q {KL(Q ‖ prior) + E_Q KL(P ‖ P_θ)}: nearby laws may stand in for the true one. For exact noiseless readings this can be infinite.
    * So one honest running score, taken before each row, does price a net's forecasts, representation included. It prices only paths actually scored and says nothing of the first bracket in 189.
+
+191. **All reaches can be learnt at once by one net from new. What destroyed act effects was momentum without a slow copy** (lead measured; mechanism Astra). Setting of 175: four lives, actor fixed, slope cosine of Q_30 asked directly, old / fresh rows; repeats in brackets.
+
+     | how it is taught | cosine |
+     |---|---|
+     | reach by reach, head h starts as head h−1 (175) | .73 / .91 (1), .82 / .86 (2) |
+     | reach by reach, every head starts new, 1,200 updates each | −.10 / −.04 (1) |
+     | good heads all going on at once, no copy, after 4,960 updates | −.08 / .14 (1), −.02 / −.12 (2) |
+     | the same, copies taking a share .1 per update | .70 / .88 (1) |
+     | the same, no copy and no momentum | .64 / .71 (1) |
+     | only the top good head going on, lesson fixed | .70 / .90 (1) |
+     | 30 nets at once from new, copy .1, 14,880 updates each | .55 / .58 (1) |
+     | **one net told the reach, from new, copy .1, 37,200 updates in all** | **.74 / .79** (1–3) |
+     | the same, no copy | .26 / −.09 (1–3) |
+     | the same, no copy and no momentum | .65 / .59 (1–3) |
+     | the same, copy .1 and no momentum | .60 / .65 (1) |
+
+   * So no stages, no net per reach. Against the staged chain one net is as good on old rows and about .1 behind on fresh.
+   * **A good fit says nothing about steering.** The heads that lost act effects still explain .65–.98 of the variance of real 30-turn pay, on rows they never saw as well. Judge a critic by its slope, not by its loss.
+   * Act effects are learnt far later than level: a new head on a finished lesson has cosine −.05 at 1,240 updates, .53 / .44 at 4,960, .62 / .76 at 14,880, while its level is there by 4,960.
+   * The mechanism (Astra; checked by formula, by a simulated chain, and in Lean: `CopyGain`). For one mode, step size g after momentum β, a head following its child has gain above 1 at some frequency exactly when g(1+β) > (1−β)². Along 29 links it compounds: β = .9, g = .01 gives 1.14 a link, 40 times in all. A copy taking a share α ≤ 1−β removes it for every g ≤ (1−β)², and that is the exact limit. At the matched speed every finite stretch passes on no more energy than it received.
+   * That predicted, before the run, that dropping momentum would do instead of a copy. It held (rule: more than .7 of the copy's figure; got .88 and .75). So the copy is not a taste but the price of momentum, and .1 belongs to β = .9.
+   * Limits: the formula is for fixed gains and separate heads, not for one net, whose reaches push each other, nor for a moving Adam scale. It also does not say why the RIGHT part goes within 300 updates: added noise of mean zero cannot do that in a linear chain.
+   * Withdrawn on the way (lead): that act lessons are tens of thousands of updates old. An act's advantage averages to 0 under today's actor, so it is never handed up; an act effect waits for one slow filter and 29 fast ones (Astra). Also withdrawn: output scale as the cause, and "learning at once destroys act effects".
+
+192. **Then the reach is an input and costs nothing; it need not be set at 30.** One net for reaches 1 to 100, 124,000 updates (the same per reach), three repeats: asked at 30 .73 / .84, at 100 .71 / .68, at 10 .49 / .58. With only 37,200 updates .58 / .62 at 30; reaches up to 300 with 37,200 .29 / .22. So longer reaches need their share of updates, nothing else seen so far.
+   * Tried and failed: weighing each reach by its own running squared miss, which is what an honest Gaussian score does with its own spread. Reach 1 ran away to a miss of 10,000 and its weight went to 0. Such a score can give up on a reach: the worse it does, the less it is taught. The spread of the lesson (181's unit c_h) does not feed on the miss that way; not tried.
+
+193. **First live life with Q(s,a) taught on lived rows: undecided pay, and a critic blind to acts** (Neon, 50160, 50161). Thirty separate heads from new, copy .1, one update each a turn, against the plain agent, 8 pairs: .73 times the pay, better in 2 of 8, t = −1.5, undecided by the rule fixed before. At episode 99 its Q_30 slope has cosine .05 ± .02 with the truth (Neon expected .55–.80, lead below .3). Pay plus head 29 at the real landing has .35: the lower heads know something the top has not taken in.
+   * So this judges that way of teaching, not Q(s,a) from lived rows. 191 names a better one, not yet tried with a changing actor.
+   * Turns 31–100 add little that points elsewhere: cosine of the 30-turn slope with the 100-turn slope .96 (plain) and .92, though in three plain lives the later part is as large as the first or larger.
 
 ## Measured on saved lives
 
