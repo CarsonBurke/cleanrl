@@ -53,6 +53,16 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    *Limits.* The loss is against the better way as someone told the world would hold it, not against the best learner `W`: with a known prior the best learner may rightly suffer it. Against a learner that is not told which of the `2^d` signings holds, the same floor stands, on the average signing and so on at least one, measured from that signing's own best learner (Astra). Independent signs, even noise and a perfect split of pay are a worst case and an ideal; a real body is neither. That noise figure also holds changes in the agent itself.
 
+**14. Credit and sharing under one root** (Lead, proved in `CreditSharing.lean`; the shape is Russo and Van Roy's information-ratio bound, cited from memory). Let `U` be any measure of what is still unknown that does not rise in the mean, such as the entropy of the right way to act. Suppose that at every belief some mixture of ways has a mean shortfall whose square is at most `Γ` times the mean fall of `U`. Then the best learner's regret over `L` episodes is at most `sqrt(Γ L U)`, and learning for `k` and holding costs at most `L sqrt(Γ U / k)`. Credit makes `Γ` small; sharing makes `U` small: `d` independent choices hold `d` bits, but choices tied by a known law hold only the bits of that law's own unknowns. *It bounds a value and is no rule for choosing acts. It does not say that a body has a small `Γ`, and it is an upper bound only.*
+
+**15. What an unknown tie costs** (Astra; checked by hand). Small cases and large ones share an unknown sign `T`: what pays in the large case is `T` times what pays in the small. A small case read with reliability `r` and the large case read directly with reliability `s` leave a mean loss set by `max(s, r |t|)`, `t` being what the *other* pairs say of `T`. So:
+
+   * where the large case is itself read as well as the small, not knowing the tie costs nothing;
+   * where the large case has never been lived, everything rests on the tie, and one unknown sign can cost the whole of the pay over any number of large cases;
+   * the tie is learnt only from pairs in which both ends were read. With both read faintly, at `ε`, that takes of the order of `ε^-4` pairs, against `ε^-2` readings to settle one sign directly.
+
+   So the cost of learning a tie does not simply add to the cost of what is left (my guess). And small cases alone never show whether the large one keeps the same relation: flip it there only, and every small row is the same.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
@@ -100,6 +110,7 @@ The 23 old lives (job 49911) say the same: rank correlation .68, .78, .74 where 
 
 * How one life, lived once, tells a good stretch of learning from a bad one. (11) bounds the loss of the best; it does not find it.
 * What carries `(R, C)` learnt on one stretch to another that has not been lived. Nothing above does this.
+* Which relations a body really keeps from small to large, or from place to place. (15) says this cannot be read from the small cases alone; it has to be assumed, or seen at both ends.
 * A law by which the further term of (7) can be known for acts that have hardly been tried.
 * Multi-turn / worth-contrast `τ` (one-turn raw and act-contrast MacKay-df `τ` on unsure features are now measured and calibrated, but one-turn act contrast measures 1-step motor impulse ~2.0 regardless of gait; episode/worth-contrast `τ` and fast online updates remain open).
 * No agent has been built on any of this. None of it is evidence of a better score.
