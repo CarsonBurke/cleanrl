@@ -555,6 +555,19 @@ The user's line: weight updates as regret, short experience of regret carried to
      - `kink_crossing_failure_of_bad_safe_support`: if early `safe` rows sit inside `(0, 1)` (`1/5, 3/10`) rather than `> 1`, both cross onto the `try` branch at `H = 2` and affine extrapolation wrongly probes at `(4/5, 5)` (`7/2 < 18/5` against true `W = 4`).
    * *What had to be shared (all four required):* (1) horizon-invariant within-site 1-step transitions, an observable site boundary / duration `h`, and early dwell **`m ≥ 3`** (at `m = 2`, turn 2 is already the exit so persistence `good → good` is never seen); (2) site-relative fit `κ` pooled across the `M` sites with contiguous stays (avoiding (36)'s exit severance and pay mixing); (3) exchangeability of the hidden upside `P(good | u)` from easy `u < 0` to costly `u* ∈ (0, 1)` (15); and (4) branch-wise linearity in `u` plus kink-free `safe` support (`u₃, u₄ > 1 + O(|e|)`) so affine extrapolation does not cross the switching kink.
 
+   *Reading of (47)* (lead; both files compiled here). This is the first positive case: short, cheap lessons teach a long, costly one by the plain one-turn lesson, with more unknowns than life. Four things to keep in view.
+   * `Q̂(safe)` is not the true worth of *safe* where trying pays: that is `u + ((h-1)/2)(1+u)`, not `hu` (at `h` turns left). The best value and the choice are right all the same.
+   * The rows are taken as given, with the share of good sites `p` as an input. To have `p` within 1/20 takes about 100 sites at each of the two `u` for one standard error, some 400 for two.
+   * The bound on `p` does not hang on `M` or `H`, but "whatever the unknowns" rests on the upside being alike at cheap and dear sites. That is the tie of (33), put in as a premise.
+   * What a site is, when one leaves it, and the three-valued "known here" are handed to the learner. In a body like half-cheetah they would have to come out of the agent's own fit.
+
+**48. How many useful readings one episode gives: not settled by our lives, and it would not be enough** (count by Astra, checked by hand; `readings_per_episode.py`, job 49990, 24 s). (32) gave each episode one reading. Let each block of 30 turns shift the pay rate by writes, with untagged news of variance `q` a block, and be read with noise `s²`.
+
+   * *Count.* Against the episode's mean pay, `B` blocks give 1.5 times the information if `q` is nought and `B` times if `s` is. Over a whole life in which shifts last, the episodes needed go as `d/√r` for `q = 0`, `d/r` for `q` near `s²/B²`, `d/(Br)` for `q ≥ s²`.
+   * *Measured.* Taken at face value, saved lives give 4 to 11 times. But differences two blocks apart are still correlated, which that law forbids. And the *same rules held fixed* wander too: .0035 of the .0125 a block late, .0048 of .0073 early. What is left for learning is .009 late (90% range -.005 to .033) and .0025 early (-.005 to .013). So anything from 1.5 to 10 fits.
+   * *It does not change the verdict of (32).* With 108 numbers and a share `r` of 1%, even the top count of 33 leaves some 330 episodes, and a life has 100.
+   * *Guess* (lead): held rules show two thirds of the slope or more. Early about that (.66), late wrong (.28).
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).

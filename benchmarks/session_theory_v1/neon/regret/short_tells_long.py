@@ -69,7 +69,8 @@ def main():
     pay = pay.reshape(TURNS, 2, W, PLACES)
     up = up.reshape(TURNS, 2, W, PLACES)
     D = np.cumsum(pay[:, 1] - pay[:, 0], 0)                                  # turns, pairs, places
-    np.savez_compressed(f"{HOME}/short_tells_long.npz", D=D[[h - 1 for h in HS]], rate=pay.mean(-1).astype(np.float32), who=np.array(who))
+    np.savez_compressed(f"{HOME}/short_tells_long.npz", D=D[[h - 1 for h in HS]], rate=pay.mean(-1).astype(np.float32), who=np.array(who),
+                        blocks=pay[100:].reshape(30, 30, 2, W, PLACES).mean(1).astype(np.float32), up=up[100:].reshape(30, 30, 2, W, PLACES).mean(1).min(0) > 0)
     print(f"{W} pairs, {B} rollouts, {time.time() - began:.0f} s; pay per 1,000 turns, old {pay[:, 0].mean() * 1000:.0f}, new {pay[:, 1].mean() * 1000:.0f}")
     stage = np.array([p for _ in lives for p in range(len(EPS) - 1)]); life = np.repeat(np.arange(len(lives)), len(EPS) - 1)
     halves = [(slice(0, PLACES // 2), slice(PLACES // 2, None)), (slice(PLACES // 2, None), slice(0, PLACES // 2))]
