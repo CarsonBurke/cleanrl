@@ -2062,6 +2062,41 @@ The user's line: weight updates as regret, short experience of regret carried to
    * So this judges that way of teaching, not Q(s,a) from lived rows. 191 names a better one, not yet tried with a changing actor.
    * Turns 31–100 add little that points elsewhere: cosine of the 30-turn slope with the 100-turn slope .96 (plain) and .92, though in three plain lives the later part is as large as the first or larger.
 
+194. **When one net learning all reaches from its own slow copy is stable** (Astra; lead checked by hand and on random linear cases, `shared_net_stability_check.py`). Frozen features φ at each lived pair and reach, φ′ at its real successor (0 at reach 1), W_h the weight of reach h, G = t·E[Wφφᵀ], C = t·E[Wφφ′ᵀ], t the step after momentum.
+   * If the largest step in G is at most (1−β)² and |u*Cu| < u*Gu for every complex u, a copy share α ≤ 1−β makes the update stable, however the reaches share weights. At the first unit root it reduces to the one-link gain of 191.
+   * With rows matched to the next act's course and **a weight that never rises with reach**, that condition always holds, with room cos(π/(H+1)). Sharper for given weights: a chain matrix with edges ½√(W_h/W_{h−1}) must have top eigenvalue below 1.
+   * Without a copy sharing can fail outright, not only amplify: two features turning with reach, 100 reaches, β = .9 give a growing oscillation (1.0038 a turn), and .9985 with copy .1.
+   * If C outweighs G in a real direction no copy speed helps.
+   * Rows of older actors, or a changing memory whose flow doesn't match, can break the premise. It is about a fixed linear update: stable, not accurate, and not Adam with a moving scale.
+
+195. **The reward norm: the unit of a reach is what is still unsettled about its real pay, never the critic's own miss** (question the user's; Astra; lead measured and checked).
+   * Own miss as unit runs away even with the truth in the class and exact averages: Q_1 = 3w/2, Q_2 = w, truth 0. The pull turns outward at w² > 28s²/9, and no copy speed cures it. The worse a reach does, the less it is taught, and its wrong value feeds the next. Each score is honest at a fixed target; here the target moves.
+   * The spread of the lesson, or of real h-turn pay over places, doesn't feed on the miss but can still fall with reach and break 194 (pay alternating ±1).
+   * **The right unit:** c_h² = E Var(pay over the next h turns | all that is known before the row). By the law of total variance c_h² = c_{h−1}² + E[(what one row changes in that forecast)²], so in a stationary course it never falls with reach, in any body. State by state c_{t,h}² ≥ E c_{t+1,h−1}² without stationarity. 194's condition then comes from the objective and not from a chosen weight. With acts the only luck its steps are the squared act effects of 111.
+   * All reaches together: Σ = E Cov(pays | past) = D + SΣSᵀ, S the shift by one reach; scoring in Σ⁻¹ keeps the same guarantee. It is an honest score for real returns; a one-turn miss need not have that spread.
+   * Not solved: reading this uncertainty from one life. An independent forecast at each h and its miss is not it, and at a memory met once the record cannot settle it.
+   * Measured with the simple stand-in Q_h = B_h + c_h·net, B_h and c_h mean and spread of real h-turn pay on the lived rows, miss scored in units of c_h (it never fell with reach in any of the 8 sets). Actor fixed, one net, reaches 1–100, copy .1, 124,000 updates, three repeats, slope cosine old / fresh:
+
+     | asked at | plain squares | unit of real pay |
+     |---|---|---|
+     | 10 | .49 / .58 | .62 / .80 |
+     | 30 | .73 / .84 | .80 / .90 |
+     | 100 | .71 / .68 | .74 / .77 |
+
+     It passes the rule fixed before (more than .10 at 10, nothing lost elsewhere). At 30 one net is now level with the staged chain of 175. The weight alone, output left in pay, is worse at 100 (one repeat: .46 / .40).
+   * Taking the level B_h out also closes a leak: features that can't carry a constant turn it into a false act gap. Two landings both worth 1, feature (1, 2), full coverage: least squares gives .6 and 1.2.
+
+196. **The smallest reading of memory a critic needs** (Astra; lead checked). Program given, all later writes included, r and P its mean pay and next-state law, Δ the difference between two acts.
+   * To keep every act gap at every reach it is enough, and needed, to tell apart the rows Δr, ΔP r, ΔP P r, ΔP P² r, … Each is a difference of real pay at one delay. Nothing else about the future has to be forecast.
+   * That is the reading for choosing now. The critic's own level one turn later needs one reference level besides: a hidden sign recorded at cost c leaves all later act gaps 0 at the idle turn, but levels 1 and 0. Merge them and the worth of recording, 1−c, reads −c.
+   * How many linear numbers must be carried: the rank of [ΔP·P^(i+j) r]. A mark paying once at lag k needs k of them when no clock is supplied. This counts linear carriers, not bits.
+   * Existence and counting only. It does not say how one life finds the reading, and it is not a feature to install.
+
+197. **First gain in pay from this line: one net told the reach, in a live life** (Neon, 50206; half a life so far). One net, reaches 1–100, copy .1, plain squares, four updates a turn on 512 rows, against the plain agent with the same births and luck. Over the first 50 episodes pay is 1.51 times plain, better in 6 of 8 lives, mean log ratio +.41 ± .14, t = 2.9; no life below 2,500 at the end of the stretch's mean against 4 of 8.
+   * **The run stopped itself there:** the slope of its critic read −.12 at 100 turns, under the .25 fixed beforehand (−.12 is very noisy, as some true slopes are near 0 in size). So the rule for pay, meant for 100 episodes, is not yet met or missed. To be rerun on the same seeds without that stop; both to be reported.
+   * **Pay and grade disagree, and that is not explained.** At episode 24 the slope was .20 at 100 turns and .28 at 30. Pay plus the value at the real landing did better (.43, .48). Either a weak slope is enough where it counts, or the grade at one frozen moment misses what drives the gain, or the gain comes from something else that differs from plain, such as the 512 rows. Not to be credited to steering yet.
+   * It has no memory input, a top reach of 100, an even draw over reaches and fixed act noise, all set by hand. By 162 and 178 it cannot price finding out. It tests a critic, not the full problem.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
