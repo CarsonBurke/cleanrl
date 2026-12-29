@@ -1544,6 +1544,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Over k turns:* E(Σd)² = kσ² + E(e_{t+k} − e_t)² + 2E[(Σξ)e_{t+k}]. The last term need not vanish: a landing can teach the level. Only if errors are settled, unrelated to news and forgotten in time does the intercept over long k show 2·Var e. An error that is constant over the life never shows.
    - *Surprises that go with EARLIER acts do.* For l ≥ 1 the true news of turn t + l has mean 0 given the past, so E Σx_td_{t+l} is purely the critic's error: exactly the slope gained by going from reach l to l + 1. It can be added up as the pay comes in. In the second body above it is 1 at l = 1.
    - *Limit.* Differences between reaches are seen, the total is not: a delayed effect can sit beyond every lag tried so far. That needs an end, or a law for the tail.
+   - *With repeats, no need to know e* (Astra). For n separate comparable stretches with reach readings X and an uncut reading Y, the mean square error of any fixed weights is wᵀ(Cov X/n + bbᵀ)w, b = E(X − Y·1), and products of X − Y·1 from different stretches estimate bbᵀ. One changing life gives no free repeats. And E e² alone does not limit the variance of a read slope: errors can sit on the rare large scores.
 
 147. **Moving lessons are what blinds the critic at ten turns** (jobs 50117, 50118, `mix_rest_more_v1.py`; rule and guesses fixed beforehand). Same rows as 141, all with 16,000 updates per reach. C/S, median of four lives:
 
@@ -1557,6 +1558,18 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *By the rule:* R ≤ .70 and M > .70, so moving lessons are at fault. Sharing one net costs little at 10 and something at 3.
    - *Learning time matters too.* M goes .93, .90, .88, .76 at 20k, 40k, 80k and 160k updates; much of the last step may be the shrinking step size. R is at .76 after 20k.
    - *Guesses.* Lead: M .80, R .72 held; S .70 wrong. Neon (before seeing them): R in .62–.78 held, M in .78–.96 just missed, S in .64–.80 missed, S better than M wrong.
+   - *Steering the weights* (job 50119, measure of 142, 10 turns, pooled):
+
+     | critic | C/S | cos, first act | mends | cos, every act | mends |
+     |---|---|---|---|---|---|
+     | body alone | – | .14 | 0 | .51 | 0 |
+     | whole-life one-step (142) | .98 | .15 | .03 | .52 | .04 |
+     | 141 | .63 | .86 | .81 | .95 | .92 |
+     | R | .67 | .87 | .82 | .96 | .93 |
+     | M | .76 | .83 | .78 | .95 | .89 |
+     | S | .83 | .63 | .47 | .91 | .85 |
+
+     So a critic with C/S as poor as .63–.76 already gives nearly the true direction: what it misses is mostly what the weights cannot use (137). Both bars of 142 are passed by 141, R and M, for the first act too. Neon's guesses for 141: cos held; mends (.55–.75 and .78–.90) beaten.
    - *Limits.* One run, one set of step sizes. R's lessons come from 141's nets, which were made with the same rows.
 
 148. **Why, and how to have finished lessons at every step** (Neon; lag formula and contraction checked numerically by lead). V_h = φᵀw_h, all reaches learning together from one stream with step size η.

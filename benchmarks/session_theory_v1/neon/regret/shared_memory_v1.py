@@ -39,7 +39,7 @@ def feats(P, lay, extra):
 @torch.no_grad()
 def main():
     data, _ = fa.load_cache(1000)
-    S, SN = (miss.norm(data[k][:, :900]).clamp(-10, 10) for k in ("S", "SN"))
+    S, SN = (miss.norm(data[k][:, :900].reshape(L, -1, fa.O_DIM)).view(L, 900, fa.H_EP, -1) for k in ("S", "SN"))
     R = data["R"][:, :900].reshape(L, 900, fa.H_EP).double()
     load = lambda f: torch.load(f"{root}/{f}", map_location=fa.DEV, weights_only=False)
     pre = fa.precompute_grade_body_landings(miss.live, load("frozen_actor_td_1M.pt")["body_fresh"].to(fa.DEV), {k: miss.gb[k] for k in (1, 3, 10)})
