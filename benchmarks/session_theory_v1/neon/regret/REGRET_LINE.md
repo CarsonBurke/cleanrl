@@ -1977,6 +1977,23 @@ The user's line: weight updates as regret, short experience of regret carried to
    * Starting an episode afresh does not make the tail 0, since the memory goes on.
    * Terms have signs and may cancel, so small bills are enough for a small loss but not needed.
 
+187. **Fifth part: what this account says of HalfCheetah, and what one life could refute** (Astra; lead agrees).
+   * For it: the body's one-turn answer is fixed and local movements recur, so sharing a backup over short reaches is plausible. 175 supports that much.
+   * Against it: nobody has measured that lessons carry across memories, that the tail fades, or that the rows cover the difference to Bayes' path. **So 183–186 give no number for HalfCheetah yet.**
+   * Refutable on one stream of lived rows, each version fixed before the rows come:
+
+     | premise | what would refute it | what stays open |
+     |---|---|---|
+     | coverage | a claimed recurring direction stays unvisited; later ordinary rows fall outside the span so far | overlap with the paths of Bayes |
+     | tie | at matched summary and act, age or past response predicts the one-turn miss against a fixed child | where there is no overlap to compare |
+     | noise | score-weighted misses, forecast first, exceed the declared budget | whether it was noise or bias |
+     | fit and lag | the leftover of the fit along named directions, before and after swapping the old child for today's, no refit | |
+     | next act | one better supplied act at a lived place: a lower bound on the gap | the size of the full gap |
+     | acting | a supplied alternative that the critic keeps rating higher on the same rows | |
+     | tail | the act's score times pay beyond the reach, real later writes included, is not 0 | the tail along Bayes' path |
+
+   * What is still only assumed, in one sentence: that useful differences between future histories lean lightly on the rows, in a representation where the one-turn law, the answer to the write included, is shared. 181 says what this means. Nothing here says how it is acquired.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
