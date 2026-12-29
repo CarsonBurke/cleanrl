@@ -1869,6 +1869,8 @@ The user's line: weight updates as regret, short experience of regret carried to
    * What enters j heads below the top arrives with mean age (j + 1)(1 − η)/η + j/α turns, damped by ρ^j. Copying at once (α = 1) still leaves the first part and one turn a head. For the lowest of 30 heads the copies alone make it 29/α turns old: 2,900 turns at α = .01.
    * Error after start-up is Σ_j ρ^j[(K_j − 1)b_{H−j} + K_jξ_{H−j}], with K_j = F_η(L F_α F_η)^j, F_a the moving average of share a and L one turn of delay. The mean square must be taken of the whole sum, since heads share rows and the actor answers the critic.
    * Two heads, η = 1, ρ = 1, lower target drifting as a random walk of variance v a turn, noise r: error (v + rα²)/(α(2 − α)), least where rα² = v(1 − α). So a slow copy is right only when noise outweighs real change. With no noise copy at once; with no drift copy ever more slowly.
+   * Long chain, η = ρ = 1, drift v only at the lowest head, noise r at every head (Astra; lead checked the sums numerically). If all heads err alike each turn, error per head tends to v/α + rα, best at α = min(1, √(v/r)). If their errors are independent it tends to v/α, so the best speed tends to 1 as the chain grows, without being 1. Same noise per head, same lag: **what decides the speed is whether the heads err together.**
+   * So heads should not share their draw of rows when it can be avoided. It costs nothing, and removes the part of the shared error that comes from the draw. The part that comes from all heads having the same few rows stays. An equal shift of all values does not touch the slope.
    * v and r must be known apart. The size of the residual gives neither. No universal copy speed follows.
 
 ## Measured on saved lives
