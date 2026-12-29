@@ -1424,6 +1424,20 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Where the noise in 50100/50101 comes from* (Neon). At h = 1000 about 91% of the suffix's variance is the luck of later acts, which no baseline of the state removes. At h = 100 about 96% is differences between starting states, which a good level baseline would. 1M rows amount to about 1,637 (h = 1000) and 137 (h = 100) noise-free rows. On training rows the nets do follow their targets; held out they do not.
    - *Left on the table or out of reach?* (Astra; checked by hand). For fixed act directions with summed reads X and remainder Y = G − ΣB, centred within starts, the most a change along them can gain is Cov(X,Y)ᵀVar(X)†Cov(X,Y).
 
+134. **The shape of true act effects** (job 50106, `act_effect_shape_v1.py`; simulator as a ruler only; design corrected by Astra before it ran). Same four frozen actors, act noise .1. Pairs of walks share the first act and have fresh luck after it; V1 is the variance of that act's true effect. Shares pooled over the four lives:
+
+   | turns ahead | straight line in the act | with all products of two | per life, line | one set of slopes for the whole walk (median) |
+   |---|---|---|---|---|
+   | 3 | .55 | .66 | .73 .87 .17 .87 | .86 |
+   | 10 | .63 | .75 | .65 .58 .73 .63 | .48 |
+   | 30 | .39 | .50 | .31 .82 .45 .13 | .14 |
+   | 100 | too noisy to read | – | – | .03 |
+
+   - *Effects are partly rough at this noise, and more so further ahead.* A reader with the right slope in every state would leave about .37 at k = 10 and .61 at 30. So the bars of 131 (.50 at 3 and 10, .70 at 100 and 1000) may be out of reach far ahead.
+   - *The critics are still at fault at 10.* They leave .98 where .25–.37 is allowed.
+   - *Lead's guesses:* line above .9 at 3 and 10, above .7 at 30, one set of slopes above .7 at 10: all wrong. One set below .4 at 100: held.
+   - *Limits.* Four starts a life (two at 100), one run, one noise size. Each turn is the first of its walk, so shares are for acts exactly k turns before the end. What is left after products of two may still be smooth.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
