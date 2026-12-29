@@ -8,8 +8,7 @@ of its rule.  With d1, d2 their changes of slope at the life's own places,
   mean (d1 - d2)^2 / 2  what the luck of one set (and of the order of its lessons) is worth
 That is an error against what this class of critic settles on, not against the truth.  Beside it, what a life could see
 without new episodes: two critics taught on alternate episodes of its tape.  Critics here:
-  6a 6b, 24a 24b     6 and 24 new episodes, all four sets separate
-  24a+ 24b+          the same rows as 24a and 24b, lessons drawn in another order
+  24a 24b            24 new episodes each, separate (6 of them, and another order of lessons, in the first form)
   odd even, tape     halves of the tape, episode by episode; all of it
   new1 new2          24a and 24b learnt from scratch, not from the saved critic
 H twice: from the pay the noise costs (12.5 to 18.5 a joint, what_noise_bought.py and before), and from the critic.
@@ -17,6 +16,10 @@ The simulator only measures; none of this is a method.
 Guesses fixed before running (lead, 28 Dec), natural lives, H = 15: the spread called for by mean d1 d2 of the 24s is
 between .04 and .15 (60%); the luck falls at least by half from 6 to 24 episodes (65%); the halves of the tape, luck
 halved again for the whole, tell under half of the true squared error (65%), being out of date alike.
+Second form (Astra): the first read all critics under one draw of the act noise, so a product of two changes kept the
+part of the change that comes and goes with that draw, whatever the number of episodes (jobs 49734, 49735).  Now each
+product takes its two factors under separate draws; the first form is printed beside it.  Guess (lead, 28 Dec): the
+error falls by over a third in the natural lives (55%), and stays over twice the tape's own reading (75%).
 Argument: natural (lives of one_life_natural from birth) or old.
 """
 import glob
@@ -36,7 +39,7 @@ from cleanrl.shared.runtime import configure_runtime  # noqa: E402
 SKIP = ("landing", "handover", "routes", "newborn", "fresh", "neural_v4", "v4_long", "v4_random", "v4_u2h1a1", "one_life_v6")
 SIG, dev = .1, torch.device("cuda")
 TURNS, BATCH = 6000, 512
-CRITICS = ("6a", "6b", "24a", "24b", "24a+", "24b+", "odd", "even", "tape", "new1", "new2")
+CRITICS = ("24a", "24b", "odd", "even", "tape", "new1", "new2")
 SETTLE, FRESH = 10000, 60
 BORN = ("one_life_natural_v1_natural_v1_w", "one_life_natural_v2_natural_v2_birth", "one_life_natural_v5_natural_v5_w")
 
@@ -136,8 +139,8 @@ def main():
     A, E = N + 10000, 999
     ep = torch.arange(N, device=dev) // 1000
     span = lambda a, b: torch.arange(A + a * E, A + b * E, device=dev)
-    sets = dict(zip(CRITICS, (span(0, 6), span(6, 12), span(12, 36), span(36, 60), span(12, 36), span(36, 60),
-                              (ep % 2 == 1).nonzero()[:, 0], (ep % 2 == 0).nonzero()[:, 0], torch.arange(N, device=dev), span(12, 36), span(36, 60))))
+    sets = dict(zip(CRITICS, (span(12, 36), span(36, 60), (ep % 2 == 1).nonzero()[:, 0], (ep % 2 == 0).nonzero()[:, 0],
+                              torch.arange(N, device=dev), span(12, 36), span(36, 60))))
     which = [sets[c] for c in CRITICS]
 
     def taught():
@@ -171,9 +174,11 @@ def main():
         return [{k: v.view(J, C, *v.shape[1:])[:, c] for k, v in W.items()} for c in range(C)]
 
     minds = [Q0] + taught()
+    os.makedirs("/var/tmp/oab/lead/how_unsure", exist_ok=True)
+    torch.save(dict(lives=[L["name"] for L in lives], critics=("saved",) + CRITICS, minds=minds, body=F, y0=y0, y1=y1), f"/var/tmp/oab/lead/how_unsure/{sys.argv[1]}.pt")
     S = torch.stack([L["rows"][0][N - 5000 : N : 2] for L in lives]).to(dev)
     m = call(P[0], norm(S, 0)).clamp(-1, 1)
-    e = SIG * torch.randn_like(m)
+    draws = [SIG * torch.randn_like(m) for _ in range(8)]  # the first four and the last four are the two reads
 
     def slope_at(W, x, u, e1):
         """Slope in the act u of pay + worth of the landing, by the learnt body."""
@@ -185,41 +190,43 @@ def main():
             to = y[..., 17] + disc * sum(worth(W, torch.cat((n1, (m1 + z).clamp(-1, 1)), 2))[..., 0] for z in (e1, -e1)) / 2
             return torch.autograd.grad(to.sum(), u)[0]
 
-    G, H = {}, {}
+    G, H = {}, {}  # G: (two separate reads, lives, places, joints)
     for name, W in zip(("saved",) + CRITICS, minds):
-        two = [torch.cat([slope_at(W, x, y + w * z, z.roll(1, 1)) for x, y, z in zip(*(q.split(250, 1) for q in (S, m, e)))], 1) for w in (1, -1)]
-        G[name] = (two[0] + two[1]) / 2
-        H[name] = (-((two[0] - two[1]) * e).mean(1) / (2 * SIG ** 2)).cpu().numpy()  # lives, joints
+        reads, bends = [], []
+        for e in draws:
+            two = [torch.cat([slope_at(W, x, y + w * z, z.roll(1, 1)) for x, y, z in zip(*(q.split(250, 1) for q in (S, m, e)))], 1) for w in (1, -1)]
+            reads.append((two[0] + two[1]) / 2)
+            bends.append(-((two[0] - two[1]) * e).mean(1) / (2 * SIG ** 2))
+        G[name] = torch.stack(reads)
+        H[name] = torch.stack(bends).mean(0).cpu().numpy()  # lives, joints
     free = (m.abs() < .9).float()  # joints of commands that can move both ways
     mean = lambda y: ((y * free).sum((1, 2)) / free.sum((1, 2))).cpu().numpy()
+
+    def apart(x, y):
+        """Mean product of the smooth parts: the factors under separate draws, both ways round."""
+        a, b = (z.view(2, 4, *z.shape[1:]).mean(1) for z in (x, y))
+        return mean((a[0] * b[1] + a[1] * b[0]) / 2)
+
+    alike = lambda x, y: mean((x * y).mean(0))  # the first form
     change = {k: v - G["saved"] for k, v in G.items()}
-    err = lambda a, b: mean(change[a] * change[b])
-    luck = lambda a, b: mean((G[a] - G[b]) ** 2) / 2
     say = lambda x: f"{x.mean():8.3f} ± {x.std(ddof=1) / J ** .5:6.3f} (median {np.median(x):7.3f})"
     root = lambda x, h: f"{max(np.median(x), 0) ** .5 / h:.3f}"
     print(f"{sys.argv[1]}, {J} lives; squares of slopes a joint, mean ± error over lives; then the spread sqrt(P)/H of the median life at H = 12.5, 15, 18.5")
-    out = {"size of the saved slope, squared": mean(G["saved"] ** 2),
-           "slope the two 24s share": mean(G["24a"] * G["24b"]), "slope the two from scratch share": mean(G["new1"] * G["new2"]),
-           "slope 24s and scratch share, other rows": (mean(G["24a"] * G["new2"]) + mean(G["24b"] * G["new1"])) / 2,
-           "ERROR of the saved slope, by the 6s": err("6a", "6b"), "ERROR of the saved slope, by the 24s": err("24a", "24b"),
-           "  the same, orders swapped": err("24a+", "24b+"),
-           "ERROR by scratch": err("new1", "new2"), "ERROR of the whole tape's critic, by the 24s": mean((G["24a"] - G["tape"]) * (G["24b"] - G["tape"])),
-           "luck of 6": luck("6a", "6b"), "luck of 24": luck("24a", "24b"), "luck of 24, from scratch": luck("new1", "new2"),
-           "  of that by the order of lessons": (luck("24a", "24a+") + luck("24b", "24b+")) / 2,
-           "  of that by the rows": mean((G["24a"] - G["24b"]) * (G["24a+"] - G["24b+"])) / 2,
-           "luck of half the tape": luck("odd", "even"), "  halved, for the whole": luck("odd", "even") / 2}
-    for k, x in out.items():
-        print(f"   {k:46s} {say(x)} | " + " ".join(root(x, h) for h in (12.5, 15, 18.5)))
-    a, b = out["ERROR of the saved slope, by the 24s"], out["  halved, for the whole"]
-    print(f"   over lives, rank correlation of the true error with the tape's own reading {np.corrcoef(a.argsort().argsort(), b.argsort().argsort())[0, 1]:+.2f}")
+    odd, new, own = G["odd"] - G["even"], G["24a"] - G["24b"], {k: v - G["tape"] for k, v in G.items()}
+    for title, f in (("separate draws", apart), ("one draw, as first run", alike)):
+        print("  " + title)
+        out = {"size of the saved slope, squared": f(G["saved"], G["saved"]), "slope the two 24s share": f(G["24a"], G["24b"]),
+               "saved slope with that of the 24s": (f(G["saved"], G["24a"]) + f(G["saved"], G["24b"])) / 2,
+               "ERROR of the saved slope, by the 24s": f(change["24a"], change["24b"]), "ERROR by scratch": f(change["new1"], change["new2"]),
+               "ERROR of the whole tape's critic, by the 24s": f(own["24a"], own["24b"]),
+               "luck of 24": f(new, new) / 2, "luck of the tape, by its halves": f(odd, odd) / 4}
+        for k, x in out.items():
+            print(f"   {k:46s} {say(x)} | " + " ".join(root(x, h) for h in (12.5, 15, 18.5)))
+        a, b = out["ERROR of the saved slope, by the 24s"], out["luck of the tape, by its halves"]
+        print(f"   over lives, rank correlation of the true error with the tape's own reading {np.corrcoef(a.argsort().argsort(), b.argsort().argsort())[0, 1]:+.2f}")
     print("   bend a joint by critic (median life, mean of joints): " + ", ".join(f"{k} {np.median(h.mean(1)):.1f}" for k, h in H.items()))
-    joint = lambda y: ((y * free).sum(1) / free.sum(1).clamp(min=1)).median(0).values.cpu().numpy().round(2)
-    print("   by joint, error by the 24s", joint(change["24a"] * change["24b"]), "bend", np.median((H["24a"] + H["24b"]) / 2, 0).round(1))
     was = call(P[1], norm(S, 1)).clamp(-1, 1)
     print(f"   the life's own commands moved over its last ten episodes by {say(mean((m - was) ** 2))} squared, a joint")
-    gap = change["24a"].mul(change["24b"]).mul(free).sum(2)
-    late = gap.view(J, 5, -1).mean(2).mean(0).cpu().numpy().round(2)
-    print("   error by the five last episodes of the tape in turn", late)
 
 
 if __name__ == "__main__":
