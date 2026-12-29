@@ -999,6 +999,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    - (c) leaves out just that slope. The fall goes from .65 to .93 and values come right elsewhere. It misses its bar twice: fall under .95, and slopes near −1 worse (rms 13.3, median 3.4). So the account is backed in the main and not complete. The row was picked out by hand: a diagnosis, not a rule.
    - *What follows from 76.* The size of a slope row should be the body's own uncertainty of that derivative, row by row, from its rows. To be tested in HalfCheetah: does what the body has seen say where its derivatives are wrong?
 
+86. **The body net's own evidence tells which of its slopes are wrong** (lead, `body_slope_evidence.py`, jobs 50061 and 50062; 23 lives, episode 39, 128 tape rows a life; bars set before each run).
+   - Size of a slope's error foretold from the last layer: d_k f′ (B F′F + A)⁻¹ d_k f, noise B and belief A by largest evidence, nothing set by hand. Rank correlation with the true error, over rows within one coordinate: median **.50** (10%..90% of lives .34 to .61; bar .3, guess .25). Row sizes beat one size a coordinate in log score in 18 of 23 lives: just at the bar, and bad in some (tenth of lives at −3.1 a slope).
+   - Not only steepness. Rank of the rival "size of the fitted slope" .22, of "size of the features' slope" .41. Evidence keeps a partial rank of .43 and .34 given each; each adds nothing given evidence (−.02, .03). In log score, though, evidence and the features' slope are level (12 of 23).
+   - Far too sure: true errors are 10 times the foretold (guess 5). The features are held as known, and kinks at contacts are not in the belief. So it orders slopes; it does not size them.
+   - The body's slopes are rough: next-state share explained .99, slopes only .29 when pooled, which the large ones rule; the median slope is off by .30 of its size. The gain in 75 came in spite of that.
+   - *So* the 17 learnt sizes can give way to row sizes from the body, with one common factor still to be found, and the price of level still open (76). Not yet shown to make a better critic or a better step.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
