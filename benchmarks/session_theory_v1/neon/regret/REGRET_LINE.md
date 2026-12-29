@@ -1440,7 +1440,7 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Lead's guesses:* line above .9 at 3 and 10, above .7 at 30, one set of slopes above .7 at 10: all wrong. One set below .4 at 100: held.
    - *Limits.* Four starts a life (two at 100), one run, one noise size. Each turn is the first of its walk, so shares are for acts exactly k turns before the end. What is left after products of two may still be smooth. A least-squares line on clipped acts need not equal the slope in the commanded mean used in 137.
 
-135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. Straight slopes per start and age leave about .52 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows.
+135. **Not starved of rows either** (job 50108, `short_horizon_td_v1.py`). In 131 and 133 each "k turns to go" was taught by 900 rows only, since age was in the state. Body and actor do not know the age, so every lived row can teach V(s,h) = r + V(s′,h−1) for all short h (known: fixed-horizon TD). Taught h = 1…30 by all 900,000 rows, the same net leaves C/S .98 at k = 10 and .67 at 3; taught by the late rows only, .94 and .72. Straight slopes per start and age leave about .52 at 10 (134). Lead's guess (.5) was wrong. By the reading fixed beforehand, the levels stay too coarse even with plenty of rows. But not because the net cannot hold them: see 141.
 
 136. **How far ahead must an act be judged?** (Astra; checked by hand.)
    - *Horizon as a question, not as age.* If body and program do not depend on the age, every row (state with memory) teaches V_h = E[r + V_{h−1}(next)] for every h: N rows for each h, though still only N pieces of news shared between them. A known finite end does not forbid it. Rows cut by a reset need care.
@@ -1475,6 +1475,39 @@ The user's line: weight updates as regret, short experience of regret carried to
 140. **One act shifted, or all of them** (Astra; checked by hand). g_j(d) is the gradient when only the first command from starts d is shifted and j pays follow. For a held rule with no memory of age, shifting every command gives Σ_{t<k} g_{k−t}(dPᵗ).
    - *At settled starts* that is Σ_{j=1}^k g_j(d): per turn, the mean of the first-act gradients over 1…k turns to go, not g_k. The two can differ in sign: pay −a + 1.5s, s′ = a gives g₁ = −1, g₂ = +.5, and both acts shifted together −.5. If g_j settles as j grows, g_k is the right rate in the limit.
    - *How settled lived starts are.* For starts drawn evenly over N ages, dPᵗ differs from d by at most t/N in total variation, so for slopes of range B the cost at k = 10, N = 1000 is at most .0045·B. This is about the law of lives, not one finite set of rows.
+
+141. **A critic that does see acts ten turns ahead** (Neon, job 50113, `backward_induction_v1.py`). Same rows as 135. One net per reach, fitted in turn: V_1, then V_2 on r + V_1(s′) with V_1 finished, up to V_10. C/S, four lives:
+
+   | turns ahead | median | per life | shared net of 135 |
+   |---|---|---|---|
+   | 3 | .50 | .64 .36 .78 .17 | .67 |
+   | 10 | .63 | .71 .66 .60 .59 | .98 |
+
+   - *So at ten turns one-step lessons, these rows and this size of net are enough* to see a good part of the effects. "This net cannot resolve the levels" (135, 139) is refuted as a general claim.
+   - *Not yet known why.* It differs from 135 in several ways at once: lessons read off finished values, no sharing between reaches, about eight times the updates per reach, a warm start, and V given directly instead of as h·f. Jobs 50117 and 50118 take them apart. By the rule fixed beforehand (≤ .50) the verdict is undecided.
+   - *Body.* Once V is sharp, the learnt body's first landing matters: the real one lowers C/S at 3 by .56 and .30 in two lives. With the flat critic of 133 it looked harmless.
+   - *Closed:* job 50112 (level baseline, 1/h² weights, suffix lessons) stays at 1.04 / 1.02 / 1.25 for 10 / 100 / 1000 turns.
+
+142. **Do blind critics still steer the weights?** (job 50114, `write_grade_v1.py`; guesses and rule fixed beforehand; `mends` and `all k` added before it ran). cos = agreement with the true slope in weight space. mends = share of the slope error of "body alone, no critic" that the critic takes away. Pooled over four lives, 10 turns:
+
+   | critic | C/S | cos, first act | mends | cos, every act | mends |
+   |---|---|---|---|---|---|
+   | body alone | – | .14 | 0 | .51 | 0 |
+   | whole-life one-step (133) | .98 | .15 | .03 | .52 | .04 |
+   | short reaches, 1–30 (135) | .98 | .52 | .39 | .68 | .49 |
+   | short reaches, 1–10 (139) | 1.00 | .56 | .27 | .84 | .69 |
+   | same with slope lesson | .96 | .63 | .41 | .87 | .74 |
+
+   (one standard error: about .05 on cos and .01–.08 on mends for the first act; .03 and .04 for every act)
+   - *C/S near 1 does hide real differences.* Four critics that look equally blind on single acts mend from 3% to 41% (first act). By the rule (cos ≥ .7 and mends ≥ .5) the last two pass when every act shifts, and none passes for the first act alone.
+   - *The whole-life critic, the kind our agents use, adds almost nothing at ten turns.* At 100 turns the walks were too few to read anything.
+   - *Caution.* "Every act" averages 1…10 turns to go, so part of its better figures is the easy near reaches. Weight space is measured plainly; a step scaled by I could rank critics otherwise. Lead's guess for "short 1–30" (cos ≥ .7 at 10) was wrong.
+
+143. **A budget for reach without any mixing rate** (Astra; checked by hand). Settled course on the complete state, start law d, ρ mean pay, and a square-integrable relative value h with r − ρ = h − Ph. A_k is the act's effect on k pays, A∞ the limit.
+   - A∞ − A_k = (P_a − P)P^{k−1}h, so in the measure of 137: ‖g∞ − g_k‖² ≤ E(A∞ − A_k)² ≤ Var(P^{k−1}h) − Var(Pᵏh). The last step is the variance of P^{k−1}h at the landing.
+   - *Summed over all k* this is at most Var h. So at most Var(h)/ε² reaches miss by ε, and the mean of the first-act slopes over 1…k (what a shared program does per turn, 140) is within √(Var(h)/k) of g∞. No discount and no fading rate.
+   - *A budget, not a cutoff.* Pay the oldest of D stored commands: every reach up to D misses the effect wholly. Pay the oldest minus the second oldest: only the reach D misses. So no single k can be called safe from Var h alone.
+   - *Limits.* Settled course only, so nothing yet about a life in which the agent is still learning. That g∞ is the slope of the settled mean pay needs an interchange of limits.
 
 ## Measured on saved lives
 
