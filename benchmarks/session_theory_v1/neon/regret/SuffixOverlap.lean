@@ -177,6 +177,37 @@ theorem harmonic (hv : causal v) (c h : I → ℝ) (τ : ℝ)
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left (missed i) (sq_nonneg _)
 
+section KnownSigns
+
+/-- The independence of the weights from the signs is essential. Let S be
+the remaining sum of raw residuals and let x 0 be a zero sentinel. Then
+x (i+1) * S i is the suffix reading minus the held scalar prediction.
+The sign-dependent weights on the left recover each one-turn reading. -/
+theorem difference (x S : ℕ → ℝ) (n : ℕ) (start : x 0 = 0) (terminal : S n = 0)
+    (hs : ∀ i < n, x (i+1)^2 = 1) :
+    ∑ i ∈ range n, (1 - x i * x (i+1)) * (x (i+1) * S i) =
+      ∑ i ∈ range n, x (i+1) * (S i - S (i+1)) := by
+  let f := fun i => x i * S i
+  have step (i : ℕ) (hi : i ∈ range n) :
+      (1 - x i * x (i+1)) * (x (i+1) * S i) =
+        x (i+1) * (S i - S (i+1)) + (f (i+1) - f i) := by
+    unfold f
+    linear_combination -x i * S i * hs i (mem_range.mp hi)
+  have h := sum_congr rfl step
+  rw [sum_add_distrib, sum_range_sub] at h
+  simpa [f, start, terminal] using h
+
+/-- Even a normalised average can cancel a common suffix. The signs on
+the three rows are x, x, -x. The effect a is what remains after subtracting
+the held prediction. The two endpoint readings average just the first two
+one-step errors over that prediction, for every value of the later sum. -/
+theorem triple (x a u v w tail : ℝ) (hx : x^2 = 1) :
+    (x * ((x*a + u) + (x*a + v) + (-x*a + w) + tail) +
+      (-x) * ((-x*a + w) + tail)) / 2 = a + x * (u+v) / 2 := by
+  linear_combination a * hx
+
+end KnownSigns
+
 end
 end SuffixOverlap
 
@@ -185,3 +216,5 @@ end SuffixOverlap
 #print axioms SuffixOverlap.variance
 #print axioms SuffixOverlap.reciprocal
 #print axioms SuffixOverlap.harmonic
+#print axioms SuffixOverlap.difference
+#print axioms SuffixOverlap.triple
