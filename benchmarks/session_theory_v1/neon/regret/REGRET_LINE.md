@@ -22,6 +22,10 @@ The user's line: weight updates as regret, short experience of regret carried to
 
 **8. What must be read of the memory** (Astra, proved in part in `RateCostClosure.lean`). For a fixed learner, two memories may share one claim of `R` and `C` at all lengths if and only if they agree on the mean change of claim and the mean shortfall at every delay. This says what would do, not what is cheap.
 
+**9. Only differences between ways of acting count** (Lead, proved in `OnlyContrasts.lean`; found at the same time by Astra for two ways, by hand). Add to every act's pay any level the world sets and no act changes, however unknown. `G` does not move. For two ways `A` and `B` with believed gap `g`, one row's rise in rate is exactly half of the mean of `|g after| - |g|`. *Why it matters:* in Astra's pair of problems every mean, variance, noise and squared covariance of the pays agrees, on any number of small cases, yet learning is worth `L - 2` in one and is a loss in the other. The reading tells `A - B` in the first and only what they share in the second. So newness must be read on contrasts, with the difference taken before squaring; a leverage of each act's own pay, or `ζ` in (6) taken on pay, misses it.
+
+**10. When small events teach what a large one is worth** (Astra, by hand). If equal reads `z` give equal shortfall, equal rise, and the same law of the next read, the unit moving with it, then every forecast carries over at every length. For all reads this is needed as well as enough. No body symmetry gives it alone: belief, reset, what is seen and the learner's own write must go along.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
