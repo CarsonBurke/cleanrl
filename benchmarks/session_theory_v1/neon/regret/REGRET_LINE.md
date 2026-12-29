@@ -85,6 +85,8 @@ The user's line: weight updates as regret, short experience of regret carried to
 
    * *Honest forecasts are not enough* (Astra, against my guess). In judging one given way, one-turn misses with mean nought cancel to first order, and only the curvature of the worth is left. In regret they do not: the bill sets each possible body against what is expected, and which way is best depends on the body. Let one of `N` ways pay `η` and the rest nought. Every forecast can be exactly right in the mean and no worth be bent, and still nearly `η` is lost each episode until the way is found. So misses that cancel over a life say that the ways *lived* are judged well, and nothing of ways not lived.
 
+   * *Contacts* (Astra; by hand, checked). One two-turn body shows all three cases. The right way lands at `+η` or `-η` by a fair toss, the wrong one at nought, so every landing has mean nought in every body. If the pay after is `z² / 2`, the first loss is `η² / 4`; if `|z|`, a kink, `η / 2`; if it only asks whether `z` moved, a jump, `1/2`. For a kink of size `Δ`, a spread of at most `w` in the landing costs at most `|Δ| w / 2`, and only where the foretold landing is within `w` of the contact. So where contacts are met at evenly spread distances the cost is of second order in the mean; where the body rests at the edge of contact it is of first order. A steady lean in the forecasts always adds up to first order.
+
    So, for a body of this kind, regret is (episodes with real news) times (range of pay), plus life times (one-turn error, times how strongly the pay after hangs on it, along the walk). That is a bound for the best learner, not yet for one that takes the best-looking way.
 
 ## Measured on saved lives
