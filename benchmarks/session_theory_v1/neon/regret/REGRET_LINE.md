@@ -1725,6 +1725,14 @@ The user's line: weight updates as regret, short experience of regret carried to
    * The division itself is not what matters. Raw pay fitted with features multiplied by c_n gives the same f here once each cell has one exact row. What matters is that the critic's form scales with the stake, which is assumed, not found (item 15).
    * **Length of reuse is not a stake.** If the answer is used for ℓ turns and each turn's pay shows H, the first answer already reveals it at no cost in expected pay. Trying first is then worth 1, not ℓ: the contrast is c z + 1, and at c = ℓ, z = −1/2 it turns negative past ℓ = 2. Only when one answer is committed, or nothing is seen until the end, is it worth ℓ; then the price need not scale, since it is a separate known addend (fit (pay − a z)/ℓ, act on a z + ℓ f). So this item carries small stakes to large ones. It does not carry short stretches to long ones.
 
+165. **The critic must see the memory before the write, not only the write; and the sign reader can be learnt in the same life** (Astra; lead checked the argument and simulated it).
+   * The write alone fails, even if supplied afterwards. In 162 let X be the sign on file, or 0. Passing gives ΔX = 0 both when the answer is on file (later pay 1) and when it is not (later pay 0). With act 1 later pay is 1 whatever ΔX is. So a critic of (z, a, ΔX) gives the same contrast in both memories and loses at least M/12.
+   * A slope times the write can miss too. The answer's expected pay as a function of the new mark is X′², with slope 0 at X = 0, while the finite change is 1. And the size of a weight change depends on how the net is parameterised.
+   * Positive case. The body has one fixed unknown wiring sign J. The agent stores the raw mark X = JH, answers v = wX, and fits w to received pay. One paid answer with X ≠ 0 settles J, so at most one answer is ever wrong. The critic is that of 162 on "X = 0 or not", taught on all real pay including the mistake. Against a genie told J, regret is at most 6·(5/6) + 2 = 7 over the whole life, for any M.
+   * Simulated (100,000 lives): regret 1.73, 2.17, 2.19, 2.19 at M = 10, 40, 200, 1000. The same agent with a critic blind to X: 1.8, 4.3, 17.6, 84.3 (20,000 lives).
+   * Old labels are never changed, since they are received pay; this is why the moving reader does not blind the critic as moving lessons do in 147.
+   * Still given: questions are many, separate and share one f; z adds; the mark is stored cleanly; the form v = wX; and which part of memory matters (X = 0 or not).
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
