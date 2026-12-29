@@ -697,6 +697,13 @@ The user's line: weight updates as regret, short experience of regret carried to
    * One caution: a critic that claims little of any foreign step also misses it by little when the gain is small, as the two-sided ones do (+33).
    * What is not known: whether the error is the luck of one net (its birth, the order of its lessons) or is common to all nets taught on the same tape. The first could be got rid of without a new row; the second could not.
 
+   *Correction to that reading, and what the excess is made of* (Astra; checked by hand).
+   * *Which claim.* The promise above is summed over the OLD places. Even the exact worth of the old rule gives a promise that differs from the gain, by (new places - old places) x promise. So "a belief's mean would not over-promise" holds for a forecast of the whole gain and not for this number. For the saved critic the point survives in the main: that shift is small (-21 and +40), and nearly all of its excess is its old misses at the new places, which are nought for an exact worth. For the one-sided critic at episode 39 half of the excess is the shift (-885), and only the rest (-697) is error. Nor need many trainings on one body average like draws from a fair belief.
+   * *Parts of a whole forecast's excess, on the step really taken:* luck of birth and order; what training gets wrong on the whole; a prior that does not suit the body; and what the tape cannot tell. Only the last has mean nought after choosing.
+   * *For a slope `ĝ`, a true slope `g`, a step `η ĝ` and a bend that is known:* mean excess `= η [ spread of ĝ over births + spread over tapes + (mean ĝ - g)·mean ĝ ]`. So luck costs even where every slope is right on the average.
+   * *What one life can see of it.* Fix the critic before the step; the pay and landings lived after it grade its whole forecast. That can show a steady excess on the steps chosen. It cannot part the causes, nor grade steps not taken.
+   * *What to do with a known excess is not settled by its size.* If only the slope is too steep, the same way and shorter. If the whole curve is, the same step. And with the excess known along the way taken, the best way may still lie to either side.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
