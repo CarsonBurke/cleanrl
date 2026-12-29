@@ -17,3 +17,15 @@ for k, j in ((5, 2), (10, 2), (20, 2), (40, 2), (-2, -10)):
     d = d[:, np.isfinite(d[0])]
     m = d.mean(1)
     print(f"{sys.argv[1]}, {k:3d} against {j:3d}: {m.mean():6.0f} ± {m.std(ddof=1) / len(m) ** .5:4.0f} | above 0: lives {(m > 0).sum()}/{len(m)}, cells {(d > 0).sum()}/{d.size} | by checkpoint {d.mean(0).round().astype(int)}")
+
+# One life, one checkpoint, exact (Astra): if q misses by a level only, C(k) = V(start k) whatever the later rules did, so with starts drawn alike and
+# apart the later C are exchangeable: every order of the lags is equally likely.  Statistic: rank correlation of C with the lag, above nought.
+from itertools import permutations  # noqa: E402
+
+later = [L.index(k) for k in (1, 2, 3, 5, 10, 20, 40)]
+P = np.array(list(permutations(range(len(later)))))
+null = P @ np.arange(len(later))
+for i, ep in enumerate(z["eps"]):
+    s = np.array([c.argsort().argsort() @ np.arange(len(later)) for c in C[:, i][:, later]])
+    p = np.array([(null >= x).mean() for x in s])
+    print(f"{sys.argv[1]}, checkpoint {ep}: exact one-sided chance, by life: median {np.median(p):.4f}, largest {p.max():.4f}; at or under .05 in {(p <= .05).sum()}/{len(p)}, under .001 in {(p < .001).sum()}")
