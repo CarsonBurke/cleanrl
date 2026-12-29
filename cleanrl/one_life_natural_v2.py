@@ -1,0 +1,124 @@
+"""One life whose actor moves by what its acts change, not by how far its weights go (natural v2: v1 and its control). Learner of one_life_landing_v1; only the actor's step differs.
+
+At places lived, let g be the slope of r + g V(landing) in the act of the present rule m. Of all changes d of the rule that the net can issue, the step taken is towards the best of
+    E[ step * g d - d^2 / 2 ]
+which is the natural step of a rule with Gaussian noise: the change of the acts is what is priced. A second net, ``scout``, is kept near that optimum by Adam, several updates a
+turn, from the same places as before; the rule that acts, and that the critic is taught for, follows the scout's weights by a share 1/lag a turn. So Adam only solves the
+small least squares problem and no longer chooses the direction of the rule.
+
+Why. On 23 saved lives a change of the acts of rms .03 along g earned +193 and +135 when issued directly at each place, +8 and +17 when Adam moved the shared net along g,
++128 and +95 when the least squares problem was solved by conjugate gradients (update_price/what_the_net_issues.py, which_step_of_the_weights.py).
+
+Set by hand: ``step`` and ``lag`` (their ratio is the speed of the rule), and all that landing_v1 sets. The price has no units of pay, so the speed does not yet follow from the objective.
+
+``price`` = 0 is a control, not the method: the scout is landing_v1's actor, free to go along its own slope by Adam, and the rule that acts is only its running average over ``lag``
+turns. What v1 gains over landing_v1 could come from that average alone.
+
+Guesses fixed before running (lead, 28 Dec; v1 at step .02 was seen ahead of q's own slope in 7 of 8 after 8 episodes): the average alone is ahead of q's own slope in 6 of 8
+(35%); v1 at step .02 is ahead of the average alone in 5 of 8 (60%); step .06 is no better than .02 (55%).
+
+With ``origin`` given a saved life is taken up at a checkpoint, as in one_life_landing_fork_v1, else the life starts at birth.
+"""
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cleanrl import one_life_landing_fork_v1 as fork
+from cleanrl import one_life_landing_v1 as landing_v1
+from cleanrl import one_life_neural_v5_lives as base
+
+
+@dataclass
+class Args(fork.Args):
+    exp_name: str = "one_life_natural_v2"
+    save_dir: str = "/var/tmp/oab/lead/one_life_natural_v2"
+    total_timesteps: int = 100000
+    step: float = 0.02
+    """change of an act for a unit of slope, as the scout has it"""
+    price: int = 1
+    """0: the control above"""
+    lag: float = 1000.0
+    """turns in which the rule goes most of the way to where the scout stands"""
+
+
+def natural(parent):
+    class Agent(parent):
+        def __init__(self, variants, obs_dim, act_dim, device):
+            super().__init__(variants, obs_dim, act_dim, device, capture=False)
+            D, args, get = len(variants), self.args, lambda k: [getattr(v, k) for v in variants]
+            scouts = [base.ActorNet(obs_dim, act_dim, v.act_width).to(device) for v in variants]
+            for scout, (_, actor) in zip(scouts, self.modules):
+                scout.load_state_dict(actor.state_dict())
+            self.scout = base.FlatNet(scouts, get("lr_act"), [(0.9, 0.999)] * D, [0.0] * D, get("max_grad_norm"), self.split[1], args.total_timesteps, args.batch_size)
+            self.step, self.follow = (torch.tensor([f(v) for v in variants], device=device) for f in (lambda v: v.step, lambda v: 1 / v.lag))
+            self.price = torch.tensor([[[float(v.price)]] for v in variants], device=device)
+            self.push = torch.zeros(D, args.batch_size, act_dim, device=device, requires_grad=True)
+            self.state += self.scout.state
+            if args.compile:
+                self.scout_step = torch.compile(self.scout_step, fullgraph=True, dynamic=False, options={"triton.cudagraphs": False})
+            self.inbox[:, -1] = 1
+            self.launch = base.capture_steps([self.turn], optimizers=[], state_tensors=self.state)[0].replay
+            torch.cuda.synchronize()
+            self.outbox[:] = 0
+
+        def gain(self, s, e, push, scouted):
+            """r + g V(landing) of the present rule's acts, moved by push."""
+            x = self.norm(s)
+            m = torch.where(self.price > 0, base.Box.apply(self.actor(x)), scouted).detach()
+            y = self.body(torch.cat([x, (m + push + e).clamp(-1.0, 1.0)], -1)) * self.y_std[:, None] + self.y_mean[:, None]
+            landed, e = self.norm(s + y[..., :-1]), e.roll(1, 1)
+            later = sum(self.worth(torch.cat([landed, self.rule(landed, z)], -1))[..., 0] for z in (e, -e)) / 2
+            return (y[..., -1] + self.hyper["gamma"] * later).sum(), m
+
+        def scout_step(self, s, e):
+            """Slope of the priced loss in the scout's outputs, and how far its acts stand from the rule's (rms)."""
+            scouted = base.Box.apply(self.scout(self.norm(s), learn=True))
+            gain, m = self.gain(s, e, self.push, scouted.detach())
+            g = torch.autograd.grad(gain, self.push)[0]
+            d = scouted - m  # 0 without the price, so that only the slope is left
+            loss = (0.5 * d.square() - self.step[:, None, None] * g * d).sum(-1).mean(1).sum()
+            return torch.autograd.grad(loss, self.scout.out)[0], d.detach().square().mean((1, 2)).sqrt()
+
+        def turn(self):
+            self.packet.copy_(self.host_row, non_blocking=True)
+            self.life.index_copy_(1, self.n.long() - 1, self.row[:, None])
+            sa, r, sa_next, places, noise, told = self.lessons()
+            seen, far, rho, (U, W) = [], [], self.rho, self.split
+            for u in range(U):
+                on = None if all(v.u_q > u for v in self.variants) else self.on_q[u]
+                dy, new, *x = self.worth_step(sa[u], r[u], sa_next[u], rho)
+                self.worth.adam(dy, u, on)
+                self.body.adam(self.body_step(sa[u], told[u]), u, on)
+                rho = new if on is None else torch.where(on[:, None] > 0, new, rho)
+                seen.append(x)
+            self.rho.copy_(rho)
+            for u in range(W):
+                dy, d = self.scout_step(places[u], noise[u])
+                self.scout.adam(dy, u, None if all(v.u_act > u for v in self.variants) else self.on_act[u])
+                far.append(d)
+            with torch.no_grad():
+                for mine, theirs in ((self.actor.P, self.scout.P), (self.actor.F, self.scout.F)):
+                    mine.add_(self.follow[:, None] * (theirs - mine))
+            act = self.choose()
+            self.publish(grid=(1, 1, 1), block=(1, 1, 1), args=[act.contiguous(), self.n, self.host_act, act.numel()])
+            self.sums.add_(self.measure(*(torch.stack(x) for x in zip(*seen)), torch.stack(far, 1)))  # in the place of the gradient norm: how far the scout stands off
+
+        def take_up(self, stats):
+            told = super().take_up(stats)
+            self.scout.P.copy_(self.actor.P)
+            self.scout.sync()
+            return told
+
+    return Agent
+
+
+if __name__ == "__main__":
+    if any("origin=" in a for a in sys.argv):
+        fork.Args, fork.Agent = Args, natural(fork.Agent)
+        fork.main()
+    else:
+        base.Args, base.Agent = Args, natural(landing_v1.Agent)
+        base.main()
