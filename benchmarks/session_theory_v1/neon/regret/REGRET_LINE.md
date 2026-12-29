@@ -971,6 +971,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Where it does not bite.* Moves known (79). First order at the present rule, if its visits are known too: the slope of the return is then a read of its action worth. So the actor's small step is served by a critic; the far move and the worth of learning are not.
    - *What it asks for.* The belief has to be held jointly over moves and pay, and worth has to be a read of it at the rule in question. That is the state (obs, body's weights and their tie to each other), not a second net with its own separate leaning. It says nothing yet of a cheap way to do the read.
 
+83. **When worth at EVERY length does carry the missing part** (Astra; checked by hand. The positive side of 82).
+   - Pay and moves that do not change with age, one body: Q of length 1 is the pay, and Q of length j + 1 less the pay is P V_j. So the action worth of the present rule at all lengths fixes what P does to 1, V_1, …, V_{H−1}. In a sure body it names the next place whenever those worths tell places apart.
+   - If two bodies agree on all those worths, and each later worth V_j^q of another rule lies within ε_j of that span, the two returns of q differ by at most 2 Σ_{j<H} ε_j. Nought when the span holds them all.
+   - So the belief need not hold every detail of the body: only the contrasts of worth between next places that the rules in question use. In 82's pair the present rule's worths are all nought, so the span is empty and nothing is carried.
+   - *Bearing.* Our critic already takes the length left as an input, so it has this form. But the statement is about the exact function in each body, at all acts, not about its mean over a belief, and our critic knows acts only near the rule. How much of V^q our span covers is not measured.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
