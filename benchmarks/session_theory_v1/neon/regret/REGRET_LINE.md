@@ -1158,6 +1158,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Two ways of being stuck* (one copy each, so a picture and not a finding). Copy 7 sits near return 0 with a critic whose level misses are tiny (.25) and whose slopes are near zero: a small own error at a poor place, as 97 and 99 allow. Copy 4 earns 500–800 with a level miss of 32: a bad critic. One lesson does not mend both.
    - *Decision.* No more live runs of the slope lesson, and no more weighting of its 17 sizes.
 
+102. **Actor and critic, each taking its own improving move, do not in general descend one scalar** (Astra; checked by hand). One fresh decision, pay −a²/2, a = m + z, z standard Gaussian. True A = −mz − (z²−1)/2, critic Â = wz − (z²−1)/2, so the critic error is C = (w+m)² and the claimed averaged slope is w. The actor moves m with the sign of w; the critic moves w with the sign of −(w+m). The path (m,w): (−2ε,ε) → (2ε,ε) → (2ε,−ε) → (−2ε,−ε) → (−2ε,ε) improves the moving block strictly on every side and closes, for any ε > 0. So no scalar falls strictly on both kinds of move, even with strong concavity and a critic that can be exactly right.
+   - *What it leaves standing* (Astra). The one objective, the life's pay; a function that falls when both move together; and other joint writes.
+   - *The same case with both moving* (lead). m′ = αw, w′ = −β(w+m) has λ² + βλ + αβ = 0, stable for all rates α, β > 0, without swinging once β ≥ 4α. So there is no failure to learn here, only no shared loss for separate moves.
+   - *Where the clash comes from* (lead). The critic's answer w = −m goes stale as m moves. A critic that took m as an input and had learnt how its answer depends on it would move with the actor, and the actor's step alone would then lower ½m². That is the state (obs, weights) asked for by the governing direction; what it costs to learn that dependence from one life is open.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
