@@ -8,7 +8,9 @@ today's rule plays, with its act noise, to the end of that episode: 16 plays eac
 Measurement only: nothing here is or may be used by an agent.  First the lived act is replayed at each place, as a check of the restoring.
 Guesses fixed before running (lead, 28 Dec), longest spell of each life, medians, old: from the middle the real pay to the end is under half
 the claim (70%), from the start too (45%); from the middle it gets up (10 turns running) within 500 turns in under half the plays (65%).
-Natural lives, from the middle, under half the claim (65%).  Argument: natural or old.
+Natural lives, from the middle, under half the claim (65%).
+Added before running: Astra's bound on the chance of being up within d turns is for the first upright turn with no fall after, not for ten
+running, so the first is printed too; with falls after it neither is bound by the claim, and the turns down are the fair comparison.  Argument: natural or old.
 """
 import os
 import sys
@@ -138,7 +140,7 @@ def main():
         most = max(len(x) for x in pick)
         slot = torch.stack([torch.cat((x, x.new_full((most - len(x),), len(who)))) for x in pick])  # J x most, padded by one place too many
         stay, togo = 0 * k[:, 5].repeat(PLAYS), 1000 - (k[:, 3].astype(int) % 1000).repeat(PLAYS)
-        pay, down, run, first = stay.copy(), stay.copy(), stay.copy(), stay + 1e9
+        pay, down, run, first, once = stay.copy(), stay.copy(), stay.copy(), stay + 1e9, stay + 1e9
         for h in range(1000):
             go = togo > h
             if not go.any():
@@ -151,19 +153,20 @@ def main():
             down += go * lies
             run = np.where(lies, 0, run + 1)
             first = np.where((run == 10) & go & (first > 1e8), h - 9, first)
+            once = np.where((run == 1) & go & (once > 1e8), h, once)
             idx = np.flatnonzero(go)
             s[idx], p = turn_of(s[idx], a[idx], pool)
             pay[idx] += p
-    pay, down, first = (x.reshape(-1, PLAYS) for x in (pay, down, first))
-    k = np.column_stack((k, pay.mean(1), down.mean(1), (first < 1e8).mean(1), (first < 500).mean(1), 1000 - k[:, 3] % 1000))
-    np.savez(f"/var/tmp/oab/lead/rule_at_old_falls_{sys.argv[1]}.npz", k=k, pay=pay, down=down, first=first)
+    pay, down, first, once = (x.reshape(-1, PLAYS) for x in (pay, down, first, once))
+    k = np.column_stack((k, pay.mean(1), down.mean(1), (first < 1e8).mean(1), (first < 500).mean(1), 1000 - k[:, 3] % 1000, (once < 500).mean(1)))
+    np.savez(f"/var/tmp/oab/lead/rule_at_old_falls_{sys.argv[1]}.npz", k=k, pay=pay, down=down, first=first, once=once)
     for mid, word in ((0, "from the first turn"), (1, "from the middle")):
         z = k[k[:, 4] == mid]
         longest = np.array([g[g[:, 2].argmax()] for g in (z[z[:, 0] == j] for j in np.unique(z[:, 0]))])
         for name, x in (("all spells", z), ("longest of each life", longest), ("last ten episodes", z[z[:, 1] >= 40])):
             if len(x):
                 say = lambda c: f"{np.median(x[:, c]):.0f} ({np.quantile(x[:, c], .25):.0f} to {np.quantile(x[:, c], .75):.0f}; mean {x[:, c].mean():.0f})"
-                print(f"  {word}, {name}: {len(x)} in {len(np.unique(x[:, 0]))} lives, turns left {say(13)}\n     pay to the end: claimed {say(5)}, today's rule really {say(9)}, lived {say(6)}; really under half the claim in {(x[:, 9] < x[:, 5] / 2).sum()}\n     turns down: claimed {say(7)}, really {say(10)}, lived {say(8)} | gets up: {np.median(x[:, 11]):.2f} (mean {x[:, 11].mean():.2f}), within 500 turns {np.median(x[:, 12]):.2f} (mean {x[:, 12].mean():.2f}); in under half its plays in {(x[:, 12] < .5).sum()}")
+                print(f"  {word}, {name}: {len(x)} in {len(np.unique(x[:, 0]))} lives, turns left {say(13)}\n     pay to the end: claimed {say(5)}, today's rule really {say(9)}, lived {say(6)}; really under half the claim in {(x[:, 9] < x[:, 5] / 2).sum()}\n     turns down: claimed {say(7)}, really {say(10)}, lived {say(8)} | gets up: {np.median(x[:, 11]):.2f} (mean {x[:, 11].mean():.2f}), within 500 turns {np.median(x[:, 12]):.2f} (mean {x[:, 12].mean():.2f}); in under half its plays in {(x[:, 12] < .5).sum()}; one turn upright within 500 {np.median(x[:, 14]):.2f} (mean {x[:, 14].mean():.2f})")
 
 
 if __name__ == "__main__":
