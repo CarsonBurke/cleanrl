@@ -1189,6 +1189,12 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *E. Acts not tried:* open only where bodies that fit all rows disagree; an exact law or span can settle some. Prior, network shape and write each impose a tie, and need not agree with each other.
    - *First to work on:* which few numbers of the weights the pay contrasts need, with the blanked sign of 104 as the case any answer must pass.
 
+106. **How many numbers of the weights a choice needs, to first order** (Astra; checked by hand). Fix a history, the program λ and the act noise Z. A_b(Z) = Q(s, b, clip(m_b + σZ); λ) less its mean over Z, T = D_bA_b, and Su = E[Z·(Tu)]/σ, the first-order change of the noisy actor's slope. A smooth read of b with Jacobian R allows exact first-order decoding just when ker R ⊆ ker T, or ker R ⊆ ker S if only the slope matters. The least local size is rank T or rank S.
+   - *The count.* At ONE place rank S is at most the number of actuators: 6 here. A read shared over many places needs the ranks stacked, and that can be the whole memory.
+   - *The bill.* With Π the projection on R's row space, a change u loses T(I−Π)u to first order, and ‖S(I−Π)u‖ ≤ ‖T(I−Π)u‖/σ. In 99, √C/σ may be replaced by the root of the summed squares of the real slope errors along the issued course. If keeping less changes behaviour, visits and all terms must be those of the course so changed.
+   - *The blanked sign must pass* (lead). During the blank the sign moves no act worth at that place, so T and S there are zero along it, and a read built only from the present place would drop it. What is dropped must be harmless to every later read THROUGH the later writes. So the set of kept numbers has to close under the write (90), not only serve the present act.
+   - *Limits.* First order only: nothing follows for merging memories that are far apart. The ranks say how many numbers, not which ones or how to get them; that needs Q's slopes in b, which one tape need not identify.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
