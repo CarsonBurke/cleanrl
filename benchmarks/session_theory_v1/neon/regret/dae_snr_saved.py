@@ -41,17 +41,19 @@ measurement ONLY):
        - Typical 1-D direction (1/6 of 6-D act space, linear floor): N_1D(2 SE)   = 24 * Var(Z_t - b_t) / E[A_t^2]
        - Best aligned 1-D direction (optimistic floor):              N_best(2 SE) =  4 * Var(Z_t - b_t) / E[A_t^2]
 
-Fixed reading rule (Neon, written before running):
-  Primary estimator (outlier-resistant, zero selection bias across all 23 lives):
-    ea2_trim = 10%-each-tail trimmed mean (middle 19/23 lives) of per-life unbiased E[A_t^2] (averaged over the 4 turns),
-    with SE_trim from the 23 per-life values; Var_med = median across all 23 lives of saved ep 50..54 MSE(Z_t - b_crit_ols).
-    Let N_1D_main = min_{A~ in {0, A_saved}} [24 * Var_med / ea2_trim].
-    (If ea2_trim <= 2 * SE_trim, explicitly report the point estimate as UNRESOLVED and evaluate the
-     95% lower bound N_1D_lb = 24 * Var_med / (max(ea2_trim, 0) + 2 * SE_trim) instead.)
+Fixed reading rule (Neon, pre-registered in commit 581f0918; v2 switches E[A^2] from trimmed-mean to exact
+unbiased pooled mean after 50079 crashed on a b_clock broadcast bug before Tables 2-3 and exposed negative bias
+from trimming the right-skewed chi^2_1 - 1 U-statistic; R increased 64 -> 128; guesses DAE-P1..P4 untouched):
+  Primary estimator (exact unbiased E[A^2], zero selection bias across all 23 lives):
+    ea2_pool = untrimmed mean across all 23 lives of per-life unbiased E[A_t^2] (averaged over the 4 turns),
+    with SE_pool from the 23 per-life values; Var_med = median across all 23 lives of saved ep 50..54 MSE(Z_t - b_crit_ols).
+    Let N_1D_main = min_{A~ in {0, A_saved}} [24 * Var_med / ea2_pool].
+    (If ea2_pool <= 2 * SE_pool, explicitly report the point estimate as UNRESOLVED and evaluate the
+     95% lower bound N_1D_lb = 24 * Var_med / (max(ea2_pool, 0) + 2 * SE_pool) instead.)
     - WITHIN REACH (proceed to step 3 — fit A_hat and grade act slope):
-        ea2_trim > 2 * SE_trim AND N_1D_main <= 10,000 rows (<= 10 episodes).
+        ea2_pool > 2 * SE_pool AND N_1D_main <= 10,000 rows (<= 10 episodes).
     - OUT OF REACH (stop here — report a clean "no", do NOT run step 3):
-        (ea2_trim > 2 * SE_trim AND N_1D_main > 25,000 rows) OR (ea2_trim <= 2 * SE_trim AND N_1D_lb > 25,000 rows).
+        (ea2_pool > 2 * SE_pool AND N_1D_main > 25,000 rows) OR (ea2_pool <= 2 * SE_pool AND N_1D_lb > 25,000 rows).
     - BORDERLINE (10,000 < N_1D_main <= 25,000, or unresolved with N_1D_lb <= 25,000):
         inspect N_best, short horizon t = 850, and lag-inflation before deciding.
 
@@ -89,7 +91,7 @@ DEV = torch.device("cuda")
 TURNS = (150, 400, 650, 850)        # h_rem = (850, 600, 350, 150), sum = 1,950 turns
 PARTIAL_KS = (1, 3, 10, 30, 50, 150, 350, 600, 850)
 R_BATCH = 32         # streams per batch -> N_env = 2 * 23 * 32 = 1,472 envs
-N_BATCH = 2          # 2 independent batches -> R = 64 total streams per (life, turn)
+N_BATCH = 4          # 4 independent batches -> R = 128 total streams per (life, turn)
 R_TOTAL = R_BATCH * N_BATCH
 M_CENTER_SAVED = 64  # 32 antithetic pairs for centering A_saved on saved rows
 M_CENTER_SIM = 16    # 8 antithetic pairs (drawn fresh each step) during simulated continuations
@@ -140,7 +142,7 @@ def run_unit_tests():
     naive_h = float(np.mean(dh.mean(axis=1) ** 2))
 
     assert abs(u_k.mean() - 9.5) < 0.5, f"UT1 u_k failed: {u_k.mean()}"
-    assert abs(u_h.mean() - 16.5) < 4.0 and naive_h > 150.0, f"UT1 u_h failed: {u_h.mean()}, naive={naive_h}"
+    assert abs(u_h.mean() - 16.5) < 4.0 and naive_h > 16.5 + 0.8 * (10400.0 / R), f"UT1 u_h failed: {u_h.mean()}, naive={naive_h}"
     assert abs(u_kh.mean() - 12.5) < 1.5, f"UT1 u_kh failed: {u_kh.mean()}"
 
     # 2. Exact backward suffix sum identity Z_t = sum_{j>=t} r_j - sum_{j>t} A_tilde_j
@@ -248,13 +250,14 @@ def main():
     m_post = torch.cat([rule(tS[:, k : k + 1000]) for k in range(5000, 10000, 1000)], dim=1)
     da_post = tA[:, 5000:] - m_post  # (J, 5000, 6)
     da_ep50_rms = float(da_post[:, :1000].square().mean().sqrt().item())
+    da_ep50_med = float(da_post[:, :1000].square().mean(dim=(1, 2)).sqrt().median().item())
     da_ep50_54_rms = float(da_post.square().mean().sqrt().item())
     a_mean_ep50 = float(A_all64[:, 5000:6000].mean(dim=1).abs().median().item())
     a_mean_50_54 = float(A_all64[:, 5000:].mean(dim=1).abs().median().item())
     print(
         f"Saved-row A_saved ({time.time()-t_s0:.1f}s) | A_saved rms(ep50)={a_rms50:.2f}, M16-vs-M64 rms={mc_diff:.3f} | "
         f"|mean(A_saved)| med: ep50={a_mean_ep50:.3f}, ep50..54={a_mean_50_54:.3f} | "
-        f"drift rms(a-m49): ep50={da_ep50_rms:.4f}, ep50..54={da_ep50_54_rms:.4f} (act_std=0.1000)",
+        f"drift rms(a-m49): ep50 med={da_ep50_med:.4f} (pool {da_ep50_rms:.4f}), ep50..54={da_ep50_54_rms:.4f} (act_std=0.1000)",
         flush=True,
     )
 
@@ -420,18 +423,19 @@ def main():
     ea2_mc_se = math.sqrt(float(mc_var_U.mean()) / (J * T_K))
 
     # Cross-check with A_saved on (a1, a2)
-    cov_As = float(np.mean(d_bar * A_sav_diff_np))
+    cov_As_life = (d_bar * A_sav_diff_np).mean(axis=1)
+    cov_As = float(cov_As_life.mean())
+    cov_As_se = float(cov_As_life.std(ddof=1) / math.sqrt(J))
     eas2_pool = float(np.mean(A_sav_diff_np ** 2))
-    corr_unb = cov_As / max(math.sqrt(max(ea2_pool, 1e-12) * max(eas2_pool, 1e-12)), 1e-12)
+    corr_str = f"{cov_As / math.sqrt(ea2_pool * eas2_pool):+.3f}" if (ea2_pool > 0 and eas2_pool > 0) else "UNDEF (E[A^2] <= 0)"
 
-    print("=== 1. TRUE ONE-ACT ADVANTAGE SIZE E[A_t^2] (23 lives x 4 turns = 92 rows, K=2 acts x R=64 CRN) ===")
-    print(f"  Trimmed-mean (19/23) E[A^2] = {ea2_trim:+.2f} ± {ea2_trim_se:.2f} -> s_A = {math.sqrt(max(ea2_trim, 0.0)):.2f} (t = {ea2_trim/max(ea2_trim_se,1e-12):+.2f})")
-    print(f"  Pooled-mean  (23/23) E[A^2] = {ea2_pool:+.2f} ± {ea2_pool_se:.2f} -> s_A = {math.sqrt(max(ea2_pool, 0.0)):.2f} (within-row MC SE = {ea2_mc_se:.2f}, naive E[d_bar^2] = {float(np.mean(d_bar**2)):.2f})")
-    print(f"  Median-life  (23/23) E[A^2] = {ea2_med:+.2f} -> s_A = {math.sqrt(max(ea2_med, 0.0)):.2f} | lives with ea2_life > 0: {int((ea2_life > 0).sum())}/{J}")
-    print(f"  A_saved rms (on a1,a2) = {math.sqrt(eas2_pool):.2f} | E[A_true * A_saved] = {cov_As:+.2f} | unbiased corr = {corr_unb:+.3f}")
+    print(f"=== 1. TRUE ONE-ACT ADVANTAGE SIZE E[A_t^2] (23 lives x 4 turns = 92 rows, K=2 acts x R={R_TOTAL} CRN) ===")
+    print(f"  Pooled-mean  (23/23, UNBIASED) E[A^2] = {ea2_pool:+.2f} ± {ea2_pool_se:.2f} -> s_A = {math.sqrt(max(ea2_pool, 0.0)):.2f} (t = {ea2_pool/max(ea2_pool_se,1e-12):+.2f}, within-row MC SE = {ea2_mc_se:.2f}, naive E[d_bar^2] = {float(np.mean(d_bar**2)):.2f})")
+    print(f"  Trimmed-mean (19/23, neg-bias) E[A^2] = {ea2_trim:+.2f} ± {ea2_trim_se:.2f} | Median-life = {ea2_med:+.2f} | lives > 0: {int((ea2_life > 0).sum())}/{J}")
+    print(f"  A_saved rms (on a1,a2) = {math.sqrt(eas2_pool):.2f} | E[A_true * A_saved] = {cov_As:+.2f} ± {cov_As_se:.2f} (CS LB s_A >= {cov_As/max(math.sqrt(eas2_pool),1e-12):.2f}) | unbiased corr = {corr_str}")
 
-    # Partial-horizon growth curve E[(A^{(k)})^2] and low-noise cross-U E[A^{(k)} A^{(h)}]
-    print("\n=== 1b. PARTIAL-HORIZON ADVANTAGE GROWTH CURVE (valid turns with h_rem >= k) ===")
+    # Partial-horizon growth curve E[(A^{(k)})^2] and low-noise cross-U E[A^{(k)} A^{(h)}] (UNTRIMMED UNBIASED MEANS!)
+    print("\n=== 1b. PARTIAL-HORIZON ADVANTAGE GROWTH CURVE (untrimmed unbiased means over 23 lives, valid turns h_rem >= k) ===")
     print(f"  {'k turns':8s} {'n_rows':6s} | {'E[(A^k)^2] ± SE':18s} {'s_A^k':7s} | {'E[A^k A^h] ± SE':18s} {'LB(s_A^h)':9s} | {'sd(d_r^k) med':13s}")
     for ki, k_val in enumerate(PARTIAL_KS):
         valid = [ti for ti, t_turn in enumerate(TURNS) if H_EP - t_turn >= k_val]
@@ -446,8 +450,8 @@ def main():
         ukh_row = dk_m * dh_m - cov_kh / R_TOTAL
         uk_life = uk_row.mean(axis=1)
         ukh_life = ukh_row.mean(axis=1)
-        uk_m, uk_se = trimmed_mean_and_se(uk_life, trim_k=2)
-        ukh_m, ukh_se = trimmed_mean_and_se(ukh_life, trim_k=2)
+        uk_m, uk_se = float(uk_life.mean()), float(uk_life.std(ddof=1) / math.sqrt(J))
+        ukh_m, ukh_se = float(ukh_life.mean()), float(ukh_life.std(ddof=1) / math.sqrt(J))
         sak = math.sqrt(max(uk_m, 0.0))
         lb_sh = ukh_m / max(sak, 1e-12) if uk_m > 0 else float("nan")
         sdk_med = float(np.median(np.sqrt(dk_var)))
@@ -455,14 +459,16 @@ def main():
 
     # Horizon table
     Z0_post, Zs_post = Z0_all[:, 5:, :], Zs_all[:, 5:, :]
-    bc_post, br_post, bo_post = b_clock[:, 5:, :], b_crit_raw[:, 5:, :], b_crit_ols[:, 5:, :]
+    bc_post = np.broadcast_to(b_clock, (J, 5, H_EP))
+    br_post, bo_post = b_crit_raw[:, 5:, :], b_crit_ols[:, 5:, :]
 
-    print("\n=== 2. SIGNAL & NOISE SPREAD BY HORIZON t (23 lives) ===")
-    print(f"  {'turn t':6s} {'h':4s} | {'E[A^2] trim±SE':16s} {'s_A':6s} | {'cond Z0':8s} {'cond Zs':8s} {'Zs/Z0':6s} | {'tape Z0-clk':11s} {'tape Zs-clk':11s} | {'tape Z0-crt':11s} {'tape Zs-crt':11s}")
+    print("\n=== 2. SIGNAL & NOISE SPREAD BY HORIZON t (23 lives; unbiased pooled E[A^2], median spreads) ===")
+    print(f"  {'turn t':6s} {'h':4s} | {'E[A^2] mean±SE':16s} {'s_A':6s} | {'cond Z0':8s} {'cond Zs':8s} {'Zs/Z0':6s} | {'tape Z0-clk':11s} {'tape Zs-clk':11s} | {'tape Z0-crt':11s} {'tape Zs-crt':11s}")
     for ti, t_turn in enumerate(TURNS):
         h_rem = H_EP - t_turn
-        tm_t, se_t = trimmed_mean_and_se(A_sq_unb[:, ti], trim_k=2)
-        sa_t = math.sqrt(max(tm_t, 0.0))
+        m_t = float(A_sq_unb[:, ti].mean())
+        se_t = float(A_sq_unb[:, ti].std(ddof=1) / math.sqrt(J))
+        sa_t = math.sqrt(max(m_t, 0.0))
         c0 = float(np.median(np.sqrt(var_Z0_cond[:, ti])))
         cs = float(np.median(np.sqrt(var_Zs_cond[:, ti])))
         rat = float(np.median(var_Zs_cond[:, ti] / np.maximum(var_Z0_cond[:, ti], 1e-8)))
@@ -471,19 +477,26 @@ def main():
         ts_clk = float(np.median(np.sqrt(np.mean((Zs_post[:, :, w_sl] - bc_post[:, :, w_sl]) ** 2, axis=(1, 2)))))
         t0_crt = float(np.median(np.sqrt(np.mean((Z0_post[:, :, w_sl] - bo_post[:, :, w_sl]) ** 2, axis=(1, 2)))))
         ts_crt = float(np.median(np.sqrt(np.mean((Zs_post[:, :, w_sl] - bo_post[:, :, w_sl]) ** 2, axis=(1, 2)))))
-        print(f"  t={t_turn:4d} {h_rem:4d} | {tm_t:+7.1f} ± {se_t:5.1f}  {sa_t:6.2f} | {c0:8.1f} {cs:8.1f} {rat:6.2f} | {t0_clk:11.1f} {ts_clk:11.1f} | {t0_crt:11.1f} {ts_crt:11.1f}")
+        print(f"  t={t_turn:4d} {h_rem:4d} | {m_t:+7.1f} ± {se_t:5.1f}  {sa_t:6.2f} | {c0:8.1f} {cs:8.1f} {rat:6.2f} | {t0_clk:11.1f} {ts_clk:11.1f} | {t0_crt:11.1f} {ts_crt:11.1f}")
 
     # Rows needed table
     print("\n=== 3. ROWS NEEDED FOR ONE ACT DIRECTION'S SIGN (2 SE = 97.7% conf; 1 SE = 1/4 of this) ===")
     print("  Formula: N_1D(2 SE)   = 24 * Var(Z_t - b_t) / E[A_t^2]   (typical 1/6-share dir; optimistic linear floor)")
     print("           N_best(2 SE) =  4 * Var(Z_t - b_t) / E[A_t^2]   (best aligned dir; 100% of E[A_t^2])")
-    print(f"  Within-episode score VIF (ep 50, u_t*(Z_t-b_crit_ols)): Z0 med={np.median(vif_z0):.2f} (mean {vif_z0.mean():.2f}), Zs med={np.median(vif_zs):.2f} (mean {vif_zs.mean():.2f}) [1.0 = uncorr across turns]\n")
+    print(f"  Within-episode score VIF (ep 50, centered u_t*(Z_t-b_crit_ols)): Z0 med={np.median(vif_z0):.2f} (mean {vif_z0.mean():.2f}), Zs med={np.median(vif_zs):.2f} (mean {vif_zs.mean():.2f}) [1.0 = uncorr across turns]\n")
 
-    resolved = ea2_trim > 2.0 * ea2_trim_se
-    ea2_ub95 = max(ea2_trim, 0.0) + 2.0 * ea2_trim_se
+    resolved = ea2_pool > 2.0 * ea2_pool_se
+    ea2_ub95 = max(ea2_pool, 0.0) + 2.0 * ea2_pool_se
+    # Also compute k=50 exact signal reference (where U-stat has tiny noise)
+    k50_i = k_to_idx[50]
+    dk50 = d_part[:, :, k50_i, :]
+    ea2_k50_life = (dk50.mean(axis=2) ** 2 - dk50.var(axis=2, ddof=1) / R_TOTAL).mean(axis=1)
+    ea2_k50 = float(ea2_k50_life.mean())
+    ea2_k50_se = float(ea2_k50_life.std(ddof=1) / math.sqrt(J))
     if not resolved:
-        print(f"  [NOTICE] ea2_trim = {ea2_trim:+.2f} ± {ea2_trim_se:.2f} is NOT resolved > 2 SE above 0; 95% upper bound E[A^2] <= {ea2_ub95:.2f} (s_A <= {math.sqrt(ea2_ub95):.2f}).")
-        print("           Showing both point estimates (where >0) and rigorous 95% LOWER BOUNDS on N_1D.\n")
+        print(f"  [NOTICE] Full-horizon ea2_pool = {ea2_pool:+.2f} ± {ea2_pool_se:.2f} is NOT resolved > 2 SE above 0; 95% upper bound E[A^2] <= {ea2_ub95:.2f} (s_A <= {math.sqrt(ea2_ub95):.2f}).")
+        print(f"           (50-turn reference E[(A^50)^2] = {ea2_k50:+.2f} ± {ea2_k50_se:.2f}, s_A^50 = {math.sqrt(max(ea2_k50,0)):.2f}.)")
+        print("           Showing N_1D using ea2_pool (if >0), 95% LOWER BOUND (using ea2_ub95), and k=50 reference.\n")
 
     configs = [
         ("ORACLE b=V_true,  A~=0       (sim cond)",   var_Z0_cond.mean(axis=1)),
@@ -497,19 +510,18 @@ def main():
         ("TAPE ep50 only,b=b_crit_ols,A~=0",          np.mean((Z0_post[:, :1, :] - bo_post[:, :1, :]) ** 2, axis=(1, 2))),
         ("TAPE ep50 only,b=b_crit_ols,A~=A_saved",    np.mean((Zs_post[:, :1, :] - bo_post[:, :1, :]) ** 2, axis=(1, 2))),
     ]
-    print(f"  {'setting':42s} | {'sd(Z-b) med':11s} | {'N_best(trim)':12s} {'N_1D(trim)':11s} | {'N_1D(95% LB)':12s} {'N_1D(pool)':11s} {'N_1D(med/med)':13s}")
+    print(f"  {'setting':42s} | {'sd(Z-b) med':11s} {'sd mean':8s} | {'N_best(pool)':12s} {'N_1D(pool)':11s} | {'N_1D(95% LB)':12s} {'N_1D(at k50)':12s}")
     var_med_z0 = None
     var_med_zs = None
     for name, var_life in configs:
         sd_med = float(np.median(np.sqrt(var_life)))
+        sd_mean = float(math.sqrt(np.mean(var_life)))
         var_med = float(np.median(var_life))
-        var_pool = float(np.mean(var_life))
-        nb_t = f"{4.0 * var_med / ea2_trim:12,.0f}" if ea2_trim > 0 else f"{'UNDEF':>12s}"
-        n1_t = f"{24.0 * var_med / ea2_trim:11,.0f}" if ea2_trim > 0 else f"{'UNDEF':>11s}"
+        nb_p = f"{4.0 * var_med / ea2_pool:12,.0f}" if ea2_pool > 0 else f"{'UNDEF':>12s}"
+        n1_p = f"{24.0 * var_med / ea2_pool:11,.0f}" if ea2_pool > 0 else f"{'UNDEF':>11s}"
         n1_lb = 24.0 * var_med / ea2_ub95
-        n1_p = f"{24.0 * var_pool / ea2_pool:11,.0f}" if ea2_pool > 0 else f"{'UNDEF':>11s}"
-        n1_mm = f"{24.0 * var_med / ea2_med:13,.0f}" if ea2_med > 0 else f"{'UNDEF':>13s}"
-        print(f"  {name:42s} | {sd_med:11.1f} | {nb_t} {n1_t} | {n1_lb:12,.0f} {n1_p} {n1_mm}")
+        n1_k50 = f"{24.0 * var_med / ea2_k50:12,.0f}" if ea2_k50 > 0 else f"{'UNDEF':>12s}"
+        print(f"  {name:42s} | {sd_med:11.1f} {sd_mean:8.1f} | {nb_p} {n1_p} | {n1_lb:12,.0f} {n1_k50}")
         if "ep50..54, b=b_crit_ols,A~=0" in name:
             var_med_z0 = var_med
         if "ep50..54, b=b_crit_ols,A~=A_saved" in name:
@@ -523,14 +535,14 @@ def main():
     best_arm = "A~=A_saved" if var_med_zs < var_med_z0 else "A~=0"
     n1_lb_main = 24.0 * best_var_med / ea2_ub95
     if resolved:
-        n1_main = 24.0 * best_var_med / ea2_trim
+        n1_main = 24.0 * best_var_med / ea2_pool
         verdict = ("WITHIN REACH -> proceed to step 3" if n1_main <= 10000
                    else ("OUT OF REACH -> STOP (do not run step 3)" if n1_main > 25000
                          else "BORDERLINE -> inspect short horizons / N_best"))
         print(f"\n--- FIXED READING RULE VERDICT (b_crit_ols, best={best_arm}): N_1D_main={n1_main:,.0f} (95% LB={n1_lb_main:,.0f}), Var_ratio={np.median(vrat_cond):.3f} => {verdict} ---")
     else:
-        verdict = "OUT OF REACH (95% LB > 25,000 even though E[A^2] unresolved) -> STOP" if n1_lb_main > 25000 else "UNRESOLVED (E[A^2] <= 2 SE and 95% LB <= 25,000) -> need higher R"
-        print(f"\n--- FIXED READING RULE VERDICT (b_crit_ols, best={best_arm}): E[A^2] UNRESOLVED ({ea2_trim:+.2f} ± {ea2_trim_se:.2f}), 95% LB N_1D={n1_lb_main:,.0f}, Var_ratio={np.median(vrat_cond):.3f} => {verdict} ---")
+        verdict = "OUT OF REACH (95% LB > 25,000 even though E[A^2] unresolved) -> STOP" if n1_lb_main > 25000 else "UNRESOLVED (E[A^2] <= 2 SE and 95% LB <= 25,000) -> inspect k=50 / short horizons"
+        print(f"\n--- FIXED READING RULE VERDICT (b_crit_ols, best={best_arm}): E[A^2] UNRESOLVED ({ea2_pool:+.2f} ± {ea2_pool_se:.2f}), 95% LB N_1D={n1_lb_main:,.0f}, Var_ratio={np.median(vrat_cond):.3f} => {verdict} ---")
 
 
 if __name__ == "__main__":
