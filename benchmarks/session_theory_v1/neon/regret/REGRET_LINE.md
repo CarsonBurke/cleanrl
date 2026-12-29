@@ -1614,6 +1614,11 @@ The user's line: weight updates as regret, short experience of regret carried to
    - *Not a cause of 147.* There the actor was frozen; what moved were the critic's own values. Nothing measured so far shows how much a moving actor adds.
    - *Limits.* H and D known, a straight-line reading, Gaussian noise, and knowledge that does not depend on the acts chosen. If D is not known, or a write changes what is seen, speed can cost knowledge.
 
+152. **Telling the critic about the write** (Astra; checked by hand). Let L_t(w) be the change of the outlook U_t along an incoming change w of the weights, at the same lived history, and w′ = D_bWrite_t·w the change after the agent's own next write.
+   - *What it must know:* L_t(w) = E_t[score_t(w)·(r_t + U_{t+1} − baseline_t) + L_{t+1}(w′)], 0 at the end. Real landing, real write, nothing imagined. For weights that no longer learn, w′ = w. A net's own derivative in the weights is right only if it has learnt that family to first order.
+   - *When it pays.* Let f be the critic's error against the old program, Δ = U_new − U_old, D the true derivative, D̂ the one held, d the write. Untold, the error is E(f − Δ)². Told, its root is at most √(E f²) + rms((D̂ − D)d) + M·√(E‖d‖⁴)/2, M bounding the bend. Telling wins over m fresh rows if it is below a^{2m}E(f − Δ)² + QΣ_{i<m}a^{2i}, at equal cost.
+   - *Open.* Whether Δ from a real write is large beside f in our agents is not measured. If it is small there is nothing to tell.
+
 ## Measured on saved lives
 
 A belief whose features are fixed after training is far too sure of an episode's summed pay (squared miss 300 to 4,800 times what it foretells); one whose features are unsure too is honest (.8 natural, 1.2 old), one turn ahead. So the leverage that `τ` needs must come from the second kind (`SECOND_AGENT.md`).
