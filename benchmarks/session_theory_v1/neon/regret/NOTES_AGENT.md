@@ -1088,3 +1088,69 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
 - **Refuted (decisively!):** Expected `lin_past` to break out (`med +200..+1,200`, `bnd 10–35%`) and crush the baselines. The exact opposite happened: **`lin_past` stayed dead-locked at `-400.6` (`med -383.5, 0/8 > 0, bnd 74.6%`), losing by `+300 pts` to both unconstrained baselines**, which climbed steadily over 20k rows (`b_past_direct -388 → -99`, `med -66`, `bnd 87% → 52%`, `3/8 > 0`; `b_now_direct -535 → -118`, `med -57`, `bnd 92% → 47%`, `3/8 > 0`, peak life `+637` at 12k / `+342` at 20k).
 - **Why the shared-act arm locked harder than the unconstrained trunk:** Two reinforcing faults. (1) **Astra's corner-`C` lock:** corners make `a_j^2 ≡ 1` indistinguishable from `r_0(o)`, collapsing `lam_min(Cov(a^2))` (`0.0000–0.009` vs `0.0889`) and letting `C_diag` drift to half its true value (`0.042–0.065`) with `st_sd > mean`, which inflates `0.5 C^{-1} p` and pins acts harder to corners. (2) **Linear tilt `G(o)' w` has no interior brake even when `C` IS pinned:** on frozen 100k rows with `C` cleanly pinned at `0.0847`, `||w|| = 136.6` still slammed `lin_past` to `bnd 93.8%` (`-613`), because pushing down one bad corner in a linear model tilts `G(o)' w` toward the *opposite* corner rather than the interior — whereas `b_past_direct` / `b_now_direct` can bend `Q(o, a)` down at bad corners and gradually shed bound saturation (`90% → 47–52%`).
 
+
+---
+
+## 21. Multi-Reading Audit on Lived `b_past_direct` & `b_now_direct` Rows (`002bc800`)
+
+### 21.1 Framing Critique & Pre-Registered Guesses (Written Before Launching Any Job)
+**Setup (`hc_multi_reading_v1.py`):** Replay `b_past_direct` and `b_now_direct` (`d = 128, se = 20`, 8 lives, seeds `1..8`, exact match to `51887`/`51888`) to `21,000` rows to save their exact lived trajectories `(o, a, r, o', a_next, valid_past)` to `/var/tmp/oab/neon/rows_{bpast,bnow}_21k.npz`. On each saved life, evaluate `M = 8` independent starts (seeds `101..108`) of the exact same `(b2)` trunk + `(131)` learner in **two complementary modes**:
+1. **Fresh batch starts at `T ∈ {5k, 10k, 20k}`:** Fit 8 independent starts on `[0, T)` and score on the NEXT 1,000 lived rows `[T, T+1000)` on pay (`r`), landing (`do`), and lived worth closure (`r - rho + h(next) - h(now)`).
+2. **Causally-carried starts from birth (`t = 0 → 21k`):** Evolve 8 independent starts causally every row on the exact same saved lived stream (matching 398's persistent reading identity!), scoring at `T ∈ {5k, 10k, 20k}` on `[T, T+1000)` AND tracking cross-checkpoint rank persistence (`[5k, 6k)` vs `[10k, 11k)` vs `[20k, 21k)`, and cumulative `[0, T)` vs `[T, T+1000)`).
+
+**Attack on the framing (and sharper companion check):**
+1. **On-support lived next-rows hide off-support acting disagreement:** Because the deterministic policy stays near a narrow visited cycle, 8 starts of the same smooth trunk trained on `[0, T)` will largely agree on `[T, T+1000)`. Yet acting compares candidate acts across `[-1, 1]^6` where lived rows are thin: two readings with nearly identical one-step forecast loss on lived rows can disagree sharply on `Q(o, a)` away from the lived cycle and pick completely different greedy acts.
+2. **Better companion check (pure accounting on lived states, zero simulator calls):** Measure `Q_m(o, a)` spread across the 8 starts at **lived acts `a_lived`** vs **uniform random acts `a_rand`** vs **each start's own greedy `argmax_a Q_m(o, a)`**, plus greedy-act spread `||a*_m - a*_bar||` and leave-one-out **winner's curse** `Q_m(o, a*_m) - mean_{k!=m} Q_k(o, a*_m)`.
+
+**Pre-registered guesses:**
+1. **Spread vs common error on next 1,000 lived rows (`mean_single_MSE = common_MSE + spread`):**
+   - Pay & landing: `spread / common_MSE` small (**`0.05–0.25`**) — starts mostly agree and share 80–95% of their error on lived next-rows.
+   - Lived worth closure: larger spread (**`0.15–0.50`** on `b_past_direct`, **`0.30–1.50+`** on `b_now_direct` due to off-policy `M = A - B` amplification).
+2. **Rank persistence (Spearman `rho` across the 8 starts):**
+   - Pay & landing: weak (**`+0.05 to +0.35`**) both within-block (`[T, T+500)` vs `[T+500, T+1000)`) and across checkpoints (`5k → 10k → 20k`), because all 8 starts sit within a few percent of the same loss floor.
+   - Worth closure: higher (**`+0.25 to +0.60`**), especially on `b_now_direct`.
+3. **Running causal forecast-score weighting vs plain mean vs single learner:**
+   - Plain equal-weight mean beats the average single learner by `~5–15%` (pay/landing) and `~15–40%` (worth closure).
+   - Running causal Bayes weighting (`w_m ∝ exp(-sum_{u<t} NLL_m(u))` on 18-D `(r, do)`) collapses rapidly to ~1 dominant start (`ESS ≈ 1.0–1.5 / 8`), performing **worse than the plain mean** (and within `0–5%` of the average single start).
+4. **Companion off-support `Q(o, a)` disagreement check:**
+   - Even if starts agree on lived pay/landing (`spread / common < 0.25`), `Q_m(o, a)` spread at random/greedy acts will be **`2×–10×` larger** than at lived acts, with greedy-act spread `||a*_m - a*_bar|| > 0.5` and strong positive winner's curse (`> +0.3` per step), demonstrating that **on-support next-row agreement does NOT rule out a single-reading acting failure**.
+
+
+
+### 21.2 Results (`51941`, `51942`, `51963`, `51965`, `51967`, `51968`) & Verdict
+
+- **Saved lived trajectories (`51941` `b_past`, `51942` `b_now`):** Exact bit-for-bit deterministic replay of `51887`/`51888` extended to `21,000` rows (`8` lives, seeds `1..8`), saved to `/var/tmp/oab/neon/rows_{bpast,bnow}_21k.npz`.
+- **On-support next-1,000 lived rows `[T, T+1000)` (`L = 8 lives × M = 8 independent starts = 64 trunks`; `single = common(mean) + spread` exact; `w18` = causal sequential 18-D `(r,do)` Gaussian NLL weighting; `wpay` = causal 1-D pay NLL weighting):**
+
+| Mode & Arm | `T` | Metric | `single` | `common (mean)` | `spread` (`sp/cm`) | `w18` (`ESS`) | `wpay` (`ESS`) | `rank_rho` (`500v500` / `prior→1k`) |
+|---|---|---|---|---|---|---|---|---|
+| **CARRIED `b_past`** (`51963`) | `5k` | `PAY / DO / CL` | `.313 / .870 / 24.5` | `.242 / .574 / 18.9` | `.071(.48) / .296(.34) / 5.61(.37)` | `.260 / .844 / 24.8` (`1.00`) | `.249 / .533 / 23.6` (`1.00`) | `+.56/+.72/+.36` / `+.06/+.02/-.04` |
+| — | `10k` | `PAY / DO / CL` | `.129 / .355 / 16.6` | `.114 / .294 / 10.7` | `.015(.16) / .060(.24) / 5.98(.83)` | `.118 / .367 / 16.2` (`1.00`) | `.122 / .334 / 14.7` (`1.00`) | `+.49/+.68/+.47` / `+.39/+.08/-.21` |
+| — | `20k` | `PAY / DO / CL` | `.077 / .199 / 19.4` | `.066 / .152 / 12.2` | `.011(.16) / .047(.27) / 7.21(.64)` | `.071 / .199 / 15.9` (`1.00`) | `.081 / .193 / 16.2` (`1.00`) | `+.55/+.75/+.43` / `+.09/+.02/+.11` |
+| **FRESH `b_past`** (`51968`) | `5k` | `PAY / DO / CL` | `.287 / .597 / 23.4` | `.218 / .356 / 17.5` | `.069(.57) / .242(.42) / 5.89(.41)` | `.287 / .541 / 25.7` (`1.03`) | `.200 / .617 / 21.2` (`1.38`) | `+.56/+.57/+.36` |
+| — | `10k` | `PAY / DO / CL` | `.140 / .653 / 17.9` | `.123 / .378 / 12.9` | `.016(.16) / .275(.37) / 5.05(.62)` | `.128 / .320 / 18.0` (`1.03`) | `.117 / .355 / 15.6` (`1.19`) | `+.28/+.75/+.41` |
+| — | `20k` | `PAY / DO / CL` | `.166 / .418 / 22.9` | `.150 / .275 / 15.7` | `.016(.10) / .143(.42) / 7.25(.43)` | `.167 / .347 / 25.6` (`1.03`) | `.134 / .329 / 23.8` (`1.19`) | `+.60/+.53/+.65` |
+| **CARRIED `b_now`** (`51965`) | `5k` | `PAY / DO / CL` | `.244 / .222 / 297` | `.228 / .199 / 45.7` | `.016(.08) / .023(.12) / 251(2.46)` | `.238 / .216 / 61.0` (`1.00`) | `.242 / .220 / 9.9` (`1.04`) | `+.29/+.39/+.86` / `-.02/+.30/+.14` |
+| — | `10k` | `PAY / DO / CL` | `.436 / .351 / 32.5` | `.418 / .301 / 13.9` | `.018(.12) / .050(.14) / 18.6(1.01)` | `.452 / .365 / 102.5` (`1.00`) | `.396 / .334 / 110.6` (`1.06`) | `+.52/+.35/+.91` / `+.15/+.09/-.11` |
+| — | `20k` | `PAY / DO / CL` | `.192 / .184 / 24.8k` | `.167 / .141 / 3.90k` | `.025(.16) / .043(.24) / 20.9k(2.29)` | `.143 / .164 / 138k` (`1.00`) | `.167 / .189 / 139k` (`1.02`) | `+.60/+.86/+.96` / `+.07/+.16/+.12` |
+| **FRESH `b_now`** (`51967`) | `5k` | `PAY / DO / CL` | `.239 / .217 / 421` | `.223 / .196 / 55.7` | `.016(.08) / .022(.11) / 365(2.06)` | `.232 / .208 / 5.85` (`1.03`) | `.212 / .212 / 75.1` (`1.34`) | `+.51/+.36/+.80` |
+| — | `10k` | `PAY / DO / CL` | `.346 / .381 / 47.8` | `.297 / .306 / 12.5` | `.049(.12) / .074(.19) / 35.3(1.72)` | `.225 / .290 / 164.6` (`1.03`) | `.212 / .310 / 162.6` (`1.34`) | `+.38/+.49/+.84` |
+| — | `20k` | `PAY / DO / CL` | `.343 / .368 / 7.26k` | `.287 / .262 / 1.16k` | `.056(.10) / .107(.25) / 6.11k(3.13)` | `.394 / .329 / 56.1k` (`1.05`) | `.283 / .330 / 5.53k` (`1.48`) | `+.53/+.51/+.96` |
+
+- **Cross-checkpoint rank persistence (same 8 carried starts across gaits):**
+  - `CARRIED b_past` (`51963`): `5k→10k`: `pay +.03±.15 | do +.14±.13 | cl +.22±.15`; `10k→20k`: `pay +.07±.15 | do +.17±.08 | cl -.03±.12`; `5k→20k`: `pay -.21±.14 | do +.10±.17 | cl +.25±.13`.
+  - `CARRIED b_now` (`51965`): `5k→10k`: `pay +.27±.13 | do +.03±.19 | cl +.28±.13`; `10k→20k`: `pay +.17±.15 | do +.12±.14 | cl +.10±.17`; `5k→20k`: `pay -.01±.19 | do +.40±.14 | cl +.23±.17`.
+  - **Sharp split:** Within one 1,000-row window (`500v500`, same gait), rank correlation is strong (`+.36 to +.96`), **but across checkpoints (`5k→10k→20k`) and from prior `[0, T)` NLL to `[T, T+1000)`, rank correlation collapses near zero.** No single start is persistently the "true" reading across changing gaits.
+
+- **Framing-critique off-support check (200 states from `[T, T+1000)`, zero simulator calls; gauge-centered `std_m(Q)` in `51968`/`51967`; winner's curse is identically gauge-invariant in all 4 jobs):**
+  - **`FRESH b_past` (`51968`, gauge-centered):**
+    - `T=5k`: `std(Q)` lived `0.511 →` rand `1.784` (**`3.49×`**) `→` greedy `1.248` (**`2.44×`**); `std(r)` `0.047→0.150` (**`3.16×`**); `std(do)` `0.505→1.062` (`2.10×`); `||a*_m - a_bar|| = 1.087`; **winner's curse `+1.669/step`**; `bnd 62.6% → 59.6%` (`ens_mean`).
+    - `T=10k`: `std(Q)` `0.425 → 1.925` (**`4.53×`**) `→ 1.267` (**`2.98×`**); `std(r)` `0.027→0.148` (**`5.42×`**); `std(do)` `0.325→0.987` (`3.03×`); `||a*_m - a_bar|| = 1.023`; **winner's curse `+1.702/step`**; `bnd 62.4% → 59.3%`.
+    - `T=20k`: `std(Q)` `0.544 → 2.162` (**`3.98×`**) `→ 1.803` (**`3.31×`**); `std(r)` `0.028→0.128` (**`4.59×`**); `std(do)` `0.355→0.943` (`2.66×`); `||a*_m - a_bar|| = 1.082`; **winner's curse `+2.529/step`**; `bnd 56.7% → 51.9%`.
+  - **`FRESH b_now` (`51967`, gauge-centered):**
+    - `T=5k / 10k / 20k`: `std(Q)` lived `10.96 / 4.60 / 6.65 →` greedy `11.34 / 5.22 / 9.73` (`1.03–1.46×`, already huge on-support from off-policy poles!); `std(r)` `1.30× / 1.95× / 2.49×`; `||a*_m - a_bar|| = 1.568 / 1.470 / 1.594`; **winner's curse `+2.588 / +2.379 / +7.379/step`** (`+4.40 / +2.30 / +12.29` in `CARRIED b_now` `51965`!); `bnd 47.4% → 38.2%` at 10k (`54.5% → 57.2%` at 20k due to pole domination).
+
+- **Pre-registered guesses scored & verdict:**
+  - **Held almost across the board:** Pay/landing `spread/common` was small (`0.08–0.42`, `75–92%` common error on lived next-rows); worth closure spread was much larger (`0.37–0.83` `b_past`, `1.01–3.13` `b_now`); cross-checkpoint and prior-to-future rank correlation collapsed near zero; causal forecast-score weighting collapsed to `ESS = 1.00–1.05/8` and **lost to the plain equal-weight mean** (blowing up `b_now` worth closure by `35×` at 20k); off-support `std(Q)` and `std(r)` jumped **`3.5×–5.4×`** (`b_past`), with greedy-act spread `0.8–1.6` and massive single-start **winner's curse `+1.3 to +2.5` (`b_past`) / `+2.3 to +12.3` (`b_now`) per step**!
+  - **One surprise:** Within-window `500v500` rank correlation was much higher than predicted (`+.49 to +.96` vs `+.05 to +.35`), proving local gait-specific skill persists within a 1,000-row cycle even while failing to persist across gait shifts (`5k → 10k → 20k`).
+  - **Bottom line:** HalfCheetah's failure is **NOT** 398's "pruning to the one true reading via running one-step forecast likelihood" — no single start is persistently best, and likelihood pruning collapses to `ESS=1` and hurts. Yet carrying multiple readings STILL matters for a different reason invisible on lived next-rows: **single-reading `argmax` exploits `3.5×–5.4×` off-support disagreement (`+1.5 to +2.5/step` winner's curse)**, which equal-weight averaging over whole readings (`mean_m Q_m`) directly cuts (and cuts worth closure MSE `35–84%`), even though the plain mean still leaves `bnd = 52%` on these rows.

@@ -60,6 +60,7 @@ class Args:
     lambda0: float = 1.0
     n_eval: int = 16
     compile: bool = True
+    save_rows: str = ""           # optional path (.npz) to save exact lived rows (o, a, r, on, an, valid_past)
     exp_name: str = "hc_act_shared_v1"
 
 
@@ -801,6 +802,18 @@ def run_live(args: Args, arm: str, total_rows: int, solve_every: int, write_tb: 
                 writer.add_scalar("diag/worth_res_1k", float(res1k.mean().item()), step_now)
                 writer.add_scalar("diag/rho", float(r64.mean().item()), step_now)
             blk_ret.zero_(); blk_over.zero_(); blk_bnd.zero_(); blk_wmax = 0.0
+
+    if args.save_rows:
+        np.savez(
+            args.save_rows,
+            O=st_o[:, :n_stored].cpu().numpy(),
+            A=st_a[:, :n_stored].cpu().numpy(),
+            R=st_r[:, :n_stored].cpu().numpy(),
+            ON=st_on[:, :n_stored].cpu().numpy(),
+            AN=st_an[:, :n_stored].cpu().numpy(),
+            valid_past=st_valid_past[:n_stored].cpu().numpy(),
+        )
+        print(f"SAVED lived rows ({L} lives x {n_stored} rows) -> {args.save_rows}", flush=True)
 
     if writer is not None:
         writer.close()
