@@ -7052,3 +7052,23 @@ $$
 Bayes pays the first bracket. No part of the second is forced by ignorance alone. With d equiprobable settings, known safe $1/d$ and guesses of the setting, Bayes earns $1/d$ and the oracle one. Add a way outside the library paying one always. Same prior, oracle and safe record, gap now $1-1/d$.
 
 If only Z of the initial evidence is available with later access unchanged, the least excess is $E[V^*(B)-V^*(E[B|Z])]$ for full posterior B. It vanishes exactly when a common optimizer works within each cell in the finite case. Using a proxy $b'$ to pick library maximizer h instead costs an additional $H(b)-H(b')-(b-b')^\top\alpha_h$ over the best library choice at b. SpareLedger.lean proves (332) on expectations and the exact Jensen gap for one cell, including minimality among common continuations. Other claims by hand.
+### Which fresh things count as trials?
+
+**Prediction.** Exchangeability swaps unopened items, with the entire learning rule held fixed. Extending the history needs another argument.
+
+**Tags and selection.** Given the revealed prefix and independent coins, every permutation of remaining exchangeable items preserves conditional law. This follows by exchanging two untouched labels on each prefix event. Thus any rule of the prefix, including a changing writer, gets the same conditional mean from two unopened items selected using that prefix alone. Conditioning down to its code preserves equality. Changing the writer itself can reverse pay. For common fair bits two writers storing the sign and its complement give identical code frequencies but pay one and zero for reporting the code.
+
+Actions may select which still sealed item to open. They may even select which component of a vector of potential observations is shown. Equality holds for the same component across untouched items. It does not reveal other components, undo peeking or transport to a pool the acts have changed. For one given payoff only equality of its conditional means is needed. Transferring by reweighting also needs overlap. Repeating one common bit gives only one draw of its prior frequency. In 484 all signs and both plans' pay can be observed, yet a profitable pair is unreachable by improving one node at a time.
+
+**Exact finite order.** Let f be any fixed contingent score on L items of a finite alphabet. Given complete feedback on n items, $n\le L$, the mean of f is identified uniformly over all exchangeable laws exactly when
+$$
+                     p\mapsto E_{p^{\otimes L}} f
+               \text{ has degree at most n on the simplex.}          \tag{333}
+$$
+Each monomial of degree at most n is the probability of an ordered prefix pattern. Subtract that linear combination of indicators from f. The iid expectation of the difference, written using all L indices, is homogeneous of degree L and zero on the simplex, hence zero on the positive cone. Each coefficient is the sum at one histogram. That proves equality for every exchangeable law. Conversely an n-item score has degree at most n. If the target has higher degree, finitely many iid parameters already witness failure of linear span by finite-dimensional linear algebra. By (485)'s null-vector argument two mixtures of these iid laws agree on all n-item observations but disagree on the target.
+
+For 497 even conditioning on one or two ones in a triple, agreement occurs with chance $1/3$ and the attempted guess loses. Mean pay $1/2$ matches $(1+2/4)/3$. This prices the fixed plan, not its conditional worth after the pair. A single flag can also require full degree. Guess plus after k pluses, otherwise take safe, earns $3/4+p^k(p-3/4)$ under iid signs.
+
+**Longer histories.** For a common latent iid law p on d letters and one fixed fresh question paying in $[0,1]$, the increase in optimal expected pay beyond k observations is at most $\frac12\sqrt{(d-1)/k}$. The oracle gap is at most expected TV from p to the posterior mean. Its squared Euclidean estimation error is no larger than that of frequencies, at most $(1-1/d)/k$. Cauchy gives the claim. Finite exchangeability alone allows pay to jump from half to one at the last sign under known even parity. In 465 the duration transfer instead uses a disclosed persistent X. Above safe c, a fixed try-then-use plan earns $X-c+(m-1)(X-c)_+$, with both coefficients shown by a single disclosure.
+
+FreshTag.lean checks the finite swap and histogram identities. Degree, estimation and examples are by hand.
