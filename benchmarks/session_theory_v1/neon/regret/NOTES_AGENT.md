@@ -1534,3 +1534,33 @@ Body: 1 observation, $\mathcal{A} = \{0, 1\}$, hidden $\theta \in \{0, 1\}$ with
 
 ### 4. Bottom Line (Critic Side Meets Change-of-Law Side)
 Lived excess log loss $R$ controls **only** Term (4) cleanly (`(M + D)√(ln2 · T R / 2)`). Guaranteeing sublinear one-life acting regret without resets, planning in drawn worlds, or probe bonuses requires **two further conditions** that cannot be bought from lived $R$ alone: (i) **preventing off-act underclaim from breaking $V \ge V^*$** (Term 1 — where Astra's change-of-law / optimism transfer bites), and (ii) **recurring contexts or cross-belief generalization** so lived Bellman residuals + critic drift (Terms 2+3) contract to $o(T)$ without visiting every $(t, b)$ twice.
+
+
+---
+
+## 28. Can a Lived-Row Objective Over Convex Critics Prevent Birth Under-Statement and Drive Lived Surplus to Zero? (`3b0950c9`, Theory Only)
+
+**Answer: NO — refuted, even at $R = 0$ everywhere, even reading the 1-step forecast of ALL acts at every lived state, and even restricting $V$ to convex critics inside the exact sandwich $[V^{\text{fix}}, V^{\text{H}}]$.** A Bellman dominance term at **unlived** reachable states/beliefs is strictly required. All finite witnesses and positive facts are machine-checked in `ConvexCriticNoGo.lean` (zero sorries, standard axioms only).
+
+### 1. What Convexity and the Sandwich Actually Buy (Exact Positive Facts)
+- **Convexity + martingale (`convex_martingale_jensen_two`, Lean):** For any $V$ convex in $b$ and martingale belief update $\mathbb{E}[b' \mid b, a] = b$, Jensen gives $\mathbb{E}[V(b') \mid b, a] \ge V(b)$. This eliminates *concave* zero-evidence locks like Counterexample 2B ($V(0) = V(1) = 0 < V(1/2)$), and forces preference for an informative act whenever its 1-step expected pay ties the safe act and $V$ is strictly bent along $b' - b$.
+- **Hindsight upper sandwich (`hindsight_is_supersolution`, Lean):** By the tower property of exact Bayes updates and $\max_a \mathbb{E}_\theta[\cdot] \le \mathbb{E}_\theta[\max_a \cdot]$, $V^{\text{H}}_t(b, o) := \mathbb{E}_{\theta \sim b}[V^*_t(\delta_\theta, o)]$ is affine (convex) in $b$ and an exact Bellman super-solution ($\mathcal{T}^* V^{\text{H}} \le V^{\text{H}}$). However, evaluating $V^{\text{H}}$ requires solving each world $\theta$ (planning in drawn worlds).
+
+### 2. Refutation — Two Smallest Witnesses (`ConvexCriticNoGo.lean`)
+**Witness 1 (`flat_convex_critic_trap` — breaks convexity alone; 1 state, 2 acts, 1 hidden bit, $T \ge 2$):**
+- Act $0$ pays $0.51$ ($b' = b$); Act $1$ pays $\theta \in \{0, 1\}$ with $b_0 = 1/2$ and reveals $\theta$. Exact $V_0^*(1/2) = \frac{151 T - 51}{200}$.
+- The constant critic $\tilde{V}_t(b) \equiv 0.51(T - t)$ is **convex** on $[0, 1]$ and has **identically zero** 1-step Bellman surplus at lived $b_0 = 1/2$ across **both** acts ($\max(0.51(T-t),\, 0.51(T-t) - 0.01) = \tilde{V}_t(1/2)$), yet under-states birth worth by $\frac{49 T - 51}{200} = \Omega(T)$. Convexity forbids *downward* bending but permits *zero* bending (flat critics), erasing the strict Jensen gap $\mathbb{E}[V^*(b')] - V^*(b) > 0$ that pays for information.
+
+**Witness 2 (`sandwich_convex_lived_nogo` — breaks convexity AND the exact sandwich $[V^{\text{fix}}, V^{\text{H}}]$ simultaneously; 2 states $\{A, B\}$, 2 acts $\{\text{stay}, \text{go}\}$, 1 hidden bit, $T \ge 6$):**
+- At birth state $A$: `stay` pays $3/5$ (stays at $A$, $b' = b$); `go` pays $0$ (moves to $B$, $b' = b$).
+- At state $B$: `stay` pays $3/5$ (stays at $B$, $b' = b$). Now pair two bodies:
+  - **$\mathcal{M}_1$:** `go` at $B$ pays $3/5$ deterministically ($V_0^{*,1}(A, 1/2) = \frac{3}{5} T$).
+  - **$\mathcal{M}_2$:** `go` at $B$ pays $\theta \in \{0, 1\}$ and reveals $\theta$ ($V_0^{*,2}(A, 1/2) = \frac{4}{5} T - \frac{11}{10}$).
+- **Exact indistinguishability on lived rows:** Along the `stay` course at $(A, 1/2)$, $\mathcal{M}_1$ and $\mathcal{M}_2$ have **identical** lived rows and **identical** exact 1-step transition/pay kernels $P^*(\cdot \mid A, 1/2, a)$ for **both** acts `stay` and `go` ($R = 0$ everywhere!).
+- **Exact sandwich trap:** The fixed-policy lower bound $V^{\text{fix}}_t(A, b) = \max(\frac{3}{5}(T-t), b(T-t-1))$, $V^{\text{fix}}_t(B, b) = \max(\frac{3}{5}(T-t), b(T-t))$ is **convex** on $[0, 1]$, satisfies $V^{\text{fix}} \le V^{\text{H}}$ everywhere, has **identically zero** 1-step Bellman surplus at lived $(A, 1/2)$ across both acts, and keeps greedy acting on `stay` forever.
+- **No-go for EVERY lived-row objective:** Any objective reading only lived rows (and even all acts' 1-step forecasts at lived states) must return the same birth value $v = \hat{V}_0(A, 1/2)$ in $\mathcal{M}_1$ and $\mathcal{M}_2$. Since
+  $$(V_0^{*,2} - v) + (v - V_0^{*,1}) = \frac{2T - 11}{10},$$
+  we have $\max\!\big(\text{birth under-statement in } \mathcal{M}_2,\; \text{lived surplus in } \mathcal{M}_1\big) \ge \frac{2T - 11}{20} = \Omega(T)$ for all $T \ge 6$.
+
+### 3. Exact Unlived Term Needed
+To prevent $V$ from collapsing to $V^{\text{fix}}$ on $\mathcal{M}_2$, the objective must enforce Bellman dominance $V_t(b, o) \ge (\mathcal{T}^* V)_t(b, o)$ at **unlived reachable states/beliefs** — here specifically at $(B, 1/2)$ (which pulls in the unlived corners $(B, 1)$ and $(B, 0)$ where $V_t(B, 1) \ge T - t$ creates the strict Jensen bend at $(B, 1/2)$ that then propagates back to $(A, 1/2)$). Dropping Bellman dominance at even one unlived reachable state $(B, 1/2)$ restores $\Omega(T)$ birth under-statement inside the convex sandwich.
