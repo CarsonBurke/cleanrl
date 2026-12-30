@@ -6794,3 +6794,28 @@ $$
 The residual scale in a joint fit fluctuates by $O_P(n^{-1/2})$, negligible on these log odds. Hence the leading crossover $k\sim(e^2/5)\log n$ is real for this prior at this particular truth. An atom at truth removes the right side's volume cost. This is no universal requirement for learning.
 
 **Which count?** A shared additive error on both common coordinates cancels in D. A persistent error of variance r in their difference instead gives $P=1/(r+2e^2/n)$, bounded even with unlimited distinct inputs. The direction of uncertainty matters. This extension is by hand.
+
+### One belief about the body and the worth it implies
+
+**Prediction.** The equation can propagate uncertainty without adding evidence. Which worth matters.
+
+**Conditioning.** Let p be the posterior from actual reports. For a unique conditional solution $w(\theta)$ the joint law is $p(d\theta)\delta_{w(\theta)}(dw)$. More generally normalize any conditional approximation separately per body. Conditioning independent standard normals on $w=\theta$ instead halves the body's variance. Even flat weight density times $\delta(F(\theta,w))$ weights a regular unique root by $1/|\det F_w|$ on integrating out w. Only a genuine external restriction such as known realizability can rule out bodies.
+
+For a common contingent policy, averaging its conditional pay is correct. Averaging settings' separately optimized worths gives clairvoyance. One final choice paying $\pm\theta$ for standard normal $\theta$ gives Bayes zero and mean oracle $\sqrt{2/\pi}$. At an exact belief the Bayes one-step expectation itself is determined. The following spread concerns conditional answers across settings.
+
+**Which covariance?** Use expected next worth, generally different from worth at the mean landing. For frozen w, stack derivatives B of expected pay plus next worth in body coordinates. At posterior covariance C the first-order residual covariance is $BCB^\top$, exact for affine targets. With additive landing noise of known law the mean derivative uses the *averaged* worth gradient. Include pay and any changing noise law. For a regular solve $F=0$, $dw=-F_w^{-1}F_\theta\,d\theta$. Thus the total residual derivative along the solution is zero. Adding the frozen covariance as independent equation noise double counts. At ties this derivative may fail to exist.
+
+**A quadratic recursive case.** On a fixed continuation with a nonsingular linear equation, let the actual report of pay and landing features obey $Y=\Theta^\top x+\xi$ for d inputs. Independent Gaussian noise of covariance $\Psi$, matrix-normal posterior mean $M=[q,P]$, entry covariance $C_{ij}\Psi_{ab}$ for entries $ia,jb$. Write $A=I-P$, $w=A^{-1}q$ at the mean, $v=(1,w)$. Then
+$$
+ K(x,z)=(v^\top\Psi v)x^\top C z,\quad
+ dw=A^{-1}dM\,v,\quad \operatorname{Cov}_{\rm tangent}(w)=(v^\top\Psi v)A^{-1}CA^{-\top}. \tag{317}
+$$
+With $k=Cx/(1+x^\top Cx)$ and $(b,z)=Y-M^\top x$, update $C\gets C-kx^\top C$, $M\gets M+k(b,z)^\top$. For $y=A^{-1}k$ the new plug-in worth equals
+$$
+ w+y(b+z^\top w)/(1-z^\top y).                                      \tag{318}
+$$
+A rank-one inverse update gives $O(d^2)$ work and storage when defined. This is no exact posterior mean formula. Even a scalar Gaussian denominator with density at zero can destroy finite moments.
+
+**Price.** Arbitrary C already has $d(d+1)/2$ entries identifiable by polarization in (317). General unstructured matrix-weight covariance can require order $d^4$. For any specified finite output vector, keeping r principal covariance directions loses the eigenvalue tail in total variance and $\lambda_{r+1}$ in worst unit contrast. A rank-r factor costs order rd for d outputs. The dense mean remains. Dropping a positive direction entirely gives infinite forward KL.
+
+Exact conditional solutions bypass 460's update traps and 462/464's branch and tolerance choices. Local access, unknown continuations, class error and approximate body posteriors still matter. WorthPush.lean verifies (318) and finite normalization. FactSlope.lean verifies the covariance contraction. Other steps by hand.
