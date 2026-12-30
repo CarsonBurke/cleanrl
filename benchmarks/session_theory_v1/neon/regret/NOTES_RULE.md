@@ -4579,3 +4579,91 @@ if $E_{t+1}\le1_{\rm survive}L E_t+\epsilon_t$ and $E_t$ is known before the row
 On 384 use the first moments of gross take pay and the occurrence of a report. The signature rows $(1,m,\Pr(\text{report}))$ are $(1,.34,.3)$ at $U$, $(1,.9,0)$ at $H$, $(1,.1,0)$ at $L$. Their determinant has absolute value $.24$. With only $U,L$ exposed a generic linear word operator therefore cannot be determined at $H$. Equation (176) transports the missing **gross mean** by an additional physical restriction. To infer a unique label from that mean one also needs the landing to be a fixed one of these three types, or other evidence about the response distribution. If the inferred mean is exactly .9 it is an extreme point of their convex hull and forces $H$ even for mixtures on these labels. This last endpoint inference can fail away from the extreme. Thus an assumption about the common effect can replace a missing direction, while a prior voting for the most common address cannot.
 
 **Proof status.** StableLinks.lean checks the 2% versus 2.1% closure and 5% inequality given the gain bracket, the count correction and identical word-pair sums with incompatible split totals, old-kind conditioning, affine transport, the low erasure bound and false-map inequalities, finite odds and affinity steps, the two price recursion identities, linear tested-column transport and the elementary quadratic inequality in (183). The scalar equation solutions and branch checks, probabilistic conditioning, recurrence, rank, matrix inversion and exposure-to-rate arguments are by hand. The numerical figures in (172)–(173) are rounded scalar evaluations. The C implementation review is static. No new simulation.
+
+## After 385. Predictions before derivation
+
+1. I predict a present-way read based on nonnegative normalized averaging can retain the monotone contraction of (161) on the **lived** support without knowing any present visit ratios. The price is loss of exact linear reproduction. I expect a sharp condition on the geometry of the occupied feature vectors.
+2. For a signed least-squares read I predict that matching the stationary traffic of the present policy is sufficient for nonexpansion and is stronger than necessary. A feature moment balance plus a strict correlation gap should suffice and be measurable on the stored rows. Under deterministic actions a genuine occupancy correction may be impossible on the old record. I will test a one-feature example even with correct pay and no coding error.
+3. A contraction of an estimated operator should not by itself guarantee good physical answers or low pay loss. I expect missing comparisons and approximation bias to enter separately, and the distance from singularity in 385 to require a centered, whitened measurement before claiming a mechanism.
+
+### A present-way read that is a contraction on the record
+
+**Two distinctions.** First, stability of a solve about what the *stored rows* say is different from identification of the true present pay. Second, contraction of one evaluation in its own changing norm need not give the monotone policy improvement used in (161). There is a positive averaging construction with the latter property. There is also a sharp diagnostic for the present signed read in hc_act_v1.py. Neither requires an empirical claim that the observed HalfCheetah rows satisfy the test.
+
+Let each actual source pair $(s_i,a_i)$ have a vector $b_i$ of nonnegative shares over $k$ kept contents summing to one. It can be a posterior assignment. A label is responsible for a fraction of the observed payment and landing. Let $Y_i^\pi$ be the shares of the actual landing read under the current response, also a probability vector. For a fixed present policy one may average over the given context law. With fixed positive row masses $w_i$, set
+$$
+ n_j=\sum_i w_i b_{ij},\quad D_{ji}=w_i b_{ij}/n_j,\quad
+       \rho\mathbf1+u=D r+D Y^\pi u,\qquad Q(s,a)=b(s,a)u .          \tag{184}
+$$
+Use only occupied contents $n_j>0$. A requested unoccupied comparison is unresolved. Here $b(s,a)$ is a row and $u$ a column. No future state is invented. This is the present-way evaluation on the observed landing rows. The response used in the next evaluation is greedy on the resulting read. As in (161), evaluate the current policy once rather than iterating on a model.
+
+The row normalization in (184) follows from fitting each target $t_i$ to the value of its latent content, averaging that square under the assignment. For fixed targets
+$$
+ \sum_i w_i\sum_j b_{ij}(t_i-u_j)^2
+   =\sum_iw_i(t_i-b_i u)^2+
+     u^\top\!\left[\sum_i w_i(\operatorname{diag} b_i-b_i^\top b_i)\right]u . \tag{185}
+$$
+The second term is within-assignment variance. This replaces the signed normal-equation Gram by the diagonal of the masses. There is no penalty coefficient. The minimizing read is $D t$. Equation (184) is that fit with the average-pay target held fixed during the fit, followed by self-consistency. It is not a claim about minimizing the total derivative through the target. For hard assignments this is exactly the table. For soft assignments, fitting the value of a latent content is a different objective from fitting the conditional mean alone. A distribution over meaningful contents must be available. The signed features of 385 do not already define such a distribution.
+
+**Contraction.** Let $K^\pi=D Y^\pi$. Its rows are probability vectors regardless of the occupancy of the policy. Its exact span seminorm coefficient is
+$$
+ \tau(K^\pi)=\max_{j,k}\tfrac12\sum_l|K^\pi_{jl}-K^\pi_{kl}|
+           =1-\min_{j,k}\sum_l\min(K^\pi_{jl},K^\pi_{kl}).          \tag{186}
+$$
+Subtract the minimum of the input, divide by its range and bound each pair by its positive mass difference. An indicator of the positive differences attains equality for a maximizing pair. Thus any positive minimum overlap gives a strict contraction modulo constants and a unique relative solution. The inverse has span gain at most $1/(1-\tau)$. Even with zero one-step overlap a finite power can contract. A periodic permutation or disconnected classes need not. No strict contraction is available in general.
+
+For (161) require the stronger condition that every policy's rows dominate a common $\lambda\nu$. It suffices that $\sum_i\min_j D_{ji}=\lambda>0$. Indeed each row of $D Y^\pi$ then includes the common measure $\sum_i(\min_j D_{ji})Y_i^\pi$. This measure can depend on $\pi$. To make the subtraction **policy independent** one needs a fixed lower envelope across policies too, for example a shared landing component that has the same content shares under every act. Alternatively in the state-value form of (184) normalize by the observed common state landing component before applying any response. For a fixed common minorant, subtract it for the proof, apply monotonicity and contraction exactly as in (161), and charge the observed movement of the assigned moments and response errors. This uses no artificial discount. Uniform pairwise overlap alone gives span control but is not the fixed subtraction in that proof.
+
+**Size.** When each landing is a retained state label $l$ and its current action-conditioned shares are $U^\pi_l$, keep just
+$$
+       n_j,\quad \sum_i w_i b_{ij}r_i,\quad
+       C_{jl}=\sum_i w_i b_{ij}\chi_{il},\qquad
+       K^\pi=\operatorname{diag}(n)^{-1}C U^\pi ,                   \tag{187}
+$$
+where $\chi_i$ is its one-hot landing row. More generally this is exact whenever $Y_i^\pi=\chi_i U^\pi$ for fixed stored landing features and every requested response. Nonnegative normalized factors suffice for (186). For $k$ source contents and $L$ landing coordinates this costs $kL+2k$ running numbers besides the read and its feature maps. One solves a $k$-dimensional average equation. Without this factorization refreshing nonlinear actions at continuous landings generally still needs the original landing rows or an approximation bill. Redefining old features requires (174). A small code count does not itself prove coverage or calibration.
+
+**What traffic is needed?** No ratio of present to past visits enters (186). Each conditional source fact must nevertheless be identified. If old and new visits mix histories with different effects inside a content, its conditional mean can shift. Then the signed visit term in (150)–(152) still applies. For the represented equation a useful error bound is the following. Fix $\pi$ and a fine comparison $Q$ on the covered domain. If a represented vector $v$ has projected equation residual $D r+K^\pi v-v-\rho\mathbf1=e$, then
+$$
+                   \operatorname{span}(u-v)
+                    \le\operatorname{span}(e)/(1-\tau(K^\pi)).
+$$
+Subtract the two equations and apply (186). The residual includes sampling and approximation error. Moving back to raw comparisons also costs the error of representing $Q$ by $b v$. A constant read contracts perfectly on the quotient and can lose every important distinction.
+
+**A stronger observation for the moving way.** The possible policy dependence of the common mass in the action equation can be removed **on the very same record**. Reverse the two factors and work in landing values $v=Y^\pi u$:
+$$
+        \rho\mathbf1+v=Y^\pi D(r+v),\qquad
+        \rho\mathbf1+u=D(r+v).                                      \tag{188}
+$$
+The second equation recovers the source read. Here $Y^\pi D$ dominates the fixed vector $\min_j D_{ji}$ for **every** current response. Moreover the greedy response at each landing maximizes $b(s'_i,a)D(r+v)$, since the extra $\rho$ is common. Subtract the common row from the landing equation in the proof. Its nonnegative remainder has mass $1-\lambda$ and maximizing over acts preserves the monotone sup contraction. This supplies the policy-independent normalization for (161) without requiring that a landing have the same action shares for every act. No landing-sized solve is needed since (184) is equivalent. In (187) the same argument uses $U^\pi (D\chi)$ with common mass $\min_j (D\chi)_{jl}$ and a fixed set of landing coordinates. For greedy improvement with compressed landing coordinates one needs a common policy attaining every coordinate maximum, as for independently controlled one-hot landing labels. A soft factorization alone guarantees fixed-response contraction only. For movement across rows one needs a common lower envelope on the comparison interval, or an additional changing-normalization argument. Strict contraction for each prefix separately does not give a uniform bound across prefixes. This is the most useful form of the positive read for a shared, fixed-size memory.
+
+### The signed read of 385
+
+Let the lived source feature matrix $X$ and the feature matrix $Y$ at actual next observations with present acts inserted be centered by their **own** column means under a normalized diagonal row weight $W$. Eliminating the average-pay intercept in the unregularized equations gives
+$$
+ A=X^\top W X,\qquad C=Y^\top W Y,\qquad B=X^\top W Y,\qquad
+       (A-B)u=X^\top W r .                                          \tag{189}
+$$
+Take identifiable directions where $A$ is positive definite and check separately that any discarded null directions do not change required next or query values. Whiten with $G=A^{-1/2}BA^{-1/2}$. A fixed-policy evaluation fit is a strict contraction in source RMS exactly when $\|G\|_2<1$. Its inverse noise amplification in those dual norms is $1/\sigma_{\min}(I-G)$, which can be modest even if contraction fails. For all coefficient vectors $u$,
+$$
+                 B^\top A^{-1}B\preceq C,\qquad
+    u^\top(A-B)u=\tfrac12 u^\top(A-C)u+
+                      \tfrac12\|Xu-Yu\|_W^2 .                        \tag{190}
+$$
+The first follows by orthogonal projection of $Yu$ onto the weighted source columns, the second by expansion. Thus $C\preceq A$ suffices for nonexpansion. For strict contraction require a uniform gap, either from smaller landing variance or loss of perfect linear predictability in projection. For invertibility alone a positive lower bound on the symmetric form in (190) suffices. Neither condition requires knowing an entire visitation law. They are tests on the actual moment matrices. Passing them for a fixed way supplies no monotone improvement proof for a collection of signed projections in different metrics.
+
+**Where occupancy enters.** In expectation the present stationary source and its successor with the present action have the same marginal, so matching that joint state-action flow gives $C=A$. Full stationary reweighting is one sufficient way to get this moment equality, when absolutely continuous with respect to the actual design and preserving conditional transition laws. Only second-moment domination after centering is needed for the sufficient test, and the cross moment can be safer still. Exact stationarity need not imply strictness. For example an alternating chain changes the sign of its nonconstant feature, giving norm 1 and an invertible relative equation. Deterministic continuous actions can place all present mass off old action support. Then a density ratio may not exist. Finite feature balance cannot recover the missing factual answer under misspecification. Weights fitted to the very next observations can also change conditional transitions; matrix stability on those rows alone is not an unbiasedness statement.
+
+**A singularity with full support and no coding error.** Consider two physical states $s=\pm1$, stationary uniform with $\mathbb E[s'\mid s]=.725s$, independent of the act. Reward $s$. Old acts choose A or B independently with probabilities .9 and .1. One shared signed feature is $\psi(s,A)=s$, $\psi(s,B)=3s+3$. At any positive coefficient the current greedy act is B at both states. Average-pay action evaluation on the old rows at that response gives, after centering,
+$$
+ A=.9+.1\cdot9+.09\cdot9=2.61,\quad
+ B=.725\cdot1.2\cdot3=2.61,\quad C=9,\quad X^\top Wr=1.2 .            \tag{191}
+$$
+The signed normal equation is inconsistent even at exact population moments. For old acts at the landing the cross term is $.725(1.2)^2=1.044$ and the ratio is .4. Under present stationary traffic $A=C=9$, the ratio .725. Both actions and states had positive old frequencies. This example has no hidden label or missing transition, but its feature span misses the true action-independent differential value on both acts jointly. It isolates off-policy projection failure. A fixed ridge of one on **summed** moments gives coefficient $1.2n$ on $n$ rows with the proportions in (191). Correct arithmetic does not cure it.
+
+For hc_act_v1.py the source and successor features differ from the past-act arm and the rank swaps refresh only part of the record. A useful diagnostic is the centered $A,B,C$ on the same actual pairs separately for stored actions and fully fresh actions, and $\|G\|_2,\sigma_{\min}(I-G)$ and the smallest eigenvalue of the symmetrized $I-G$. Include the actual ridge in $A$ for the implemented linear step, in matching sum or average units. The original raw singular value can also reflect feature scaling, unobserved directions or the intercept. The supplied run does not by itself distinguish these mechanisms. The code's nonlinear action solver is approximate, another possible departure from (161).
+
+### Price of requiring positivity
+
+An exact positive linear read from the same finite rows that preserves constants must use probability weights at every query. To reproduce all linear functions of a feature vector $\psi$, the weighted average of the observed vectors must equal $\psi$ at that query. Therefore it must lie in their convex hull. This condition is also sufficient for a single query. For a positive **projection onto the same span** on a finite design of affine dimension $d$, the hull must be a simplex. Indeed every distinct extreme point can put mass only on copies of itself, giving disjoint independent rows of the projection. Its rank is $d+1$. A spanning hull needs at least $d+1$ extreme points, hence exactly that many. Conversely barycentric interpolation on those $d+1$ vertices is positive, constant-preserving, has that affine span as its range and fixes it. Such a projection still needs overlap for strictness. For soft assignments in (184), exact reproduction of all latent coefficients when the share matrix has full column rank would require $D b=I$. Averages of probability vectors can equal a unit mass only when every positively weighted vector equals that unit mass. With the posterior weighting of (184), genuine overlap thus introduces smoothing. This is the systematic price of dispensing with present occupancy information through this particular positive read.
+
+**Proof status.** PositiveRead.lean checks the latent square decomposition, the reverse evaluation, common lower bound, one-sided contraction and greedy maximum step, the signed second-moment identity and the constants of the singular example. The stationary interpretation, geometry, operator norm, projected residual and implementation diagnostics are by hand. No claim about a mechanism of the measured singularity follows without those measurements.
