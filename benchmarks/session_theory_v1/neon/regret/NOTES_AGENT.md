@@ -1748,3 +1748,47 @@ $$\mathbb{E}\!\left[\sum_{t=0}^{T-1}(G^*(b_t^*) - r_t)\right]
 ### 4. Lean vs Hand
 - **Proved in Lean (`WriteWorth.lean`, zero sorries, standard axioms):** `honest_write_act_telescope`, `write_loss_nonneg_jensen`, `believed_three_term_telescope`, `flipped_belief_witness`, `approx_450_telescope`, `wishful_and_untried_act_witness`, `xor_1bit_encoder_sum_le_four`, `xor_two_body_no_lookahead_lower`.
 - **By hand:** Conditional-independence check giving $b_{t+1}^{\text{pre}} = \text{BayesUpdate}(b_t^{\text{hon}}, s_t, a_t, y_t)$, Hellinger/Pinsker sums inside `approx_450_telescope`, and the recurring-XOR positive case with tagged beliefs.
+
+
+---
+
+## 34. Recurring XOR Under One Stochastic Rule — Exact Pay, Saddle vs Trap, Scaling, and 455 Split (`9d3e5db6`, Theory Only)
+
+**Audit of 456's table:** Mostly solid. Two tightenings: (i) row 3 ("constant is exponential in $d$ and must be") holds for many/continuous acts (or $A = d+1, D = d$ in 453), whereas for fixed few acts $A$ or 454's common slack space it is polynomial in $d$ ($\binom{d+A}{A}$ or $d+2$), and row 3 also needs finite $D$, exact lived one-step laws, and realizability ($\epsilon$ adds $6\epsilon T$); (ii) the prose "All rows but the first describe existence" overlooks that rows 5, 6, 7 are failure/lower-bound rows too (and row 6's $T$ multiplier applies to $G$-moving rows $R_G \ll 1$; non-$G$-moving rows cost $\sqrt{T R_{\perp}}$).
+
+**Guesses (stated before proof):**
+1. At neutral safe pay $c = 1/2$, "keeps nothing, stays safe" is a **strict saddle** for $k = 1$ (inside a flat manifold) and a **degenerate degree-$(k+1)$ saddle** for $k \ge 2$; once safe pay strictly beats blind guessing ($c \in (1/2, 1)$), every interior "keeps nothing, stays safe" point becomes a **true local maximum** (trap).
+2. Escape time blows up **exponentially in $k$** ($\Omega(\epsilon^{-(k-1)})$ deterministic, $\Omega(\epsilon^{-2k})$ noisy) and **exponentially in $m$** if $m - k - 2$ stochastic carry steps start forgetful ($\rho^{m-k-2}$), or $\Theta(m)$ to $\Theta(m^3)$ rows even with perfect carry depending on score/return variance.
+3. Under 455's account, **100% of the fault sits in the write term** ($\text{ActShortfall} = 0$), yet at $c = 1/2$ a dead reader's rising $\text{ActShortfall}$ **exactly cancels** the writer's falling $\text{WriteLoss}$ at first order; at $c > 1/2$ even $\text{WriteLoss}$ itself is flat inside the basin.
+
+### 1. Exact Expected Episode Pay (`RecurringXorSaddle.lean`: `xor_exact_pay`, `parity_correlation_step`, `idle_correlation_step`)
+Smallest recurring XOR ($k = 1$): row 0 shows fair $Z \in \{0, 1\}$, writer sets 1-bit $M \in \{0, 1\}$ with $w_z := P(M = 1 \mid Z = z)$; row 1 shows $Y = \theta \oplus Z$ ($\theta$ fair, independent), reader picks risky (pay $\theta$) with prob $p_{m,y}$ or safe (pay $c \in (0, 1)$). Write $\bar{w} = \frac{w_0+w_1}{2}$, $\Delta w = w_1 - w_0$, $\bar{p}_1 = \frac{p_{10}+p_{11}}{2}$, $\bar{p}_0 = \frac{p_{00}+p_{01}}{2}$, $\Delta p = (p_{10} - p_{11}) + (p_{01} - p_{00})$. Summing all 8 outcomes gives **EXACTLY** (`xor_exact_pay`, Lean):
+$$J(w, p) = c + \frac{1 - 2c}{2}\Big(\bar{w}\,\bar{p}_1 + (1 - \bar{w})\,\bar{p}_0\Big) + \frac{1}{8}\,\Delta w \cdot \Delta p, \qquad J^* = \frac{1 + c}{2}.$$
+For **$k$ bits combined** ($Z_1, \dots, Z_k$, then $Y = \theta \oplus Z_1 \oplus \dots \oplus Z_k$) through arbitrary 4-parameter stochastic 1-bit writes $w^{(j)}_{m,z}$ plus **$D = m - k - 2$ idle carry steps** with persistence $\rho_t = r_{t,1} - r_{t,0}$, induction (`parity_correlation_step`, `idle_correlation_step`, Lean) shows the final parity correlation $\Delta W := P(M_{\text{end}} = 1 \mid P_k = 1) - P(M_{\text{end}} = 1 \mid P_k = 0)$ collapses to the exact monomial:
+$$\Delta W = \Delta w_1 \left(\prod_{j=2}^{k} d_j\right)\left(\prod_{t=1}^{D} \rho_t\right), \qquad d_j := \frac{(w^{(j)}_{01} + w^{(j)}_{10}) - (w^{(j)}_{00} + w^{(j)}_{11})}{2} \in [-1, 1],$$
+giving the exact same $J_{k, D}$ with $(\bar{w}, \Delta w)$ replaced by $(\bar{W}, \Delta W)$.
+
+### 2. Classification of "Keeps Nothing, Stays Safe" (`saddle_at_half`, `local_max_above_half`, `corner_saddle_above_half`, Lean)
+- **Neutral safe pay $c = 1/2$:** The linear term vanishes ($J = \frac{1}{2} + \frac{1}{8}\Delta W \cdot \Delta p$). The sets $\{\Delta W = 0\}$ and $\{\Delta p = 0\}$ are flat manifolds ($J \equiv 1/2$).
+  - At $k = 1, D = 0$: $(\Delta w = 0, p = 0)$ is a **strict saddle** in probability coordinates ($\pm \epsilon^2/4$ along aligned/anti-aligned rays). In softmax/logit coordinates ($p = \sigma(\beta)$), the saddle eigenvalue scales as $p_0(1 - p_0)$ and flattens to $0$ as $p_0 \to 0$.
+  - At $k \ge 2$ (or $D \ge 1$ separate params): **degenerate higher-order saddle** of degree $N = k + 1 + D \ge 3$ (gradient AND entire Hessian are identically zero).
+- **Strict safe margin $c \in (1/2, 1)$:** Every **interior** "keeps nothing, stays safe" point ($w_0 = w_1 = \bar{w} \in (0, 1)$, $p = 0$) is a **TRUE LOCAL MAXIMUM** on the open neighborhood $|\Delta w| < 4(c - 1/2)\min(\bar{w}, 1 - \bar{w})$ (`local_max_above_half`, Lean: $J \le c$ everywhere in the ball, with strict $J < c$ whenever any $p_{my} > 0$, flat $J \equiv c$ at $p = 0$). Only the two degenerate corners $w_0 = w_1 \in \{0, 1\}$ (one memory state unvisited) are saddles ($J = c + \frac{1-c}{4}\epsilon^2$, `corner_saddle_above_half`, Lean).
+
+### 3. Escape-Time Scaling With $k$ and $m$ (`power_law_escape_time_discrete`, Lean + hand)
+- **Scaling with $k$ (bits combined, $c = 1/2$, starting at distance $\epsilon$):**
+  - $k = 1, D = 0$ (strict saddle): deterministic ascent $\dot{x} \propto \eta x$ escapes in $O(\frac{1}{\eta}\log(1/\epsilon))$ episodes.
+  - $k \ge 2$ (degree $N = k + 1$): exact discrete-time gradient ascent $x_{t+1} \le x_t + \alpha x_t^k$ obeys $x_0^{-(k-1)} - x_T^{-(k-1)} \le T (k - 1)\alpha$ (`power_law_escape_time_discrete`, Lean), forcing **$T_{\text{esc}} \ge \frac{\epsilon^{-(k-1)} - x_*^{-(k-1)}}{(k-1)\alpha}$ — exponential in $k$**! Under noisy episodic REINFORCE (gradient signal $\Theta(\epsilon^k)$ vs $\Theta(1)$ episode variance), SNR $\ge 1$ takes **$\Theta(\epsilon^{-2k})$ episodes**. (With $k$ parallel bit slots instead of 1-bit parity, the parity term is still degree $k + 1$ AND each of $2^{k+1}$ reader entries gets diluted by $2^{-k}$, forcing $\Omega(2^k)$ episodes even with a perfect writer.)
+- **Scaling with $m$ (episode length):**
+  - With $D = m - k - 2$ stochastic idle carry steps of shared persistence $|\rho| < 1$: signal scales as $\rho^D$, so escape takes **$\Omega(\rho^{-(m-k-2)})$** episodes deterministic / **$\Omega(\rho^{-2(m-k-2)})$** noisy (**exponential in $m$**; or $\epsilon^{-(m-3)}$ with separate carry params).
+  - Even with perfect carry ($\rho \equiv 1$): each episode costs $m$ rows ($\Omega(m)$ rows); updating a shared rule on all $m$ rows with episode return multiplies gradient variance by $\Theta(m)$ ($\Theta(m^2)$ rows); if pay repeats $m - 2$ times and reveals $\theta$ on row 2, $Z$ gains only $1/4$ against $\Theta(m)$ return variance from $\theta$, taking $\Theta(m^2)$ episodes = **$\Theta(m^3)$ rows**.
+- **At $c \in (1/2, 1)$ (interior trap):** deterministic ascent **never leaves** ($T_{\text{esc}} = \infty$); baselined REINFORCE at $p = 0$ also freezes ($T_{\text{esc}} = \infty$), while unbaselined diffusion must cross $|\Delta W| > 2c - 1$ simultaneously across $k$ dimensions while $p$ decays exponentially at rate $c - 1/2$.
+
+### 4. 455 Account: Write Term vs Act Term (`write_act_split_half`, `write_act_basin_above_half`, Lean)
+- **At $c = 1/2$, for ALL $(w_0, w_1, p) \in [0, 1]^6$ (`write_act_split_half`, Lean):**
+  $$\text{WriteLoss}(w) = \frac{1 - |\Delta w|}{4}, \qquad \text{ActShortfall}(w, p) = \frac{2|\Delta w| - \Delta w \cdot \Delta p}{8}, \qquad \text{WriteLoss} + \text{ActShortfall} = \frac{3}{4} - J(w, p).$$
+  (Same formula with $\Delta W$ for general $k, D$.) At "keeps nothing, stays safe" ($\Delta w = 0, p = 0$): **100% of the fault sits in the write term** ($\text{WriteLoss} = 1/4$, $\text{ActShortfall} = 0$). Yet moving $|\Delta w| = \epsilon > 0$ while the reader is dead ($\Delta p = 0$) lowers `WriteLoss` by $-\epsilon/4$ and **raises `ActShortfall` by the exact same $+\epsilon/4$**: lived pay sees only their sum, so the two cancel identically!
+- **At $c \in (1/2, 1)$ inside the basin (`write_act_basin_above_half`, Lean):** $\mathbb{E}[V^*(b^{\text{hon}})] \equiv c$ identically, so **100% of the fault sits in $\text{WriteLoss} = \frac{1-c}{2}$** (zero slope even for an oracle Bayes-optimal reader with $\text{ActShortfall} \equiv 0$!) and $\text{ActShortfall}(w, 0) = 0$.
+
+### 5. Lean vs Hand
+- **Proved in Lean (`RecurringXorSaddle.lean`, zero sorries, standard axioms):** `xor_exact_pay`, `parity_correlation_step`, `idle_correlation_step`, `saddle_at_half`, `local_max_above_half`, `corner_saddle_above_half`, `write_act_split_half`, `write_act_basin_above_half`, `power_law_escape_time_discrete`.
+- **By hand:** Softmax Fisher $p_0(1-p_0)$ flattening, noisy REINFORCE SNR variance scaling ($\epsilon^{-2k}$, $\rho^{-2D}$, $m^2$/$m^3$ rows, $2^k$ parallel-slot dilution), and unbaselined diffusion across the $c > 1/2$ barrier.
