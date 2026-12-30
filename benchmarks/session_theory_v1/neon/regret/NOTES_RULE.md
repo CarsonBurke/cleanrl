@@ -3678,3 +3678,177 @@ The better deterministic constant earns $1/2$, the other $1/4$, and the best mix
 The qualifier **stationary one-code** is essential. An accessible time parity or last-act bit gives a deterministic alternating sequence with mean $3/4+1/8=7/8$. More generally for any fixed finite life, a randomized mapping over a finite code can be averaged over advance independent tables of acts by time and code, leaving at least one deterministic time-dependent table as good in expectation. The table and clock need not fit the memory. If the honest sufficient belief about the hidden state is part of the allowed read, the previous act already changes that belief here. The example is then no longer a single-cell comparison. It is a price of the stationarity and memory restriction, not a general advantage over exact belief control.
 
 **Proof status.** GreedyRead.lean checks the act and lifetime inequalities given contrast bounds and 304, the switch and later-value telescopes, margin comparison, alternating posterior mass arithmetic, binary flip price, conditional split (116) given the retention inequality, mixture pay and the two-place numbers. ControlledForgetting.lean supplies the original finite 304 result. The policy and conditioning interpretations, TV and information inequalities, probabilistic counts and limits, density and smooth expansions and the minimality argument are by hand. No simulation.
+
+## After 375. Predictions before derivation
+
+1. Recurring belief states will not be sufficient. I expect a useful class when supported rows identify *controlled* mean pay and landing at every decision through a common law, including rows of scarce actions, and the return from one decision to the next forgets enough of its starting point. I predict a one-record bound with no unknown value error from a flow comparison or a factored return identity. I will try to make an early compulsory or immediately favorable row teach the continuation at another recurring instance without ever planning in a fitted world. For noisy bounded rows I expect at worst order $\sqrt T$ on a covered fixed-dimensional class, and a smaller order away from ties. I will keep the comparison to Bayes distinct from comparison to a told parameter.
+2. At a closed birth record that gives exactly the same likelihood to two possible continuations, neither evidence nor the write prices on that record can break a strict preference that never leaves. I predict the smallest failure is one public place and one hidden bit with a safe row that never reveals it. I will distinguish the necessary condition on the birth **read of the law** from an honest prior on physical facts that is already correct. A mistaken prior need not be the reason for the failure.
+
+
+**Sharper rival for the upper bound.** I will separate the public times of successive decisions from what an act changes between them. If their timing and the next public problem are autonomous, a fitted bias on the intervening belief states should need only an observed pay and transition equation stopped at the next public decision. I predict a comparison to an agent told the shared body law, yet still ignorant of each new hidden bit, will upper bound the loss to Bayes. Conditional forecast KL on the actual occupied rows should control all propagated errors under an explicit domination of the missing comparisons by the lived ones. I expect the propagation to need an extra overlap test if a future visit is estimated before its data arrive.
+
+**Sharper rival for the lower bound.** In a family with just two nearby possible shared landing laws, suppose an immediately favorable kind of offer occurs with a small fixed positive frequency. It should eventually identify the right sign on all offers. I predict the greedy read still loses order $\sqrt T$ to Bayes in the worst member, even with the correct prior, all comparisons covered and no compression. I will seek a polynomial lower certificate for the value, without prescribing any informative acts or comparison schedule. The still simpler absorbing birth case should lose linearly without that favorable kind.
+
+
+**Chosen proof test.** I predict the error of a tail fit frozen at the decision can be bounded with the actual subsequent row information, even though the posterior changes before those rows occur. For a common independent exit of chance $\delta$, summing the discrepancy of later and decision-time posteriors should cost at most $1/\delta$ times the total row information by counting how many times each increment survives. For a two-type posterior $p$, I will test $p^2-1/8$ as a lower value certificate. I predict conditional variance of a single Bernoulli update suffices to verify it where the current mean is negative.
+
+### A life of recurring offers with a common continuation law
+
+**Result.** There is a class with a single evolving record, a finite memory independent of the length of life in exact numbers, and worst-case expected loss $\Theta(\sqrt T)$ **against Bayes** for the greedy read. This holds with genuine uncertainty about the landing of a belief and no term for unknown continuation quality. The lower bound is for that read, not for every agent. The comparison agent is Bayes itself. There is no positive lower bound against it for an unrestricted class of agents containing it.
+
+**Class.** There is a fixed unknown type $\xi$ with a proper prior. It governs all rows, and all evidence for it survives across offers unless lost by the write. Finite support suffices. Use the following hypotheses.
+
+* At each decision a public offer $x$ arrives. For each available act $a$ there is a known payment offset $b(x,a)$ and a shared controlled row class $j=j(x,a)$. Conditional on $\xi$, the law $K_{\xi,j}$ of the remaining pay and the landing $z$ depends only on $j$. This is a property of the bodies under comparison. It is not a procedure for choosing a feature map. Total one-row payments are in $[-1,1]$.
+* The landing includes the **local posterior summary** of a hidden variable of the problem. It can be a function of the actual sensor and pay, with additional raw evidence included in the row law for updating the common type. On the intervening rows this summary and the public place form a finite sufficient state $z$ given $\xi$. These rows have either compulsory acts or a common immediate maximizing response identifiable from $z$. Conditional on $\xi,z$ their later state law is independent of that response. Denote the observed row law including pay at this response and next state by $K_{\xi,z}$. A wrong implementation of that response is not assumed free. This theorem uses the common maximizing response. One can also allow a known act-dependent recoding of observations leaving the later law unchanged.
+* There is at least one intervening row. After each such row an independent public event with chance $\delta>0$ brings the next offer, otherwise the intervening law continues. These events are independent of the other row innovations, type and actions. The offer sequence is autonomous, for example an observed exogenous Markov chain, with fresh draw conditional on its public past independent of the type and the remaining record. Thus the law of the **times and public contexts of all decisions** is the same for the comparison and the reader. No return to the simulator's initial state, intervention on the process, or restart of any estimate is made. The chance $\delta$ is physical and common across the class. There is no discount or chosen length.
+* Given the shared type, the next offer needs no private carry from the preceding one. No more than one decision **affecting subsequent evidence or state rewards** is made between successive offers. The shared type may still be learned on any intervening row. This control restriction, not recurrence alone, is what removes circular policy evaluation. The class does not include arbitrary chains of decisions affecting each other's costs or holding times.
+
+**Reader.** Carry the current observed state including $z$ where present and the posterior weights of the common versions. For each observed row multiply by its own conditional likelihood and normalize. Include the issued act in the conditioning. Use the same posterior means of the observable pay and landing laws throughout. In particular, for an issued decision update using the landing of the **local** summary, not a target involving the common weights that are being updated. This separates two beliefs without adding an independent worth target. A point mass or an exact sufficient count can replace an already identified version. No candidate grid, fictitious visits or sampled body is used. For $L$ possible types and $m$ intervening states, a supplied finite-law family needs $L$ weights plus the local state, with at most an $m$ by $m$ solve for the read. For a small body these are just finite sums. The model family and prior are data of the Bayes problem. There is no claim of identifying a useful family from size alone.
+
+At a decision use the current factual means $\tilde r,\tilde P$ on the intervening rows. Here $P$ contains only transitions still intervening, hence row sums $1-\delta$. With a compressed write require that the represented law remains a mixture in this class. Read
+$$
+ (I-\tilde P)\tilde h=\tilde r,\qquad
+ \tilde q(x,a)=b(x,a)+\tilde r_j+\tilde P_j\tilde h . \tag{121}
+$$
+Here $P_j$ is the distribution of the first landing, of mass one. The act is the maximizing read of these pay and landing facts. The inverse is the ordinary linear worth read of the intervening rows, as in 340. There is no maximization inside it. Indeed it is just the paid moment equation on those rows with the next offer as the common reference. An additive average rate and the next-offer level would shift the two readings by quantities common to all acts, since the exit and next context laws agree. Old decision frequencies never enter this equation. The belief updates on every actual row, including while the answer is delayed. Equation (121) is a plug-in read, not a Bayes prediction of the nonlinear inverse or an evaluation of alternative information purchases.
+
+This gives one way in which common short evidence can pay over long stretches. On a chain with compulsory intervening rows, the pay law at one state and the transition law at another need not be observed on the same stretch. Their moment equations propagate the information to a common starting comparison. If similar problems share only a name but not the controlled laws, the following bound does not apply.
+
+### The bill with observable row indices
+
+Put $H=1/\delta$ and $D=1+H$. A block is one offer and the intervening rows before the next. Let $i(t)$ be the decision starting the current block, $k_t$ the row class actually occupied ($j$ or $z$), $\mu_t$ the full posterior just before the row and $\bar K_{t,k}=\mathbb E_{\mu_t}K_{\xi,k}$. The reader may carry a compressed $\tilde\mu_t$ and hence $\tilde K_{t,k}$. Define
+$$
+ \begin{aligned}
+ I_T&=\sum_{t<T}\mathbb E\,{\rm KL}(K_{\xi,k_t}\Vert\bar K_{t,k_t}),\\
+ W_T&=\sum_{t<T}\mathbb E\,{\rm TV}^2(\bar K_{i(t),k_t},\tilde K_{i(t),k_t}),\\
+ E_T&=\sum_{t<T}\mathbb E\,{\rm TV}^2(K_{\xi,k_t},\tilde K_{i(t),k_t}).
+ \end{aligned} \tag{122}
+$$
+$I_T$ is conditional forecast excess log loss on actual rows, equal to information about the type by the chain rule. It is at most the prior entropy for discrete types. $W_T$ is a **write discrepancy on those same row classes**, comparing two factual forecasts made at the block's start before either saw the later rows. It is zero for the exact common posterior. It is bounded by half the sum of the corresponding posterior KLs by data processing. It is not asserted equal to 304's exact write term. $E_T$ measures all factual errors of the decision-time read on later occupied rows. These are expectation bounds, not requests for the reader to know the true type or store another filter.
+
+For each arriving offer index $i$ condition just **before** seeing the public draw, including the current common posterior. Let $p_{ij}$ be the conditional probability that the actual read uses row class $j$ and $c_{ij}$ the probability that some available act uses $j$. These are frequencies over the given offer law. Require $c_{ij}\le\kappa p_{ij}$ when $p_{ij}>0$, $\kappa\ge1$. Count the missing opportunities by
+$$
+ U_T=\mathbb E\sum_{i<T:\,{\rm offer}}
+ \Pr_x\{\exists a:\ p_{i,j(x,a)}=0\mid\text{past before offer}\}.
+$$
+This conservative remainder concerns facts with no exposure under the current read anywhere in the current context distribution. They might have had exposure in the past. A fixed public subset on which a row type is always used gives coverage for it immediately. For iid offers with minimum positive atom $\alpha$, a deterministic reader has $\kappa\le1/\alpha$ on its exposed classes. There is no inverse probability of an artificially varied act. The comparison errors for a shared class must be the same across offers given this past. In particular no unaccounted dependence of the fitted class law on the new offer is allowed.
+
+For all $T$ and exact local summary, let $\mathcal L_T$ be the difference between Bayes expected total pay on the full record and expected pay of the read. Then
+$$
+ \boxed{\quad
+ 0\le\mathcal L_T\le
+  2H+2D U_T+4D^{3/2}\sqrt{\kappa T(E_T+H)},\qquad
+ E_T\le \tfrac32 D I_T+3W_T .
+ \quad} \tag{123}
+$$
+Equivalently add separate square-root bills using $3W_T$ for writing, $3DI_T/2$ for visited facts and $H$ for the unfinished stretch. If the smallest strictly suboptimal **whole-block** gap given the type is at least $\gamma>0$, replace the square-root term in (123) by $16\kappa D^3(E_T+H)/\gamma$. With finite entropy, exact writes and no missing classes this is bounded uniformly in the life length. The numerical constants are upper bounds.
+
+**Proof, comparison and propagation.** Give a comparator the common type but no extra information about the current local hidden variable. This can only increase its expected pay above Bayes. At fixed type $h_\xi=(I-P_\xi)^{-1}r_\xi$ is the expected total intervening payment at the common optimal responses. It is bounded by $H$ as is $\tilde h$. With type known, later public context and duration independent of the act, the best whole-block mean dominates the conditional mean of every strategy in that block. This comparison remains valid when Bayes changes future actions to exploit learning. Both agents face the same law of arriving contexts through time $T$. Replacing a truncated last block by its full mean costs at most $H$ in expectation per agent by the remaining geometric duration. This is an endpoint estimate, not a simulated continuation.
+
+Write $e_j$ for the true minus read whole-block mean for class $j$ at this decision. Public offsets cancel. Put $d_k=r_{\xi,k}-\tilde r_k+(P_{\xi,k}-\tilde P_k)\tilde h$. The exact error equations are
+$$
+ h_\xi-\tilde h=d+P_\xi(h_\xi-\tilde h),\qquad
+ e_j=d_j+P_{\xi,j}(h_\xi-\tilde h).
+$$
+Each $|d_k|\le 2D\,{\rm TV}(K_{\xi,k},\tilde K_k)$ by the range of pay plus next read, zero read on exit. For class $j$ the error is consequently a sum of these residuals weighted by expected visit counts starting with that offer, of total mass $D$. Weighted Cauchy gives
+$$
+ e_j^2\le4D^3\,\mathbb E_{\xi,j}\sum_{\rm block}
+             {\rm TV}^2(K_{\xi,k_t},\tilde K_{i,k_t}). \tag{124}
+$$
+Here and below (124) need only be applied to **issued** classes. There is no comparator visitation assumption on inaccessible tail states.
+
+Conditional on the type and the pre-offer past, the whole-block deficit $\Delta$ is at most $|e_{\rm best}|+|e_{\rm issued}|$ by the fitted preference. Where every compared class is exposed, its conditional second moment with that indicator is at most $2\sum_j(c_{ij}+p_{ij})e_j^2$ over exposed classes, at most $4\kappa\sum_j p_{ij} e_j^2$. This step uses autonomy of the context draw. Apply (124) only after this transfer. Sum over offer times, charging at most $H$ for unobserved squared TVs after the last observed row since each is at most one. This proves the bound $16\kappa D^3(E_T+H)$ on summed covered squared deficits. Cauchy with at most $T$ offers or $\Delta\le\Delta^2/\gamma$ gives the two rates. Uncovered offers cost at most $2D$ each. The argument uses the information reaching the read on the issued record only.
+
+**Proof, moving facts.** Split the distance in $E_T$ at $\bar K_{t,k_t}$ and $\bar K_{i(t),k_t}$. The first squared distance sums to at most $I_T/2$ by Pinsker. The third sums to $W_T$. For the middle, contraction of TV under a row kernel bounds the distance by $\operatorname{TV}(\mu_t,\mu_{i(t)})$, even on a data-selected class. Sum expected squared distances using
+$$
+ \sum_{t<T}\mathbb E\,{\rm KL}(\mu_t\Vert\mu_{i(t)})\le H I_T. \tag{125}
+$$
+Indeed the log posterior ratio of the realized type from the decision to just before row $t$ is the sum of earlier row log likelihood ratios in that block. Conditional expectation given the observed history is the KL on the left. A completed offer innovation appears in at most $H$ later rows on average. An intervening innovation appears in at most $(1-\delta)H$ later rows on average. Conditional on the earlier **observed history before the innovation**, the expected multiplicity is independent of the innovation and type, by the common independent exit law and the remaining length of life. Exit indicators themselves cancel in the likelihood ratio. Hence even though individual log ratios are signed, their weighted expectation is the nonnegative conditional information times that expected multiplicity. This proves (125) without conditioning on an adaptive future design. Pinsker and $(x+y+z)^2\le3(x^2+y^2+z^2)$ give (123). If exit depends on pay or on the type, this proof of (125) cannot just be reused.
+
+### A covered lower bound to Bayes, not to the told law
+
+**Rival for a nontrivial summary.** I expect the lower bound even when both the scale of the later payment and the frequency of an informative landing are uncertain at birth. A first completed stretch should identify the scale but need not say anything about the landing frequency. I will condition the lower certificate on such an actual first stretch.
+
+Take $\delta=1$, so there is one intervening row. The two stationary unknowns are independent. The pay scale $b$ is equally likely $1/2$ or 1. A sign $\xi$ has probability $p_0=2/5$ of being positive. The active class has an informative landing with probability $\lambda_\xi=(1+\epsilon\xi)/2$, $0<\epsilon\le1/2$. Each offer has an independent fair local sign $S$. On an informative landing the observed signal discloses $S$, otherwise it is blank. The passive class always gives a blank. Thus $z=\mathbb E[S\mid\text{signal}]$ takes values $-1,0,1$. At the intervening row the act is a sign $a$ and the payment is $baS$. It discloses the scale and the local sign for either act. Given the local posterior, the fitted mean pay is $\bar b\,a z$. The unresolved tie has no effect on inference or expected pay. No extra observation has been added to obtain information.
+
+Public offers are iid of three kinds. The passive immediate pay is zero. Active immediate pay is $+1/2,-1,-1/2$ on the favorable, unfavorable and ordinary kinds, of probabilities $\alpha,\alpha,w=1-2\alpha$, respectively. Here $\alpha=1/8000000$ is fixed for the entire family. The small number only makes the lower-bound constants easy. It is an exogenous population frequency. The first two kinds give strict opposite greedy choices for every posterior because the mean later payment advantage lies between zero and $3/4$. Consequently both row classes have $p_{ij}\ge\alpha$, even at birth, and actual informative landing outcomes recur. The uncertainty in the landing law is learned by the observed active-row likelihoods. The unknown intervening pay is learned from its actual pay rows. A single stretch identifies $b$. All subsequent stretches still share the uncertain landing frequency. The prior has at most four atoms and (123) is $O(\sqrt T)$ uniformly in $\epsilon$.
+
+On the event of a first ordinary offer and $b=1$, probability $w/2$, the greedy first choice was passive, since the posterior mean intervening pay increment was strictly below $1/2$. At its end $b$ is known and $p=p_0$ unchanged. To lower bound the gap it suffices to consider the conditional remaining problem there. The full Bayes value is at least the value of keeping the original first stretch and taking the optimal continuation. On all other records the optimal continuation cannot be worse. No comparator was told $b$.
+
+**Value certificate.** For $n$ remaining offers with scale known to be one subtract the expected contribution of favorable offers at the active mean and zero on unfavorable offers, namely $n\alpha(1/2+\bar\lambda)$ with $\bar\lambda=(1+\epsilon(2p-1))/2$. Divide the remainder of the full Bayes value by $w\epsilon/2$ and call it $U_n(p)$. The benchmark being subtracted is affine in the posterior. It is not assumed that Bayes must take the same acts on the extreme offers. The optimality inequalities give $U_n(p)\ge0$ by induction using the extreme payments and the available zero ordinary contribution. For a second inequality use the active contribution to the ordinary maximum. The favorable term has the same posterior update $p'$ as the active ordinary term. The unfavorable zero term keeps the old prior. Hence for $n\ge1$,
+$$
+ U_n(p)\ \ge\ 2p-1+(1-\alpha)\mathbb E U_{n-1}(p')+\alpha U_{n-1}(p). \tag{126}
+$$
+Here $p'$ is the posterior after an active row. The held type is the only unresolved variable. The likelihood gives
+$$
+ \mathbb E p'=p,\qquad
+ \mathbb E(p'-p)^2=\frac{4\epsilon^2p^2(1-p)^2}{1-\epsilon^2(2p-1)^2}.
+$$
+This lies below $\epsilon^2$ and is at least $16\epsilon^2/81$ on $[1/3,2/3]$.
+
+Set $g(p)=p^2-1/8$. For every $n$,
+$$
+                 U_n(p)\ge n g(p)-4/\epsilon^2. \tag{127}
+$$
+For $n\epsilon^2\le4$ or $g\le0$ this follows from nonnegativity. Otherwise apply (126) to the preceding lower bound. It suffices that $g-(2p-1)\le (1-\alpha)(n-1)\mathbb E(p'-p)^2$. The left side is $(1-p)^2-1/8$, nonpositive from $p=2/3$ onward. Else $g>0$ gives $p>1/3$. The left side is at most $4/9$ and the right side at least $(1-\alpha)3(16/81)>4/9$. This proves the certificate without a schedule or an act selected from an information price.
+
+**Greedy upper certificate on the same scale.** The difference in the two ordinary reads is $\epsilon(2p-1)/2$ by the observed-law pay and landing equations. Until the posterior first reaches $1/2$ only favorable offers change it. The stopped posterior is a bounded martingale with expected summed squared increments at most $n\alpha\epsilon^2$. On hitting, its squared displacement is at least $1/100$. Thus the hit probability is at most $100 n\alpha\epsilon^2$. Before a hit the normalized ordinary gain is zero. After a hit it is at most one per future offer in conditional expectation, since the next public kind is independent. The two extreme contributions match the subtracted benchmark in expectation. The greedy normalized excess is therefore at most $100n^2\alpha\epsilon^2$.
+
+Take any integer $n\ge1600$, $T=2(n+1)$ and $\epsilon^2=400/n$. Then (127) gives at least $n/40$ at $p_0$, while the greedy normalized value is at most $n/200$. Restoring the first-stretch probability and the normalization,
+$$
+             \mathcal L_T\ \ge\ (w/2)(w\epsilon/2)(n/50)
+                         =w^2\sqrt n/10 . \tag{128}
+$$
+This is a worst-member rate with a fixed offer distribution and two increasingly close possible landing laws. The reader has the correct prior on each member. For a fixed positive separation the gap version of (123) is bounded in $T$. One cannot infer square-root growth forever on a single separated body.
+
+### Birth, and why recurring places are insufficient
+
+**In the same class.** My rival for removing exposure is a linear loss on two unknown landing laws even when all factual likelihoods and local posterior writes are exact. Keep only ordinary offers and known scale one. Now $\lambda_\xi$ is 1 or 0 with birth chance $2/5$ of 1. Every passive stretch has exactly the same likelihood under both. The active immediate mean is $-1/2$ and its fitted landing contribution is $2/5$. The passive comparison is zero. Thus every actual stretch is passive, the global posterior stays fixed and the same unresolved local state recurs. There is no lost observation at a write. For $n$ full stretches the reference value is
+$$
+                    V_n=\max(0,n/5-3/10). \tag{129}
+$$
+Indeed a first active stretch, if any, separates the types by its landing. Its expected total is $-1/10$, and each later stretch has optimal expected contribution $(2/5)(1/2)=1/5$ before averaging over the two resolved continuations. The bound is attained in the value recursion, whose other branch is $V_{n-1}$. This loss equals the Bayes advantage over the locked read. The unexposed class in (123) is real. In contrast, if the prior already puts more than half its mass on the informative type the comparison is strict in the other direction. That is a **different** population. Changing an honest prior on the first population would be unjustified.
+
+**Minimal public interface.** Collapse to one public place, a permanent fair hidden bit, neutral pay zero, other pay $+1$ or $-2$ according to the bit. For a read with exact physical facts frozen at their posterior mean, or an unlearned zero continuation on unvisited resolutions, the latter comparison is $-1/2$ forever. On the neutral record the posterior and every occupied likelihood are exact. There is no state merge, covariance drop, lost score direction of an occupied distinction, supported Bellman miss or local gain from switching under that read. It does **not** have zero 304 act loss or zero comparison error against the unknown optimal continuation. No counterexample is possible if those too are required to vanish. The exact total loss to Bayes is
+$$
+                    \max(0,(T-2)/2).
+$$
+At any first nonneutral row the expected pay is $-1/2$ and every later row has expected optimal contribution $1/2$ after resolution. This is the one-place stationary physical special case of the persistence comparison following (43). One act cannot disagree, and one known latent possibility removes this learning issue. If a common scalar average equation is required even **after** resolution, the permanent example can have different class gains. The one-public-place renewal body of 351 avoids that issue and gives $(T-2)/15+1/30$ at $T\ge2$.
+
+**Necessary birth condition.** In a time-homogeneous reader without a bypass, consider the closed set of records generated by a strict current preference. If all these observations have identical likelihood under the disputed laws, there can be no revision of their odds from this record alone. If the complete read state is unchanged and that preference is strict, induction makes departure impossible. In a larger recurrent set there must be an accessible change in the comparison, through another context or a linked law whose likelihood differs, or a birth read already allowing departure (equality also needs a tie convention). For the one-place fixed neutral state this last condition is literal. Its prior score difference including the *represented* continuation cannot be negative. In the permanent example this means the mean landing contrast represented at birth must be at least $1/2$, strictly more for a tie-independent escape. This is a condition on a proposed read, not a bonus to install. Mere positive posterior mass on the better possibility fails. In particular the physical prior above is already correct.
+
+If the bit is instead fresh on every nonneutral use, the entire neutral record and first nonneutral payment law agree, yet the latter course can only lose in expectation. With no birth distinction between these two laws and probability $q$ of any departure by $T$, loss is at least $(1-q)(T-2)/2$ under persistence for $T\ge2$ and $q/2$ under freshness. A fact about **how a resolution persists and can be used** is missing. On the covered offer class another kind of problem supplies the disputed landing fact on actual visits. This explains exactly what this class obtains from recurrence and what it still assumes.
+
+### Charging each erasure once
+
+**Rival for tightening the write term.** The discrepancy $W_T$ can count a forgotten fact on every future visit even if later rows cannot expose it. I predict that keeping all information only **within** the currently priced stretch in the accounting, then charging one entropy loss when it ends, gives another bound with no lifetime multiplier on the lost bits. I will separate the error of interpreting the surviving code.
+
+Take a finite type. Introduce a comparison signal $F_t$ for analysis only. At an offer this contains the actual stored state, including the current public state. Within the stretch keep this signal and all subsequently observed rows until the next offer. Track the actual row index for the conditioning. The code and any permitted act inputs are functions of this signal. Include private coins independently if necessary. Include the public memory needed for the autonomous context law and assume the new offer contributes no extra type information conditional on that public memory. Let $\nu_t=\Pr(\xi\mid F_t)$ and $\nu_t^+$ be its update through the observed row. At a new offer $F_{t+1}$ reduces the preceding fine signal to what the agent really kept. No erasure need be made at an unfinished terminal stretch. Define
+$$
+ \begin{aligned}
+ J_t&=\mathbb E\,{\rm KL}(\nu_t^+\Vert\nu_{t+1}),\\
+ C_T&=\sum_{t<T}\mathbb E\,{\rm TV}^2(K_{\nu_{i(t)},k_t},\tilde K_{i(t),k_t}).
+ \end{aligned}
+$$
+Here $K_{\nu,k}$ is the row mixture. Between offers $J_t=0$. At returns it is exactly the information about the shared law lost in reducing the accumulated signal to the actual next code. It includes any information lost *during* the stretch that remains lost at return. This use of one block charge requires the sufficient local state and common optimal intervening responses in (121). Forgetting needed to choose intervening actions would otherwise need its own bill.
+
+Conditional Bayes updating from each $F_t$ gives a row information equal to the drop in conditional entropy of $\xi$ from $F_t$ to the fine successor. The increase to $F_{t+1}$ is $J_t$ by nested conditioning. Summing gives exactly
+$$
+ \sum_{t<T}\mathbb E\,{\rm KL}(K_{\xi,k_t}\Vert K_{\nu_t,k_t})
+  =H(\xi\mid F_0)-H(\xi\mid F_T)+\sum_{t<T}J_t .
+$$
+The proof of (125) uses a nested history **only within each stretch**. Repeating it there gives the alternative to the second bound of (123),
+$$
+ E_T\le\tfrac32D\left[H(\xi\mid F_0)+\sum_{t<T}J_t\right]+3 C_T. \tag{130}
+$$
+An honest interpretation of the actual code at offers makes $C_T=0$. A lossless but misread record can instead have zero $J_t$ and positive $C_T$. Substitution into (123) charges the square root of $T$ times the cumulative erased information under the same root, not the number of subsequent occasions on which an old erasure can still be detected. These entropy charges upper-bound a pay bill together with exposure and factual errors. They are not separately identical to 304's pay charges. No comparison signal or entropy tally is required in the reader.
+
+**Rival for the concurrent version measurement.** In the current hc_alike_v1.py I expect the priced determinant of a pair to differ both from the full moment-matched Gaussian and from the actual isotropic background written, if the difference in the two means has components in both spaces. A rank-one update has a cross block and a uniform redistribution of its trace changes its determinant. I will check a three-coordinate pair before interpreting a measured forecast difference as a payment price.
+
+The three-coordinate check is exact. With equal masses, identity component covariances, retained direction $e_1$ and mean difference $(2,2,0)$, the full covariance is $I+(1,1,0)(1,1,0)^\top$ with determinant 3. The pair-ranking expression in hc_alike_v1.py multiplies the two block determinants to give 4. It drops the off-block part of the rank-one term. The isotropic tail actually written gives $\operatorname{diag}(2,3/2,3/2)$ and determinant $9/2$. Ranking the written covariance would use that same averaged tail variance to the tail dimension power. None of these log scores is a measurement of (115)–(117). Also, clipping a retained variance 1 to a tail of $1/10$ in two dimensions ignores the constrained common optimum $11/20$. The per-part in-loop CPU timers around asynchronous CUDA calls do not measure separate device times. The peer confirmed these qualifications. I have not measured their effect on the reported runs.
+
+**Stronger recurrence rival.** I predict the lock (129) survives even when **all local posterior values** occur infinitely often, by letting the passive row also disclose the local sign sometimes but at a known frequency independent of the disputed law.
+
+Specifically take the passive disclosure chance $1/4$, retaining the active chances 1 and 0 and initial type probability $2/5$. The passive read is $1/4$ versus $-1/10$. Its rows show each $z=-1,0,1$ infinitely often almost surely. Neither the sign nor the occurrence of disclosure gives any evidence about the active frequency. The shared-type belief stays at its prior. Relative to always receiving the passive mean, the first active comparison has mean $-7/20$. Once the type is resolved, the high type has a per-offer advantage $1/4$ and the low type zero over passive. The exact gap over $n$ offers is consequently $\max(0,n/10-9/20)$. Recurrence of all local belief values, and even exact intervening worth at each of them, do not supply an unobserved controlled landing contrast. The example does not claim visits to every possible posterior over the **global** law.
+
+**Proof status.** RecurringOffers.lean checks the visit-weighted residual inequality (124), the two-error and exposure transfer to squared deficits, the squared-distance and multiplicity bounds in (123)–(125), and the entropy telescope in (130) given the row balances. It checks the central posterior variance inequality, the finite induction (127) under the normalized value inequalities and posterior moment premises, the constants in (128), and the three counterexample value recursions. By hand are the identification of those premises with the physical laws and the Bayes comparison, conditioning on the adaptive record, survival accounting, information and martingale arguments, the final Cauchy and endpoint bounds, and the implementation review. No new simulation. The $\sqrt T$ comparison keeps type entropy, expected duration and coverage ratio bounded independently of $T$. It is a worst-case result for the exact greedy read on that restricted class, with no corresponding claim for arbitrary controlled changes of the next problem.
