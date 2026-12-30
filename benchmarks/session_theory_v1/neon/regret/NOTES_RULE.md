@@ -6505,3 +6505,28 @@ Split $\Delta=(\Delta-b)+b$, apply $|e|\le1$ and Cauchy. For expected regret wit
 If $|\Delta_z|\le C N_z$ on covered classes, their cost is at most $BC\sqrt{T(R\ln2+2l)}$. Uncovered mass costs B per visit. Changed arrivals count even where acts now match. Neither overlap nor bounded continuation span follows from R.
 
 **Smallest break.** One state, two acts. Safe pays half, other pays one. Q is right on safe but predicts mean a quarter on the other. Greedy safe loses $T/2$ at zero bits. Even full support fails quantitatively. If Q predicts a fair bit on the other and a tied policy puts probability $T^{-2}$ there, expected excess is $1/T$ bit, regret $(T-1/T)/2$. A ceiling on Bayes loss gives a lower bound on realized excess, whereas (298) needs an upper bound.
+
+### Lowering worth at a belief no row met
+
+**Prediction.** Convexity transfers a ceiling through exact mixtures. Zero excess bits on lived forecasts can still give a false ceiling at birth.
+
+Fix the same place, remaining life and continuation law conditional on the weights. Include hidden state in the belief if its conditional law differs. Each contingent policy has the same conditional total pay function $g_\pi$ at every prior. Thus $V(b)=\sup_\pi\int g_\pi\,db$ is convex in measures. This argument needs a common pay origin. It does not establish convexity of a relative worth recentered separately at each belief.
+
+**Convexity alone.** Given *valid* ceilings $V(b_i)\le U_i$, the sharp ceiling at p is
+$$
+ \inf_{a\ge0,\ \sum_i a_i b_i=p}\sum_i a_iU_i .                       \tag{299}
+$$
+Equality of measures forces unit mass. Jensen proves the bound. The right side is itself convex and respects the ceilings. Outside the hull it is infinite, with finite affine witnesses arbitrarily high by separation on the finite span. With a global ceiling B and $0\le U_i\le B$, replace equality by $\sum a_i b_i\le p$ as measures and add $B(1-\sum a_i)$ for the remainder. The same proof gives sharpness. Even $b_1=N(0,1)$ and $p=N(h,1)$ for arbitrarily small nonzero h admit only $a_1=0$ since the density ratio falls to zero in one tail.
+
+The martingale gives the parent as a mixture over **all** posterior children at a fixed comparison problem. A child of mass w with ceiling U gives $wU+(1-w)B$. A sampled child of zero mass supplies no such share. A time average along the branch has no parent identity.
+
+**Bounded conditional pay buys more.** Suppose $0\le g_\pi\le B$ for every policy. Write $D(\mu)=\mu_+(\Theta)$. For any nonnegative a, carried beliefs $q,c_i$ approximating $p,b_i$ with TV errors $e,e_i$ give
+$$
+ V(p)\le\sum_i a_i U_i+
+ B\left[D(q-\sum_i a_i c_i)+e+\sum_i a_i e_i\right].                \tag{300}
+$$
+Integrate each policy against the signed differences and discard negative contributions. With exact beliefs the infimum is sharp over arbitrary bounded pay functions. Indeed the vectors $(\int g\,db_i,\int g\,dp)$ for $0\le g\le B$ form a compact convex set by weak-star compactness under $p+\sum b_i$. Separate it from the closed region satisfying all caps and exceeding the achievable maximum by at least any fixed positive amount. The target coefficient is positive since zero pay meets the caps. Normalizing it to one gives nonnegative cap multipliers a and (300) by maximizing pointwise in g.
+
+**Which bits?** A pointwise posterior KL bound R bits gives $e\le\sqrt{R\ln2/2}$. Lived forecast bits give no such protection. A fair sign of a normal weight is shown, predicted exactly and discarded. Safe pays a quarter, other pays the positive-sign indicator. Only safe is taken, forecast exactly. Both branches carry the original Gaussian. The negative branch's true ceiling of a quarter would understate the positive branch's one and the prior's half for the same final choice. Even an exact average within a code Z gives $V(E[b|Z])\le E[V(b)|Z]$.
+
+**Lean.** ConvexCeiling.cover checks (300) per policy on finite weights. The remaining arguments are by hand.
