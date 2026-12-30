@@ -2270,3 +2270,49 @@ With $\alpha_k(\cdot) \equiv V_B(\cdot; \beta_k)$ and next write $\arg\max_j \la
 ### 4. Lean vs Hand
 - **Proved in Lean (`AlphaCodeLifeAudit.lean`, zero sorries, standard axioms):** `pre_selection_regression_unbiased`, `non_spanning_unidentified_extrapolation`, `xor_one_code_escape_vs_safe_trap`, `slot_life_per_step_trap_vs_shared_escape`, `sharing_480_stationary_code_exact_gain`, plus the exact arithmetic of `later_write_483a_trap_and_unused_swap` (Bayes-optimality at $\beta_0, \beta_1$, strict write preferences, pays `71/100` and `451/600`) and `wrong_way_483b_rank1_lock_vs_fullinfo` (strict lock at `.4` given off-diagonal `0` vs `.6` given full vectors).
 - **By hand:** Spanning cone variance & non-stationary $\beta_k$/adaptive-stopping caveats, rank-2 & continuous local optimality in 483(a), outcome-identification conditions (fibre-constancy / Astra's row-span vs sufficient exogenous full-info), no-side-memory fork requirement, frozen-block $O(KM)$ vs all-history $\binom{M}{K}$ 1-swap storage, and literature boundaries.
+
+
+---
+
+## 47. Growing, Refit (466), and Re-Choose (488) Under Learnt Worths (`6cc2edc9`, Theory Only)
+
+**Setting:** Merging is dropped (490). We audit **grow (487) + refit via 466's exact push + re-choose (488)** when worths $\hat{\alpha}$ are learnt from lived rows rather than exact.
+
+**Guesses (stated before proof):**
+1. Under per-write worth error $\le e$ on **new-life** writes, greedy re-choice ($\widehat{g}_u \ge 0$) loses at most $2 e \cdot M_{\text{chg}} \le 2 T e$ (tight), and requires $e \le \widehat{g}_u / 2$ per write for strict safety; bounding error only on **old-life** writes gives no bound at all (off-support cliff).
+2. The belief's uncertainty (466's push covariance) gives the **exact scale $\sigma_u$** with nothing set by hand (including catching off-support extrapolation), **NOT** a hand-free safety multiplier $z$ for high-probability monotone re-choice: risk-neutral linear Bayes wants $z = 0$ (or $z < 0$ when reversible), while unknown transitions add two belief-sized $O(\sigma_P^2)$ biases to 466's mean-body worth.
+3. Without merging, the 8-line agent uses the acts $\mathcal{A}$ directly for one use, while generating multi-step candidate ways of going on (and crossing 484's hollow) remains open.
+
+### 1. How Large May Per-Write Error Be Before Re-Choice Loses Pay? (`GrowRechooseNoiseAudit.lean`: 1–2)
+By 488 (`RechooseSafe.exact_change`), $V(\text{new}) - V(\text{old}) = \sum_u q^{\text{new}}(u)\, g_u^*$ where $g_u^* = \langle b_{\text{pre}}^{\text{new}}(u),\; \alpha^{\text{old}}(\text{new}) - \alpha^{\text{old}}(\text{old}) \rangle$. Let $\varepsilon_u(c) = \langle b_{\text{pre}}^{\text{new}}(u),\; \hat{\alpha}(c) - \alpha^{\text{old}}(c) \rangle$ with $|\varepsilon_u(c)| \le e$ on changed writes $S$ (`M_chg := ∑_{u ∈ S} q^{new}(u) ≤ T`):
+- **Exact per-write threshold & whole-life bound (`rechoose_error_bound_and_tightness`, Lean):**
+  - Per write: $g_u^* \ge \widehat{g}_u - 2e$, so re-choosing at write $u$ is guaranteed non-losing iff $e_u^{\text{diff}} = |\varepsilon_u(\text{new}) - \varepsilon_u(\text{old})| \le \widehat{g}_u$ (sufficiently, $e \le \widehat{g}_u / 2$).
+  - Whole life (greedy $\widehat{g}_u \ge 0$): $V(\text{new}) - V(\text{old}) \ge -2 e\, M_{\text{chg}} \ge -2 T e$.
+  - **Tightness:** On a $T$-step chain where every step pays $-(2e - \eta)$ for `new` vs $0$ for `old` with errors $(+e, -e)$, every write sees $\widehat{g}_u = \eta > 0$ and the life loses $T(2e - \eta) \to 2 T e$ (arithmetic Lean; chain realization hand). Across $R$ repeated re-choices (or $3K$ grown codes in 487), errors can add up to $2 R T e$ (and $+3 K e$ in 487).
+- **Old-life error does NOT bound new-life loss (`off_support_old_zero_error_unbounded_new_loss`, Lean arithmetic; 2-step MDP hand):** If $\hat{\alpha}$ is fitted by 466 on old-life rows $q^{\text{old}}$ only, old-life weighted error can be **exact $0$** while switching to `new` shifts step-1 traffic to an unvisited belief/state $S_{\text{un}}$ with arbitrary extrapolation error $L > 0$, losing $L$. Thus the error bound **must** hold on `new`-life writes $q^{\text{new}}$, not `old`-life writes!
+
+### 2. Does Belief Uncertainty Give the Margin Without Hand Constants? (`GrowRechooseNoiseAudit.lean`: 3–6)
+**Split answer — YES for the scale $\sigma_u$, NO for a monotone safety multiplier $z$:**
+1. **What 466's belief DOES give (zero hand constants):** 466's exact push gives the first-order covariance $\Sigma_\alpha \approx (v^\top \Psi v)(I - P)^{-1} C (I - P)^{-\top}$ of the mean-body worth (exact when transitions $P$ are known and linear in $r$; $O(\sigma_P^2)$ approximate when $P$ is unknown). For any write $u$, $\sigma_u := \sqrt{b_u^\top \Sigma_{\Delta\alpha}\, b_u}$ automatically sets the **error scale in units of pay** — shrinking like $O(1/\sqrt{n_k})$ on visited directions and staying large at prior scale on off-support `new`-life beliefs (flagging the cliff of Part 1 automatically!).
+2. **Expected-pay honesty vs 466's two transition biases (`mean_body_worth_466_switches_wrongly`, `new_traffic_covariance_flips_expected_gain`, Lean):**
+   - When transitions $P$ are known (worth linear in unknown pays $r$): 466 equals the exact posterior mean worth, so **margin $= 0$** already gives $\mathbb{E}_{\text{post}}[V(\text{new}) - V(\text{old})] \ge 0$ (no hand margin needed for expected gain, though individual lives still lose up to $50\%$ of the time near ties).
+   - When transitions $P$ are unknown: 466's mean-body worth incurs **two** biases: (i) nonlinearity $(I - \bar{P})^{-1}\bar{r} \ne \mathbb{E}[(I - P)^{-1}r]$ — on a 1-state loop $P \in \{0, 4/5\}$, $r = 1$ vs sure $2$, mean-body worth $5/3 < 2$ switches away from true posterior mean $3$, **losing $1$** (Lean; same convexity bias holds on finite $T \ge 3$ via $1 + P + P^2$, hand); (ii) evaluating marginal $\mathbb{E}[D_u]$ without conditioning on reaching $u$ under `new` drops $\operatorname{Cov}(q_u^{\text{new}}, D_u)$ — 2-world witness has $\mathbb{E}[D] = +1/2 > 0$ yet $\mathbb{E}[q^{\text{new}} D] = -1/2 < 0$ (Lean; absorbed only if the belief carries the joint posterior $P(\theta \mid u, \text{new})$).
+3. **Why NO positive safety multiplier $z$ follows from the belief alone (`cantelli_margin_scale_vs_multiplier`, `reversible_vs_irreversible_bayes_margin`, Lean):**
+   - By Cantelli's bound (proved distribution-free in Lean), requiring $\widehat{g}_u \ge z\,\sigma_u$ caps single-write loss probability at $P(g_u^* \le 0) \le \frac{1}{1 + z^2}$ (and union bound across $KT$ choices needs $z(\delta, K, T)$). Here the belief supplies **$\sigma_u$**, while the dimensionless **$z$** encodes an external risk tolerance $\delta$!
+   - Under risk-neutral Bayes, the threshold is **not** a positive $z \sigma_u$: it is **$0$** for a free 1-shot switch, **$c_{\text{sw}}/H$** for an irreversible switch with refit cost $c_{\text{sw}}$, and **strictly negative** ($-\delta_0 < 0$ for $\delta_0 < \sigma/3$, Lean) when switching is reversible and reveals the new code's worth!
+
+### 3. Eight-Line Memory Agent Without Merging (Grow + Refit + Re-Choose)
+1. **State:** active code $k_t \in S$ ($|S| \le K'$, e.g. $K' = 3K$ per 487), each carrying $(\beta_k, \hat{\alpha}_k, \Sigma_{\alpha, k})$ (**derived** structure; $K'$ **chosen**).
+2. **Pre-write:** exact Bayes $b_{\text{pre}, t} = \text{Bayes}(\beta_{k_{t-1}}, y_t)$ (**derived**).
+3. **Write (re-choose):** $k_t = \arg\max_{k \in S} \langle b_{\text{pre}, t}, \hat{\alpha}_k \rangle$ (with optional safety gate $\widehat{g}_u \ge z\,\sigma_u$ on switches: $\sigma_u$ **derived** from 466; $z$ **chosen** from risk tolerance $\delta$ or $0$ for expected pay).
+4. **Act:** execute code $k_t$'s act $a_{k_t}$ (**derived**).
+5. **Candidate ways of going on $\mathcal{C}$:** for **one use after the write**, $\mathcal{C} = \mathcal{A}$ (the acts themselves — **derived**, no hand list); for a **multi-step life**, where $\mathcal{C}$ comes from without searching over plans or planning through a model (and how to cross 484's hollow) is **unknown**.
+6. **Refit worths (466):** after each lived row, run 466's exact push ($O(d^2)$ per code) to update $\hat{\alpha}_k$ and $\Sigma_{\alpha, k}$ for fixed active continuations (**derived** for linear known-feature fixed policy; nonlinear/unknown-$P$ bias and non-spanning directions **unknown**).
+7. **Grow codes (487):** once current worths stabilize, add the candidate $c \in \mathcal{C}$ maximizing lived gain $\sum_i \max(0, \langle b_{\text{pre}, i}, \hat{\alpha}_c \rangle - \max_{k \in S} \langle b_{\text{pre}, i}, \hat{\alpha}_k \rangle)$ up to $K'$ codes (**derived** 487 for one write with known $\hat{\alpha}_c$; reading $\hat{\alpha}_c$ for unlived $c$ outside 485's outcome span **unknown**; refit-before-grow cadence **chosen**).
+8. **Code meaning:** track $\beta_k = \mathbb{E}[b_{\text{pre}} \mid k]$ per active code, refitting 466 after each write-rule change per 488 (**derived**).
+
+- **Per-step cost ($K'$ codes, $M = |\mathcal{C}|$ candidates, dim $d$):** $O(K' d)$ write + $O(d^2)$ active 466 push ($O(K' d^2)$ on full refit) + $O(M d)$ candidate scoring when growing; memory $O(K' d^2)$ for 466 covariances.
+
+### 4. Lean vs Hand
+- **Proved in Lean (`GrowRechooseNoiseAudit.lean`, zero sorries, standard axioms):** `rechoose_error_bound_and_tightness` (per-write/whole-life bounds + tightness arithmetic), `off_support_old_zero_error_unbounded_new_loss` (2-state weighted arithmetic), `mean_body_worth_466_switches_wrongly`, `new_traffic_covariance_flips_expected_gain`, `cantelli_margin_scale_vs_multiplier`, `reversible_vs_irreversible_bayes_margin`.
+- **By hand:** $T$-step chain and 2-step MDP realizations of Theorems 1–2, $2RTe$ multi-rechoice & $3Ke$ 487 error accumulation, 466's delta-method $\sigma_u$ scaling & finite-$T$ ($T \ge 3$) nonlinearity, union-bound $z(\delta, K, T)$, and 8-line cost accounting.
