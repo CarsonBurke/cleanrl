@@ -265,3 +265,16 @@ The matching memory law uses only the given passive label stream. It stores addr
 **The price of finding out.** In a different two-coefficient model, $Z'=\gamma Z+\sqrt{1-\gamma^2}X$, $Y=\theta X+\beta Z+\epsilon$ on the very same stream of signs, the wanted coefficient is $\theta+\sqrt L\,\beta$, $L=\gamma^2/(1-\gamma^2)$. The unknown row noise is independent Gaussian. Equivalently, show last $Y$ alongside the new sign and pay that shown number deterministically. As $L\to\infty$ with $n\gg (1+L)\ln(1+L)$, every reader with pooled accuracy at zero pays at least $(2-o(1))L\ln L\,\sigma^2/n$ for some hidden effect where the raw whole-return read pays $(1+o(1))L\sigma^2/n$. Five totals and the trace suffice for the matching upper bound. The fit compares two stated responses to the same rows. Its inclusion cutoff minimizes a product of risk bounds with the noise scale canceled. A fixed prior can attain both leading constants at each fixed separated law, with a worse boundary price. For one fixed hidden effect the cumulative excess over the full fit, on ages with a well-conditioned design, is at most $(2+o(1))L\sigma^2\ln L$, paid once. The matching constraint is keeping pooled accuracy on the sufficient law. The two possible response shapes are supplied. The number is an asymptotic one for this experiment, with no claim about the factor measured in 327.
 
 [PoolingPrice.lean](PoolingPrice.lean) compiled cleanly with twelve standard axiom reports. It checks the sign comparison and the finite algebra behind the adaptation bounds. Tail integrals and asymptotics are analytic. Independent checks prompted a sharper long-run threshold, the deterministic-pay form, and a distinction between the restricted root at zero and its variance away from zero.
+
+## 2026-12-30 UTC · 325 · What exactly does the second frame remember?
+
+[SketchLoss.lean](SketchLoss.lean) now verifies the deterministic core of [AveragedDirections §3](AveragedDirections.md). For *any* rank-$r$ proposals $P_t$ and any comparator $P$, let $A=\sum_{t\le T}P_t$, $E=A-TP$, and $L=\sum_t\|P_t-P\|_F^2/2$. Add the next proposal, subtract the $(r+1)$st eigenvalue from every eigenvalue and floor at zero. The proof constructs the spectral update, covers ties, and provides its rank and estimates at every prefix. For the resulting read $R$,
+
+$$
+ T^2\|R-P\|_F^2\le4\|E\|_F^2+4(r+1)L^2,\qquad
+ (T-\delta)^2\|R-P\|_F^2\le 4(\|E\|_F^2+L^2),
+$$
+
+where $\delta$ is the cumulative subtraction, $0\le\delta\le L$. The second bound comes from centering the discarded matrix at $\delta P$. Fourteen standard axiom reports, no warnings. The probability estimates in 325 remain analytic.
+
+**Rival prediction on width.** Losing an entire $r$-dimensional record should be possible even with small *per-direction* drift. In a bound relative to the error of the uncompressed mean alone I expect one extra constant share of $r$ directions in this sketch to be sufficient and necessary uniformly over dimensions. I will check the sharp price with $\ell$ stored directions and $r$ used.
