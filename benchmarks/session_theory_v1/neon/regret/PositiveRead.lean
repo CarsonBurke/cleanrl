@@ -60,5 +60,34 @@ theorem singular :
     (0.725:ℝ)*1.2^2 = 2.61*0.4 ∧
     (0.725:ℝ)*9 < 9 := by norm_num
 
+/-- For a fixed answer vector the fitted residual has mean zero,
+yet its covariance with the source read is the assignment variance. -/
+theorem residual_covariance (w : I → ℝ) (x : I → J → ℝ)
+    (q t : I → ℝ) (u : J → ℝ) (mean : ℝ)
+    (zero : ∑ i, w i*(t i-q i) = 0)
+    (read : ∀ i, q i = ∑ j, x i j*u j)
+    (fit : ∀ j, (∑ i, w i*x i j*t i) = (∑ i, w i*x i j)*u j) :
+    (∑ i, w i*(q i-mean)*(t i-q i)) =
+      ∑ i, w i*((∑ j, x i j*(u j)^2) - (q i)^2) := by
+  have cross : (∑ i, w i*q i*t i) = ∑ i, w i*(∑ j, x i j*(u j)^2) := by
+    have row (i : I) : w i*q i*t i = ∑ j, w i*x i j*t i*u j := by
+      rw [read i, mul_sum, sum_mul]
+      exact sum_congr rfl fun j _ => by ring
+    have rhs (i : I) : w i*(∑ j, x i j*(u j)^2) = ∑ j, w i*x i j*(u j)^2 := by
+      rw [mul_sum]
+      exact sum_congr rfl fun j _ => by ring
+    simp_rw [row, rhs]
+    rw [sum_comm]
+    conv_rhs => rw [sum_comm]
+    refine sum_congr rfl fun j _ => ?_
+    rw [← sum_mul, fit, ← sum_mul]
+    ring
+  have each (i : I) : w i*(q i-mean)*(t i-q i) =
+      w i*q i*t i - w i*(q i)^2 - mean*(w i*(t i-q i)) := by ring
+  simp_rw [each]
+  rw [sum_sub_distrib, sum_sub_distrib, ← mul_sum, zero, cross, mul_zero, sub_zero]
+  rw [← sum_sub_distrib]
+  exact sum_congr rfl fun i _ => by ring
+
 end
 end PositiveRead
