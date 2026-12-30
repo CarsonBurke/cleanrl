@@ -2354,3 +2354,43 @@ Let $\mathcal{P}$ be the family of body laws (sharing hypotheses + parameters) a
 ### 3. Lean vs Hand
 - **Proved in Lean (`Split495AndSharingAudit.lean`, zero sorries, standard axioms):** `split_495_telescoping`, `max_linear_jensen_nonneg`, `row_span_485_sound_and_silent` (sufficiency + two-law obstruction), `sharing_479_one_vs_two_lived_doors` (including arbitrary exchangeable binary triple & $(q, \mu)$ specialization), `unverified_membership_and_cold_start_silence` (`1` vs `1/2`).
 - **By hand:** Converse existence of a two-law obstruction when $F_\pi \notin \operatorname{rowspan}(L_{\mathcal{P}})$ (485), conditional-vs-unconditional bias warning for $c(y_1, y_2)$, linear-feature span $\phi_{\text{unlived}} \in \operatorname{span}\{\phi_{\text{lived}}\}$ vs $\phi_\perp$, prior-only rise over $\ker(L_{\mathcal{P}})$, and 465 post-trigger cascade.
+
+
+---
+
+## 49. One Agent for One Fully Seen Continuous Body (`322e1f55`, Theory Only)
+
+**Setting:** One body for the whole life, unknown motion and pay, continuous places $s \in \mathbb{R}^{d_s}$, own lived rows only, exact Bayes on the features in use, no rollouts/draws/probes/plans.
+
+**Guesses (before Astra's attack):** Even when 495 terms 2 and 3 read `0`, the agent will still stay at a loss on a small exact life whenever (a) a better act/region lies outside the lived feature span (485/499 cold start — sits in 495 term 1), (b) 494's mean-body nonlinearity or traffic-gain covariance steers a re-choice wrongly under unknown transitions, or (c) feature error $\varepsilon > 0$ amplifies as $O(m^2\varepsilon)$ under 476 (475).
+
+### 1. Are Memory Codes Needed in a Fully Seen Body?
+- **For physical state:** **No** (**derived** — $s_t$ is already Markov given the unknown body law $\theta$).
+- **For the belief about $\theta$:** **Not needed when room holds exact $O(d^2)$ Bayes** on $d$ features (**derived**: compressing exact sufficient statistics $(A_t, b_r, B_s)$ into $K$ discrete codes only adds nonnegative drop loss, 495 term 2).
+- **Where codes still enter:** ONLY (i) if memory is capped below $O(d^2)$ (nonlinear/slot belief compression — **chosen** cap, priced by 495 term 2), or (ii) as a $K$-piece max envelope $H(s) = \max_{k \in S} Q_k(s)$ grown by 487/488 to expand a limited linear critic/actor class (**chosen** $K$; 495 drop term stays `0` if $b_t$ is uncompressed).
+
+### 2. The Agent Specification (Every Piece Marked)
+- **Feature map & prior:** $\phi(s, a) \in \mathbb{R}^d$ (**chosen**: continuous states need a basis for linear exact Bayes); Gaussian prior $(A_0, \theta_{r,0}, \Theta_{s,0}, \sigma_r^2, \Sigma_s)$ (**chosen**: required for Bayes on one body with no cross-body sharing, 499).
+- **State carried:**
+  1. Exact policy-invariant body sufficient statistics $(A_t = A_0 + \sum_{i \le t}\phi_i\phi_i^\top,\; b_{r,t} = \sum \phi_i r_i,\; B_{s,t} = \sum \phi_i s'_{i}{}^\top)$ (**derived**: exact Bayes given $\phi$ and Gaussian model; policy-invariant by 340).
+  2. Current controller $(Q_w(s, a) = \phi(s, a)^\top w,\; \pi)$ — or $K'$-piece bank $\{(w_k, \pi_k)\}_{k \in S}$ if expanding linear $Q$ (**chosen** $K' = 1$ default; $K' > 1$ **chosen** only for multi-mode capacity).
+  3. Bounded lived-row store $\mathcal{B}$ of size $N_{\text{buf}}$ holding $(s_i, a_i, r_i, s'_i, h_i)$ (**chosen** $N_{\text{buf}}$: required by **469** because targets $\phi(s'_i, \pi(s'_i))$ on old rows shift whenever $\pi$ moves, so no fixed $O(d^2)$ matrix stays exact across actor changes; horizon $h_i$ **chosen** from episode length/rig, since average-pay contraction $\lambda > 0$ is **unknown** on continuous bodies, 474).
+  4. **495 ledger** (taking yardstick $H_t(s_t, b_t) := Q_w(s_t, \pi(s_t))$, terminal $H_m = 0$): Term 2 $= 0$ (**derived**: exact Bayes kept AND state-only $H_t$ ignores $b_t$, pushing all value-of-learning into Term 1!); Term 3 $= \sum_{t=0}^{m-1} (H_t - r_t - H_{t+1})$ (**derived** episodic accounting identity on lived rows; single-life finite-sample variance **unknown**).
+- **One objective (476, descending in $w$, ascending in $\pi$):**
+  $$J(w, \pi) = \frac{1}{|\mathcal{B}|}\sum_{i \in \mathcal{B}} Q_w(s_i, a_i) + \frac{1}{|\mathcal{B}|}\sum_{i \in \mathcal{B}} Q_w(s_i, \pi(s_i)) + 2\bar{h}\max_{i \in \mathcal{B}}\!\big(\hat{r}_i + Q_w(\hat{s}'_i, \pi(\hat{s}'_i)) - Q_w(s_i, a_i)\big)$$
+  - **Scope marks:** **Derived** (no false joint rest, 476) ONLY for exact conditional means, covered rows, realizable linear $Q_w$, and unrestricted/tabular $\pi$ (at exact realizability for fixed $\pi$, $\min_w J(w, \pi)$ matches 466's exact no-rate fixed-policy worth $w(\pi) = (I - \hat{P}_\pi)^{-1}\hat{r}_\pi$). Using $(\hat{r}_i, \hat{s}'_i)$ from the mean body (466 principle: worth read from body belief; exact for deterministic interpolated body, **chosen** mean-body plug-in when stochastic/uncertain, incurring 494 bias!), applying $J$ to finite $\mathcal{B}$ and continuous parametric $\pi$, and $O(m^2\varepsilon)$ long-life loss (475) are **chosen / unknown**.
+- **Per-row update (on each lived row $(s_t, a_t, r_t, s'_{t})$):**
+  1. **Body Bayes (exact):** rank-1 Sherman-Morrison update of $(A_t, b_{r,t}, B_{s,t})$ and posterior mean $(\hat{\theta}_r, \hat{\Theta}_s)$ (**derived**, no rate, given $\phi$ and Gaussian prior).
+  2. **Append row to $\mathcal{B}$** (**chosen** FIFO/window $N_{\text{buf}}$ to handle 469 without $O(t)$ growth).
+  3. **Fixed-controller refit (476 / 466 / 488):** hold $\pi$ fixed across a block of $B_{\text{blk}}$ rows (**chosen** cadence per 488 refit-before-switch) and solve the convex LP $\min_w J(w, \pi)$ on $\mathcal{B}$ (**derived** exact convex solve for fixed $\pi$, no rate; agrees with 466's $O(d^2)$ push when $\varepsilon = 0$ on a fixed policy, differs when $\varepsilon > 0$).
+  4. **Controller update (476 / 488, margin $0$):** update $\pi$ to maximize $J(w, \pi)$ on $\mathcal{B}$ (finite acts: exact $\arg\max_a Q_w(s, a)$ has no rate; continuous $a$: requires **chosen** optimizer/step-size or concave-in-$a$ $Q_w$; switch margin $= 0$ per 494). Optional code growth (487): only if $K' > 1$ (**derived** for one-use acts $\mathcal{A}$; multi-step candidate generation **unknown**).
+  5. **Act:** play $a_t = \pi(s_t)$ (**chosen** greedy execution with no bonus/noise/worth-of-information; leaves 495 Term 1 open).
+
+### 3. Settled / Explicitly Open (Not Patched)
+- **469 (shifting targets):** Handled by **chosen** buffer $\mathcal{B}$ (re-evaluating $\mathcal{B}$ on switch); fixed-$O(d^2)$ exact tracking across arbitrary $\pi$ changes is impossible (469).
+- **494 (mean-body vs mean-worth & traffic-gain covariance):** **Unresolved / unknown** without rollouts or draws! Mean-body $(\hat{r}_i, \hat{s}'_i)$ is **chosen** (exact only for known augmented transitions + linear pays + pay-independent routing); off-support new-life error and skewed-life losses at margin `0` remain open.
+- **495 Term 1 ($\mathbb{E}[V^*_0 - H_0]$, ways not known):** **Open / unknown**, NOT patched. On one body (499), acts/places outside the lived feature span stay silent (485) and state-only $H_t$ ignores belief value — cold-start locks remain unsolved here.
+
+### 4. Cost per Row ($d$ features, buffer $N_{\text{buf}}$, $K'$ codes)
+- **Ordinary row (within fixed-$\pi$ block):** $O(d^2)$ exact Bayes body update + $O(K' d)$ act/write (**$O(d^2 + K' d)$** compute, **$O(d^2 + N_{\text{buf}} d)$** memory, independent of life length $t$).
+- **Controller-switch row (every $B_{\text{blk}}$ rows):** solving $\min_w J(w, \pi)$ and updating $\pi$ on $\mathcal{B}$ costs $O(\text{LP}(N_{\text{buf}}, d))$ (or $O(N_{\text{buf}} d)$ per subgradient step; **chosen** $N_{\text{buf}}, B_{\text{blk}}$).
