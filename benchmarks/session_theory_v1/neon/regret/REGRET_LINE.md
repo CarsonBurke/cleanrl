@@ -4107,7 +4107,7 @@ The narrow memory goes on losing about 45 every 1,000 rows. The open table learn
 
 Still open: recovery after a wrong drop; room that does not grow with the number of symbols; contents not named by symbols; continuous contents.
 
-**402. Hand dropped belief to a reading that starts afresh (lead's `learnt_memory_v16.c`, jobs 51982-51999; matched v13 runs 52000-52011).** Most of 399's mean loss at small room came from a few lives that dropped the truth. In v16 nothing is thrown away: the belief dropped at a row goes, in full, to one new reading that knows nothing and starts there. That is a proper mixture over when a reading's counts begin, so (by hand) a truth dropped with share d can come back for log2(1/d) bits plus the cost of learning it once more, provided the fresh reading itself is kept. No budget, fade or restart rate is set; only room is. Mean loss at 30k, 36 lives a cell, worst life in brackets, same seeds:
+**402. Hand dropped belief to a reading that starts afresh (lead's `learnt_memory_v16.c`, jobs 51982-51999; matched v13 runs 52000-52011).** Most of 399's mean loss at small room came from a few lives that dropped the truth. In v16 nothing is thrown away: the belief dropped at a row goes, in full, to one new reading that knows nothing and starts there. That is a proper mixture over when a reading's counts begin, so (Astra, by hand) a dropped truth comes back for the cost of learning it once more and nothing on top: the share handed on is at least the share the truth had. If the fresh reading is dropped too, that cost is paid again, so many short stretches can still add up without limit. No budget, fade or restart rate is set; only room is. Mean loss at 30k, 36 lives a cell, worst life in brackets, same seeds:
 
 | body | room | dropped belief lost (v13) | given to a fresh reading (v16) |
 |---|---|---|---|
@@ -4116,7 +4116,7 @@ Still open: recovery after a wrong drop; room that does not grow with the number
 | 384 | 100 | 233 (1,523) | 149 (653) |
 | 384 | 500 | 99 (677) | 111 (605) |
 
-At room 10 v16 is bad on both bodies: 357 swap, 568 on 384. Guess for 384 at room 100: under 100. Missed. On the swap body it held. Lives still get stuck on 384. A likely reason, not tested: room goes to the heaviest readings, a fresh one must pay about 100 bits of learning before it can win, and until then small variants of the wrong reading crowd it out, so the proviso above fails.
+At room 10 v16 is bad on both bodies: 357 swap, 568 on 384. Guess for 384 at room 100: under 100. Missed. On the swap body it held. Lives still get stuck on 384. A likely reason, not tested: room goes to the heaviest readings, a fresh one must pay about 100 bits of learning before it can win, and until then small variants of the wrong reading crowd it out, so the cost is paid again and again.
 
 Correction to 399 (found by Astra): v13 did not trim ties at the top, and its room-10 seed-3 run wrote one reading past its memory. Fixed and rerun: 175 as before. The other v13 runs stayed inside their memory, and the rerun at room 2,000, seed 1, is unchanged. The "belief dropped for lack of room" printed before the fix was an estimate.
 

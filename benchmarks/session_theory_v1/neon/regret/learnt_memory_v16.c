@@ -153,7 +153,7 @@ int main(int argc, char **argv) {
       s = s2;
       if (m < 6 && t == MARK[m]) { sum[m] += loss; sq[m] += loss * loss; bs[m] += cb; if (cb > bm[m]) bm[m] = cb; m++; }
     }
-    fin[l] = loss; if (R[b].born > 1) late++; if (R[b].born > lastb) lastb = R[b].born; for (int i = 0; i < 3; i++) lk[i] += lb[i] > 0 && (ld[i] / lb[i] < .01 || ld[i] / lb[i] > .995);
+    fin[l] = loss; b = 0; for (int q = 1; q < nm; q++) if (R[q].lm > R[b].lm) b = q; if (R[b].born > 1) late++; if (R[b].born > lastb) lastb = R[b].born; for (int i = 0; i < 3; i++) lk[i] += lb[i] > 0 && (ld[i] / lb[i] < .01 || ld[i] / lb[i] > .995);
     F += forced;
   }
   printf("  loss at"); for (int i = 0; i < 6 && MARK[i] <= T; i++) printf(" %ldk: %.1f+-%.1f", MARK[i] / 1000, sum[i] / L, sqrt((sq[i] / L - sum[i] / L * sum[i] / L) / L));
