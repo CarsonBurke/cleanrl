@@ -186,3 +186,120 @@ For completeness $\mathbb E[T^2/\sum A_t^2]=O(1)$. Split the first $8\lfloor T/8
 ## Why reading the value of a belief does not price a forced write
 
 For a final hidden sign $Y$ and pay $aY-a^2/2$, the best act given conditional mean $b$ is $b$ and $V(b)=b^2/2$. If the input has mean $b$ and is forced into weight $w$ read as the act, the actual conditional pay is $J(b,w)=bw-w^2/2$. At $w=b$ its derivative in $w$ is zero while $V'(b)=b$. If codes are 0 and 1 and $b=1/4$, maximizing $V$ chooses 1 and maximizing $J$ chooses 0. Perfect on-policy values at all three beliefs would still give this reversal. The law of the body must stay fixed when comparing writes. This is a limitation on the proposed use of a critic gradient in the agent discussion, not a limitation on a gradient of the true conditional continuation.
+
+## Rival predictions before the small-memory drop
+
+* A mean costs $M$ numbers. Even with one direction of precision one can retain every current read. I expect that the first nonzero price then comes from a **future change** in the read. Neither variance nor today's contrast times visits detects it. I will compare that operation with genuinely forgetting a piece of evidence, which can change the mean now.
+* For fixed Gaussian rows I predict a closed spectral answer for a single linear compression used immediately with a quadratic bill. I expect the same answer to fail for repeated uses once new rows also teach. A component with no current use can become necessary to interpret another observation. I expect a signed interaction through the fitted value $h$ to be the smallest failure.
+* For a rank-one limit I expect examples in both directions with only two unknowns. I also expect these examples to depend on whether the read itself is deliberately discarded. I will separately check continued learning when acts are supplied and when the read produces them. A direction can fail to return either because the rows cease to carry it or because one more drop always erases it.
+
+**Sharper rival before checking repeated compression.** With a stable paid subspace of dimension at most $r$, the immediate optimal write might leave every paid read unchanged and yet fail forever when nuisance dimensions get erased. I now expect this failure to be impossible on fixed independent rows covering the unknowns. Dropping without moving the reads should preserve the posterior covariance times every paid direction. The relevant variance then decreases every time a row can see its remaining uncertainty. I will test the reverse example with sparse rows and with endogenous acts separately.
+
+**Rival before the two-direction examples.** With both coordinates paid, a single slot cannot generally do as well as the full fit under a nonsingular prior. On two fixed truths I expect opposite linear losses under exactly the same visit and noise law. I will use the usual singular-value subtraction with the corresponding projection of labels, so that subtraction does not bias the row average, then check the same bodies under acts equal to the read.
+
+**Rival for an adaptive guarantee.** The Gaussian posterior after projecting a data-dependent query need not be honest. Still, keeping the whole mean and inflating the uncertainty while preserving the paid columns should keep a pathwise bound for arbitrary moving acts with exact rows. I predict that the same argument with fresh noise pays a separate cost for each discarded precision, and can be useless if it charges every nuisance dimension every turn.
+
+## The drop that costs least pay on the next use
+
+**Setting.** A fixed or supplied design first. Subtract known offsets, divide by the true row standard deviations and use prior coordinates with $\theta\sim N(0,I_M)$. One-turn rows are $y=x^T\theta+\epsilon$ with independent standard normal noise. Unknown relative value coefficients are ordinary coordinates of $\theta$ if their row differences are observed honestly. For example, deterministic landings can supply $h(s)-h(s')$. A stochastic successor in a Bellman residual is generally correlated with that residual. The Gaussian calculation does not justify treating it as an independent regressor. Given a use $v$, suppose the lost pay is half the square of the difference between the act and $v^T\theta$, allowing known offsets. This includes the constant-maximizer-value case above. Let $W=\mathbb E vv^T$ under the visit law used for the comparison. For empirical tabular visits it is diagonal and costs $M$ counts. A general dense empirical $W$ does not come for free.
+
+**What a slot means here.** One retained linear combination of the noisy labels and its loading vector. Rotations depend on the input rows and visits, not on the labels. Under these restrictions the reader after each compression is a genuine conditional mean. An unrestricted budget of $O(rM)$ numbers does not require deleting reads at all. I give a different write for that case below.
+
+Keep $F$ of size $M\times r$ and $z$ of size $r$, starting empty. Conditional on the kept signal the mean is $m=Fz$ and covariance $C=I-FF^T$. This represents a full fixed-design fit with $C=(I+G)^{-1}$, $m=Cb$ when nothing has been lost. Append one column and scalar, making $A$ and $q$.
+$$
+ s=1+x^TCx,\qquad A=[F,\ Cx/\sqrt s],\qquad
+ q=(z,\ (y-x^Tm)/\sqrt s).
+$$
+Choose orthonormal columns $U$ spanning the leading $r$ directions of $A^T W A$ (keep all if fewer, ignoring null loadings). Write
+$$
+             F\gets AU,\qquad z\gets U^Tq .
+$$
+This takes $O(rM)$ space, including working space for the small eigensystem, when $W$ is diagonal or can be applied in the same space. The prior and noise law are assumptions. The normalizing scale comes from those assumptions.
+
+**Proof by hand.** Conditional on design, the old white labels and the standardized innovation are independent standard normals. Before deletion, $\theta=Aq+\eta$ with independent residual of covariance $I-AA^T$. Observing only $U^Tq$ gives exactly the stated write and covariance. Losing one unit direction $u$ in signal space moves the read by $(v^TAu)(u^Tq)$ and costs $u^T A^T W A u/2$ in expectation. The least eigenvector minimizes that bill. For more than one deletion sum the costs over an orthonormal basis of the lost space. This proves the visit-weighted contrast guess **for the next use**, after whitening the part already explained. Selecting by realized label size would change the posterior of a forgotten label.
+
+**What 304 charges if later rows teach.** Write $C=I-AA^T$ for the pre-deletion covariance, $d=Au$. Let $X$ collect all further supplied rows before a later use, $S=I+XCX^T$, $L=I-CX^TS^{-1}X$ and $p=d^TX^TS^{-1}Xd$. Conditioning with the lost signal omitted starts at $C+dd^T$. Subtract the two posterior covariances after $X$ by the rank-one inverse identity. The difference is
+$$
+ \frac{Ldd^TL^T}{1+p}.
+$$
+Thus the exact price for a **single** deletion, summing over all later uses with all intervening rows kept, is
+$$
+ \frac12\sum_j \mathbb E\frac{(v_j^T L_j A u)^2}{1+u^TA^TX_j^TS_j^{-1}X_j A u}.
+$$
+The expectations specify the criterion for any given law of future use and evidence, including an empirical law taken as the comparison law. For a single later use with one fixed intervening design it is a generalized Rayleigh quotient. Multiple designs or ages give a sum of quotients, not in general the eigensystem for the next use. Summing these nonnegative single-deletion prices along the **actual** sequence of compressed inputs gives exactly the lifetime excess expected squared-pay loss relative to the full fit. For each use, telescope nested records consisting of the current retained signal and the whole subsequent evidence prefix, as in 304. The local minimizers need not jointly minimize the sum.
+
+**Smallest change of optimum.** Two unknowns, $A=I/\sqrt2$, $C=I/2$, only $v=e_1$ paid. Dropping $u=e_2$ costs zero on the next use. After one row $x=(1,1)$ we have $v^T L=(3/4,-1/4)$ and $p=1/4$. That same drop now costs $1/80$. Dropping $(1,3)/\sqrt{10}$ instead costs zero at the later use. Even adding the immediate use, a small positive rotation from $e_2$ toward $e_1$ reduces the sum because the immediate price grows quadratically while the later price falls to first order. One extra relative-value coefficient can matter entirely through how it will disentangle another observation.
+
+**If all current means are carried.** Store $m$ in $M$ more numbers, delete the same direction only from the precision information and initialize the next fit at $(m,C+dd^T)$. There is no immediate loss. With the original conditional law $(m,C)$ and no more deletions until a later use, the change in gain matrix for the new labels is $Ld\,d^TX^TS^{-1}/(1+p)$. The exact additional expected loss at that use is
+$$
+             \frac12(v^TLd)^2\frac{p}{(1+p)^2}.
+$$
+This different criterion follows by multiplying by the covariance $S$ of the new innovation. Repeated inflation with the mean retained does not generally keep the covariance equal to the true conditional covariance. These one-off charges cannot then simply be added.
+
+## When dropping a direction still lets the memory learn
+
+Suppose the same paid subspace of dimension at most $r$ matters throughout, with positive weight on its whole span. On any turn every dropped $u$ then satisfies $v^TAu=0$ for all paid $v$. Thus the write preserves both $v^Tm$ **and $Cv$**, relative to the expanded belief at that turn. It does not in general preserve the full-history answer. In fact, for an orthonormal basis $V$ of the paid subspace one can keep exactly
+$$
+ Z=(I-C)V,\qquad t=V^Tm .
+$$
+With no extra directions retained, recover $I-C=Z(V^TZ)^+Z^T$ and $m=Z(V^TZ)^+ t$, since the retained label space is the range of $A^TV$. Append the innovation as above by adding $f f^T V$ to $Z$ and $V^T f$ times the standardized innovation to $t$, where $f=Cx/\sqrt s$. No eigenproblem is needed in this case. This carries how nuisance coordinates bear on the paid answers, including the value coefficients, at $O(rM)$ cost.
+
+For a paid unit vector $v$, let $R_n=v^TC_n v$. For supplied designs it is the actual remaining conditional variance. Pathwise,
+$$
+ R_{n+1}=R_n-\frac{(x^TC_n v)^2}{1+x^TC_n x}.
+$$
+Thus recovery to zero is equivalent to the sum of these reductions exhausting $R_0$. A direction never again correlated with an innovation cannot return. A sufficient quantitative condition is
+$$
+ \mathbb E\left[\frac{xx^T}{1+\|x\|^2}\ \middle|\ \text{earlier design}\right]\succeq \kappa vv^T,\qquad \kappa>0 .
+$$
+Indeed $0\preceq C_n\preceq I$, so the expected decrease conditional on the past is at least $\kappa R_n^2$. Jensen gives $\mathbb E R_n\le 1/(1+n\kappa)$. For a fixed paid unit vector the excess over full evidence through $T$ uses is at most $[1+\log(1+\kappa T)/\kappa]/2$, by bounding it by the loss against knowing the truth. For arbitrary unit uses in the subspace sum the bounds on an orthonormal basis. There is no required excitation of unrelated directions. This proves the sharper rival: variance ranking cannot win by a linear amount against this rule under those premises.
+
+For an unrestricted fit the exact recovery test on supplied Gaussian rows is $v^T(I+\sum xx^T)^{-1}v\to0$. Equivalently every fixed $w$ with $v^Tw\ne0$ must have $\sum (x^Tw)^2=\infty$. To see this, the reciprocal is the minimum of $\|w\|^2+\sum(x^Tw)^2$ over $v^Tw=1$. If the minima stay bounded, compactness yields a limit point minimizing to bounded cost on every finite prefix. With compression, reception is only half the condition. Outside the protected subspace, add $(v^Td)^2$ back to the variance at each deletion. A repeating class of rows can teach something every turn that the writer erases every turn.
+
+[PaidEvidence.lean](PaidEvidence.lean) checks the scalar projection loss, minimization in an eigenbasis, preservation of the covariance column, both later-price identities for a single intervening row, the $1/80$ example, the exact-row energy identity, the finite-law improvement and the $1/(1+n\kappa)$ recurrence. The Gaussian interpretation, spectral optimum, multiple intervening rows and lifetime comparisons are by hand.
+
+## Two directions, opposite persistent mistakes
+
+Two unknowns are minimal for a nontrivial choice between one-dimensional signal spaces. Here are two **pointwise** comparisons with the very same prior used for fitting. They do not contradict Bayesian optimality for the next use averaged under that prior. With two independent unit prior coordinates both permanently paid, a single linear signal cannot in general match full evidence on average: at each fixed-design read the explained prior covariance has rank at most one and eigenvalues at most one. With positive weights on both coordinates the lost variance against knowing the truth is at least the smaller weight.
+
+Use visits $2,2,2,1$ repeated, and let $m=1.5$. Payment at coordinate $i$ is $a\theta_i-a^2/2+\sigma_i\epsilon$, $\sigma_1=0.1$, $\sigma_2=1$, independent unit Gaussian errors. First consider supplied $a=m$ with reads scored separately. Then make **each act its own current clipped read** in $[1,2]$. Fit using independent unit priors centered at $m$, with $x=(a/\sigma_i)e_i$, $y=(r+a^2/2-ma)/\sigma_i$. The clipped rule optimizes the unconstrained quadratic next-use comparison before clipping. I am not claiming the same eigenproblem is Bayes-optimal for bounded actions.
+
+* The pay rule with empirical counts keeps coordinate 2. At the $n$th visit to 1, coordinate 2 has at least $3n$ units of precision beyond the prior. Its score using unnormalized counts is at least $3n\cdot 3/4>n$, while the score on 1 is below $n$. Between those visits only coordinate 2 arrives. The score formula here is count times $G_i/(1+G_i)$ for diagonal evidence $G_i$. Thus each new reading on 1 is erased immediately.
+* Width-one Frequent Directions on the input rows keeps coordinate 1 from the fourth turn onward. With axis-aligned rows, subtract the lesser accumulated squared singular value from the greater and keep that axis. Scale its projected label by the same singular-value ratio as the design row, equivalently multiply its right-hand side by the same ratio as its precision. Each visit to 1 adds at least 100 units and three visits to 2 add at most 12. Thus the surviving precision after $n$ complete cycles is at least $88n$. Truncation without subtraction chooses the same axis here.
+* Both arguments hold **pathwise** with the moving actor. On a retained axis write $D=b_i-G_i(\theta_i-m)$. Adding an observation adds $(a/\sigma_i)\epsilon$ to $D$. Shrinking multiplies it by a factor in $[0,1]$. The factor and scale are known before that noise draw. Thus $\mathbb E D^2\le400T$, and linear growth of retained precision gives expected squared read error $O(1/T)$, since before clipping the error is $(D-(\theta_i-m))/(1+G_i)$. The full fit satisfies this on both axes. The temporarily retained readings on 2 before turn four cost only a bounded amount.
+
+For $0<d<1/2$ the resulting expected total *pay* losses against knowing the gains are
+
+| truth | pay-ranked write | variance-ranked write |
+|---|---:|---:|
+| $(m,m+d)$ | $O(1+\log T)$ | $3Td^2/8+O(1+\log T)$ |
+| $(m+d,m)$ | $Td^2/8+O(1+\log T)$ | $O(1+\log T)$ |
+
+Subtracting the full fit changes these statements by at most $O(1+\log T)$. The mistakes are permanent even with nonzero efforts and informative rows. The good cases use exact agreement with the prior mean on the omitted coordinate. Nearby truths pay a small but persistent extra cost instead. These examples compare **labeled rank-one sketches**, not all memories using $O(M)$ numbers. In particular a diagonal fit costs $O(M)$ and solves both. Even retaining the means and dropping only precision does not fix these examples under persistent noise: on a repeatedly reset coordinate with zero retained precision, each visit moves its mean by a fresh independent component with coefficient $x/(1+x^2)$ for scalar $x=a/\sigma_i$. This is bounded away from zero here. With clipping applied to the read, a normal variable of such spread has uniformly positive expected squared distance after clipping from any fixed interior truth, whatever its location. The two successful entries in the table rely on leaving the unused coordinate at its correct prior mean.
+
+## Moving acts with exact rows and a learned value
+
+The independent Gaussian argument does not automatically cover adaptive designs. The choice of a future row can itself reveal an earlier discarded label. Here is a different sufficient guarantee requiring no Gaussian assumption and no labels for the best act.
+
+For exact one-turn equations $y=x^T\theta$ use the same innovation and compression, retaining the **whole updated mean**. Let $C$ start at $I$, $e=m-\theta$, $s=1+x^TCx$. Before compression update
+$$
+ m^+=m-Cx(x^Te)/s,\qquad C^+=C-Cxx^TC/s .
+$$
+The implemented residual is $x^Tm-y$. The unit term sets the scale in prior coordinates, it is not the assertion that the exact body has unit noise. Any covariance drop with $C^+\preceq C_{\rm new}\preceq I$ is allowed, including the paid-column projection. Set $D_t=(x_t^T e_t)^2/s_t$. Expanding the square with $(C^+)^{-1}=C^{-1}+xx^T$ gives
+$$
+ e_{t+1}^T C_{t+1}^{-1} e_{t+1} \le e_t^T C_t^{-1} e_t-D_t,\qquad
+ \|e_{t+1}-e_t\|^2\le D_t .
+$$
+The second inequality uses $C^2\preceq C$. Thus $\sum D_t$ never exceeds initial energy $E_0=\|m_0-\theta\|^2$, however the rows are chosen.
+
+Write $p_t=x_t/\sqrt{1+\|x_t\|^2}$. Suppose along the actual course each paid direction satisfies
+$$
+ v_tv_t^T\preceq K\sum_{j=t}^{t+L-1}p_jp_j^T .
+$$
+This is a coverage condition on the lived body, not a horizon used in the write. For $j$ in that interval,
+$|p_j^Te_t|^2\le 2D_j+2(j-t)\sum_{i=t}^{j-1}D_i$
+by Cauchy and the movement bound. Sum over $j$, then $t$. The whole sum of squared paid errors is at most $KL[2+L(L-1)]E_0$ whenever the windows exist. For a finite record one may charge the last $L-1$ uses directly by $\|v_t\|^2 E_0$ each. Clipping a read to an interval containing the correct act does not increase the error. Under the average-pay gap equation this gives a bound against any program from the same start by adding the span of relative value to half the squared-error bound. It covers Bayes too. The bound even allows resetting $C$ to $I$ each turn. It justifies **no claim of superiority** for one compression over another on exact well-covered rows.
+
+Example with $h$ learnt: two alternating states with signs $z=\pm1$, $h(z)=zH/2$, pay $a g-a^2/2+zH$, unknown $g\in[1,2]$ and $H$. Choose $a$ by clipping the current estimate of $g$. Fit the adjusted payment to $x=(a,z)$, estimating both unknowns. Every consecutive pair has determinant of magnitude at least 2, squared Frobenius norm at most 10 and each normalizing denominator squared at most 6. Thus $L=2$, $K=15$ suffice. No separate sign value is shown. If all future equations instead have $x=(1,1)$, they never separate the two unknowns. In a still smaller feedback failure $x=a$, $y=ag$ with signed acts and a zero initial read, $a=0$ makes both the estimate and all subsequent evidence zero. Neither failure is repaired by a larger sketch alone.
+
+With independent unit noise the same energy expansion adds $x^TCx/(1+x^TCx)$ in conditional expectation at each step. Repeated forgetting can keep this cost positive forever. The exact-row guarantee does not settle the general noisy control problem.
