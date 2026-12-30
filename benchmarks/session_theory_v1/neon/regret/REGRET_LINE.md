@@ -4491,7 +4491,7 @@ plus B times the total-variation errors when the carried beliefs are approximate
 
 **446. Places need not be counted if the worth has d free numbers.** Setting of 445 (law fully known, acts use only rows and one-step laws at reached places, pay in [0,1], worths spread over at most D), but with endlessly many places and acts. The optimal relative worth is linear in d given features, up to an error of at most ε everywhere.
 
-*Enough* (Astra, by hand; I followed every step and found no gap; written proof and Neon's review still to come). There is such an agent with expected loss at most
+*Enough* (Astra, `NOTES_RULE.md` (303); the inequality for one row is in Lean, `TwoHalls.row_bound`, given the support estimates; the geometry and the summing are by hand; I followed every step and found no gap; Neon's review still to come). There is such an agent with expected loss at most
 
 C_d · D · log(2+DT) + 6εT + O(1).
 
