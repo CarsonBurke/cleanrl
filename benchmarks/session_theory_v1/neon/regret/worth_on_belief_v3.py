@@ -3,16 +3,16 @@
 same learnt pay and landing means at the same three beliefs. Nothing is drawn or rolled out; the threshold
 comes from the previous row's worth, so it is one improvement per row. The price law U(0,1) and the forced
 rate are told to `now` (a simplification: both are seen on every row whatever the act).
-Usage: worth_on_belief_v3.py ARM   ARM = {full,noforce}_{cell,pool}_{past,now}; birth pay of taking 1/2"""
+Usage: worth_on_belief_v3.py ARM [REPpass REPtake [BIRTH]]   ARM = {full,noforce}_{cell,pool}_{past,now}; defaults .02 .03 .5"""
 import sys
 import numpy as np
 
-arm = sys.argv[1]; birth = np.array([0., .5])
+arm = sys.argv[1]; birth = np.array([0., float(sys.argv[4]) if len(sys.argv) > 4 else .5])
 L, T = 400, 100_000
 land = 'unknown'
 B0 = {'unknown': np.eye(3)[[0, 0, 0]], 'stay': np.eye(3), 'even': np.full((3, 3), 1 / 3)}[land]
 forced = 0. if arm.startswith('noforce') else .1
-QH, SHOW, REP = .3, .3, np.array([.02, .03])
+QH, SHOW, REP = .3, .3, np.array([float(x) for x in sys.argv[2:4]] or [.02, .03])
 rng = np.random.default_rng(1)
 b = np.array([QH, 1., 0.])                                  # chance the bit is high at each belief
 r = np.zeros((3, 2)); r[:, 1] = .1 + .8 * b                 # mean pay with the price removed
