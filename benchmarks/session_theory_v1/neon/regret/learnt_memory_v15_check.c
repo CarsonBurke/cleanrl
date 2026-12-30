@@ -2,6 +2,7 @@
    gcc -O3 -DREFERENCE -c learnt_memory_v15_check.c -o /var/tmp/oab/astra_rule/ref.o
    gcc -O3 learnt_memory_v15_check.c /var/tmp/oab/astra_rule/ref.o -lm -o /var/tmp/oab/astra_rule/check15
    /var/tmp/oab/astra_rule/check15
+   Add -DREBIRTH on the second compile line to check the anonymous rebirth variant.
    With pruning off, compare normalized predictions, record mass and pushes
    of two slot-invariant test functions through the action read at every prefix. */
 #ifdef REFERENCE
@@ -13,7 +14,11 @@
 #include "learnt_memory_v13.c"
 #define evaluate evaluate_reference
 #else
+#ifdef REBIRTH
+#include "learnt_memory_anon_rebirth_v1.c"
+#else
 #include "learnt_memory_v15.c"
+#endif
 #define evaluate evaluate_anonymous
 #endif
 #undef main
@@ -31,7 +36,12 @@ void evaluate(const int *tokens, double concentration, report *result) {
 #else
   allocated = 256;
   R = malloc(sizeof(rd) * (size_t)allocated);
+#ifdef REBIRTH
+  int times[DEPTH+1] = {0};
+  last = times; field = 0;
+#else
   seen = 0;
+#endif
 #endif
   if (!R) abort();
   memset(R, 0, sizeof(rd)); memset(R[0].tb, -1, sizeof R[0].tb); R[0].cur = NT;
