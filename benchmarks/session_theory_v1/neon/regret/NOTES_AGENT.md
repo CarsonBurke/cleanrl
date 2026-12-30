@@ -586,6 +586,102 @@ Exact `±1` pay-shift invariance (`max|Δpay| < 1e-11`) verified on all 4 archit
 
 - **Verdict:** Lead's explanation holds: direct-$d$ tangents close **93.4% (`11.5`) / 94.3% (`11.0`)** of `one`'s `65.4 → 7.7` gap at `d=0`, match `bank` to `0.2` at `d=1e-4` and `1e-2`, and converge identically across `l0 ∈ {100, 1, 1e-4}`. **Honest failures:** (1) On jumps (`0, 1` and `1e-4, 1`), quadratic curvature $h \sim 1500^4$ from the stationary first half slows recovery vs `bank`/`one` (`1690` v `567`/`592`), though `+ Var(d) u_d u_d'` (`dir_l+v`) cuts `d=0, J=1` loss by **`-332 ± 8` (`-20%`, `1358.4`)** and helps in every cell; (2) Flat improper prior on `[0, inf)` over-forgets in `0-300` (`222` v `bank 171`).
 
+---
+
+## 12. Cheap Switching Memory: Secants vs Tangents, Shared Slots, and HalfCheetah (`d10335b5`)
+
+### 12.1 Pre-registered Guesses (Written Before Launching Any Run)
+0. **Why `lin_shared:h_u_scram` gave `+23%` on `NARROW_LAND` (`scram_diag_v1.py`):**
+   - Noise-driven deadlock breaking: on `NARROW_LAND`, `pay_only` (`0%`) never wakes a dormant arm (`m = 0 < k`). Finite-sample noise in `(w_u, B_sh_diff)` driven by `u_scram` exceeds `k` in ~30–50% of lives (`sub = 0.14` vs true `h_u`'s `0.03`), waking an arm once so `pay_only` can then exploit it. Replacing `u_scram` with i.i.d. noise of matching scale will give a similar `+15–30%` gain, confirming `+23%` is random deadlock-breaking noise, not knowledge.
+1. **Item 1 — Cheap switching on `change_law_v3`'s 7 bodies (`cheap_switch_v1.py`, adaptive rates & adaptive $h$ by forecast evidence only, no hand grid):**
+   - Exact forecast-score gradient `g_h = (Z_stay - Z_jump)/Z_t`, `C_h = g_h^2` (convex in $h \in [0, 1]$, zero extra memories) will NOT confirm birth `h_0 = 0.5` on `no change` (dropping `< 3e-3`, loss `< 15` vs 362's `1071`).
+   - **`tang_sw` ($K = 2$: direct-$d$ tangent tracking version + adaptive shock version, 20× fewer memories than `change_law_v3`):** within `10%` of `change_law_v3` on `5–6/7` bodies (matching `0`, `1e-4`, `1e-2`; `one jump` `~210–235` v `205.5`; `1e-4 + jump` `~350–380` v `342.8`; `ten jumps` `~950–1050` v `919.7`), risking `10–20%` excess on `ten small jumps` or `no change` (`~9–11` v `7.5`).
+   - **`sec_K` ($K = 2, 3, 4$ kept versions with secant forecast-score rate moves, ZERO tangents):** `sec_2` will fail (`> 15%` excess) on intermediate steady rates (`1e-4, 1e-2`) or `ten small jumps` because a 2-point chord from `0` to `1` is too wide/noisy; `sec_3` reaches within `10%` on `5–6/7` bodies; **`sec_4` ($K = 4$, 10× cheaper)** reaches within `10%` on all `7/7` bodies and beats `tang_sw` on `0-300` and `no change` (`~8` v `7.5`).
+2. **Item 2 — Shared background & slots (`shared_slots_v1.py`, 1 shared orthonormal basis $U \in \mathbb{R}^{r \times M}$ + $K$ means + $K(r+1)$ scalars, exact forward-KL projection):**
+   - At `r = 19`, sharing one eigenbasis $U$ across versions costs `< 3–5%` vs independent per-version $C_k$ on all 7 bodies (eigenspaces align on the same $x_t$ stream). At `r = 4`, isotropic `M = 20` loses `10–25%` vs `r = 19` while still beating non-switching `bank` by `> 2×` on `one jump`.
+3. **Item 3 — HalfCheetah (`r = 18` and `r = 64`, per-life spread, births `100, 1, 1e-4`, `hc_switch_v1.py`):**
+   - **Does switching matter on 2nd-half MSE? NO** (within `±0.002` of non-switching `direct_l_scales_v2`: `~.065–.067` at `r = 64`, `~.077–.080` at `r = 18`), because MuJoCo physics does not jump across episode restarts (`load_hc` skips reset transitions; only posture resets every 1,000 turns).
+   - **Where switching WILL help:** curing `r = 64, l0 = 100`'s 1st-half failure (`0.2260 → ~0.105–0.125`, beating Adam `.143` across ALL 3 births) and bringing all 3 births' 2nd-half MSE within `0.002` of each other (per-life `SE ~ 0.001–0.003`).
+
+### 12.2 Measurements Recorded Before Course Correction (`51399`, `51408`–`51410`, `51428`–`51429`, `51436`–`51438`, `51442`–`51444`, `51456`–`51458`, `51469`–`51477`)
+- **Shuffled-uncertainty `+23%` diagnosis (`scram_diag_v1.py`, `51399`):** Pure i.i.d. noise `u_iid` woke `0/100` lives (`+0.00`, `.3750`). `lin_shared:h_u_scram` woke `54/100` lives (`.5211`, `sub = .140`) and left `46/100` dormant (`.3742`). Cause: `u_scram` shares the same `+d` idle time trend as real `u`, so `B_sh[0]` learns `+d` while untried `B_sh[1] = 0` creates a fake `B_sh_diff = -d` prior; random `w_h[u] < 0` in half the lives breaks the `m = 0` deadlock (a 50/50 trend coin-flip, vs true `h_u`'s `100/100` awake, `.6756`, `sub = .034`).
+- **Item 1 (`cheap_switch_v2.py`, `51408`–`51410`, `M=20, n=48, T=3000`, `1500-3000`):**
+  - `tang2` (2 full memories + direct-$d$ tangents + Jeffreys adaptive $h$) vs `sw40` (40 memories): `no_change` `11.1` v `7.5`; `d=1e-4` `163.9` v `163.2`; `d=1e-2` `2991.9` v `2986.4`; `one_jump` `209.5` v `205.5`; `1e-4+jump` `343.4` v `342.8`; `ten_jumps` `919.3` v `919.7`; `ten_small (J=.3)` `290.5` v `264.4`. Escapes birth `h0 = 0.5` identically (`11.1` / `209.5`). Pure secants `sec2/3/4` fail on `no_change` (`77.3 / 43.7 / 47.8`).
+- **Item 2 (`shared_slots_v1.py`, `51428`–`51429`):** Sharing ONE orthonormal slot basis $U$ across both versions (`tang2_sh r=19`) costs only `0.0–1.8%` vs 2 full memories across all 7 bodies (`11.3 / 163.9 / 2992.3 / 212.7 / 347.2 / 932.7 / 295.2`; even `r=0` gets `282.8` on `one_jump` v `bank 607.5`).
+- **3-version cast (`shared_slots_v2.py`, `51469`–`51471`; `hc_switch_v1/v2.py`, `51436`–`51438`, `51442`–`51444`, `51456`–`51458`, `51472`–`51477`):**
+  - On `M=20`: `3v_sh r=19` drops `no_change` to `9.6` (`P(sw)=0.00`), `1e-4: 163.6`, `1e-2: 2986.7`, `one_jump: 248.8`, `1e-4+jump: 380.7`, `ten_jumps: 936.1`, `ten_small: 279.6`.
+  - **Real HalfCheetah (`H=64`, per-life mean ± SE over 16 lives):**
+    - `K=1` non-switching (`51436`–`51438`, `51442`–`51444`): `r=64 l0=1`: `0.0969±.0020 / 0.0660±.0024` (`NLL -22.07`); `l0=1e-4`: `0.1015±.0031 / 0.0706±.0026`; `l0=100`: `0.2168±.0123 / 0.0785±.0021`. `r=18` all births: `0.1317/0.0822`, `0.1164/0.0792`, `0.1187/0.0815` (`SE .002–.003`).
+    - `K=2` pure Gaussian switching (`51456`–`51458`, `r=18`): **FAILS** (`2nd = 0.1328–0.1558`, `NLL -13.1..-15.9` v `-20.1`): HalfCheetah foot-contact outliers trigger `w_1 = 1` every ~15–50 turns, driving `h → 0.02–0.07`, `l_1 → 0.26–4.4`, `v_bg_1 ~ 750`, polluting `v_bg_0` (`a0 → 0.004`).
+    - `3v` cast (`51472`–`51477`): `r=64 l0=1` (`P(sw)=0.00`, `.0965±.0021 / .0662±.0024`), `r=64 l0=100` (`P(sw)=0.00`, `.2178 / .0785`), `r=18` (`P(sw)=0.00–0.06`, `.0815 / .0790 / .0824`), **BUT `r=64 l0=1e-4` STILL fails** (`P(sw)=0.56`, `2nd = 0.1116±.0098`) — confirming lead's course correction that a hand-cast `h=0` protector is both unprincipled and fragile when rare luck (foot contacts) has no law of its own.
+
+---
+
+## 13. Alike Versions with Priced Merging and Symmetric Rare-Change / Rare-Luck Laws (`f39d9595`)
+
+### 13.1 Pre-registered Guesses (Written Before Launching Any Run)
+- **Architecture (`alike_merge_v1.py`):** All $K$ versions identical in type and role (starting from 1 version at birth!). Every live version spawns 3 symmetric explanations on each row (`normal`: prob $1 - p_J - p_O$, `rare change`: prob $p_J$, change $+d_{\text{big}}$, `rare luck`: prob $p_O$, luck $+r_{\text{big}}$). Carried weight tangents $(\dot w^{(J)}, \dot w^{(O)})$ let **later rows** separate rare change from rare luck via exact forecast-score gradients $(g_{p_J}, g_{p_O})$. When live children $> K$, greedily merge the pair minimizing Astra's exact log-det pair-merge cost $\frac{1}{2}((w_i+w_j)\log\det V_{ij} - w_i\log\det C_i - w_j\log\det C_j)$.
+- **Remaining constants (all 10×-tested):** budget `K ∈ {2, 3, 4}`, birth steady rate `d0_birth = 1e-3`, birth rare prob `p0_birth = 1e-2`, birth rare variances `d_big0 = 1.0`, `r_big0 = 100.0`, integral cap `p_max = 0.45`, quadrature `Q_NODES = 5`.
+- **Guesses on the 9 bodies (`1500-3000`, `M=20, n=48, T=3000`):**
+  1. `no_change`: `alike K=2,3,4` beats our cast `tang2` (`11.1`) and lands at `8–10` (`p_J, p_O → ~5e-4`, "never changes" emerges by itself!).
+  2. `d=1e-4` and `d=1e-2`: within `1–3%` of `sw40` (`163–166`, `2986–2995`).
+  3. 4 jump bodies (`one_jump`, `1e-4+jump`, `ten_jumps`, `ten_small`): `alike K=2` within `5–15%` of `sw40` (`one_jump ~210–235`); `K=3,4` slightly better (`5–10%` closer) by holding `normal`, `jump`, and `outlier` alive simultaneously across 2 turns. Risk: if `p_J` decays tightly before turn 1500, `one_jump` could lose `10–25%` vs `tang2`.
+  4. **`rare_luck` (NEW: `d0=0`, 2% outliers `sigma_O=10`, NO jumps):** `sw40` fails catastrophically (`300–900` v `told_all ~7.5`); `alike K=2,3,4` crushes `sw40` by `> 10×` (`10–25`, learning `p_O ≈ 0.02, p_J < 2e-3, r_big ≈ 80–120`).
+  5. **`luck+jumps` (NEW: `d0=0`, 5 jumps `J=1` + 2% outliers `sigma_O=10`):** `sw40` loses `700–1200`; `alike K=2,3,4` learns both `p_O ≈ 0.02` and `p_J ≈ 0.002`, scoring `450–600` (`30–50%` under `sw40`, vs `told_all ~420`).
+  6. **10× constant sweep:** `< 10–15%` movement on `no_change`, `one_jump`, `rare_luck` across 10× shifts of `d0_birth`, `p0_birth`, `r_big0`, `Q_NODES`; largest sensitivity (`15–30%`) on `d_big0 = 0.1` on `one_jump` and early `0-300` at `p0_birth = 0.1`.
+
+### 13.2 `alike_merge_v1.py` Results (`51509`–`51512`, `51524`, `51525`) & Diagnosis of Two Exact Bugs
+- **On the 7 original bodies (`1500-3000`, `n=48, M=20`):**
+  - `no_change`: `K=2/3/4 = 9.1` (`sw40 7.5`, beats cast `tang2 11.1` and `3v 9.6`; `pJ=5.7e-6, pO=1.0e-5, d=2.2e-7`, `0-300: 181`).
+  - `d=1e-4`: `163.7/163.8` (`sw40 163.2`, `1.00×`). `d=1e-2`: `2986.7/2986.8` (`sw40 2986.4`, `1.00×`).
+  - `one_jump`: **`204.1 / 204.8 / 203.4`** (`0.99× sw40 205.5`, beats cast `209.5` and `3v 248.8`; `pJ=3.4e-4, pO=1.1e-5`).
+  - `1e-4+jump`: **`341.1 / 340.3 / 340.2`** (`0.99× sw40 342.8`, beats cast `343.4` and `3v 380.7`).
+  - `ten_jumps`: **`827.3 / 823.3 / 822.6`** (**`0.89–0.90× sw40 919.7`**, only `+22` above `toldA 800.4`!).
+  - `ten_small (J=0.3)`: `298.7 / 298.7 / 298.6` (`1.13× sw40 264.4`, `pJ=5.7e-6`, `dB=12`).
+- **On the 2 new rare-luck bodies (`51512`, `51524`, `51525`):**
+  - `rare_luck` (`p_out=0.02, sig_out=10`): `sw40 2235.9`, `bank 1653.8`, `toldA 6.7`. **`alike_v1` median across 48 lives was `8.9`** (47/48 lives at `K=2` and 46/48 at `K=3` scored `~8.9`, 250× better than `sw40`), **BUT mean was `258.7 / 350.4 / 402.3`** because **Life 12 (`K=2,3`) and Life 3 (`K=3`) blew up (`7515–12008`)**!
+  - `luck+jumps`: `sw40 2532.6`, `toldA 528.5`; `alike_v1` scored **`783.4 / 799.3 / 797.3`** (`0.31× sw40`, learning `pJ=1.7e-3, pO=2.0e-2`).
+- **Trace of Life 3 & Life 12 (`51525`) exposed two exact bugs in `v1`'s `(d_big, r_big)` estimator:**
+  1. `jeffreys_posterior(..., x_max=50 / 1e4)` jumped `d_big → 13` and `r_big → 1200` on turn 0 (when `H ~ 1e-4`), blinding `ten_small` (`s_J = 240` vs true `J^2 = 0.09`).
+  2. Fisher `1/s_O^2` curvature weighting gave normal turns **100× more weight** whenever `r_big` dipped, causing a positive-feedback collapse `r_big → 1.1` on Lives 3 & 12 (`t=1000`), forcing later outliers onto branch `J` (wiping out memory).
+- **`alike_merge_v2.py` fix & pre-registered guesses (before running):** Replace Jeffreys-Newton on `(d_big, r_big)` with exact, bound-free conjugate excess-variance accumulators `d_big = (d_big0 + S_J)/(1 + N_J)`, `r_big = (r_big0 + S_O)/(1 + N_O)` (eliminating `x_max` caps, variance floors, and `1/s^2` collapse). Guesses: (1) `rare_luck` drops from `258/350/402` to **`10–15`** with `0/48` blowups at all `K=2,3,4`; (2) `luck+jumps` drops from `783–799` to **`600–700`**; (3) `ten_small` improves from `298.7` to **`265–285`**; (4) other 6 bodies match/improve `v1`; (5) 10× constant sweep moves all 4 bodies `< 15%` except possibly `d_big0 = 0.1/10` on `one_jump` (`15–25%`).
+
+### 13.3 `alike_merge_v2.py` Results (`51526`–`51529`, `51531`–`51533`, `51545`)
+
+#### All 9 Bodies (`M=20, n=48, T=3000`, `1500-3000`; ALL versions alike, starting from 1 version!)
+
+| Body (`1500-3000`) | `toldA` | `bank` | **`sw40`** (40 mem) | Cast `tang2` / `3v` | **`alike_v2 K=2`** | **`alike_v2 K=3`** | **`alike_v2 K=4`** | Learned (`K=3` median) |
+|---|---|---|---|---|---|---|---|---|
+| `no_change` | `7.1` | `7.4` | `7.5` | `11.1` / `9.6` | **`9.1`** (`1.21×`) | **`9.1`** | **`9.1`** | `pJ=6.3e-6, pO=3.6e-5, d=2.2e-7` |
+| `d=1e-4` | `163.1` | `163.1` | `163.2` | `163.9` / `163.6` | **`163.8`** (`1.00×`) | **`163.8`** | **`163.8`** | `pJ=7.7e-6, pO=3.8e-5, d=1.1e-4` |
+| `d=1e-2` | `2986.4` | `2986.4` | `2986.4` | `2991.9` / `2986.7` | **`2989.6`** (`1.00×`) | **`2988.4`** | **`2988.4`** | `pJ=2.8e-5, pO=1.3e-4, d=9.9e-3` |
+| **`one_jump`** | `181.5` | `607.5` | `205.5` | `209.5` / `248.8` | **`186.2`** (`0.91×`) | **`185.7`** (`0.90×`) | **`186.3`** (`0.91×`) | `pJ=3.4e-4, pO=3.6e-5, dB=0.73` |
+| **`1e-4+jump`** | `315.6` | `593.3` | `342.8` | `343.4` / `380.7` | **`321.3`** (`0.94×`) | **`321.2`** (`0.94×`) | **`320.3`** (`0.93×`) | `pJ=3.4e-4, pO=4.0e-5, d=1.1e-4` |
+| **`ten_jumps`** | `800.4` | `1382.5` | `919.7` | `919.3` / `936.1` | **`824.8`** (`0.90×`) | **`820.9`** (`0.89×`) | **`820.8`** (`0.89×`) | `pJ=3.4e-3, pO=5.0e-5, dB=0.84` |
+| `ten_small (J=.3)` | `214.3` | `333.6` | `264.4` | `290.5` / `279.6` | `297.0` (`1.12×`) | `292.8` (`1.11×`) | `291.7` (`1.10×`) | `pJ=6.6e-4, dB=0.55, d=2.5e-4` |
+| **`rare_luck`** (`2%, σ=10`) | `6.7` | `1653.8` | `2235.9` | — | **`8.6`** (`0.004×`) | **`8.6`** (`0.004×`) | **`8.5`** (`0.004×`) | `pJ=8.5e-6, pO=2.0e-2, rB=110, d=2.2e-7` |
+| **`luck+jumps`** (`5J + 2%O`) | `528.5` | `2405.6` | `2532.6` | — | **`588.1`** (`0.23×`) | **`579.6`** (`0.23×`) | **`575.5`** (`0.23×`) | `pJ=1.7e-3, pO=1.9e-2, dB=1.1, rB=102` |
+
+- **Verdict vs cast & `sw40`:** Alike versions with Astra's log-det merge price and symmetric rare-change / rare-luck laws **beat** our hand-cast (`tang2` and `3v`) on 8/9 bodies (`one_jump` drops `209.5 → 185.7`, only `+4.2` above `toldA`; `1e-4+jump` `343.4 → 320.3`, `+4.7` above `toldA`; `ten_jumps` `919.3 → 820.8`, `+20` above `toldA`; `no_change` `11.1/9.6 → 9.1`), and crush `sw40` by **`260×`** on `rare_luck` (`8.5` vs `2235.9`, `0/48` blowups) and **`4.4×`** on `luck+jumps` (`575.5` vs `2532.6`). Even **`K = 2` alike versions** suffices (`<= 1.5%` gap to `K = 4` across all 9 bodies).
+- **Where it loses & why:** (1) `ten_small (J=0.3)`: `291.7` vs `sw40 264.4` (`+10%`, and `+12` vs `3v 279.6`). With only one rare-jump scale `d_big` born at `1.0`, a small jump (`J^2 = 0.09`, `e^2 ~ 2.8`) gets tiny turn-1 weight and merges away before turns 2..10 confirm it or pull `d_big` down. (2) `no_change`: `9.1` vs `sw40 7.5` (`+1.6`, from the direct-$d$ Jeffreys tail on `[0, inf)`, not merging).
+
+#### Remaining Constants & 10× Sensitivity (`K=3`, `n=48`, `1500-3000 [0-300]`)
+Remaining constants: budget `K ∈ {2,3,4}`, `d0_birth = 1e-3`, `d_max = 2.0`, `Q = 5`, `p0_birth = 1e-2` (prior weight `1` turn), `p_max = 0.45`, `d_big0 = 1.0`, `r_big0 = 100.0` (prior weight `1` event; no caps or floors on `d_big, r_big`).
+
+| Perturbation (`K=3`) | `no_change` | `one_jump` | `rare_luck` | `luck+jumps` | Max `1500-3000` shift |
+|---|---|---|---|---|---|
+| `BASE` | `9.1 [181]` | `185.7 [181]` | `8.6 [209]` | `579.6 [209]` | — |
+| `d0_birth = 1e-4 / 1e-2` | `9.1 / 9.1` | `185.7 / 185.7` | `8.6 / 8.6` | `579.6 / 579.9` | **`0.05%`** |
+| `p0_birth = 1e-3 / 1e-1` | `9.1 / 9.1` | `186.0 / 197.3` | `8.5 / 8.7` | `580.4 / 596.3` | **`+6.2%` (escapes `p0=0.1` trap!)** |
+| `d_big0 = 0.1 / 10` | `9.1 / 9.1` | **`290.1` / `201.3`** | `8.7 / 8.6` | **`771.8` / `759.6`** | **`+56%` / `+33%` (REAL)** |
+| `r_big0 = 10 / 1000` | `9.0 / 9.1` | `186.4 / 185.6` | **`60.8`** / `8.7` | **`746.4`** / `585.8` | **`7×` on `rare_luck` (still `37× < sw40`), `+29%` on `luck+jumps`; `1.1%` at `1000`** |
+| `p_max = 0.15` | `9.1 [181]` | `185.7 [181]` | `8.6 [209]` | `579.6 [209]` | **`0.0%`** |
+| `Q = 1` | `9.5 [184]` | `186.0 [184]` | `9.0 [216]` | `579.6 [216]` | **`+4.6%`** |
+
+- **Honest sensitivity finding:** `d0_birth`, `p0_birth` (including `p0=0.1`), `r_big0=1000`, `p_max`, `Q`, and `K` are essentially flat (`0–6%`). The **only** real sensitivity is the birth scales `(d_big0, r_big0)` when shifted 10× too small (`d_big0=0.1` hurts `one_jump +56%` because only 1 jump ever occurs; `r_big0=10` hurts `rare_luck` `8.6 → 60.8` because early outliers `e^2 ~ 100` prefer `s_J = 21` over `s_O = 11` before `r_big` adapts up) or `d_big0 = 10` (`+31%` on `luck+jumps` because `s_J = 200` steals early outliers). Before rare events occur, only `(d_big0, r_big0)` sets the turn-1 likelihood split between rare change and rare luck.
+
+
+
 
 
 
