@@ -4152,6 +4152,8 @@ So the names were not needed. No clear gain in the mean over v16 either. Guesses
 
 Two different faults remain. (i) Wrong table: on 384 about 93% of late loss is at the bad content, in lives whose likeliest reading forecasts badly (seed 1, room 100, life 4: 1,879 bits behind the truth). (ii) Right forecasts, act never tried: on swap, seed 1, room 100, life 5 is 127 bits behind the truth, as good as any life there, and still never passes at the good content in the later half. Better memory cannot cure (ii).
 
+The hand-chosen half does better (same 36 lives, jobs 52098-52103): 179, 75, 34 on 384 and 195, 32, 26 on swap at rooms 100, 500, 2,000, with no life shut at the good content. It was fixed before any run, but it uses the number of symbols, which a life does not know. So summing over the unknown simplicity costs more in lost lives than its 2.6 and 0.3 bits suggest; why is not known.
+
 Shortcuts, by hand: the limit on room; acting on the likeliest reading only.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
