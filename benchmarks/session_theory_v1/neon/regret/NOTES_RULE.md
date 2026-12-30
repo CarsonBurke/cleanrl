@@ -2989,3 +2989,154 @@ Let $p$ denote the match probability and $b$ the mean payment at G. The stationa
 Conversely, a transition distinction can be highly predictable with no effect on any later pay. Replacing G's payment by zero for both controls gives that case. These examples and the Bernoulli body show why neither unrestricted forecast ranking nor the exact local pay gradient alone ranks finite memory writes for all later ways. There is a useful positive endpoint. If (74) is zero and every shared slope vanishes for a positive, unconstrained tabular policy, then $\Pi A_h=0$ and $A=0$ on the recurrent support. If this covers every relevant controlled row, the bias equation is an optimality equation and the base is optimal there. Missing support, restricted actor scores or continuing changes of the base remove this certificate. Local prices can be endogenous and still leave a need for the distribution of future policy changes, or a stronger structural sufficiency assumption, to price an irreversible merge.
 
 [ActorTrace.lean](ActorTrace.lean) checks the two-term slope decomposition from the projection and balance premises, the orthogonal squared split, the running-baseline correction, the shared-choice inequality and scalar arithmetic of the four-price checks and endpoint bias. The differentiation of occupied laws, existence and measurability assumptions, trajectory interpretation and later-loss examples are by hand. No learning run.
+
+## After 368. Rivals before calculation
+
+* I expect the raw bit in G to be cheap to recover **provided it really is scored jointly with the next read, retained immediately when that score changes, and nothing has crowded it out**. A price on currently available slopes is not by itself a bound on the duration of the future mistake. I will try to derive an exact delay bill without comparing two independently evolving actor trajectories. Then I will test scarcity, information loss between writes, and simultaneous zero prices even with every raw input recurring.
+* I suspect two different quantifiers are being conflated. A zero price for the **entire** supported derivative of the fine actor is much stronger than no benefit from reopening **one** raw coordinate at a time. I expect a product of fair bits to separate the two even when the bodies are fully identified. A further obstruction may survive perfect joint testing if a single slot has to choose between a current improvement and something enabling several later ones.
+* I predict that posterior squared **slope loss** splits into a squared posterior mean and its conditional variance in a common tangent space, not the variance of each constituent slope added separately. Uncertainty about pay at G can leave this variance exactly zero for the decision bit. A likelihood over future policy changes is a different object.
+* I expect a simultaneous running identity with a transported credit, the running worth at the two ends of a lived transition, and centering arranged so that fitted mean pay cannot correlate with incoming credit. I will separate an identity in expectation from an estimate on one path.
+
+**Rival for the delay theorem.** Compare each settled gain with the same full optimal stationary gain. I expect a geometric carry of previous shortfalls if the new occupancy dominates the reference and the realized improvement captures a positive fraction of the old best-direction slope after the merge. This should price every delayed turn once, without a separate simulated full learning trajectory. The price can repeat after crowding, drift, or a failed read. Actual changing-policy pay should have a further bias-motion term. I will derive these separately and compute the exact missed-match bill in G.
+
+**Rival for a joint lock.** I expect two compulsory writes before a single paid choice to be enough. Every relevant input appears in the raw stream every cycle. At the blank writes, fixing either and changing the other, even with an unrestricted final actor, should leave zero gain for every possible physical amplitude. If the only hidden quantity is an uncertain amplitude, posterior spread of the missing unilateral derivative should be zero as well. This tests unilateral prices, not the fully observed tangent space of (74). I will also check the converse when every new bit is available for a joint test in one raw row.
+
+**Sharper rival for three simultaneous fits.** On each prefix, centering the feature on the source side of the moment fit and the total act score on the same record should let the bias and credit solve one matrix and its transpose. I expect an exact empirical product even though all three fits reuse the data, with no endpoint fiction. It need not estimate a current-policy derivative under policy drift. I will test which extra term buys a population identity for a changing program and how to avoid subtracting a random baseline from incoming credit.
+
+### The G bit really can reopen. What is delayed?
+
+In 368 let D denote an arrival at the fair decision bit and G the other place. The reference average gain is $1/2$ with reference biases $H(D)=0,H(G)=1/2$. Each matched decision has zero reference deficit, a mismatch costs $1/2$, and an act at G costs $1-r$. Therefore on the actual record
+$$
+ T/2-\sum_{t<T}r_t
+ =\tfrac12 N_{\rm mismatch}+\sum_{t:G}(1-r_t)+H_T-H_0 . \tag{79}
+$$
+Here transitions into G are deterministic given match and the fresh bit has no effect on the reference bias, so this is even pathwise. If the fair bit is actually erased, its use has been ruled out and the choice is conditionally independent of it, the expected mismatch charge is $1/4$ per such decision visit. If reopening is itself selective on the bit, its occurrence can transmit information, and the mismatch formula rather than that simplification applies. On visits where the bit is restored and correctly used the charge vanishes.
+
+Write $b$ for mean pay at G and $p$ for match probability of a fixed way. The gain is $p b/(1+p)$, so at $p=1/2$ the slope for match probability is $4b/9$. The raw bit's price wakes up immediately when $b$ moves off zero and the signed direction is available. No earlier example of the bit needs to be recovered to exploit a **new** bit at its next occurrence, provided the association has been learned and the restored read is usable. Under these conditions the lead's objection is right. The $1/6$ gap is not permanent by necessity. But the first mismatch at zero slope still costs $1/2$ against the full-pay reference. Counting delays **only after** a local signal first becomes positive misses this part of (79). It can instead be charged to the time until G improves. A comparison to an equally slow learner with access to the bit is a different comparison, not automatically a difference in attainable lifetime pay.
+
+### When a sum of delays bounds a changing course
+
+Here is a sufficient local-to-lifetime theorem. It makes the needed joint test and the progress condition explicit. Take a fixed finite sufficient fine state with bounded rewards and well-defined scalar gains and biases for each realized frozen policy $\pi_t$ and the reference. The comparison is on this same controlled state law. Require that the actual conditional row uses $\pi_t$ at its current state and that each projected actor can be represented on that law. If a write changes the law, include that change in the controlled interface or charge its mismatch as in (26). Let $d_t$ and $d_*$ be stationary occupancies, $A_t$ the true advantage of $\pi_t$, $M_t(s)=\max_a A_t(s,a)\ge0$, and $g_t=\rho_*-\rho_t$.
+
+For this theorem suppose the **realized** change of acting has the form $\pi_{t+1}=(1-\alpha)\pi_t+\alpha b_t$ with $0<\alpha\le1$, where $b_t$ uses the retained cells of that update. One can always take $\alpha=1$ for an actor measurable there. Using a smaller common fraction only makes sense if the stated decomposition holds. This is an accounting hypothesis on progress, not a choice of step. Let $\Pi_t$ here average states within a cell with weights $d_t$ at each fixed act. Define
+$$
+ \begin{aligned}
+ L_t&=\mathbb E_{d_t} M_t-\sum_c d_t(c)\max_a(\Pi_t A_t)(c,a),\\
+ E_t&=\sum_c d_t(c)\left[\max_a(\Pi_t A_t)(c,a)-\sum_a b_t(a\mid c)(\Pi_t A_t)(c,a)\right].
+ \end{aligned}
+$$
+$L_t$ is the lost local opportunity (75), and $E_t$ is the surviving actor's shortfall, including forecast, trace and execution errors. Both are nonnegative. The sum is exactly $\mathbb E_{d_t}[M_t-A_t^{b_t}]$, with the superscript denoting an act average. There is no need to evaluate an alternative course for either definition. A claim that both are measured from one record still needs supported comparisons and an adequate bias as in (70).
+
+Suppose $d_{t+1}\ge\beta d_*$ wherever $M_t>0$, and $d_{t+1}\le K d_t$ wherever $M_t-A_t^{b_t}>0$, with $0<\beta\le1$ and $0\le K<\infty$. Take a full optimal reference, so $g_T\ge0$. Then
+$$
+ \begin{aligned}
+ g_{t+1}&\le(1-\alpha\beta)g_t+\alpha K(L_t+E_t),\\
+ \sum_{t<T}g_t&\le\frac{g_0}{\alpha\beta}
+              +\frac{K}{\beta}\sum_{t<T}(L_t+E_t). \tag{80}
+ \end{aligned}
+$$
+Indeed $g_t=\mathbb E_{d_*}A_t^{\pi_*}\le\mathbb E_{d_*}M_t$, while $g_t-g_{t+1}=\alpha\mathbb E_{d_{t+1}}A_t^{b_t}$ by the two stationary balance identities. Split off $M_t$, apply the two domination bounds and telescope. Before using optimality the numerator of the first term is $g_0-g_T$. With variable fractions the same argument bounds the fraction-weighted sum. It does not imply an unweighted guarantee when progress vanishes.
+
+If a distinction is jointly available and outside its delay periods no longer costs anything, bound $L_t\le\sum_j B_j 1_{t\in I_j}$, where $I_j$ comprises the turns of missed opportunity and $B_j$ bounds its charge. For example, if the full local price vanishes outside their union, a common bound on the advantage ranges suffices for every $B_j$. Then (80) gives $K\sum_j B_j|I_j|/\beta$ for that part of the bill. For one lasting reopening per distinction this is a sum of delays. A recurring conflict can require a new charge on every recurrence. A bounded slot count, raw availability and checking the wrong individual distinctions do not imply short or finite $I_j$. Among nested partitions, opportunity decrements telescope by subtracting consecutive cell maxima on the same $A_t,d_t$. Marginal reopening gains for unrelated partitions cannot just be added.
+
+**Rival for a less circular delay charge.** I expect within-cell differences of *act contrasts* to suffice even when the best act changes with time. Counting how often a still-disputed raw distinction separates two occurrences inside a cell should give a smaller bill than counting every turn before reopening.
+
+For one cell write $w_i$ for its conditional frequencies, $A_i$ for its advantage rows and $a_i$ for an act attaining the local maximum. The best common act is at least as good in the cell average as the $w_j$-weighted average of the acts $a_j$. Thus the cell's conditional contribution to $L_t$ is bounded by
+$$
+ \sum_{ij} w_i w_j [A_i(a_i)-A_i(a_j)]
+ \ \le\ \tfrac12\sum_{ij} w_i w_j \operatorname{osc}_a(A_i-A_j).
+$$
+Interchange $i,j$ and average to get the second inequality. This is a finite sum on the same supported comparisons. Suppose the oscillation is at most $\sum_k B_k 1_{\{f_k(i)\ne f_k(j)\}}$ for jointly sufficient raw distinctions $f_k$. For example bounded coordinate differences on a full product support suffice by telescoping along coordinates. Weight the pair sums by cell frequency. Then the delay multiplier for $B_k$ is half the total within-cell disagreement frequency summed over time. Once $f_k$ can be read from the cell its charge is zero. Redundant distinctions can be charged too much by this bound. Conditional on an adequate advantage fit and support, it uses just the within-cell frequencies and contrasts. It does not assume that opening each distinction alone improves the read.
+
+To replace stationary shortfalls by actual pay over a life, add to $\mathbb E\sum g_t$ the exact term
+$$
+ \mathbb E\left[H_{T-1}(S_T)-H_0(S_0)
+       +\sum_{t=1}^{T-1}(H_{t-1}(S_t)-H_t(S_t))\right] \tag{81}
+$$
+for $T\rho_*-\mathbb E\sum r_t$, where $H_t$ is the normalized bias of $\pi_t$. This is the conditional expectation of its Bellman difference along the realized course. A finite reference course needs its own endpoint correction. Rapid movement or an unstable change of representation can cost more than the delay sum. In particular (80) is not a guarantee for an arbitrary gradient learner. Even with every bit retained, an actor that never improves can pay $E_t$ forever.
+
+For a shared base and conditional act probabilities bounded below by $p_0>0$, (74) does control the opportunity in this theorem. By Jensen and the maximum bound $L_t\le\|A_t-\Pi_t A_t\|/\sqrt{p_0}$. If $b_t$ attains the reported maximum in each cell, its true shortfall is at most $2\|\Pi_t(A_t-A_{h,t})\|/\sqrt{p_0}$ by bounding the oscillation in (75). The norms are in the occupied score metric. Otherwise include the failure to attain the reported maximum. Vanishing loss for just the tangent already chosen by the small actor does not imply either bound. The full score test carries much more information.
+
+### Which two-way locks are real
+
+**Missing a raw distinction and missing a combination are different.** In a single fresh row let $U,V$ be independent fair signs. A later choice $a=\pm1$ earns $D a U V$ for some positive amplitude $D$. The raw row is not still visible at choice. If one bit of storage can be any function of the two inputs, retaining their product is sufficient. At a uniform base the full centered act advantage is $D aUV$. Its projections onto either single sign alone vanish. The loss in (74) against the full state is $D^2$ for either single-sign read and for a blank read. Thus **reopening** either sign individually from blank has zero marginal improvement. A joint price against the full raw actor is positive and the parity is a one-bit representation with zero loss. A claim that each sign can be **deleted from the full read** for free would be wrong in this example.
+
+Indeed if dropping either of two coordinates separately preserves the whole advantage at a fixed base, the advantage must be expressible as a function of the first alone and of the second alone, conditional on what else is retained and the act. On a full product support these representations agree on every pair, so both are constant in the disputed coordinates. Dropping both then loses no actor component. With duplicated signs $U=V$, either deletion alone is free but the last copy matters. Repricing after the first deletion detects the second price. This observation concerns the orthogonal actor component in (74). Other critic fits and different base policies require their own checks.
+
+**A recurring obstruction to unilateral writes.** Each independent cycle has two compulsory observations and a paid choice. The first raw row shows $U$, the second $V$, independent fair signs. Only the output of write one reaches write two. Only the output of write two reaches the actor. No raw input bypasses its write. Pay is again $D aUV$. A single reusable bit suffices in a joint program, since $U$ followed by $UV$ retains the necessary answer. At the two blank writes, replacing write one alone leaves the second output blank. Replacing write two alone gives it $V$ and no $U$. Even with a fresh optimal read of either new output the expected payment remains zero. These statements hold conditional on every previous cycle, every $D>0$ and even if the complete mechanism is known. They apply to arbitrary one-write changes, not just to the first derivative. Each individual trial of a reopened distinction can be priced **before its write on its raw input** and still fail. Both raw inputs keep recurring. The loss is $D$ each three-row cycle for a program retaining only unilateral improvements.
+
+This is a failure of the implication from unilateral prices, not a lower bound for every tie resolution. Jointly compatible changes, or even preserving one zero-priced distinction incidentally, can break the lock. A fully informed joint pre-write comparison would see the positive price. Nor is this an example of an unrepeated physical parameter. It is the association of two fresh observations within one cycle that cannot be restored on the next. If the complete raw pair is still present at choice the limitation disappears. As a differentiable accounting description, if the two channels have sign correlations $a_1,a_2$ with their required answers and independent conditional errors, the paid expectation of a fixed sign read is $D a_1 a_2$. The two partial derivatives at zero vanish for every $D$. The mixed derivative is $D$. Randomized channels here just parameterize the local comparison. No noise is required in the deterministic blank and exact one-bit examples.
+
+**Sharper rival.** Give the blank writes a small competing use. I expect even sequences of unilateral changes that accept ties to fail, although the joint optimum fits in the very same bit.
+
+Let the first raw row show fresh fair independent signs $U,W$ and the second an independent fair $V$. As before there is one binary output at each write and no bypass, including via weights, timing, or other persistent state. Pay is $a(cU+D WV)$ with $D>c>0$. Start with the first write encoding $U$ and the second passing it through. The best read earns $c$. Changing write one alone leaves an act independent of $V$ given $U,W$. Changing write two alone leaves it independent of $W$ given $U,V$. In each case the product term averages to zero and the best possible pay is $c$. Equality requires $a=U$ almost surely. Each of the two signs of $U$ must therefore have disjoint nonempty sets of transmitted symbols. With a binary alphabet this forces a bijective code for $U$ at the changed write and leaves no room for the other sign. The conclusion also holds conditional on any shared randomness independent of the fresh signs. Inductively **all nondecreasing unilateral changes, even ties with a refitted final read, stay at $c$**.
+
+Jointly encoding $W$ then $WV$ earns $D$, the full optimum since the sign of the payoff coefficient is $WV$. The gap is $D-c$ every three rows. The unilateral improvement over the old optimum is zero pointwise under any posterior supported on $D>c>0$ with the stated input law. A particular damaging change can have a negative signed effect. The obstruction survives exact pricing and recurrence. Only the separate-change restriction is at issue. This example gives no impossibility for jointly repricing the whole recurrent write.
+
+There is also a basic limitation with **strictly priced** distinctions. For independent fresh fair signs $U,V$ observed together, erase the input after writing one binary cell. A later independent fair selector requires the sign of either $U$ or $V$ for a unit payment on a correct answer. Both are available every time. For each cell its two deterministic answers specify a two-bit reconstruction. Two reconstructions cover at most two of the four input pairs exactly, so mean Hamming error is at least $1/2$ and the missed payment at least $1/4$ per choice. The same bound holds for randomized channels by linearity in each conditional decision and encoder with the other fixed. Keeping either sign attains it. Reversibility at the next raw row does not solve the capacity problem within this row.
+
+### What the posterior spread prices
+
+Fix the record $\mathcal R$ before a write. In **common coordinates** let $G$ be a vector of full supported slopes for the current way, $L$ the slope retained by the proposed write in the same coordinates, and $W$ a fixed positive semidefinite metric given $\mathcal R$. Let $e=G-L$. Then exactly
+$$
+ \mathbb E[\|e\|_W^2\mid\mathcal R]
+   =\|\mathbb E[e\mid\mathcal R]\|_W^2+
+      \operatorname{tr}(W\operatorname{Cov}(e\mid\mathcal R)). \tag{82}
+$$
+The spread includes $-2\operatorname{tr}(W\operatorname{Cov}(G,L\mid\mathcal R))$ along with the two marginal variances. For the pair product in 367 use the variance of the **product**, including the occupancy factor, not a product of marginal variances. If the score metric or projection depends on the latent law, first put the weighted error itself in common coordinates (for example by multiplying by the square root of its row weights) and then apply the identity. Weighting a posterior mean by the mean metric is not generally equivalent. Equation (82) prices a square, not the signed slope or lost expected pay itself.
+
+**Which spread is avoidable?** If $L$ is a number determined by the record and $G$ is the same target for all writes then $\operatorname{Var}(G\mid\mathcal R)$ is common to them. It cannot rank them. For honest conditional-mean reads with fine information $\mathcal F$ and retained information $\mathcal C\subseteq\mathcal F$, the actual increase in mean square error is
+$$
+ \mathbb E\|\mathbb E[G\mid\mathcal F]-\mathbb E[G\mid\mathcal C]\|_W^2
+ =\mathbb E\operatorname{tr}\big(W[\operatorname{Cov}(G\mid\mathcal C)
+                  -\operatorname{Cov}(G\mid\mathcal F)]\big). \tag{83}
+$$
+Here $W$ is common and $\mathcal C$-measurable. This follows from orthogonality of conditional means. The same identity holds after adjoining the **same** later observable record to both fields. If later policies differ the two observation fields need not be nested. There is no such cancellation without specifying a coupling or accounting for the changed observations. A large posterior spread that no retained input can predict costs nothing in (83). In contrast the spread of the conditional answers that the merge actually erases can be valuable.
+
+**At G.** Let G pay $R+D a$, where $R,D$ are uncertain physical coefficients and the present mean act there is $b$. The full match-probability slope is $(R+D b)/(1+p)^2$. If erased, its posterior squared price at $p=1/2$ is
+$$
+                  \frac{16}{81}\left[(\mathbb E[R+bD])^2+
+                                      \operatorname{Var}(R+bD)\right].
+$$
+Use the posterior given the record throughout. Uncertainty in a common offset *at G relative to decision pay* can therefore reveal a price before the mean reveals one. But in the original antisymmetric example $R=0$ and at $b=0$ the price is exactly zero for every distribution of $D$, even if G's own act slope $D/3$ is very uncertain. The mixed derivative $4D/9$ at this base multiplies a **change in the later policy coordinate**, not uncertainty about the physical amplitude. If a future $b$ is itself random the corresponding term involves $\mathbb E[D^2 b^2]$ under its joint law with $D$, not just the variance of G's slope. That law can be implied by a specified learning program but is not the present posterior over pay and landing alone.
+
+Likewise both unilateral slopes in the serial example vanish pointwise for every amplitude, so even their full posterior distributions are indistinguishable from zero. The realized payments can still have high variance. Thus (82) is one honest scalar for the stated local squared comparison. Neither its mean nor its spread detects every later complementarity. No universal price for future policy movement follows.
+
+### Three running fits on the same rows
+
+**A prefix statistic with an exact product.** Use any common coordinates for the source features $\phi_i$ and actual arrival features $\phi_{i+1}$, omitting the constant feature. Write $\langle\cdot\rangle_n$ for the average on the first $n$ completed rows. Set
+$$
+ X_i=\phi_i-\langle\phi\rangle_n,\quad d_i=\phi_i-\phi_{i+1},\quad
+ v_i=u_i-\langle u\rangle_n,\qquad
+ M=\langle X d^\top\rangle_n,\quad
+ b=\langle Xr\rangle_n,\quad c=-\langle d v\rangle_n.
+$$
+On that very prefix take
+$$
+ Mw=b,\qquad M^\top a=c,\qquad
+ h_i=\phi_i^\top w,\quad \hat z_i=X_i^\top a,\quad
+ \hat\rho_n=\langle r-d^\top w\rangle_n . \tag{84}
+$$
+Assume both equations solvable. The intercept equals mean pay plus $(h_n-h_0)/n$ when adjacent features agree. No transition from the last state to the first is invented. The same scalar may instead be set to ordinary mean pay without changing the statistic below. In a stationary population the forward equation projects the bias equation and the transpose projects incoming credit balance. Indeed $\mathbb E[u\phi]=0$, $\mathbb E[d]=0$ and $\mathbb E[(\phi-\phi')z]=\mathbb E[\phi' u]$ for true credit. In a nonsaturated feature class these are projected solutions. They can miss a component of (73).
+
+For any candidate $w,a,\rho$ form
+$$
+ F_n(w,a,\rho)=\langle(v+X^\top a)(r-\rho-d^\top w)\rangle_n
+           =\langle vr\rangle_n+a^\top b+c^\top w-a^\top M w.
+$$
+The scalar cancels **on every record** because $v$ and $X$ have zero prefix means. The change at any simultaneous increments $f,g,l$ in $w,a,\rho$ is
+$$
+ g^\top(b-Mw)+(c-M^\top a)^\top f-g^\top M f . \tag{85}
+$$
+At (84) only the product survives. The estimate can be read either as $\langle vr\rangle_n+c^\top w$ or as $\langle vr\rangle_n+a^\top b$. In (77), when $-s$ is in the span and $M$ is invertible, $d^\top w=r$ fits every row and the prefix estimate is identically zero. All means, cross moments and the one nonsymmetric matrix can be accumulated once, then recentered algebraically at each read. This costs a full matrix in the retained feature dimension. A low-rank approximation or an incomplete solve leaves the two displayed residual terms unless it preserves the needed equations. Summing the old estimates without recentering is a different statistic.
+
+Under fixed dimension, stationary moment errors of order $O_P(n^{-1/2})$ and a nonsingular population matrix, solving (84) changes $F_n$ relative to evaluating the population coefficients on that same prefix by $O_P(n^{-1})$ by (85) expanded at the empirical solution. The empirical moments themselves still fluctuate at first order. There is no claim that conditioning on the estimated functions produces stationary rows. Policy drift or a changed meaning of the coordinates also invalidates the interpretation as a current stationary slope. Even exact frozen fits have the motion error following (77).
+
+**A moving-program product.** For the different target $D_T$ in (78), take the running mean $\hat\rho_t$ on the finished prefix (arbitrary constant at birth), and use pre-act $\hat z_t,h_t$ on the augmented state. For example the coefficients in (84) can be applied to the next source, with any pre-act convention on singular prefixes. Evaluate the next worth with the fit actually in force on arrival, with terminal value zero. Then
+$$
+ \mathbb E\sum_{t<T}\left[(\hat z_t+u_t)(r_t+h_{t+1}-h_t)-u_t\hat\rho_t\right]-D_T
+ =\sum_{t<T}\mathbb E[(\hat z_t-z_t)(P_t e_{t+1}-e_t)] . \tag{86}
+$$
+This is (78) with zero constants, since $\mathbb E[u_t\hat\rho_t]=0$. If the running baseline was subtracted from both parts, restore $\hat z_t\hat\rho_t$ on that row. If yesterday's worth at the landing was used, the missing correction is the change in the landing read times $\hat z_t+u_t$. Either error can be first order. In (86), $e_t=h_t-V_t$ uses the actual program's remaining pay. A stationary bias can be far from this, and a stationary transpose fit need not be near the time-dependent arrival credit. The product identity alone gives no small-error guarantee. It is an expectation identity for one evolving record, while (85) is algebra for a common fit over a completed prefix. Neither requires future observations to compute its left-hand statistic.
+
+**Proof status.** `ReopenPrice.lean` checks the pathwise count in (79), the occupancy comparison in (80) given the two gain bounds, its finite telescope, summation of delay charges and the symmetric contrast bound given the cell comparison. It checks the conditional four-sign algebra for the strict lock, scalar (82), prefix centering and the product in (85) given the two fit equations. The stationary balance premises, binary-channel induction, full optimality and interpretation of the examples, posterior conditioning in (82)–(83), matrix construction in (84) and moving-program calculation in (86) are by hand. No new run.
