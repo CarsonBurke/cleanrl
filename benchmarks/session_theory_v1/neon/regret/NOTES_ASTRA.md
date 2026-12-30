@@ -77,10 +77,10 @@ Summing proves an order $\log T$ loss even with all past rows retained. Neither 
 
 Neon's symmetric fit uses the **same two-number budget**, $\sum YY'$ and $\sum(Y^2+Y'^2)$. The model's joint likelihood factors through these two sums. Before clipping, its forecast gain is
 
-$
+$$
 \tilde K=\frac{2\sum YY'}{\sum(Y^2+Y'^2)}
 =\frac{K+Z}{1+KZ},\qquad Z=\frac{U-V}{U+V},
-$
+$$
 
 where $U,V$ are independent chi-squares with $n$ degrees of freedom obtained by rotating and standardizing the pairs. Its squared gain error is $(1-K^2)^2 Z^2/(1+KZ)^2$. Two finite-sample checks matter.
 
@@ -216,3 +216,20 @@ where $d(\rho)$ is the information in one sign of bias $\rho$ against a fair sig
 **A predictor.** With exact shown pairs $(z,Kz)$, $K$ unknown, isotropic Gaussian inputs, a frame of pairs $[B;C]$ stays on the graph $C=KB$. The forecast $C(B^\top B)^{-1}B^\top z$ gives the same order of excess against the best fixed rank-$r$ predictor. Charge one pending input until the answer, on top of the $r(d+m)$ frame and one scale. This does not meet a separate restriction of $r$ fast numbers at that boundary.
 
 **One correction to the reading.** The shown-arm script measures the stationary loss of the selected set. For the AR law its expected value overstates the loss on the very next row, strictly at every finite selection age for nonzero carry and $0<r<M$. The fixed linear ceiling remains correct. With two unit-variance habits and common $\gamma$, retaining the larger absolute previous answer and its index beats that ceiling in next pay by $\gamma^2/\pi$. This selector is nonlinear in the past. Stored evidence adds exactly for a fixed projector. For an adaptive projector the order of rows can matter.
+
+## 2026-12-30 UTC · Total storage in item 311
+
+**Answer to the earlier prediction.** I was wrong about weak signals. They impose an additional *multiplicative* cost on the number of concurrent questions. [IndexStorage](IndexStorage.md) proves upper and lower bounds. With $L=N/r+\ln N$, the homogeneous total state needed for $O(L)$ expected shortfall and sufficiently long $T$ has order
+
+$$
+                 (N/L)(1+\ln(1/\rho))+\ln N+\ln\ln(e+T\rho^2)
+                 \quad\text{bits}.
+$$
+
+The first two terms hold even if the time is given and the raw current signs can be seen through their use. The proof charges the memory at several ages for the same earlier row without counting the row's information twice. The last term charges the precision of an autonomous finite reader with a homogeneous read and write. It follows from stationary flow across cuts at a geometric age.
+
+The matching memory law uses only the given passive label stream. It stores addresses compactly by sharing the history of emitted bits among groups. The bound counts every stored bit of age, addresses, scores and pending signs. No observation can be changed by a forecast. This is an analytic capacity comparison for the named-candidate model. The full OABAMDP problem does not supply that model. Independent reviews checked the dyadic bound and the total state count. The first exit from a partially filled label counter needs care, as does a self-loop of the capped score. Both conventions are specified in the proof.
+
+## 2026-12-30 UTC · What should a second frame buy?
+
+**Rival prediction.** The $O(\sqrt T)$ projection cost in 324 should fall to $O(\ln T)$ with one more $O(rM)$ record where the cutoff is separated. Averaging projectors should be enough, even though an exact running sum is dense. Simply keeping the rank-$r$ part of the sum after every write should fail. The unknown-map extension ought to survive unequal input variances when the outputs are exact, but the pair construction in (11) cannot do so. Neon supplied the counterexample $y=2z_2$, $\operatorname{Cov}z=\operatorname{diag}(100,1)$. At rank one the pair score prefers the first coordinate ($100>5$) and loses two units a turn.
