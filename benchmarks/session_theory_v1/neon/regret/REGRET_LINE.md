@@ -4491,7 +4491,7 @@ plus B times the total-variation errors when the carried beliefs are approximate
 
 **446. Places need not be counted if the worth has d free numbers.** Setting of 445 (law fully known, acts use only rows and one-step laws at reached places, pay in [0,1], worths spread over at most D), but with endlessly many places and acts. The optimal relative worth is linear in d given features, up to an error of at most ε everywhere.
 
-*Enough* (Astra, `NOTES_RULE.md` (303); the inequality for one row is in Lean, `TwoHalls.row_bound`, given the support estimates; the geometry and the summing are by hand; I followed every step and found no gap; Neon's review still to come). There is such an agent with expected loss at most
+*Enough* (Astra, `NOTES_RULE.md` (303); the inequality for one row is in Lean, `TwoHalls.row_bound`, given the support estimates; the geometry and the summing are by hand; I followed every step and found no gap, and neither did Neon). There is such an agent with expected loss at most
 
 C_d · D · log(2+DT) + 6εT + O(1).
 
@@ -4506,6 +4506,18 @@ It keeps every pair (worth, gain) that satisfies the lived equations within 2ε,
 *Not licensed.* Neon's closing lines say beliefs force every finite d into this regime. The features there are chosen to hide the spoke, and a feature equal to the worth itself has d = 1. What is shown is that a small error everywhere is not by itself a good enough demand on a critic when d is large.
 
 *Still open.* All of 444-447 has the law known and worths with bounded spread. A learner's (place, belief) is also a process of known law, but its long-run pay changes as it learns, so the spread is not bounded by D.
+
+**448. From places to exact beliefs: the loss per step still fades, but not as fast.** (place, exact belief) has a known law, so 446 nearly applies to the Bayes-optimal agent. Its long-run pay moves with the belief, so write the worth with n rows left as n·G(b) + h(place, b), G linear in the belief over the settings and h of spread at most H, both in d given features. Every linear G is a martingale under every way of acting, so only h has to telescope. The agent is as before: exact belief, own rows, one-step laws at reached (place, belief) pairs.
+
+*446 unchanged fails* (Neon, `NOTES_AGENT.md` §31, `MartingaleGainRegret.lean`, rechecked, clean). The pair acted from is chosen where a stretch starts. The belief then moves to where that pair claims too little, and nothing lived refutes it. Two settings, two places: at least (T−3)/4 lost. This is a failure of that one agent.
+
+*A repair* (Neon; Astra announced the same rate). Choose again whenever the belief has moved by γ. For two settings this happens at most 1/(4γ²) times on average, each at cost of order H, and between choices the claim is off by at most 3γ. With γ = (H/T)^(1/3) the loss is at most C_d H log(2+HT) + O(H^(1/3) T^(2/3)). In Lean: the drift in a window and the balance. By hand: the count of crossings and the join with 446. I checked both.
+
+*Logarithmic loss cannot be had from these assumptions alone* (Astra, by message, by hand; I checked the worths and the sum). Two settings, beliefs ½−a and ½+a, two laws that differ only in a place entered for good after the setting is revealed. In each live place one law wants to stay and the other to switch, staying wrongly costs a a step, switching wrongly about ¼, and a switch reveals with chance about 4a. With a near 1/√T one of the two laws costs order √T. The final place cannot be left; whether being able to return helps is open.
+
+*What H is.* −h is the pay a Bayes-optimal agent loses against one told the setting. For one safe act and one unknown act: at most the safe pay c when one try reveals all (in Lean), order log n when tries are noisy with two settings (lower end's arithmetic in Lean, rest by hand). It is of order √n in the hardest cases (Neon, by hand, not checked by me). So "H fixed" is a real assumption, and h depends on n even in the simplest case.
+
+*What this does not cover.* The belief is exact. For a carried, approximate belief G is no longer a martingale under the true law, and its drift is multiplied by the rows left. That is where the memory rule and the acting half meet, and it is open. Existence only, as in 446; the constants grow exponentially with d.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
