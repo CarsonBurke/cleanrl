@@ -1,3 +1,4 @@
+# SUPERSEDED by v2: the bias here is fitted exactly on the common rows by the right region only, so it does not test a wrong class.
 import numpy as np, sys
 bias=float(sys.argv[1]); n=10000; k=int(sys.argv[2])
 z=np.linspace(-1,1,901); f=lambda a,w:a+w*z**3

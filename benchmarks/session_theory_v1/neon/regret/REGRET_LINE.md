@@ -4636,8 +4636,16 @@ Older theory: worth convex in the belief and piecewise linear (Smallwood and Son
 - *Exact equations:* one lived contradiction removes a wrong weight for good. Rows must come, not come often.
 - *One Gaussian*, updated through the branch that looks best at its mean, can lock on the wrong root for ever while its spread shrinks. Its misfit goes on growing (n/3 after n first rows), so the evidence shows the lock.
 - *Both branches of the max, weighed by evidence:* the right one holds .98 after 24 first rows and 3 good last ones, and .997 after 1,000 and 3 (tolerance 1; closed form and integration agree).
-- *A tolerance set by hand can still lose.* If the wrong weights fill a volume and the right one is a point, and the telling rows come more rarely than log n, the belief goes to the wrong side. At 10,000 common rows and one telling row it holds .46 on the right.
-- *Learnt tolerance* (lead; integration on a grid, this example only): give s its own prior, even in log s. Then one telling row suffices at 100, 1,000 and 10,000 common rows (1.000 to three places), also when the class is off by .05, and by .2 at 100 and 1,000. The common rows then say how exact the equation is, and that gives the rare row its weight. Not proved, and not tested where the misfit differs from row to row.
+- *A tolerance set by hand can still lose.* If the wrong weights fill a volume and the right one is a point, and the telling rows come more rarely than log n, the belief goes to the wrong side. At 10,000 common rows and one telling row, each per context, it holds .46 on the right.
+- *Learnt tolerance* (lead; integration on a grid, this example only, corrected after Astra's review; `worth_tolerance_check_v2.py`). Give s its own prior, even in log s. It then settles near e, the error on the common rows that no weights remove, and the telling rows are priced at that s. Mass on the right with one telling row per context (two in all), at 100 / 1,000 / 10,000 common rows per context:
+
+  | e | s fixed at 1 | s learnt |
+  |---|---|---|
+  | 0 or .3 | .764 / .679 / .458 | 1.000 / 1.000 / 1.000 |
+  | 1 | .764 / .679 / .458 | .756 / .668 / .445 |
+  | 2 | .764 / .679 / .458 | .359 / .213 / .090 |
+
+  So learning s does not remove the volume break. It replaces a number set by hand with how well the worth can fit, and helps only when that fit is good against what the telling rows say (their error is 1 and 2 here). The scales tried have a floor of .02, so even e = 0 is shown only at these sizes. The first version of this item said one telling row suffices even when the class is off by .05 or .2. That test (`worth_tolerance_check_v1.py`) was no test: its bias could be fitted exactly on the common rows on the right side (u = 1+2b, v = 1+3b) and not on the wrong one, so the common rows alone favoured the right. Not proved.
 
 M places where the best act changes cut d weights into at most Σ C(M,i), i ≤ d, branches. How many must be carried in practice is open. It is the same trouble as the lock of 434-441.
 
