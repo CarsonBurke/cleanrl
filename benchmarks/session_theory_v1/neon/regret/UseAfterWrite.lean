@@ -12,6 +12,10 @@ We compare each supplied write with keeping its input and retaining all
 later evidence for free in both alternatives. The total over these local
 comparisons and the actual read errors is exactly the lifetime shortfall
 against a reader with the entire record.
+
+This is the real-readout version. A restricted action set gives the same
+projection price when it contains every required posterior mean. Fixed
+visits alone do not suffice if a read changes what the next rows reveal.
 -/
 
 namespace UseAfterWrite
@@ -90,32 +94,32 @@ theorem garble (f : Ω → K) (g : K → L) :
 
 end Stage
 
-/-- The row carries all evidence available to the write, including the
-cue and any private randomization it uses. `cue j` is observed before
+/-- The row carries all evidence available to the write, including
+any private randomization it uses. The cue is also retained explicitly. `cue j` is observed before
 reading out at j. There is no restriction on joint dependence. -/
 structure Stream (Ω W X I : Type*) where
   use : ℕ → Stage Ω
   row : ℕ → Ω → X
   cue : ℕ → Ω → I
   start : Ω → W
-  write : ℕ → W → X → W
+  write : ℕ → W → I → X → W
   read : ℕ → W → I → ℝ
 
-abbrev Key (W X I : Type*) := W × (ℕ → Option X) × I
+abbrev Key (W X I : Type*) := W × (ℕ → Option (I × X)) × I
 
 namespace Stream
 variable {W X I : Type*} (L : Stream Ω W X I)
 
 def state : ℕ → Ω → W
   | 0, ω => L.start ω
-  | t+1, ω => L.write t (state t ω) (L.row t ω)
+  | t+1, ω => L.write t (state t ω) (L.cue t ω) (L.row t ω)
 
 /-- First t rows compressed, rows t through j-1 kept whole. -/
 def key (t j : ℕ) (ω : Ω) : Key W X I :=
-  (L.state t ω, fun n => if t ≤ n ∧ n < j then some (L.row n ω) else none, L.cue j ω)
+  (L.state t ω, fun n => if t ≤ n ∧ n < j then some (L.cue n ω, L.row n ω) else none, L.cue j ω)
 
 def forget (t : ℕ) (k : Key W X I) : Key W X I :=
-  ((k.2.1 t).elim k.1 (L.write t k.1), fun n => if n = t then none else k.2.1 n, k.2.2)
+  ((k.2.1 t).elim k.1 (fun ix => L.write t k.1 ix.1 ix.2), fun n => if n = t then none else k.2.1 n, k.2.2)
 
 omit [Fintype Ω] in
 theorem after {t j : ℕ} (h : t < j) :
@@ -151,15 +155,16 @@ theorem read_error (j : ℕ) :
 
 /-- Compare the two free-retention continuations at a write. The
 forecaster can use the whole intervening record at every future use. -/
-def fullValue (T t n : ℕ) := -∑ j ∈ range T, if t < j then L.error n j else 0
+def fullValue (T t : ℕ) (afterWrite : Bool) :=
+  -∑ j ∈ range T, if t < j then L.error (if afterWrite then t+1 else t) j else 0
 
-def continuation (T t n : ℕ) (a : ℕ → Key W X I → ℝ) :=
-  -∑ j ∈ range T, if t < j then (L.use j).loss (a j ∘ L.key n j) else 0
+def continuation (T t : ℕ) (afterWrite : Bool) (a : ℕ → Key W X I → ℝ) :=
+  -∑ j ∈ range T, if t < j then (L.use j).loss (a j ∘ L.key (if afterWrite then t+1 else t) j) else 0
 
-theorem full_optimal (T t n : ℕ) :
-    IsGreatest (Set.range (L.continuation T t n)) (L.fullValue T t n) := by
+theorem full_optimal (T t : ℕ) (afterWrite : Bool) :
+    IsGreatest (Set.range (L.continuation T t afterWrite)) (L.fullValue T t afterWrite) := by
   constructor
-  · exact ⟨fun j => (L.use j).mean (L.key n j), rfl⟩
+  · exact ⟨fun j => (L.use j).mean (L.key (if afterWrite then t+1 else t) j), rfl⟩
   · rintro _ ⟨a, rfl⟩
     apply neg_le_neg
     refine sum_le_sum fun j _ => ?_
@@ -168,7 +173,7 @@ theorem full_optimal (T t n : ℕ) :
     · exact le_rfl
 
 theorem write_value (T t : ℕ) :
-    L.fullValue T t t - L.fullValue T t (t+1) = L.charge T t := by
+    L.fullValue T t false - L.fullValue T t true = L.charge T t := by
   unfold fullValue charge
   rw [neg_sub_neg, ← sum_sub_distrib]
   refine sum_congr rfl fun j _ => ?_

@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 An experiment has a finite latent outcome ω, including all exogenous
 randomness. The current physical state can depend on earlier commands.
-A signal is represented by which outcomes it cannot distinguish. A
+A signal is an equivalence relation on outcomes. A
 command can use that signal only. The fresh observation, and hence later
 information, may depend on the command.
 
@@ -14,6 +14,14 @@ retain everything from the given signal onwards. Its recursion ranges
 over measurable acts, not over latent outcomes separately. All terms in
 the bill refer to the actual state and information of a supplied course.
 Remaining times count down, with transition i going from i+1 to i.
+
+For a cue before acting, the pre-act signal includes the cue. Include
+in see the revealed pay, landing and next cue whenever observable. If
+the write precedes that next cue, the stored part of the successor may
+use only the preceding inputs. The successor signal pairs that stored
+part with the next cue. Private randomization for a command must be
+available in its pre-act signal. Finite independent seeds can instead
+be conditioned on outside this theorem.
 -/
 
 namespace ControlledForgetting
@@ -34,6 +42,10 @@ def Uses (s : Signal Ω) (a : Ω → A) := ∀ ω ω', s ω ω' → a ω = a ω'
 theorem write_refines {U W : Type*} (u : Ω → U) (f : U → W) :
     Refines (fun i j => u i = u j) (fun i j => f (u i) = f (u j)) :=
   fun _ _ h => congrArg f h
+
+theorem signal_equivalence {U : Type*} (u : Ω → U) :
+    Equivalence (fun i j => u i = u j) :=
+  ⟨fun _ => rfl, fun h => h.symm, fun h g => h.trans g⟩
 
 variable [Fintype Ω] [Fintype A] [Nonempty A]
 
@@ -59,6 +71,13 @@ def next (i : ℕ) (x : Ω → X) (a : Ω → A) (ω : Ω) := B.move i ω (x ω)
 
 def full (i : ℕ) (x : Ω → X) (s : Signal Ω) (a : Ω → A) : Signal Ω :=
   fun ω ω' => s ω ω' ∧ a ω = a ω' ∧ B.see i ω (x ω) (a ω) = B.see i ω' (x ω') (a ω')
+
+omit [Fintype A] [Nonempty A] in
+theorem full_equivalence (i : ℕ) (x : Ω → X) {s : Signal Ω} (a : Ω → A)
+    (hs : Equivalence s) : Equivalence (B.full i x s a) :=
+  ⟨fun w => ⟨hs.refl w, rfl, rfl⟩,
+   fun h => ⟨hs.symm h.1, h.2.1.symm, h.2.2.symm⟩,
+   fun h g => ⟨hs.trans h.1 g.1, h.2.1.trans g.2.1, h.2.2.trans g.2.2⟩⟩
 
 def earn (i : ℕ) (x : Ω → X) (a : Ω → A) :=
   ∑ ω, B.mass ω * B.pay i ω (x ω) (a ω)
@@ -98,6 +117,7 @@ structure Course (T : ℕ) where
   x : ℕ → Ω → X
   w : ℕ → Signal Ω
   act : ℕ → Ω → A
+  information : ∀ i ≤ T, Equivalence (w i)
   allowed : ∀ i < T, Uses (w (i+1)) (act i)
   land : ∀ i < T, x i = B.next i (x (i+1)) (act i)
   keep : ∀ i < T, Refines (B.full i (x (i+1)) (w (i+1)) (act i)) (w i)
@@ -158,3 +178,4 @@ end ControlledForgetting
 #print axioms ControlledForgetting.Body.Course.one_step
 #print axioms ControlledForgetting.Body.Course.lifetime
 #print axioms ControlledForgetting.Body.Course.exact_iff
+#print axioms ControlledForgetting.Body.full_equivalence
