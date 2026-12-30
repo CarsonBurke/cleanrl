@@ -1671,3 +1671,39 @@ Astra proved an existence upper bound via lived Bellman equations alone: $\opera
 ### 4. Lean vs Hand
 - **Proved in Lean (`MartingaleGainRegret.lean`, zero sorries, standard axioms):** `det_two_world_h_exact`, `noisy_two_world_h_log_lower`, `correlated_stretch_linear_regret`, `two_setting_window_drift`, `two_setting_hysteresis_balance`.
 - **By hand:** Bretagnolle-Huber lower bound & SPRT upper bound for noisy 2-world Bernoulli, $\log^2 n$/$\sqrt{n}$ continuous-prior rates, Doob quadratic-variation crossing bound $\mathbb{E}[N_\gamma] \le 1/(4\gamma^2)$ combined with 446's block/cell telescoping, and approximate-belief drift analysis.
+
+
+---
+
+## 32. Approximate-Belief Drift Bill & What a Write Must Keep (`bdac701c`, Theory Only)
+
+**Setting:** Carried approximate belief $b_t$ updated by exact Bayes on the lived row followed by a projection preserving the mean of every linear $G$ (so $G(b_t)$ is a $q$-martingale under its own forecast $q_t$), with lived excess log loss $\sum_{t=0}^{T-1} \operatorname{KL}(P_t^* \| q_t) \le R \ln 2$.
+
+**Guesses (stated before proof):**
+1. Lead's $T \sqrt{R I}$ order **IS real and unimprovable** for $I \le 1$: pricing against $G^*(b_t)$ does not charge the final gap once—it charges the sum of gaps $\sum_t (G^*(b_t^*) - G^*(b_t))$, which equals $-\sum_s (T - 1 - s)\,\mu_s^G$ identically. However, Hellinger-variance sharpens $I$ to $G$'s quadratic variation $V_G$ (bounded by $O(1)$ even if $I \gg 1$) and restricts $R$ strictly to $G$-moving rows $R_G$.
+2. Forecast errors on rows that **never move $G$** ($\Delta G_s^* \equiv 0$) contribute **zero** drift and cost only $O((1 + H)\sqrt{T R_{\perp G}})$ as in 442 (assuming off-act survival).
+3. A write need NOT keep all forecast bits (434), **nor** can it keep only current $G(b_t)$: an XOR counterexample shows dropping a bit $Z$ with zero current effect on $G$ destroys future $G$-decoding and loses $(T - 2)/4$.
+
+### 1. Exact Drift Identity, Hellinger-Variance Sharpening, and Tightness (`DriftFromApproxBelief.lean`)
+- **Summation by parts (`summation_by_parts_drift`, Lean):** Pricing per step against $G^*(b_t)$ at the carried belief (with $b_0 = b_0^*$) gives:
+  $$\mathbb{E}\!\left[\sum_{t=0}^{T-1} \big(G^*(b_t^*) - G^*(b_t)\big)\right]
+  = \mathbb{E}\!\left[\sum_{t=0}^{T-1} \big(G^*(b_0) - G^*(b_t)\big)\right]
+  = -\sum_{s=0}^{T-1} (T - 1 - s)\,\mathbb{E}\!\Big[\big(\mathbb{E}_{P_s^*} - \mathbb{E}_{q_s}\big)[\Delta G_s^*]\Big].$$
+  Thus charging the gap at the carried belief is **algebraically identical** to summing $(T - 1 - s)\,\text{drift}$ at every row (a single early gap persists for all remaining $T - 1 - s$ steps; you cannot charge the final gap only once).
+- **Sharper upper bound via Hellinger-variance (`hellinger_le_kl_finite` + `hellinger_variance_drift_bound`, Lean):** For every finite-support step $s$ with $\Delta G_s^* = G^*(b_{s+1}) - G^*(b_s)$:
+  $$\Big|\big(\mathbb{E}_{P_s^*} - \mathbb{E}_{q_s}\big)[\Delta G_s^*]\Big| \;\le\; \sqrt{2\,\operatorname{KL}(P_s^* \| q_s) \cdot \Big(\mathbb{E}_{P_s^*}[(\Delta G_s^*)^2] + \mathbb{E}_{q_s}[(\Delta G_s^*)^2]\Big)}.$$
+  Summing over $s = 0..T-1$ with Cauchy-Schwarz (hand) gives:
+  $$\Big|\text{DriftBill}\Big| \;\le\; T \sqrt{2 \ln 2 \cdot V_G \cdot R_G},$$
+  where $R_G := \frac{1}{\ln 2}\sum_{s : \Delta G_s^* \not\equiv 0} \mathbb{E}[\operatorname{KL}_s] \le R$ counts excess bits **only on rows that can move $G^*$**, and $V_G := \sum_{s=0}^{T-1} \big(\mathbb{E}_{P_s^*}[(\Delta G_s^*)^2] + \mathbb{E}_{q_s}[(\Delta G_s^*)^2]\big) \le O(\min(1, I))$ is $G^*$'s total quadratic variation (strictly tighter than $T\sqrt{R I}$ when $I \gg 1$, since $G^* \in [0, 1]$ caps its $q$-martingale quadratic variation at $1/4$).
+- **Smallest body proving $\Theta(T \sqrt{R I})$ is real (`tight_T_sqrt_RI_witness`, Lean):** 1 place, 2 settings $\theta \in \{0, 1\}$, $b_0 = b_0^* = 1/2$, $G^*(b) = b$, 1 informative binary row $Y_0$ at $t = 0$ followed by $T - 1$ payoff rows ($\alpha, \eta > 0$, $\alpha + \eta < 1/2$). Carried model $q_0(1|\theta) = \frac{1}{2} \pm \alpha$ is an exact $q_0$-martingale ($b_1 = \frac{1}{2} \pm \alpha$, $I \le 4\alpha^2 / \ln 2$ bits). True law shifts both worlds by $-\eta$: $P_0^*(1|\theta) = q_0(1|\theta) - \eta$, so $R = \operatorname{KL}(\frac{1}{2}-\eta \| \frac{1}{2})/\ln 2 \le 4\eta^2 / \ln 2$ bits on the entire life. Then exact drift is $-2\alpha\eta$, total drift bill is **$2\alpha\eta(T - 1) = \Theta(T\sqrt{R I})$**, and **both** outcomes $Y_0 \in \{0, 1\}$ under-state $b_1^*$ by $\frac{2\alpha\eta}{1 \pm 2\eta} = \Theta(\sqrt{R I})$. With a one-shot choice at $t = 1$ between a safe door paying fixed $c = \frac{1}{2} + \alpha + \frac{\alpha\eta}{1-2\eta}$ forever and a risky door paying $\theta$ forever, on $Y_0 = 1$ (prob $\frac{1}{2} - \eta$) the carried belief chooses the safe door ($b_1(1) < c < b_1^*(1)$), adding $0$ further bits to $R$ or $I$ and losing at least $(\frac{1}{2}-\eta)\frac{\alpha\eta}{1-2\eta}(T-1) = \frac{1}{2}\alpha\eta(T-1) = \Theta(T\sqrt{R I})$ in expected acting pay.
+
+### 2. Separation of $R$: Rows That Move $G$ vs Rows That Never Move $G$
+By `hellinger_variance_drift_bound`, every row $s$ where the report never moves $G^*$ ($\Delta G_s^* \equiv 0$) has **zero** drift regardless of $\operatorname{KL}_s$, contributing $0$ to $R_G$. Its error enters only through the 1-step $(r_s + \Delta h_s)$ expectation (span $\le 1 + H$), costing at most **$(1 + 2H)\sqrt{\frac{\ln 2}{2}\, T R_{\perp G}}$**—pure $\sqrt{T R}$ as in 442 (assuming off-act survival of $(G^*, h^*)$). Only $R_G$ (error on $G$-moving rows) is amplified by $T$.
+
+### 3. What a Write Must Keep — One Line & Comparison With 429–434
+- **One line:** A write must keep everything conditionally needed to predict and decode **future $G$-moving reports** (plus $r, h$)—strictly less than all forecast bits (434), yet strictly more than the current mean $G(b_t)$.
+- **Comparison with 434 (`keep_G_only_xor_counterexample`, Lean):** In 434, dropping $W_j$ at write $j$ costs $I(W_j; Y_{j+1..T} \mid Z_j)$ across all future rows; here, dropping bits relevant only to nuisance rows ($\Delta G^* \equiv 0$) costs at most $\sqrt{T R_{\perp G}}$ (or $0$ if independent of $r, h$). Conversely, keeping only $G(b_t)$ fails: with two fair independent bits $\theta, Z$ ($G^* = \theta$), row 0 reveals $Z$ (moving $G^*$ by **0**) and row 1 reveals $Y_1 = \theta \oplus Z$. Keeping only $G(b_1) = 1/2$ and dropping $Z$ makes row 1 uninformative ($P(\theta = 1 \mid Y_1) = 1/2$), losing **$(T - 2)/4 = \Omega(T)$** in acting pay even though $Z$ had zero effect on $G$ when written.
+
+### 4. Lean vs Hand
+- **Proved in Lean (`DriftFromApproxBelief.lean`, zero sorries, standard axioms):** `summation_by_parts_drift`, `hellinger_le_kl_finite`, `hellinger_variance_drift_bound`, `tight_T_sqrt_RI_witness`, `keep_G_only_xor_counterexample`.
+- **By hand:** Cauchy-Schwarz summation over $s = 0..T-1$ yielding $T\sqrt{2\ln 2 \cdot V_G R_G}$, quadratic-variation cap $V_G \le O(\min(1, I))$, and the $\sqrt{T R_{\perp G}}$ separation for $\Delta G^* \equiv 0$ rows.
