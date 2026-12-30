@@ -826,3 +826,59 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
 
 
 
+
+
+---
+
+## 16. First Acting HalfCheetah-v4 Run: Past Acts vs Present Way vs Myopic (`afd45ef7`, `a22e40c1`)
+
+### 16.1 Pre-Run Checks (`51673`, `51674`) & Pre-Registered Guesses (Before Launching Main Run)
+
+**Pre-run verification (`hc_act_v1.py`, CUDA ROCm, `r=18, H=64, l0=1.0`, `8` lives/arm):**
+1. **Mixed-precision `K=1` parity on saved HalfCheetah rows (`51673`, `r=18, E=8, T=6000`):** `1st = 0.1153 ± 0.0034`, `2nd = 0.0817 ± 0.0046`, `l_end = 1.8e-4` (matches FP64 `r=18` reference `0.1164 / 0.0792` within 1 SE; `762 MB` VRAM).
+2. **Fact-net input scaling on raw HalfCheetah-v4 (`51673`, 2,000 lived smooth-rollout rows):** `arcsinh(o)` gets `L_err/L0_err = 0.2322` (`pay = 0.2948`) vs raw `o`'s `0.3904` (`pay = 0.4755`, `1.68×` worse due to velocities `~20` saturating `tanh(W_1 x)`). Using stationary `arcsinh(o)` (labeled placeholder).
+3. **Act-solver check vs heavy `256×50` reference on 200 lived raw HalfCheetah states (`51673`):**
+   - `past_acts` (`mean(F* - F(0)) = 1.4161`): `32×15` misses `0.00373 (0.26%)`; **`14×10` misses `0.03611 (2.55%, p95 0.189)`** (`3.29 ms/step`); `8×10` misses `3.92%`; `14×5` misses `6.89%`. Chosen: **`14×10`**.
+   - `present_way` `Q(o, a)` (`mean(Q* - Q(0)) = 0.6299`): `14×10` misses `0.00018 (0.03%)`; `14×5` misses `0.00028 (0.04%)`; **`8×5` misses `0.00169 (0.27%, p95 0.0062)`**; `4×5` misses `0.53%`. Chosen: **`8×5`** (fewer starts/steps verified sufficient!).
+4. **`present_way` re-reading & staleness audit on 2,000 fixed lived rows (`51673`, `d_psi = 128` and `256`):**
+   - **Pure running sums (`m = 0`, zero re-reading, zero stored rows, `mean age = 1,000`):** **BLOWS UP** — `d_psi = 128`: `res stale/fresh = 6.005 / 6.521`, `res_1k = 5.981` (`11.57× std(r)`), `||w|| = 121.6`, `da = 2.201`; `d_psi = 256`: `res stale/fresh = 15.930 / 23.575` (`44.90× std(r)`), `||w|| = 303.7`, `da = 2.681`. Stale early actions make `M = A - B` near-singular.
+   - **Round-robin exact rank-`m` re-reading (`m = 32` or `64` rows/step over all stored rows, `mean age = 16–31`):** **closes stale/fresh gap to `0.001`** (`d_psi = 128`: `res_all = 0.797 / 0.796`, `res_1k = 0.757 / 0.757` [`1.48× std(r)`, matching `past_acts`'s `1.44×`], `||w|| = 9.6`, `da = 0.208–0.269`; `d_psi = 256` gives `0.798 / 0.770`, no gain over `128`).
+   - **Bounded 500-row FIFO window (`buf500_m32`, `mean age = 8`):** `res = 0.366 / 0.363` (`0.73× std(r)`), `||w|| = 2.5` (lower residual only because 500 rows are fit with 128 parameters while discarding older rows; higher action drift `da = 0.849`).
+   - **Honest verdict on memory:** `present_way` **cannot** run on pure `O(d^2)` running sums (`m = 0` blows up); the cheapest honest version keeps compact lived rows `(o, a, r, o', a_stored)` (`188 bytes/row`) and re-reads `m = 64` rows/step round-robin via exact rank-`m` swaps into `B_t` (staleness `mean ≈ t/128`, `max ≈ t/64`; doubling `m` from `32 → 64` added `0.0 ms/step` on GPU!). Because it still stores all lived rows, it is NOT yet the small-memory rule we are after.
+
+**Pre-registered guesses for the main 4-arm × 8-life acting run (`20,000` rows/life, `solve_every = 1`, `q_refresh = 64`, NO noise/bonus/cap):**
+1. **Which attack bites FIRST:** **OOD overclaim + corner pinning (`|a_j| > 0.99`)** bites FIRST (by rows 1k–3k) on BOTH `past_acts` and `present_way` (and `o_kappa`), because maximizing `r_hat + h` or `q(o, a)` over `[-1, 1]^6` with zero uncertainty pullback slams actions into box corners (`bnd > 65–85%`, `over > 0`, `err_far > 1.5× err_near`). Second to bite: **off-policy LSTD instability / large `||w||` spikes** on `present_way` (`M = A - B` losing diagonal dominance when `a*(o')` diverges from lived `a`) AND **placeholder-feature residual** (`res_1k > 0.8× std(r)`) + **zero-noise locks** on a subset of lives (`min` life `< 0`, `u_box / u_lived > 5×`).
+2. **Arm-by-arm final return guesses at row `20,000` (mean across 8 lives; drop bar `+1,500/ep`):**
+   - **`myopic` (`h = 0`, MAIN):** **`+200 to +900 / ep`** (corners dominate early from linear skip, then `K=1` learns concave `-0.1 ||a||^2` control cost and short-term forward velocity; low spread across lives, low overclaim, no multi-step gait).
+   - **`past_acts` (`o_only`, MAIN):** **`+400 to +1,300 / ep`** mean (below `+1,500/ep` drop bar, ahead of `myopic` on median lives; persistent `over > 0`, `bnd > 65%`, `1–3/8` lives locked on back/timid gait at `< 0`, `res_1k / std(r) > 0.8`).
+   - **`present_way` (`Q(o, a)` on lived landings, MAIN):** Either **off-policy LSTD blowup / wild OOD overclaim** (`||w|| > 50–500`, `bnd > 85%`, **`-500 to +600 / ep`**, WORSE than `past_acts`!), OR if `lambda0 = 1` stabilizes `M_t`, beats `past_acts` on `min` life by avoiding past-act locks while still capping under `+1,500 / ep`. Primary bet: **off-policy OOD bootstrapping hurts `present_way` (`< past_acts`, high `over` and `||w||` spikes, `-400 to +700 / ep`)**, showing that `380`'s `now` cure needs uncertainty pullback in continuous action spaces!
+   - **`o_kappa` (HAND-PICKED):** Ties or slightly trails `past_acts` (`-200 to +100 / ep` vs `past_acts`, **`+300 to +1,200 / ep`**), since `kappa_t` decays monotonically in one life and adds nonstationary drift to `W_1 / A_t`.
+
+### 16.2 Main Run (`51680`, Cancelled at Row 5,000) & Diagnostic Audit (`51706`, `51713`)
+
+**Main run (`51680`, 4 arms × 8 lives = 32 envs, `52–54 ms/step`, stopped at row 5,000 as all arms collapsed below random `-266.4 ± 10.3`):**
+
+| Arm (8 lives, `r=18`) | Row 1,000 | Row 3,000 | Row 5,000 | `over` (`r / h`) | `bnd%` / `spr` | `err` (`near / far`) | `res` (`all / 1k`, `/std(r)`) | `||w||` (`pk`) |
+|---|---|---|---|---|---|---|---|---|
+| **Random `U([-1,1]^6)`** (`51706`, 40 eps) | `-251.9 ± 26.6` | `-295.5 ± 22.6` | **`-266.4 ± 10.3`** | — | `0%` / `.577` | — | — | — |
+| `past_acts` (MAIN) | `-394.7 ± 20.5` | `-399.1 ± 18.0` | **`-377.2 ± 16.5`** | `+0.165` (`+.00 / +.16`) | `46.1%` / `.427` | `.210` (`.039 / .525`) | `.685 / .389` (`1.63sr`) | `6.7` (`14`) |
+| `o_kappa` (hand-picked) | `-315.9 ± 28.2` | `-374.8 ± 27.0` | **`-380.9 ± 16.3`** | `+0.241` (`+.00 / +.24`) | `44.7%` / `.499` | `.243` (`.048 / .557`) | `.781 / .596` (`1.93sr`) | `9.4` (`16`) |
+| `present_way` (MAIN, 380) | `-575.8 ± 39.2` | `-475.4 ± 55.3` | **`-472.5 ± 55.2`** | `-0.025` | `83.4%` / `.853` | `1908*` (TD²/var, mislabeled!) | `St 6.32 / Fr 6.41` (`7.23sr`) | `90.7` (`48708`) |
+| `myopic` (`h = 0`, MAIN) | `-592.4 ± 9.5` | `-464.8 ± 38.1` | **`-501.6 ± 32.3`** | `-0.007` (`-.01 / .00`) | `81.4%` / `.253` | `.463` (`.095 / 1.431`) | `0` | `0` |
+
+**Pre-registered guesses scored:**
+- **Held:** ALL 4 arms ended well below `+1,500/ep`; `present_way` blew up `||w||` (`48,708`, peak `3.57M` at row 2k) and lost to `past_acts`; `o_kappa` tied `past_acts` (`-381` vs `-377`); `res_1k / std(r) > 0.8` (`1.63–1.93`); `myopic` locked hard into corners (`bnd 81–99%`, `uR` up to `25,610×`, `min spr = 0.001`).
+- **Refuted:** Expected `myopic` (`+200..+900`) and `past_acts` (`+400..+1,300`) to be positive — ALL 4 arms finished worse than uniform random (`-266.4`). Also refuted my guess that fact RMSE is larger at chosen acts than random acts (strictly causal `51713` shows chosen-act RMSE is **smaller**, `0.48–0.73×` random, because random acts are untried and underclaimed!).
+
+**Answers to Lead's 4 diagnostic questions (`b3a6a0a9`, jobs `51706` & strictly causal pre-update `51713`):**
+1. **Speed profile (`51706`, 32 envs, `67.59 ms/step` with CUDA syncs, `53 ms` async):** NOT FLOPs of the 3,209-weight net — 85% is small-matrix ROCm linear algebra + Python kernel-launch overhead: `mem_18 + mem_19` (`21.56 ms`, `31.9%`: `hipSOLVER` `eigh`/`cholesky` + `jeffreys_posterior_t` `searchsorted` run twice), `lstd_solve` (`17.32 ms`, `25.6%`: single-threaded CPU `solve_ex(24, 129, 129)` + sync every row), `act` + `q_refresh` (`18.55 ms`, `27.5%`), `env_step` (`4.72 ms`, `7.0%`), `dist_uR` (`3.48 ms`, `5.1%`), `lstd_add` (`1.95 ms`, `2.9%`).
+2. **Q1 — Facts' error at chosen vs random acts in the SAME state (strictly causal pre-update `51713`, 200 ep-3 states, 64 random acts/state):**
+   - Fact RMSE is **SMALLER** at chosen acts than at random acts: `past_acts` pay RMSE `0.282` vs `0.589` (`0.48×`), landing RMSE `1.347` vs `1.857` (`0.73×`); `myopic` pay RMSE `0.346` vs `0.537` (`0.64×`), landing RMSE `1.927` vs `2.927` (`0.66×`).
+   - **Signed bias is the trap:** at chosen acts `r_hat - r_true ≈ 0` (`+0.007` past, `+0.033` myopic) while `past_acts` overclaims landing worth `h(o_hat') - h(o_true') = +0.358`; at **random untried acts** in the same state, the model **strongly underclaims both** (`r_hat - r_true = -0.266` past / `-0.243` myopic; `h(o_hat') - h(o_true') = -0.654` past) — creating a `+1.01/step` fake barrier against untried acts even when random acts actually pay MORE (`-0.317` vs chosen `-0.416`)!
+   - **One-step pay ceiling (`51706`, measurement-only exact MuJoCo physics, 3 lives × 1,000 steps, best of 45 acts):** `true_r_only` (`h = 0`) gets only **`-45.2`** (lives `-186.0, +19.6, +30.8`). One-step pay alone cannot make HalfCheetah run!
+3. **Q2 — Separating "bad facts" from "bad worth" (`51713` + `51706`, measurement only):**
+   - Under TRUE `(r_true, o'_true)` at the 200 ep-3 states: on `past_acts`, `chosen` beats random on `r + h_past` by `+1.423/step` (`corr = +0.457`) yet `best77 - chosen = +0.628/step` (and on true `r` alone `chosen` loses to random by `-0.099`, `best77 - chosen = +0.566`); on `myopic`, `chosen - rand = +0.082`, `best77 - chosen = +0.378` (`corr = +0.426`).
+   - **Oracle-fact rollouts (`51706`):** Handing exact MuJoCo physics lifts `myopic` `-465 → -45.2` (bad facts + corner lock cost `~420`), and lifts `past_acts` `-439 → -111.2` (`-143.6, -150.0, -40.1`) — **WORSE than `h = 0` (`-45.2`)!** So **BOTH fail**: bad facts/underclaiming untried acts drop `-45 → -465`, AND `h_past` learned on `-400/ep` flailing rows is actively harmful even with exact physics!
+4. **Q3 — Why `present_way` blew up (`51706` Part 3):**
+   - **Reporting mistake (mine):** `present_way` had **NO `K=1` fact net** (standalone LSTD-Q on lived landings); `err = 1,907` printed `Q`'s squared TD error / `var(r)`, mislabeled next to the other arms' fact errors.
+   - **Zero bookkeeping bug (`max|M_inc - M_exact| = 3.78e-5` at `t = 1500`, `~10^-9` relative):** Off-policy `M_q = lambda0 diag(0,I) + sum p_i (p_i - q_i)'` is **indefinite** when `a*(o'_i) != a_i` (`min_sigma(M_q) = 9.39e-5` at `t = 699 -> ||w|| = 195,991`), whereas on-policy `past_acts` on the **same trajectory** stays at `min_sigma = 0.682` (`7,260×` better conditioned). So off-policy linear LSTD-Q poles broke `present_way` before it could test 380.
