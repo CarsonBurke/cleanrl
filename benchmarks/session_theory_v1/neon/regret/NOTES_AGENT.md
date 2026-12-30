@@ -882,3 +882,56 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
 4. **Q3 — Why `present_way` blew up (`51706` Part 3):**
    - **Reporting mistake (mine):** `present_way` had **NO `K=1` fact net** (standalone LSTD-Q on lived landings); `err = 1,907` printed `Q`'s squared TD error / `var(r)`, mislabeled next to the other arms' fact errors.
    - **Zero bookkeeping bug (`max|M_inc - M_exact| = 3.78e-5` at `t = 1500`, `~10^-9` relative):** Off-policy `M_q = lambda0 diag(0,I) + sum p_i (p_i - q_i)'` is **indefinite** when `a*(o'_i) != a_i` (`min_sigma(M_q) = 9.39e-5` at `t = 699 -> ||w|| = 195,991`), whereas on-policy `past_acts` on the **same trajectory** stays at `min_sigma = 0.682` (`7,260×` better conditioned). So off-policy linear LSTD-Q poles broke `present_way` before it could test 380.
+
+
+---
+
+## 17. Frozen 100k-Row Exposure Separation: Past Acts vs Present Way (`d = 128, 512, 2048`) & Visit-Law Singular Values (`4b2ffbaa`)
+
+### 17.1 Pre-Registered Guesses (Written Before Launching Any Job)
+**Setup (`hc_frozen_worth_v1.py`):** 100,000 lived HalfCheetah-v4 transitions from uniform random acts `U([-1,1]^6)` (`8` lives × `12,500` steps, seeds `1..8`, real `final_observation` on truncation, NO reset links), `K=1` fact net (`r=18, H=64, l0=1.0`) fit causally on those rows. On the same 100,000 rows, fit `(a) past_acts` `h(o)` and `(b) present_way` `Q(o, a)` (lived landings ONLY, 20 exact full-re-read policy iterations over all 100k rows) at `d ∈ {128, 512, 2048}`, then roll out 5 frozen greedy episodes (seeds `101..105`) with learnt facts and with the true 1-step body (measurement only). Plus exact small-body visit-law singular-value check.
+
+1. **`(a) past_acts` (`h(o)` on 100k uniform random rows):**
+   - Well-conditioned at all three widths (`min_sigma > 0.5`, `||w|| ~ 5–30`, `res_100k` drops modestly from `~0.65` at 128 to `~0.50` at 2,048).
+   - Greedy rollout with learnt `K=1` facts: **`+50 to +400 / ep`** (beats `51680`'s `-377` and random `-266` cleanly once exposure is fixed, but capped because `h_past` values the random policy).
+   - Greedy rollout with true 1-step body: **`+150 to +700 / ep`** across `d = 128..2,048` (beats `true_r_only` `-45` because `h_past` on uniform rows knows upright forward-momentum beats flipping).
+2. **`(b) present_way` (`Q(o, a)` on 100k uniform random rows, exact full-re-read policy iteration):**
+   - **`d = 128`:** Unstable / blows up or oscillates across policy iterations (`||w|| > 10^2–10^5`, `min_sigma < 1e-2`, delusional `rho`, greedy rollout **`-500 to +100 / ep`** under direct `Q`, poor even under true body).
+   - **`d = 512` and `2,048`:** Less explosive than `128` (and possibly positive under true body: **`+200 to +1,000 / ep`** at `2,048`, **`0 to +500 / ep`** direct `Q` / learnt facts), **OR** still blows up from unweighted off-policy `A - B` indefiniteness (`min_eig(sym(M_feat)) < 0`). Even if stabilized at `2,048`, will remain **far below** a deep critic (`+6,000 to +11,000/ep`).
+3. **Small-body exact visit-law singular-value check (Baird-style ergodic star + 200 random 10-state ergodic bodies):**
+   - Without target visit weights ($d_\mu$): `min_eig(sym(M_feat)) < 0` on Baird-star and on `> 50%` of random bodies, with `min_sigma` collapsing `10×–1,000×` and policy iteration hitting poles.
+   - With exact target visit weights ($d_\pi$): `min_eig(sym(M_feat)) > 0` on **100%** of bodies (Dirichlet form PSD theorem), zero poles, `min_sigma` bounded cleanly away from zero.
+
+### 17.2 Pre-Registered Guesses for Astra's Positive Averaging Arm (`32bce578`, Written Before Running)
+- **Setup (`hc_pos_avg_v1.py`):** Same 100k frozen rows (`/var/tmp/oab/neon/rand100k.npz`), existing `PlaceholderQFeatures` $\psi(s,a)$ mapped via $b(s,a) = \operatorname{softmax}(\psi(s,a))$ (no added scale/temperature), zero ridge, constant gauge $u_0 = 0$, $Q(s,a) = b(s,a)' u$, exact differentiation through `softmax`, evaluated at `d ∈ {128, 512, 2048}`. Also computes centered whitened feedback $\|A_c^{-1/2} X_c' Y_c A_c^{-1/2}\|_2$ and $\sigma_{\min}(I - \cdot)$ for the signed `(b)` arm.
+- **Guesses:**
+  1. **Zero instability:** `pos_avg` is 100% pole-free at all `d = 128, 512, 2048` with strictly positive $\lambda = \sum_i \min_j D_{ji} \in [0.01, 0.5]$ and strong Dobrushin contraction $\tau(DY) < 0.7$.
+  2. **Rival attack (softmax smoothing / mapping bias):** Softmax over raw $\psi$ (`arcsinh(o)` in `[-4,4]`, `tanh` in `[-1,1]`) spreads mass smoothly across contents, washing out sharp action/posture contrasts (`res ~ 0.65–1.0`, small `span(Q)` relative to mapping bias `E[Var_{b_i}(u)]`). Frozen greedy rollouts will be stable (never wild like signed `(b)`) yet weak (`-250 to +200 / ep` direct `Q`, `-150 to +300 / ep` with true 1-step body).
+  3. **Signed arm feedback norm:** $\|A_c^{-1/2} X_c' Y_c A_c^{-1/2}\|_2 > 1.0$ (`1.5–10+`) at all three `d`, confirming off-policy amplification in the signed solve.
+
+### 17.3 Results (`51714`–`51718`, `51737`–`51739`) & Verdict
+
+- **Shared frozen dataset (`51714`):** 100,000 uniform random transitions (`8 × 12,500`, `96` eps, mean return `-269.6 ± 6.7`, `std_r = 0.6613`); `K=1` (`r=18, H=64`) held-out 2k fresh random rows `L_err/L0 = 0.1239` (`pay = 0.1721`, `pay RMSE = 0.2810`, `land RMSE = 1.3356`).
+- **Frozen greedy rollouts (5 eps, seeds `101..105`; references: `myopic + learnt K=1 = -596.3 ± 30.3 [bnd 95%]`, `myopic + TRUE 1-step = -133.2 ± 13.2 [bnd 3%]`, random `-269.6 ± 6.7`):**
+
+| Worth Read (100k random rows) | `d = 128` (`51716`/`51737`) | `d = 512` (`51717`/`51738`) | `d = 2,048` (`51718`/`51739`) |
+|---|---|---|---|
+| **`(a) past_acts`** fit (`rho / \|\|w\|\| / res / min_s(M)`) | `-0.266 / 7.1 / 1.32(1.99sr) / 124.4` | `-0.267 / 12.8 / 1.43(2.16sr) / 45.6` | `-0.267 / 29.2 / 1.67(2.53sr) / 7.59` |
+| — `(a) past + learnt K=1` | **`-468.1 ± 64.2`** (`bnd 62%`) | **`-481.8 ± 72.7`** (`bnd 55%`) | **`-540.2 ± 28.3`** (`bnd 67%`) |
+| — `(a) past + TRUE 1-step` | **`-251.8 ± 9.1`** | **`-31.8 ± 7.8`** | **`-141.5 ± 25.3`** |
+| **`(b) present signed`** fit (`rho / \|\|w\|\| / res / \|\|W\|\|_2 / smin(I-W)`) | `+0.437 / 4.6 / 1.19(1.79sr) / 1.90 / 5.41e-3` | `+2.998 / 33.2 / 2.97(4.49sr) / 2.89 / 2.07e-3` | `+2.837 / 26.5 / 1.77(2.68sr) / 4.44 / 3.98e-3` |
+| — `(b) present direct argmax Q` | **`-480.3 ± 22.5`** (`bnd 90%`) | **`-525.7 ± 41.0`** (`bnd 88%`) | **`-503.3 ± 37.7`** (`bnd 86%`) |
+| — `(b) present + learnt K=1` | **`-292.5 ± 21.4`** | **`-459.2 ± 61.2`** | **`-330.6 ± 21.6`** |
+| — `(b) present + TRUE 1-step` | **`-333.3 ± 21.2`** | **`-358.4 ± 23.4`** | **`-124.6 ± 16.3`** |
+| **`(c) pos_avg` (`b=softmax(psi)`, 0 ridge)** (`rho / span u/Q / res / tau / lam / bias`) | `-0.266 / .37/.07 / .663(1.00sr) / .0625 / .0173 / .0027` | `-0.268 / .38/.05 / .663(1.00sr) / .0612 / .0170 / .0020` | `-0.268 / .44/.04 / .663(1.00sr) / .0595 / .0169 / .0019` |
+| — `(c) pos_avg direct argmax Q` | **`-461.4 ± 5.5`** (`bnd 80%`) | **`-438.0 ± 38.8`** (`bnd 73%`) | **`-515.3 ± 6.4`** (`bnd 82%`) |
+| — `(c) pos_avg + learnt K=1` | **`-386.0 ± 21.9`** | **`-410.7 ± 19.8`** | **`-410.5 ± 19.9`** |
+| — `(c) pos_avg + TRUE 1-step` | **`-84.2 ± 30.7`** | **`-118.1 ± 15.3`** | **`-125.0 ± 15.0`** |
+
+- **Small-body exact visit-law check (`51715`):**
+  - Baird-star (`S=7, d=6, c=2.0`): unweighted `d_mu` has `min_eig(symMf) = -0.7536` (`min_s(M) = 0.0292`; adding ridge `lambda_0 / n` crosses a zero eigenvalue pole!), whereas true visit weights `d_pi` certify `min_eig(symMf) = +0.00676 > 0` (`min_s(M) = 0.00422`, Dirichlet PSD -> zero poles for any ridge `>= 0`).
+  - 200 random ergodic Q-bodies (`S=10, A=4, d=12`, ridge 0): `neg_sym = 1/200` unweighted (`min_s med 0.098`) vs `0/200` weighted (`min_s med 0.0087`, smaller because `d_pi` puts tiny mass on rare actions).
+- **Pre-registered guesses scored:**
+  - **Held:** `(c) pos_avg` is 100% pole-free with strictly positive `lambda ≈ 0.017`, strong contraction `tau(DY) ≈ 0.06`, and weak washed-out `Q` (`span(Q) = 0.04–0.07`, `res = 1.00sr`, `-84..-125` true body, `-438..-515` direct); signed `||W_white||_2 > 1` (`1.90 / 2.89 / 4.44`, `sigma_min(I - W) = 2–5e-3`); Baird-star unweighted `min_eig < 0` vs weighted `> 0`.
+  - **Refuted:** Expected `(a) past + TRUE` (`+150..+700`) and `(b) present + TRUE` at `2,048` (`+200..+1,000`) to be positive — **EVERY SINGLE ONE of all 27 rollout cells is negative (`-31.8` best, most `-120` to `-540`)!** Also expected `(b)` at `128` to blow up on 100k rows (it converged cleanly in 6 iters, yet STILL hallucinated `rho = +0.44 / +3.00 / +2.84` and scored `-480..-526`!) and expected `> 50%` negative sym-eigs on random 10-state bodies (only `1/200` with `Dirichlet(0.3)`).
+- **Clear verdict:** **This worth read itself fails even with 100k uniform random rows, 2,048 features, zero staleness, and the exact true 1-step body.** Signed `(b)` amplifies off-policy feedback (`||W||_2 = 1.9–4.4`, hallucinating `rho = +3.0` while scoring `-526`); positive averaging `(c)` eliminates instability completely (`tau = 0.06`, `rho = -0.268`) but softmax of raw random $\psi$ collapses `span(Q)` to `0.04–0.07` (`map_bias ≈ 20× var(Q)`), leaving `pos_avg + TRUE` nearly indistinguishable from `myopic + TRUE` (`-125` vs `-133`); and `past_acts` `(a)` residual grows with width (`1.99 → 2.53sr`). No fact-sharing fix can save this worth read.
