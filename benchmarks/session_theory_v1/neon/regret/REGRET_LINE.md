@@ -3144,6 +3144,25 @@ It helps most when the actor moves slowly for the whole life. When the actor has
 
 The first three agree within about two standard errors from 500 turns on, and full pooling is worse at 100 (−.050 ± .015). Knowing the true worth of every act fills nearly the whole gap. So 327's large gain from pooling when *foretelling* a given behaviour does not carry over to pay here. My first reading was that the missing knowledge lies in acts not yet taken. A check: give the true worth only of acts already tried at least once in that situation. Pay is then .684 / .889 / .938 at 100 / 500 / 2000 turns, between learnt worth (.652 / .815 / .893) and all true (.898 / .941 / .952). So untried acts are about 87% of the gap at 100 turns, 41% at 500 and 24% at 2000. The reading holds for the very start; later most of the gap is tried acts whose worth is still misjudged. That is the part 304's whole-life bill charges for and a rule scored on present worth ignores. *Limits:* six situations and three acts, everything seen, one kind of actor (its luck is its only trying), a ridge towards zero worth, steps in hindsight. Where rows are many and situations few, pooling has little left to add; larger bodies may differ. `early_loss_v1.py`.
 
+**333. When delay only moves pay about, running totals teach the acts with no rate, no noise, no discount and no model of the delay (Astra, `NOTES_RULE.md`; my checks).** Pay in every course is r = g·a − a²/2 + (hidden store before) − (hidden store after). The gain g is unknown. The store may do anything causal but has range B. Fading linear delays of acts are included.
+
+*One gain.* Carry S = sum of acts and P = sum of (r + a²/2), and act P/S. The store cancels but for its two ends, so |P/S − g| ≤ B/|S|. For gains and acts in [1,2] the loss over any life is at most about 1/2 + 2B, even against one who knew g. A pure delay shows the order B cannot be beaten. B need not be known. My run (fading by random weights over up to 1 / 10 / 100 turns, 5000 turns): mean loss .15 / 14 / 165. If acts may be 0 the rule can sit at 0 for good.
+
+*Many gains, one for each thing seen.* The read is least squares of the running totals of pay on those of the acts: M² + M numbers. It teaches the gains if the totals keep growing out of proportion: the smallest eigenvalue of sum(S S') over T must grow without bound. If visits stay in proportion, a store of any range can hide the difference between gains for good, and the wrong read confirms itself. My run (`running_totals_v1.py`, B = 1, the store hides exactly that difference, 4 bodies each), mean summed loss:
+
+| things seen | visits | 300 turns | 3000 | 30000 |
+|---|---|---|---|---|
+| 2 | strictly in turn | .78 | 5.5 | 53 |
+| 2 | by chance | .41 | .65 | .80 |
+| 8 | strictly in turn | 2.9 | 19 | 137 |
+| 8 | by chance | 1.6 | 2.0 | 2.3 |
+
+So the learner adds no noise, and the unevenness of what the world shows does the work. Strict turn-taking is where it fails.
+
+*Floor.* With strict turns and two gains, some store costs any learner, whatever its memory, order B·log(T/B) (Astra; I checked its main identity and not its last sum). Some rule attains that order (existence only, by hand). My own guess, a steady loss for every write, was beaten.
+
+*Why this may matter.* It is the first write here that learns from pay alone while acting, with weights moving each turn, and whose loss is bounded against full knowledge. It is not stopped by 330, because it fits totals over the life and does not credit each act with all later pay. *Limits:* the cost of acting is known, acts do not change what is seen next, the gains are linear in features given to it, and M² numbers. The last three are the memory question itself. No agent follows from it yet.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
