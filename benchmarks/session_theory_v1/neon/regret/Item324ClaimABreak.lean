@@ -462,21 +462,59 @@ theorem homogeneous_gamma_caseB_rank_def_ascent
   have h1pm : 0 < 1 - pm := by linarith
   positivity
 
-/-! ### 7. Claim (b) Exact-Composability Separation (`Θ(M²)` Slow Numbers) -/
+/-! ### 7. Claim (b) Exact-Composability Scalar Separator (`1 ≤ r < M`)
+
+Note (per Astra audit `9e96e1f9`): Lean verifies the scalar eigenvalue separation; extending
+injectivity on `{S ∈ S^M_{++} : tr S = 1}` to the real-number dimension lower bound
+`k ≥ M(M+1)/2 - 1` requires continuity (or a continuous open branch, e.g. finite
+piecewise-algebraic writes) via Brouwer invariance of domain, since measurable digit
+interleaving injects `ℝ^k` into `ℝ`. For `r ≥ 2` and `r < M`, pick `v_2, …, v_r` orthogonal
+to both `v_1` and `u_min` (possible since `dim {v_1, u_min}^⊥ = M - 2 ≥ r - 1`). -/
 
 theorem psd_future_suffix_separation
     (c lam_max lam_min eps : ℝ)
     (heps0 : 0 < eps) (heps1 : eps < lam_max - lam_min) :
     -- For S_A - S_A' = D with D v_1 = lam_max v_1, D u_min = lam_min u_min (u_min ⊥ v_1),
-    -- future PSD batch S_B = c I - S_A + eps ∑_{j=1}^r v_j v_jᵀ gives:
+    -- and v_2..v_r ⊥ {v_1, u_min} (1 ≤ r < M), future PSD batch S_B = c I - S_A + eps ∑_{j=1}^r v_j v_jᵀ gives:
     -- (a) Under S_A + S_B: v_1 earns c + eps > c (u_min earns c), so span(v_{1..r}) is unique top-r
     (c < c + eps) ∧
     -- (b) Under S_A' + S_B = c I - D + eps ∑ v_j v_jᵀ: u_min earns c - lam_min > c - lam_max + eps (v_1's pay)
     (c - lam_max + eps < c - lam_min) := by
   constructor <;> linarith
 
-/-! ### 8. Determinism Barrier: Full-`M²` Deterministic FTL Scores `0` vs `≥ T/2` -/
+/-! ### 8. Determinism Barrier: Any Deterministic 1D Rule in `ℝ²` Scores `0` vs `≥ T/2` -/
 
+/-- General per-rule oblivious determinism barrier (per Astra audit `9e96e1f9`):
+for ANY deterministic rule outputting unit vectors `u t = (a t, b t)` in `ℝ²`, the
+precomputed orthogonal stream `x t = (-b t, a t)` forces score `0` on every turn while
+at least one fixed basis vector `e_1` or `e_2` earns `≥ T/2`. -/
+theorem deterministic_any_rule_zero_vs_half (T : ℕ) (a b : ℕ → ℝ)
+    (hunit : ∀ t, a t ^ 2 + b t ^ 2 = 1) :
+    let x1 (t : ℕ) : ℝ := -b t
+    let x2 (t : ℕ) : ℝ := a t
+    (∑ t ∈ Finset.range T, (a t * x1 t + b t * x2 t) ^ 2 = 0) ∧
+    ((∑ t ∈ Finset.range T, x1 t ^ 2) + (∑ t ∈ Finset.range T, x2 t ^ 2) = (T : ℝ)) ∧
+    ((T : ℝ) / 2 ≤ max (∑ t ∈ Finset.range T, x1 t ^ 2) (∑ t ∈ Finset.range T, x2 t ^ 2)) := by
+  intro x1 x2
+  have hzero : ∑ t ∈ Finset.range T, (a t * x1 t + b t * x2 t) ^ 2 = 0 := by
+    refine Finset.sum_eq_zero fun t _ => ?_
+    dsimp only [x1, x2]
+    ring
+  have hsum : (∑ t ∈ Finset.range T, x1 t ^ 2) + (∑ t ∈ Finset.range T, x2 t ^ 2) = (T : ℝ) := by
+    rw [← Finset.sum_add_distrib]
+    have h1 : ∀ t ∈ Finset.range T, x1 t ^ 2 + x2 t ^ 2 = (1 : ℝ) := by
+      intro t _
+      dsimp only [x1, x2]
+      have hu := hunit t
+      have hsq : (-b t) ^ 2 + a t ^ 2 = a t ^ 2 + b t ^ 2 := by ring
+      linarith
+    rw [Finset.sum_congr rfl h1, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+  refine ⟨hzero, hsum, ?_⟩
+  have hle1 := le_max_left (∑ t ∈ Finset.range T, x1 t ^ 2) (∑ t ∈ Finset.range T, x2 t ^ 2)
+  have hle2 := le_max_right (∑ t ∈ Finset.range T, x1 t ^ 2) (∑ t ∈ Finset.range T, x2 t ^ 2)
+  linarith
+
+/-- Concrete alternating-basis instance breaking full-`M²` deterministic FTL under fixed tie-break toward `e_1`. -/
 theorem deterministic_ftl_zero_pay_vs_half (T : ℕ) :
     -- Alternating sequence x_t = e_1 (t even), e_2 (t odd) in ℝ²:
     -- Deterministic FTL breaking ties toward e_2 plays e_2 on even t (tie: N1 = N2) and e_1 on odd t (N1 > N2)?
@@ -547,6 +585,7 @@ theorem oja_axis_invariant_trap (a b : ℝ) :
 #print axioms homogeneous_gamma_r1_no_wrong_local_max
 #print axioms homogeneous_gamma_caseB_rank_def_ascent
 #print axioms psd_future_suffix_separation
+#print axioms deterministic_any_rule_zero_vs_half
 #print axioms deterministic_ftl_zero_pay_vs_half
 #print axioms non_normal_delay_pca_zero_pay
 #print axioms oja_axis_invariant_trap
