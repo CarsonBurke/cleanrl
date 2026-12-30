@@ -1466,3 +1466,71 @@ Exact same `v13` body (`D = 4`, `W = 9`, $N = 305$ weights $\theta$) and exact s
 - **Fixed-size non-closure even in 1D linear logistic regression ($d = e = 0$):**
   - `logistic_curvature_gap_witness`: 4 balanced pairs at $x = 1$ ($H_A$) vs 1 balanced pair at $x = 2$ ($H_B$) match gradient (`0`), Hessian (`2`), and 3rd derivative (`0`) at $\theta = 0$, yet $H_A(\theta) - H_B(\theta) = \frac{8 e^\theta (e^\theta - 1)^2 (e^{2\theta} + e^\theta + 1)}{(1 + e^\theta)^2 (1 + e^{2\theta})^2} > 0$ for EVERY $\theta \neq 0$.
   - `no_polynomial_matches_shifted_curvature`: For every finite order $M$, no polynomial $\sum_{k=0}^M c_k x^k$ equals $x^2 \sigma(x)(1 - \sigma(x))$ on $\mathbb{R}$ (bounded in $[0, 2]$ yet non-constant), so no fixed linear map of stored derivatives $E^{(0)}(0), \dots, E^{(M)}(0)$ recovers shifted curvature $H(1)$.
+
+
+---
+
+## 26. How Much of `HERE - PATH` Does a Linear Change of Memory Coordinates Explain? (`83d1bd8c`)
+
+### 26.1 Pre-Registered Guesses (Written Before Running Any Code)
+
+**Setup (`mem_coord_stale_v1.py`):** Accounting on `/var/tmp/oab/lead/stuck_n10000_path_l{1,2,3}.bin` (`hybrid s4, n = 10,000, D = 4, P = 305`), using Lead's exact `HERE = Pr + F_HERE`, `PATH = Pr + sum_b F_b(way[b])`, and 6 steepest escape directions `V[:, :6]` from `stuck_width_v1.py`. Under a linear memory coordinate change $m \mapsto T m$ ($T \in \mathrm{GL}(4)$), the exact induced parameter transformation (exact in the linear-`erf` limit) is $A_o' = T A_o T^{-1}, c_o' = T c_o, R_k' = R_k T^{-1}, b_k' = b_k$, so the full $305 \times 305$ Gauss-Newton Fisher transforms by exact congruence $F \mapsto S(T)^{-\top} F S(T)^{-1}$ (verified by built-in finite-difference unit test). Note algebraically that $T = \alpha I$ leaves $A_o$ **invariant** and scales $c_o, R_k$ in opposite directions ($\alpha^{-2}$ vs $\alpha^{+2}$), so no linear memory coordinate change can uniformly shrink early excess `A_o` curvature.
+
+We measure explained variance $R^2 = 1 - \|F_{\text{HERE}} - \hat{F}\|^2 / \|F_{\text{HERE}} - F_{\text{PATH}}\|^2$ (both raw Frobenius and `HERE`-whitened Frobenius, plus `map` vs `readout` blocks and variance ratios along the 6 steepest escape directions where `HERE = 1`) for:
+1. **Single global $T \in \mathrm{GL}(4)$** on `F_PATH`,
+2. **Trajectory-fitted per-block $T_b^{\text{mem}}$** ($m_{\text{HERE}} \approx T_b m_{\text{way}[b]}$ on each 100-row block `b = 0..99`),
+3. **Oracle per-block $T_b^{\text{opt}} \in \mathrm{GL}(4)$** minimizing raw and `HERE`-whitened error over all 100 blocks (upper bound on any streaming linear coordinate-change store).
+
+**Pre-registered guesses (lives `1, 2, 3`, `n = 10,000`):**
+- **Global $T \in \mathrm{GL}(4)$:** explains **`5–25%`** of raw `||F_HERE - F_PATH||_F^2` and **`< 25%`** of the 6-escape-direction variance gap (ratios remain `0.10–0.40` vs `HERE = 1`).
+- **Trajectory-fitted per-block $T_b^{\text{mem}}$:** explains **`< 15%`** (and likely negative on raw Frobenius if early noisy $m_{\text{way}[b]}$ has ill-conditioned $T_b^{\text{mem}}$), because early `m` at `b = 0..9` has not yet learned the discrete mode `s` so $m_{\text{HERE}}$ is not a linear function of $m_{\text{way}[b]}$ (`R^2_mem < 0.5` in the first tenth of rows).
+- **Oracle per-block $T_b^{\text{opt}} \in \mathrm{GL}(4)$:** explains **`15–45%`** of raw `||F_HERE - F_PATH||_F^2` (higher on the readout block `30–70%` than on the map block `5–30%`), and **still fails to close the `0.06–0.32` variance gap on the 6 steepest escape directions** (leaving mean ratio `< 0.50`), because excess early `PATH` precision along escape directions comes primarily from **unsaturated `erf'`, higher early softmax Fisher $W_t$, and non-linear trajectory/weight learning**, not from a linear change of memory basis.
+
+### 26.2 Brief Summary of Completed Measurements (`52830`–`52832`; Re-Entry Parked per `c9a39de7`)
+
+Lead's exchange test (`438`) ruled out stale Gauss-Newton entry as the cause of locking (`HERE` at row 10k: life 1 `1,402` vs `1,507–1,514`, life 2 `936` vs `922–1,049`); queued follow-ups `52879`–`52881` were cancelled before start. Completed `52830`–`52832` (`UT1` exact congruence verified to `2.9e-8`):
+
+| Life (`n=10k`) | Memory linear `R²` (early 10% / all / late 10%) | `PATH` `esc6` mean (`HERE=1`) | `Global T` raw `R²` (`map` / `ro`) | `Global T` whitened `R²` | `Global T` `esc6` mean | `Traj T_mem` `ro` `R²` | `PATH+HERE W_t` raw `R²` |
+|---|---|---|---|---|---|---|---|
+| `life 1` (`B=2`) | `0.661 / 0.893 / 0.994` | `0.215` | **`+0.978`** (`+.979 / -122.1`) | **`+0.986`** | `0.459` (`0.477` wh) | `+0.448` | `-0.503` (`ro +.121`) |
+| `life 2` (`B=8`) | `0.460 / 0.757 / 0.814` | `0.180` | **`+0.870`** (`+.872 / -3.17`) | **`+0.990`** | `0.360` (`0.402` wh) | `+0.398` | `-0.035` (`ro +.125`) |
+| `life 3` (`B=2`) | `0.462 / 0.820 / 0.961` | `0.197` | **`+0.988`** (`+.989 / -57.6`) | **`+0.995`** | `0.368` (`0.391` wh) | `+0.747` | `-0.154` (`ro +.179`) |
+
+- **Takeaway (conceding missed raw-$R^2$ guess, confirming escape-direction guess):** One `4×4` `Global T` explains `87–99%` of raw/whitened `||F_HERE - F_PATH||_F^2`, **but** cheats on scale by sacrificing the readout block (`ro = -122 / -3.2 / -57.6`) while lifting the 6 escape-direction variance ratios only to `0.36–0.48` (per-block `T_b` actually worsens `esc6` to `0.06–0.25`). Raw trajectory `T_mem` explains `40–75%` of the readout block (`m` path is `76–89%` linear) but blows up on `map` from block 0's `m ≈ 0` singularity. Parked.
+
+
+---
+
+## 27. Acting Regret From Lived Excess Log Loss $R$: The Critic Side (`c9a39de7`, Theory Only)
+
+**Setting.** One life of horizon $T$ (no resets, no planning in drawn worlds, no scoring probes), unknown body $\theta \sim \mu_0$, exact Bayes belief $b_t^* = \mathbb{P}(\theta \in \cdot \mid h_t)$ with 1-step kernel $P^*(\cdot \mid b_t^*, o_t, a)$ and update $U^*$, and exact Bayes-optimal worth $V_t^*(b^*, o) = \max_a \mathbb{E}_{P^*}[r + V_{t+1}^*(U^*(b^*, o, a, r, o'), o')]$ ($V_T^* \equiv 0$). We are given an approximate belief $b_t$ with update $U$ and 1-step forecast $q_t(\cdot \mid b_t, o_t, a)$ whose cumulative excess log loss along the **lived** course of policy $\pi$ is at most $R$ bits: $\mathbb{E}_\pi[\sum_{t=0}^{T-1} \operatorname{KL}(P_t^* \| q_t)] \le R \ln 2$.
+
+### 1. Which Critic Objective on $(b, o)$ Has $V^*$ as Unique Fixed Point?
+- **Why lived-row TD / Bellman-residual minimization fails (even at $R = 0$ everywhere):** Minimizing squared TD error on visited $(b_t, o_t, a_t)$ leaves unvisited post-act beliefs $b'$ unconstrained; any $V$ solving the Bellman equation on visited states while underrating unvisited beliefs is a spurious zero-loss fixed point (Counterexample 2B below, explaining item 427).
+- **The unique-fixed-point objective (Bellman LP / upper-envelope saddle):** Over $(b, o)$ with $\nu$ supported at $(b_0, o_0)$,
+  $$\min_{V}\; \mathbb{E}_\nu[V(b, o)] \quad \text{s.t.} \quad V_t(b, o) \ge \max_{a \in \mathcal{A}} \mathbb{E}_{q_t(\cdot \mid b, o, a)}\!\big[r + V_{t+1}(U(b, o, a, r, o'), o')\big], \quad V_T \equiv 0.$$
+  When $q = P^*$ and $b = b^*$, monotonicity of $\mathcal{T}^*$ guarantees every feasible $V$ dominates $V^*$ everywhere (`upper_envelope_dominates`, Lean), so minimizing $V_0(b_0^*, o_0)$ pins $V_0 = V_0^*$ uniquely with no zero-evidence lock. Its step-updated online form starts from a valid upper envelope $V^{(0)} \ge V^*$ (e.g., $V_t^{(0)} = (T-t)M$ for $r \in [0, M]$) and lowers $V$ only toward the 1-step lookahead $\widehat{Q}^{(t)}(b_t, o_t, a_t) := \max_a \mathbb{E}_{q_t(\cdot \mid b_t, o_t, a)}[r + V^{(t)}(b', o')]$ on lived states.
+
+### 2. Strongest True Statement: Exact Moving-Critic Decomposition & Error Added by $R$
+Let $V^{(t)} : \mathcal{B} \times \mathcal{O} \to \mathbb{R}$ ($t = 0..T$, $V^{(T)} \equiv 0$) be **any** $\mathcal{F}_t$-measurable sequence of critics with 1-step target span $\operatorname{span}(r_t + V^{(t)}(b_{t+1}, o_{t+1})) \le S_t$, and let $\pi$ act greedily on the 1-step forecast lookahead $a_t \in \arg\max_a \widehat{Q}^{(t)}(b_t, o_t, a)$.
+
+**Theorem (`moving_critic_regret_identity` + `lived_kl_cauchy_schwarz_sq` in `CriticRegretBound.lean`, proved without changing measure to $\pi^*$):**
+$$\operatorname{Reg}_T(\pi) := V_0^*(b_0^*, o_0) - \mathbb{E}_\pi\!\left[\sum_{t=0}^{T-1} r_t\right]
+\;\le\; \underbrace{\big(V_0^*(b_0^*, o_0) - V^{(0)}(b_0, o_0)\big)}_{\text{(1) Birth optimism defect}}
++ \underbrace{\mathbb{E}_\pi\!\left[\sum_{t=0}^{T-1} \big(V^{(t)}(b_t, o_t) - \widehat{Q}^{(t)}(b_t, o_t, a_t)\big)\right]}_{\text{(2) Lived Bellman residual}}
++ \underbrace{\mathbb{E}_\pi\!\left[\sum_{t=0}^{T-1} \big(V^{(t)}(b_{t+1}, o_{t+1}) - V^{(t+1)}(b_{t+1}, o_{t+1})\big)\right]}_{\text{(3) Critic drift on next state}}
++ \underbrace{\sqrt{\frac{\ln 2}{2}\!\left(\sum_{t=0}^{T-1} S_t^2\right)\! R}}_{\text{(4) Lived forecast error from } R}.$$
+
+- **Exact error $R$ adds (Term 4):**
+  - Under bounded differential worth span $\operatorname{span}(h_t) \le D$ and $r \in [0, M]$ (setting $V^{(t)}(b, o) = (T - t)\rho_t + h_t(b, o)$, where $(T-t-1)\rho_t$ cancels from $\mathbb{E}_{q_t} - \mathbb{E}_{P^*}$), $S_t \le M + D$ so Term (4) is at most **$(M + D)\sqrt{\frac{\ln 2}{2}\, T R}$** — sublinear whenever $R = o(T)$, and **tight** on 2-arm bandits ($\Theta(\sqrt{T R})$).
+  - When beliefs themselves carry $\Theta(T)$ worth span (one-shot irreversible information), $S_t = \Theta(T)$ gives $\Theta(T^{3/2}\sqrt{R})$ worst-case, and even a single-step $R$-bit error on a span-$T$ revelation causes $\Theta(T \sqrt{R})$ regret, so the span factor $S_t$ cannot be dropped.
+- **Corollary (recurring finite belief-contexts, `monotone_drop_telescope` in Lean):** On $M$ recurring $H$-step contexts over finite belief-states $|\mathcal{S}|$ (as in 378–380), starting from $V^{(0)}_h \equiv H - h$ and applying single-layer lived backups $V^{(m+1)}_h(s_h) = \widehat{Q}^{(m)}_h(s_h, a_h)$ sets Term (3) $= 0$ and telescopes Term (2) to at most $\frac{1}{2}|\mathcal{S}|H(H+1)$ (constant in $M$). **Provided** optimism $V^{(m)} \ge V^*$ is preserved (requiring no off-act underclaim by $q_t$), total regret over $T = MH$ is at most $\frac{1}{2}|\mathcal{S}|H(H+1) + H\sqrt{\frac{\ln 2}{2}\, T R}$.
+
+### 3. Smallest Counterexamples Just Beyond the Theorem (All 1 State, 2 Acts, 1 Hidden Bit, Lean-Verified)
+Body: 1 observation, $\mathcal{A} = \{0, 1\}$, hidden $\theta \in \{0, 1\}$ with $\mathbb{P}(\theta = 1) = 1/2$; act $0$ pays $1/2$ forever ($b' = b$), act $1$ pays $\theta$ and reveals $\theta$; $V_0^* = (3T - 1)/4$, staying on act $0$ pays $T/2$, regret $= (T - 1)/4$.
+1. **Drop optimism / off-act transfer (Counterexample 2A, `counterexample_2A_and_2B`):** $q$ is exact on act $0$ and predicts $0$ on act $1$; $V$ is the exact fixed point of $q$ ($V_t = (T-t)/2$). Then **(2)=(3)=(4)=0 and $R = 0$ bits along the lived course**, yet **(1) = $\operatorname{Reg}_T = (T - 1)/4 = \Omega(T)$**.
+2. **Keep $R = 0$ EVERYWHERE ($q \equiv P^*$), drop upper-envelope consistency on unvisited beliefs (Counterexample 2B, item 427):** $V_t(1/2) = (T-t)/2$ has **zero** lived-row Bellman residual on every visited belief while unvisited $V_t(0) = V_t(1) = 0$ keeps $\widehat{Q}_t(1/2, 1) = \frac{1}{2} < \frac{1}{2} + \frac{T-t-1}{2} = \widehat{Q}_t(1/2, 0)$ for all $t \le T-2$; regret $= (T - 1)/4 = \Omega(T)$.
+3. **Keep $R = 0$ everywhere AND birth optimism $V^{(0)}_t = T - t$, drop recurrence/sharing on one non-repeating life (Counterexample 3, `counterexample_3_myopic`):** Change act $0$ pay to $0.51$. Without cross-belief sharing or planning, every unvisited next $(t+1, b')$ stays at $T - t - 1$, reducing 1-step greedy acting to myopic pay ($0.51 > 0.50$), yielding **$\operatorname{Reg}_T = (49T - 51)/200 = \Omega(T)$** entirely inside Terms (2)+(3).
+
+### 4. Bottom Line (Critic Side Meets Change-of-Law Side)
+Lived excess log loss $R$ controls **only** Term (4) cleanly (`(M + D)√(ln2 · T R / 2)`). Guaranteeing sublinear one-life acting regret without resets, planning in drawn worlds, or probe bonuses requires **two further conditions** that cannot be bought from lived $R$ alone: (i) **preventing off-act underclaim from breaking $V \ge V^*$** (Term 1 — where Astra's change-of-law / optimism transfer bites), and (ii) **recurring contexts or cross-belief generalization** so lived Bellman residuals + critic drift (Terms 2+3) contract to $o(T)$ without visiting every $(t, b)$ twice.
