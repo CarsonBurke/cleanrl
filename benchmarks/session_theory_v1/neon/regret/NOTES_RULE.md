@@ -658,3 +658,111 @@ $$
               =\frac{8 r^2}{M^2(M-2)^2}.
 $$
 At $M=20$, $r=1$ the leading root mean squared error at 3000 rows is about $1.43\cdot10^{-4}$. This is a warning about weak drift, not an experimental number or a lower bound for every estimator.
+
+## 343, rivals before the matrix calculation
+
+* The proposed starting-error explanation should be correct to leading order for the raw mean at this age but not for the reported statistic in general. I expect a terminal correction, clipping and a distinction between median, bias and typical error.
+* For a fixed linear use of matrix outputs I predict one optimal shared certainty for any supplied sequence of inputs. Its noise and drift are the corresponding contractions of the two output covariances. Correlation with an output of zero direct weight can still make a separate joint reader better. For a solved value I expect this prescription to be local only.
+* A shared eigenbasis of **output** drift and noise should give independent ratios after whitening under a matching prior. A shared basis of **input** certainty directions should fail already with two nonorthogonal rows. I expect a stronger memory obstruction for exact maintenance on mixed rows.
+* I predict that input noise can be observationally identical to observation noise in a stationary body. It can also look like motion if uncertainty in the inputs is persistent. Whether forgetting is right should depend on what is being forecast.
+
+### The $1/n$ reading in 343
+
+The proposed cause is real. Put $B=\|e\|^2-2e^Tv$ from the two-vector proof. The **unclipped** estimate satisfies
+$$
+ \mathbb E\hat d_{\rm raw}=\operatorname{tr}(D)/M+
+   [\mathbb E B_0-\mathbb E B_n]/(Mn).
+$$
+At birth $\mathbb E B_0=M$ in the run. Thus the starting error contributes exactly $1/n$ in expectation, to the combined numerator $S+2J$. The terminal term need not be zero. For isotropic independent inputs with zero drift and $\tau=\mathbb E u^2$, $\mathbb E(e^Tv)$ obeys the same recurrence as $\mathbb E\|e\|^2$, multiplier $1-1/M$ and input $r\tau$, but starts at zero. Thus
+$$
+ \mathbb E\hat d_{\rm raw}=(1+r\tau)[1-(1-1/M)^n]/n .
+$$
+This is about $0.000352$ at 3000 with standard normal inputs, $M=20$ and $r=1$. The actual design is anisotropic. The script reports the median of $\min\{0.98 S,\max(0,S+2J)\}/(Mn)$, not the raw mean. Its floor on the fitted noise is applied on **every** turn (it may be inactive), and the new noise estimate weights the current observation. The previous predictable-gain price proof does not apply to that choice. The scale balances themselves are unaffected since the offset removes the actual motion of the reader. At longer ages stochastic error of order $n^{-1/2}$ can dominate the raw $1/n$ bias, and the positive part can turn that error into bias too.
+
+### One certainty, many answers
+
+Use coefficients $\Theta$ with $M$ input rows and $p$ output columns. The observed vector is $y=\Theta^T x+\epsilon$, followed by a random walk of $\Theta$. Let the noise covariance be $R$, drift covariance between columns $i,j$ be $D_{ij} I_M$, and initial cross covariance $\Pi_{ij}C_0$. Center all coefficients at their initial means. Take independent centered shocks across times and between measurement and movement. For this comparison inputs and uses are supplied independently of the shocks and parameters. The shared reader makes the same linear combination of past observations for each output.
+
+Suppose the loss on coefficient error $E$ is $\tfrac12\operatorname{tr} V E W E^T$ for fixed output weight $W\succeq0$ and any input weight $V\succeq0$. For any shared linear reader its relevant error covariance is
+$$
+ C_W=\sum_{ij}W_{ij}\mathbb E[E_i E_j^T] .
+$$
+Initially $C_W=\operatorname{tr}(W\Pi) C_0$. For gain $K$, $F=I-Kx^T$,
+$$
+ C_W^+=F C_W F^T+\operatorname{tr}(WR) K K^T,\qquad
+ C_{W,\mathrm{next}}= C_W^++\operatorname{tr}(WD) I_M.
+$$
+Thus the **entire optimal shared history** uses the three contractions
+$$
+ (p_0,r_*,d_*)=(\operatorname{tr}(W\Pi),\operatorname{tr}(WR),\operatorname{tr}(WD)).
+$$
+A common multiplier is immaterial. The ordinary Kalman gain with these numbers minimizes the contracted error matrix in positive-semidefinite order simultaneously at every age, so it also minimizes the sum for arbitrary supplied input-use weights $V_t$. Proof: completing the square adds $(r_*+x^TC_Wx)(K-K_*)(K-K_*)^T$ to the optimal update, and the update for fixed $K$ preserves order. Equivalently, for any linear coefficients on the whole record, contraction gives exactly the quadratic risk of a single fictitious output with these moments. Its least-squares projection is optimal even among all shared linear history reads. There is no rollout or model sampling involved. The result is for one common gain with all input precision available. It does not optimize a rank-limited compression of that precision.
+
+**One update under feedback.** If the current row and use weight are predictable and the noise is conditionally centered even given the true coefficients, the same square completion works for this single update. Use $C_W=\mathbb E[EWE^T\mid\text{past}]$ with $E$ the current error, including conditional bias of a compressed reader. The minimizer is $C_W x/(x^TC_Wx+\operatorname{tr}(WR))$ at positive denominator. This is a comparison at the current history. Once other observed outputs provide information about that error, the true conditional second moment need not equal the certainty retained by a shared recursion. Under adaptive future visits this identity alone does not establish lifetime optimality.
+
+For the pay forecast alone, $W$ selects the pay column. For a fixed downstream read $v=(1,h)$, the relevant scales are $v^TRv,v^TDv$, including the cross terms. The 341 balance can run on this one combined miss and the corresponding combined displacement with two extra vectors, without storing either output covariance. If the weight changes over time, that calculation omits the change in the target itself. For a given fixed $W=\sum v_i v_i^T$ the unprojected numerators can equivalently be summed over those directions before division. This uses separate offsets and tangents per direction. Reusing a target-dependent output mixture whose coefficients were fitted on the labels does not preserve the fixed-use proof.
+
+**What about $h$ itself?** With $L=P^T$, $h=q+Lh$, one has exactly
+$$
+ \hat h-h=(I-\hat L)^{-1}(\hat q-q+(\hat L-L)h).
+$$
+To first order the output weight is $(1,h)(1,h)^T$ and the input weight for scoring on covariance $V$ is $(I-L)^{-T}V(I-L)^{-1}$. For the exact solve the corresponding input weight involves the *random fitted inverse*. If the norm of $(I-L)^{-1}(\hat L-L)$ is at most $b<1$, the Euclidean norm of the real error lies between $1/(1+b)$ and $1/(1-b)$ times that of the linearized error by the triangle inequality. No such control is automatic. Even in one dimension a fitted landing slope with continuous positive density at 1 and conditional pay-error variance bounded away from zero on a neighborhood gives infinite expected squared value error by integrating $1/(1-\hat L)^2$. A median in 340 does not rule this out. An arbitrary evolving use law does not have a universal scale pair.
+
+**Sharper rival before pricing exact splits.** Simultaneous diagonalization can fail while the matrices are still cheap to encode. I expect that the family of posterior covariances at $p$ distinct positive ratios actually contains an open set of dimension $p M(M+1)/2$ even when the same rows reach all outputs and every observed label is zero. I will test this using how a small change to an old row survives to the terminal covariance.
+
+### Exact price against separate certainties
+
+If $R$ is positive definite, whiten the outputs by $R^{-1/2}$ and rotate to diagonalize $R^{-1/2} D R^{-1/2}$. Assume the birth covariance in these coordinates is common across columns and uncorrelated, as when $\Pi=R$. More generally a simultaneously diagonal birth matrix permits independent fits with different initial levels. The whitened ratios are $\lambda_i$. After the change of coordinates let $w_i$ be the diagonal of the transformed **use weight** in these coordinates. All off-diagonal error covariances vanish for the decoupled linear filters on a fixed design. For a common initial covariance, let $C_t(\lambda)$ be the optimum one-output covariance at unit measurement variance. Put $w=\sum w_i>0$ and $\bar\lambda=\sum w_i\lambda_i/w$. The exact extra price per use is
+$$
+ \tfrac12\operatorname{tr} V_t
+ \left[wC_t(\bar\lambda)-\sum_i w_i C_t(\lambda_i)\right].
+$$
+This matrix gap is nonnegative because each directional optimum is an infimum of affine risks in $\lambda$. The joint oracle equals the separate linear fits in these coordinates (also unrestricted posterior means for a Gaussian law). Fitting outputs separately **in their original coordinates** can miss genuine information in correlated outputs. There is no need for identical ratios on unvalued modes if only a specified use matters. In the original correlated coordinates the shared optimum above still follows from contraction, even if the three covariance matrices cannot be simultaneously diagonalized.
+
+**Smallest persistent failure.** One input, two measured outputs, one constant with unit noise and the other walking by unit variance with exact observations. Give both unit prior variance and score the sum of the two squared errors after observing the pair. Separate posterior errors sum to $1/(t+1)$ after $t$ rows. Shared effective noise and drift both equal 1. Its posterior error sum follows $P\gets(P+1)/(P+2)$ from the first updated value $2/3$ and tends to $(\sqrt5-1)/2$. Thus even the best shared linear read has linear extra loss while the separate fits pay logarithmically. A single output has no sharing problem. The gap can be arbitrarily large in ratio even with positive scales by taking stationary drift and the noiseless channel's variance down to zero. Here the score is after the update. In a pre-update score the new walk increment adds the same irreducible cost to each side.
+
+### Can one basis with a few scalars be exact?
+
+If the input outer products commute in a *known* orthonormal basis and the initial covariance is diagonal there, yes. Each row is on an axis and each channel needs only scalar recursions on those axes. This still takes $M$ numbers **per channel** in general. With one input it takes one per channel. Equal ratios and common initial covariance need just one input certainty. Other symmetries may reduce this further.
+
+**Even the common basis need not exist.** Start at $I$ with measurement noise 1, observe $(1,0)$, add drift $dI$, then observe $(1,1)$. In the resulting precision the off-diagonal entry is 1 and the diagonal difference is $1/(1/2+d)-1/(1+d)$. Two different nonnegative $d$ give noncommuting precisions and no shared orthonormal eigenbasis.
+
+**A stronger obstruction by hand.** With $p$ distinct positive ratios, arbitrary common inputs and zero outputs, the $p$ terminal prediction covariances fill an open set of dimension $pM(M+1)/2$. Thus an exact continuous streaming state that will answer arbitrary further rows needs at least that many real coordinates even when every mean is zero.
+
+To see this, begin at $I$ and consider a record of many complete cycles through unit coordinate rows $e_1,\ldots,e_M$. These are possible data for the memory bound, not directions selected by the method. Every covariance on this record is diagonal. At one channel with drift $d>0$ the variance just before each coordinate's next visit evolves as $c\mapsto c/(1+c)+Md$. This is a contraction after the first cycle and approaches the same positive fixed point $c_d$ for every coordinate. It is strictly increasing in $d$. Set $f_d=1/(1+c_d)$.
+
+Vary the row $e_i$ in coordinate $j\ge i$, independently in each of the last $p$ cycles. At the diagonal record this changes just the symmetric $(i,j)$ entry of the immediate covariance to first order. The derivative is $-C_{ii} C_{jj}/(1+C_{ii})$ for $j>i$ and $-2 C_{ii}^2/(1+C_{ii})^2$ for $j=i$. A subsequent fixed row transports a perturbation $E$ to $(I-Kx^T)E(I-Kx^T)^T$. Each intervening visit to one of the two coordinates therefore multiplies by its own $1/(1+c)$, twice if both indices coincide. In the limit of a long prefix each complete cycle contributes $f_d^2$ to every such perturbation.
+
+For each pair the limiting derivative matrix across channels and ages $a=0,\ldots,p-1$ is a nonsingular diagonal scaling of $[(f_d^2)^a]_{d,a}$. The factors account for the injection and the final partial cycle. This is a Vandermonde matrix on distinct points. Distinct coordinate pairs have disjoint derivatives. Hence the full Jacobian is invertible for a sufficiently long **finite** prefix. The inverse function theorem gives the open family. If two covariances merged, all subsequent read responses to a single row would have to agree. Those responses reveal $K(x)=Cx/(1+x^TCx)$ in each channel, hence $C$ by differentiation at zero. Invariance of domain now gives the claim. This prices exact continuous emulation over arbitrary supplied records. It is not a finite-precision approximation bound.
+
+**Rival before bounding the price of approximate sharing.** A direct comparison of two quadratic risks costs the ratio of the two positive drift scales. I predict the leading loss is actually quadratic in their relative difference, by orthogonality of the optimal reader. This would price a cheap approximate split even where an exact split is impossible.
+
+For whitened unit-noise channels with common birth law, consider one paid scalar component and all linear readers on the supplied record. Their error coefficients on independent primitive shocks form an affine space. Use the inner product of a reference ratio $d_0>0$. Let $u$ be its minimum norm error and $v$ the error optimal at $d>0$. Orthogonality gives $\langle u,v\rangle=\|u\|^2$. The new risk metric $T$ in these coordinates multiplies the drift block by $s=d/d_0$ and leaves the rest unchanged. Therefore Cauchy gives
+$$
+ \frac{\|u\|_T^2}{\|v\|_T^2}
+ \le\frac{\|u\|_T^2\|u\|_{T^{-1}}^2}{\|u\|^4}
+ =1+\frac{(s-1)^2}{s}f(1-f)
+ \le 1+\frac{(s-1)^2}{4s},
+$$
+where $f$ is the fraction of reference error energy due to drift. A zero optimum is common and needs no ratio. Sum over paid components, uses and channels. In a group with positive ratios spanning a factor $K$, the geometric center gives a factor at most $(\sqrt K+1)^2/(4\sqrt K)$; the optimal use-weighted shared fit is at least as good in aggregate. This bound is independent of life length and input conditioning for the full linear fits, with no guarantee after additional rank truncation. Ratios that include zero are not covered.
+
+**Rival before testing noisy state.** I expect iid state error under Gaussian sampling to move the predictive coefficient and apparent measurement noise without creating drift. For a persistent state error I expect a positive pseudo-drift and a case where the corresponding forgetting is worse for the very next forecast than keeping a long mean. I will compare at the same persistence and variance.
+
+### What the balances do with a mistaken state
+
+**Independent error.** Let the latent state be $Z$, the recorded state $X=Z+N$, and $Y=\beta Z+\epsilon$. Take centered independent Gaussian variables across sources and turns with variances $a,b,r$. Conditioning gives a constant predictive slope $\beta a/(a+b)$ and independent residual of variance $r+\beta^2 ab/(a+b)$. Thus there is an identical record from a different, directly observed body without input error. No apparent drift is required. Attenuation is correct for predicting $Y$ from this $X$, not for recovering the physical slope. The scalar Gaussian $X$ can get arbitrarily close to zero, so the bounded inverse-moment assumptions of the normalized projection proof do not hold here. This is an identification example, not a claim of convergence of that particular estimator on scalar Gaussian regressors.
+
+**Exact ambiguity with drift.** A recorded constant input 1, latent input $1+U_t$ with measurement error $-U_t$ and fixed unit coefficient, gives the same paid observations as a perfectly measured constant input with coefficient $1+U_t$. Here $U_t$ can be a random walk with independent increments. Add the same independent measurement noise in both laws. No statistic can tell which component moved. The forecast conditional on the record is identical, so properly tracking the moving level is right in both. The example allows correlated latent state and measurement error.
+
+**A stationary error where the balance does harm.** Now $U_t=\pm1$ is a stationary symmetric Markov chain of variance one, $\mathbb E[U_{t+1}\mid U_t]=\rho U_t$, $0<\rho<1$. Observe $X=2$, pay $Y_t=2+U_t$ with true coefficient one and error $-U_t$ in the recorded state. Use direct level units, equivalently divide the input coordinates by two before fitting, so the recorded regressor is 1. In direct observations the projection miss is $Y_t-Y_{t-1}$ after initialization. Its variance is $2(1-\rho)$ and its lag-one covariance is $-(1-\rho)^2$. By ergodicity the fitted scales therefore converge to
+$$
+ \hat r\to(1-\rho)^2,\qquad \hat d\to2\rho(1-\rho).
+$$
+At $\rho=1/5$ these are $16/25$ and $8/25$. The fitted scalar steady gain $k$ obeys $k^2/(1-k)=\hat d/\hat r$, hence $k=1/2$. The variance recursion converges by eventual contraction, and bounded observations imply the adaptive read approaches the same prediction in mean square as the steady read. In centered units that read is $m_t=k\sum_{j\ge0}(1-k)^jU_{t-j}$. Summing the covariances gives
+$$
+ \mathbb E[m_t U_{t+1}]=\frac{k\rho}{1-(1-k)\rho},\qquad
+ \mathbb E m_t^2=\frac{k(1+(1-k)\rho)}{(2-k)(1-(1-k)\rho)} .
+$$
+Its next-payment mean squared error is $32/27$, compared with $1$ for the long mean and $24/25$ for the correct predictor. All values are for the same stationary record law. The lag-two covariance of differences is $-\rho(1-\rho)^2$, nonzero where the independent random-walk model requires zero. This exposes misspecification on lived rows, not a unique physical cause. The scales identify the drift and noise of their assumed model only when its conditional equations hold.
+
+[SharedCertainty.lean](SharedCertainty.lean) checks contraction and the directional price, the relative-risk inequality from weighted Cauchy, noncommuting precision gaps, strict ordering of the cycle factors, and the stationary error calculation from its moment equations. The open-set proof, full matrix comparisons and statistical arguments are by hand.
