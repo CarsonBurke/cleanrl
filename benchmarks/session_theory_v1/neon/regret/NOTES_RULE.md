@@ -6674,3 +6674,29 @@ Truth witnesses it. On any new row in the span both actual and witnessed slacks 
 Approximate memory inherits (308) only for moments it preserves under its own consistent forecasts. Lived bits do not ensure it under the true law.
 
 **Lean.** FixedActSpan checks the shared row implication, finite second-moment algebra and three-place kink. The rest is by hand.
+
+### Stationary pay under one recurring rule
+
+**Prediction.** A sufficient belief rules out bad interior stationary points with independent choices. It cannot force those choices to remain available to a shared rule.
+
+**Local test.** In a finite life, include time and all information for the future in the state. With fixed transition law there, the derivative for transferring probability between two choices equals the probability of arrival times their continuation pay difference under the present rule. Condition on the first affected row to see it. With full support and independent row probabilities (or a locally onto parametrization), stationarity ties all choices at every reachable state. Backward induction gives optimality. This includes writes treated as choices only if the state law stays fixed and the comparator is feasible. Even for lossy codes, *untied* stochastic tables per time for acts and writes give multi-affine pay. An interior local maximum forces constancy, since its value averages all corners of any small centered box. A saddle need not have a first-order improving slope.
+
+**Small trap.** Every two rows a fresh bit has chance b of one. Safe pays half. Trying pays and reveals that bit. Keep the exact posterior. Let x be the first try probability, u the last if unresolved, y and z the last if high and low. Episode pay is
+$$
+ J-1=(b-1/2)[x+(1-x)u]+x[by-(1-b)z]/2 .                              \tag{310}
+$$
+For $1/3<b<1/2$, Bayes tries first then uses the answer. On the closed simplex $x=u=0$ with y,z near zero is a local maximum, flat in the unvisited choices. With independent finite logits, y has positive slope.
+
+For a **strict interior** maximum take $p=\sigma(w)$ and logits $(2w,-w,w,-w)$. Every probability moves toward its optimal value as w rises. Solving for stationarity at $p=1/5$ gives $b=89/264$ and
+$$
+ J-41/48=(5p-1)^2(14p-9)/[528(p^2+(1-p)^2)].                          \tag{311}
+$$
+The optimum limit at one gains $5/33$ per episode. The strict peak persists nearby. The fixed rate b can itself be unknown with prior mean as above and support inside $(1/3,2/5)$. All settings agree on the optimum. (311) then holds for prior expected pay with the same logits across histories. Conditional pay uses the current posterior mean, so the peak may move. Under 455 these losses are entirely acts.
+
+**Same weight moves the write.** Take $b=2/5$ and also retain the revealed answer with probability p, otherwise erase it independently. An erasure honestly restores the prior. Then $J-1=(b-1/2)(x+1-p)+bxp(p-1/2)$. The derivatives in p at $1/5,1/4$ are $171/14450,-1/50$. This nonconstant rational function has a strict maximum between them. There $J<1-3/40$ against $11/10$ at one. Of the gap, $bx(1-p)/2$ is write loss under 455 and the rest is acts.
+
+**Only slow with four logits.** Under continuous Euclidean ascent of (310) in independent logits, $\dot x\ge-x^2$, so $\int x\,dt$ diverges. Since $\dot y=bx[y(1-y)]^2/2$ and z moves oppositely with $1-b$, known reads become correct and x tends to one. Yet from $x_0\le1/2,\ u_0,y_0<1/4$, until $y=1/4$ we have $\dot x\le-x^2/160$ and $\dot y\le xy^2/5$. Integration gives time at least $160[\exp((1/y_0-4)/32)-1]/x_0$. This is gradient time. It gives no rate for individual lived updates.
+
+**All write instead.** Show the bit before one final choice. A writer using either of two labels equally on either bit leaves both honest chances below half throughout an open neighborhood. The optimal reader stays safe. This local plateau costs $b/2$ in writes at known b.
+
+TwoRowTrap.lean checks (310), the boundary comparison, (311), strict peak and gap. Other claims by hand.
