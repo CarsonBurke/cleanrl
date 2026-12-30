@@ -2316,3 +2316,41 @@ By 488 (`RechooseSafe.exact_change`), $V(\text{new}) - V(\text{old}) = \sum_u q^
 ### 4. Lean vs Hand
 - **Proved in Lean (`GrowRechooseNoiseAudit.lean`, zero sorries, standard axioms):** `rechoose_error_bound_and_tightness` (per-write/whole-life bounds + tightness arithmetic), `off_support_old_zero_error_unbounded_new_loss` (2-state weighted arithmetic), `mean_body_worth_466_switches_wrongly`, `new_traffic_covariance_flips_expected_gain`, `cantelli_margin_scale_vs_multiplier` (exact-mean/exact-variance distribution-free Cantelli), `reversible_vs_irreversible_bayes_margin`.
 - **By hand:** $T$-step chain and 2-step MDP realizations of Theorems 1–2, signed per-write iff condition, $2RTe$ multi-rechoice & 487 total-gain `3Ke_tot`, joint cross-code 466 covariance & in-span vs off-span precision, finite-$T$ ($T \ge 3$) nonlinearity, augmented-transition / pay-independent-routing condition, fixed-block streaming cost, and 469 post-change refit reset.
+
+
+---
+
+## 48. Lean Formalization of 495 and the Sharing Side of $\mathbb{E}[V^*_0 - H_0]$ (`d8adf340`, Theory Only)
+
+**Setting:** Formalize 495's three-part split in Lean, and determine via 485's row-span test when sharing across things (479, 465) makes $H_0$ rise for **ways never lived** by ordinary fit on lived rows alone, and when it must stay silent.
+
+**Guesses (stated before proof):**
+1. 495's telescoping identity and Jensen nonnegativity for $H(b) = \max_k \langle b, \alpha_k \rangle$ hold identically for any finite horizon and honest merged belief.
+2. Sharing makes $H_0$ rise for a never-lived way $\pi$ from lived rows alone **iff** restricting the channel $L$ to the belief's allowed sharing-law family $\mathcal{P}$ places $F_\pi$ inside $\operatorname{rowspan}(L_{\mathcal{P}})$: hard sharing ($q = 1$) or exchangeable 479 sharing with $\ge 2$ lived doors passes, while unknown $q$ with 1 lived door, unverified membership of the unlived door in the shared kind, and 465's safe-only cold start all lie outside the row span and must stay silent.
+
+### 1. Item 495 in Lean (`Split495AndSharingAudit.lean`: 1–2)
+- **Exact 3-part telescoping (`split_495_telescoping`, Lean):** For any horizon $m$ with $H_{\text{pre}}(m) = 0$,
+  $$V^*_0 - \sum_{t<m} R_t = (V^*_0 - H_{\text{pre}}(0)) + \sum_{t<m}(H_{\text{pre}}(t) - H_{\text{post}}(t)) + \sum_{t<m}(H_{\text{post}}(t) - R_t - H_{\text{pre}}(t+1)),$$
+  and term 3 is $\ge 0$ whenever $H_{\text{post}}(t) \ge R_t + H_{\text{pre}}(t+1)$ for all $t < m$.
+- **Drop term $\ge 0$ by Jensen (`max_linear_jensen_nonneg`, Lean):** For $H(b) = \max_{k \in \text{Fin } K} \langle b, \alpha_k \rangle$ ($K > 0$) and any group $I_g$ with masses $p_i \ge 0$ and honest merged belief $P_g \beta_g = \sum_{i \in I_g} p_i b_i$, $P_g H(\beta_g) \le \sum_{i \in I_g} p_i H(b_i)$, so $\mathbb{E}[H_t(\text{before}) - H_t(\text{after})] \ge 0$ always.
+
+### 2. Sharing and 485's Restricted Row-Span Test (`Split495AndSharingAudit.lean`: 3–5)
+Let $\mathcal{P}$ be the family of body laws (sharing hypotheses + parameters) allowed by the belief, $L_{\mathcal{P}}(y, \lambda) = P_\lambda(Y = y)$ the channel to **lived records $y$**, and $F_\pi(\lambda) = \mathbb{E}_\lambda[\text{pay of unlived way }\pi]$.
+- **Criterion (`row_span_485_sound_and_silent`, Lean):** Ordinary linear fit $\sum_y c(y)(Lp)(y)$ on lived records identifies $F_\pi \cdot p$ for every prior $p$ on $\mathcal{P}$ **iff** $F_\pi \in \operatorname{rowspan}(L_{\mathcal{P}})$ (when two laws $p_1, p_2$ on $\mathcal{P}$ satisfy $Lp_1 = Lp_2$ and $F_\pi \cdot p_1 \ne F_\pi \cdot p_2$, no lived-row score exists — the fit **must stay silent**; any rise in $H_0$ then comes strictly from the prior over $\ker(L_{\mathcal{P}})$, not lived rows).
+- **What sharing does:** Sharing shrinks $\mathcal{P}$ (deleting independent columns from $L$), shrinking $\ker(L_{\mathcal{P}})$ until $F_\pi \in \operatorname{rowspan}(L_{\mathcal{P}})$. Same for linear features: $\phi_{\text{unlived}} \in \operatorname{span}\{\phi_{\text{lived}}\}$ passes, while any orthogonal component $\phi_\perp$ stays silent (hand).
+
+**Exact small-sum boundary (479 & 465; safe pay $3/4$, unlived door/option):**
+
+| Case & allowed law family $\mathcal{P}$ | Lived records | Unlived way $\pi$ | 485 test & exact small sum | $H_0$ from lived rows |
+|---|---|---|---|---|
+| **1. Hard sharing** ($q = 1$, 2 doors, $\theta_1 = \theta_2$) | Door 1 ($y_1$) | Door 2 ($\theta_2$) | $L|_{\{(0,0),(1,1)\}} = I_2$; $c(y_1) = y_1$ fits $(0, 1)$ (Lean) | **Rises exactly** (`0` or `1`) |
+| **2. Unknown $q \in [0,1]$, 1 lived door** ($\mu = \frac{1}{2}$) | Door 1 ($y_1$) | Guess Door 2 $= y_1$ | `shared` & `indep` both give $Lp = (\frac{1}{2}, \frac{1}{2})$, pays `1` vs `1/2` (Lean) | **Must stay silent** (no $c$ exists) |
+| **3. Unknown $(q, \mu)$, 2 lived doors, exchangeable 3rd door** (479) | Doors 1, 2 $(y_1, y_2)$ | $\pi_3$: match if $y_1=y_2$, else safe $\frac{3}{4}$ | **$c(\text{match}) = 1$, $c(\text{mismatch}) = \frac{1}{4}$** matches exact pay $q + (1-q)[\mu^3+(1-\mu)^3 + \frac{3}{2}\mu(1-\mu)]$ for **ALL $(q, \mu)$**! At $\mu = \frac{1}{2}$: $\frac{5+3q}{8} > \frac{3}{4} \iff q > \frac{1}{3}$ (`13/16` at $q=\frac{1}{2}$, `+1/16`, Lean) | **Rises from lived rows alone** (even with $(q, \mu)$ unknown!) |
+| **4. Unverified Door-3 membership** (`all 3 shared` vs `only 1&2 shared`) | Doors 1, 2 $(y_1, y_2)$ | $\pi_3$ on Door 3 | Both give identical $Lp = (\frac{1}{2}, \frac{1}{2}, 0)$, pays `1` vs `5/8` (Lean) | **Must stay silent** (membership is a prior premise!) |
+| **5. 465 cold start** (safe-only lived) | Safe only (`1` always) | Fresh option from unknown $\nu$ | $Lp = (1)$ for every $\nu$; cannot separate $\mu_1 \ne \mu_2$ (Lean). Once $\ge 1$ exchangeable option is lived, lived pays identify $\mathbb{E}_\nu[\text{opt}]$ and raise $H_0$ (hand). | **Silent** at safe-only; **rises** once $\ge 1$ option lived |
+
+**Takeaway:** Sharing lets ordinary lived-row fits raise $H_0$ for a **never-lived** way $\pi$ **only after** two things hold together: (i) the **prior** commits $\pi$ to share its law/features with things that *are* lived (Case 3 vs Case 4 — lived rows of Doors 1 & 2 can never prove Door 3 belongs to their kind!), AND (ii) enough distinct things in that kind have been lived to identify the sharing parameters (Case 3 vs Cases 2 & 5).
+
+### 3. Lean vs Hand
+- **Proved in Lean (`Split495AndSharingAudit.lean`, zero sorries, standard axioms):** `split_495_telescoping`, `max_linear_jensen_nonneg`, `row_span_485_sound_and_silent`, `sharing_479_one_vs_two_lived_doors` (including the universal $(q, \mu)$ exact identity), `unverified_membership_and_cold_start_silence`.
+- **By hand:** Linear-feature span $\phi_{\text{unlived}} \in \operatorname{span}\{\phi_{\text{lived}}\}$ vs $\phi_\perp$, prior-only rise over $\ker(L_{\mathcal{P}})$, and 465 post-trigger cascade.
