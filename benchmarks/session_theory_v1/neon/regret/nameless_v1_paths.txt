@@ -1,0 +1,917 @@
+Nameless v1 lived-path audit. Seeds and zero-based lives at 30,000 rows.
+Jobs 52120-22 (384), 52123 (swap). See NOTES_RULE.md, 407-408.
+Rows 2t-1 and 2t in the field index follow the word/pass and flag respectively.
+In 'table', words are the nine take counts. Destination columns 0..11 are
+words 0..8, pass, unchanged flag, replaced flag. -1 means unvisited.
+Group codes are 0 for no group introduced there, -1 input, j+1 global j.
+A rank pair is the inclusive tie range of the best remaining exact-path
+candidate before the cut. Share is its normalized mass. Count and total
+cover all exact candidates from that birth before the cut. Prior counts
+earlier uses of the lost field's true source and token since birth.
+Evidence in bits omits common flag scores. Positive advantage favors the
+true path over the winning individual since that winner's birth.
+For pass, edges i>j(g)@p/r report the pass table, group, probability of
+landing at i after pass alone and estimated gross take pay there. The
+conditional flag0 probability includes the second field. Weights are
+relative to the full kept list. log2weight retains underflows.
+
+job 52120 seed 1 room 500
+life 0 loss 46.83802287 bits 172.30520369 H 3194 pass 737 open 3194 maxStates 8 endStates 3 born 42
+late 0.2765230365 0.4104384974 1.362384987 low 9353 mixed 0 0 0 0 0
+twin 55 erased 0 onebit 38 decisive 19 first 650 bitrow 654 threerow 658 waitbit 466 waitthree 437 zeros 214
+origin 0 death 83 row 42 token 1 from U to H rank 760 761 of 1907 share 0.0001686237882 count 2 total 0.0002023485458 prior 0
+origin 83 survived 51
+evidence origin 83 start H exact 1 truthWords 7034.274758077 truthLinks 18.732159794 winnerWords 7034.274758077 winnerLinks 19.691184016 advantage 0.959024222 oracle 6913.247990563
+table 0 words 567 0 0 4533 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1541 22 384 0 0 0 0 183 55 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2887 0 0 321 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 1 loss 45.45567969 bits 187.51749718 H 2169 pass 426 open 2169 maxStates 9 endStates 4 born 130
+late 0.1780406581 0.02905773777 0.3750633695 low 10600 mixed 0 0 0 0 0
+difference 328 token 11 from H to U address 1 landed 2 instead 0 other -
+twin 43 erased 2 onebit 32 decisive 18 first 238 bitrow 3314 threerow 3314 waitbit 540 waitthree 560 zeros 225
+origin 0 death 271 row 136 token 7 from U to H rank 689 690 of 1933 share 0.0001148610537 count 1 total 0.0001148610537 prior 0
+origin 260 survived 3
+evidence origin 260 start U exact 0 truthWords 6315.409638074 truthLinks 19.715446370 winnerWords 6314.945090589 winnerLinks 20.907711394 advantage 0.727717539 oracle 6191.503225430
+table 0 words 0 0 0 0 0 0 0 1 0 dest -1 -1 -1 -1 -1 -1 -1 1 -1 0 0 -1 group 0 0 0 0 0 0 0 2 0 -1 -1 0
+table 1 words 479 0 0 4460 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 2 group -1 0 0 -1 0 0 0 0 0 0 0 3
+table 2 words 1423 11 386 0 0 0 0 163 43 dest 2 1 3 -1 -1 -1 -1 1 3 2 2 2 group 0 2 4 0 0 0 0 0 4 0 0 0
+table 3 words 2762 0 0 281 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 2 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 2 loss 486.08969939 bits 1694.51332303 H 3271 pass 755 open 3271 maxStates 8 endStates 2 born 0
+late 5.361017545 0.5820428249 232.7402773 low 8982 mixed 232.7402773 8982 5666 1309.554434 3322.534115
+difference 11 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 36 erased 1 onebit 31 decisive 23 first 504 bitrow 509 threerow 560 waitbit 188 waitthree 362 zeros 166
+origin 0 death 128 row 64 token 11 from L to U rank 666 668 of 2027 share 0.0001126024366 count 2 total 0.0001407530457 prior 0
+evidence origin 0 start U exact 0 truthWords 7837.396965530 truthLinks 19.715446370 winnerWords 9373.568436398 winnerLinks 15.437521318 advantage 1531.893545816 oracle 7707.008394179
+table 0 words 7562 19 377 657 0 0 0 158 36 dest 0 1 0 0 -1 -1 -1 1 0 0 0 0 group -1 2 -1 -1 0 0 0 2 -1 -1 -1 1
+table 1 words 442 0 0 3965 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 3 loss 45.76768738 bits 160.45456632 H 3196 pass 741 open 3196 maxStates 9 endStates 3 born 0
+late 0.1044991435 0.2319346218 1.693637777 low 9536 mixed 0 0 0 0 0
+twin 30 erased 0 onebit 20 decisive 11 first 362 bitrow 366 threerow 3370 waitbit 365 waitthree 449 zeros 122
+origin 0 survived 9
+evidence origin 0 start U exact 1 truthWords 6392.086891862 truthLinks 19.715446370 winnerWords 6392.086891862 winnerLinks 20.691184016 advantage 0.975737646 oracle 6265.862800525
+table 0 words 1346 17 367 0 0 0 0 157 30 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 473 0 0 4286 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 3116 0 0 344 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 4 loss 38.04371366 bits 210.13016627 H 3207 pass 659 open 3207 maxStates 9 endStates 3 born 819
+late 0.2675083803 0.1210721256 0.1051409274 low 9613 mixed 0 0 0 0 0
+twin 34 erased 2 onebit 20 decisive 11 first 40 bitrow 49 threerow 2384 waitbit 290 waitthree 508 zeros 143
+origin 0 death 79 row 40 token 8 from U to L rank 1820 1821 of 1997 share 2.028459344e-05 count 1 total 2.028459344e-05 prior 0
+origin 1637 survived 1
+evidence origin 1637 start H exact 1 truthWords 6046.140239598 truthLinks 18.732159794 winnerWords 6046.140239598 winnerLinks 19.691184016 advantage 0.959024222 oracle 5923.856770352
+table 0 words 483 0 0 4499 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 0 -1 2
+table 1 words 1293 18 346 0 0 0 0 163 33 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2615 0 0 254 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 -1 0 0
+
+job 52120 seed 1 room 500
+life 5 loss 51.87127446 bits 183.98132745 H 2702 pass 689 open 2702 maxStates 10 endStates 3 born 60
+late 1.853205636 2.525700853 1.239734754 low 9856 mixed 0 0 0 0 0
+twin 39 erased 0 onebit 29 decisive 17 first 2 bitrow 4 threerow 4 waitbit 398 waitthree 348 zeros 140
+origin 0 death 95 row 48 token 0 from H to H rank 601 602 of 1036 share 0.0001034317424 count 3 total 0.0001087884768 prior 0
+origin 119 survived 3
+evidence origin 119 start H exact 1 truthWords 6020.574550075 truthLinks 18.732159794 winnerWords 6020.574550075 winnerLinks 19.691184016 advantage 0.959024222 oracle 5899.054536452
+table 0 words 368 0 0 3511 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1328 11 396 0 0 0 0 144 38 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3201 0 0 365 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 6 loss 145.91580887 bits 465.94774377 H 2697 pass 526 open 2697 maxStates 9 endStates 3 born 2426
+late 0.1843178138 0.3444547154 0.03843515999 low 9948 mixed 0 0 0 0 0
+twin 41 erased 0 onebit 33 decisive 24 first 237 bitrow 240 threerow 306 waitbit 405 waitthree 738 zeros 220
+origin 0 death 201 row 101 token 9 from L to L rank 501 501 of 510 share 7.685393029e-05 count 1 total 7.685393029e-05 prior 11
+origin 4851 survived 8
+evidence origin 4851 start H exact 1 truthWords 6155.895240364 truthLinks 18.732159794 winnerWords 6155.895240364 winnerLinks 19.691184016 advantage 0.959024222 oracle 6032.089589525
+table 0 words 485 0 0 4086 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1305 12 365 0 0 0 0 149 35 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2857 0 0 301 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 7 loss 37.26604576 bits 160.96364762 H 3679 pass 759 open 3679 maxStates 9 endStates 3 born 0
+late 0.03997694978 0.09386970977 0.1005045683 low 8931 mixed 0 0 0 0 0
+twin 39 erased 0 onebit 33 decisive 27 first 27 bitrow 28 threerow 28 waitbit 533 waitthree 649 zeros 121
+origin 0 survived 3
+evidence origin 0 start U exact 1 truthWords 6703.351799776 truthLinks 19.715446370 winnerWords 6703.351799776 winnerLinks 20.691184016 advantage 0.975737646 oracle 6577.230773401
+table 0 words 1442 20 396 0 0 0 0 168 39 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 549 0 0 4624 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2770 0 0 293 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 8 loss 21.51361703 bits 152.36439178 H 3255 pass 756 open 3255 maxStates 9 endStates 3 born 0
+late 0.1717546458 0.2022710523 1.966076958 low 9459 mixed 0 0 0 0 0
+twin 49 erased 0 onebit 33 decisive 20 first 42 bitrow 751 threerow 762 waitbit 480 waitthree 467 zeros 175
+origin 0 survived 33
+evidence origin 0 start U exact 1 truthWords 6756.381317367 truthLinks 19.715446370 winnerWords 6756.381317367 winnerLinks 20.691184016 advantage 0.975737646 oracle 6638.277027060
+table 0 words 1416 15 399 0 0 0 0 167 49 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2784 0 0 375 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 495 0 0 4321 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 9 loss 34.47980647 bits 150.74434540 H 2889 pass 709 open 2889 maxStates 8 endStates 3 born 0
+late 1.22533958 1.284616692 0.1645005002 low 9766 mixed 0 0 0 0 0
+twin 32 erased 2 onebit 23 decisive 11 first 2362 bitrow 2363 threerow 2363 waitbit 300 waitthree 224 zeros 112
+origin 0 survived 12
+evidence origin 0 start U exact 1 truthWords 6024.447730382 truthLinks 19.715446370 winnerWords 6024.447730382 winnerLinks 20.691184016 advantage 0.975737646 oracle 5905.499247465
+table 0 words 1432 25 415 0 0 0 0 148 32 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 401 0 0 3790 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2794 0 0 287 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 10 loss 120.39607398 bits 391.75928706 H 2519 pass 592 open 2519 maxStates 12 endStates 5 born 0
+late 0.2581312391 1.242577845 4.376892473 low 10060 mixed 0 0 0 0 0
+difference 19 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 45 erased 1 onebit 29 decisive 17 first 345 bitrow 357 threerow 366 waitbit 370 waitthree 387 zeros 160
+origin 0 death 139 row 70 token 9 from L to L rank 553 553 of 774 share 0.0001186482527 count 1 total 0.0001186482527 prior 35
+evidence origin 0 start U exact 0 truthWords 6730.042702092 truthLinks 19.715446370 winnerWords 6940.851578479 winnerLinks 44.714253286 advantage 235.807683303 oracle 6606.801919800
+table 0 words 621 1 33 59 0 0 0 16 5 dest 0 2 0 0 -1 -1 -1 1 0 0 0 0 group -1 3 -1 -1 0 0 0 2 -1 -1 -1 1
+table 1 words 36 0 0 378 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+table 2 words 378 0 0 3484 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 3 group 0 0 0 0 0 0 0 0 0 0 0 4
+table 3 words 1316 12 380 0 0 0 0 141 40 dest 3 2 4 -1 -1 -1 -1 2 4 3 3 3 group 0 0 5 0 0 0 0 3 5 0 0 0
+table 4 words 3096 0 0 382 0 0 0 0 0 dest 4 -1 -1 4 -1 -1 -1 -1 -1 4 4 3 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 500
+life 11 loss 28.21119960 bits 171.44350221 H 3344 pass 699 open 3344 maxStates 9 endStates 3 born 14
+late 0.07218069647 0.667747197 0.07317149015 low 9216 mixed 0 0 0 0 0
+twin 38 erased 0 onebit 26 decisive 14 first 266 bitrow 273 threerow 760 waitbit 411 waitthree 343 zeros 152
+origin 0 death 27 row 14 token 7 from U to H rank 1726 1731 of 1985 share 2.613854545e-05 count 1 total 2.613854545e-05 prior 0
+origin 27 survived 9
+evidence origin 27 start H exact 1 truthWords 6491.061375848 truthLinks 18.732159794 winnerWords 6491.061375848 winnerLinks 19.691184016 advantage 0.959024222 oracle 6367.906840433
+table 0 words 530 0 0 4428 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1520 14 391 0 0 0 0 166 38 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2587 0 0 274 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 0 loss 28.43208160 bits 154.35224865 H 3234 pass 752 open 3234 maxStates 10 endStates 3 born 0
+late 0.2552903534 0.5954679952 1.349843783 low 9328 mixed 0 0 0 0 0
+twin 55 erased 0 onebit 38 decisive 18 first 644 bitrow 648 threerow 667 waitbit 457 waitthree 444 zeros 236
+origin 0 survived 3
+evidence origin 0 start U exact 1 truthWords 7000.145299464 truthLinks 19.715446370 winnerWords 7000.145299464 winnerLinks 20.691184016 advantage 0.975737646 oracle 6879.123525703
+table 0 words 1519 24 385 0 0 0 0 184 55 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2851 0 0 307 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 568 0 0 4574 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 1 loss 31.22376746 bits 161.46454424 H 2226 pass 424 open 2226 maxStates 11 endStates 3 born 0
+late 0.6101870968 0.466121913 0.3840198292 low 10562 mixed 0 0 0 0 0
+twin 45 erased 2 onebit 32 decisive 17 first 1529 bitrow 3832 threerow 3900 waitbit 521 waitthree 613 zeros 243
+origin 0 survived 3
+evidence origin 0 start U exact 1 truthWords 6639.682566595 truthLinks 19.715446370 winnerWords 6639.682566595 winnerLinks 20.691184016 advantage 0.975737646 oracle 6512.573163224
+table 0 words 1449 13 390 0 0 0 0 168 45 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 -1 -1 0
+table 1 words 2788 0 0 300 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 523 0 0 4760 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 2 loss 364.39035176 bits 1319.81593225 H 3196 pass 768 open 3196 maxStates 10 endStates 3 born 19477
+late 3.453768683 1.115296768 113.4999754 low 9331 mixed 112.0496625 4702 3009 680.4679712 1706.705426
+twin 36 erased 1 onebit 27 decisive 19 first 504 bitrow 509 threerow 560 waitbit 182 waitthree 292 zeros 150
+origin 0 death 397 row 199 token 9 from H to H rank 2161 2161 of 3045 share 2.626200264e-05 count 3 total 2.726356632e-05 prior 0
+origin 38953 survived 1
+evidence origin 38953 start H exact 1 truthWords 2396.872041650 truthLinks 18.732159794 winnerWords 2396.872041650 winnerLinks 19.691184016 advantage 0.959024222 oracle 2288.181575706
+table 0 words 178 0 0 1687 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 470 3 115 0 0 0 0 54 11 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 1291 0 0 135 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 3 loss 45.76768738 bits 160.01197212 H 3196 pass 741 open 3196 maxStates 9 endStates 3 born 0
+late 0.1044991435 0.2319346218 1.693637777 low 9536 mixed 0 0 0 0 0
+twin 30 erased 0 onebit 20 decisive 11 first 362 bitrow 366 threerow 3370 waitbit 365 waitthree 449 zeros 122
+origin 0 survived 88
+evidence origin 0 start U exact 1 truthWords 6392.086891862 truthLinks 19.715446370 winnerWords 6392.086891862 winnerLinks 20.691184016 advantage 0.975737646 oracle 6265.862800525
+table 0 words 1346 17 367 0 0 0 0 157 30 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 473 0 0 4286 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 3116 0 0 344 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 4 loss 475.93411214 bits 1537.95517016 H 3178 pass 730 open 3178 maxStates 10 endStates 4 born 0
+late 5.428461076 2.476646308 233.7026711 low 9413 mixed 233.366466 9276 5881 1227.502453 3400.843071
+difference 26 token 11 from L to U address 1 landed 1 instead 0 other L
+twin 38 erased 3 onebit 26 decisive 17 first 40 bitrow 49 threerow 5700 waitbit 202 waitthree 426 zeros 199
+origin 0 death 79 row 40 token 8 from U to L rank 4275 4276 of 8581 share 1.727044056e-05 count 1 total 1.727044056e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 7730.660247524 truthLinks 19.715446370 winnerWords 9085.479247151 winnerLinks 43.777223215 advantage 1378.880776472 oracle 7603.085881180
+table 0 words 440 5 113 10 0 0 0 45 13 dest 0 2 1 2 -1 -1 -1 2 3 0 0 0 group 0 3 2 3 0 0 0 0 4 0 0 0
+table 1 words 6765 12 274 617 0 0 0 100 25 dest 1 0 1 1 -1 -1 -1 2 1 1 1 1 group -1 1 0 -1 0 0 0 3 -1 -1 -1 -1
+table 2 words 455 0 0 3879 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 1
+table 3 words 163 0 0 18 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 5 loss 32.96024414 bits 154.23767486 H 2712 pass 669 open 2712 maxStates 10 endStates 3 born 0
+late 1.574859467 1.697350699 0.760023761 low 9880 mixed 0 0 0 0 0
+twin 36 erased 0 onebit 24 decisive 15 first 2 bitrow 4 threerow 4 waitbit 339 waitthree 295 zeros 128
+origin 0 survived 3
+evidence origin 0 start U exact 1 truthWords 5936.128556155 truthLinks 19.715446370 winnerWords 5936.128556155 winnerLinks 20.691184016 advantage 0.975737646 oracle 5813.698073838
+table 0 words 1328 12 392 0 0 0 0 142 36 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 3032 0 0 339 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 380 0 0 3564 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 6 loss 28.23982677 bits 155.80169358 H 2920 pass 611 open 2920 maxStates 10 endStates 4 born 0
+late 0.165106107 0.1345383647 0.1094587034 low 9658 mixed 0 0 0 0 0
+difference 88 token 11 from H to U address 1 landed 2 instead 0 other -
+twin 34 erased 0 onebit 26 decisive 13 first 287 bitrow 292 threerow 296 waitbit 393 waitthree 397 zeros 150
+origin 0 death 235 row 118 token 3 from L to L rank 3708 3708 of 9157 share 1.236607443e-05 count 17 total 1.712687211e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6618.360293580 truthLinks 19.715446370 winnerWords 6617.941217486 winnerLinks 20.842269373 advantage 0.707746910 oracle 6496.898588141
+table 0 words 0 0 0 0 0 0 0 1 0 dest -1 -1 -1 -1 -1 -1 -1 1 -1 -1 -1 -1 group 0 0 0 0 0 0 0 2 0 0 0 0
+table 1 words 577 0 0 4744 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 2 group -1 0 0 -1 0 0 0 0 0 -1 -1 3
+table 2 words 1370 13 383 0 0 0 0 163 34 dest 2 1 3 -1 -1 -1 -1 1 3 2 2 2 group 0 2 4 0 0 0 0 0 4 0 0 0
+table 3 words 2791 0 0 282 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 2 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 7 loss 27.63963594 bits 190.02908913 H 3701 pass 760 open 3701 maxStates 10 endStates 3 born 20
+late 0.02552109416 0.102283673 0.09751931552 low 8909 mixed 0.09751931552 8909 7565 901.4445107 1309.630502
+difference 53 token 8 from U to L address 0 landed 0 instead -1 other U
+twin 39 erased 1 onebit 32 decisive 26 first 27 bitrow 28 threerow 28 waitbit 529 waitthree 645 zeros 121
+origin 0 death 245 row 123 token 2 from U to L rank 2982 2984 of 7958 share 3.184982581e-05 count 1 total 3.184982581e-05 prior 0
+origin 40 death 245 row 123 token 2 from U to L rank 5793 5794 of 7958 share 6.07740949e-06 count 1 total 6.07740949e-06 prior 0
+evidence origin 40 start U exact 0 truthWords 6699.607663380 truthLinks 19.715446370 winnerWords 6704.622384037 winnerLinks 24.021398113 advantage 9.320672400 oracle 6573.685542972
+table 0 words 2781 0 0 292 0 0 0 0 1 dest 0 -1 -1 0 -1 -1 -1 -1 0 0 0 1 group -1 0 0 -1 0 0 0 0 -1 -1 -1 2
+table 1 words 1446 20 388 0 0 0 0 166 38 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 0 0 0
+table 2 words 554 0 0 4651 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 8 loss 21.51361703 bits 152.30619183 H 3255 pass 756 open 3255 maxStates 10 endStates 3 born 0
+late 0.1717546458 0.2022710523 1.966076958 low 9459 mixed 0 0 0 0 0
+twin 49 erased 0 onebit 33 decisive 20 first 42 bitrow 751 threerow 762 waitbit 480 waitthree 467 zeros 175
+origin 0 survived 105
+evidence origin 0 start U exact 1 truthWords 6756.381317367 truthLinks 19.715446370 winnerWords 6756.381317367 winnerLinks 20.691184016 advantage 0.975737646 oracle 6638.277027060
+table 0 words 1416 15 399 0 0 0 0 167 49 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2784 0 0 375 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 495 0 0 4321 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 9 loss 34.47980647 bits 150.36940025 H 2889 pass 709 open 2889 maxStates 9 endStates 3 born 0
+late 1.22533958 1.284616692 0.1645005002 low 9766 mixed 0 0 0 0 0
+twin 32 erased 2 onebit 23 decisive 11 first 2362 bitrow 2363 threerow 2363 waitbit 300 waitthree 224 zeros 112
+origin 0 survived 60
+evidence origin 0 start U exact 1 truthWords 6024.447730382 truthLinks 19.715446370 winnerWords 6024.447730382 winnerLinks 20.691184016 advantage 0.975737646 oracle 5905.499247465
+table 0 words 1432 25 415 0 0 0 0 148 32 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 401 0 0 3790 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2794 0 0 287 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 10 loss 40.85070691 bits 157.97327309 H 2593 pass 546 open 2593 maxStates 10 endStates 3 born 0
+late 0.08322433999 0.3603723771 1.750534105 low 10097 mixed 0 0 0 0 0
+difference 2 token 11 from U to U address 0 landed 1 instead 0 other -
+twin 42 erased 1 onebit 26 decisive 13 first 346 bitrow 358 threerow 367 waitbit 367 waitthree 329 zeros 146
+origin 0 survived 3
+evidence origin 0 start U exact 0 truthWords 6447.951306439 truthLinks 19.715446370 winnerWords 6447.582068857 winnerLinks 19.691184016 advantage -0.393499936 oracle 6323.097350231
+table 0 words 3057 0 0 365 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 0 0 2
+table 1 words 1369 15 400 0 0 0 0 152 42 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 -1 -1 0
+table 2 words 444 0 0 4063 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52120 seed 1 room 2000
+life 11 loss 43.57695922 bits 164.99368963 H 3126 pass 557 open 3126 maxStates 10 endStates 3 born 0
+late 0.6042439831 2.390372687 0.05932833913 low 9480 mixed 0.05932833913 9480 8171 982.1938657 1318.880494
+difference 11 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 37 erased 0 onebit 25 decisive 15 first 646 bitrow 651 threerow 658 waitbit 420 waitthree 358 zeros 137
+origin 0 death 27 row 14 token 7 from U to H rank 3531 3537 of 8579 share 2.414387412e-05 count 2 total 2.897264895e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6657.095389619 truthLinks 19.715446370 winnerWords 6665.760069570 winnerLinks 19.842269373 advantage 8.791502955 oracle 6532.889737225
+table 0 words 2564 0 1 279 0 0 0 0 0 dest 0 -1 0 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 1 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1576 14 393 0 0 0 0 178 37 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 0 0 0 0 0 3 1 0 0 0
+table 2 words 537 0 0 4778 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 0 loss 450.20937100 bits 1429.91455001 H 3687 pass 790 open 3687 maxStates 9 endStates 3 born 17852
+late 0.693770368 0.01507742613 165.7035053 low 9052 mixed 163.9794307 4393 2558 748.8746218 1813.787847
+difference 35748 token 11 from L to U address 0 landed 0 instead -1 other L
+twin 54 erased 2 onebit 42 decisive 31 first 615 bitrow 616 threerow 616 waitbit 247 waitthree 482 zeros 299
+origin 0 death 569 row 285 token 7 from U to H rank 1080 1081 of 1891 share 2.997318755e-05 count 1 total 2.997318755e-05 prior 0
+origin 35703 death 35791 row 17896 token 7 from U to H rank 504 506 of 531 share 1.798572337e-38 count 2 total 1.975860364e-38 prior 0
+evidence origin 35703 start L exact 0 truthWords 3204.019292642 truthLinks 18.732159794 winnerWords 3298.946951665 winnerLinks 25.986182293 advantage 102.181681521 oracle 3095.198761126
+table 0 words 662 4 134 15 0 0 0 69 24 dest 0 1 2 2 -1 -1 -1 1 0 0 0 0 group -1 2 3 3 0 0 0 2 -1 -1 -1 1
+table 1 words 236 0 0 2031 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 0
+table 2 words 1627 0 0 202 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 1 loss 243.10659363 bits 999.54627343 H 2667 pass 640 open 2667 maxStates 10 endStates 3 born 20595
+late 0.4585396221 0.7572347707 75.24293467 low 9957 mixed 74.0416491 2161 1273 454.2265859 898.8380305
+twin 42 erased 0 onebit 36 decisive 24 first 3 bitrow 6 threerow 3315 waitbit 267 waitthree 395 zeros 229
+origin 0 death 45 row 23 token 2 from U to L rank 1234 1235 of 1971 share 2.148223156e-05 count 1 total 2.148223156e-05 prior 0
+origin 41189 survived 1
+evidence origin 41189 start L exact 1 truthWords 2049.900941342 truthLinks 18.732159794 winnerWords 2049.900941342 winnerLinks 19.691184016 advantage 0.959024222 oracle 1946.476168418
+table 0 words 1163 0 0 113 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 419 1 116 0 0 0 0 50 13 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 0 0 0
+table 2 words 136 0 0 1234 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 2 loss 32.29075753 bits 165.94755734 H 3952 pass 785 open 3952 maxStates 8 endStates 3 born 0
+late 0.1519096091 0.1392237023 0.2156224205 low 8700 mixed 0.2156224205 8700 7402 882.4635852 1272.086169
+difference 3 token 8 from U to L address 0 landed 0 instead -1 other U
+twin 41 erased 1 onebit 32 decisive 19 first 2 bitrow 5 threerow 198 waitbit 384 waitthree 264 zeros 124
+origin 0 death 15 row 8 token 2 from U to L rank 536 541 of 2114 share 0.0002130062162 count 4 total 0.0003704255092 prior 0
+evidence origin 0 start U exact 0 truthWords 6894.194469692 truthLinks 19.715446370 winnerWords 6900.697563698 winnerLinks 19.842269373 advantage 6.629917010 oracle 6768.218907437
+table 0 words 2693 0 0 284 0 0 0 0 1 dest 0 -1 -1 0 -1 -1 -1 -1 0 0 0 1 group -1 0 0 -1 0 0 0 0 1 0 -1 2
+table 1 words 1466 18 372 0 0 0 0 178 40 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 0 -1 0 0
+table 2 words 600 0 0 5113 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 3 loss 38.65166058 bits 187.57193508 H 3260 pass 690 open 3260 maxStates 10 endStates 3 born 90
+late 0.03388080118 0.2790169206 0.4223519919 low 9392 mixed 0 0 0 0 0
+twin 40 erased 2 onebit 27 decisive 15 first 159 bitrow 162 threerow 163 waitbit 326 waitthree 210 zeros 122
+origin 0 death 179 row 90 token 7 from U to H rank 1362 1364 of 1814 share 7.791382871e-05 count 1 total 7.791382871e-05 prior 0
+origin 179 survived 3
+evidence origin 179 start H exact 1 truthWords 6851.596831732 truthLinks 18.732159794 winnerWords 6851.596831732 winnerLinks 19.691184016 advantage 0.959024222 oracle 6729.279884050
+table 0 words 574 0 0 4766 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1467 12 404 0 0 0 0 184 40 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2832 0 0 292 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 4 loss 41.89326682 bits 168.10681792 H 3524 pass 688 open 3524 maxStates 9 endStates 4 born 0
+late 0.1605787154 0.1819402027 1.189329701 low 9475 mixed 0 0 0 0 0
+difference 14 token 11 from L to U address 1 landed 1 instead 0 other L
+twin 47 erased 2 onebit 31 decisive 21 first 645 bitrow 649 threerow 649 waitbit 360 waitthree 369 zeros 126
+origin 0 death 17 row 9 token 7 from U to H rank 572 574 of 2156 share 0.0002252382786 count 7 total 0.0003996159179 prior 0
+evidence origin 0 start U exact 0 truthWords 6653.042793398 truthLinks 19.715446370 winnerWords 6655.558385164 winnerLinks 27.828753035 advantage 10.628898431 oracle 6529.145998584
+table 0 words 0 0 1 0 0 0 0 0 0 dest -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 group 0 0 2 0 0 0 0 0 0 0 0 0
+table 1 words 1416 24 371 0 0 0 0 164 47 dest 1 2 3 -1 -1 -1 -1 2 3 1 1 1 group -1 3 4 0 0 0 0 3 4 -1 -1 2
+table 2 words 485 0 0 4797 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 -1 0 0 0 0 0 0 0 0
+table 3 words 2886 0 0 334 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 5 loss 401.54783494 bits 1394.28908861 H 3035 pass 696 open 3035 maxStates 10 endStates 3 born 19555
+late 3.074443922 1.083525699 136.9641244 low 9287 mixed 135.7408761 4669 2868 727.9827814 1783.004156
+twin 48 erased 1 onebit 42 decisive 22 first 2185 bitrow 2193 threerow 2198 waitbit 460 waitthree 388 zeros 246
+origin 0 death 90 row 45 token 11 from U to U rank 564 564 of 943 share 4.117953997e-05 count 3 total 4.302804332e-05 prior 0
+origin 39109 survived 1
+evidence origin 39109 start H exact 1 truthWords 2453.268588100 truthLinks 18.732159794 winnerWords 2453.268588100 winnerLinks 19.691184016 advantage 0.959024222 oracle 2345.826539635
+table 0 words 160 0 0 1411 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 493 8 138 0 0 0 0 46 21 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 1302 0 0 144 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 6 loss 30.84441221 bits 205.11571875 H 3315 pass 612 open 3315 maxStates 8 endStates 3 born 159
+late 0.1108291001 0.6097659136 0.09674020897 low 9467 mixed 0 0 0 0 0
+twin 47 erased 5 onebit 27 decisive 18 first 774 bitrow 778 threerow 785 waitbit 377 waitthree 331 zeros 142
+origin 0 death 19 row 10 token 2 from U to L rank 820 825 of 1960 share 0.0001283625257 count 3 total 0.0002053800411 prior 0
+origin 317 survived 11
+evidence origin 317 start H exact 1 truthWords 6846.041338055 truthLinks 18.732159794 winnerWords 6846.041338055 winnerLinks 19.691184016 advantage 0.959024222 oracle 6717.757177923
+table 0 words 580 0 0 5133 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1480 17 403 0 0 0 0 171 47 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2475 0 0 273 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 7 loss 21.40074850 bits 158.56680412 H 3313 pass 633 open 3313 maxStates 9 endStates 3 born 0
+late 0.2503076489 0.4583208371 0.1897239359 low 9315 mixed 0 0 0 0 0
+twin 57 erased 1 onebit 36 decisive 21 first 383 bitrow 389 threerow 440 waitbit 573 waitthree 615 zeros 212
+origin 0 survived 3
+evidence origin 0 start U exact 1 truthWords 6852.908688853 truthLinks 19.715446370 winnerWords 6852.908688853 winnerLinks 20.691184016 advantage 0.975737646 oracle 6727.097222254
+table 0 words 1501 21 391 0 0 0 0 166 57 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 550 0 0 4862 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2631 0 0 297 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 8 loss 32.65355309 bits 156.88876118 H 2575 pass 586 open 2575 maxStates 8 endStates 3 born 0
+late 0.7320618891 0.6455427859 1.117206076 low 10245 mixed 0 0 0 0 0
+twin 47 erased 1 onebit 33 decisive 18 first 208 bitrow 212 threerow 235 waitbit 500 waitthree 416 zeros 149
+origin 0 survived 9
+evidence origin 0 start U exact 1 truthWords 5901.062159269 truthLinks 19.715446370 winnerWords 5901.062159269 winnerLinks 20.691184016 advantage 0.975737646 oracle 5777.923135061
+table 0 words 1340 13 384 0 0 0 0 142 47 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2872 0 0 325 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 377 0 0 3498 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 9 loss 50.35729723 bits 172.02249877 H 4153 pass 858 open 4153 maxStates 9 endStates 3 born 10
+late 0.193704004 0.1117125915 0.7777249894 low 8673 mixed 0 0 0 0 0
+twin 31 erased 0 onebit 25 decisive 17 first 945 bitrow 954 threerow 1076 waitbit 334 waitthree 723 zeros 166
+origin 0 death 19 row 10 token 7 from U to H rank 956 958 of 1988 share 6.473434271e-05 count 1 total 6.473434271e-05 prior 0
+origin 19 survived 3
+evidence origin 19 start H exact 1 truthWords 6838.554345140 truthLinks 18.732159794 winnerWords 6838.554345140 winnerLinks 19.691184016 advantage 0.959024222 oracle 6713.109796255
+table 0 words 563 0 0 5393 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1314 20 364 0 0 0 0 164 31 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3021 0 0 334 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 10 loss 28.57612359 bits 170.24656506 H 3170 pass 748 open 3170 maxStates 9 endStates 3 born 0
+late 0.01686797718 0.783034363 0.425475603 low 9515 mixed 0.425475603 9515 8029 877.7985068 1431.555808
+difference 7 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 41 erased 3 onebit 28 decisive 19 first 288 bitrow 413 threerow 440 waitbit 399 waitthree 529 zeros 161
+origin 0 death 187 row 94 token 7 from U to H rank 1324 1325 of 1917 share 3.38130915e-05 count 1 total 3.38130915e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6319.778633630 truthLinks 19.715446370 winnerWords 6328.840793240 winnerLinks 24.021398113 advantage 13.368111353 oracle 6196.219412832
+table 0 words 2850 0 1 286 0 0 0 0 0 dest 0 -1 0 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 -1 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1428 20 348 0 0 0 0 157 41 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 0 0 0
+table 2 words 495 0 0 4343 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 500
+life 11 loss 43.72952582 bits 157.98119736 H 3554 pass 840 open 3554 maxStates 9 endStates 3 born 0
+late 0.1376539365 0.5725041516 1.032696415 low 9122 mixed 0 0 0 0 0
+twin 50 erased 1 onebit 36 decisive 20 first 1186 bitrow 1191 threerow 1229 waitbit 533 waitthree 500 zeros 236
+origin 0 survived 2
+evidence origin 0 start U exact 1 truthWords 6597.655665680 truthLinks 19.715446370 winnerWords 6597.655665680 winnerLinks 20.691184016 advantage 0.975737646 oracle 6474.092690402
+table 0 words 1344 17 354 0 0 0 0 172 50 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 508 0 0 4297 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 3159 0 0 329 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 0 loss 187.92798170 bits 613.80308319 H 3427 pass 780 open 3427 maxStates 10 endStates 4 born 7592
+late 0.07414883124 0.7376683616 2.676972191 low 9309 mixed 0 0 0 0 0
+difference 15350 token 11 from H to U address 1 landed 2 instead 0 other -
+twin 45 erased 1 onebit 35 decisive 27 first 656 bitrow 668 threerow 1239 waitbit 345 waitthree 523 zeros 177
+origin 0 death 573 row 287 token 9 from H to H rank 2004 2004 of 2157 share 2.46885692e-05 count 1 total 2.46885692e-05 prior 1
+origin 15184 survived 1
+evidence origin 15184 start U exact 0 truthWords 5416.619408689 truthLinks 19.715446370 winnerWords 5416.189364297 winnerLinks 20.907711394 advantage 0.762220633 oracle 5293.230963191
+table 0 words 0 0 0 0 0 0 0 1 0 dest -1 -1 -1 -1 -1 -1 -1 1 -1 0 0 -1 group 0 0 0 0 0 0 0 2 0 -1 -1 0
+table 1 words 423 0 0 3735 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 2 group -1 0 0 -1 0 0 0 0 0 0 0 3
+table 2 words 1118 10 297 0 0 0 0 131 34 dest 2 1 3 -1 -1 -1 -1 1 3 2 2 2 group 0 2 4 0 0 0 0 0 4 0 0 0
+table 3 words 2401 0 0 280 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 2 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 1 loss 54.00565898 bits 338.82768741 H 2852 pass 655 open 2852 maxStates 10 endStates 3 born 0
+late 0.04508798458 0.3850135411 8.815610418 low 9895 mixed 6.832364259 197 118 63.68372958 84.26863827
+difference 5 token 8 from U to L address 0 landed 0 instead -1 other U
+twin 43 erased 1 onebit 34 decisive 24 first 3 bitrow 6 threerow 3367 waitbit 159 waitthree 290 zeros 191
+origin 0 death 47 row 24 token 7 from U to H rank 7562 7562 of 8562 share 2.182799714e-06 count 1 total 2.182799714e-06 prior 0
+evidence origin 0 start U exact 0 truthWords 6755.220078823 truthLinks 19.715446370 winnerWords 6931.145098701 winnerLinks 25.986182293 advantage 182.195755801 oracle 6631.469418949
+table 0 words 1575 10 380 24 0 0 0 167 43 dest 0 2 1 1 -1 -1 -1 2 0 0 0 0 group -1 3 2 2 0 0 0 3 -1 -1 -1 1
+table 1 words 3044 0 0 362 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+table 2 words 501 0 0 4306 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 -1 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 2 loss 21.13776606 bits 159.31133830 H 3960 pass 775 open 3960 maxStates 10 endStates 3 born 0
+late 0.1478991357 0.1697894859 0.3217795499 low 8681 mixed 0 0 0 0 0
+twin 44 erased 1 onebit 37 decisive 23 first 2 bitrow 5 threerow 198 waitbit 450 waitthree 344 zeros 137
+origin 0 survived 87
+evidence origin 0 start U exact 1 truthWords 6937.724415162 truthLinks 19.715446370 winnerWords 6937.724415162 winnerLinks 20.691184016 advantage 0.975737646 oracle 6811.884431306
+table 0 words 1440 21 372 0 0 0 0 177 44 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 -1 -1 0
+table 1 words 2616 0 0 288 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 607 0 0 5107 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 3 loss 31.28537777 bits 185.10476826 H 3401 pass 720 open 3401 maxStates 11 endStates 3 born 86
+late 0.04509236137 0.3395500009 0.510990585 low 9233 mixed 0 0 0 0 0
+twin 39 erased 1 onebit 27 decisive 15 first 159 bitrow 162 threerow 163 waitbit 301 waitthree 178 zeros 116
+origin 0 death 179 row 90 token 7 from U to H rank 2013 2015 of 7972 share 6.58370016e-05 count 1 total 6.58370016e-05 prior 0
+origin 172 survived 3
+evidence origin 172 start U exact 1 truthWords 6837.335986506 truthLinks 19.715446370 winnerWords 6837.335986506 winnerLinks 20.691184016 advantage 0.975737646 oracle 6716.220059566
+table 0 words 1471 12 406 0 0 0 0 189 39 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 0
+table 1 words 572 0 0 4765 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 2816 0 0 285 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 4 loss 82.26514871 bits 396.42754081 H 3678 pass 703 open 3678 maxStates 10 endStates 4 born 0
+late 0.2286155022 0.4181745901 13.31168803 low 9240 mixed 12.45939343 264 138 85.85686353 118.626406
+difference 14 token 11 from L to U address 1 landed 1 instead 0 other L
+twin 47 erased 2 onebit 44 decisive 33 first 392 bitrow 396 threerow 409 waitbit 222 waitthree 407 zeros 250
+origin 0 death 29 row 15 token 7 from U to H rank 2382 2383 of 8924 share 1.849719375e-05 count 9 total 2.870765521e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6865.565567128 truthLinks 19.715446370 winnerWords 7090.310528444 winnerLinks 32.229989062 advantage 237.259504008 oracle 6739.804486608
+table 0 words 0 0 1 0 0 0 0 0 0 dest -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 group 0 0 2 0 0 0 0 0 0 0 0 0
+table 1 words 1666 20 374 33 0 0 0 168 47 dest 1 2 3 3 -1 -1 -1 2 1 1 1 1 group -1 3 4 4 0 0 0 3 -1 -1 -1 2
+table 2 words 517 0 0 5049 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 -1 0 0 0 0 0 0 0 0
+table 3 words 2735 0 0 318 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 5 loss 19.19871546 bits 157.87525840 H 3139 pass 716 open 3139 maxStates 10 endStates 4 born 0
+late 0.1462700426 0.800300423 0.4130551545 low 9590 mixed 0 0 0 0 0
+difference 44 token 11 from H to U address 1 landed 2 instead 0 other -
+twin 50 erased 0 onebit 40 decisive 20 first 806 bitrow 814 threerow 2373 waitbit 555 waitthree 620 zeros 241
+origin 0 survived 1
+evidence origin 0 start U exact 0 truthWords 6264.011437876 truthLinks 19.715446370 winnerWords 6263.474388546 winnerLinks 20.842269373 advantage 0.589773673 oracle 6139.841916838
+table 0 words 0 0 0 0 0 0 0 1 0 dest -1 -1 -1 -1 -1 -1 -1 1 -1 -1 -1 -1 group 0 0 0 0 0 0 0 2 0 0 0 0
+table 1 words 470 0 0 4249 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 2 group -1 0 0 -1 0 0 0 0 0 -1 -1 3
+table 2 words 1385 19 381 0 0 0 0 152 50 dest 2 1 3 -1 -1 -1 -1 1 3 2 2 2 group 0 2 4 0 0 0 0 0 4 0 0 0
+table 3 words 2773 0 0 277 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 2 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 6 loss 34.87233979 bits 205.13881941 H 3733 pass 736 open 3733 maxStates 10 endStates 3 born 159
+late 0.02400055183 0.06428975145 0.8923661805 low 9074 mixed 0 0 0 0 0
+twin 48 erased 4 onebit 32 decisive 21 first 547 bitrow 549 threerow 549 waitbit 407 waitthree 391 zeros 136
+origin 0 death 24 row 12 token 10 from L to L rank 2021 2021 of 2525 share 2.012674636e-05 count 1 total 2.012674636e-05 prior 2
+origin 317 survived 1
+evidence origin 317 start H exact 1 truthWords 6974.176839049 truthLinks 18.732159794 winnerWords 6974.176839049 winnerLinks 19.691184016 advantage 0.959024222 oracle 6846.028960221
+table 0 words 579 0 0 5142 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1451 17 392 0 0 0 0 176 48 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2683 0 0 308 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 7 loss 21.40074850 bits 158.20702508 H 3313 pass 633 open 3313 maxStates 9 endStates 3 born 0
+late 0.2503076489 0.4583208371 0.1897239359 low 9315 mixed 0 0 0 0 0
+twin 57 erased 1 onebit 36 decisive 21 first 383 bitrow 389 threerow 440 waitbit 573 waitthree 615 zeros 212
+origin 0 survived 18
+evidence origin 0 start U exact 1 truthWords 6852.908688853 truthLinks 19.715446370 winnerWords 6852.908688853 winnerLinks 20.691184016 advantage 0.975737646 oracle 6727.097222254
+table 0 words 1501 21 391 0 0 0 0 166 57 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 550 0 0 4862 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2631 0 0 297 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 8 loss 32.65355309 bits 156.53717538 H 2575 pass 586 open 2575 maxStates 10 endStates 3 born 0
+late 0.7320618891 0.6455427859 1.117206076 low 10245 mixed 0 0 0 0 0
+twin 47 erased 1 onebit 33 decisive 18 first 208 bitrow 212 threerow 235 waitbit 500 waitthree 416 zeros 149
+origin 0 survived 45
+evidence origin 0 start U exact 1 truthWords 5901.062159269 truthLinks 19.715446370 winnerWords 5901.062159269 winnerLinks 20.691184016 advantage 0.975737646 oracle 5777.923135061
+table 0 words 1340 13 384 0 0 0 0 142 47 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2872 0 0 325 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 377 0 0 3498 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 9 loss 44.59139865 bits 158.31088417 H 4070 pass 894 open 4070 maxStates 10 endStates 3 born 0
+late 0.08297282648 0.5777878948 0.9976810146 low 8724 mixed 0 0 0 0 0
+difference 4 token 11 from U to U address 0 landed 1 instead 0 other -
+twin 34 erased 1 onebit 27 decisive 18 first 953 bitrow 962 threerow 1101 waitbit 383 waitthree 695 zeros 164
+origin 0 survived 3
+evidence origin 0 start U exact 0 truthWords 6697.482465130 truthLinks 19.715446370 winnerWords 6696.745282250 winnerLinks 19.691184016 advantage -0.761445234 oracle 6570.214172412
+table 0 words 2983 0 0 329 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 0 0 0 0 0 0 -1 -1 2
+table 1 words 1343 17 367 0 0 0 0 163 34 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 0 0 0
+table 2 words 537 0 0 5066 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 -1 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 10 loss 50.25220689 bits 164.78914485 H 3403 pass 828 open 3403 maxStates 10 endStates 3 born 0
+late 0.02323603475 1.49724226 1.510271206 low 9272 mixed 1.510271206 9272 7763 920.3229469 1482.585011
+difference 7 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 39 erased 2 onebit 32 decisive 21 first 1051 bitrow 1058 threerow 3092 waitbit 420 waitthree 395 zeros 152
+origin 0 death 188 row 94 token 10 from H to H rank 2048 2048 of 3633 share 2.93199809e-05 count 3 total 3.097423469e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6355.314784709 truthLinks 19.715446370 winnerWords 6364.570098007 winnerLinks 19.842269373 advantage 9.382136301 oracle 6232.331164938
+table 0 words 3135 0 1 341 0 0 0 0 0 dest 0 -1 0 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 1 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1453 22 344 0 0 0 0 152 39 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 0 0 0 0 0 3 1 0 0 0
+table 2 words 458 0 0 3984 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52121 seed 2 room 2000
+life 11 loss 42.94085744 bits 157.58994688 H 3554 pass 840 open 3554 maxStates 10 endStates 3 born 0
+late 0.1376539365 0.5725041516 1.032696415 low 9122 mixed 0 0 0 0 0
+twin 50 erased 1 onebit 36 decisive 20 first 1186 bitrow 1191 threerow 1229 waitbit 533 waitthree 500 zeros 236
+origin 0 survived 11
+evidence origin 0 start U exact 1 truthWords 6597.655665680 truthLinks 19.715446370 winnerWords 6597.655665680 winnerLinks 20.691184016 advantage 0.975737646 oracle 6474.092690402
+table 0 words 1344 17 354 0 0 0 0 172 50 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 508 0 0 4297 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 3159 0 0 329 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 0 loss 101.98618160 bits 564.11592729 H 3570 pass 662 open 3570 maxStates 9 endStates 3 born 97
+late 0.1580062686 1.30116436 23.74283347 low 9346 mixed 23.69062056 552 322 164.0184448 246.4200866
+difference 319 token 8 from U to L address 1 landed 1 instead 2 other U
+twin 42 erased 1 onebit 34 decisive 26 first 160 bitrow 165 threerow 174 waitbit 203 waitthree 316 zeros 183
+origin 0 death 157 row 79 token 7 from U to H rank 1689 1690 of 2077 share 2.303308118e-05 count 1 total 2.303308118e-05 prior 0
+origin 193 death 319 row 160 token 8 from U to L rank 606 608 of 2063 share 0.0001205679698 count 14 total 0.0002126044429 prior 0
+evidence origin 193 start H exact 0 truthWords 6902.304029756 truthLinks 18.732159794 winnerWords 7283.332859535 winnerLinks 17.181653476 advantage 379.478323461 oracle 6774.460524674
+table 0 words 562 0 0 5002 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1912 16 385 62 0 0 0 176 42 dest 1 0 2 1 -1 -1 -1 0 1 1 1 1 group 0 1 3 0 0 0 0 1 -1 0 0 0
+table 2 words 2453 0 0 262 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 1 loss 50.35742993 bits 265.64812446 H 4131 pass 870 open 4131 maxStates 11 endStates 6 born 0
+late 0.283314401 0.05846828183 0.7163578941 low 8726 mixed 0 0 0 0 0
+difference 6 token 11 from L to U address 1 landed 1 instead 0 other L
+twin 38 erased 3 onebit 27 decisive 20 first 357 bitrow 359 threerow 359 waitbit 348 waitthree 466 zeros 118
+origin 0 death 245 row 123 token 7 from U to H rank 1734 1735 of 1899 share 2.205057875e-05 count 1 total 2.205057875e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 6833.705436551 truthLinks 19.715446370 winnerWords 6914.556208528 winnerLinks 44.698361446 advantage 105.833687053 oracle 6706.492587535
+table 0 words 0 0 1 0 0 0 0 0 0 dest -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 group 0 0 2 0 0 0 0 0 0 0 0 0
+table 1 words 82 0 4 11 0 0 0 3 0 dest 1 -1 1 1 -1 -1 -1 2 -1 1 1 1 group -1 0 0 -1 0 0 0 3 0 -1 -1 -1
+table 2 words 8 0 2 39 0 0 0 1 1 dest 2 -1 1 2 -1 -1 -1 2 3 2 2 2 group 0 0 0 0 0 0 0 0 4 0 0 0
+table 3 words 2800 0 0 323 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 4 group 0 0 0 0 0 0 0 0 0 0 0 5
+table 4 words 1373 19 373 0 0 0 0 172 37 dest 4 5 3 -1 -1 -1 -1 5 3 4 4 4 group 0 6 4 0 0 0 0 6 0 0 0 0
+table 5 words 537 0 0 4930 0 0 0 0 0 dest 5 -1 -1 5 -1 -1 -1 -1 -1 5 5 4 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 2 loss 77.83902849 bits 436.64146184 H 3035 pass 677 open 3035 maxStates 9 endStates 3 born 129
+late 0.178852049 0.6844603579 18.44531986 low 9485 mixed 17.34438329 417 231 125.7917559 177.5368013
+difference 283 token 8 from U to L address 1 landed 1 instead -1 other U
+twin 47 erased 1 onebit 43 decisive 29 first 115 bitrow 126 threerow 2348 waitbit 296 waitthree 481 zeros 351
+origin 0 death 80 row 40 token 11 from L to U rank 1498 1500 of 2088 share 3.136398073e-05 count 1 total 3.136398073e-05 prior 0
+origin 257 death 289 row 145 token 2 from U to L rank 1015 1018 of 1346 share 2.292155158e-05 count 1 total 2.292155158e-05 prior 0
+evidence origin 257 start H exact 0 truthWords 6594.542966643 truthLinks 18.732159794 winnerWords 6835.946040957 winnerLinks 24.986182293 advantage 247.657096812 oracle 6466.442703069
+table 0 words 470 0 0 4319 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 0 -1 2
+table 1 words 1758 20 380 29 0 0 0 165 46 dest 1 0 2 2 -1 -1 -1 0 1 1 1 1 group 0 1 3 3 0 0 0 1 -1 -1 0 0
+table 2 words 2830 0 0 313 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 3 loss 183.87839884 bits 606.69064653 H 3340 pass 725 open 3340 maxStates 8 endStates 3 born 5869
+late 0.1051735409 0.1473313058 0.1408057198 low 9193 mixed 0.1408057198 9193 7816 948.2638877 1344.211033
+difference 11763 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 32 erased 2 onebit 25 decisive 14 first 17 bitrow 20 threerow 158 waitbit 350 waitthree 261 zeros 131
+origin 0 death 48 row 24 token 11 from L to U rank 638 640 of 2106 share 4.18172446e-05 count 14 total 7.626440426e-05 prior 0
+origin 11738 death 11792 row 5896 token 11 from L to U rank 706 712 of 1069 share 2.03497267e-14 count 1 total 2.03497267e-14 prior 0
+evidence origin 11738 start U exact 0 truthWords 5426.921301503 truthLinks 19.715446370 winnerWords 5435.485535349 winnerLinks 19.842269373 advantage 8.691056849 oracle 5306.561408466
+table 0 words 2305 0 1 253 0 0 0 0 0 dest 0 -1 0 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 1 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1225 12 325 0 0 0 0 132 24 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 0 0 0 0 0 3 1 0 0 0
+table 2 words 432 0 0 3759 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 4 loss 37.87583789 bits 156.34227496 H 3559 pass 858 open 3559 maxStates 9 endStates 3 born 0
+late 0.5361189482 1.076643031 0.9334390044 low 9116 mixed 0 0 0 0 0
+twin 42 erased 1 onebit 31 decisive 16 first 714 bitrow 2428 threerow 3425 waitbit 505 waitthree 552 zeros 192
+origin 0 survived 20
+evidence origin 0 start U exact 1 truthWords 5962.005873334 truthLinks 19.715446370 winnerWords 5962.005873334 winnerLinks 20.691184016 advantage 0.975737646 oracle 5839.522706823
+table 0 words 1352 13 355 0 0 0 0 148 42 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 416 0 0 4163 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2830 0 0 297 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 5 loss 135.43481867 bits 494.58347222 H 3176 pass 674 open 3176 maxStates 10 endStates 3 born 6720
+late 0.1641508833 0.06624719214 1.465946335 low 9232 mixed 0 0 0 0 0
+twin 42 erased 1 onebit 33 decisive 24 first 1621 bitrow 1628 threerow 1628 waitbit 385 waitthree 654 zeros 218
+origin 0 death 745 row 373 token 9 from U to U rank 503 503 of 518 share 0.0001321140123 count 1 total 0.0001321140123 prior 109
+origin 13439 survived 7
+evidence origin 13439 start H exact 1 truthWords 5272.003496666 truthLinks 18.732159794 winnerWords 5272.003496666 winnerLinks 19.691184016 advantage 0.959024222 oracle 5148.886020065
+table 0 words 390 0 0 3541 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1162 11 307 0 0 0 0 127 30 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2390 0 0 275 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 6 loss 34.83658906 bits 156.88460687 H 2496 pass 553 open 2496 maxStates 9 endStates 3 born 0
+late 0.325165707 0.2016640635 2.094768305 low 10241 mixed 0 0 0 0 0
+twin 38 erased 0 onebit 28 decisive 10 first 327 bitrow 331 threerow 4523 waitbit 339 waitthree 353 zeros 210
+origin 0 survived 15
+evidence origin 0 start U exact 1 truthWords 6644.540851529 truthLinks 19.715446370 winnerWords 6644.540851529 winnerLinks 20.691184016 advantage 0.975737646 oracle 6521.758072395
+table 0 words 1385 23 395 0 0 0 0 168 38 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 0
+table 1 words 457 0 0 4630 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 3166 0 0 355 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 7 loss 42.32908852 bits 174.75592099 H 3300 pass 741 open 3300 maxStates 8 endStates 3 born 16
+late 1.077667861 0.4833550653 0.7178698418 low 9110 mixed 0 0 0 0 0
+twin 38 erased 6 onebit 17 decisive 7 first 239 bitrow 480 threerow 480 waitbit 199 waitthree 74 zeros 83
+origin 0 death 31 row 16 token 7 from U to H rank 776 777 of 1985 share 7.792725653e-05 count 4 total 0.0001069778522 prior 0
+origin 31 survived 24
+evidence origin 31 start H exact 1 truthWords 6288.007725901 truthLinks 18.732159794 winnerWords 6288.007725901 winnerLinks 19.691184016 advantage 0.959024222 oracle 6164.149069509
+table 0 words 462 0 0 3949 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1358 14 401 0 0 0 0 151 38 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2867 0 0 324 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 8 loss 45.28914210 bits 193.87523793 H 2922 pass 679 open 2922 maxStates 8 endStates 3 born 90
+late 0.009902021515 1.271639478 2.66282912 low 9860 mixed 0 0 0 0 0
+twin 39 erased 1 onebit 28 decisive 16 first 3 bitrow 7 threerow 14 waitbit 359 waitthree 502 zeros 167
+origin 0 death 71 row 36 token 2 from U to L rank 754 755 of 2010 share 0.0001536694705 count 3 total 0.0002766050469 prior 0
+origin 180 survived 3
+evidence origin 180 start H exact 1 truthWords 6496.171654037 truthLinks 18.732159794 winnerWords 6496.171654037 winnerLinks 19.691184016 advantage 0.959024222 oracle 6369.335471655
+table 0 words 489 0 0 4336 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1311 16 375 0 0 0 0 165 38 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3037 0 0 340 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 9 loss 23.65779241 bits 157.74761357 H 3077 pass 624 open 3077 maxStates 9 endStates 3 born 0
+late 0.1646981996 0.1763063651 1.605244964 low 9527 mixed 0 0 0 0 0
+twin 39 erased 1 onebit 27 decisive 16 first 651 bitrow 659 threerow 662 waitbit 392 waitthree 400 zeros 137
+origin 0 survived 9
+evidence origin 0 start U exact 1 truthWords 6833.542050735 truthLinks 19.715446370 winnerWords 6833.542050735 winnerLinks 20.691184016 advantage 0.975737646 oracle 6710.433134878
+table 0 words 1415 20 387 0 0 0 0 146 39 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group -1 3 2 0 0 0 0 3 2 0 -1 0
+table 1 words 2735 0 0 347 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 558 0 0 4917 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 10 loss 70.07659589 bits 187.68402743 H 2311 pass 530 open 2311 maxStates 9 endStates 3 born 191
+late 0.66868626 0.8164120369 9.094871837 low 10473 mixed 0 0 0 0 0
+twin 40 erased 0 onebit 30 decisive 20 first 179 bitrow 335 threerow 490 waitbit 342 waitthree 454 zeros 188
+origin 0 death 357 row 179 token 8 from U to L rank 534 535 of 1938 share 0.0001100848443 count 5 total 0.0001801617378 prior 0
+origin 381 survived 3
+evidence origin 381 start H exact 1 truthWords 6624.211056297 truthLinks 18.732159794 winnerWords 6624.211056297 winnerLinks 19.691184016 advantage 0.959024222 oracle 6500.221337313
+table 0 words 416 0 0 3835 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1346 18 378 0 0 0 0 174 39 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3499 0 0 431 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 500
+life 11 loss 29.88920575 bits 157.60890119 H 2825 pass 597 open 2825 maxStates 8 endStates 3 born 0
+late 0.0906048575 0.378298433 0.02272484271 low 9879 mixed 0 0 0 0 0
+twin 32 erased 0 onebit 28 decisive 20 first 1756 bitrow 1757 threerow 1757 waitbit 391 waitthree 549 zeros 159
+origin 0 survived 9
+evidence origin 0 start U exact 1 truthWords 6268.381366083 truthLinks 19.715446370 winnerWords 6268.381366083 winnerLinks 20.691184016 advantage 0.975737646 oracle 6145.670230607
+table 0 words 1384 12 402 0 0 0 0 160 32 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 0
+table 1 words 477 0 0 4267 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 2768 0 0 293 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 0 loss 70.12813472 bits 249.16456192 H 3218 pass 669 open 3218 maxStates 10 endStates 3 born 217
+late 0.05013464105 0.04322645409 0.1777284093 low 9503 mixed 0 0 0 0 0
+difference 448 token 11 from L to U address 0 landed 0 instead -1 other L
+twin 38 erased 0 onebit 28 decisive 15 first 136 bitrow 140 threerow 155 waitbit 383 waitthree 474 zeros 152
+origin 0 death 157 row 79 token 7 from U to H rank 3994 3996 of 9042 share 1.887930571e-05 count 11 total 3.498305213e-05 prior 0
+origin 433 death 465 row 233 token 7 from U to H rank 2314 2316 of 2359 share 2.89741273e-09 count 1 total 2.89741273e-09 prior 0
+evidence origin 433 start L exact 0 truthWords 6403.553821335 truthLinks 18.732159794 winnerWords 6404.609330601 winnerLinks 20.691184016 advantage 3.014533488 oracle 6277.211425501
+table 0 words 1454 17 372 0 0 0 0 171 37 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 1
+table 1 words 487 0 0 4317 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 0
+table 2 words 2809 0 0 299 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 1 loss 470.54301808 bits 1239.16045518 H 3951 pass 784 open 3951 maxStates 12 endStates 3 born 17384
+late 2.179652315 0.5906893021 126.2339945 low 8781 mixed 124.6685731 3170 1854 511.2978154 1303.702595
+difference 35069 token 8 from U to L address 1 landed 1 instead 2 other U
+twin 40 erased 1 onebit 34 decisive 27 first 351 bitrow 353 threerow 353 waitbit 192 waitthree 330 zeros 218
+origin 0 death 245 row 123 token 7 from U to H rank 4406 4408 of 8445 share 1.798348506e-05 count 2 total 2.158018207e-05 prior 0
+origin 34767 death 35071 row 17536 token 9 from L to L rank 2001 2002 of 2066 share 8.846515967e-40 count 1 total 8.846515967e-40 prior 13
+evidence origin 34767 start H exact 0 truthWords 3359.487214526 truthLinks 18.732159794 winnerWords 3422.712959618 winnerLinks 24.986182293 advantage 69.479767591 oracle 3249.559462751
+table 0 words 272 0 0 2388 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 647 6 165 7 0 0 0 83 10 dest 1 0 2 2 -1 -1 -1 0 1 1 1 1 group 0 1 3 3 0 0 0 1 -1 0 0 0
+table 2 words 1549 0 0 188 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 2 loss 218.18552618 bits 587.72989101 H 2997 pass 677 open 2997 maxStates 12 endStates 4 born 0
+late 0.542516991 0.6592294959 79.3548454 low 9372 mixed 79.02266842 2165 1240 308.1310224 895.3896427
+difference 21 token 2 from U to L address 0 landed 0 instead -1 other U
+twin 46 erased 1 onebit 41 decisive 29 first 115 bitrow 126 threerow 2354 waitbit 276 waitthree 563 zeros 315
+origin 0 death 229 row 115 token 8 from U to L rank 2223 2224 of 8212 share 1.095278567e-05 count 1 total 1.095278567e-05 prior 0
+evidence origin 0 start U exact 0 truthWords 7031.565498550 truthLinks 19.715446370 winnerWords 7446.138066220 winnerLinks 30.993210565 advantage 425.850331866 oracle 6902.239815050
+table 0 words 2079 5 69 203 0 0 0 35 7 dest 0 1 0 0 -1 -1 -1 1 0 0 0 0 group -1 0 -1 -1 0 0 0 2 1 -1 -1 -1
+table 1 words 459 0 0 4261 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 2 group 0 0 0 0 0 0 0 0 0 0 0 3
+table 2 words 1230 16 318 0 0 0 0 137 39 dest 2 1 3 -1 -1 -1 -1 1 0 2 2 2 group 0 2 4 0 0 0 0 0 0 0 0 0
+table 3 words 2109 0 0 225 0 0 0 0 0 dest 3 -1 -1 3 -1 -1 -1 -1 -1 3 3 2 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 3 loss 67.39424703 bits 321.36194724 H 3287 pass 669 open 3287 maxStates 9 endStates 3 born 0
+late 0.4466260553 0.5879616219 9.935580784 low 9388 mixed 9.911437635 178 92 55.77285525 80.94920563
+difference 33 token 8 from U to L address 0 landed 0 instead -1 other U
+twin 38 erased 3 onebit 32 decisive 20 first 17 bitrow 20 threerow 158 waitbit 156 waitthree 205 zeros 171
+origin 0 death 59 row 30 token 7 from U to H rank 4872 4873 of 8725 share 6.447894362e-06 count 1 total 6.447894362e-06 prior 0
+evidence origin 0 start U exact 0 truthWords 7058.414963486 truthLinks 19.715446370 winnerWords 7212.966050226 winnerLinks 25.986182293 advantage 160.821822663 oracle 6931.559886766
+table 0 words 1691 24 389 20 0 0 0 175 38 dest 0 1 2 2 -1 -1 -1 1 0 0 0 0 group -1 2 3 3 0 0 0 2 -1 -1 -1 1
+table 1 words 583 0 0 5074 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+table 2 words 2750 0 0 297 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 -1 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 4 loss 37.87583789 bits 156.03190578 H 3559 pass 858 open 3559 maxStates 9 endStates 3 born 0
+late 0.5361189482 1.076643031 0.9334390044 low 9116 mixed 0 0 0 0 0
+twin 42 erased 1 onebit 31 decisive 16 first 714 bitrow 2428 threerow 3425 waitbit 505 waitthree 552 zeros 192
+origin 0 survived 84
+evidence origin 0 start U exact 1 truthWords 5962.005873334 truthLinks 19.715446370 winnerWords 5962.005873334 winnerLinks 20.691184016 advantage 0.975737646 oracle 5839.522706823
+table 0 words 1352 13 355 0 0 0 0 148 42 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 0 -1 0
+table 1 words 416 0 0 4163 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 -1 0 1
+table 2 words 2830 0 0 297 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 5 loss 32.28196978 bits 157.05609513 H 2789 pass 585 open 2789 maxStates 11 endStates 3 born 0
+late 0.3471315627 0.1963261689 0.04703895965 low 9458 mixed 0 0 0 0 0
+twin 44 erased 1 onebit 30 decisive 19 first 1633 bitrow 1640 threerow 1640 waitbit 535 waitthree 610 zeros 145
+origin 0 survived 5
+evidence origin 0 start U exact 1 truthWords 5987.911651216 truthLinks 19.715446370 winnerWords 5987.911651216 winnerLinks 20.691184016 advantage 0.975737646 oracle 5865.128025440
+table 0 words 1459 11 380 0 0 0 0 156 44 dest 0 2 1 -1 -1 -1 -1 2 1 0 0 0 group 0 3 2 0 0 0 0 3 2 0 0 0
+table 1 words 2495 0 0 261 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group -1 0 0 -1 0 0 0 0 0 -1 -1 1
+table 2 words 444 0 0 3909 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 6 loss 34.83658906 bits 156.69520496 H 2496 pass 553 open 2496 maxStates 9 endStates 3 born 0
+late 0.325165707 0.2016640635 2.094768305 low 10241 mixed 0 0 0 0 0
+twin 38 erased 0 onebit 28 decisive 10 first 327 bitrow 331 threerow 4523 waitbit 339 waitthree 353 zeros 210
+origin 0 survived 42
+evidence origin 0 start U exact 1 truthWords 6644.540851529 truthLinks 19.715446370 winnerWords 6644.540851529 winnerLinks 20.691184016 advantage 0.975737646 oracle 6521.758072395
+table 0 words 1385 23 395 0 0 0 0 168 38 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 0
+table 1 words 457 0 0 4630 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 3166 0 0 355 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 7 loss 30.22002882 bits 177.75448799 H 3321 pass 738 open 3321 maxStates 11 endStates 3 born 16
+late 0.3861340135 0.3442503804 0.5799787659 low 9169 mixed 0 0 0 0 0
+twin 40 erased 5 onebit 19 decisive 10 first 444 bitrow 448 threerow 448 waitbit 218 waitthree 122 zeros 87
+origin 0 death 35 row 18 token 3 from H to H rank 3111 3116 of 8310 share 1.899786727e-05 count 2 total 2.279744072e-05 prior 0
+origin 31 survived 3
+evidence origin 31 start H exact 1 truthWords 6397.064479940 truthLinks 18.732159794 winnerWords 6397.064479940 winnerLinks 19.691184016 advantage 0.959024222 oracle 6270.668985115
+table 0 words 475 0 0 4172 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1417 17 407 0 0 0 0 158 40 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 2785 0 0 306 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 8 loss 49.83773350 bits 189.43868534 H 2903 pass 671 open 2903 maxStates 10 endStates 3 born 77
+late 0.02582562751 1.210550021 2.865970756 low 9832 mixed 0 0 0 0 0
+twin 40 erased 1 onebit 27 decisive 16 first 3 bitrow 7 threerow 14 waitbit 296 waitthree 348 zeros 148
+origin 0 death 85 row 43 token 2 from U to L rank 2072 2073 of 8408 share 3.668814547e-05 count 8 total 7.051122869e-05 prior 0
+origin 153 survived 48
+evidence origin 153 start H exact 1 truthWords 6517.336924116 truthLinks 18.732159794 winnerWords 6517.336924116 winnerLinks 19.691184016 advantage 0.959024222 oracle 6390.374407848
+table 0 words 473 0 0 4278 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1341 15 384 0 0 0 0 164 39 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3087 0 0 353 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 9 loss 38.88002518 bits 165.90138317 H 3245 pass 707 open 3245 maxStates 11 endStates 3 born 7
+late 0.04750137299 0.2030469589 2.434102394 low 9409 mixed 0 0 0 0 0
+difference 40 token 11 from U to U address 0 landed 1 instead 0 other -
+twin 41 erased 1 onebit 31 decisive 20 first 632 bitrow 635 threerow 635 waitbit 396 waitthree 459 zeros 140
+origin 0 death 48 row 24 token 10 from H to H rank 2145 2145 of 3472 share 4.450595271e-05 count 3 total 4.660610595e-05 prior 0
+origin 14 survived 15
+evidence origin 14 start U exact 0 truthWords 6967.433953834 truthLinks 19.715446370 winnerWords 6964.445783431 winnerLinks 19.691184016 advantage -3.012432757 oracle 6843.612570138
+table 0 words 3002 0 0 373 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 0 0 0 0 0 0 -1 -1 2
+table 1 words 1470 24 388 0 0 0 0 158 41 dest 1 2 0 -1 -1 -1 -1 2 0 1 1 1 group 0 3 1 0 0 0 0 3 1 0 0 0
+table 2 words 537 0 0 4655 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 -1 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 10 loss 70.07659589 bits 188.03812784 H 2311 pass 530 open 2311 maxStates 9 endStates 3 born 191
+late 0.66868626 0.8164120369 9.094871837 low 10473 mixed 0 0 0 0 0
+twin 40 erased 0 onebit 30 decisive 20 first 179 bitrow 335 threerow 490 waitbit 342 waitthree 454 zeros 188
+origin 0 death 382 row 191 token 10 from H to H rank 2021 2021 of 3356 share 3.891380404e-05 count 3 total 4.069906667e-05 prior 0
+origin 381 survived 3
+evidence origin 381 start H exact 1 truthWords 6624.211056297 truthLinks 18.732159794 winnerWords 6624.211056297 winnerLinks 19.691184016 advantage 0.959024222 oracle 6500.221337313
+table 0 words 416 0 0 3835 0 0 0 0 0 dest 0 -1 -1 0 -1 -1 -1 -1 -1 0 0 1 group -1 0 0 -1 0 0 0 0 0 -1 -1 2
+table 1 words 1346 18 378 0 0 0 0 174 39 dest 1 0 2 -1 -1 -1 -1 0 2 1 1 1 group 0 1 3 0 0 0 0 1 3 0 0 0
+table 2 words 3499 0 0 431 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 1 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52122 seed 3 room 2000
+life 11 loss 29.88920575 bits 157.59460365 H 2825 pass 597 open 2825 maxStates 10 endStates 3 born 0
+late 0.0906048575 0.378298433 0.02272484271 low 9879 mixed 0 0 0 0 0
+twin 32 erased 0 onebit 28 decisive 20 first 1756 bitrow 1757 threerow 1757 waitbit 391 waitthree 549 zeros 159
+origin 0 survived 9
+evidence origin 0 start U exact 1 truthWords 6268.381366083 truthLinks 19.715446370 winnerWords 6268.381366083 winnerLinks 20.691184016 advantage 0.975737646 oracle 6145.670230607
+table 0 words 1384 12 402 0 0 0 0 160 32 dest 0 1 2 -1 -1 -1 -1 1 2 0 0 0 group -1 2 3 0 0 0 0 2 3 -1 -1 0
+table 1 words 477 0 0 4267 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 1 1 0 group 0 0 0 -1 0 0 0 0 0 0 0 1
+table 2 words 2768 0 0 293 0 0 0 0 0 dest 2 -1 -1 2 -1 -1 -1 -1 -1 2 2 0 group 0 0 0 0 0 0 0 0 0 0 0 0
+
+job 52123 seed 1 room 100
+life 5 loss 224.75466884 bits 127.44751429 H 6608 pass 0 open 0 maxStates 6 endStates 2 born 0
+late 0 106.8309124 0.4225218522 low 8392 mixed 0.4225218522 8392 6897 896.5915169 1502.628662
+difference 3 token 8 from U to L address 0 landed 0 instead -1 other U
+origin 0 death 98 row 49 token 11 from H to L rank 182 185 of 197 share 0.0002139183313 count 1 total 0.0002139183313 prior 0
+evidence origin 0 start U exact 0 truthWords 7714.585255163 truthLinks 13.606700489 winnerWords 7720.972504951 winnerLinks 13.561442120 advantage 6.341991419 oracle 7618.906265723
+table 0 words 3326 0 0 382 0 0 0 0 1 dest 0 -1 -1 0 -1 -1 -1 -1 0 0 0 1 group -1 0 0 -1 0 0 0 0 -1 -1 -1 2
+table 1 words 1243 0 0 11245 0 0 0 0 0 dest 1 -1 -1 1 -1 -1 -1 -1 -1 -1 1 0 group 0 0 0 0 0 0 0 0 0 0 0 1
+snapshot row=29974 winner=4 threshold=1.48524746991 replacement=0.0199216198563
+pass 0 weight=0.091658262688648 birth=0 cur=1 direct=-1 same=0.8358645509 flag0=0.837429872 new=0.05471181638 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.109423633/0.105544332 1>-1(0)@0.835864551/0.900732498 log2weight=-3.44759124897
+pass 1 weight=0.045829131344316 birth=0 cur=1 direct=-1 same=0.8249221876 flag0=0.825965735 new=0.0437694531 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.131308359/0.105544332 1>-1(0)@0.824922188/0.900732498 log2weight=-4.44759124897
+pass 2 weight=0.045829131344316 birth=0 cur=1 direct=-1 same=0.8249221876 flag0=0.825965735 new=0.0437694531 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.131308359/0.105544332 1>-1(0)@0.824922188/0.900732498 log2weight=-4.44759124897
+pass 3 weight=0.045829131344316 birth=0 cur=1 direct=-1 same=0.2626167186 flag0=0.2636602661 new=0.0437694531 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(1)@0.693613828/0.105544332 1>-1(0)@0.262616719/0.900732498 log2weight=-4.44759124897
+pass 4 weight=0.36002815473569 birth=0 cur=1 direct=-1 same=0.8926335169 flag0=0.8933653518 new=0.0357888277 pay=0.9007324981 groups=1 newgroup=0.2863106216 edges 0>0(-1)@0.0715776554/0.105544332 1>-1(0)@0.892633517/0.900732498 log2weight=-1.47381836303
+pass 5 weight=0.022914565672154 birth=0 cur=1 direct=-1 same=0.8686916407 flag0=0.8707787356 new=0.0437694531 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.0875389062/0.105544332 1>-1(0)@0.868691641/0.900732498 log2weight=-5.44759124897
+pass 6 weight=0.0091658262688701 birth=0 cur=1 direct=-1 same=0.854101823 flag0=0.8555926051 new=0.03647454425 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.109423633/0.105544332 1>-1(0)@0.854101823/0.900732498 log2weight=-6.76951934386
+pass 7 weight=0.18001407736782 birth=0 cur=1 direct=-1 same=0.8854757514 flag0=0.8859636413 new=0.02863106216 pay=0.9007324981 groups=1 newgroup=0.2863106216 edges 0>0(-1)@0.0858931865/0.105544332 1>-1(0)@0.885475751/0.900732498 log2weight=-2.47381836303
+pass 8 weight=0.0091658262688701 birth=0 cur=1 direct=-1 same=0.854101823 flag0=0.8555926051 new=0.03647454425 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(-1)@0.109423633/0.105544332 1>-1(0)@0.854101823/0.900732498 log2weight=-6.76951934386
+pass 9 weight=0.18001407736782 birth=0 cur=1 direct=-1 same=0.171786373 flag0=0.1722742629 new=0.02863106216 pay=0.9007324981 groups=1 newgroup=0.2863106216 edges 0>0(1)@0.799582565/0.105544332 1>-1(0)@0.171786373/0.900732498 log2weight=-2.47381836303
+pass 10 weight=0.0091658262688701 birth=0 cur=1 direct=-1 same=0.291796354 flag0=0.2932871361 new=0.03647454425 pay=0.9007324981 groups=1 newgroup=0.437694531 edges 0>0(1)@0.671729102/0.105544332 1>-1(0)@0.291796354/0.900732498 log2weight=-6.76951934386
+pass 11 weight=0.00014239635920566 birth=0 cur=1 direct=-1 same=0.8452274038 flag0=0.8986035646 new=0.03869314905 pay=0.9007324981 groups=1 newgroup=0.4643177886 edges 0>0(-1)@0.0773862981/0.105544332 1>-1(0)@0.845227404/0.900732498 2>-1(0)@0.0386931491/1.44444444 log2weight=-12.7778001196
+pass 12 weight=4.4272945827043e-05 birth=0 cur=1 direct=-1 same=0.7919898753 flag0=0.8478885132 new=0.04160202494 pay=0.9007324981 groups=1 newgroup=0.5824283492 edges 0>0(-1)@0.124806075/0.105544332 1>-1(0)@0.791989875/0.900732498 2>-1(0)@0.0416020249/1.44444444 log2weight=-14.463215104
+pass 13 weight=4.7465453068649e-05 birth=0 cur=1 direct=-1 same=0.8341722184 flag0=0.8797233464 new=0.03316555633 pay=0.9007324981 groups=1 newgroup=0.4643177886 edges 0>0(-1)@0.099496669/0.105544332 1>-1(0)@0.834172218/0.900732498 2>-1(0)@0.0331655563/1.44444444 log2weight=-14.3627626204
+pass 14 weight=1.8974119640187e-05 birth=0 cur=1 direct=-1 same=0.781589369 flag0=0.8302898865 new=0.03640177183 pay=0.9007324981 groups=1 newgroup=0.5824283492 edges 0>0(-1)@0.145607087/0.105544332 1>-1(0)@0.781589369/0.900732498 2>-1(0)@0.0364017718/1.44444444 log2weight=-15.6856075253
+pass 15 weight=4.7465453068649e-05 birth=0 cur=1 direct=-1 same=0.8341722184 flag0=0.8797233464 new=0.03316555633 pay=0.9007324981 groups=1 newgroup=0.4643177886 edges 0>0(-1)@0.099496669/0.105544332 1>-1(0)@0.834172218/0.900732498 2>-1(0)@0.0331655563/1.44444444 log2weight=-14.3627626204
+pass 16 weight=1.8974119640187e-05 birth=0 cur=1 direct=-1 same=0.781589369 flag0=0.8302898865 new=0.03640177183 pay=0.9007324981 groups=1 newgroup=0.5824283492 edges 0>0(-1)@0.145607087/0.105544332 1>-1(0)@0.781589369/0.900732498 2>-1(0)@0.0364017718/1.44444444 log2weight=-15.6856075253
+pass 17 weight=4.7465453068649e-05 birth=0 cur=1 direct=-1 same=0.298490007 flag0=0.344041135 new=0.03316555633 pay=0.9007324981 groups=1 newgroup=0.4643177886 edges 0>0(1)@0.63517888/0.105544332 1>-1(0)@0.298490007/0.900732498 2>-1(0)@0.0331655563/1.44444444 log2weight=-14.3627626204
+pass 18 weight=1.8974119640187e-05 birth=0 cur=1 direct=-1 same=0.3640177183 flag0=0.4127182357 new=0.03640177183 pay=0.9007324981 groups=1 newgroup=0.5824283492 edges 0>0(1)@0.563178738/0.105544332 1>-1(0)@0.364017718/0.900732498 2>-1(0)@0.0364017718/1.44444444 log2weight=-15.6856075253
+pass 19 weight=1.9898150150995e-11 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=2 newgroup=0.482967695 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-35.5485747282
+pass 20 weight=6.6516996672595e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=2 newgroup=0.5872091047 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-37.1294141081
+pass 21 weight=8.5277786361209e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=2 newgroup=0.482967695 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-36.7709671495
+pass 22 weight=8.5277786361209e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=2 newgroup=0.482967695 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-36.7709671495
+pass 23 weight=4.5912886979883e-11 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=1 newgroup=0.224076226 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-34.3423098929
+pass 24 weight=8.5277786361209e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=2 newgroup=0.482967695 edges 0>0(1)@1/0.105289219 1>0(1)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-36.7709671495
+pass 25 weight=9.5378640631423e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9001719794 groups=1 newgroup=0.2878800791 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900171979 2>-1(0)@0/1.44444444 log2weight=-36.6094709175
+pass 26 weight=1.4509189140216e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.4333164919 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.6480983383
+pass 27 weight=5.411219670687e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1519457479 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-40.7491114242
+pass 28 weight=5.411219670687e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-40.7491114242
+pass 29 weight=3.5166139373584e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.6164062852 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.3708782725
+pass 30 weight=2.3190941445832e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.9715038456
+pass 31 weight=1.7583069686789e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.6164062852 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.3708782725
+pass 32 weight=2.3190941445832e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.9715038456
+pass 33 weight=1.7583069686789e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.6164062852 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.3708782725
+pass 34 weight=2.4633448124099e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1344859001 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-38.5625185521
+pass 35 weight=2.3190941445832e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(0)@0/0.76 log2weight=-41.9715038456
+pass 36 weight=1.5460627630532e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1519457479 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-42.5564663463
+pass 37 weight=4.6381882891588e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-40.9715038456
+pass 38 weight=1.7583069686789e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.6164062852 edges 0>0(1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.3708782725
+pass 39 weight=5.6008723806601e-10 birth=0 cur=1 direct=-1 same=0.5738563808 flag0=0.6218554238 new=0.03692819038 pay=0.9007324981 groups=2 newgroup=0.6647074268 edges 0>0(-1)@0.352287238/0.105203976 1>-1(0)@0.573856381/0.900732498 2>0(1)@0.0369281904/0.739130435 log2weight=-30.7336293929
+pass 40 weight=5.3798139603407e-10 birth=0 cur=1 direct=-1 same=0.2133204708 flag0=0.2390483431 new=0.01939277007 pay=0.9007324981 groups=1 newgroup=0.3490698613 edges 0>0(1)@0.747893989/0.105203976 1>-1(0)@0.213320471/0.900732498 2>0(0)@0.0193927701/0.739130435 log2weight=-30.7917246652
+pass 41 weight=2.1404218961072e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3712266564 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.0871700409
+pass 42 weight=1.0405186018353e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1293432169 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-39.8058343816
+pass 43 weight=8.6364909689328e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=1 newgroup=0.1519457479 edges 0>0(1)@1/0.105260789 1>0(0)@0/0.900588306 2>0(0)@0/0.739130435 log2weight=-36.7526918783
+pass 44 weight=1.5460627630532e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1519457479 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-42.5564663463
+pass 45 weight=1.8346473395232e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3712266564 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.3095624622
+pass 46 weight=1.0405186018353e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3252541263 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-39.8058343816
+pass 47 weight=8.6364909689328e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=2 newgroup=0.3877810098 edges 0>0(-1)@1/0.105260789 1>0(0)@0/0.900588306 2>0(1)@0/0.739130435 log2weight=-36.7526918783
+pass 48 weight=1.5460627630532e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3877810098 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.5564663463
+pass 49 weight=4.6381882891588e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.5309288072 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-40.9715038456
+pass 50 weight=6.5480749417079e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=3 newgroup=0.6164062852 edges 0>0(-1)@1/0.105260789 1>0(1)@0/0.900588306 2>0(1)@0/0.739130435 log2weight=-37.1520663053
+pass 51 weight=8.3035157086849e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=2 newgroup=0.3252541263 edges 0>0(-1)@1/0.105260789 1>0(0)@0/0.900588306 2>0(1)@0/0.739130435 log2weight=-36.8094148357
+pass 52 weight=2.2296827182169e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3252541263 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-42.028226803
+pass 53 weight=4.4593654364347e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3252541263 edges 0>0(-1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.028226803
+pass 54 weight=2.3190941445832e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.5309288072 edges 0>0(-1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.9715038456
+pass 55 weight=6.3189593722932e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1111077935 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-37.2034501486
+pass 56 weight=3.9315822532493e-11 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=1 newgroup=0.1344859001 edges 0>0(1)@1/0.105260789 1>0(0)@0/0.900588306 2>0(0)@0/0.739130435 log2weight=-34.5660990062
+pass 57 weight=7.038128035443e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1344859001 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-40.3698734741
+pass 58 weight=3.5190640177209e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1344859001 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-41.3698734741
+pass 59 weight=4.4593654364347e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3252541263 edges 0>0(1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(0)@0/0.76 log2weight=-41.028226803
+pass 60 weight=2.9729102909575e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1293432169 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-41.6131893037
+pass 61 weight=1.4864551454785e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=1 newgroup=0.1293432169 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(0)@0/0.76 log2weight=-42.6131893037
+pass 62 weight=8.9187308728709e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=2 newgroup=0.3252541263 edges 0>0(1)@1/0.105289219 1>0(0)@0/0.900508264 2>0(1)@0/0.76 log2weight=-40.028226803
+pass 63 weight=8.636490968917e-12 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005883059 groups=2 newgroup=0.3877810098 edges 0>0(1)@1/0.105260789 1>0(0)@0/0.900588306 2>0(1)@0/0.739130435 log2weight=-36.7526918783
+pass 64 weight=2.3190941445832e-13 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9005082643 groups=3 newgroup=0.5309288072 edges 0>0(1)@1/0.105289219 1>0(1)@0/0.900508264 2>0(1)@0/0.76 log2weight=-41.9715038456
+pass 65 weight=6.4989973055497e-31 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9007422267 groups=1 newgroup=0.1519457479 edges 0>0(1)@1/0.111111111 1>0(0)@0/0.900742227 2>0(0)@0/0.76 log2weight=-100.279553792
+pass 66 weight=1.2496863925746e-30 birth=0 cur=1 direct=0 same=0 flag0=0 new=0 pay=0.9007422267 groups=1 newgroup=0.1293432169 edges 0>0(1)@1/0.111111111 1>0(0)@0/0.900742227 2>0(0)@0/0.76 log2weight=-99.336276749
+pass 67 weight=2.7172240689432e-39 birth=19098 cur=0 direct=-1 same=0.8905763672 flag0=0.8937070096 new=0.05471181638 pay=0.9002206007 groups=1 newgroup=0.437694531 edges 0>-1(0)@0.890576367/0.900220601 1>1(-1)@0.0547118164/0.10449765 log2weight=-128.113062162
+pass 68 weight=1.0673093061669e-38 birth=19098 cur=0 direct=-1 same=0.9284223446 flag0=0.9298860143 new=0.0357888277 pay=0.9002206007 groups=1 newgroup=0.2863106216 edges 0>-1(0)@0.928422345/0.900220601 1>1(-1)@0.0357888277/0.10449765 log2weight=-126.139289276
+pass 69 weight=0 birth=19098 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.8181630653 groups=2 newgroup=0.47459185 edges 0>0(-1)@1/0.818163065 1>1(-1)@0/0.18752267 log2weight=-2505.51184056
+pass 70 weight=6.7930601723556e-40 birth=19098 cur=0 direct=-1 same=0.8686916407 flag0=0.8707787356 new=0.0437694531 pay=0.9002206007 groups=1 newgroup=0.437694531 edges 0>-1(0)@0.868691641/0.900220601 1>1(-1)@0.0875389062/0.10449765 log2weight=-130.113062162
+pass 71 weight=0 birth=19098 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.8181630653 groups=1 newgroup=0.2044869617 edges 0>0(0)@1/0.818163065 1>1(-1)@0/0.18752267 log2weight=-2504.15041084
+pass 72 weight=0 birth=19098 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.8181630653 groups=2 newgroup=0.47459185 edges 0>0(1)@1/0.818163065 1>1(-1)@0/0.18752267 log2weight=-2506.24880615
+pass 73 weight=8.4018983019998e-91 birth=19098 cur=0 direct=1 same=0 flag0=0 new=0 pay=0.8949440414 groups=2 newgroup=0.47459185 edges 0>1(2)@0/0.894944041 1>1(-1)@1/0.107396382 log2weight=-299.224741311
+pass 74 weight=0 birth=19098 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.8170863587 groups=1 newgroup=0.224076226 edges 0>0(0)@1/0.817086359 1>1(-1)@0/0.188713815 2>-1(0)@0/1.44444444 log2weight=-2537.42066276
+pass 75 weight=5.6043748410509e-52 birth=19098 cur=0 direct=-1 same=0.9418487495 flag0=0.9421948925 new=0.01938375017 pay=0.9002206007 groups=1 newgroup=0.1938375017 edges 0>-1(0)@0.94184875/0.900220601 1>1(-1)@0.0193837502/0.107592367 2>2(0)@0.0193837502/0.106699752 log2weight=-170.253707482
+pass 76 weight=4.2541680875648e-52 birth=19098 cur=0 direct=-1 same=0.868570779 flag0=0.8695527444 new=0.04380974034 pay=0.9002206007 groups=2 newgroup=0.4380974034 edges 0>-1(0)@0.868570779/0.900220601 1>1(-1)@0.0438097403/0.107592367 2>2(-1)@0.0438097403/0.106699752 log2weight=-170.651383897
+pass 77 weight=1.1842779332653e-51 birth=19098 cur=0 direct=-1 same=0.9394459351 flag0=0.9398197144 new=0.0201846883 pay=0.9002206007 groups=1 newgroup=0.201846883 edges 0>-1(0)@0.939445935/0.900220601 1>1(-1)@0.0201846883/0.107592367 2>2(0)@0.0201846883/0.106699752 log2weight=-169.174325138
+pass 78 weight=1.3816929836741e-51 birth=19098 cur=0 direct=-1 same=0.8961956908 flag0=0.896836439 new=0.0346014364 pay=0.9002206007 groups=2 newgroup=0.346014364 edges 0>-1(0)@0.896195691/0.900220601 1>1(-1)@0.0346014364/0.107592367 2>2(-1)@0.0346014364/0.106699752 log2weight=-168.951895759
+pass 79 weight=5.6043748410509e-52 birth=19098 cur=0 direct=-1 same=0.9418487495 flag0=0.9427085807 new=0.01938375017 pay=0.9002206007 groups=1 newgroup=0.1938375017 edges 0>-1(0)@0.94184875/0.900220601 1>1(-1)@0.0193837502/0.107592367 2>2(0)@0.0193837502/0.106699752 log2weight=-170.253707482
+pass 80 weight=6.1047571249384e-51 birth=19098 cur=0 direct=-1 same=0.9555949231 flag0=0.9558125701 new=0.01480169229 pay=0.9002206007 groups=1 newgroup=0.1480169229 edges 0>-1(0)@0.955594923/0.900220601 1>1(-1)@0.0148016923/0.107592367 2>2(0)@0.0148016923/0.106699752 log2weight=-166.80839894
+pass 81 weight=9.47422346615e-52 birth=19098 cur=0 direct=-1 same=0.9495382792 flag0=0.9499387571 new=0.01682057359 pay=0.9002206007 groups=1 newgroup=0.201846883 edges 0>-1(0)@0.949538279/0.900220601 1>1(-1)@0.0168205736/0.107592367 2>2(0)@0.0168205736/0.106699752 log2weight=-169.496253233
+pass 82 weight=1.0733134661469e-171 birth=19098 cur=2 direct=0 same=0 flag0=0 new=0 pay=0.9013522368 groups=2 newgroup=0.2172428822 edges 0>0(0)@1/0.158980838 1>1(-1)@0/0.819645733 2>0(1)@0/0.901352237 log2weight=-567.947632742
+pass 83 weight=0 birth=19575 cur=1 direct=1 same=1 flag0=1 new=0 pay=0.7383632771 groups=1 newgroup=0.07291255727 edges 0>0(-1)@0/0.684210526 1>1(0)@1/0.738363277 log2weight=-4057.65969583
+pass 84 weight=0 birth=19575 cur=1 direct=1 same=1 flag0=1 new=0 pay=0.7383632771 groups=1 newgroup=0.07291255727 edges 0>0(-1)@0/0.684210526 1>1(0)@1/0.738363277 log2weight=-4059.24465833
+pass 85 weight=0 birth=19717 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4074.37135802
+pass 86 weight=0 birth=19722 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4073.94591122
+pass 87 weight=0 birth=19722 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4074.94591122
+pass 88 weight=0 birth=19722 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4074.94591122
+pass 89 weight=0 birth=19722 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4074.94591122
+pass 90 weight=0 birth=19722 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.737892263 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.737892263 log2weight=-4074.94591122
+pass 91 weight=0 birth=19931 cur=1 direct=1 same=1 flag0=1 new=0 pay=0.7385438474 groups=1 newgroup=0.07291255727 edges 0>0(-1)@0/0.265306122 1>1(0)@1/0.738543847 log2weight=-4093.2175692
+pass 92 weight=0 birth=19931 cur=1 direct=1 same=1 flag0=1 new=0 pay=0.7385438474 groups=1 newgroup=0.07291255727 edges 0>0(-1)@0/0.265306122 1>1(0)@1/0.738543847 log2weight=-4094.8025317
+pass 93 weight=0 birth=20176 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.7382428338 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.738242834 log2weight=-4118.40108612
+pass 94 weight=0 birth=20347 cur=1 direct=1 same=1 flag0=1 new=0 pay=0.739721532 groups=1 newgroup=0.06338909623 edges 0>0(-1)@0/0.272727273 1>1(0)@1/0.739721532 log2weight=-4141.90442131
+pass 95 weight=0 birth=20727 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.738995046 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.738995046 log2weight=-4166.05360792
+pass 96 weight=0 birth=20930 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.7398227572 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.739822757 log2weight=-4218.2334328
+pass 97 weight=0 birth=24629 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.7463952944 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.746395294 log2weight=-6174.76390048
+pass 98 weight=0 birth=24835 cur=0 direct=0 same=1 flag0=1 new=0 pay=0.746394672 groups=1 newgroup=0.3550659332 edges 0>0(-1)@1/0.746394672 log2weight=-6241.79618806
+pass 99 weight=0 birth=59945 cur=0 direct=-1 same=0.75 flag0=0.7647944139 new=0.25 pay=1.444444444 groups=0 newgroup=1 edges 0>-1(0)@0.75/1.44444444 log2weight=-28445.6748728
+pass 100 weight=0 birth=59946 cur=0 direct=-1 same=0.75 flag0=0.625 new=0.25 pay=1.444444444 groups=0 newgroup=1 edges 0>-1(0)@0.75/1.44444444 log2weight=-28444.6748728
+posterior same=0.714478276222 flag0=0.715312512213 new=0.0362455745403 unvisited=0.999999999793 fixed=0 implicit=0.714478276222

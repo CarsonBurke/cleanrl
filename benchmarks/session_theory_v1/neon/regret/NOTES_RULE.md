@@ -5185,3 +5185,85 @@ $\mathrm{Beta}(\alpha+n_i+n_j)\mathrm{Beta}(\alpha)/[\mathrm{Beta}(\alpha+n_i)\m
 Each token contributes the finite sum $\sum_c P_i(c)P_j(c)/B(c)$ over complete destination columns. The common flags cancel. An anonymous reading averages over all compatible injections. This is a one-compression bound. It does not add across approximate continuations.
 
 **Break on 384.** Two readings from the same start at the same field and now at the same address, with distinct visited destination tables, must disagree on their first path divergence. Thus $K_{ij}=0$. In particular let a pass at H be followed immediately by a replacement already known to map both H and U to U. One reading sends H to H on pass and one sends it to U. Assume identical remaining evidence, both flag entries already known and independent token columns as in v16. From now on under take alone, all forecasts coincide forever. Yet squared distance to the survivor is $K_{ii}+K_{jj}$ versus $K_{ii}-1$ to fresh. Moving a fraction $\eta$ from fresh toward $j$ adds $2\eta+\eta^2(K_{jj}-1)$ to the latter. Thus even partial nearest transfer rejects it. The record does not determine future exposure. If instead H pass occurs again without replacement and emissions differ, the two laws separate. No policy-independent equality can give both prices. The auxiliary v16 instrumentation (52085–87) was abandoned when a check failed. No empirical exclusion frequency is claimed. The support example alone rules out this transfer as a general criterion.
+
+### Predictions before checking the last addresses
+
+For the wrong tables I expect L and U to be pooled. Some late winners should have relearned the three addresses by the end. For the stuck swap subject I expect material stay mass, but less than the near certainty that the comparison may need. For the rare twin I predict tens of 8s per 30k, only one to three occurrences to get a decisive word against a fixed true U law, far longer for a law allowed to adapt its U emissions. For path integration I predict an exact finite sum, but dependence between symbols survives through the common restaurant and q.
+
+
+### 405–406. A prior without content names
+
+Exchangeability alone does not force the following prior. A partition on destinations can learn a constant, but distinct stays count against a constant. Here each token independently has $R$ possible groups conditional on common $q$, with probability $q(1-q)^{R-1}$. Each distinct source chooses a permanent uniform group. Each group points with equal probability to the input or to a global address. Global draws, including start, use one concentration-one Chinese restaurant partition. They pick each address with weight its previous number of draws, a new address with weight one. A group draws once. A symbol sending many sources to one address arises without a name. Binding to input, the fair pointer coin, concentration, family of group laws and hyperprior are assumptions.
+
+**Unknown alphabet.** The comparison $q=2^{-1/m}$ gives one group per token jointly with probability half. This is inconsistent on extending the alphabet. To keep half for every prefix, those nested events would have to coincide almost surely. Under exchangeability this forces half all simple, half none simple. Instead take one uniform $q$ on $(0,1)$. Summing it out for the $m$ encountered tokens gives
+$$
+ \Pr((R_k)_k)=\mathrm{Beta}(m+1,1+\sum_k(R_k-1)).                     \tag{224}
+$$
+All simple costs $\log_2(m+1)$ bits. Additional tokens do not change previous marginals. A new emission alphabet itself still needs an emission law. The run keeps nine observable words.
+
+**Description lengths.** On 384 require nine relevant tokens each to have one group. Pass, 0, 3 and flag 0 bind the input. The four disclosure words point to H,H,L,L and flag 1 to U. The six global draws including start have sizes 2,2,2 with probability $1/720$. For swap require eight simple tokens and flag 1 with three groups, U,H,L separate (probability $2/9$), U binding the input and H,L pointing to their opposites. Seven global draws have sizes 1,3,3 with probability $1/1260$. These sufficient events cost
+$$
+ 9-\log_2(E[q^9]/720),\qquad
+ 11-\log_2(E[q^9(1-q)^2](2/9)/1260).
+$$
+At fixed $q=2^{-1/12}$ this is 19.24 and 32.53 bits. With (224) the expectations are $1/10,1/660$, giving 21.81 and 32.84. Let $A_n=(1+2/(n+1)+2/((n+1)(n+2)))/7$. A v13 seven-set witness with two copies each of H,L,U costs $-\log_2(A_6^4 A_4 A_2^4)=19.61$. For swap use one unresolved name and four resolved names. One stay and four other roles on flag 1 give the factor $24(1/720+2/5040)/7$ times $(2/11)^4$ for opposite addresses. With the remaining factors $A_5^3 A_4 A_1^4$ this costs 32.81. None includes word learning or prices an act.
+
+**Isolated transfer check, fixed q only.** Suppose the other certified global draws give predictive frequencies $G\sim\mathrm{Dir}(2,2,2,1)$ for U,H,L,fresh. Two distinct pass stays U,L have likelihood $D_r=1/(2r)+(1-1/r)(1+G_U)(1+G_L)/4$ given $R=r,G$. Write $b=(r-1)/r^2,\ c=b(r-2)$. Their joint likelihood with failure to stay at H is
+$$
+ F_r=\tfrac b4[(1-G_H)+G_U(1+G_L)+G_L(1+G_U)]
+       +\tfrac c8(1+G_U)(1+G_L)(1-G_H).
+$$
+The three pairings of equal group indices give the first term, all distinct the second. Average numerator and denominator separately. At fixed q, terms beyond 24 have total mass below $10^{-29}$. Failure probability $E F/E D=.0102257$, with .0045922 each to U,L and .0010413 fresh. This passes the earlier isolated check if fresh is no worse than L. Passing does not itself certify a stay.
+
+**One-pass filter.** For $n$ distinct sources using $g$ groups in a column, put
+$$
+ F_{ng}(q)=\sum_{r\ge\max(1,g)} q(1-q)^{r-1}
+                 {r(r-1)\cdots(r-g+1)\over r^n}.                     \tag{225}
+$$
+This is the probability of a particular first-appearance partition. A new source gets a new group with probability $F_{n+1,g+1}/F_{ng}$. Remaining mass divides equally among occupied groups. Average under density proportional to $\prod_k F_{n_k g_k}(q)$. Previous joins with the same destination require only their sum because no group-size factor enters. First-appearance pointer bindings are retained. For the two-field control read integrate the product, conditioning on a new versus old flag group, and add the first field's customer if its group made a new global draw.
+
+The beta sum (224) is exact. The C program evaluates the equivalent integral numerically with 32-point Gaussian quadrature after $q=t^4$. Long geometric sums use a midpoint Euler–Maclaurin tail. The checker enumerates group partitions, pointers and addresses using a separate log-odds integral and inverse moments. Job 52091 passed 6,941 checks on 631 strings with 85,723 leaves per prior. Maximum absolute errors in uncut word forecasts and word evidence were below $2.02\,10^{-16}$. Job 52119 repeated the uniform check. Neither checks arbitrary future integration error or the actor.
+
+The earlier fixed-q check (52078) passed. I cancelled 52079–84 when the first run reached 2.1 GB. I suspect the old bottom bin tying arbitrarily tiny readings allowed unbounded growth. Both comparisons below select by actual log mass with first-appearance ties and a separate log scale for the removed mass. One contest each field, up to room plus one after fresh birth. Addresses and bytes per reading are unbounded. The actor uses the heaviest reading, pools unseen addresses into one for its solve, and starts v16's cached regularized worth iteration at zero when structure changes. The cached facts can be stale even if two winners have the same structure and different counts. These shortcuts mean comparison with v16 does not isolate the prior.
+
+**Run.** Jobs 52092–97 and 52098–52103 respectively, automatic queue admission, one CPU each, seeds 1–3 and 12 lives each. Each row covers 36 lives of 30k turns. My predictions above were for fixed q. Before testing common q I predicted worse than the original prediction at 100 and similar at 2000. Swap at 100 missed in both directions. Means are sensitive to individual lives. No pass in the second half coincided here with no H row having a threshold below one. All lives visited H in that half.
+
+|prior|body|room|mean loss|median|worst|bits behind truth, mean|no late H pass|
+|---|---|---:|---:|---:|---:|---:|---:|
+|uniform|384|100|205.6|87.3|642|714|1|
+|uniform|384|500|93.1|44.5|486|362|0|
+|uniform|384|2000|81.9|38.4|476|307|0|
+|uniform|swap|100|89.7|30.7|1496|382|3|
+|uniform|swap|500|44.6|25.8|236|134|3|
+|uniform|swap|2000|42.8|22.3|236|125|3|
+|fixed|384|100|178.9|53.6|610|634|0|
+|fixed|384|500|75.0|38.5|482|280|0|
+|fixed|384|2000|34.0|31.3|72|169|0|
+|fixed|swap|100|194.7|34.4|1544|938|0|
+|fixed|swap|500|31.7|30.0|85|145|0|
+|fixed|swap|2000|26.4|22.8|56|126|0|
+
+
+### 407–408. Which path survived
+
+The audit header is compiled only with -DNAMELESS_AUDIT. Jobs 52113–16 traced 108 lives on 384 and 12 on swap. Jobs 52120–23 added the first divergence, prior use counts and the 8 tally. Loss and bits agree across audits to all printed digits. The 108 action losses match the original run. See [the full tables and pass snapshot](nameless_v1_paths.txt) for all 72 lives at 500 and 2000 and the requested swap life. A field is the word/pass or the flag. Each new reading starts with address zero after a field. Track all descendants whose address history matches U,H,L one-to-one, in order of first arrival. This excludes expanded encodings. At extinction record rank before cutting, including the tie interval, share of the top matching reading, and total matching share. A surviving path can have many group assignments.
+
+At 500 and 2000 the initial exact path left in 25/36 and 19/36 lives. The eventual winners had exact paths from their own births in 25 and 20 lives respectively. Among the 14 lives more than 400 bits behind over the whole course, five winners had in fact recovered that path from a later birth.
+
+I compared the true path's integrated group and word evidence with the **individual** winner's evidence from the same field, excluding common flag scores. This is not a comparison of equally marginalized paths. The columns for words alone compare identically integrated half-count laws. For the true structural probability, enumerate every grouping of addressed edges consistent with the given three-state path, including coincident global and input pointers. Use (225), common q and the restaurant partition mass. The winner's log mass minus its birth log mass accounts for all its own words and links. Among the 72 comparisons the gap jumps from 13.4 to 69.5 bits. All twelve above that jump have some address with both word 3 and unresolved-only reports. Their first path differences were all U/L collisions, five after 8, three after 2 and four after replacement. Ten of those births lost their last exact descendant on the first use of some true source/token edge. That need not be the same edge as the winner's first divergence.
+
+In the second half on 384, L alone accounted for 93.0%, 94.5%, 93.2% of loss at 100, 500, 2000. At true L a positive count of any of 1,2,7,8 witnesses that the winning address also held U. Such rows made up 14.2% and 13.9% of late L visits at 500 and 2000, yet carried 94.1% and 93.4% of late L loss. These are associations on the lived record.
+
+**Stuck at good on swap.** At row 29,974, the last H of seed 1 life 5, the heaviest reading had weight .360028 and cached threshold 1.48525. Its current pass prediction stayed with probability .892634. Averaging over all 101 gave only .714478, or .715313 for the same address after an unchanged flag. New address probability on pass was .036246. Mass with the current pass unvisited was .999999999793. These are fresh facts at that row, not the cached solve or an alternative control calculation.
+
+The first eleven readings hold .999614 of the mass. Each has two addresses. The winning low address emitted 3326 zeros, 382 threes and one 8. It combined U and L after field 3, so there was only one observed pass source. At that one source an input pointer and a constant to the low address act identically. Three of those eleven with .235009 mass used the constant. Even the winner, which bound input, gave .286311 chance to a new group. The original exact path died at the first H replacement, row 49, rank 182–185 of 197 with share .000214. It beats the individual winner by just 6.34 bits at the end.
+
+**The rare twin.** Under the actual 384 laws $P(8\mid U,\mathrm{take})=.3(.7)(.1)=.021$. Compare the exact link against a table differing only in sending 8 to U, with the true word probabilities fixed. A replacement on the 8 row erases the contrast. Until replacement, each following take with 0 gives $\log_2(.9/.7)=.36257$ bits for L, a 3 gives infinite log ratio since U has zero support there. Pass and common flags give zero. Count the word before a replacement. Thus three zeros or one 3 suffice for one bit, even when acts depend on the record. At a constant next take probability $p$, probability of a decisive 3 per 8 is $.97(.1p)/(.02+.107p)$ by summing over intervening pass or zero rows without replacement. This last formula assumes the same price threshold while waiting.
+
+|room|8s over 36 lives|reset immediately|one bit before censoring|mean further rows if so|decisive 3|mean further rows if so|
+|---|---:|---:|---:|---:|---:|---:|
+|100|1476|41|1132|10.68|727|20.24|
+|500|1495|44|1093|12.46|675|23.34|
+|2000|1495|40|1104|12.17|678|22.61|
+
+At 500 and 2000 that is 41.53 eights per life, one every 722 rows. The first arrived on average at row 517 and 540, the first decisive 3 in an 8 segment at 1173 and 1362. Every life had at least seven such segments. Local evidence is quick but opportunities are sparse. A learner allowed to pollute U with 3s can still survive. That is a different likelihood ratio, measured with the integrated word scores above. These observations do not attribute the entire loss to cutting the list.

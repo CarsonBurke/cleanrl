@@ -96,11 +96,20 @@ typedef struct {
   double lm;
   int cur, n, customers, born;
   node *a;
+#ifdef NAMELESS_AUDIT
+  int origin, exact;
+  signed char addr[3];
+#endif
+
 } rd;
 static rd *R;
 static int nm, cap, top, allocated, max_states;
 static long T_;
 static double forced, *lg;
+#ifdef NAMELESS_AUDIT
+static void audit_birth(rd *x);
+static void audit_cut(double cutoff, int ties);
+#endif
 
 static void *resize(void *p, size_t n, size_t bytes) {
   void *out = reallocarray(p, n, bytes);
@@ -121,6 +130,9 @@ static void birth(double mass) {
   node *a = resize(NULL, 1, sizeof *a);
   *a = (node){.count = 1};
   R[nm++] = (rd){.lm = mass, .born = T_, .n = 1, .customers = 1, .a = a};
+#ifdef NAMELESS_AUDIT
+  audit_birth(&R[nm - 1]);
+#endif
 }
 static void clear(void) {
   while (nm)
@@ -301,6 +313,11 @@ static int space;
 static void prune(void) {
   if (nm > top)
     top = nm;
+
+#ifdef NAMELESS_AUDIT
+  if (nm <= cap)
+    audit_cut(-INFINITY, 0);
+#endif
   if (nm <= cap)
     return;
   if (nm > space) {
@@ -317,6 +334,10 @@ static void prune(void) {
   int ties = cap;
   for (int i = 0; i < nm; i++)
     ties -= R[i].lm > cutoff;
+#ifdef NAMELESS_AUDIT
+  audit_cut(cutoff, ties);
+#endif
+
   double z = 0, lost = 0, anchor = -INFINITY;
   int n = 0;
   for (int i = 0; i < nm; i++) {
@@ -487,6 +508,9 @@ static void facts(const rd *x, const double *nk, const double *n1, int n, double
     }
 }
 
+#ifdef NAMELESS_AUDIT
+#include "learnt_memory_nameless_v1_audit.h"
+#endif
 static int compare_loss(const void *a, const void *b) {
   double d = *(const double *)a - *(const double *)b;
   return (d > 0) - (d < 0);
@@ -534,6 +558,10 @@ int main(int argc, char **argv) {
     forced = 0;
     T_ = 0;
     max_states = 1;
+
+#ifdef NAMELESS_AUDIT
+    audit_init(T, SW[1] && seed == 1 && cap == 100 && l == 5);
+#endif
     birth(0);
     double nk[2] = {0}, n1[2] = {0}, loss = 0, cb = 0, lb[3] = {0}, ld[3] = {0};
     double late_loss[3] = {0}, mixed_loss = 0, mixed_visits = 0, mixed_pass = 0, mixed_read = 0, mixed_price = 0;
@@ -618,6 +646,11 @@ int main(int argc, char **argv) {
         lb[s]++;
         ld[s] += pi;
       }
+
+#ifdef NAMELESS_AUDIT
+      if (s == 1 && t > T / 2)
+        audit_snap(t, b, nk, n1, dz);
+#endif
       int w = 0, s2 = s, s0 = s;
       if (a) {
         int show = s == 0 && rnd() < SHOW, y = rnd() < (bit ? .9 : .1);
@@ -628,6 +661,10 @@ int main(int argc, char **argv) {
         } else
           w = (y ? 1 : 0) * 3;
       }
+
+#ifdef NAMELESS_AUDIT
+      audit_field(a ? w : 9, s2);
+#endif
       int nw = rnd() < REP[a];
       if (nw) {
         double u = rnd();
@@ -647,6 +684,10 @@ int main(int argc, char **argv) {
       cb += (tl - log(pred * fl)) / log(2);
       T_ = t;
       effect(a ? w : 9);
+#ifdef NAMELESS_AUDIT
+      audit_field(10 + nw, s2);
+#endif
+
       effect(10 + nw);
       all += nm;
       if (m < 6 && t == MARK[m])
@@ -676,6 +717,10 @@ int main(int argc, char **argv) {
            lb[1], pass_h, open_h, max_states, R[b].n, R[b].born);
     printf("late %.10g %.10g %.10g low %.0f mixed %.10g %.0f %.0f %.10g %.10g\n", late_loss[0], late_loss[1],
            late_loss[2], lb[2], mixed_loss, mixed_visits, mixed_pass, mixed_read, mixed_price);
+
+#ifdef NAMELESS_AUDIT
+    audit_report(&R[b]);
+#endif
     fflush(stdout);
     if (!isfinite(loss + cb))
       abort();
