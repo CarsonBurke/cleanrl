@@ -6076,3 +6076,192 @@ Trace left is relative to that group's birth trace. The Gaussian replacement on 
 For the current content vector M before the report, I measured the trace of its residual covariance after linear regression on v9's outer points $\xi$. Subtract $\|\operatorname{Cov}(M,\xi)\|_F^2$ from total content trace, sum and divide by summed trace. At word arrivals it fell from 8.2%, 15.2%, 19.2% in the first 300 to 0.55%, 1.90%, 3.52% in the last 7000. At reply arrivals the late percentages were 5.54%, 9.70% and 10.19%, so the blanket ten percent guess narrowly failed. This only covers nonlinearity on the current stencil. Earlier projections can already have removed the relevant signal.
 
 In transport_audit_v1.csv the groups A, c, R and reply are transport matrices, shifts, word readouts and reply readouts. Drops are signed differences of traces and moves are sums of squared changes in mean, normalized by group birth trace. End traces and excess are cumulative at the checkpoint, other fields describe the interval. Kind 0 is silent, 1 word, 2 reply. Point KL is the sum of the tilted stencil weight divergences from uniform in bits.
+
+### D4 hybrid, density and entropy on two lived tapes
+
+**Rivals before measurement.** I expect the Gaussian density at the fit selected on other lives to decrease even while its likelihood beats v9 by over 1000 bits at 10k. I expect this to hold for the arithmetic mean density over the entire orbit, by over 100 bits at 3k. I expect most of the loss of density to arise on replacing the static posterior tails by Gaussian ones, rather than through the conditional content carried into the row. I expect the cumulative surprise minus entropy to be within three predicted standard deviations at 10k despite the forecast loss.
+
+The fixed weights are from class_ceiling_v1.py, job 52581, hybrid D4, 2000 iterations, using the top entry of order (restart 15, selected by fitting score). The saved fit has SHA256 a3dd817c52d8de47ac86dd6d460d7acba8658faa5e231ab03832bcb42545c7a3. The start symbol in this version is fixed at zero. It is absent from the 305-dimensional v9 static density. The teacher's weights enter diagnostics alone. Neither its forecasts nor the following measurements feed any v9 update.
+
+**Comparable densities.** For each v9 start i let $s=B_i/B_{\rm fit}$ and let U range over the 384 signed permutations of four coordinates. The transformed hidden content is $sUm$, and the transformed static vector is
+$$
+ T_{iU}\theta=(UA_o U^\top,\ sUc_o,\ R U^\top/s,\ b).
+$$
+The odd coordinate-wise squash gives the identical forecast at every step. To pull a density back to the original fit coordinates, multiply it by the absolute Jacobian $s^{4(12-13)}=s^{-4}$ from twelve shifts and thirteen readouts. I measure
+$$
+ L_t=\log_2\sum_i w_{it}\frac{s_i^{-4}}{384}
+                 \sum_U g_{it}(T_{iU}\theta_*),                    \tag{271}
+$$
+with the actual normalized forecast odds and full static marginal Gaussian densities. This is the log of the arithmetic mean, computed in log space. It is a point density. Other symmetries such as adding the same affine function to all scores in a softmax group are not integrated out. Neither a family probability nor the absence of every good nearby fit follows from this measurement.
+
+Under exact conditioning from this birth law, $L_t-L_0$ would equal the cumulative log likelihood ratio of the fixed fit against the exact predictive mixture. Every term in the average has the same likelihood. Consequently the fixed fit's gain against v9 minus the observed change of L is a direct discrepancy in that Bayes identity. It does not require us to know the exact marginal evidence.
+
+**Supplementary decomposition.** Track also one component per life (7, 6 respectively) on the identity and global reflection images. Write $p_*$ for the exact path likelihood of the actual outcome at fixed weights starting at zero, l for that component's forecast, and h for the likelihood using the *incoming Gaussian conditional content at those fixed weights*, then the exact current transform and readout. On this step the discrepancy is
+$$
+ \log_2(p_*/l)-\Delta\log_2 g
+ =\log_2(p_*/h)+\{\log_2(h/l)-\Delta\log_2 g\}.                      \tag{272}
+$$
+The first term diagnoses the carried conditional content at that point. The braces price the local density update against the normalized tilt that would use h and the component's actual normalizer l. This includes numerical quadrature discrepancies, since l is itself a stencil forecast. A silent step costs zero immediately but can change the first term on the next report. Conditioning uses the static Cholesky factor and all memory cross covariances. For h I compare tensor Gaussian quadrature of orders three and five in each of four content coordinates. Their disagreement is a numerical diagnostic only. This decomposition concerns two fixed images. It does not decompose the orbit average.
+
+**Forecast entropy.** Recompute the full vector q of incoming forecast probabilities from the same prior point logits, mixing all eight readings at their pre-report weights. Check normalization and agreement of the realized probability with the v9 code. For words and replies separately accumulate
+$$
+ D_t=\sum[-\log_2 q_y-H_2(q)],\qquad
+ V_t=\sum\sum_j q_j[-\log_2 q_j-H_2(q)]^2.                           \tag{273}
+$$
+Correct conditional forecasts make D a martingale with predictable quadratic variation V. For a fixed finite alphabet the individual variances are bounded since $x\log^2 x$ is bounded. The ratio to $\sqrt{V_t}$ is descriptive. A uniform forecast gives zero discrepancy even when every report is the same. More generally the conditional mean under truth p is $(p-q)^\top(-\log_2 q)$, whereas actual excess is $D_{\rm KL}(p\Vert q)$ in bits. Entropy calibration does not establish correct conditional prediction.
+
+### What one report can say about the old Gaussian
+
+**Prediction before the test.** I expect some early violations even in the final high-weight components, but little of their late log determinant decrease on violating steps. I expect small negative eigenvalues mostly in components of low weight.
+
+**By hand.** Work inside one reading with a Gaussian prior on the old variables whitened on its support. Let p be this reading's probability of the reported event, $0<p\le1$. In any standardized direction X the posterior density is at most $\phi(x)/p$. For any proposed center c, the mass within r of c is at most $\min(1,[2\Phi(r)-1]/p)$ since the centered Gaussian interval has greatest mass for its length. This is exactly the distribution function of $|X|$ given $|X|\le a$, $a=\Phi^{-1}((1+p)/2)$. Integrate the squared tails and take c to be the posterior mean. For every old marginal,
+$$
+ P_{\rm new}\succeq L(p)P_{\rm old},\qquad
+ L(p)=1-2a\phi(a)/p=\pi p^2/6+O(p^4).                                  \tag{274}
+$$
+At $p=1$ the factor is one. Selection by this slab attains equality along its normal. Gaussian replacement with true moments cannot break (274). A failure rules out the *combination* of stated probability and written moments for a continuous Gaussian prior. It does not separate error in the probability from error in the moments or from finite precision. A successful check can miss severe errors. In particular L is tiny on rare reports. For the moment Gaussian G of the true posterior R, in whitened coordinates with prior N,
+$$
+ D(G\Vert N) = D(R\Vert N)-D(R\Vert G)\le -\log p.                         \tag{275}
+$$
+The equality uses that $\log(G/N)$ is quadratic. This tests simultaneous moderate variance losses as well as the motion of the mean. The discrete tilted cloud has its own KL bound against the untilted cloud. Substituting that discrete divergence for $D(R\Vert N)$ in the equality is unjustified.
+
+**A correction that preserves affine transport, by hand.** A rival proposal of mine used cells of a continuous Gaussian and tilted their full moments. It gives (274) automatically, but computing the new content at the cell means loses the within-cell linear cross moment. Even in two dimensions a quadrant quantizer retains just $2/\pi$ of unit variance in its means.
+
+Use the old, touched standard Gaussian X including the relevant map and readout coordinates. The pair $(m,A m+c)$ is generally not Gaussian. Use the cloud to propose for each possible report y a probability $p_y$ and raw conditional moments $\hat H_y$ of $(1,X,Z)(1,X,Z)^\top$, where Z is the new memory. Include the residual moments on coordinates integrated by regression. Let $H_0=\sum_y p_y\hat H_y$. Assume the cloud balances the old moments exactly. Keep the probabilities. Project the proposed matrices onto the following convex set.
+
+* Require $H_y\succeq0$, $H_y[0,0]=1$, $\sum p_y H_y=H_0$.
+* Writing $J_y$ for the $(1,X)$ block and $v=(1,X)$, require for every tuple of symmetric matrices $T_y$
+$$
+ \sum_y p_y\langle T_y,J_y\rangle \le E_N\max_y v^\top T_y v.             \tag{276}
+$$
+
+Ignore null reports. This last condition holds exactly when some probabilities $l_y(X)\ge0$ summing to one give $p_y J_y=E_N l_y(X)vv^\top$. The image of the likelihood simplex is compact convex by weak-star compactness and integrability of each moment. Its support function is the right side, attained by assigning each X to a maximizing report with measurable tie breaking. Separation proves sufficiency. Untouched Gaussian coordinates follow by prior regression with independent residual. Their combined old law therefore also satisfies (274).
+
+One explicit objective is the sum over reports with weights $p_y$ of squared errors of conditional means plus half the squared Frobenius errors of conditional raw second moments, all in the same centered coordinates whitened by the unconditional covariance of $(X,Z)$ on its support. This metric is a choice. The constant family $H_y=H_0$ is feasible. Any deterministic affine relation $Z=LX+b$ in the prior move survives for each report because its mean squared residual is nonnegative and its weighted sum is zero. For an affine move the cloud gives the exact unconditional moments, so the corrected conditional moments are realizable for that move under some report law. This does not make them exact for a specified nonlinear likelihood. For nonlinear moves (276) only certifies the old block. Any sufficiently weak perturbation of constant positive report probabilities in balanced old moments is feasible. Bounded functions with compact support span the possible moment perturbations, by linear independence of Gaussian monomials of degrees zero to two on any ball. Realize perturbations for all but the last report and offset their sum on the last.
+
+The support function in (276) can be expensive. Necessary relaxations are $J_y-\operatorname{diag}(0,L(p_y)I)\succeq0$ and $\operatorname{tr}J_y[XX]-d-\log\det J_y\le-2\log p_y$ for $d=\dim X$, by (274)–(275). Even the largest common fraction of the way from $H_0$ to each $\hat H_y$ satisfying these convex constraints preserves balance and affine identities. Different fractions for each y generally destroy balance. This one-dimensional restriction can discard useful information in unrelated directions. It can still admit impossible moments. Equiprobable reports with means $\pm.85$ and variances $.2775$ pass both inequalities and balance, but selection by the upper half-line gives the largest possible mean $\sqrt{2/\pi}<.85$. No numerical claims about any correction here.
+
+**Sharper check at the same cost.** My prediction before the calculation was variance above .22 for $p=.5$ and mean movement .7 standard deviations. In fact, writing $J=E[(1,X)(1,X)^\top\mid y]$ for whitened old X, $L=L(p)$, and $\Delta$ for the change of mean in original coordinates, we have for $0<p<1$
+$$
+ J\succeq L I,\qquad
+ P_{\rm new}\succeq L P_{\rm old}+\frac{L}{1-L}\Delta\Delta^\top .          \tag{277}
+$$
+The two statements are equivalent by the Schur complement on the leading scalar. The example gives at least .224.
+
+Project onto any standardized direction. At fixed p and conditional mean m the minimum raw second moment $f(m)$ is selection of the interval $[a,b]$ of Gaussian mass p and conditional mean m. Indeed, multiply the difference of any competing selection probability and the interval indicator by $(x-a)(x-b)$ and integrate. This is nonnegative pointwise, and the constant and first moments cancel. Moving the interval continuously from the left to the right tail spans the allowed means. The right tail gives the maximum by the same sign argument with one linear factor. In the interior, differentiating mass and first moment gives $b'=p/((b-a)\phi(b))$ and $a'=p/((b-a)\phi(a))$. Thus $f'=a+b$ and with center c and halfwidth h,
+$$
+ f''=\frac{p}{b-a}\left(\frac1{\phi(a)}+\frac1{\phi(b)}\right)
+    =2\cosh(ch)\int_0^1 \exp(h^2(1-r^2)/2)\cosh(chr)\,dr .
+$$
+The halfwidth is least for the centered interval, so this expression is at least its central value $2/(1-L)$. Integrate twice from zero, using $f(0)=L,\ f'(0)=0$, then take endpoint limits. This proves $f(m)\ge L+m^2/(1-L)$ and (277).
+
+For (277) alone the largest common retained fraction along the line above is the minimum of 1 and $(1-L(p_y))/(1-e_y)$ over reports with $e_y=\lambda_{\min}(\hat J_y)<1$. This follows because the unconditional old augmented moment is identity. The common fraction leaves all unconditional raw moments intact. In GaussianReportWidth.lean, interval proves the finite sign argument, affine proves the directional lift, fraction and balance prove the scalar algebra of this last restriction. The continuous extremum, curvature, convex characterization, and use of eigenvalues are by hand. Theory only.
+
+### Checks on lived rows
+
+**Rivals before dating the loss.** I expect the orbit density of each main reading to fall below its birth value for the last time before row 100, on a word. I expect an earlier fall relative to the gain the fixed fit should have received against that reading. A last crossing only describes this tape through 10k. I measure after each report, since a reply can reverse a word's effect in the same row.
+
+**Width protocol.** transport_width_v1.c uses job 52494's settings with the original (274) on the symmetric part of the 305-dimensional static covariance. Reports within a row are separate, each with that component's own probability. Silent moves leave this covariance unchanged. I count a violation if both covariances factor and Cholesky of $P_{\rm new}-L P_{\rm old}$ still fails after adding $305\epsilon_{\rm machine}\operatorname{tr}(P_{\rm old})I$ on a test copy. This tolerance is a numerical sensitivity check, not a proof about floating point. Marginal means failure on the unpadded difference only. Broken means old factors and new fails, lost means old fails. The latter two cannot be assigned an ordinary log determinant drop. On valid pairs drop is the signed decrease of $\log_2\det P$, twice the entropy decrease in bits. Bad drop is the same sum on violating steps. It includes all directions on those steps, so is not a causal allocation to the miscomputed directions. Incoming weights are summed per report, final weight is at the interval endpoint. Kinds 1 and 2 are word and reply.
+
+**Measured.** Jobs 52605–06, hybrid seed 4, D4, Q=128, reproduce 52494's 1606.5 and 1773.0 bits at 10k to the printed digit. Counts are across the two lives, eight readings per life.
+
+| rows | factorable report pairs | strict failures | old factors, new fails | old fails |
+|---|---:|---:|---:|---:|
+| 1–10 | 248 | 0 | 0 | 0 |
+| 11–100 | 2148 | 2 | 2 | 18 |
+| 101–300 | 3368 | 30 | 6 | 1522 |
+| 301–1000 | 9074 | 3 | 1 | 7653 |
+| 1001–3000 | 22411 | 0 | 4 | 26377 |
+| 3001–10000 | 73197 | 0 | 0 | 94147 |
+
+All 35 strict failures on factorable pairs were replies. Their incoming component weights summed to .000792. There were 20 marginal difference tests across all old-factorable steps, including some with new covariance failing. The three readings with appreciable final weight had **zero** failures, strict or marginal, and both endpoints factored on all 44,988 report steps. Their lifetime signed log determinant falls were 1570.65 (life 0, #7), 819.07 and 948.93 (life 1, #5 and #6). The fraction on violating steps was zero for each, contrary to my prediction. Every reading with a strict failure eventually lost positive definiteness, so a full-life determinant fraction across all readings is undefined. A lost component need not be light throughout its life. This result excludes a common explanation by outright one-step (274) violations in the winners. It gives no protection against repeated small errors.
+
+**Last crossings in the three readings.** Jobs 52625–27, transport_density_v1_cross.csv. For each report separately compute the log of the mean density over all 384 images using the full symmetric static marginal, for this component only. The two lines are its own birth value and its birth value plus the log likelihood ratio of the fixed orbit to this component. The latter is the trajectory required by exact Bayes if the component's reported forecasts were exact. Entries in the table are bits relative to birth. Kinds and report values in the file follow the width protocol and the original zero-based stream codes. A zero crossing date means currently at or above the line. The lag fields refer to the second line.
+
+| life, reading | last crossing below birth | last below likelihood line | at 100 | at 300 | at 10k, words / replies |
+|---|---|---|---:|---:|---:|
+| 0, #7 | 27, word 2 | 20, word 7 | −3777 | −829546 | −1.71e11 / −4.54e7 |
+| 1, #5 | 1, word 3 | 1, word 3 | −672 | −1897 | −45713 / −11353 |
+| 1, #6 | 1, word 3 | 1, word 3 | −324 | −1522 | −90089 / −5248 |
+
+Life 0 #7 crossed from +7.78 to −13.98. Life 1's first word moved the two readings by only −.149 and −.152. The date of a last crossing is not the date of a large single error. My prediction of strictly earlier falls against the likelihood line failed in life 1. Through 10k the fixed fit gained 1568.5, 1734.2 and 1733.3 bits in likelihood respectively. Magnitudes for #7 late in life are extremely sensitive to numerical precision.
+
+### Exact forecasts can spend all the width of an irrelevant weight
+
+**Rival.** I expect exponential false contraction to be possible even under the full realizability check (276). Take an idle static Gaussian weight X whitened afresh and an independent fresh standard Gaussian U. A binary report has logit $\alpha U$. Use four equally weighted whitened points
+$$
+ (X,U)\in\{\pm(2,1),\pm(-1,2)\}/\sqrt{5/2}.
+$$
+Set $\tanh(\alpha/(2\sqrt{5/2}))=3/5$. Doubling the argument gives $15/17$. True and computed forecasts are fair and the entropy discrepancy is identically zero. Both tilted raw second moments are identity by opposition. The two conditional means are
+$$
+ \pm m=\pm(2a-b,a+2b)/\sqrt{10},\quad a=3/5,\ b=15/17.
+$$
+Thus each report multiplies the idle variance by $1-m_1^2=71521/72250$. After 3000 reports the remaining fraction is below $10^{-13}$. The exact weight posterior never moved. Both reports pass (276) jointly. A Gaussian sign report in the direction m with an independent flip probability $(1-\|m\|\sqrt{\pi/2})/2$ gives those same moments, since $\|m\|^2<3/5<2/\pi$. This report reads X, which the actual likelihood ignores. GaussianReportWidth.spurious and idle check the arithmetic and repeated contraction in Lean. The Gaussian sign calculation is by hand. This is a possible failure mechanism, not its identification in hybrid.
+
+**What the square costs on a fresh random frame, by hand.** Let $Q=2q$ points come in opposite pairs. Condition on r active coordinate rows in $\mathbb R^q$ and other randomness used for the likelihood. Assume an idle coordinate x is uniform on the sphere of radius $\sqrt q$ in the orthogonal complement to those rows, and the likelihood does not use it. Put $h_{yi}=[l_y(i+)-l_y(i-)]/(2p_y)$ for the normalized odd part of the likelihood, $p_y$ the cloud probability. Then
+$$
+ \hat m_y=x^\top h_y/q,\qquad
+ E_x \hat m_y^2=\frac{\|\Pi_\perp h_y\|^2}{q(q-r)}.                       \tag{278}
+$$
+Indeed $E_x xx^\top=q\Pi_\perp/(q-r)$. Averaging (278) over y with weights $p_y$ gives the exact expected fraction of idle variance lost by balance. The coefficient depends on the odd part left after linear regression, not the whole tilt variance. Fresh independent frames do not remove the square. For a reused cloud earlier rows already depend on that frame, so this conditional calculation need not describe v9.
+
+A check available without knowing the generator uses the common shift of the logits. Sum each softmax group's readout rows and biases divided by $\sqrt K$. Under independent equal-variance Gaussian birth these directions are independent of all contrasts, and every true likelihood cancels them. Starting from independence, even continuous moment projection preserves that independence by induction, since transport does not read the common shift. Motion or cross-covariance of these coordinates diagnoses numerical integration or arithmetic error directly. Both v9 and v11 integrate a K-dimensional frame where only $K-1$ contrasts are necessary. That test covers only the specified directions.
+
+**Orbit and entropy results.** Jobs 52635 and 52604, same settings as 52494. The diagnostic is transport_density_v1.c using transport_audit_v1.c. All reported runs used mlq with one CPU per job and maximum parallel runs nine. In the supplementary tail check an absolute $10^{-5}$ tolerance on a sum of order $10^{11}$ stopped job 52603. I reran life 0 with an added relative tolerance $10^{-11}$ and more printed digits. The table below is (271) relative to birth. Once a reading fails to factor, a full raw Gaussian density no longer exists. From row 300 in life 0 and 100 in life 1 the numbers in the table are **subtotals** over the readings that factor, retaining their own weights without renormalization.
+
+| life | 10 | 100 | 300 | 1k | 3k | 10k |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | −11.7 | −480.6 | −1108.3 | −6768.8 | −42485.8 | −249285.1 |
+| 1 | +4.0 | −532.6 | −1757.6 | −7043.8 | −19792.1 | −58085.4 |
+
+In transport_density_v1_orbit.csv start 0 denotes the mixture diagnostic. Its invalid_log2mass is the log base two of total omitted weight, at most −33.7 over these snapshots. Small omitted mass by itself is no bound on point density. The two sensitivity checks reg1 and reg1024 take all readings and replace eigenvalues below $305\epsilon_{\rm machine}\lambda_{\rm max}$ or 1024 times this, respectively, on diagnostic copies only. Both recover the displayed pooled changes to the precision shown. No regularization enters v9. The components contributing most to the density can differ from the ones contributing most to the forecast.
+
+Minimum static eigenvalues of life 1 #5 and #6 finish at $1.26\,10^{-6}$ and $2.92\,10^{-8}$. Life 0 #7 reaches $3.38\,10^{-12}$ by 1k with only $2.66\,10^{-10}$ of the odds, and about $2\,10^{-15}$ by 10k at essentially all the odds. Even the coarser diagnostic gives a loss of $5.13\,10^8$ bits of point density for that reading, but this is hundreds of times smaller than the raw estimate. Some failed covariances later have negative eigenvalues of order $10^{10}$, so these failures cannot all be dismissed as last-bit perturbations. Invalid components' odds need not agree across instrumented builds. The mixture's 10k excess in the density build was 1606.528 / 1773.002 against 1606.526 / 1773.002 in the width build. Their near agreement in score does not imply agreement in extreme tails.
+
+For (272), transport_density_v1_tail.csv, at 10k life 1 #6 on the identity image gives 84,002 bits of discrepancy on the incoming conditional memory and 854,434 on the density update. Its reflection gives 25,084 and 971,174. The sum of absolute log likelihood differences of the two quadratures is 81 and 57 bits. Life 0 #7's identity image already has 1,636 and 3,012,965 at 300 rows, with a quadrature difference of 11 bits by the same measure. These figures support the prediction on these two images only. Extrapolating a conditional Gaussian to parameters many standard deviations away can give implausible memories. In this supplementary check the static Cholesky uses the stored upper triangle, so the extremely ill-conditioned late numbers have an additional numerical sensitivity.
+
+For (273), transport_density_v1_entropy.csv, the total 10k excess of the fixed fit over truth is 35.03 / 37.29 bits. The mixture's surprise minus its own entropy is +271.0 / +100.7 on words and −36.3 / −6.9 on replies. Combined, the discrepancies are +234.7 / +93.8, or 2.35 / .94 times the square root of predicted variation. Life 0 words alone reach 4.65 times that scale. The prediction about the pooled statistic held. This measurement is a weak test of correctness and was never fed back.
+
+### The cost of thinking the wrong posterior is right
+
+**Rivals.** I predict that one step needs just two orders of static moments weighted by the report likelihood, plus its normalization. I expect no finite list of ordinary moments to close under all silent steps. I expect upward drift even with correct prior, correct static marginal, exact forecast and exact integration under the approximate law.
+
+**Conditional identity.** Hold the lived history and current input fixed. Let P be the exact posterior of the static weights and the memory and G the carried joint Gaussian. Whiten the d static coordinates X by G, assuming positive definite covariance. The old statistic is $X^\top X/d$. Write $l_y$ for the true report likelihood as a function of the incoming joint state, including the current transport. After y the learner writes static mean $b_y$ and positive definite covariance $C_y$ in the same whitened coordinates. Define
+$$
+ H_y(X)=(X-b_y)^\top C_y^{-1}(X-b_y)-X^\top X.
+$$
+Then the conditional expected increment times d is
+$$
+ \sum_y E_P[l_y H_y]
+ =\sum_y (E_P-E_G)[l_y H_y] + \sum_y E_G[l_y H_y].                        \tag{279}
+$$
+The last sum is zero if the written moments are exact under G. Conditional on each y the new quadratic has expectation d there, and the old one has unconditional expectation d. This is stronger than the statement of raw moment balance. In a numerical tilt the last sum measures a separate error relative to continuous G. If the algorithm uses another likelihood one must also account for that change. Under exact tilts, letting $\delta$ denote true expectation minus Gaussian expectation, each summand in the first sum is
+$$
+ (C_y^{-1}-I):\delta(l_y XX^\top)
+ -2b_y^\top C_y^{-1}\delta(l_y X)
+ + b_y^\top C_y^{-1}b_y\,\delta(l_y).                                      \tag{280}
+$$
+Thus a single weighted residual controls this particular statistic, and the three mixed moments suffice for every quadratic test at this report. They include inherited static error. They need not be available from the carried Gaussian. On a silent step leaving the static marginal alone, H vanishes even if the next mixed moments are being lost.
+
+**One exact upward jump.** Start with scalar $X\sim N(0,1)$ and silent content $M=X^3-2X$. Replace the joint law once by its exact Gaussian moments, $\operatorname{Var}M=7,\ \operatorname{Cov}(X,M)=1$. A report $Y=\operatorname{sign}M$ is fair under both laws. Under G its posterior static mean is $Y b$, $b=\sqrt{2/(7\pi)}$, and variance is $1-b^2$. Under P the actual correlation is $a=E[XY]=\sqrt{2/\pi}(2/e-1)<0$ from splitting the integral at $\sqrt 2$. The statistic rises from one to
+$$
+ 1+\frac{2b(b-a)}{1-b^2}\simeq 1.34.                                     \tag{281}
+$$
+The update points the wrong way. A sufficiently steep finite binary softmax preserves the strict inequality by dominated convergence. This example projects once after a polynomial move. It does not assume that projecting after every multiplication would give the same incoming moments.
+
+**Repeated reports without a hidden path.** Let a single static standard normal's sign be reported repeatedly. Orient the observed sign positive. Truth is half-normal from report one onwards. With exact tilts followed by Gaussian projection, $k=\mu/\sigma,\ r=\phi(k)/\Phi(k)$ obey
+$$
+ k'=(k+r)/\sqrt{1-kr-r^2}\ge k+\phi(k).
+$$
+This follows by Gaussian truncation at zero. Starting at zero, $k_n\ge n\phi(k_n)$ since the increments are at least the last density. Hence $k_n^2\ge\log n$ eventually, since otherwise $k_n\ge\sqrt{n/(2\pi)}$. Under truth, $E[(X-\mu)^2]/\sigma^2\ge(1-2/\pi)k_n^2$ by completing the square. The prediction becomes correctly certain about the sign. The magnitude was never separately measured, yet the statistic diverges. This is an exact hard-sign result. Continuity at any finite length does not imply the same asymptotics for a fixed finite slope. Keeping the sign suffices in this special body.
+
+**Why one mixed moment does not close.** Consider a known silent memory move $g(m)=B\operatorname{erf}(\sqrt{\pi}m/(2B))$ and a binary report of mean $f(m)=\tanh m$. Arbitrarily many silent steps require the cross functions $X f(g^j(m))$. The iterates are linearly independent. Put $Tf=f\circ g$. Since $g(m)=m-\pi m^3/(12B^2)+O(m^5)$, applying $T-I$ to an analytic function with leading term $a m^k$, $k\ge1$, produces leading term $-ak\pi m^{k+2}/(12B^2)$. Hence $(T-I)^j f$ have distinct leading orders. The change from powers of T is triangular.
+
+For a precise scope take arbitrary joint input laws. Let $\nu$ be uniform on a symmetric interval within the memory range. For any finite list of integrable test functions $u_i(X,m)$ including Gaussian moments, choose a bounded odd h annihilating the functions $E_X[\operatorname{sign}(X)u_i(X,m)]$ under $\nu$, but not some $f\circ g^j$. Such h exists since otherwise every iterate would be a linear combination of their odd parts in $L^1(\nu)$, by finite-dimensional linear algebra on bounded odd tests. Against the product of standard Gaussian and $\nu$, take densities
+$$
+ 1+\operatorname{sign}(X)\,[\lambda m\pm\epsilon h(m)]
+$$
+with small positive $\lambda,\epsilon$ making both nonnegative. Both marginal laws and all listed moments agree, with nonzero static-memory covariance. The future report is fair for both, but $E[XY]$ differs for the indicated j. A Gaussian tilted on the composed likelihood has nonzero b by monotonicity and positive covariance, hence different true drift (281) on these two inputs. The same holds if the learner reprojects between known silent steps, since positive covariance with X survives each Gaussian move by regression. This rules out exact closure by a fixed finite list of expectation statistics on arbitrary joint laws. It gives no such lower bound for a restricted set of reachable beliefs or for approximation over a finite life.
+
+ReportCalibration.lean checks the finite subtraction in (279), the scalar algebra in (281), the missed-tail square and the age summation, all with standard axioms. Gaussian integrals, continuity and nonclosure are by hand.
+**A numerical failure distinct from projection.** My rival to interpreting the v12 outer point count as a test of exact moments is that even infinite outer Q can leave unbounded error on a binary report. The v12 inner rule at a fixed content uses just the two standardized points $\pm1$ on a single reply contrast, regardless of Q. Take fixed known content and a centered logit contrast $sX$ with $X\sim N(0,1)$. Both forecasts are exactly fair. The true posterior mean has magnitude $a=E[X\tanh(sX/2)]\le\sqrt{2/\pi}$ for $s>0$. The two-point rule gives $b=\tanh(s/2)$ and variance $1-b^2$. Equation (281) diverges as s grows, on the very first report. In the full rule averaging over uncertain content can mitigate this. Averaging random frame orientations for u also preserves a fixed radius, not the Gaussian radial law. Raising only the outer count cannot isolate projection error.
