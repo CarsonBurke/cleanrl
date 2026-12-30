@@ -20,13 +20,14 @@ Formalizes the exact algebraic core of our answers to Lead's three questions in 
      (`(r - 1) / r > 1 / (M - r)`).
 3. `finite_horizon_N_arm_search_gain`:
    Exact finite-horizon `N`-arm without-replacement net gain `Δ(m)` of testing up to `m ≤ N`
-   exchangeable untried arms over horizon `T`, exact `m = N` threshold
-   `v_r < ((1 - (N+1)τ/(2T)) / (1 + ((1-q)/q)(Nτ/T))) v_M` (strictly above `q v_M` for large `T`,
-   dropping to `0` at `T = (N+1)τ/2`).
+   exchangeable untried arms over horizon `T ≥ N τ` (zero test reward, perfect certificate, no
+   other transient), exact `m = N` threshold
+   `v_r < ((1 - (N+1)τ/(2T)) / (1 + ((1-q)/q)(Nτ/T))) v_M`.
 4. `parallel_search_displacement_floor`:
-   Exact identity splitting parallel `s`-slot search regret into waiting cost plus an irreducible
-   displacement floor `(N/2) τ v_med` independent of `s`, and exact condition `N(v_M - v_med) < r v_med`
-   under which `s = r` is strictly worse than `s = 1`.
+   Exact identity (for `s ∣ N`, `r > 1`, holding all `s` slots empty during tests) splitting
+   parallel `s`-slot search regret into waiting cost plus an irreducible displacement floor
+   `(N/2) τ v_med` independent of `s`, and exact condition `N(v_M - v_med) < r v_med` under which
+   `s = r` is strictly worse than `s = 1`.
 
 ### Part (2): Belief-Derived One-Step Update of the Weights
 5. `steady_state_top_r_global_bound`:
@@ -55,8 +56,10 @@ Formalizes the exact algebraic core of our answers to Lead's three questions in 
    `O(2)`-equivariant, zero-extra-memory Quiet-Loud Ping-Pong rule on unknown rotated
    `Σ_u = I_3 + (M² - 1) u uᵀ` (`u ⊥ c`), valid for ALL `M > 0` and ALL `q_k ≠ 0`.
 10. `spiked_2x2_exact_condition_number`:
-   Exact `det = 1`, `tr = 2 + α²`, and condition number `κ(A) = ((2 + α² + α √(α² + 4)) / 2)² ≥ (1 + α²)²`
-   for the `2 × 2` principal-angle whitening perturbation `[[1, -α], [-α, 1 + α²]]`.
+   Exact `det = 1`, `tr = 2 + α²`, and condition number `κ(A) = ((2 + α² + |α| √(α² + 4)) / 2)² ≥ (1 + α²)²`
+   for the `2 × 2` principal-angle whitening perturbation `[[1, -α], [-α, 1 + α²]]` (for a rotated
+   finite-`M` spike with exact eigenvalues `(M², 1)` in the estimate, exact `α = (M - 1/M) sin θ`;
+   sample eigenvalues generally change `det ≠ 1`).
 -/
 
 namespace BeliefJumpAndSelfWhiten
@@ -129,7 +132,7 @@ theorem myopic_ruleA_ruleB_trap_conditions
 theorem finite_horizon_N_arm_search_gain
     (N : ℕ) (q v_M v_r τ T : ℝ)
     (hN : 1 ≤ N) (hq0 : 0 < q) (hq1 : q ≤ 1)
-    (hvM : 0 < v_M) (hτ : 0 < τ) (hT : ((N + 1 : ℕ) : ℝ) * τ / 2 < T) :
+    (hvM : 0 < v_M) (hτ : 0 < τ) (hT : (N : ℝ) * τ ≤ T) (hT_gt : ((N + 1 : ℕ) : ℝ) * τ / 2 < T) :
     let Δ (m : ℝ) :=
       (q * m / (N : ℝ)) * (T - (m + 1) / 2 * τ) * v_M -
         ((q * m / (N : ℝ)) * T + (1 - q * m / (N : ℝ)) * m * τ) * v_r
@@ -143,7 +146,7 @@ theorem finite_horizon_N_arm_search_gain
   intro Δ thresh
   have hN_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (by omega)
   have hN1_pos : (0 : ℝ) < ((N + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (by omega)
-  have hT_pos : 0 < T := lt_of_lt_of_le (by positivity) hT.le
+  have hT_pos : 0 < T := lt_of_lt_of_le (by positivity) hT
   have hnum_pos : 0 < 1 - ((N + 1 : ℕ) : ℝ) * τ / (2 * T) := by
     have h1 : ((N + 1 : ℕ) : ℝ) * τ / (2 * T) < 1 := by
       rw [div_lt_one (by linarith)]
