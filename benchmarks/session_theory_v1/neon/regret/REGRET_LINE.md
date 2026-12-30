@@ -4871,6 +4871,24 @@ A life meets N new endings. Each hides a fair bit: all the same with chance q, e
 - With K possible ways of sharing in place of two, the cost in bits is at most log K (hand, known); which ways to allow is the prior, and that is still ours to state.
 - *The bound is for ways of sharing that are far apart.* When how much is shared is itself a number, the price grows (Astra, by message; `partial_sharing_check_v1.py`). One shared slope R, new pairs X, Y = RX + noise. Not knowing R costs ½·log2 N bits. With smooth pay the loss grows like ln N/(4√2): 1.245 after 1,000 pairs, 1.652 after 10,000, .407 per factor ten as the formula says. With a sharp pay (guess the sign) and a slope of 1/√N it grows like .164·√N, though the unknown is at most one bit. If every group of things has a slope of its own, the price grows with the number of groups.
 
+**480. With one bit of room, what does the pay itself ask to be kept?** (Astra's exact recursion and the case N = 2, by message; run for all write rules up to N = 6 by the lead, `sharing_memory_check_v1.py`; sums, not Lean.) The life of 479 with a memory of one bit; after the N new endings, with chance p one of them is asked again. The memory starts from Bayes and only drops; every way of dropping is compared by the pay it leads to.
+
+Loss against a full memory:
+
+| q shared, p asked again | N | best one bit | keep the first ending (or the newest) | what the best bit says while endings are still to come |
+|---|---|---|---|---|
+| .5, 1 | 2 | .125 | .125 | one ending |
+| .5, 1 | 4 | .250 | .344 | "nothing but minus so far" |
+| .5, 1 | 6 | .376 | .591 | the same |
+| .5, 0 | 6 | .191 | .383 | the same |
+| .9, 1 | 6 | .116 | .118 | mostly the same |
+| .1, 1 | 5 | .200 | .200 | nothing until the last ending, then that one |
+| .1, 1 | 6 | .214 | .219 | "nothing but minus so far" |
+
+- *The lead's guess was wrong as put:* the best memory is not the law of sharing in one place and what is special about each thing in another. At N = 2 it throws the law away (Astra). Later one bit carries both: it says at once that the endings have agreed and on what. Its other value mixes "all plus" with "they differ".
+- *Nobody would write this rule by hand.* It treats plus and minus unequally though the life does not, and it changes with how much is still to come. It follows from Bayes, limited room, and pay.
+- *It took a comparison of whole write rules.* That is possible here because the life is tiny. 463's trap is what stands between this and a memory that finds it while living.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
