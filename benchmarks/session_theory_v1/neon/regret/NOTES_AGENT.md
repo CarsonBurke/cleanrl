@@ -1022,3 +1022,69 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
 - **Pre-registered guesses scored:**
   - **Held:** Test A Bayes shrinkage was tiny (`gamma = 117–125/128`), barely changing returns (`-261 v -256`, `-578 v -577`) or overrating (`+2.93 v +3.17`, `-7%`); Test B beat `385` (`-377..-502`) on all three arms while EVERY arm's mean stayed negative (`-178` to `-298`, near or below random `-266.4`); `b_past_direct` stayed pole-free (`min_s = 0.95`); `b_now_direct` still hit off-policy `||w||` spikes (`pk 100,574`) and pinned `71%` at bounds.
   - **Partial surprise:** `b_now_direct` had 1–2 lives climb steadily to **`+538.8`** (`+325 → +513 → +539`, `SE = 128.2`), and `b_past_direct` had 1 life reach `+215.1` at row 4k — showing living self-correction CAN occasionally break positive on individual lives even with zero noise, while the median life (`-310` / `-464`) stays corner-locked! Meanwhile `b_now_facts` beat random (`-178.1`) solely via low torque (`||a|| = 1.27`, max life `-94`), not running.
+
+
+---
+
+## 20. Action-Shared Physics Trunk (`g_0(o) + G(o)a`, `r_0(o) + b(o)'a - a'C(o)a`) (`b0f3ddcd`)
+
+### 20.1 Pre-Registered Guesses (Written Before Launching Any Job)
+**Model (`hc_action_shared_v1.py`):** State trunk $z = f_\theta(o) \in \mathbb{R}^d$ (LayerNorm MLP on `arcsinh(o)`), with action-shared heads learnt purely from lived rows:
+- Next features linear in torque: $\widehat{z'}(o, a) = g_0(o) + G(o) a$ (plus physical $\widehat{\Delta o}(o, a) = \Delta_0(o) + D_a(o) a$).
+- Pay concave quadratic in torque: $\hat r(o, a) = r_0(o) + b(o)' a - a' C(o) a$, $C(o) = L(o) L(o)' + 10^{-4} I_6 \succ 0$.
+- Worth linear in state features: $h(o) = w' f_\theta(o)$ via exact `(131)` on lived rows $\implies F(o, a) = \text{const} + (b(o) + G(o)' w)' a - a' C(o) a$ is a **strictly concave 6-D QP** on `[-1, 1]^6` (unique global maximum, solved to `< 1e-5` in ~8 projected coordinate-descent steps, zero autograd, zero candidate list!).
+- Also tests advantage-corrected present-way `(131)` on the exact same pole-free matrix $M_{\text{past}}$: $\rho + V(o_i) - V(o'_i) = r_i + (\Delta Q_w(o_i, a^*_w(o_i)) - \Delta Q_w(o_i, a_i))$ (lived landings only!).
+
+1. **Gate — Frozen 100k / held-out 2k check (`d = 128` and `d = 64` vs `(b2)` `do = 0.0569, pay = 0.0268, clos = 0.0949`):**
+   - **Passes the gate cleanly:** `pay L_err/L0 ≈ 0.015–0.030` (matching or beating `(b2)`'s `0.0268`), `do L_err/L0 ≈ 0.055–0.085` (within `1–1.5×` of `0.0569`), `clos_next_f ≈ 0.08–0.16`.
+   - **Frozen 16-ep free-box QP rollouts (no candidate list, no true physics):** `lin_myopic`: **`-100 to +50 / ep`** (`bnd < 15%`, beating `myopic + trunk_q`'s `-211`); `lin_past`: **`-100 to +250 / ep`** (`bnd < 25%`, first free-box learnt-fact rollout near/above 0!); `lin_now`: **`-150 to +400 / ep`** if fixed point contracts (risk of divergence if `G'w` feedback > 1, checked explicitly).
+2. **Live 20,000-row run (if gate passes; 8 lives, seeds `1..8`, zero noise, `<= 5 ms/step`):**
+   - **Speed:** `<= 5 ms/step` for 8 lives (`~1.5–2 min` for 20,000 rows).
+   - **`lin_past` live:** median **`+200 to +1,200 / ep`**, **`5–8 / 8` lives `> 0`**, **`bnd = 10–35%`**.
+   - **`lin_now` live (if stable):** median **`+400 to +2,000 / ep`**, **`6–8 / 8` lives `> 0`**, or loses to `lin_past` if RHS `G'w` over-amplifies.
+   - **Baselines (`b_past_direct`, `b_now_direct` at 20,000 rows):** stay mostly corner-locked (`bnd 60–80%`), median `< 0` (`-450 to -100`), `1–3 / 8` lives `> 0`.
+   - **Astra's `C`-pinning diagnostic (`fae8a6f4`, pre-registered before live runs):** Because `a_j^2 = 1` at every box corner, corner-locked lives (`bnd > 80%`) will show collapsed recent squared-action design eigenvalue `lam_min(Cov(a^2)) < 0.005` (vs `0.0889` for uniform random) and loose/drifting `C_diag` (far from true `0.10` or high spread), whereas interior lives (`bnd < 50%`) will keep `lam_min(Cov(a^2)) > 0.01` and `C_diag` pinned near `0.07–0.13`.
+
+### 20.2 Results (`51853`, `51854`, `51872`, `51886`–`51888`) & Verdict
+
+**1. Frozen 100k / held-out 2k gate (`51853`) — PASSED on physics accuracy, FAILED on worth + QP:**
+- Held-out 2k vs `(b2)` (`do = 0.0569 | pay = 0.0268 | clos = 0.0949`):
+  - **`d = 128`:** **`do = 0.0508 | pay = 0.0255 | clos_next_f = 0.0884`** (beats `(b2)` on all three metrics!), learnt `C` recovers HalfCheetah's true `-0.10 I_6` (`diag = 0.0847, off = 0.0051`).
+  - **`d = 64`:** `do = 0.0703 | pay = 0.0323 | clos_next_f = 0.0919`, learnt `C` `diag = 0.0818, off = 0.0054`.
+- Frozen `(131)` worth & 16-ep free-box QP rollouts:
+  - `(lin_past)` (`d=128`): `rho = -0.2446, ||w|| = 136.58, min_s = 1.0, res = 2.3745 (3.59sr)`.
+  - `(lin_now)` (advantage-corrected RHS `r + dq_st - dq_ac` on the same pole-free $M_o$): **diverged in 2 PI steps** (`||w||: 137 → 3,106 → 75,525` at `d=128`; `74 → 222 → 829 → 15,016` at `d=64`) and diverged to `Inf`/`NaN` live (`51854`), because `dq_st - dq_ac` grows linearly in `w` via `G(o)' w`. Dropped from live 20k runs.
+  - Frozen rollouts (`d=128` / `d=64`): `lin_myopic = -219.6 ± 0.3 (bnd 32.9%, ||a|| 1.53)` / `-220.2 ± 0.9 (33.3%)`; `lin_past = -612.7 ± 12.1 (med -601.0, bnd 93.8%, ||a|| 2.39)` / `-705.6 ± 33.8 (80.0%)`; `d=128 lin_past + TRUE 1-st (10 eps) = -178.6 ± 7.7` (vs `(b2) + TRUE = +330.3`, `(b1) + TRUE = +48.3`). Even with `C` cleanly pinned at `0.0847`, `||w|| = 136.6` makes `p = b + G'w >> 2 C`, slamming the QP straight to corners.
+
+**2. Speed & parity check (`51872`, `d = 128`, 8 lives, 1k rows):**
+- Analytic `dQ/da` matches `torch.autograd.grad` to `max|q_diff| = 7.6e-6, max|g_diff| = 2.4e-6`.
+- `lin_past` `se = 1 / 10 / 20` parity at row 1k: `-435.5±21 (med -461, bnd 67.9%)` / `-469.6±25 (-444, 65.1%)` / `-436.7±32 (-441, 67.5%)`; `slv` drops `13.67 → 0.50 ms/step`.
+- Unrolled 6×6 Cholesky + 12 Gauss-Seidel sweeps (`51886` check on 128 random ill-conditioned PD 6×6 matrices): `max|a_diff| = 0.37, max|val_gap| = 0.038` (exact to `< 1e-6` on nearly diagonal learnt `C`, imperfect on severely ill-conditioned random `L L'`).
+- Steady-state speed over 20k rows (8 lives, 100%-saturated shared GPU): `lin_past = 7.81 ms/step` (`7.47 ms/step` rows `1k→20k`, `156s` total; `4×` faster than `395`'s `27–35 ms/step`, slightly above the `5 ms` target due to shared-GPU host sync); `b_past_direct = 10.92 ms/step` (`218s`); `b_now_direct = 8.99 ms/step` (`180s`).
+
+**3. Live 20,000-row equal-row comparison (`51886`–`51888`, `d = 128, se = 20`, 8 lives, seeds `1..8`, acts FREE in `[-1, 1]^6`, zero noise; bar = `0` for zero torque, random = `-266.4`):**
+
+| Arm (`d=128, se=20`) | Row 1k | Row 5k | Row 10k | Row 15k | **Row 20k mean ± SE** (`min`, `max`) | **Row 20k med** | **Lives `> 0`** | **Row 20k `bnd%`** | `res1k` / `\|\|w\|\|` |
+|---|---|---|---|---|---|---|---|---|---|
+| **`lin_past`** (`51886`, action-shared) | `-424.1` | `-525.4` | `-475.3` | `-462.4` | **`-400.6 ± 19.4`** (`-472.7`, `-346.7`) | **`-383.5`** | **`0 / 8`** | **`74.6%`** | `1.54sr` / `44.0` |
+| **`b_past_direct`** (`51887`, `(b2)` base) | `-387.9` | `-270.4` | `-191.7` | `-103.5` | **`-98.8 ± 83.3`** (`-525.1`, `+157.1`) | **`-66.1`** | **`3 / 8`** | **`51.8%`** | `3.28sr` / `69.0` |
+| **`b_now_direct`** (`51888`, `(b2)` base) | `-535.1` | `-435.5` | `-57.1` | `-222.1` | **`-117.7 ± 99.5`** (`-551.4`, `+342.4`) | **`-56.8`** | **`3 / 8`** | **`46.8%`** | `2.19sr` / `141.1` |
+
+**4. Astra's `C`-pinning diagnostic (`fae8a6f4`) on `lin_past` (`51886`) — CONFIRMED:**
+- Uniform random reference: `lam_min(Cov(a^2)) = 0.0889`, true HalfCheetah `C_diag = 0.10`.
+- Trajectory across 20k rows: `bnd` climbs `66.1% (1k) → 78.6% (5k) → 74.6% (20k)`; `lam_sq(all6 / 1k6)` collapses `0.0285 / 0.0285 (1k) → 0.0153 / 0.0095 (5k) → 0.0122 / 0.0086 (10k) → 0.0099 / 0.0062 (20k)` (`9–14×` below random; full 21-D quadratic `lam_sq_21 = 0.0099` equals 6-D diagonal `lam_sq` to 4 decimals — the diagonal squared terms are the exact weakest direction). Learnt `C_diag` drifts far below `0.10` with state spread larger than its mean: `0.292 (1k) → 0.080 (5k) → 0.064 (10k) → 0.052 (17–18k) → 0.075 ± 0.049 (st_sd 0.081)` at 20k.
+- Per-life at row 20,000 (`lin_past`, all 8 lives negative & cornered):
+  - Life 8: `ret -351.7 | bnd 84.3% | lam_sq(all/1k) = 0.0031 / 0.0000 | C_d = 0.0645 ± 0.0709`
+  - Life 6: `ret -452.4 | bnd 82.4% | lam_sq = 0.0065 / 0.0025 | C_d = 0.0476 ± 0.0559`
+  - Life 5: `ret -466.7 | bnd 78.7% | lam_sq = 0.0033 / 0.0054 | C_d = 0.0465 ± 0.0578`
+  - Life 2: `ret -472.7 | bnd 76.1% | lam_sq = 0.0054 / 0.0092 | C_d = 0.0600 ± 0.0680`
+  - Life 1: `ret -346.7 | bnd 74.2% | lam_sq = 0.0319 / 0.0190 | C_d = 0.0417 ± 0.0511`
+  - Life 3: `ret -375.5 | bnd 69.9% | lam_sq = 0.0105 / 0.0066 | C_d = 0.0526 ± 0.0440`
+  - Life 7: `ret -391.4 | bnd 66.3% | lam_sq = 0.0078 / 0.0057 | C_d = 0.0868 ± 0.0970`
+  - Life 4: `ret -347.5 | bnd 64.7% | lam_sq = 0.0109 / 0.0015 | C_d = 0.1996 ± 0.2069`
+
+**5. Pre-registered guesses scored & mechanistic verdict:**
+- **Held:** Frozen physics gate passed (even beat `(b2)` on all three held-out metrics at `d=128`); `lin_now` diverged via linear `G'w` feedback; Astra's `C`-pinning warning held directly (all 8 lives corner-locked at `65–84%`, `lam_sq` collapsed to `0.0000–0.019`, `C_d` drifted to `0.042–0.065` in 6/8 lives and `0.200` in life 4 with `st_sd > mean`); baselines stayed negative on median (`-66 / -57`) with `3/8 > 0`.
+- **Refuted (decisively!):** Expected `lin_past` to break out (`med +200..+1,200`, `bnd 10–35%`) and crush the baselines. The exact opposite happened: **`lin_past` stayed dead-locked at `-400.6` (`med -383.5, 0/8 > 0, bnd 74.6%`), losing by `+300 pts` to both unconstrained baselines**, which climbed steadily over 20k rows (`b_past_direct -388 → -99`, `med -66`, `bnd 87% → 52%`, `3/8 > 0`; `b_now_direct -535 → -118`, `med -57`, `bnd 92% → 47%`, `3/8 > 0`, peak life `+637` at 12k / `+342` at 20k).
+- **Why the shared-act arm locked harder than the unconstrained trunk:** Two reinforcing faults. (1) **Astra's corner-`C` lock:** corners make `a_j^2 ≡ 1` indistinguishable from `r_0(o)`, collapsing `lam_min(Cov(a^2))` (`0.0000–0.009` vs `0.0889`) and letting `C_diag` drift to half its true value (`0.042–0.065`) with `st_sd > mean`, which inflates `0.5 C^{-1} p` and pins acts harder to corners. (2) **Linear tilt `G(o)' w` has no interior brake even when `C` IS pinned:** on frozen 100k rows with `C` cleanly pinned at `0.0847`, `||w|| = 136.6` still slammed `lin_past` to `bnd 93.8%` (`-613`), because pushing down one bad corner in a linear model tilts `G(o)' w` toward the *opposite* corner rather than the interior — whereas `b_past_direct` / `b_now_direct` can bend `Q(o, a)` down at bad corners and gradually shed bound saturation (`90% → 47–52%`).
+
