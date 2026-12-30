@@ -6731,3 +6731,27 @@ $$
 Require coverage of the difference. The first term vanishes for greedy. Squaring a sampled miss adds conditional target variance. The exact square equals $\sup_f E\sum[2f(s,a)(Q-r-V')-f(s,a)^2]$ by completing squares.
 
 [Baird (1995)](https://www.sciencedirect.com/science/article/pii/B978155860377650013X) already distinguishes unstable direct updates from residual gradients. The rank test and telescoping are standard. The particular witnesses here are my derivations. SharedQTrap.lean checks (312), rotation and the two bounds on (313) at baseline and shifted zero. Remaining claims by hand.
+
+### Evidence for a worth on the lived equations
+
+**Prediction.** A wrong branch can keep shrinking. Evidence separates (312)'s branches, but arbitrarily slow coverage need not suffice for a graded belief.
+
+**Which evidence?** With exact conditional means a point is excluded on its first nonzero residual. In (312) the first row leaves $-1,0$, one good last row leaves 0. Repeating an exact equation conveys nothing more. Zero prior mass on its level set needs a conditioning convention. Grading by $\Pi\propto e^{-L}\Pi_0$, $L=\sum e_t^2/(2s^2)$, assumes a tolerance s. Repeated deterministic means are not independent measurements.
+
+With normalizer Z, $-\ln Z=E_\Pi L+{\rm KL}(\Pi\Vert\Pi_0)$. Thus a region missing by at least a on k rows has mass at most $\exp[-ka^2/(2s^2)]/Z$. An atom at truth bounds Z below by its prior mass. In general the evidence cost must be compared to **rare visits**. This bounds supported errors, without certifying a collapsed mean.
+
+**One bell versus two pieces.** In (312) let n count first rows, k good last rows. Prior $N(\mu,s^2/\lambda)$, $A=\lambda+n+4k$. If l first rows used the left branch at entry, Gaussian regression of the whole affine residual gives mean $(\lambda\mu-l)/A$, variance $s^2/A$. If $\mu=-2/3$, $k=n/8$ and prefixes keep it left, the mean returns to $-2/3$, squared miss totals $n/3$, evidence cost $n/(6s^2)+\frac12\ln(A/\lambda)$ nats. Early rows can dislodge it.
+
+Integrating both half-lines exactly gives left/right odds
+$$
+ e^{-n(\lambda+4k+2\lambda\mu)/(2s^2 A)}
+ \frac{\Phi((n-\lambda\mu-A/2)/(s\sqrt A))}
+ {\Phi((\lambda\mu+A/2)/(s\sqrt A))}.                                 \tag{315}
+$$
+At the same prior center with $\lambda=s=1$, right mass at $(n,k)=(24,3),(32,4)$ is .98113, .99475 by scalar CDF. For $k\to\infty,\ k=o(n)$ log odds are $-2k/s^2+o(k)$.
+
+**Volume break.** Two observed contexts, compulsory zero with score v in each, final rewards $(0,1)$ with scores $(0,u)$ and $(0,2u-1)$. Truth $(1,1)$. First equations also hold for $u\le0,v=0$. With n of each first row, k of each good last row and standard Gaussian prior, unnormalized mass for $u\ge1/2$ is $O_s(1/n)$ by the independent squares $(v-u)^2,(v-2u+1)^2$. The rectangle $-1/k\le u\le0, |v|\le1/\sqrt n$ gets at least $c_s e^{-5k/(2s^2)}/(k\sqrt n)$. Thus $k\to\infty$ slower than $\log n$ leaves almost all mass wrong on context two.
+
+**Size and rotation.** M distinct affine tie planes in d weights give at most $\sum_{j=0}^d\binom Mj$ full-dimensional pieces by cutting previous cells along each new plane. Independent copies of (312) leave $2^d$ branches after common rows, though they factor. This counts regions, unlike (307)'s test rank. Near the rotation center both correct branches give mean information $3I/(2s^2)$ per episode. While there, regression contracts toward zero as information accumulates, with no global claim.
+
+WorthEvidence.lean checks square completion, cost difference, lock, zero sets and rotation quadratic. Integration, probability and counting by hand.
