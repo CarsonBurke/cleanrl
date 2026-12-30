@@ -2008,3 +2008,40 @@ First, a basis-free quadratic worth MUST include the linear use term $w_1 v(x)^\
 ### 5. Lean vs Hand
 - **Proved in Lean (`UseWeightedWorth.lean`, zero sorries, standard axioms):** `belief_dependent_use_breaks`, `coupled_act_breaks_additivity`, `trace_scale_mismatch`, `trace_conflates_rank1_and_rankd`, `quadratic_negative_tail_blowup`, `product_trap_and_use_escape`, `quad_drop_price_matches_461`, `additive_drop_breaks_slot_and_xor`.
 - **By hand:** Exactness conditions (i)–(iv) and $O(1)$ learning-cost gap, basis-free nuclear norm $\operatorname{tr}((U^{1/2} S U^{1/2})^{1/2})$, and covariance-only drop immunity to wishful writing.
+
+
+---
+
+## 41. Worth Reading Its Own Fixed-Continuation Spread `Cov(w^π)` (`dd7a009a`, Theory Only)
+
+**Proposed form:** Using 466's fixed-continuation covariance $\operatorname{Cov}(w^\pi) \approx (v^\top \Psi v)(I - P_\pi)^{-1} C (I - P_\pi)^{-\top}$, read joint act covariance $K_x(a, a') = f(x, a)^\top \operatorname{Cov}(w^\pi) f(x, a')$ across acts open at $x$; apply one learnt function of `(mean gaps, gap spread, time left)` fitted only to lived pay.
+
+**Guesses (stated before proof):**
+1. **Structural depth limit = strictly ONE switch of acts (at $x$ itself):** unlimited temporal depth along *distinct* fixed trajectories, but whenever two acts at $x$ return to the same next place $x'$, $V^\pi(x')$ **cancels identically** in $Q^\pi(x, a_1) - Q^\pi(x, a_2) = r_1 - r_2$ — breaking **3-place chain** AND **Hub vs Dead-end** (as well as 2-step fork, Slot Life, and XOR), while repairing **Correlated acts**, **Coupled acts**, and **1-step committing fork** (with known branch $P$).
+2. Moving the greedy policy **does** require re-solving $(I - P_\pi)^{-1}$ on policy flips (469's exact trouble) **plus** a new self-confirming zero-spread rest that needs *zero* misspecification.
+3. The spread computation is known (linear Bayesian LSTD / GPTD, Engel, Mannor & Meir 2003, 2005; diagonal bounded by UBE, O'Donoghue et al. 2018; Bayesian Q-learning, Dearden, Friedman & Russell 1998). Learning the correction from lived pay removes hand-set bonus scales / self-levels joint spread scale (467), at the cost of 465's cold start and without curing the 1-switch blind spot.
+
+### 1. Seven-Body Audit & One-Switch Depth Limit (`OwnSpreadWorth.lean`: 1–4)
+**Fundamental cancellation (`one_switch_cancellation`, Lean):** Under any fixed continuation $\pi$, if acts $a_1, a_2$ at $x$ share the same next place $x'$, then $Q^\pi(x, a_1) - Q^\pi(x, a_2) = (r_1 + V^\pi(x')) - (r_2 + V^\pi(x')) = r_1 - r_2$. Thus temporal depth is unlimited along *separate* fixed trajectories, but switching depth is **strictly ONE switch (at $x$)**.
+
+| body | status | why (`OwnSpreadWorth.lean` + hand) |
+|---|---|---|
+| **3-place chain** ($x_0 \to x_1 \to x_2$) | **NOT repaired** | `probe` ($-\delta$) and `skip` ($0$) both land at $x_1$, so $V^\pi(x_1)$ cancels identically in the gap: gap $= -\delta$, **spread $= 0$** regardless of $M\theta$ at $x_2$ (`cancellation_four_bodies`, Lean). (Even at $x_1$, $V^\pi(x_1)$ has $0$ spread if $\pi(x_2) = \text{safe}$.) |
+| **Dead end vs Hub** ($f=0$ vs $f=1$) | **NOT repaired** | At Hub, both `risky` and `safe` return to $x_{\text{hub}}$ under fixed $\pi$: under $\pi=\text{risky}$, $n\theta - (n-1)\theta = \theta$; under $\pi=\text{safe}$, $\theta - 0 = \theta$. Gap spread $= v$ (1-step only!) is **identical to Dead end** for EVERY fixed $\pi$ (`cancellation_four_bodies`, Lean). |
+| **Correlated acts** ($\theta$ vs $\theta - \delta$) | **REPAIRED** | $Q^\pi(1) - Q^\pi(2) = \delta$ identically; gap spread $= 0$ via $K_x(1,1)+K_x(2,2)-2K_x(1,2)=0$ (`cancellation_four_bodies`, Lean). |
+| **Coupled act** ($\theta_1 + \theta_2$) | **REPAIRED** | Feature $f = (1, 1)$ yields exact joint variance $v_1 + v_2$ (`coupled_act_exact_variance`, Lean). |
+| **Fork** (1-step committing vs 2-step / returning) | **1-step committing REPAIRED** (if branch $P$ known); **returning & 2-step NOT** | Committing fork has separate occupancies $n\theta_1$ vs $n\theta_2$, giving exact gap variance $n^2(v_1 + v_2)$ (`fork_one_step_vs_two_step`, Lean). Returning fork cancels to 1-step $\theta_1 - \theta_2$. 2-step fork ($x_0 \to x_L$, $\pi(x_L)=\text{safe}$) has gap $-c$ and **spread $= 0$**, losing $n g_+ - c$ (`fork_one_step_vs_two_step`, Lean). |
+| **Slot life** (1-bit room, $A$ vs $B_1..B_K$) | **NOT repaired** | Body law is known ($\operatorname{Cov}(w) = 0$), so every gap has spread $0$; room competition is a memory-write DP, not parameter uncertainty (`slot_life_zero_spread`, Lean). |
+| **XOR** ($Z$, $\theta \oplus Z$, act) | **NOT repaired** | Fixed $\pi$ at row 2 cancels identically at write 0 (gap $= 0$, spread $= 0$, `cancellation_four_bodies`, Lean); value is a 2-step nonlinear interaction + row-2 switch. |
+
+### 2. Moving Greedy Continuation: 469 Again + Self-Confirming Zero-Spread Lock (`fork_one_step_vs_two_step`, Lean)
+- **Re-solving cost (469 again):** Every flip of $\pi$ changes $P_\pi$ inside $(I - P_\pi)^{-1} C (I - P_\pi)^{-\top}$. One landing flip is a rank-1 Sherman-Morrison update ($O(d^2)$), but one new row can flip all past landings simultaneously, requiring $O(d^3)$ re-inversion and stored rows to rebuild $P_\pi$ — **469's exact fixed-memory obstruction**, amplified quadratically by $\|(I - P_\pi)^{-1}\|^2$.
+- **New stronger lock (`fork_one_step_vs_two_step`, Lean):** Even with **ZERO misspecification** in $w^\pi$, in the 2-step fork if $\pi(x_L) = \text{safe}$ then $Q^\pi(x_0, L) = 0$ has spread $0$, so any learnt correction with $\text{corr}(-c, 0) \le 0$ keeps $\pi(x_0) = R$ and $\pi(x_L) = \text{safe}$ as an exact **self-confirming zero-spread rest**!
+
+### 3. Known Methods (Checked) vs Learning Spread Use From Pay
+- **Known (checked):** Computing posterior mean and joint act covariance $K_x(a, a')$ for a fixed $\pi$ is linear **Bayesian LSTD / GPTD–GPSARSA** — Engel, Mannor & Meir (2005), *"Reinforcement Learning with Gaussian Processes"*, ICML 2005 (and 2003); propagating fixed-$\pi$ return variance backward is the **Uncertainty Bellman Equation (UBE)** — O'Donoghue, Osband, Munos & Mnih (2018), *"The Uncertainty Bellman Equation and Exploration"*, ICML 2018 (acting via Thompson sampling / UCB); myopic 1-switch VoI from Q-posteriors is **Bayesian Q-learning** — Dearden, Friedman & Russell (1998), AAAI 1998.
+- **What differs when spread use is LEARNT from lived pay:** Eliminates hand-tuned bonus constants and self-levels joint $(S_0, \tau^2)$ scale errors (467) without drawing sampled $Q$'s; **costs** 465's cold-start requirement ($\mu_+ > c$ diversity) and **cannot** cure the 1-switch blind spot because the spread input itself is already $0$ (or 1-step only) whenever acts rejoin under fixed $\pi$.
+
+### 4. Lean vs Hand
+- **Proved in Lean (`OwnSpreadWorth.lean`, zero sorries, standard axioms):** `one_switch_cancellation`, `cancellation_four_bodies`, `coupled_act_exact_variance`, `fork_one_step_vs_two_step`, `slot_life_zero_spread`.
+- **By hand:** Temporal vs switching depth characterization, $O(d^2)$ vs $O(d^3)$ re-solve cost / $\|(I - P_\pi)^{-1}\|^2$ amplification, and comparison against GPTD / UBE / Bayesian Q-learning.
