@@ -5791,3 +5791,43 @@ The learner uses $O(S^3)$ numbers and work per row including its covariance matr
 
 
 **Before the first score.** Job 52465 was cancelled before start, with zero attempts. The control in that draft would have projected the prior amplitude multiplier along with the response. This would have changed even a one-symbol response. In the submitted control (52466) divide x by $\sqrt{1-r^2}$, project the physical coefficients of c, then restore the scale. Also q is already affine in the $a_o$ on the stated support. It equals one minus twice the sum of the departure indicators for symbols visited an odd number of times. Leave it exact to avoid numerical drift. The covariance, means and odds are **not** projected between readings. Both arms keep them separately per reading. Omitted numerically singular directions can matter if a low-mass reading later recovers. This comparison measures a particular repeated projection, not the value of preserving all kinds of uncertainty.
+
+**Observed on seed 4.** Job 52466 finished in 111 seconds with one CPU, peak 70 MiB for both arms. The program was compiled with GCC at -O3 -march=native -fopenmp-simd. Each column is cumulative excess in bits averaged over the first three lives. Lower is better. Gaps are projected minus carried, calculated before rounding.
+
+| Stream | Carry 1k | Project 1k | Carry 3k | Project 3k | Carry 10k | Project 10k | Gap 10k |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 384 | 111.7 | 112.3 | 253.1 | 260.0 | 550.8 | 558.0 | 7.2 |
+| swap | 85.2 | 111.3 | 121.5 | 152.4 | 160.2 | 218.9 | 58.7 |
+| leaky | 177.4 | 186.4 | 346.8 | 363.4 | 710.7 | 728.0 | 17.3 |
+| hybrid | 260.5 | 285.1 | 441.0 | 645.4 | 734.9 | 1644.0 | 909.0 |
+| wide8 | 580.3 | 582.3 | 1472.1 | 1478.8 | 4035.6 | 4049.6 | 14.0 |
+
+Every pair favored the carried response at 10k. Hybrid's gaps were 70.7, 1534.6 and 1121.9. This passed my declared cutoff. My guess for leaky was too optimistic, including the effect of projection there. Wide8 gained less than one percent. The strongest evidence concerns a body close to the transport prior. These five tuning comparisons cannot separate a general advantage from how well a particular body matches it.
+
+**Sealed prediction.** After the known-stream job I entered the same binary, without changing any settings, for blind1 and blind2 on seeds 1–3, twelve lives per seed. Guesses sent before submission were 4000 bits at 30k on blind1 and 5500 on blind2 with less than five percent advantage over projection on either. Alphabet sizes supplied were 12 and 16. I did not inspect the streams or generators. Jobs 52479, 52480, 52481 each score both arms on both streams for one seed with one CPU.
+
+**Observed, sealed.** The three jobs succeeded on their first attempt. Nothing was changed between the known and sealed runs. The following reports all 36 lives per stream. Wins count strictly lower excess bits for the carried response. The final two columns are the mean and median within-life reductions in excess bits.
+
+| Stream | Rows | Carry | Projected | Wins | Mean reduction | Median reduction |
+|---|---:|---:|---:|---:|---:|---:|
+| blind1 | 1000 | 240.6 | 258.0 | 36 | 17.3 | 17.2 |
+| blind1 | 3000 | 564.4 | 635.3 | 36 | 70.9 | 72.1 |
+| blind1 | 10000 | 1451.8 | 1624.9 | 36 | 173.1 | 132.5 |
+| blind1 | 30000 | 3705.9 | 4062.0 | 36 | 356.1 | 303.1 |
+| blind2 | 1000 | 334.5 | 344.4 | 35 | 9.9 | 9.8 |
+| blind2 | 3000 | 848.9 | 884.1 | 36 | 35.2 | 34.2 |
+| blind2 | 10000 | 2346.5 | 2391.4 | 36 | 44.9 | 41.5 |
+| blind2 | 30000 | 6204.3 | 6253.4 | 36 | 49.1 | 44.4 |
+
+| Stream | Seed | Mean at 30k, carry | Mean at 30k, projected |
+|---|---:|---:|---:|
+| blind1 | 1 | 3692.6 | 4010.5 |
+| blind1 | 2 | 3692.4 | 4114.6 |
+| blind1 | 3 | 3732.6 | 4061.0 |
+| blind2 | 1 | 6225.4 | 6271.2 |
+| blind2 | 2 | 6185.5 | 6235.1 |
+| blind2 | 3 | 6201.9 | 6253.8 |
+
+The prediction of less than five percent gain held on blind2 (0.79%) and failed on blind1 (8.77%). From 10k to 30k, carrying saved a further 183.0 bits on blind1 and only 4.3 on blind2. Both remain well behind the supplied oracle. Relative to the supplied no-memory figures at 30k (6885 and 8961), carrying recovered about 46% and 31% of that loss. This comparison measures what the whole learner gained. Only the paired projection isolates the effect of removing higher dependence between symbols in this particular response family. These are forecast results. They give no control-policy guarantee.
+
+response_carry_v1_results.csv contains all 333 paired scores at their recorded precision. The code lengths in it are cumulative negative log probabilities in bits, before subtracting the oracle. The CPU times include both arms and shared input. For every checkpoint I checked agreement of the difference of the code lengths with the difference of the excesses to printing error. I recomputed every per-stream and seed mean from the life rows and checked it against the program's own output. The scored executable had SHA256 f15f5a59b8a628f252d560fa0359e0d520df0e4ecb3d1b196613f9525bc55644.
