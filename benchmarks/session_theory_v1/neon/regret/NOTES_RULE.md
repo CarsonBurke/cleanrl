@@ -966,3 +966,203 @@ Finally the contraction over the entire dyadic interval is at most a fixed $q<1$
 The zero-slot proof uses `weighted_variation` and `absorb` in [OwnCoursePay.lean](OwnCoursePay.lean). The probabilistic arguments, product estimates and dyadic iteration are by hand.
 
 **Coordinate check on the network prediction above.** Even the sign of the *raw* drift balance can depend on parameter units under misspecification. Take two direct outputs $f_j(w)=c_jw_j$ with fixed positive slopes. Use two centered stationary sign series of lag-one correlations $1/5$ and $-1/5$ with independent Markov transitions between series. With no jitter the normalized rows are coordinate vectors. The projection residuals after initialization are the successive differences divided by $c_j$. The stationary mean of the raw numerator increment from each series is $2(\rho_j-\rho_j^2)/c_j^2$, by expanding its lag-one difference covariance. Thus the sum is $0.32/c_1^2-0.48/c_2^2$. Changing only $c_2$ from one to two at $c_1=1$ changes its sign without changing the output family or observed process. Clipping removes negative values. This is a diagnostic for interpreting the scale, not an explanation of the observed network score.
+
+## After 345, belief over change. Rivals before calculating
+
+I predict the proposed $1/n$ resolution is pessimistic for the **variance** $d$. A centered linear trend of the levels should give $1/n^2$ local resolution even in fixed space. One such trend will not estimate a fixed positive variance consistently. My rival is to retain long contrasts alongside short ones. A posterior or predictive mixture on those lived summaries may give logarithmic excess at zero and at every fixed positive change, without a declaration of which regime we are in. I expect a distinction between this claim and uniformity as $d$ tends to zero, and between averaging gains for a common mean and the actual posterior mean across filters. I expect no regular fixed-size exact posterior for the entire Gaussian record.
+
+**Rival before reducing the posterior.** Full-record sufficient statistics probably grow linearly. Yet a posterior conditioned only on the two short balances and a long contrast can be exact for the retained information. I will try to bound its positive-drift moments by comparing the evidence in a local ball to the likelihood at truth, and its null behavior by a separate contraction estimate for the long contrast. If one contrast gives too heavy a posterior tail I will price how many independent directions the bound needs.
+
+**Rival for a cheap write.** In the scalar feedback case I expect that averaging the *gain* needs much less posterior control at zero than estimating the variance in relative terms. A common mean with gain bounded below by the static gain needs an $O(n^{-2})$ bound on expected squared gain at stationarity. This may need only a small number of growing contrasts. I will distinguish this common read from the more expensive mixture of separately updated means.
+
+**Rival for the long statistic.** The squared norm of the tied-down cumulative sum of levels should retain *arbitrarily high* small-ball exponents in a single real, and be writable with a fixed number of totals. That might remove the need for a hand-selected number of contrasts or any atom at all. I expect a proof using triangle inequalities rather than conditioning on the feedback inputs.
+
+### A long balance, one pass
+
+Use scalar $Y_i=y_i/x_i=\theta_i+e_i$, $\theta_{i+1}=\theta_i+\eta_i$, with $0<c\le |x_i|\le C$ chosen from the past, $e_i=\epsilon_i/x_i$, independent normal innovations $\epsilon_i,\eta_i$ of variances $r>0,d\ge0$. Inputs can use the whole previous observed record and independent randomness with a common known feedback law. Birth is independent of the shocks. Compare to the conditional-mean reader knowing both scales on that same life, Gaussian birth with finite positive variance independent of the scales. Loss is excess expected squared error of the level at each read. Prediction before the next measurement gives the same total up to an endpoint, since both predictors carry their posterior means forward. Bounded input factors also allow predicting the observed answer. Comparison of two policies visiting different states needs the extra arguments of the preceding sections.
+
+Drop the initial difference against an arbitrary origin. Then $S=\sum_{i=2}^n(Y_i-Y_{i-1})^2$, $J=\sum_{i=3}^n(Y_i-Y_{i-1})(Y_{i-1}-Y_{i-2})$, $U=\sum_{i=1}^n x_i^{-2}$. With these endpoints use $d_s=(S+2J)/n$, $r_s=-J/U$. The endpoint convention costs $O(1/n)$ in every fixed moment norm. The earlier balance argument gives $O(n^{-1/2})$ errors in every such norm, uniformly over compact scale sets. Indeed all terms are polynomials in the last few bounded-moment shocks with predictable bounded multipliers. Subtract the conditional variances from the squares and group cross products by their latest shock to get martingale sums, with only a bounded number of endpoint terms.
+
+Keep $H_i=\sum_{j\le i}Y_j$ and the three running totals $\sum H_i^2,\sum i H_i,\sum i^2$ (the last is known from age). Form
+$$
+ Q_n=\sum_{i=1}^n(H_i-iH_n/n)^2,\qquad
+ A_n=\frac{(n^2-1)(2n^2+7)}{180},\qquad D_n=Q_n/A_n.
+$$
+The expression for $A_n$ is the trace of the square of the tied-down covariance $K_{ij}=\min(i,j)-ij/n$, $1\le i,j<n$. Indeed each drift increment $\eta_j$ contributes $-K_{ij}$ to the tied-down sum. Thus $\mathbb E Q_n=d A_n+r\sum_j \mathbb E[x_j^{-2}]\sum_i(1_{j\le i}-i/n)^2$ by martingale orthogonality, also with feedback. For direct observations the second term is $r(n^2-1)/6$. The formula follows by summing the diagonal squares and twice the strict triangle, or summing $j^2(n-i)^2/n^2$ for $j\le i$ with diagonal counted once. This adds only **three scalar totals** beyond age and the short balances. A numerically centered equivalent uses $B_i=H_i-iH_n/n$ at the present age, $Q=\sum B_i^2$ and $L=\sum i B_i$. When the running average increases by $a$, every old $B_i$ changes by $-ia$, and the new one is zero. Hence update $Q\gets Q-2aL+a^2\sum i^2$, $L\gets L-a\sum i^2$ using the old sums. The running average itself is the third number.
+
+**Checks of the scale.** At $d=0$, $\|D_n\|_p=O(n^{-2})$ for every finite $p$, since each tied-down measurement sum has norm $O(\sqrt n)$ by bounded predictable Gaussian variances. For fixed $d>0$ the level of $D_n$ is order $d$, with fluctuations that need not vanish. Yet for every fixed $p$,
+$$
+ \Pr_{d,r}(D_n\le d/u)\le C_p u^{-p},\qquad
+ 1\le u\le\sqrt{d n^2},\quad d n^2\ge 1
+$$
+for bounded $r,d$ and large enough $n$ depending on $p$. To see this, separate the drift and measurement vectors before taking the squared norm. In units $\sqrt{d A_n}$, the measurement vector has $L^k$ norm $O_k((dn^2)^{-1/2})$. Its chance of exceeding $1/\sqrt u$ is $O_k(u^{-k/2})$. For the drift alone, $K$ has eigenvalues $[4\sin^2(\pi j/(2n))]^{-1}$ by multiplying by the tridiagonal second difference and using the sine addition formula. Each of the first fixed $k$ eigenvalues is at least $n^2/(\pi k)^2$. Independent normal coordinates of the drift therefore give probability at most $C_k u^{-k/2}$ of norm at most $2/\sqrt u$ in these units. Take $k\ge2p$. No conditioning on the input sequence or independence between the two vectors is used.
+
+**Local price.** No record, even with unbounded memory, resolves the variance on a uniformly finer local scale. At fixed $r$, condition on the same initial level. Integrate over an independent path of normal displacements of variance $d$ per step in the alternative likelihood. Jensen's inequality gives pointwise
+$$
+ \log (p_{d,r}/p_{0,r})\ge -d\sum_i (i-1)x_i^2/(2r)\ge -C^2dn(n-1)/(4r).
+$$
+The inputs on a record are fixed when evaluating both likelihoods, even for feedback. The same inequality holds after integrating over the common birth law. For $d=c_*/n^2$ with fixed $c_*>0$, the two laws thus overlap by at least a positive constant. The sum of absolute estimation errors integrated under the two laws is at least their separation times that overlap. This prices a neighborhood of zero, not pointwise risk on the single known body $d=0$. For the standard deviation $\sqrt d$ the matching scale is $1/n$.
+
+**Rival for pay before deriving the posterior.** I expect an ordinary Bayes posterior on just $(S,J,U,Q)$ to achieve all fixed moment rates for $d$ without an atom, or with a genuine atom at zero. I expect its likelihood to be computationally costly under feedback. I will compare it to a cheap continuous approximation using the maximum-entropy law for a scale with a given mean.
+
+### An honest posterior for just the retained evidence
+
+Allow a proper bounded prior density on a compact rectangle $[0,d_{\max}]\times[r_{\min},r_{\max}]$, $r_{\min}>0$, with a positive lower bound locally at the truth. It may also have an atom on $d=0$ with a bounded conditional density for $r$ bounded below by a positive constant near the true noise. These are conditions for this theorem, not ranges required by the inexpensive rule below. Use the exact conditional law $\Pi_n$ of $(d,r)$ given the four retained statistics and age. This is a posterior for the information in the statistics, not the posterior for all previous observations. At each age the statistics can be updated directly. The recursive state includes the preceding level and difference and the auxiliary running totals above. Their joint likelihood in general depends on the feedback law. This argument gives an existence and memory result. It does not give a cheap evaluation of that likelihood, and proposes no integration by drawing trajectories.
+
+Write $(d_*,r_*)$ for the truth and $a_n=n^2$ at $d_*=0$, $a_n=\sqrt n$ otherwise. For every fixed finite $p$,
+$$
+ \mathbb E_*\int \left(a_n|d-d_*|+\sqrt n|r-r_*|\right)^p\,d\Pi_n=O_p(1),
+ \tag{5}
+$$
+where the bound is deterministic with a constant depending on $p$ and the body. Here are details to avoid attributing a full-likelihood rate to a lossy summary without proof.
+
+1. Put $v_n$ equal to prior mass of the unit box in the two scaled coordinates, using a sufficiently small fixed radius. On this box the inverse first moment under the truth of each likelihood ratio against truth is uniformly bounded for large $n$. At positive drift reveal the initial level, latent increments and observation errors in the comparison. For one centered normal of true variance $v$ and alternative $w$ the inverse moment is $w/\sqrt{v(2w-v)}$ for $2w>v$. The product over observations and increments is bounded because $|w-v|=O(n^{-1/2})$ and the log has zero first derivative at equality. At zero drift first compare $(d,r)$ to $(0,r)$ by the pathwise Jensen bound, then compare noise alone by the normal calculation. Passing to a statistic takes conditional expectations of likelihood ratios and can only improve this inverse bound by convexity. Averaging over the box preserves it too.
+2. Let $R$ be a dyadic radius at least a fixed large constant. The shell with maximum scaled coordinate between $R$ and $2R$ has prior mass at most $C R^2 v_n$. For an atom at the null and positive truth, a shell reaching the atom already has $R\ge c\sqrt n$, which suffices. At positive truth use the event that both short estimates are within $R/(3\sqrt n)$ of truth. Its complement at truth and its probability anywhere on the shell are $O_k(R^{-k})$ for every $k$ by the moment bounds. At zero use the same test for $r_s$ and require $n^2D_n\le\sqrt R$. The null tail is again of every polynomial order. For alternatives with $n^2d\ge R$, this last event implies $D_n\le d/\sqrt R$ and the small-ball bound applies. These events are proof devices only.
+3. Let $L_B$ be the prior integral of summary likelihood ratios on a shell, $L_0$ the prior **average** ratio on the local box and $E$ the event in step 2. Posterior shell mass is at most $\min(1,L_B/(v_n L_0))$. Its expectation is at most
+$$
+ \Pr_*(E^c)+
+ \left(\mathbb E_*[1_E L_B]/v_n\right)^{1/2}
+ \left(\mathbb E_*[1/L_0]\right)^{1/2}
+$$
+by Cauchy. The first expectation in parentheses is at most $C_k R^{2-k}$ by integrating the shell probabilities from step 2. Summing with weights $(2R)^p$ proves (5).
+
+The distinction between retained and full evidence is substantive. Even with direct observations, known noise and Gaussian independent increments, the differences alone have covariance $dI+rL$ with $L$ tridiagonal, diagonal two and neighboring entries minus one. Its eigenvalues are distinct. The log likelihood depends on the squared projections $z_j^2$ in that basis through $\sum z_j^2/(d+r\lambda_j)$. The likelihood ratio for two difference records is independent of $d$ only when every squared projection agrees, by distinct poles. Thus a continuous pointwise likelihood-sufficient summary for this experiment must be one-to-one on the positive orthant of the transformed record, requiring at least $n-1$ real coordinates by invariance of domain. This statement excludes arbitrary discontinuous encodings and concerns exact sufficiency, not the smaller summary needed for rates.
+
+### What averaging the gain buys
+
+Keep **one** posterior mean $m$ of the level in the working filter and one working variance $p$, initialized by the birth law. The previous row's scale belief supplies, for the new known $x_i$,
+$$
+ R=r/x_i^2,\qquad k(d,r)=\frac{p+d}{p+d+R},\qquad
+ K_i=\int k\,d\Pi_{i-1},\qquad
+ m\gets m+K_i(Y_i-m),\qquad p\gets\int R k\,d\Pi_{i-1}.
+ \tag{6}
+$$
+Omit movement before the first observation. This is a common-state approximation, **not** the posterior mean obtained from a separate filter for each parameter. In particular it does not propagate the between-mean variance of an exact mixture. A precise conditional-mean claim for the whole record would be wrong. The result is a pay guarantee for (6). The scales can depend on every earlier noise, and $K_i$ is predictable before the current observation.
+
+At $d_*>0$ the earlier scalar tracking proof applies directly. At the true scales, the map $p\mapsto R(p+d_*)/(p+d_*+R)$ contracts uniformly since $R$ is bounded and $d_*>0$. Moving the scales costs at most $|d-d_*|+|r-r_*|/x_i^2$ by the two derivatives. Hence the difference from the oracle variance, and then the difference of the gains, are $O(i^{-1/2})$ in each fixed moment norm by (5). The new oracle innovation is centered with uniformly bounded conditional second moment. The mean difference $b_i$ from the oracle obeys
+$$
+ b_i=(1-K_i)b_{i-1}+(K_i-K_i^*)\nu_i.
+$$
+The new term has second norm $O(i^{-1/2})$. Outside probability $O(i^{-8})$ the old multiplier is bounded below one by a fixed margin, by the sixteenth moment bound. Its exceptional contribution to the second norm is $O(i^{-1})$ by Hölder and the crude fourth norm $O(i)$ from summing innovations. Thus $\mathbb E b_i^2=O(1/i)$. Conditional orthogonality identifies this as the exact excess risk.
+
+At $d_*=0$, let $R_-,R_+$ be uniform positive bounds on the measurement variances across the belief and rows. Put $F_R(p)=Rp/(p+R)$ and $\bar d_i=\int d\,d\Pi_{i-1}$. Then $p_i\le F_{R_+}(p_{i-1})+\bar d_i$. Start halfway through a prefix with arbitrary variance. Iterating $F_{R_+}$ alone leaves at most $R_+ /\lfloor i/2\rfloor$ by adding reciprocals, and each added drift costs at most itself. Hence $\|p_i\|_k=O(1/i)$ for every fixed $k$ by (5). The normalized mean error $u_i=(m_i-\theta)/p_i$ satisfies
+$$
+ u_i=\alpha_i u_{i-1}+\beta_i e_i,\quad
+ \alpha_i=(1-K_i)p_{i-1}/p_i\in[0,1],\quad
+ \beta_i=K_i/p_i\le1/R_- .
+$$
+Indeed $R k=(p+d)(1-k)\ge p(1-k)$ pointwise. By conditional centering and the Gaussian fourth moment, $\mathbb E u_i^2=O(i)$ and $\mathbb E u_i^4=O(i^2)$ by induction. Cauchy gives $\mathbb E(m_i-\theta)^2=O(1/i)$. Thus the common reader costs **at most logarithmic total excess at both zero and each fixed positive drift**. This is total error at zero and excess over the known-scale reader at positive drift. The earlier integrated lower bound for positive drifts forces logarithmic worst-case excess there. A uniform logarithmic constant through all shrinking positive drifts has not been shown.
+
+**Rival before making (6) cheap.** Enforce the original total $nd+2Ur=S$ inside the belief. Then only one scalar density is needed. I expect a product of an exponential long-balance law and a normal short-balance law, restricted to the feasible interval, to have the same moment orders as (5) despite using overlapping evidence. The main danger is tiny predicted noise at the upper endpoint. I will check that separately.
+
+### A computable version with one continuous density
+
+Once the first difference exists put $s=S/n$, $b=d_s$, $D=D_n$ as above. The following is a **generalized belief**. It is not a factorization of the true likelihood. No atom, switch, candidate drift list or tuned time scale is needed.
+$$
+ \boxed{\quad
+ \pi_n(d)\ \propto\ \exp\!\left(-\frac dD-\frac{n(d-b)^2}{4s^2}\right),\qquad
+ 0\le d\le s,\qquad r(d)=\frac{n(s-d)}{2U}.
+ \quad} \tag{7}
+$$
+Use (6) with this law, formed before seeing the next label. For a defined start before a difference exists one can initialize the level at its first observation, use the running average until the first difference arrives and take any finite nonnegative working variance there, including zero. $Q,S>0$ almost surely from the first difference under the stated noise assumption. In the deterministic all-identical case they both vanish and the fitted scale law collapses to zero, outside the positive-noise theorem.
+
+The first factor is the maximum-entropy density on nonnegative change with mean $D$ before the feasibility restriction, since relative entropy to that exponential is nonnegative. The long estimate has only $O(n^{-2})$ upward bias, which supplies a nonzero uncertainty scale even on a stationary body. The second factor treats the short balance as a noisy estimate with variance $2s^2/n$, matching the asymptotic $8r^2/n$ for direct observations at zero. Elsewhere this is an approximation. These choices are not uniquely forced. Any fixed positive multiple in that short variance gives the rates below. The restriction and $r(d)$ enforce the observed total exactly. There is one truncated normal with center $b-2s^2/(nD)$ and variance $2s^2/n$ before truncation. The two expectations in (6) are deterministic scalar integrals over this same law, not draws or separate training paths. For implementations the density can be evaluated relative to its constrained maximum. The results below are for exact integrals.
+
+**Proof of the two moment orders for (7).** All moment statements are for sufficiently large age depending on the requested fixed power. Constants may depend on the body.
+
+* $s$ and $1/s$ have bounded moments of each fixed order. The upper claim follows directly from the increments. For the lower tail each difference conditional on the history including the current latent level has a density bounded by a fixed constant, since the measurement variance is bounded below. Iterating the resulting density bound and using the volume of a ball of squared radius $nz$ in $n-1$ dimensions gives $\Pr(s<z)\le(C\sqrt z)^{n-1}$ for small $z$. Also $S\le16Q$, since each difference is a second difference of the tied-down sums, including the two zero endpoints. Hence $D\ge c s/n^3$.
+* At zero, put $\sigma^2=2s^2/n$. For the density (7),
+$$
+ \bar d\le C D\left(1+(b_+/\sigma)^2\right).
+$$
+If $b\le\sigma^2/(2D)$ the ratio to an exponential of mean $2D$ is decreasing on the half-line, including truncation. Thus $\bar d\le2D$. Otherwise a normal centered at most at $b$ restricted to positive values has mean at most $b+C\sigma$ for $b>0$, and upper truncation only reduces it. Use $\sigma^2<2Db$. The balance errors and the lower-tail bound on $s$ give bounded moments of $b/\sigma$ at zero. Thus $\|\bar d\|_p=O(n^{-2})$ by Hölder. The same argument for any fixed positive integer power gives $\mathbb E\int d^k\,d\pi_n=O_k(n^{-2k})$ by exponential and truncated normal moments.
+* At fixed positive drift, $1/D$ has bounded moments of every fixed order. The small-ball bound controls levels up to $u=\sqrt{dn^2}$. Beyond this, use the deterministic $1/D\le C n^3/s$ and Hölder on the event of probability smaller than any negative power at that cutoff. Therefore the shift $\sigma^2/D$ is $O(1/n)$ in every fixed moment norm. The distance from the shifted center to the true $d$ is $O(n^{-1/2})$ in those norms, and $s-d$ is bounded below by a positive constant except with probability of every negative polynomial order by the short estimates and bounded inputs. On the event the center is inside the interval, truncation only reduces absolute centered moments of the normal (the retained fraction of the two signs decreases with radius). On its exceptional complement bound by $s+d$. This proves the positive-drift rate. Finally $r(d)-r_*=r_s-r_*+n(b-d)/(2U)$ gives the claimed noise rate at both truths.
+
+**Endpoint control for (6).** At positive drift the former proof needs no support bounds on the estimates. Differences of variance updates are controlled by the derivative bounds, and gain differences by local smoothness near the truth and the trivial bound one away from it. At zero, use $R\le C s$ for each belief. On the last half of a prefix the maximum of $s$ has bounded moments, since $s=d_*+2r_*U/n+O_{L^k}(n^{-1/2})$ for arbitrarily high $k$. Thus the same halfway comparison gives $\|p_i\|_k=O(1/i)$.
+
+For a lower bound on $p_i$, in coordinate $v=d/s$ the absolute log derivative of (7) is bounded by $C n^3$, since $|J|\le S$ and $D\ge c s/n^3$. Its normalized density is at most $C' n^3$ by integrating a one-sided interval of length $c'/n^3$ from a mode. Therefore $\int\min(v,1-v)\,d\pi_n\ge c''/n^3$. Pointwise $R k\ge\min(d,R)/2$, giving $p_i\ge c s/n^3$ for $i=n+1$ independent of the previous variance. On $v\le1/2$ one also has $R\ge c s$, hence
+$$
+ \beta_i\le C/s+C n^3\pi_n(v>1/2)/s .
+$$
+At zero this has bounded fixed moments by the arbitrarily high posterior moment bounds for $d$ and inverse moments of $s$. In the normalized-error proof $\beta_i$ is predictable. In the fourth-moment recursion the mixed term is at most $C(\mathbb E u_{i-1}^4)^{1/2}$ by Cauchy, still giving $O(i^2)$. Start this argument at a fixed sufficiently large index to have the needed inverse moments. The mean then has finite moments by convexity of all preceding updates, and the variance lower bound at that index suffices. This proof index does not change any update. Thus (7) also achieves logarithmic excess at both truths under scalar feedback. In particular this result needs no unknown numerical prior bounds.
+
+**What was essential.** A posterior is sufficient but the point/nonpoint diagnosis is too strong. Even replacing (7) by its two means in (6) has the same orders. The zero-drift proof uses the small $O(n^{-2})$ mean change and the same endpoint bounds (or concavity of $Rp/(R+p)$ for the variance lower bound). The failure in 343 is that its raw evidence resolves only $n^{-1/2}$ in change and passes its positive excursions to certainty. The long balance is the new information. At fixed positive drift the short balances stay essential to the argument. I have no lower bound of three additional registers among arbitrary online encodings.
+
+**Rival before extending to shared matrix facts.** With predictable vector inputs I expect tying down the *score* by the final least-squares solution to restore the long balance without observing coefficient levels. The obstacle is that the weights of the walk can be chosen by feedback. I expect uniform block coverage to prevent hiding the walk. I also expect that one full shared covariance can average the gains in (6) without paying a new power of time, although the matrix analogue of the normalized mean recursion need not contract in Euclidean norm. I will use the posterior covariance as the metric.
+
+### One shared matrix
+
+Use $M$ inputs, $q$ simultaneous outputs, common scalar noise and drift after a fixed whitening of output units. Let the coefficient matrix walk by independent normal entries of variance $d$ and the observations have independent normal errors of variance $r$ after whitening. Birth columns are independent Gaussian with common positive definite covariance, independent of the shocks and scales. Feedback uses only observed history and independent randomness. This also describes a known correlated output shape shared by all three covariances. For a supplied fixed linear use of the outputs one may instead take that contraction at the outset, provided the conditional model for the contracted observation given **all** feedback inputs and data holds. Using a single common ratio for arbitrary unequal output ratios is still subject to the earlier sharing price. Assume fixed dimension, bounded nonzero input norms bounded away from zero and a uniform positive Gram bound on every fixed-length block as in 341. Inputs are predictable. This section uses **full shared certainty**, with no assertion for the harmonic truncation.
+
+Use the two 343 projection vectors per output and pool their $S,J$ by averaging. Take $s=S/(Mn)$ and $b=(S+2J)/(Mn)$, $r_s=-J/U$. The fixed-block projection argument gives the short rates with all fixed moments, uniformly on compact sets of scales. For the long balance put
+$$
+ G_i=\sum_{j\le i} x_j x_j^T,\qquad B_i=\sum_{j\le i} x_j y_j^T,\qquad
+ W=G_n^{\dagger}B_n,\qquad Q=\sum_{i\le n}\|B_i-G_i W\|_F^2 .
+$$
+Use normalized $x_j,y_j$ divided by $\|x_j\|$ together here if desired. This changes only bounded factors in the proof. Besides $G_n,B_n$, keep $\sum G_i^2,\sum G_i B_i,\sum\|B_i\|_F^2$. Expanding the square computes $Q$ from these totals. Thus the long evidence uses $O(M^2+Mq)$ numbers. It is not free when the old certainty has only a few directions. For direct scalar observations it reduces to the preceding bridge. Normalize $D=Q/(q M A_n)$ for unit rows. The constant is exact in the scalar unit case only. The rate proof requires only the order $n^4$ normalization.
+
+**Why feedback cannot hide the long displacement under block coverage.** At zero, writing $E_i=\sum_{j\le i}x_j\epsilon_j^T$, the residual equals $E_i-G_iG_n^{-1}E_n$ once the Gram is invertible. The norm of each noise sum is $O_{L^p}(\sqrt n)$ and the matrix multiplier is uniformly bounded. Thus $D=O_{L^p}(n^{-2})$. At positive $d$ write $Z_i=\Theta_i-\Theta_1$, $V=W-\Theta_1$. Suppose $D\le d/u$ for $1\le u\le\sqrt{dn^2}$. For any $k$ fixed disjoint subintervals around distinct fixed interior times $t_j=\lfloor j n/(k+1)\rfloor$, take length $h=\lfloor n u^{-1/4}\rfloor$ times a small constant depending only on $k$, rounded to integers. These lengths go to infinity uniformly in the indicated range. Within the first and last quarters of each interval there are endpoints with residual norm at most $C_k n^2\sqrt{d/(uh)}$ by the bound on the sum of squares. On the block between them the Gram minimum is at least $c h$. Subtract the two residuals and use bounded inputs to get
+$$
+ \frac{\|Z_{t_j}-V\|_F}{\sqrt{dn}}
+ \le C_k\left[u^{-1/2}(n/h)^{3/2}
+ +\max_{i\text{ in interval}}\frac{\|Z_i-Z_{t_j}\|_F}{\sqrt{dn}}
+ +\frac{\max_{i\le n}\|E_i\|_F}{h\sqrt{dn}}\right].
+$$
+The first term is $O_k(u^{-1/8})$. The second has every fixed moment norm $O_k(u^{-1/8})$ by Gaussian walk scaling and the maximal inequality. The last has moment norms $O_k(u^{1/4}/\sqrt{dn^2})=O_k(u^{-3/4})$. Thus outside a set of probability $O_{k,p}(u^{-p})$ all $k$ values are within $C_k u^{-1/16}$ in scaled units of the **same** matrix, by taking high moments. Their $k-1$ consecutive differences contain independent centered scalar normals with variances bounded below in these units. The probability all are that small is at most $C_k u^{-(k-1)/16}$. Taking $k$ large for the desired power proves the same small-ball result. Only the proof uses intervals. At zero the likelihood comparison uses the same Jensen argument with total expected squared displacement $qd\sum_i(i-1)\|x_i\|^2$. At positive drift the full-data normal ratios merely have more factors. Hence the coarsened posterior theorem (5) extends to the shared matrix.
+
+**Expected-gain result in matrix form.** For the compact-prior coarsened posterior, use the old common matrix $P$ and take posterior expectations over
+$$
+ C=P+dI,\quad K=Cx/(r+x^TCx),\quad F=I-Kx^T,\quad H=FC .
+$$
+Write $P_i=\mathbb E_\Pi H$, $\bar K_i=\mathbb E_\Pi K$ and update all means with $\bar K_i$. All scales are based on observations through the preceding row. Expectations here condition only on the retained evidence. The same theorem holds for any other approximate belief with (5) supported inside fixed true model bounds $0\le d\le d_{\max},\ 0<r_{\min}\le r\le r_{\max}$. This is a sufficient assumption on the belief, **not** a requirement to clip estimates to numerical bounds in the scalar method.
+
+Here are details for the matrix price. Let $\bar F_i=I-\bar K_i x_i^T$. The identity
+$$
+ H=F P F^T+dFF^T+r KK^T
+$$
+gives $P_i\succeq\bar F_iP_{i-1}\bar F_i^T+r_{\min}\bar K_i\bar K_i^T$ by convexity of the quadratic forms. In particular the old error contracts weakly in the norm from $P_i^{-1}$ and a new unit of noise adds at most $1/\sqrt{r_{\min}}$ in this norm. Also $P_i^{-1}\preceq P_{i-1}^{-1}+x_ix_i^T/r_{\min}$ by the inverse formula before averaging. The forward covariance is bounded above by applying the same Kalman update at $\bar d_i,\bar r_i$ by concavity. Indeed in each direction the posterior variance is the infimum over scalar multipliers of the observation of a quadratic cost affine in the covariance and noise inputs. This update preserves covariance order. Iterating from any old covariance and keeping the **realized** inputs and scales fixed in the algebra gives an upper bound on any final directional variance from the error cost of a linear estimate on the last $m$ rows. This is the least-squares property obtained by successive elimination of scalar innovations, with no assumption that the actual adaptive conditional law equals a fixed-design experiment. In particular ordinary least squares on those rows eliminates the starting level, has noise cost $O(1/m)$ under block coverage and pays at most $C\sum_{j\text{ in tail}}\bar d_j$ for drift. Each intervening increment has multiplier bounded by the inverse tail Gram times a partial Gram, of bounded norm. With $m$ a fixed covering block this gives a deterministic uniform upper bound. At zero use the last half instead and (5) to get $\|P_i\|_{L^p}=O(1/i)$ for every fixed $p$.
+
+For $d_*=0$ write $u_i=P_i^{-1}(m_i-\Theta)$, with $m_i$ the full mean matrix. Its old multiplier is
+$$
+ P_i^{-1}\bar F_i P_{i-1}
+ =I-\bar d_i P_i^{-1}+P_i^{-1}\mathbb E_\Pi[dK]x_i^T.
+$$
+The final term has $L^p$ norm $O(i^{-2})$ since $\|P_i^{-1}\|\le Ci$, $\|K\|\le C(\|P_{i-1}\|+d)$ and (5) supplies all fixed moments. The middle subtraction has norm $O_{L^p}(1/i)$ and is positive semidefinite before subtraction. Thus the old multiplier has norm at most $1+i^{-3/2}$ except on a predictable event of probability smaller than any inverse power. The noise multiplier $P_i^{-1}\bar K_i$ has bounded $L^p$ norms by the same estimates. On exceptional events all needed moments of $u_i$ grow at most polynomially by the preceding metric contraction with bounded noise multiplier in that metric and the inverse bound. Hence Hölder makes their contribution summable to any fixed power. Expanding the conditional fourth power of the Frobenius norm of the new error, odd noise terms vanish and Cauchy bounds the mixed term. With $a_i=\mathbb E\|u_i\|_F^4$ this gives $a_i\le(1+C i^{-3/2})a_{i-1}+C\sqrt{a_{i-1}}+C$. The finite product and induction give $a_i=O(i^2)$. As in the scalar proof $\mathbb E\|m_i-\Theta\|_F^2=O(1/i)$.
+
+For $d_*>0$, write $H_i^*(P),F_i^*(P)$ for the covariance and error map evaluated at the true scales. The exact difference formula is
+$$
+ H_i^*(P)-H_i^*(Q)=F_i^*(P)(P-Q)F_i^*(Q)^T ,
+$$
+by subtracting the two inverse formulas. All evaluated matrices and gains are bounded. The one-step error $P_i-H_i^*(P_{i-1})$ and the corresponding gain error at the same argument are $O_{L^p}(i^{-1/2})$ by (5) and smoothness. At the true scales $F_i^*(P) P F_i^*(P)^T\preceq \gamma H_i^*(P)$ for $\gamma<1$ since $P\preceq\gamma(P+d_*I)$ for uniformly bounded $P$. The true update is also uniformly positive definite. Thus for a sufficiently small fixed tolerance on the one-step errors, $F_i^*(P_{i-1})$ and $\bar F_i$ both contract by a fixed factor below one in the successive $P_{i-1}^{-1},P_i^{-1}$ metrics. For the oracle the same holds without tolerance. Over the last half-prefix all tolerances hold except on an event smaller than any inverse polynomial by the high moments. The product bounds in Euclidean norm then decay geometrically, starting one row inside that half so both endpoint metrics have bounded condition. Apply the difference formula to telescope the covariance errors with a geometric weight on each one-step error. On the exceptional event use bounded covariances. This proves $O_{L^p}(i^{-1/2})$ for the full covariance difference and hence also for the gain difference. The mean difference follows from the same geometric products applied to gain differences times oracle innovations. On the exceptional event the metric contraction and $\|P_i^{-1}\|\le Ci$ give polynomial moment bounds also with drift, sufficient by Hölder. Orthogonality gives logarithmic total excess.
+
+[LongBalance.lean](LongBalance.lean) checks the three-total recentering identities, exact triangle normalization, normalized scalar inequality, reciprocal update and shifted normal kernel. The statistical and matrix results are by hand. The exact posterior costs unknown computation under feedback. The explicit formula (7) and its endpoint proof above are scalar. For the matrix case the long score is directly computable and the expected-gain theorem as stated uses a bounded model support. I have not established the same endpoint control for unrestricted matrix quadrature at singular early rows.
+
+**Rival for a cheap bounded-model matrix belief.** I expect the endpoint issue above to disappear on a supplied physical prior rectangle. Enforcing $ndM+2Ur=S$ exactly can leave the rectangle empty. Instead use both short estimates with their own sampling uncertainties inside the prior. The price is a genuine prior support assumption, not a hand-set decision threshold.
+
+For the stated rectangle, take the uniform density on it times
+$$
+ \exp\!\left(-d/D-\frac{n(d-b)^2}{4s^2}
+                 -\frac{n(r-r_s)^2}{2(S/U)^2}\right).
+$$
+Use the short terms when defined and the long term once $Q>0$ is available. This is a pair of independent truncated normal integrals for this approximate belief. The dependence of the three summaries prevents calling it the exact posterior. It satisfies (5). Indeed $s$ and $S/U$ are between fixed positive constants outside events smaller than every inverse polynomial by the short moments. On that event the ordinary truncated normal argument bounds the noise error by $|r_s-r_*|+O(1/\sqrt n)$ in every conditional moment norm. To see the bound when a center lies outside the interval, the distribution of distance from its nearest endpoint is stochastically dominated by a half-normal of the untruncated scale by the decreasing density ratio. For positive $d_*$ the event $D<n^{-1/2}$ is smaller than every inverse power by the matrix small-ball bound, so the center shift is $O(1/\sqrt n)$ on its complement. At zero use the same exponential argument as (7). Exceptional events cost at most the finite parameter diameter. This gives a directly evaluable matrix version under the support assumption. Integrating the gain and covariance still uses one common mean and one common covariance. It requires neither retained past rows nor a bank of filters.
+
+**Rival for necessity.** I expect *any* nonlinear rereading of $(S,J,U)$ alone to retain the $n^{-1/2}$ local lower bound at zero, even though a few more registers beat it. A weak central limit argument alone would not prove this, since small-scale structure might still separate the laws. I will check density overlap for those particular retained totals.
+
+Take $x_i=1$, known $r>0$ and the difference convention above. Here $U=n$ is deterministic. Put $c_j=\cos(\pi j/n)$, $\lambda_j=2-2c_j$. In the orthogonal sine coordinates already used for the tridiagonal covariance,
+$$
+ (S,J)=\sum_{j=1}^{n-1}(1,c_j)(d+r\lambda_j) Z_j^2
+$$
+with independent standard normal $Z_j$. This follows since the quadratic form for $J$ is $I-L/2$. Compare $d=0$ and $d=h/\sqrt n$ for any fixed $h>0$. Subtract the **same** null expectation, then divide the pair by $\sqrt n$. The means converge to $(0,0)$ and $(h,0)$. Both centered laws converge to a common nonsingular Gaussian by expanding the independent characteristic functions to second order. The limiting covariance is twice the integral on $[0,1]$ of the outer product of $(1,\cos(\pi u))$ times $[2r(1-\cos(\pi u))]^2$, positive definite because its directions span. The sum of third absolute moments after normalization is $O(n^{-1/2})$.
+
+For frequency $t\in\mathbb R^2$, each factor has modulus
+$$
+ [1+4(d+r\lambda_j)^2(t_1+c_jt_2)^2/n]^{-1/4}.
+$$
+A fixed positive fraction of indices have $\lambda_j$ bounded below and $|t_1+c_jt_2|\ge c\|t\|$, uniformly in $t$. For instance choose small intervals around $c_j=0$ and $c_j=-1/2$. At least one works by linear independence of the two central directions. Thus the product is bounded by $(1+c'\|t\|^2/n)^{-c''n}$, dominated for all $n\ge N$ by the expression at sufficiently large fixed $N$, integrable in two dimensions. Fourier inversion and dominated convergence give uniform convergence of densities, hence convergence in total variation by tightness. The limiting pair of normal densities has positive overlap. Therefore the worst of the two expected absolute errors in estimating $d$ from just $(S,J,U)$ is at least $c_h/\sqrt n$. For the same pair of alternatives the proof-only event $D>1/n$ separates them with both errors smaller than every inverse polynomial. At the null this follows from the moment bound. Under the alternative use the small-ball bound with $u=h\sqrt n$. This proves an actual local separation between these summaries and the long balance. It does not claim the same lower bound for arbitrary states carrying other information, nor a pointwise lower bound against the estimator that always says zero.
+
+**Evaluating the shared update.** Once per observed row put $v=Px$, $z=x^Tv$, $l=x^Tx$ and compute three scalar moments $I_j=\int d^j/(r+z+ld)\,d\Pi$ for $j=0,1,2$ and $\bar d=\int d\,d\Pi$. Then
+$$
+ \bar K=I_0 v+I_1 x,\qquad
+ P^+=P+\bar d I-I_0 vv^T-I_1(vx^T+xv^T)-I_2 xx^T .
+$$
+Thus quadrature involves only scalar integrands. The same expansion works on the single-variable density (7) in one dimension. If using only the means of (7), the mean of $d$ is $m+\sigma[\phi(-m/\sigma)-\phi((s-m)/\sigma)]/[\Phi((s-m)/\sigma)-\Phi(-m/\sigma)]$ with $m=b-\sigma^2/D$ and $\sigma^2=2s^2/n$. Here $\phi,\Phi$ are the standard normal density and distribution function. This identity is ill-conditioned in the tails if evaluated by literal subtraction. The precision claim is mathematical, not a floating-point test.
