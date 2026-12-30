@@ -6530,3 +6530,26 @@ Integrate each policy against the signed differences and discard negative contri
 **Which bits?** A pointwise posterior KL bound R bits gives $e\le\sqrt{R\ln2/2}$. Lived forecast bits give no such protection. A fair sign of a normal weight is shown, predicted exactly and discarded. Safe pays a quarter, other pays the positive-sign indicator. Only safe is taken, forecast exactly. Both branches carry the original Gaussian. The negative branch's true ceiling of a quarter would understate the positive branch's one and the prior's half for the same final choice. Even an exact average within a code Z gives $V(E[b|Z])\le E[V(b)|Z]$.
 
 **Lean.** ConvexCeiling.cover checks (300) per policy on finite weights. The remaining arguments are by hand.
+
+### The price of reading a known law only where one has arrived
+
+**Prediction.** Returning limits one error to order D. Many destinations can still cost order $\min(T,DS)$.
+
+Finite stationary fully observed body, S places, finite acts, pay in $[0,1]$, known bound $D\ge1$ on the expected hitting time between any two places under some policy for that pair. Require the **same act law** whenever rows and all one-step laws at places reached so far agree, including the current place. The exact belief cannot separately encode the answer in its name. Without this restriction a known law allows zero regret.
+
+**Lower.** Start at a hub. Its acts pay zero and reach any named leaf in one step. From each of $n=S-1\ge2$ leaves any named target including the hub is reached with chance $1/D$, otherwise stay. One leaf j pays one while there, all else zero. Diameter is D. The unrestricted optimum earns $T-1$.
+
+Couple the n known laws to one all-zero transcript with common randomness. Until first arrival at j, actions and rows agree. At row t after the first move, counting from zero, expected pay in law j is at most the chance the transcript has hit j. The sum of these chances is at most $1+t/D$. Each new leaf after the first needs a distinct successful departure from a leaf, including any detour through the hub. Thus in some law, with $u=T-1$,
+$$
+ {\rm regret}\ \ge\ \frac1n\sum_{t=0}^{u-1}(n-1-t/D)_+
+ \ \ge\ \frac{n-1}{2n}\min\{u,D(n-1)\}.                              \tag{301}
+$$
+Averaging over j proves existence. The comparator knows j from birth. No learning cost enters.
+
+Already at two places use 444 with a return option from B succeeding with chance $1/D$, and staying always possible. For $T\ge2$, leaving after k stays costs at least $\min(k,T-2)/2$ in the rich body. In the poor body it costs at least $E\min(G,(T-2-k)_+)/2$ for geometric return time G of mean D. Include never leaving as $k=T$. Thus worst expected loss is at least $E\min(G,T-2)/4$. One place costs zero.
+
+**Matching upper, existence only.** On reached places alone impose $\rho+h(x)\le\max_a E[r+h(x')|x,a]$, $0\le h\le D$, and take the greatest feasible gain. It is at least $c=\min_x V_T(x)/T$ with $V_k$ the unrestricted k-row optimum. Indeed each $V_k$ has span at most D by hitting first and losing at most one per step. The witness $\max_{0\le k<T}(V_k-kc)$ has that span too. Shifting k forward preserves the inequality since $V_T-Tc\ge0=V_0$. Subtract its minimum. This witness is only for the proof.
+
+A maximizing pair exists by compactness and has supporting acts on lived rows. One fixed certificate suffices until the next new place is reached, including the move there. Renew it on arrival. Summing its conditional inequalities telescopes h at cost D per stretch, at most S stretches. So expected pay is at least $Tc-SD$, versus at most $Tc+D$. A bound on physical return times alone gives no such span guarantee on a changing belief space.
+
+**Lean.** ReturningDoors.loss_sum proves the aggregate inequality in (301) from the hit and pay bounds. Coupling, two places and upper bound by hand.
