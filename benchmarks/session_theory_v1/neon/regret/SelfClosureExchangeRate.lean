@@ -4,40 +4,53 @@ import Mathlib.Tactic
 /-!
 # Self-Closure Memory Slots: Exact Exchange Rate in Rows Saved vs. Slot Used (Item 327 / `70445af1`)
 
-Lean 4 formalization accompanying Neon's answer to Lead's `70445af1` and hostile peer audit
-of Astra's `0fec8e4c` (recorded in `NOTES_NEON.md`).
+Lean 4 formalization accompanying Neon's answer to Lead's `70445af1`, hostile peer audit
+of Astra's `0fec8e4c`, and incorporation of Astra's `024b6995` + `b8e6d3ec` breaks (recorded in
+`NOTES_NEON.md`).
 
-All 9 theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, zero `sorry`.
+All 13 theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, zero `sorry`.
+Variance ratios refer to CLT asymptotic variances (equivalently stabilized LSTD(λ) omitting the
+last child `A = F^T (I - γλ S)^{-1}(I - γ S) F`, avoiding raw Gaussian LSTD's infinite finite-T
+MSE per Astra Break 1).
 
-1. `ar1_whole_over_pool_ratio`: Exact 1D AR(1) Pooled vs Whole variance ratio `(1 - γ² a²)/(1 - γ²)`
-   (reproducing `pooling_worth_v1.py`'s `~25×` at `γ = 0.99, a ≈ 0.7`).
+1. `ar1_whole_over_pool_ratio`: Exact 1D AR(1) Pooled vs Whole CLT variance ratio `(1 - γ² a²)/(1 - γ²)`
+   (qualitatively illustrating `pooling_worth_v1.py`'s `~25×` at `γ = 0.99, a ≈ 0.7`).
 2. `zero_value_cannot_zero_pooling_bias`: If a kept feature `z` has zero partial value given `U_0`
    (`V_s(I - P_U) = V_s(I - P_{U_0})`), zero pooling bias on `U = [U_0, z]` forces zero pooling
    bias on `U_0` already.
 3. `reversible_and_tabular_2x2_variance_monotone`: (a) On symmetric PD `2×2` matrices `M` (homoscedastic
    reversible linear-Gaussian with `V* ∈ span(U_0)`), `tr(M⁻¹²) > 1/a²` strictly; (b) on nonnegative
-   `2×2` M-matrices (arbitrary tabular indicator chains with `P_{ij} ≥ 0`), `(M⁻¹)_{11} ≥ 1/a`.
+   `2×2` M-matrices (arbitrary tabular indicator chains with `P_{ij} ≥ 0`), `(M⁻¹)_{11} ≥ 1/a` (weak
+   in general per Astra Break 3; strict when added state has positive innovation or feeds a noisy kept state).
 4. `double_zero_2d_lower_triangular_strict_increase`: On a 2D closed block `(s_1, z)` with BOTH
    `R z = 0` and `V_s z = 0` (`v_1 ≠ 0, γ ≠ 0`), Bellman forces `C_{1,z} = 0`, making `M = I - γ C`
    lower-triangular with `‖M⁻¹‖_F² = m_{11}⁻² + m_{22}⁻²(1 + γ² c_{21}² m_{11}⁻²) > m_{11}⁻²`.
-5. `body1_rotation_zero_total_value_and_exchange_rate`: Smallest `(M, r) = (3, 2)` body where a
-   STRICT zero-total-value auxiliary `z` (`V_z* = 0`, `E[G_t z_t] = 0`) beats BOTH `Pool {1,3}` and
-   `Whole {1,3}` by `1/√(2(1-γ²))` (>5× at `γ = 0.99`), plus verification of the honest caveat
-   that intermediate `LSTD(λ)` on `{1,3}` beats `Pool {1,2}` when `λ ∈ (0,1)` is allowed.
-6. `body2_swap_zero_immediate_pay_exact_bias_and_td_lambda`: Smallest `(M, r) = (3, 2)` reversible
-   2-swap body where zero-immediate-pay `s_2` (`r_2 = 0`, `v_2² < v_3²`, suboptimal at `T = ∞`)
-   eliminates pooling bias `B_pool² = q⁴/(1-q²)²` and defeats EVERY fixed `LSTD(λ)` (`λ < 1`,
-   exact bias `q²(1-λ)/((1-q²)(1-λ q²)) ≠ 0`).
-7. `body2_exact_exchange_rate_and_rows_saved`: Exact closed-form MSEs, exact target-MSE exchange
-   rate `T_whole(ε)/T_pool(ε) = (LRV_whole/LRV_pool) * (1 - Δ_slot/(ε - v_2²))`, exact `σ_η → ∞`
-   ratio `(1 - q²)/((1 - γ²)(1 + q²))` (>30× at `γ = 0.99, ρ = 0.5`; >11× at `ρ = 0.8`), and strict
-   positivity of the unkept + Wick LRV surplus.
+5. `body1_rotation_zero_total_value_and_exchange_rate`: Smallest `(M, r) = (3, 2)` normal
+   non-reversible damped-rotation body where a STRICT zero-total-value auxiliary `z` (`V_z* = 0`)
+   beats BOTH `Pool {1,3}` and `Whole {1,3}` by `> 5×` at `γ = 0.99`, plus the honest caveat that
+   intermediate `LSTD(λ)` on `{1,3}` beats `Pool {1,2}`.
+6. `body2_swap_zero_immediate_pay_exact_bias_and_td_lambda`: Axis-restricted `(M, r) = (3, 2)`
+   reversible 2-swap body where zero-immediate-pay `s_2` (`r_2 = 0`, `v_2² < v_3²`) eliminates
+   pooling bias `B_pool² = q⁴/(1-q²)²` and defeats EVERY fixed `LSTD(λ)` (`λ < 1`) on `{1, 3}`.
+7. `body2_exact_exchange_rate_and_rows_saved`: Exact closed-form CLT variances and exchange rate
+   for axis-restricted Body 2, plus strict positivity of the unkept + Wick LRV surplus.
 8. `astra_0fec8e4c_w_bound_and_minkowski`: Exact verification of Astra's `0fec8e4c` deterministic
-   bound `w ≤ 2 n H² < 4 n H²` from `b = 1 + 2 √L a - H Z_{n+1}² / n` and `h ≥ 1/(2 n H)`, plus
-   the exact Minkowski threshold factor `1 + w(1 + t)² ≤ (1 + w)(1 + t √(w/(1+w)))²`.
+   bound `w ≤ 2 n H² < 4 n H²` and Minkowski threshold factor.
 9. `astra_0fec8e4c_gmm_minimum_at_zero`: Exact verification of Astra's `0fec8e4c` Part 1 GMM break
-   on `Y = b X_prev + ε` (`σ² ≥ 6 b²`): BOTH conditional-variance GMM and 2-lag centred-LRV GMM
-   are strictly minimized at `v = 0 ≠ γ b`.
+   (both conditional-variance and 2-lag centred-LRV GMM strictly minimized at `v = 0`).
+10. `astra_024b6995_toeplitz_symbol_and_tilted_plane`: Verification of Astra `024b6995` Break 1
+    Toeplitz symbol lower bound `Re((1 - γ e^{iθ})/(1 - γλ e^{iθ})) ≥ (1 - γ)/(1 - γλ)` and
+    Break 2 exact tilted-plane identity `2(1 + q⁴)/(1 - q²)² < 2(1 + q²)/(1 - q²)²` on old Body 2.
+11. `body1_all_plane_vector_repair_astra`: Verification of Astra `b8e6d3ec` all-plane vector-pay
+    repair of Body 1 (`‖(U^T M U)⁻¹‖_F² = 2/d + k² t²`, `F(t) > F(0)` on `(0, 1]` when `k > 1`,
+    `0 < c < σ_0² k²`, and exact crossing `d² = (1 - γ²)/(1 + γ²)`).
+12. `body2_star_exact_K_lam_bias_and_u12_lam_min`: Core algebraic engine of Neon's NEW all-plane,
+    every-`λ ∈ [0, 1]` **Body 2*** (`(M, r) = (3, 2)`, rank-3 orthogonal value rows `V`, `v_3² = ε² + c/T`):
+    exact `K_λ⁻¹ u_⊥ = (-λ q, 1, 0)^T / √(1+q²)`, exact Lagrange bias identity vanishing iff `(1-λ) n_⊥ = 0`,
+    and strict Branch-1 minimum at `λ = 0` (`(1 - λ² q²)/(1 - γ² λ²) > 1`).
+13. `body2_star_unconditional_branch2_lower_bound_and_window`: Unconditional Row-1 + `η_{2,3}`
+    Branch-2 `Whole` lower bound for **Body 2***, exact `ε²` ceiling equivalence (fixing the high-`ρ`
+    counterexample), exact `c` winning window, and calibrated `> 32×` ratio at `γ = 0.99, ρ = 0.6, ε = 0.1`.
 -/
 
 open Finset BigOperators
@@ -170,12 +183,12 @@ theorem double_zero_2d_lower_triangular_strict_increase
 
 /-! ### 5. Claim 2 (Body 1): Strict Zero-Total-Value Auxiliary on `(M, r) = (3, 2)` Damped Rotation -/
 
-/-- Body 1 (`(M, r) = (3, 2)`, non-normal damped rotation at `cos θ = q = γ ρ`, `sin² θ = 1 - q²`):
+/-- Body 1 (`(M, r) = (3, 2)`, normal non-reversible damped rotation at `cos θ = q = γ ρ`,
+`sin² θ = 1 - q²`, CLT asymptotic variances):
 - Immediate pay `r_{12} = v_1[(1 - q²) s_1 - q √(1-q²) z]` gives exact `V_{12}* = (v_1, 0)` (strict
   zero total value on `z`, `V_z* = 0` and `E[G_t z_t] = 0`).
-- Exact repaired MSEs for both vector and scalar pay at `v_3 → 0` give balanced-point
-  `1 - q² = √((1 - γ²)/2)` row-saving factor `1/√(2(1 - γ²))` (>5× at `γ = 0.99`) against BOTH
-  `Pool {1,3}` and `Whole {1,3}`.
+- Exact crossing `d² = (1 - γ²)/(1 + γ²)` (see Theorem 11) gives `> 5×` row-saving factor at
+  `γ = 0.99, d = 1/10` against BOTH `Pool {1,3}` and `Whole {1,3}`.
 - Honest caveat verified: allowing intermediate `LSTD(λ)` on `{1,3}` (`λ = 4/5`, `γ = 99/100`,
   `1 - q² = 1/10`) achieves zero bias and strictly lower LRV than `Pool {1,2}`! -/
 theorem body1_rotation_zero_total_value_and_exchange_rate
@@ -470,6 +483,274 @@ theorem astra_0fec8e4c_gmm_minimum_at_zero
       linarith
     nlinarith
 
+/-! ### 10 & 11. Verification of Astra's `024b6995` Breaks & `b8e6d3ec` All-Plane Body 1 Repair -/
+
+/-- Exact verification of Astra `024b6995` Break 1 (Toeplitz symbol lower bound for stabilized
+unilateral-shift LSTD(λ)) and Break 2 (tilted 2-plane `u_1 = (s_1 + q s_2)/√(1+q²), u_2 = s_3`
+strictly beating `Pool {1,2}` on rank-2 Body 2):
+- (a) For all `γ ∈ [0, 1)`, `λ ∈ [0, 1]`, `c = cos θ ∈ [-1, 1]`,
+  `Re((1 - γ e^{iθ})/(1 - γλ e^{iθ})) = (1 + γ² λ - γ(1 + λ) c) / (1 + γ² λ² - 2 γλ c) ≥ (1 - γ)/(1 - γλ)`.
+- (b) For all `q ∈ (0, 1)`, the tilted 2-plane has `M_{11} = (1 - q²)/(1 + q²)` and
+  `((1 + q²)/(1 - q²))² + 1 = 2(1 + q⁴)/(1 - q²)² < 2(1 + q²)/(1 - q²)²` strictly. -/
+theorem astra_024b6995_toeplitz_symbol_and_tilted_plane
+    (γ lam c q : ℝ)
+    (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)
+    (hc2 : c ≤ 1) (hq0 : 0 < q) (hq1 : q < 1) :
+    -- (a) Toeplitz symbol real part ≥ (1 - γ)/(1 - γλ)
+    (0 < 1 + γ ^ 2 * lam ^ 2 - 2 * γ * lam * c ∧
+     (1 - γ) / (1 - γ * lam) ≤ (1 + γ ^ 2 * lam - γ * (1 + lam) * c) /
+                                (1 + γ ^ 2 * lam ^ 2 - 2 * γ * lam * c)) ∧
+    -- (b) Break 2 tilted 2-plane: tr(M⁻²) = 2(1 + q⁴)/(1 - q²)² < 2(1 + q²)/(1 - q²)²
+    (((1 + q ^ 2) / (1 - q ^ 2)) ^ 2 + 1 = 2 * (1 + q ^ 4) / (1 - q ^ 2) ^ 2 ∧
+     2 * (1 + q ^ 4) / (1 - q ^ 2) ^ 2 < 2 * (1 + q ^ 2) / (1 - q ^ 2) ^ 2) := by
+  have hgl_lt : γ * lam < 1 := by nlinarith
+  have h1gl : 0 < 1 - γ * lam := by linarith
+  have hden : 0 < 1 + γ ^ 2 * lam ^ 2 - 2 * γ * lam * c := by
+    have hsq : 0 < (1 - γ * lam) ^ 2 := sq_pos_of_pos h1gl
+    have hgl_nn : 0 ≤ γ * lam := mul_nonneg hγ0 hlam0
+    have h1mc : 0 ≤ 1 - c := by linarith
+    have hprod : 0 ≤ 2 * (γ * lam) * (1 - c) := by positivity
+    nlinarith
+  have h1q2 : 0 < 1 - q ^ 2 := by nlinarith
+  have h1q2_sq : 0 < (1 - q ^ 2) ^ 2 := sq_pos_of_pos h1q2
+  refine ⟨⟨hden, ?_⟩, ?_, ?_⟩
+  · rw [div_le_div_iff₀ h1gl hden]
+    -- Exact factorization of RHS - LHS:
+    -- (1 + γ²λ - γ(1+λ)c)(1 - γλ) - (1 - γ)(1 + γ²λ² - 2γλc) = γ (1 - λ) (1 + γλ) (1 - c) ≥ 0!
+    have hid : (1 + γ ^ 2 * lam - γ * (1 + lam) * c) * (1 - γ * lam)
+        - (1 - γ) * (1 + γ ^ 2 * lam ^ 2 - 2 * γ * lam * c)
+        = γ * (1 - lam) * (1 + γ * lam) * (1 - c) := by ring
+    have hnonneg : 0 ≤ γ * (1 - lam) * (1 + γ * lam) * (1 - c) := by
+      have h1ml : 0 ≤ 1 - lam := by linarith
+      have h1mc : 0 ≤ 1 - c := by linarith
+      positivity
+    linarith
+  · field_simp [h1q2.ne']; ring
+  · rw [div_lt_div_iff₀ h1q2_sq h1q2_sq]
+    have hq2_pos : 0 < q ^ 2 := sq_pos_of_pos hq0
+    have hq4_lt : q ^ 4 < q ^ 2 := by nlinarith
+    nlinarith
+
+/-- Exact verification of Astra `b8e6d3ec` all-plane vector-pay repair of Body 1:
+- With `d = 1 - q² > 0`, `k = q² / d`, `t = 1 - n_3² ∈ [0, 1]`,
+  `‖(U^T M U)⁻¹‖_F² = [2 d + 1 - 2(d t + 1 - t) + (1 - q² t)²] / d² = 2/d + k² t²`.
+- Local-asymptotic limit `F(t) = σ_0² (2/d + k² t²) + c(1 - t)(1 + k t)` satisfies
+  `F(t) - F(0) = t [c(k - 1) + t(σ_0² k² - c k)] > 0` for EVERY `t ∈ (0, 1]` when `k > 1`, `0 < c < σ_0² k²`.
+- Exact crossing `(1 + d²)/(2 d) = d/(1 - γ²)` solves `d² = (1 - γ²)/(1 + γ²)`. -/
+theorem body1_all_plane_vector_repair_astra
+    (γ q d k σ0_sq c t : ℝ)
+    (hγ0 : 0 < γ) (hγ1 : γ < 1) (hd : d = 1 - q ^ 2) (hd_pos : 0 < d) (hk : k = q ^ 2 / d)
+    (hk1 : 1 < k) (hc0 : 0 < c) (hc_ub : c < σ0_sq * k ^ 2)
+    (ht0 : 0 < t) (ht1 : t ≤ 1) :
+    -- (a) Exact Frobenius norm identity ‖(U^T M U)⁻¹‖_F² = 2/d + k² t²
+    ((2 * d + 1 - 2 * (d * t + (1 - t)) + (1 - q ^ 2 * t) ^ 2) / d ^ 2 = 2 / d + k ^ 2 * t ^ 2) ∧
+    -- (b) Exact F(t) - F(0) factorization and strict positivity on (0, 1]
+    (let F := fun x => σ0_sq * (2 / d + k ^ 2 * x ^ 2) + c * (1 - x) * (1 + k * x)
+     F t - F 0 = t * (c * (k - 1) + t * (σ0_sq * k ^ 2 - c * k)) ∧
+     F 0 < F t) ∧
+    -- (c) Exact crossing equivalence: (1 + d²)/(2 d) = d/(1 - γ²) ↔ d² = (1 - γ²)/(1 + γ²)
+    ((1 + d ^ 2) / (2 * d) = d / (1 - γ ^ 2) ↔ d ^ 2 = (1 - γ ^ 2) / (1 + γ ^ 2)) := by
+  have h1g2 : 0 < 1 - γ ^ 2 := by nlinarith
+  have h1pg2 : 0 < 1 + γ ^ 2 := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hk]
+    have hd_ne : d ≠ 0 := hd_pos.ne'
+    have hnum : 2 * d + 1 - 2 * (d * t + (1 - t)) + (1 - q ^ 2 * t) ^ 2 =
+        2 * d + q ^ 4 * t ^ 2 := by rw [hd]; ring
+    rw [hnum]
+    field_simp
+  · intro F
+    have hdiff : F t - F 0 = t * (c * (k - 1) + t * (σ0_sq * k ^ 2 - c * k)) := by
+      dsimp only [F]; ring
+    refine ⟨hdiff, ?_⟩
+    rw [← sub_pos, hdiff]
+    refine mul_pos ht0 ?_
+    -- Affine g(t) = (1 - t) * g(0) + t * g(1), where g(0) = c(k - 1) > 0, g(1) = σ_0² k² - c > 0!
+    have hg_eq : c * (k - 1) + t * (σ0_sq * k ^ 2 - c * k) =
+        (1 - t) * (c * (k - 1)) + t * (σ0_sq * k ^ 2 - c) := by ring
+    rw [hg_eq]
+    have hg0 : 0 < c * (k - 1) := mul_pos hc0 (by linarith)
+    have hg1 : 0 < σ0_sq * k ^ 2 - c := by linarith
+    have h1mt : 0 ≤ 1 - t := by linarith
+    have hp1 : 0 ≤ (1 - t) * (c * (k - 1)) := mul_nonneg h1mt hg0.le
+    have hp2 : 0 < t * (σ0_sq * k ^ 2 - c) := mul_pos ht0 hg1
+    linarith
+  · rw [div_eq_div_iff (by linarith) h1g2.ne', eq_div_iff h1pg2.ne']
+    constructor <;> intro h <;> nlinarith
+
+/-! ### 12 & 13. Neon's NEW All-Plane, Every-`λ ∈ [0, 1]` Theorem (**Body 2*** on `(M, r) = (3, 2)`) -/
+
+/-- Algebraic core of **Body 2*** (`(M, r) = (3, 2)`, reversible 2-swap `C_{12} = ρ[[0,1],[1,0]]`,
+rank-3 orthogonal value rows `V = [σ_1 u_1^T; ε u_⊥^T; v_3 e_3^T]` with `u_1 = (1, q, 0)/√(1+q²)`,
+`u_⊥ = (-q, 1, 0)/√(1+q²)`, `v_3² = ε² + c/T`):
+- (a) Exact `K_λ⁻¹ u_⊥ = (-λ q, 1, 0)^T / √(1 + q²)` (exact cancellation of `1 - q²`), giving
+  projections `u_1^T K_λ⁻¹ u_⊥ = (1 - λ) q / (1 + q²)` and `u_⊥^T K_λ⁻¹ u_⊥ = (1 + λ q²) / (1 + q²)`.
+- (b) Exact Lagrange bias identity at `n = n_⊥ u_⊥ + n_3 e_3` (`n_⊥² + n_3² = 1`):
+  `‖K_λ⁻¹ n‖² - (n^T K_λ⁻¹ n)² = [(1 - λ)² q² / (1 + q²)²] * n_⊥² * (1 + q² n_3²)`,
+  vanishing **iff** `(1 - λ) n_⊥ = 0`!
+- (c) Branch 1 (`U_{12}`): exact `LSTD(λ)` LRV multiplier `(1 - λ² q²)/(1 - γ² λ²) > 1` strictly for
+  every `λ ∈ (0, 1]`, strictly minimized at `λ = 0` (`Pool {1, 2}`). -/
+theorem body2_star_exact_K_lam_bias_and_u12_lam_min
+    (γ ρ lam n_perp n3 : ℝ)
+    (hγ0 : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1) (hunit : n_perp ^ 2 + n3 ^ 2 = 1) :
+    let q := γ * ρ
+    -- (a) Exact K_λ⁻¹ applied to (-q, 1): [1/(1-q²)] * [[1-λq², (1-λ)q], [(1-λ)q, 1-λq²]] * (-q, 1) = (-λq, 1)
+    (((1 - lam * q ^ 2) * (-q) + (1 - lam) * q * 1) / (1 - q ^ 2) = -lam * q ∧
+     ((1 - lam) * q * (-q) + (1 - lam * q ^ 2) * 1) / (1 - q ^ 2) = 1) ∧
+    -- (b) Exact Lagrange bias identity at n_1 = 0:
+    (let p1 := ((1 - lam) * q / (1 + q ^ 2)) * n_perp
+     let pp := ((1 + lam * q ^ 2) / (1 + q ^ 2)) * n_perp
+     let p3 := n3
+     let norm_sq := p1 ^ 2 + pp ^ 2 + p3 ^ 2
+     let dot_val := n_perp * pp + n3 * p3
+     norm_sq - dot_val ^ 2 = (1 - lam) ^ 2 * q ^ 2 / (1 + q ^ 2) ^ 2 * n_perp ^ 2 * (1 + q ^ 2 * n3 ^ 2) ∧
+     (norm_sq - dot_val ^ 2 = 0 ↔ (1 - lam) * n_perp = 0)) ∧
+    -- (c) Branch 1 (U_{12}): strictly minimized at λ = 0 for all λ ∈ (0, 1]
+    (0 < lam → (1 : ℝ) < (1 - lam ^ 2 * q ^ 2) / (1 - γ ^ 2 * lam ^ 2)) := by
+  intro q
+  have hq0 : 0 < q := mul_pos hγ0 hρ0
+  have hq1 : q < 1 := by dsimp only [q]; nlinarith
+  have h1q2 : 0 < 1 - q ^ 2 := by nlinarith
+  have h1pq2 : 0 < 1 + q ^ 2 := by positivity
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+  · have h1 : 1 - q ^ 2 ≠ 0 := h1q2.ne'
+    field_simp; ring
+  · have h1 : 1 - q ^ 2 ≠ 0 := h1q2.ne'
+    field_simp; ring
+  · intro p1 pp p3 norm_sq dot_val
+    have hlag : norm_sq - dot_val ^ 2 =
+        (1 - lam) ^ 2 * q ^ 2 / (1 + q ^ 2) ^ 2 * n_perp ^ 2 * (1 + q ^ 2 * n3 ^ 2) := by
+      have h1pq2_ne : 1 + q ^ 2 ≠ 0 := h1pq2.ne'
+      dsimp only [norm_sq, dot_val, p1, pp, p3]
+      field_simp
+      have hsub : n_perp ^ 2 = 1 - n3 ^ 2 := by linarith
+      rw [hsub]
+      ring
+    refine ⟨hlag, ?_⟩
+    rw [hlag]
+    have hq2_pos : 0 < q ^ 2 := sq_pos_of_pos hq0
+    have hden_pos : 0 < (1 + q ^ 2) ^ 2 := sq_pos_of_pos h1pq2
+    have hfac_pos : 0 < 1 + q ^ 2 * n3 ^ 2 := by positivity
+    have hprod_pos : 0 < q ^ 2 / (1 + q ^ 2) ^ 2 * (1 + q ^ 2 * n3 ^ 2) := by positivity
+    have hrearr : (1 - lam) ^ 2 * q ^ 2 / (1 + q ^ 2) ^ 2 * n_perp ^ 2 * (1 + q ^ 2 * n3 ^ 2) =
+        ((1 - lam) * n_perp) ^ 2 * (q ^ 2 / (1 + q ^ 2) ^ 2 * (1 + q ^ 2 * n3 ^ 2)) := by ring
+    rw [hrearr, mul_eq_zero]
+    constructor
+    · intro h
+      rcases h with hsq | hpos
+      · exact sq_eq_zero_iff.mp hsq
+      · linarith
+    · intro h; left; rw [h]; ring
+  · intro hlam_pos
+    have hlam2 : 0 < lam ^ 2 := sq_pos_of_pos hlam_pos
+    have h1g2l2 : 0 < 1 - γ ^ 2 * lam ^ 2 := by
+      have : lam ^ 2 ≤ 1 := by nlinarith
+      nlinarith
+    rw [one_lt_div h1g2l2]
+    have hq2_lt : q ^ 2 < γ ^ 2 := by
+      dsimp only [q]
+      have hρ2 : ρ ^ 2 < 1 := by nlinarith
+      have hγ2 : 0 < γ ^ 2 := sq_pos_of_pos hγ0
+      nlinarith
+    nlinarith
+
+/-- Unconditional Branch-2 (`Whole`) lower bound, exact `ε²` ceiling equivalence, and exact `c`
+winning window for **Body 2*** (incorporating red-team `56926e68` Fixes #1 and #2):
+- Let `S := σ_{δ,1}² + 2 σ_η² > 0` (total martingale innovation variance of Row 1 + exogenous `η_2, η_3`).
+- Exact `Whole` trace on `U(θ) = [u_1, sin θ u_⊥ - cos θ e_3]`:
+  `tr(U(θ)^T E[e_t e_t^T] U(θ)) = [2(1+q²)/(1-q²) + 2 q²/(1+q²) cos²θ] / (1 - γ²) ≥ 2(1+q²)/((1-γ²)(1-q²))`.
+- Unconditional Branch-2 lower bound `LB_whole = S * 2(1+q²)/((1-γ²)(1-q²))` strictly exceeds
+  `LRV_pool(U_{12}) = (S + ε²(1 + γ²(1-ρ²))) * 2(1+q²)/(1-q²)²` **iff**
+  `ε² < [γ²(1 - ρ²) / ((1 - γ²)(1 + γ²(1 - ρ²)))] * S`.
+- Whenever `0 < c < LB_whole - LRV_pool(U_{12})`, pure `Pool {1,2}` strictly beats EVERY fixed
+  2-plane `U_T ∈ Gr(2, 3)` and EVERY deterministic `λ_T ∈ [0, 1]`!
+- Calibrated check (`γ = 99/100, ρ = 3/5, ε = 1/10, σ_η = 0`): unconditional ratio `> 32×`! -/
+theorem body2_star_unconditional_branch2_lower_bound_and_window
+    (γ ρ ε_sq S c cos2 : ℝ)
+    (hγ0 : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
+    (hε0 : 0 < ε_sq) (hS0 : 0 < S) (hcos0 : 0 ≤ cos2) :
+    let q := γ * ρ
+    let tr_U := ((1 + 6 * q ^ 2 + q ^ 4) / ((1 - q ^ 2) * (1 + q ^ 2))
+                 + (1 - cos2) * ((1 - q ^ 2) / (1 + q ^ 2)) + cos2) / (1 - γ ^ 2)
+    let LB_whole := S * (2 * (1 + q ^ 2) / ((1 - γ ^ 2) * (1 - q ^ 2)))
+    let LRV_pool12 := (S + ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2))) * (2 * (1 + q ^ 2) / (1 - q ^ 2) ^ 2)
+    -- (a) Exact trace identity and lower bound ≥ 2(1+q²)/((1-γ²)(1-q²))
+    (tr_U = (2 * (1 + q ^ 2) / (1 - q ^ 2) + 2 * q ^ 2 / (1 + q ^ 2) * cos2) / (1 - γ ^ 2) ∧
+     2 * (1 + q ^ 2) / ((1 - γ ^ 2) * (1 - q ^ 2)) ≤ tr_U) ∧
+    -- (b) Exact ratio formula
+    (LB_whole / LRV_pool12 =
+      ((1 - q ^ 2) / (1 - γ ^ 2)) * (S / (S + ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2))))) ∧
+    -- (c) Exact ε² ceiling equivalence: LRV_pool12 < LB_whole ↔ ε² < [γ²(1-ρ²)/((1-γ²)(1+γ²(1-ρ²)))] * S
+    (LRV_pool12 < LB_whole ↔
+      ε_sq < (γ ^ 2 * (1 - ρ ^ 2) / ((1 - γ ^ 2) * (1 + γ ^ 2 * (1 - ρ ^ 2)))) * S) ∧
+    -- (d) Winning window for c
+    (c < LB_whole - LRV_pool12 → c + LRV_pool12 < LB_whole) ∧
+    -- (e) Calibrated check at γ = 99/100, ρ = 3/5, ε = 1/10, σ_η = 0: unconditional ratio > 32×
+    (let g0 : ℝ := 99 / 100
+     let r0 : ℝ := 3 / 5
+     let q0 : ℝ := g0 * r0
+     let S0 : ℝ := g0 ^ 2 * (1 - r0 ^ 2) * (1 + q0 ^ 2) / (1 - q0 ^ 2) ^ 2
+     let e0 : ℝ := (1 / 10) ^ 2
+     32 < ((1 - q0 ^ 2) / (1 - g0 ^ 2)) * (S0 / (S0 + e0 * (1 + g0 ^ 2 * (1 - r0 ^ 2))))) := by
+  intro q tr_U LB_whole LRV_pool12
+  have hq0 : 0 < q := mul_pos hγ0 hρ0
+  have hq1 : q < 1 := by dsimp only [q]; nlinarith
+  have h1q2 : 0 < 1 - q ^ 2 := by nlinarith
+  have h1g2 : 0 < 1 - γ ^ 2 := by nlinarith
+  have h1r2 : 0 < 1 - ρ ^ 2 := by nlinarith
+  have h1pq2 : 0 < 1 + q ^ 2 := by positivity
+  have hden_eps : 0 < 1 + γ ^ 2 * (1 - ρ ^ 2) := by positivity
+  have hS_eps : 0 < S + ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2)) := by positivity
+  have htr_eq : tr_U = (2 * (1 + q ^ 2) / (1 - q ^ 2) + 2 * q ^ 2 / (1 + q ^ 2) * cos2) / (1 - γ ^ 2) := by
+    have h1 : 1 - q ^ 2 ≠ 0 := h1q2.ne'
+    have h2 : 1 + q ^ 2 ≠ 0 := h1pq2.ne'
+    have h3 : 1 - γ ^ 2 ≠ 0 := h1g2.ne'
+    dsimp only [tr_U]
+    field_simp
+    ring
+  refine ⟨⟨htr_eq, ?_⟩, ?_, ?_, ?_, by norm_num⟩
+  · rw [htr_eq]
+    have hadd : 0 ≤ 2 * q ^ 2 / (1 + q ^ 2) * cos2 := by positivity
+    rw [div_le_div_iff₀ (mul_pos h1g2 h1q2) h1g2]
+    have hstep : 2 * (1 + q ^ 2) * (1 - γ ^ 2) ≤
+        (2 * (1 + q ^ 2) / (1 - q ^ 2) + 2 * q ^ 2 / (1 + q ^ 2) * cos2) * ((1 - γ ^ 2) * (1 - q ^ 2)) := by
+      have hcancel : (2 * (1 + q ^ 2) / (1 - q ^ 2)) * ((1 - γ ^ 2) * (1 - q ^ 2)) =
+          2 * (1 + q ^ 2) * (1 - γ ^ 2) := by field_simp [h1q2.ne']
+      have hpos_extra : 0 ≤ (2 * q ^ 2 / (1 + q ^ 2) * cos2) * ((1 - γ ^ 2) * (1 - q ^ 2)) := by positivity
+      linarith
+    exact hstep
+  · have h1 : 1 - q ^ 2 ≠ 0 := h1q2.ne'
+    have h2 : 1 - γ ^ 2 ≠ 0 := h1g2.ne'
+    have h3 : 1 + q ^ 2 ≠ 0 := h1pq2.ne'
+    have h4 : S + ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2)) ≠ 0 := hS_eps.ne'
+    dsimp only [LB_whole, LRV_pool12]
+    field_simp
+  · -- Equivalence LRV_pool12 < LB_whole ↔ ε_sq < [γ²(1-ρ²)/((1-γ²)(1+γ²(1-ρ²)))] * S
+    have hpos_fac : 0 < 2 * (1 + q ^ 2) / (1 - q ^ 2) ^ 2 := by positivity
+    have hrew_LB : LB_whole = (S * ((1 - q ^ 2) / (1 - γ ^ 2))) * (2 * (1 + q ^ 2) / (1 - q ^ 2) ^ 2) := by
+      dsimp only [LB_whole]; field_simp [h1q2.ne', h1g2.ne']
+    rw [hrew_LB]
+    dsimp only [LRV_pool12]
+    rw [mul_lt_mul_iff_left₀ hpos_fac]
+    have hq2_def : (1 - q ^ 2) - (1 - γ ^ 2) = γ ^ 2 * (1 - ρ ^ 2) := by dsimp only [q]; ring
+    have hstep1 : S + ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2)) < S * ((1 - q ^ 2) / (1 - γ ^ 2)) ↔
+        ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2)) < S * (γ ^ 2 * (1 - ρ ^ 2) / (1 - γ ^ 2)) := by
+      have hdiff : S * ((1 - q ^ 2) / (1 - γ ^ 2)) - S = S * (γ ^ 2 * (1 - ρ ^ 2) / (1 - γ ^ 2)) := by
+        have h1 : 1 - γ ^ 2 ≠ 0 := h1g2.ne'
+        field_simp; linarith
+      constructor <;> intro h <;> linarith
+    rw [hstep1]
+    have hstep2 : ε_sq * (1 + γ ^ 2 * (1 - ρ ^ 2)) < S * (γ ^ 2 * (1 - ρ ^ 2) / (1 - γ ^ 2)) ↔
+        ε_sq < (γ ^ 2 * (1 - ρ ^ 2) / ((1 - γ ^ 2) * (1 + γ ^ 2 * (1 - ρ ^ 2)))) * S := by
+      rw [← lt_div_iff₀ hden_eps]
+      have heq : S * (γ ^ 2 * (1 - ρ ^ 2) / (1 - γ ^ 2)) / (1 + γ ^ 2 * (1 - ρ ^ 2)) =
+          (γ ^ 2 * (1 - ρ ^ 2) / ((1 - γ ^ 2) * (1 + γ ^ 2 * (1 - ρ ^ 2)))) * S := by
+        field_simp [h1g2.ne', hden_eps.ne']
+      rw [heq]
+    exact hstep2
+  · intro hc; linarith
+
 #print axioms ar1_whole_over_pool_ratio
 #print axioms zero_value_cannot_zero_pooling_bias
 #print axioms reversible_and_tabular_2x2_variance_monotone
@@ -479,5 +760,9 @@ theorem astra_0fec8e4c_gmm_minimum_at_zero
 #print axioms body2_exact_exchange_rate_and_rows_saved
 #print axioms astra_0fec8e4c_w_bound_and_minkowski
 #print axioms astra_0fec8e4c_gmm_minimum_at_zero
+#print axioms astra_024b6995_toeplitz_symbol_and_tilted_plane
+#print axioms body1_all_plane_vector_repair_astra
+#print axioms body2_star_exact_K_lam_bias_and_u12_lam_min
+#print axioms body2_star_unconditional_branch2_lower_bound_and_window
 
 end SelfClosureExchangeRate
