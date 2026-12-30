@@ -2294,3 +2294,193 @@ The orientation argument above applies to the precision eigenvalues of every adm
 For $M=3,k=1$ and the measured example, the one positive precision slot of 339 must retain one of the untouched axes by an arbitrary tie convention, averaging $2$ and $37/16$ to $69/32$ on the other two. The signed version retains the measured axis exactly and leaves its two untouched partners equal. For another unit-luck scalar measurement of the same direction with no intervening drift, the corresponding scalar gains are $69/101$ and $37/53$. The average conditional variance alone would give $3/7$. These gains describe the respective Gaussian reads, not exact inference in the unresolved mixture. The result identifies a change in the actual write implied by (42) and the enlarged slot family. There is no claim of greater lifetime pay from the forward score alone.
 
 [PartialOptima.lean](PartialOptima.lean) checks the fixed-row constancy theorem including its real-variable bound, two-precision discrepancy, mixture and excess variance algebra, the projected critic signs and strict-table contradiction, the birth identities, tradeoff, worst-case inequality and finite overlap bound. Conditional measure identities, matrix projection arguments, interpretation of the empirical rows and birth examples are by hand. No new learning run.
+
+## After 359. Rivals before calculation
+
+* No lower bound at a single endpoint can hold for arbitrary writes carrying just one Gaussian and rate odds. A reader that ignores changing alternatives can win there. I expect a substantial lower bound for the actual forward projection and its shared one-row likelihood. My rival to the explanation in 359 is that the score comparison has a **systematic drift from the miscalibrated common variance**, much larger than the honest one-row Fisher contrast of order $d^2$. On a scalar body with two nearby rates I predict separation at about $d^{-3/2}$ rows and accumulated excess of order $T^{2/3}$ when the gap shrinks with the life. I will distinguish this from the very late behavior at a fixed finite atom spacing.
+* I expect the ordinary variance coordinate, not log variance, to give the local score at zero. A Taylor tangent is not generally the forward projection of the conditional curve. An affine conditional family should be exact for two supported rates if fitted by secants. Three rates should already have independent mean contrasts that one tangent cannot carry. I will seek a finite obstruction and a cheaper sufficient statistic where one exists.
+* On the negative sign of the three-place body in 358 I expect accumulating all rows while changing both fits each row to yield a stable mixture of the two choices. The score can converge to indifference even while actions keep switching and a strict pay deficit persists. I will use the return counts of the actual course only. Positive sign should instead admit two lasting choices.
+
+**Sharper rival for the endpoint.** For $x=1$, unit noise, equal odds on zero and $d=\epsilon^2$, I expect the log odds to remain bounded below through $c\epsilon^{-3}$ rows with high probability. The true score term contains the squared mean error minus the common covariance. For a lower bound I will discard the helpful squared error, control the common covariance, and use the energy of the fitted mean. I expect a matching upper order at that age. For fixed positive grid spacing I suspect the log odds eventually collapse almost surely, but this needs a separate proof and need not by itself give finite expected total excess.
+
+**Rival about the script.** Refining its positive grid changes not only the quadrature accuracy. I predict the zero atom itself loses prior weight. I will distinguish the script's finite grids from an integral with an atom held fixed.
+
+**Rival for the late scalar bound.** The energy $z^2/C$ of the mean error $z$ almost cancels the log-odds drift, leaving a term of size $q d$ at posterior mass $q$ on a small positive variance $d$. Subtracting $q(z^2+C)$ from the energy should change that cost to $q(1-q)d$, below the likelihood penalty $d/2$ after scaling. I will test a block-free version. If this fails for unbounded errors I will distinguish a rigorous pre-asymptotic result from a claim about the infinite tail.
+
+**Rival after expanding the energy.** The common gain term leaves $C^2-Cz^2$ at leading order. I predict a corrected energy $z^2/C+(1/2-2q)C-(1/2+2q)z^2$ will cancel the $C^2$ term and reduce the scale cost to $(3/2-2q)qd\le9d/32$. The negative correction from the extra gain should absorb the remaining $4qCz^2$. I will test this at fixed sufficiently small second variance with ordinary Gaussian noise, including the surprise term, using uniform moment control on actual rows.
+
+**Rival for the tangent.** The score at exactly zero can be carried by one derivative of the static fit, in the variance coordinate. However the curvature over a positive interval of width comparable to the inverse squared age should be non-negligible. I will test whether even the exact rate odds plus that one tangent and the exact common moments determine the next posterior. I expect the fixed-design conditional means to need as many independent contrasts as the number of supported rates, up to the length of the record.
+
+**Rival before the exact pay calculation.** I predict a nontrivial interior frequency on the negative three-place body under an accumulating on-row critic with free rate. At the decision visits the counter is simply the sum of paid closed stretches. Noise in how many of those landings were the rewarding kind should vanish in the comparison, but the fraction of the wrong act should stay positive. I will check the actual ordinary-pay deficit, not just convergence of the fit.
+
+### The 358 loop on one growing record
+
+Use exactly the three places, actions A and B and pay sign $s$ of the no-ridge example. Give the correct conditional immediate and landing **contrasts**, or use any lived calibration consistent for them. For example the unknown landing share of type 1 relative to the given $p$ can be read from its count divided by the accumulated $p$'s. The corresponding type 2 probability is the common empirical share. Both are consistent regardless of the predictable choices since $p\ge1/4$. Pay at 0 is a common slope times $p$. The critic is the ordinary accumulating free-rate moment fit to the indicator of either landing. The action is exactly greedy with this fit at the only choice. The fit may be updated every turn. At returns to 0 there is no unfinished stretch. Initial ties or singular choices can be arbitrary until the observed system is nonsingular, which happens almost surely.
+
+In the first $n$ completed stretches let $P_n$ be the mean of their chosen $p$'s, $R_n$ the fraction landing at 1, and $D_n$ the fraction landing at either 1 or 2. A bounded martingale law of large numbers gives $R_n=P_n+o(1)$ and $D_n=P_n+1/4+o(1)$ almost surely. The two actual fitted equations at that time are
+$$
+ \rho=-s P_n+D_n h,\qquad \rho+h=2s R_n/D_n.
+$$
+The first comes from subtracting the indicator equation from the constant equation. A fixed ridge on cumulative counts changes the solution by $o(1)$ since $D_n$ stays bounded below. Thus
+$$
+ h-s=s\,\frac{2P_n/(P_n+1/4)-5/4}{1+P_n+1/4}+o(1).
+$$
+For $s=-1$ the next choice is B strictly below $p_*=5/12$ and A strictly above, outside any fixed neighborhood after a sufficiently late random age. Hence $P_n\to p_*$ almost surely. Indeed outside such a neighborhood on either side, repeated choices move the average toward the opposite endpoint until it enters. Each update has magnitude at most $1/(2(n+1))$, so excursions after entry have vanishing overshoot. Shrink the neighborhood. Since $P_n=1/4+\#B/(2n)$, the B fraction tends to $1/3$. Actions **switch infinitely often** but the critic settles at indifference. This is not a period-two oscillation of the fitted value.
+
+The actual average pay tends to $-p_* /(5/4+p_*)=-1/4$. The best way gets $-1/6$ from A. No adaptive mixture can exceed that since the same count identity holds and $-P/(5/4+P)$ decreases. Incomplete stretches have bounded length. Bounded pay therefore gives expected total loss $T/12+o(T)$ as well. For $s=1$ the signs repel the crossing instead. Both endpoints can persist with positive probability given a sufficiently favorable finite prefix for each endpoint. Indeed prefixes of the two types with their exact frequencies can be supplied as initial lived records, and the subsequent martingale probability of leaving a fixed strict margin is bounded by summing exponential tails over all later counts. This last statement allows different initial records. The almost-sure negative-sign result needs no favorable start.
+
+### What one Gaussian can and cannot be charged at zero change
+
+**Scope first.** There is no positive endpoint lower bound on *any* map storing one Gaussian and odds. The ordinary static posterior mean ignores the odds, is exactly Bayes at zero drift for its coefficient prior, and wins there against every other estimator in expected square loss. Requiring useful reads at other rates is essential. Even the scale of a lower bound for a particular odds rule depends on the prior near zero. In `surprise_write_v1.py` the zero atom has mass $1/(6\,\mathrm{fine}+2)$. Refining that grid changes the atom, not merely the numerical quadrature at positive rates. The bank is exact for its **discrete assumed prior**. It is not told that the experiment conditions on $d=0$.
+
+The following is for the precise `one` recursion (including the surprise term), one real coefficient, $x=1$, unit observation noise, prior $N(0,1)$, and equal prior masses at $0,d=\epsilon^2$. This is an exact small-body comparison of the two writes, not the random 20-dimensional grid of 359. The true $\theta$ is static and $y=\theta+\eta$ with independent standard normal noise. With $T=\lfloor c\epsilon^{-3}\rfloor$ for a sufficiently small **fixed** $c>0$, the expected excess of the common memory over the bank in cumulative half squared error is
+$$
+                 \Theta(T^{2/3}) \tag{48}
+$$
+as $\epsilon\downarrow0$, including on the last half alone. Yet for each fixed sufficiently small $d>0$ the total expected excess stays bounded as $T\to\infty$ on this same body. Thus large finite-age prices and a transient for each fixed spacing can coexist. The constants in the latter result are not uniform in $d$. Neither statement asserts the asymptote of the particular twenty-dimensional run.
+
+**Exact scalar accounting.** Before a row let $z=m-\theta$, $s=1+C$, $k=C/s$, $q$ the mass at $d$ and $l$ its log odds. Use primes for the new values, $e=\eta-z$, $b=d/[s(s+d)]$, $u=q'b$ and $g=k+u$. The update is
+$$
+ \begin{aligned}
+ l'-l&=\tfrac12\{b e^2-\log(1+d/s)\},\\
+ z'&=(1-g)z+g\eta,\qquad C'=g+q'(1-q') b^2 e^2 .
+ \end{aligned} \tag{49}
+$$
+With $\theta$ included in the filtration for the proof,
+$$
+ 2\mathbb E_t(l'-l)=b(z^2-C)
+      -\left(\log(1+d/s)-d/(s+d)\right).
+$$
+The bracket is of order $d^2/s^2$. The first term can be much larger. The observations can reject a rate because the common covariance overstates the error of the common mean. This is distinct from either honest single-row variance information or the full history likelihood.
+
+**Moment control used twice below.** Bars in the proof denote averages over the first $N$ pre-row values. With probability $1-O_A(N^{-A})$ for any fixed $A$ the following estimates hold, with constants independent of small $\epsilon$ up to the stated remainders. Put $H=(C-2\epsilon)_+$. For $N\asymp\epsilon^{-3}$,
+$$
+       \overline{z^{2j}}=O(\epsilon)\ (j=1,2,3,4),\qquad
+       \bar H=O(\epsilon^3+1/(N\epsilon)).
+$$
+For $N\to\infty$ at fixed $\epsilon$, the same bounds hold with an additional $o_N(1)$, and $\overline{H^j}=O(\epsilon^{3j})+o_N(1)$ for $1\le j\le4$.
+
+Here are details to justify using those estimates with random gains. With the same high probability the maximum absolute input noise and $|\theta|$ are $O_A(\sqrt{\log N})$. The mean update is convex, so this bounds $z,e$ up to constants and $C'\le1+d^2 e^2$. In averages, any fixed finite list of martingale differences used below, with predictable coefficients polynomially bounded in these pre-row variables and centered polynomial functions of $\eta$, is $O_A(N^{-1/2}\log^b N)$ for some fixed exponent $b$. Stop the coefficients on the first failure of the past bounds, truncate the new Gaussian noise at the same enlarged bound and recenter it, then apply the bounded-increment inequality. The discarded Gaussian tail moments can be made $O_A(N^{-A-2})$. The same argument covers coefficients bounded by constants and partial sums up to $N$. We never apply it to a factor $1/C$ without first cancelling the singular term.
+
+Since $C'\le k+d+d^2e^2$, concavity of $C/(1+C)$ at $2\epsilon$ gives
+$$
+         H'\le (1-\epsilon)H+d^2 e^2
+$$
+for small $\epsilon$. Summing the geometric convolution gives $\bar H\le 1/(N\epsilon)+\epsilon^3\overline{e^2}$. For higher powers use Jensen on the normalized geometric weights, giving $\overline{H^j}\le O_j(1/(N\epsilon)+\epsilon^{3j}\overline{e^{2j}})$.
+
+For $V_j=(1+1/C)z^{2j}$, bound $V_j'$ above by $(1+1/g)((1-g)z+g\eta)^{2j}$. The pure $z^{2j}$ coefficient is at most $(1+1/k)(1-k)^2\le1/k-1$, while the old coefficient is $1/k$. In the linear-noise term replace $(1+g)(1-g)^{2j-1}$ by its predictable value at $k$, at cost $O_j(d)|z|^{2j-1}|\eta|$. All higher terms have at least one factor $g\le k+d$. Young's inequality absorbs half the unit decrease and bounds the leftovers by $O_j(k+d)|\eta|^{2j}$. Summing, dropping the nonnegative terminal energy, and using the preceding martingale bounds gives
+$$
+    \overline{z^{2j}}\le O_j(\bar k+d)+O_A(N^{-1/2}\log^b N).
+$$
+Use $\bar k\le 2\epsilon+\bar H$ and absorb the $O(\epsilon^3)\overline{z^2}$ on the right for $j=1$. The remaining claims follow. At the age in (48) the martingale bound is $o(\epsilon)$. The Gaussian maximum has moments growing only as powers of $\log N$, so exceptional events contribute negligibly to the expected cumulative square losses by Cauchy.
+
+**Lower and upper at the growing age.** From (49) the predictable drift is bounded below by $-(d C+d^2)/2$. Its martingale part is $b(\eta^2-1-2z\eta)/2$. Uniformly through $T$ its cumulative magnitude is $O_A(d\sqrt T\log^b T)=o(1)$ with the probability above. By the bound on $\bar H$,
+$$
+       \min_{t\le T} l_t\ge -c-o(1).
+$$
+Thus $q$ stays bounded below by a numerical constant. On these rows $C\le2$ for small $\epsilon$, hence $C'\ge k+c_1d$ with some $c_1>0$. Starting at one, scalar monotonicity gives $C\ge c_2\epsilon$ since the recurrence preserves this inequality for small $c_2$. On the second half, the geometric bound on $H$ and the noise maximum give $C\le3\epsilon$.
+
+Now expand the change in $z^2$ over this half. Using $k$ in place of $g$ costs at most a constant times $d|z|(|z|+|\eta|)+\epsilon d(\eta^2+z^2)$ per row, an average $o(\epsilon^2)$ by the moment bound. For the predictable $k$ the sum of the noise terms $k^2(\eta^2-1)+2k(1-k)z\eta$ is $O_A(\epsilon\sqrt T\log^b T)=o(T\epsilon^2)$ by stopping when $k$ exceeds its bound. The endpoint energy is $O_A(\log T)$. Therefore
+$$
+  \sum_{\rm half} (2k-k^2) z^2
+      =\sum_{\rm half} k^2+o(T\epsilon^2)\ \gtrsim T\epsilon^2.
+$$
+This forces $\sum z^2\gtrsim T\epsilon$ since $k\le3\epsilon$. The preceding moment argument gives the matching upper bound on the entire interval.
+
+The bank's expected cumulative square loss here is $O(\log T)$. Its predictive log loss exceeds the correct static predictor's by at most $\log 2$ in cumulative expectation by the prior atom and the chain rule. For any two predictive densities $p,q$, the squared mean difference is bounded by $2(\mathbb E_p y^2+\mathbb E_q y^2)\int(\sqrt p-\sqrt q)^2$ by Cauchy, and the integral is at most $D_{\rm KL}(p\Vert q)$. The predictive second moments are $O_A(\log T)$ on histories with the above maximum bound, since both conditional means are convex averages and the forecast variances are bounded. Use the bound on past data only for each conditional inequality and control the exceptional contributions as before. Static posterior variance sums to $O(\log T)$ and conditional orthogonality finishes (48).
+
+### Why this two-rate cost is transient at fixed spacing
+
+Retain the assumptions of (49). The proof needs $d$ sufficiently small but fixed, and includes the realized surprise term. The following details matter because a high probability of correct odds at a given age alone would not prove a bound on total expected loss.
+
+Let $V=z^2/C$, $\Delta$ denote the next minus present value, and $Z=z^2$. Replacing $C'$ by its lower bound $g$ gives the pathwise inequality
+$$
+    \Delta V\le \eta^2-e^2/s + u e^2-\frac{uZ}{kg}. \tag{50}
+$$
+Indeed $z'^2/g=(1-g)Z/g+\eta^2-(1-g)e^2$ and $(1-g)/g-1/C=-u/(kg)$. Keep the last term pathwise. It has the helpful sign even at small $C$.
+
+For the rest of this proof $\simeq$ means equality up to terms whose **signed average** is $O(\epsilon^3)+o_N(1)$ with probability $1-O_A(N^{-A})$ for each fixed $A$. The limit in $N$ is first, and constants multiplying $\epsilon^3$ can be taken independent of small $\epsilon$. The expansions of $\Delta C,\Delta Z$ below remain true multiplied by bounded predictable coefficients used here. Equations (49)–(50) give
+$$
+ \begin{aligned}
+ 2\Delta l/d + \Delta V
+ &\ \lesssim_{\rm av}\ C^2-CZ + qd-d/2 - uZ/(kg),\\
+ \Delta C &\simeq -C^2+qd,\qquad
+ \Delta Z \simeq -2CZ+C^2 .
+ \end{aligned}\tag{51}
+$$
+Here $\lesssim_{\rm av}$ denotes a one-sided inequality with the **same additive** remainder, not a multiplicative constant. To check the first line, replace the predictable-noise terms by their conditional averages. The part excluding $u$ is
+$$
+ (C-Z)\left(1/s-1/[s(s+d)]\right)
+         -\{\log(1+d/s)-d/(s+d)\}/d .
+$$
+The two factors after expansion are $C+O(C^2+d)$ and $d/2+O(d C+d^2)$ respectively. Use $|q'-q|\le O(d)(1+e^2)$ and $|b-d|\le O(d)(C+d)$, so $u e^2\simeq qd$ by the moment bounds. Similarly $C'=k+u+O(d^2e^2)$ gives the second line for $C$. For $Z$ expand at predictable $k$ and replace $g-k$ in the linear term by $qd$ before using zero mean of $\eta$. This last replacement matters because the crude absolute estimate $d|z\eta|$ need not be $O(\epsilon^3)$ in average. All discarded deterministic moments are bounded by those of $C^3,C^2Z,d(C+Z)(1+\eta^2+Z),d^2(1+\eta^4+Z^2)$ and comparable lower powers multiplied by $d^2$. The estimates for $H$ above and Cauchy give the required order. For example $C^2 Z\le8\epsilon^2 Z+2H^2 Z$.
+
+Use the corrected energy
+$$
+         W=V+(1/2-2q)C-(1/2+2q)Z .
+$$
+The extra product term $-2(q'-q)(C'+Z')$ has absolute average $O(\epsilon^3)+o_N(1)$ by (49) and the moment bounds, since $C'\le C+d+d^2e^2$ and $Z'\le 2Z+2(k+d)^2\eta^2$. Adding (51),
+$$
+     2\Delta l/d+\Delta W
+     \ \lesssim_{\rm av}\ 4q C Z- u Z/(kg) +
+                 d\{(3/2-2q)q-1/2\}. \tag{52}
+$$
+When $C\le3\epsilon$, $q'\ge q e^{-d/2}$ from (49), $k,g\le4\epsilon$ and $b\ge d/4$ for small $d$. Thus $u/(kg)\ge c_0 q$ for an absolute $c_0>0$, absorbing $4qC$ for sufficiently small $\epsilon$. On the exceptional rows $C>3\epsilon$ we have $C<3H$, so the positive part has average bounded by $12\overline{HZ}=O(\epsilon^3)+o_N(1)$. The bracket is at most $-7/32$. Finally $W_N\ge-O_A(\log N)$ on the same event. Summing gives, for all sufficiently small fixed $d$ and all sufficiently large $N$ depending on $d,A$,
+$$
+             \Pr\{l_N> -N d^2/32\}=O_A(N^{-A}). \tag{53}
+$$
+In particular the odds collapse almost surely. This late upper bound is deliberately weak in the spacing.
+
+For summability compare with the exact static memory $(m^0,C^0)$ on the same record. Both have initial covariance one, $C_t^0=1/(1+t)$ after $t$ observations, and $C_t\ge C_t^0$. The extra covariance injection $C'-k$ and gain increment $u$ have every fixed finite $L^p$ norm decreasing faster than any inverse power at fixed $d$, by (53), Hölder and the Gaussian maxima. The difference $k(C)-k(C^0)$ is $(C-C^0)/[(1+C)(1+C^0)]$. Iterating the resulting contraction gives $\|C_t-C_t^0\|_p=O_d((1+t)^{-2})$ since the static factors telescope and the weighted injections are summable. Subtract the two mean recurrences:
+$$
+ (m'-m^{0\prime})=(1-k^0)(m-m^0)+(g-k^0)e .
+$$
+The forcing has norm $O_d(\sqrt{\log(2+t)}/(1+t)^2)$ in $L^2$ by Hölder. Static contraction then gives $\|m_t-m_t^0\|_2=O_d(\log^{3/2}(2+t)/(1+t))$. Its square is the expected excess over the static reader by posterior orthogonality, hence summable.
+
+The bank also has summable expected excess at fixed $d$. The predictive variances of its two conditional filters have a uniform ratio separated from one after a finite age since the alternative variance is at least $1+d$ and the static one tends to one. The conditional Gaussian square-root density affinity is bounded by $[2\sqrt{v_0v_1}/(v_0+v_1)]^{1/2}<1$ uniformly there, independently of the means. By conditional integration the joint affinity decays exponentially, bounding the mean wrong posterior mass under the static law by the same order since $L/(1+L)\le\sqrt L$ for likelihood ratio $L$. Cauchy and the Gaussian maxima bound the squared mean error contribution. This proves the claimed finite cumulative difference and vanishing late-block excess for this fixed pair. It is not a uniform bound in $d$.
+
+### The tangent, the projection and what the next row needs
+
+At one given record let $w$ be the posterior over rates and $m_d,C_d$ the exact conditional Gaussian moments. An affine family in a rate coordinate $t=t(d)$ has conditional mean $a+b t$ and covariance $V=A+B t\succ0$. Write $r_d=m_d-a-b t$. Differentiating the **forward** conditional Gaussian log score gives the interior stationarity equations for $j=0,1$
+$$
+ \mathbb E_w[t^j V^{-1}r_d]=0,\quad
+ \mathbb E_w[t^j V^{-1}(C_d+r_dr_d^T-V)V^{-1}]=0.
+$$
+Assume the indicated moments and derivatives exist. They depend on the whole posterior. A common covariance makes the mean fit ordinary regression on $1,t$. A Taylor derivative there is replaced by $\operatorname{Cov}_w(m_d,t)/\operatorname{Var}_w(t)$. With affine conditional moments the marginal covariance equals $\mathbb E_w V+b b^T\operatorname{Var}_w(t)$, exactly the proposed extra term. To evolve the joint law one needs the **conditional** covariance in the separate forecasts. Reusing the marginal there as well double counts variation in the answers.
+
+**Two supported rates.** A secant in any coordinate distinguishing the two points fits both conditional means and covariances exactly. At their average coordinate, the average conditional covariance and the secant suffice to reconstruct both endpoint covariances. The two-rate bank is thus exactly one center plus one difference of means and covariances, and the odds. This is a coordinate change with no gain in the total number of stored real entries. It gives zero excess over the bank under identical prior and model. If an affine approximation is made on a broader support, positivity must hold on that support.
+
+**Which coordinate at zero?** At finite age use the process variance $d$, or a smooth chart with finite nonzero derivative there. A derivative with respect to $\log d$ dies as $d\downarrow0$, as does the derivative with respect to $\sqrt d$ at zero for a differentiable finite-record function of $d$. A limiting steady-state gain can instead scale like $\sqrt d$. Differentiating the steady limit first is a different operation. Even in one scalar observation with known zero starting coefficient, $x=1$ and unit noise, both gain and posterior variance are $d/(1+d)$. Their Taylor values at zero miss by $d^2/(1+d)$. Under any nontrivial positive-rate mass, the conditional variance approximation already fails the forward equation at realized $y=0$ on positive rates. A degenerate zero-rate component here is kept exact. Equivalently start with strictly positive variance, obtaining the same strict concavity and avoiding a singular component. In a chart chosen to make this one observation linear, the next one can be nonlinear. For example the next conditional variance is $(2d+d^2)/(1+3d+d^2)$, not affine in $d/(1+d)$.
+
+For the actual positive initial variance one, $C_n(0)=1/(n+1)$ and $C'_n(0)=\sum_{i=1}^n(i/(n+1))^2\sim n/3$ by differentiating the scalar Riccati iteration. For each fixed positive $d$, $C_n(d)\le1$ while its affine extension from zero grows without bound. For known zero initial coefficient the derivative is even simpler. $C_n(0)=0$, $C'_n(0)=n$ and $m'_n(0)=\sum_{i=1}^n i y_i$. At true zero drift the Taylor conditional mean at a fixed alternative $d$ then has second moment $d^2\sum i^2$, while the alternative's own conditional filter uses nonnegative coefficients summing to at most one and has second moment at most one. These are errors of the conditional functions, not a claim that the odds-weighted error must diverge. The odds can suppress a bad conditional read.
+
+**A smaller statistic for a smaller question.** With known zero start the full record covariance is $I+dR$, $R_{ij}=\min(i,j)$. The likelihood slope at zero is
+$$
+       S_n=\tfrac12\bigg(\sum_{i=1}^n
+              (\sum_{j=i}^n y_j)^2-n(n+1)/2\bigg).
+$$
+Carry the sum $u$ of those suffix sums and their sum of squares $v$. On arrival $y_n$, $v\gets v+2 y_n u+n y_n^2$, $u\gets u+n y_n$, using the old $u$ in the first assignment. Under $d$, $\mathbb E S_n=d\operatorname{tr}(R^2)/2$, and at zero $\operatorname{var} S_n=\operatorname{tr}(R^2)/2=\Theta(n^4)$ by the Gaussian quadratic-form identity. Thus the unbiased scalar slope estimate $2S_n/\operatorname{tr}(R^2)$ has endpoint standard error $\Theta(n^{-2})$. Two totals plus age suffice, without storing a conditional mean curve. Here $u=m'_n(0)$, so one total is algebraically the derivative response. The other is the accumulated likelihood evidence. This is local inference, not a uniformly accurate bank.
+
+**Exact failure with two answers.** Keep the known zero start. Two records $(-2,1)$ and $(2,-1)$ have identical likelihood at **every** rate by sign symmetry, hence identical exact odds. They agree on $m_2(0)=m'_2(0)=0$ and every conditional covariance and its derivative. But
+$$
+ m_2(d)=\frac{d[y_1+(2+d)y_2]}{1+3d+d^2}
+           =\pm\frac{d^2}{1+3d+d^2}.
+$$
+With prior support $\{0,d\}$, $d>0$, the bank mean is already different. The literal Taylor state at zero loses even its sign. Supplying the exact marginal mean as an extra signal would solve this two-rate example, since it then supplies the missing secant. It does not solve the general problem.
+
+**Smallest sufficient number of smoothly readable answers in a scalar family.** Still take the known zero start and fixed $x=1$. Include zero as a reference atom, plus $j$ distinct positive rates, all having positive prior mass. At a fixed age $n\ge j$, conditional covariances are deterministic functions of age and rate. In addition to the exact current log odds, $j$ mean coordinates suffice for exact next odds and predictions, and at least $j$ further real coordinates are necessary for a differentiable encoder and differentiable read near the zero record. This is a regular local dimension bound, not a bit bound on arbitrary encodings of real numbers.
+
+To prove it let $D$ difference consecutive values with the first unchanged. In the differenced observations the covariance is $S+dI$, $S=DD^T$. The exact conditional mean is
+$$
+ m_n(d)=y_n-e_n^T(I+dR)^{-1}y
+      =e_n^T[S^{-1}-(S+dI)^{-1}]Dy .
+$$
+The first equality uses the correlation of the last observation noise with the record, and the second uses $D e_n=e_n$. The symmetric tridiagonal $S$ has simple positive eigenvalues and every eigenvector has nonzero last component. Indeed the three-term recursion fixes the whole eigenvector from that component. Thus in an invertible basis of the observations the linear mean rows have entries proportional to $d/(\lambda_i+d)$ with nonzero column factors. These rows have rank $j$. A linear combination vanishing at $j$ distinct $\lambda_i$ has, after clearing denominators, a polynomial of degree at most $j-1$ with $j$ roots. Evaluating the zero polynomial at the negative rates kills each coefficient.
+
+Every current log odds coordinate is even in $y$ and has derivative zero at $y=0$. Exact **next** odds for arbitrary next observation determine all $j$ means, because slopes of the next log odds in that observation are $m_n(d)/s_d$ against the zero-rate reference with known mean zero. Equivalently difference the same log-odds functions at two scalar arguments as an algebraic identity for sufficiency. Since the forecast variances $s_d$ are known, the derivative of this output in the record has rank $j$. The chain rule therefore requires at least $j$ coordinates beyond the current odds. This also excludes a rate center chosen smoothly from the odds as a way around the bound. A continuum of rates contains arbitrarily many such independent reads as age grows. The lower bound is for exact reproduction of the conditional odds update, not for low excess pay.
+
+There is an explicit ambiguity even with the true marginal moments appended. Take $n=j=3$ and the derivative at zero. The plane $\sum i y_i=0$ contains a unit circle. On it the exact posterior mean averaged over rates is a continuous odd function, so it vanishes somewhere by the intermediate value theorem. At the two opposite records the exact odds, marginal variance, marginal mean, zero-rate tangent, and the deterministic conditional covariances all agree. Some positive-rate mean differs by the rank result. Hence the next log-odds functions differ. This prices the proposed statistic's sufficiency without asserting that its realized average loss must be large.
+
+**What must be kept in general.** It is enough to retain the dependence of the **used conditional predictions** on the uncertain quantity, in any equivalent coordinates. For exact ongoing odds this can cost a mean per rate even when the current marginal prediction is a scalar. For the zero-rate slope two totals suffice. For approximate square-loss adaptation the scalar pass (8)–(12) uses two local traces and a few balances at the reader's own scale instead of exact odds. A statement that every useful memory must store a full conditional curve is therefore false. A statement that a single marginal mean and covariance plus odds always preserve the evidence is false too.
+
+[SharedRate.lean](SharedRate.lean) checks the squared-error change, the normalized energy inequality (50), the polynomial cancellation and strict sign in (52), the static contraction identity, the one-row Taylor discrepancy, the two-answer ambiguity formula, the suffix update and the return crossing, frequency and pay arithmetic. The probability, asymptotic, rank, stationarity and empirical-course arguments are by hand. The script uses drift before the first observation in the candidate filters and adds the generated drift after that observation, consistent at the static endpoint addressed here. No learning run.
