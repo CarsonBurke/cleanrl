@@ -2427,3 +2427,35 @@ Let the body have linear-Gaussian pay $y = \phi(x, a)^\top \theta + \varepsilon$
 ### 3. Lean vs Hand
 - **Proved in Lean (`LocalBeliefSummaryAudit.lean`, zero sorries, standard axioms):** `bayes_update_rank1_direction_and_act_closure`, `local_belief_sufficient_when_future_in_span`, `hub_vs_deadend_467_breaks_placeless_summary`, `corridor_chain_breaks_place_plus_local_belief_468`, and the corridor arithmetic `k_step_corridor_forces_full_future_span` (`-(1/10) + W_rad < 0 + W_rad`).
 - **By hand:** Motion+pay matrix-normal scaling & unknown-$\tau^2$ caveats, predictive vs worth minimality, 465 independent-tail factoring & cold-start caveat, Gaussian noiseless-disclosure counterparts, Astra's full-$(m,S)$-forcing zero-feature hub, and the sufficiency-vs-recurrence trade-off.
+
+
+---
+
+## 51. Adding 1-Step Return Shifts $\gamma_a$ to Return Beliefs: Closure, 2-Row Delay Break, and No Finite End (`6482e158`, Theory Only)
+
+**Input:** Known-way return means $\mu_c = \psi_c^\top m$, joint spread $\Sigma_{cc'} = \psi_c^\top S \psi_{c'}$ (466 push, assuming known transitions $P_c$ so returns are linear in $\theta$), plus for each act $a$ the 1-step rank-1 return shift $\gamma_{a, c} = (\psi_c^\top S \phi_a) / \sqrt{\phi_a^\top S \phi_a + \tau^2}$ (where $g_a = S\phi_a / \sqrt{v_a}$ is pushed through 466 onto the arrived return vectors $\psi_c$). Used strictly as an input to a worth fitted on lived pay.
+
+**Guesses (stated before proof):**
+1. $(\mu, \Sigma, \{\gamma_a\})$ is **exact** for 1-learning-step lives (act once, then commit to one of the known ways — passing Lead's timing break, 467's hub, §50's corridor, and Astra's compulsory hub), **NOT closed under exact Bayes** even for one act repeated twice (because $\gamma$ collapses alignment and nuisance variance into one ratio), and closed only when every observation feature $\phi_a$ lies in $\operatorname{span}\{\psi_c\}$ with known weights and $\tau^2$.
+2. A 3-step life where $\theta$ is revealed only two rows after the decision (`obs_0 = 0`, `obs_1 = θ` vs `0`) gives identical $(\mu, \Sigma, \gamma = 0)$ at step 0 yet differs in $V^*$ by `2/5`.
+3. There is **no finite end** to the delay-shift list: every delay $k$ adds an irreducibly new shift (and adaptive branching observations turn it into a tree exponential in depth, while computing delay-$k$ shifts for $k \ge 1$ requires predicting future observation features).
+
+### 1. Exact 1-Step Push vs Non-Closure Under Exact Bayes (`ReturnShiftClosureAudit.lean`: 1–3)
+- **Exact 1-step update (`return_belief_one_step_push_exact`, Lean):** Under exact $D$-dim linear-Gaussian Bayes on lived act $\phi$ ($s_v = \sqrt{\phi^\top S\phi + \tau^2} \ne 0$, standardized surprise $Z = (y - \phi^\top m)/s_v$), $\psi_c^\top m' = \mu_c + \gamma_c Z$ and $\psi_c^\top S'\psi_{c'} = \Sigma_{cc'} - \gamma_c \gamma_{c'}$ identically. Thus for any **1-learning-step life** (act $a$ once, then commit to one of the $M$ known ways at the arrived place $x'$), $V^*(x, b) = \max_a [r_a + \mathbb{E}_Z[\max_c(\mu_c^{\text{arr}} + \gamma_{a, c}^{\text{arr}} Z)]]$ is an **exact** function of $(r_a, \mu^{\text{arr}}, \gamma_a^{\text{arr}})$ — passing Lead's timing break, 467's hub/dead-end, §50's 3-place corridor, and Astra's compulsory hub (while still missing mid-life switches absent from the known ways, as in Astra's 2-button cancellation break `d44d5dce`).
+- **NOT closed under exact Bayes — even for ONE way and ONE act repeated twice (`return_shift_not_closed_under_bayes`, Lean):** Take $D = 2$, $S = I_2$, $\tau^2 = 1$, $\psi = (1, 0)$ ($\mu = 0, \Sigma = 1$):
+  - **Body 1:** $\phi_1 = (\frac{4}{3}, 0)$ ($s_v = \frac{5}{3}$, pure signal) $\implies \gamma_1 = \frac{4}{5}$; repeating $\phi_1$ on step 1 drops $\psi$-variance by **$\frac{144}{1025}$** (2-step drop **$\frac{32}{41}$**).
+  - **Body 2:** $\phi_2 = (\frac{5}{3}, \frac{3}{4})$ ($s_v = \frac{25}{12}$, mixed with nuisance $\theta_2$) $\implies \gamma_2 = \frac{4}{5}$; repeating $\phi_2$ on step 1 drops $\psi$-variance by **$\frac{1152}{13825}$** (2-step drop **$\frac{400}{553}$**).
+  Both have **100% identical** $(\mu, \Sigma, \gamma) = (0, 1, \frac{4}{5})$ at step 0, yet strictly different post-update $\gamma'$ (`144/1025 ≠ 1152/13825`, changing 3-step Bayes-optimal worth)! Reason: $\gamma = \psi^\top S\phi / \sqrt{\phi^\top S\phi + \tau^2}$ collapses alignment and nuisance variance $\phi^\top S\phi$ into one ratio (and for distinct acts $a \ne b$, $\gamma'_a$ also needs the missing cross-covariance $\phi_a^\top S\phi_b$).
+- **When closure DOES hold (`return_shift_closed_when_obs_in_return_span`, Lean):** If every act's observation feature $\phi_a = \sum_c w_{ac}\psi_c$ lies in $\operatorname{span}\{\psi_c\}$ (with known weights $w$ and known $\tau^2$), then $\psi_c^\top S\phi_a$ and $\phi_a^\top S\phi_b$ are exact functions of $\Sigma$ and $w$, giving exact closure across all steps (reducing to §50's local-span regime).
+
+### 2. Smallest 2-Row Delay Break and No Finite End (`ReturnShiftClosureAudit.lean`: 4–5)
+- **Smallest life where 1 shift fails (`two_row_delay_breaks_one_shift`, Lean arithmetic + hand MDP):** 3 steps $t = 0, 1, 2$, $\theta \in \{-1, +1\}$ fair:
+  - Step 0: `commit` (pays $-\frac{1}{10}$, observes nothing so $\gamma = 0$) vs `safe` (pays $0$, sink).
+  - Step 1: compulsory $0$-pay step; **Body 1** reveals $\theta$, **Body 2** reveals nothing (shown only at end).
+  - Step 2: `use` (pays $\theta$) vs `safe` (pays $0$).
+  At step 0, Body 1 and Body 2 have **100% identical** $(\mu, \Sigma, \gamma = 0)$, yet $V^*(\text{Body 1}) = \frac{2}{5}$ (`commit`) vs $V^*(\text{Body 2}) = 0$ (`safe`): every function $W(\mu, \Sigma, \gamma)$ errs by at least $\frac{1}{5}$ on one body (losing $\frac{2}{5}$ on wrong act choice).
+- **No finite end to the delay list (`arbitrary_delay_no_finite_cutoff`, Lean + hand):** For any finite cutoff $K \in \mathbb{N}$, a horizon-$(K+2)$ life where $A_K$ reveals $\theta$ at delay $K$ (before step $K+1$) and $B_K$ reveals $\theta$ at $K+1$ (too late) has identical zero shifts $\gamma^{(d)} = 0$ for all $d < K$ while $V^*(A_K) = \frac{2}{5} \ne 0 = V^*(B_K)$. Thus **each delay $d = 0..H-2$ adds an irreducibly new shift** — and when later observations branch on earlier outcomes (adaptive sensing), the future information schedule is a **tree** exponential in depth (hand). Moreover, computing $\gamma^{(d)}$ for $d \ge 1$ without knowing future features $\phi_{t+d}$ requires predicting future observations (rolling forward or learning multi-step covariance drops).
+
+### 3. Lean vs Hand
+- **Proved in Lean (`ReturnShiftClosureAudit.lean`, zero sorries, standard axioms):** `return_belief_one_step_push_exact`, `return_shift_not_closed_under_bayes`, `return_shift_closed_when_obs_in_return_span`, `two_row_delay_breaks_one_shift` (value + min-error arithmetic), `arbitrary_delay_no_finite_cutoff` (zero-prefix separation arithmetic).
+- **By hand:** 1-learning-step Bellman exactness & arrival-vector note, 3-step MDP & horizon-$(K+2)$ realizations, cross-act $\phi_a^\top S\phi_b$ non-closure, adaptive branching tree blowup, and multi-step $\phi_{t+d}$ prediction requirement.
