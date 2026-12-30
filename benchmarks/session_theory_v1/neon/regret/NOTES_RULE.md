@@ -3548,3 +3548,133 @@ $$
 **Hand, storage.** With $L$ versions keep $O(Lm(d+1+r)+p)$ numbers plus scales, code and occupied statistics. Dense reads need $d^2$ for $M$, $dp$ credits, $p^2$ for $K$, $m^2$ for explicit $W$. Stream sensitivities or store $pm(d+1)$ more. At $m=d=256,p=1536$ the means fit easily. One float32 $K$ takes 9 MiB but dense factorization costs about 1.2 billion operations each row. No cheap full solve follows.
 
 **Weakest line is 4.** One known state, two acts paying 0 and 1, binary logit zero. Slope $1/4$, $K=0$, no finite maximizer. Even exact optimization of 361's pooled landing switches forever at $-1/4$ versus $-1/6$.
+
+## After 374. Rivals before calculation
+
+* Deleting a shared actor eliminates the shared-logit obstruction for a controlled sufficient state with a solved optimality equation. I predict the exact 304 act term still compares to the **fine landing before erasure**, not to correctness of a projected current-policy critic. A local bound should cost one oscillation of fact error plus one oscillation of continuation error, with no switching penalty when evaluated at each actual read. An alternative residual certificate should pay bias motion. I will test exact facts and a strictly improving but still inferior read in two places.
+* For a fixed comparison with honest posterior scores I expect the information budget to buy switches weighted by their **new margin**, not their count. A still, single-place, three-hypothesis law with no posterior ties should give recurrent strict switches on its neutral branch under finite total information. I will check the sharp count there and whether even a linear count can occur.
+* I predict the exact local price of forgetting is a conditional maximum gap. For binary acts it is a mean absolute margin lost on actual flips, zero away from the boundary for small enough errors. A density at the boundary should give a quadratic formula needing the **joint** law of the margins and the read changes. I will compare it with the smooth interior formula and check that a posterior over a hidden payoff alone need not specify the write price.
+* Two hidden states, one code and two actions should suffice for a stationary randomized mapping to beat every stationary deterministic mapping. My rival is that 361 itself is no such example. I will separate a random alternative under a restricted interface from a deterministic reader allowed time or a last-act bit.
+
+
+**Sharper rival for switching.** I predict even a fixed three-type, time-homogeneous experiment can make the very same posterior payoff contrast switch every turn on a positive-probability path. A hidden phase can change which type is more likely to report zero without changing the conditional expected pay of any act. I will separate this from the strictly iid experiment.
+
+**Sharper rival for the read.** In two places a costly wait on the way to an improved continuation can make the old bias exactly correct for today's way but wrong about tomorrow's best move. For randomization I will use a hidden state equal to the preceding act and payment for changing it. I expect a strictly positive gap on a single-cell interface even if both constant ways are unichain, and will check whether the gap survives a common positive transition floor.
+
+
+### Deleting the actor, and what "best" means
+
+Finite actions, or compact actions and an upper semicontinuous score, suffice for a maximum. Bounded alone fails even on $[0,1]$ for score $a$ below 1 and zero at 1. A separate policy vector is unnecessary if **optimal** relative worth and the controlled landing law are available at a sufficient state. If a policy is greedy at every state for its own exact bias and a common gain, its policy equation is the optimality equation. Summing its inequalities along any way proves optimality up to bounded endpoints. The shared-logit obstruction of 372 goes away. Evaluating the present way by (84) and solving that nonlinear optimality equation remain different operations.
+
+**Exact facts, exact old bias, every row type known.** At 0 the first act pays zero and reaches 1 with probability $1/4$. The second pays $-1/4$ and reaches 1 with probability $3/4$. Otherwise remain at 0. At 1 both acts return to 0 and pay zero or one respectively. The first acts everywhere have gain and bias zero. Simultaneous greedy improvement with that exact bias keeps the first act at 0 and changes at 1. This strictly improves the gain to $1/5$. The optimal gain is $2/7$, with $H(0)=0,H(1)=5/7$. The still wrong act at 0 costs $3/28$ in the optimality equation. All comparisons can be known from prior rows. A finite life can pay for unfinished improvement even without aliasing or missing comparisons.
+
+### The moving act bill
+
+Use 304 on the actual course with $S_t$ everything available at decision including current fits, $U_{t+1}$ the **fine** successor consisting of that signal, act and observed row, and $Z_{t+1}$ the landing argument of the read, possibly including a write. Include any necessary write randomness in $U$. Given the present signal let $r_t(a)$ be honest mean pay and $P_t^a$ the conditional law of $U$ under that act. The finite-life reference $V^+_{t+1}$ retains everything from $U$ onward. Write
+$$
+ Q_t(a)=r_t(a)+P_t^a V^+_{t+1},\qquad
+ \hat q_t(a)=\hat r_t(a)+\hat P_t^a h_t,\qquad
+ \Delta_t=\max_a Q_t(a)-Q_t(A_t).
+$$
+The first score is only for accounting. The issued act maximizes the second, with any common offset canceled. For $\operatorname{osc}$ the range over acts set
+$$
+ F_t(a)=r_t(a)-\hat r_t(a)+P_t^a h_t(Z)-\hat P_t^a h_t,\qquad
+ L_t(a)=P_t^a[V^+_{t+1}-h_t(Z)].
+$$
+At every occupied decision, even with new fits every row,
+$$
+ 0\le\Delta_t\le\operatorname{osc}_a(F_t+L_t)
+ \le 2\epsilon_{r,t}+2\epsilon_{P,t}\operatorname{span}(h_t)
+        +\alpha_t\operatorname{span}_U(V^+_{t+1}-h_t(Z))=:B_t. \tag{110}
+$$
+Here $\epsilon_r$ is maximum absolute mean pay error, $\epsilon_P$ maximum total variation between the two laws of $Z$, $\alpha_t=\sup_{a,b}{\rm TV}(P_t^a,P_t^b)\le1$ on $U$, and TV is the supremum over events. Often $\alpha_t=1$ since $U$ includes the act. Subtract the errors on the best and chosen acts, use the fitted preference, then the TV bound for a bounded function after subtracting its minimum. Two fitted scores can tie with opposite true pay errors, requiring the factor two. With a positive smallest suboptimal gap $\gamma_t$, also $\Delta_t\le B_t 1_{\{\gamma_t\le B_t\}}$. Unavailable comparisons require a separate allowance for the best minus best identifiable score as in (38).
+
+With the same start as 304,
+$$
+ V_{\rm full}-\mathbb E\sum_{t<T}R_t
+ =\sum_{t<T}\mathbb E[J_t^{\rm write}+\Delta_t]
+ \le\sum_{t<T}\mathbb E[J_t^{\rm write}+B_t],\qquad
+ J_t^{\rm write}=V^+_{t+1}(U_{t+1})-V_{t+1}^{\rm kept}(S_{t+1}). \tag{111}
+$$
+The write term is nonnegative **in expectation**. The act terms use actual visits and charge no separate actor tracking. The continuation error includes loss of distinctions if $h_t$ lives only on $Z$, mismatch to the optimal continuation and any terminal mismatch. An exact fit to the present policy's kept-state worth is insufficient. For a valid scalar average equation on these signals use its reference bias and restore the endpoint as in (19). No independence of fits from past rows is needed. Errors on acted rows alone cannot certify comparisons to unissued controls.
+
+**A truly pathwise alternative.** Suppose the reference and the reads use one sufficient controlled state, with a common scalar optimal gain $\rho_*$ and stationary comparator. All functions are in common coordinates. For a pre-row $h_t$ let $T h_t=\max_a(r^a+P^a h_t)$ and $f_t=T h_t-h_t$. Write $l_t$ for the gap of the issued act under those true one-step scores with that same $h_t$. Put $\eta_t=R_t+h_t(S_{t+1})-(r^{A_t}+P^{A_t}h_t)(S_t)$. Direct summation gives
+$$
+\begin{aligned}
+ T_{\rm life}\rho_*-\sum_{t<T_{\rm life}}R_t
+ =&\sum_t[\rho_*-f_t(S_t)+l_t-\eta_t]+h_{T_{\rm life}-1}(S_{T_{\rm life}})-h_0(S_0)\\
+ &+\sum_{t=1}^{T_{\rm life}-1}(h_{t-1}-h_t)(S_t). \tag{112}
+\end{aligned}
+$$
+The first difference is at most $\operatorname{span}(f_t)$ by averaging the Bellman inequality under a stationary optimal occupation. Also $l_t\le 2\epsilon_{r,t}+2\epsilon_{P,t}\operatorname{span}(h_t)$. The noise has mean zero conditional on the full past under the sufficiency hypothesis. A realized life can differ from its mean even with perfect choices. If a fixed reference bias is used for the telescope instead, the motion term disappears and its error enters (110). Equation (112) avoids the unknown reference bias at the cost of measuring global residuals and actual bias motion. It is an alternative to (111), not an extra charge on top of it.
+
+### What replaces a motion budget for jumps
+
+Fix one place and one comparison as the record grows. For scores $q_t(a)$ let $V_t=\max_a q_t(a)$ and $a_t$ be an adapted maximizer. The cost of staying with the preceding maximizer on the next comparison is $m_t=V_{t+1}-q_{t+1}(a_t)$. Exactly, on any sequence,
+$$
+ \sum_{t<T}m_t=V_T-V_0-\sum_{t<T}[q_{t+1}(a_t)-q_t(a_t)]. \tag{113}
+$$
+For a fixed target $q_t(a)=\mathbb E[Y_a\mid\mathcal R_t]$ under nested records, the last sum is a martingale with mean zero. Thus the expected sum of new switch margins equals $\mathbb E[V_T-V_0]$, at most $\mathbb E\max_a Y_a-\mathbb E V_0$. The same upper inequality holds for submartingale scores, for example a supremum over fixed contingent continuation payoffs for each act, at a **fixed** problem and remaining length. Indeed use the old contingent comparison after refinement. This does not make a moving-policy fitted bias or the same state's shrinking remaining-life problem a submartingale. For arbitrary fits the additional upper charge is the sum of the negative parts of the conditional drifts on the old winners.
+
+For one fixed hidden law label $\xi$ and scores averaging fixed functions $Y_a(\xi)$ in a common interval of length $B$, the initial-to-final expected increase is at most $B\sqrt{I(\xi;\mathcal R_T\mid\mathcal R_0)/2}$ by TV, Pinsker and Jensen. Let $n_t=q_t(a_t)-q_t(a_{t+1})$ denote the old margin. On each change, $m_t+n_t$ is the change of the contrast between those two acts. Its oscillation across label values is at most $2B$, hence
+$$
+ \sum_{t<T}\mathbb E(m_t+n_t)^2\le 2B^2 I(\xi;\mathcal R_T\mid\mathcal R_0). \tag{114}
+$$
+This follows by summing posterior-to-prior one-row KL via the chain rule. Finite switch counts follow for margins bounded away from zero, for example divide (114) by the squared lower bound on their sum. One can take a fixed-place subsequence of bounded stopping times for the same martingale scores. Comparing actions on *different* visits to different places admits no such bound even at a constant known law.
+
+**Strict switches with only three iid hypotheses.** A fixed type has observation mean $0,+1/2,-1/2$ respectively. Each row supplies an iid sign $X$ at that mean and pays $aX$ for $a=\pm1$. Either act discloses $X$. Give the two nonzero types prior odds $2:3$ and total mass $\delta\in(0,1)$. Their posterior odds are $(2/3)3^{\sum X}$. No posterior tie ever occurs. The preferred sign changes at the crossings of the edge $0\leftrightarrow1$ by the partial sum. Under the null this is a simple symmetric walk, giving infinitely many strict changes almost surely. The expected count to age $T$ is asymptotic to $\sqrt{2T/\pi}$ on that branch. Indeed at each age the crossing probability is half the probability of being at 0 or 1, only one of which has the right parity. Use the central binomial estimate and sum. Under either nonzero type the expected count is finite by exponential tails. The total information in the whole life is at most the initial entropy of the three types. The true null has a tie, but the changing posterior does not.
+
+**Linear count in a fixed time-homogeneous body.** Keep the same prior and mean contrast. The null always reports $X=0$. For the other two types use a phase bit that toggles deterministically each turn from a known start. The probability $p$ of zero is $(1/2,1/4)$ in the two phases for the positive type, reversed for the negative. Otherwise report the type's sign times $(1/2)/(1-p)$. This keeps the mean $Y_a=\pm a/2$ unchanged across phases. The same fixed posterior comparison therefore applies at every turn. On the null path the odds go from $2:3$ to $4:3$ and back forever. The expected number of strict switches is at least $(1-\delta)T$ while the total information tends to zero with $\delta$. The excess cost of the switches is small because every two zero reports multiply the nonzero unnormalized masses by $1/8$. This example uses one hidden dynamical phase, whereas the preceding example has no phase. Neither requires a tie convention or a changing unknown parameter.
+
+**Rival without a true tie.** Even if the unknown type is either $+\epsilon$ or $-\epsilon$ with no zero type, I expect order $1/\epsilon$ strict switches on average for at most one bit of information. Take iid signs of those means, $p=(1+\epsilon)/2,q=1-p$ with $0<\epsilon<1$, and prior odds $\sqrt{q/p}$. The crossing is again the edge $0\leftrightarrow1$. On the positive branch the walk hits 1 surely, then returns to 0 with probability $q/p$ on each excursion, by the two-boundary hitting formula followed by sending the upper boundary to infinity. Thus the expected total crossings are $1+2q/(p-q)=1/\epsilon$. On the negative branch each departure from 0 eventually reaches 1 with probability $q/p$, followed by a certain return. The expected count is $2q/(p-q)=1/\epsilon-1$. Here each fixed body settles almost surely. An information-only bound uniform in the margins still fails.
+
+### A payment weight for greedy reads
+
+**Immediate use.** On one specified comparison let $F$ denote the information before erasure, $C$ the retained part, and $Y_a$ a fixed payoff including a common continuation. If $q_F(a)=\mathbb E[Y_a\mid F]$ and $q_C(a)=\mathbb E[q_F(a)\mid C]$, then the conditional price for a maximizer $a_C$ of the retained comparison is
+$$
+ \mathbb E[\max_a q_F(a)\mid C]-\max_a q_C(a)
+   =\mathbb E[\max_a q_F(a)-q_F(a_C)\mid C]. \tag{115}
+$$
+For two acts let $D=q_F(1)-q_F(0)$ and $\bar D=\mathbb E[D\mid C]$. The price is $(\mathbb E[|D|\mid C]-|\bar D|)/2$. Equivalently it is the probability that the retained winner loses on the fine comparison times the conditional mean absolute fine gap when that happens. This convention handles ties in either read. If the coarse reader is approximate, the right side is still the cost of its choice, with the left maximum replaced by $q_C$ evaluated on its choice. There is no need to observe two rewards on the same random transition for the identity. Identifying the comparisons still needs coverage or a fact law.
+
+**A whole write.** I predict that summing just the first flip understates 304 even for completely honest conditional beliefs. For the full remaining-pay comparator the act value at the coarse signal need not be the conditional average of the fine act value. The latter retains a fine distinction on subsequent turns. At a coarse maximizer $a_C$,
+$$
+ \mathbb E[V_F\mid C]-V_C
+ =\underbrace{\mathbb E[V_F-Q_F(a_C)\mid C]}_{\text{current choice}}
+ +\underbrace{\mathbb E[Q_F(a_C)\mid C]-Q_C(a_C)}_{\text{continuing information}} . \tag{116}
+$$
+Both terms are nonnegative because a fine reader can ignore the distinction. With a fair bit erased before one compulsory zero-payment row and a later unit payment for reporting it correctly, there is no current choice and the second term is $1/2$. The same price can be read across later comparisons. Fix **one** actual course measurable on the coarse information after this one erasure. For comparison retain all subsequent observations on both sides, taking exactly the same acts on exactly the same observations. Let $\Delta^F_j,\Delta^C_j$ be the two remaining-life act deficits at those signals. Then
+$$
+ \mathbb E[V_F-V_C]=\sum_{j\ {\rm remaining}}\mathbb E[\Delta^F_j-\Delta^C_j]. \tag{117}
+$$
+Subtract the two Bellman telescopes. Pay cancels. For a course optimal on the coarse signals the second deficits vanish, making the whole price a sum of lost fine margins. On a general record the subtraction matters. Further erasures in the comparison signals need their own write terms. Equations (115)–(117) are accounting identities, not a rule for choosing acts by the consequences of obtaining information.
+
+**A local matrix when one exists.** Let a plug-in error change a fine binary score gap $D$ to $D+\epsilon Z$. The exact cost on that comparison is $|D|$ times the indicator of choosing the wrong sign. I predict a term of order $\epsilon^2$ at regular crossings, but no universal quadratic expansion at a discrete boundary. With joint density $p(d,z)$ continuous at $d=0$ for almost every $z$ and $\int z^2\sup_d p(d,z)\,dz<\infty$, integrate $|d|p(d,z)$ between $0$ and $-\epsilon z$ in either order of endpoints. Then
+$$
+ \mathbb E[|D|1_{\{D(D+\epsilon Z)<0\}}]
+   =\frac{\epsilon^2}{2}\int z^2 p(0,z)\,dz+o(\epsilon^2). \tag{118}
+$$
+The integral follows by rescaling the interval and dominated convergence. If the perturbation is a linear fact error $Z=\langle G,E\rangle_F$, with $G$ the **difference** of the two score derivatives, and the conditional error has zero mean and covariance $B\otimes\Omega$ given the comparison and $G$ up to the boundary, the leading term is $\epsilon^2\operatorname{tr}(B W)/2$, where
+$$
+ W=f_D(0)\,\mathbb E[G\Omega G^\top\mid D=0]. \tag{119}
+$$
+Use the continuous boundary limit. With many discrete acts sum pair contributions at **top** ties when triple crossings contribute $o(\epsilon^2)$, for example bounded errors and bounded joint densities of two gaps giving $O(\epsilon^2)$ probability of a triple near-tie. A fixed strict gap instead gives exactly zero loss for sufficiently small bounded errors. A true tie between two acts itself costs zero for switching between them. A coarse tie that hides opposite fine gaps can cost first order in their magnitude. The exact margin formula remains valid without a density or matrix.
+
+**Interior and face.** For a smooth strict interior act optimum with $K=-\partial^2_{aa}q\succ0$, an error $b$ in the act derivative costs $b^\top K^{-1}b/2$ through second order under the regularity in (107). Thus (108) applies in act dimension, with $G_i$ the fact derivative of the act derivative. At a strictly active fixed vertex a small gradient perturbation inside its normal cone can cost nothing. But a boundary is not necessarily a vertex. On the unit disk with true score $a_1$ and fitted score $a_1+\epsilon a_2$, loss is $1-1/\sqrt{1+\epsilon^2}=\epsilon^2/2+o(\epsilon^2)$ at a moving edge. At a fixed smooth active face use the constrained curvature on tangent directions when regular. Even on $[0,1]$, $q=-a^2/2$ with a small added linear term gives loss $(\epsilon_+)^2/2$ at zero. In general neither an ordinary inverse nor a density of discrete ties describes every edge.
+
+For a known current use, identified scores and a specified write experiment, (115) needs only the joint conditional law on that use. For a covariance-only drop preserving the mean, a linear plug-in read cannot change **now**. Pricing later errors requires how the actual input rows transmit the covariance change into mean changes (90), the joint law with future margins, and any change of continuation as in (116). A posterior over today's hidden payoff does not supply those quantities. Even an arbitrarily uncertain common payoff offset may have zero influence on a contrast. No general replacement of (108) by a matrix of posterior sign probabilities follows.
+
+### Smallest stationary mixture advantage
+
+In 361 the true gain decreases in $p$ throughout the available interval. A mixture is not better than the best constant act there. The limiting mixture was the result of a wrong comparison. The following smaller example gives a genuine mixture advantage on a restricted code.
+
+Take two hidden signs $S=\pm1$, one public code and two acts $a=\pm1$. From either state the next sign equals the act with probability $3/4$, opposite otherwise. Pay $1_{\{a\ne S\}}+1_{\{a=+1\}}/4$. Nothing from the row, including pay, time, parameter movement or previous issued act, may bypass the stipulated single code into the next decision. The law can be known. Every transition has both outcomes with probability at least $1/4$. For a stationary one-code randomized law of positive-act probability $p$ with fresh independent choices, the stationary probability of a positive hidden sign is $1/4+p/2$. Thus
+$$
+ \rho(p)=p(3/4-p/2)+(1-p)(1/4+p/2)+p/4
+        =41/64-(p-5/8)^2. \tag{120}
+$$
+The better deterministic constant earns $1/2$, the other $1/4$, and the best mixture earns $41/64$, a strict advantage of $9/64$ per turn. The limiting gain is independent of initialization. One hidden state in a time-homogeneous Markov body would make the rate affine in the act probabilities, and one act cannot give such a comparison. This is minimal in those counts. The comparison does not recommend adding random choices.
+
+The qualifier **stationary one-code** is essential. An accessible time parity or last-act bit gives a deterministic alternating sequence with mean $3/4+1/8=7/8$. More generally for any fixed finite life, a randomized mapping over a finite code can be averaged over advance independent tables of acts by time and code, leaving at least one deterministic time-dependent table as good in expectation. The table and clock need not fit the memory. If the honest sufficient belief about the hidden state is part of the allowed read, the previous act already changes that belief here. The example is then no longer a single-cell comparison. It is a price of the stationarity and memory restriction, not a general advantage over exact belief control.
+
+**Proof status.** GreedyRead.lean checks the act and lifetime inequalities given contrast bounds and 304, the switch and later-value telescopes, margin comparison, alternating posterior mass arithmetic, binary flip price, conditional split (116) given the retention inequality, mixture pay and the two-place numbers. ControlledForgetting.lean supplies the original finite 304 result. The policy and conditioning interpretations, TV and information inequalities, probabilistic counts and limits, density and smooth expansions and the minimality argument are by hand. No simulation.
