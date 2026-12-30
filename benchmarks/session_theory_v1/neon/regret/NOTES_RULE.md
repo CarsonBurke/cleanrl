@@ -4667,3 +4667,103 @@ For hc_act_v1.py the source and successor features differ from the past-act arm 
 An exact positive linear read from the same finite rows that preserves constants must use probability weights at every query. To reproduce all linear functions of a feature vector $\psi$, the weighted average of the observed vectors must equal $\psi$ at that query. Therefore it must lie in their convex hull. This condition is also sufficient for a single query. For a positive **projection onto the same span** on a finite design of affine dimension $d$, the hull must be a simplex. Indeed every distinct extreme point can put mass only on copies of itself, giving disjoint independent rows of the projection. Its rank is $d+1$. A spanning hull needs at least $d+1$ extreme points, hence exactly that many. Conversely barycentric interpolation on those $d+1$ vertices is positive, constant-preserving, has that affine span as its range and fixes it. Such a projection still needs overlap for strictness. For soft assignments in (184), exact reproduction of all latent coefficients when the share matrix has full column rank would require $D b=I$. Averages of probability vectors can equal a unit mass only when every positively weighted vector equals that unit mass. With the posterior weighting of (184), genuine overlap thus introduces smoothing. This is the systematic price of dispensing with present occupancy information through this particular positive read.
 
 **Proof status.** PositiveRead.lean checks the latent square decomposition, the reverse evaluation, common lower bound, one-sided contraction and greedy maximum step, the signed second-moment identity and the constants of the singular example. The stationary interpretation, geometry, operator norm, projected residual and implementation diagnostics are by hand. No claim about a mechanism of the measured singularity follows without those measurements.
+
+## After 386. Predictions before derivation
+
+1. I expect the common lower mass in (188) to be a convenient sufficient certificate only. If it vanishes, contraction in span may survive through pairwise overlap of different responses or successive products. Unichain should suffice for a fixed relative solve, not for a stepwise contraction. I expect within-assignment variance to bound smoothing of the reported answer only through a traffic or inverse factor. The price should depend on act differences.
+2. I expect replacing inverse propensity by conditioning on the first observed take to be valid when intervening passes preserve the same prediction and termination is independent of the unknown target given the actual past. If the update on those passes is itself unknown, only the sampled products may be identified. I predict nonuniqueness even when the next take always occurs. I also predict a stationary positive shared moment operator can leak away from the true state on rare long blank strings, so a one-step rate alone cannot justify (183).
+
+### Zero common mass and the actual price of averaging
+
+The common mass $\lambda=\sum_i\min_j D_{ji}$ is not necessary. For probability rows $D$ define $\tau(D)$ by (186) even for a rectangular matrix. Since $Y$ is stochastic,
+$$
+ \tau(DY)\le\tau(D),\qquad \tau(YD)\le\tau(D)\le1-\lambda .
+$$
+Any two rows of $YD$ are convex mixtures of $D$ rows. The rows $(1/2,1/2,0),(0,1/2,1/2),(1/2,0,1/2)$ give $\lambda=0$ but $\tau(D)=1/2$. For the greedy equation the difference of two maxima lies between the responses' two evaluations of the difference. Thus at each landing it equals a convex combination of those evaluations. The difference of the nonlinear source backups is exactly $D\bar Y$ applied to the difference of the two inputs for a rowwise mixture $\bar Y$ of response rows. Consequently $\tau(D)<1$ gives uniform strict span contraction even with zero common mass. This is a quotient contraction. The fixed common subtraction used to prove componentwise monotone tracking in (161) is an additional property.
+
+If the one-step certificate is zero overlap too, the following distinctions matter.
+
+* For **one fixed response**, the relative solve is unique modulo constants iff there is exactly one recurrent class, allowing transient states. Indeed on a finite chain the harmonic vectors are arbitrary constants on each closed class extended by hitting probabilities on transient states. The gain is fixed by the stationary law in the single class. Multiple classes can also make the common gain equation inconsistent. A deterministic two-cycle is unichain with no strict span contraction at any power.
+* If $\tau(K^m)\le r<1$ then a residual $e$ gives span error at most $m\,\operatorname{span}(e)/(1-r)$ by summing $m$ equations. For changing responses or a nonlinear contraction guarantee use the same bound on **every** relevant product of $m$ kernels, including the rowwise mixtures for differences. Checking powers of each separate policy need not establish this. The bound also holds for fixed points if each single difference kernel has such a power.
+* Even without contraction a fixed unichain has finite quotient inverse norm $\Gamma=\|(I-K)^{-1}\|_{\rm span}$ on functions modulo constants. If every matrix in the compact family of admissible difference kernels is unichain, the inverse norms are uniformly bounded by continuity. This bounds the distance between two answers by $\Gamma$ times their equation discrepancy and gives uniqueness if a solution exists. It does not prove convergence of undamped iteration or the tracking argument. Without overlap or such a rank condition, only nonexpansion is automatic.
+
+With common mass $\lambda>0$ the worst inverse factor $1/\lambda$ is sharp: $K=(1-\lambda)I+\lambda\mathbf1\nu$ acts as $1-\lambda$ on differences modulo constants. At a fixed represented answer bounded in span by $R/\lambda$, perturbing reward by span $\epsilon_r$ and transition rows by at most $\epsilon_P$ in TV costs at most $\epsilon_r/\lambda+2R\epsilon_P/\lambda^2$ in span if the perturbed solve has the same overlap guarantee. Center the old value, bound the rowwise transition error, then apply the inverse once. A tiny overlap is therefore not a useful absolute stability guarantee.
+
+**From the variance to pay.** Write $X$ for rows of content shares (uncentered here), $W$ for the diagonal observation weights, $N=\operatorname{diag}(X^\top W\mathbf1)$, $G=X^\top W X$, $C=N-G$ and $D=N^{-1}X^\top W$. Then $C\succeq0$, $C\mathbf1=0$, $V(u)=u^\top C u$ is the total within-assignment variance in (185). For the **same** target vector $t$ let $v$ be an ordinary least-squares fit in these coordinates and $u=D t$ the averaging fit. The normal equation gives
+$$
+    u-v=-N^{-1}Cv,\quad
+    \|X(u-v)\|_W^2\le V(v)-V(u),\quad
+    |d^\top(u-v)|^2\le V(v)\ d^\top N^{-1} C N^{-1}d .               \tag{192}
+$$
+The middle inequality follows by comparing (185) at the two fits and using ordinary least-squares orthogonality. The last is Cauchy in $C$, with $d$ any contrast of action shares. Thus the relevant uncertainty is measured on the **unsmoothed comparator**. Small variance at an already collapsed read alone cannot certify anything.
+
+For a self-consistent comparison take a reference vector $v$ and scalar $\rho_v$ with target $t(v)=r+\max Y v$ on the same real landings. Put $e=D t(v)-v-\rho_v\mathbf1$. For an exact ordinary projected solution $e=-N^{-1}Cv$. Otherwise add $N^{-1}X^\top W[t(v)-X(v+\rho_v\mathbf1)]$ to that expression. Subtracting the averaged solution's equation gives
+$$
+ (I-D\bar Y)(u-v)=e-(\rho_u-\rho_v)\mathbf1,\qquad
+ \operatorname{span}(u-v)\le\Gamma\,\operatorname{span}(e).           \tag{193}
+$$
+Here $\Gamma$ is a valid inverse bound above. For the pure smoothing term, (192) bounds its span by $\sqrt{V(v)}$ times the largest square root of the quadratic factor for $d=e_j-e_k$, the unit-coordinate contrasts. Small masses can make this large. If the reference act values are exactly $b(s,a)v$ up to a source baseline, any greedy disagreement costs at most
+$$
+ \operatorname{TV}\!\left(b(s,a_*),b(s,a_u)\right)
+                     \Gamma\,\operatorname{span}(e).                \tag{194}
+$$
+It costs zero if this bound cannot cross the strict margin. This follows by subtracting the fitted preference as in 375. Add the oscillation of any further reference representation error over the two acts. At uniform prices with action shares independent of the price, the integrated excess per comparison is bounded by half the squared threshold error, so the pure smoothing price is at most $\tfrac12\Gamma^2 V(v)$ times the largest squared factor above, with a further factor of squared action TV. This is in **row pay**. Sum on actual visits using (132) or (169) with the appropriate reference. For a single present evaluation rather than an optimal fixed point use (193) at the same fixed response and add the response improvement or tracking error. An ordinary projected optimum may itself be nonexistent as (191) shows. Then a physical comparator and its residual are required. None of these certificates makes missing acts observable.
+
+**Sharper rival for the quiet word.** The factor $9/7$ may actually change a rate, not just a constant. I predict that bounded contamination $\epsilon$ from unknown to low suffers mean squared amplification of order $\epsilon^\gamma$ with $\gamma<2$, even after accounting for survival between takes. I will first check it on the actual stationary price frequencies of the informed body, then allow feedback.
+
+### Which moments need division by the take probability?
+
+Let $H_t$ be the pre-price past on 384, $\pi_t$ the chance of taking over the observed independent uniform price, $A_t$ its indicator, $W_t$ the one-hot take word when observed, and $p_t$ its conditional law if a take occurs. The act is selected from the price and past, and the word law does not depend on the price after conditioning. Thus
+$$
+ \mathbb E[A_t W_t\mid H_t]=\pi_t p_t,\qquad
+ \mathbb E[A_t(1-\pi_t) W_t/\pi_t\mid H_t]=(1-\pi_t)p_t               \tag{195}
+$$
+on positive support. The second identity is exactly the source reweighting in the proposed pass fit. Next-row inverse weighting is valid when $\pi_{t+1}$ is evaluated on the **updated pre-price history** and is positive there. It does not fix missing rows. The conditional second moment of the vector in the second expression is $(1-\pi_t)^2/\pi_t$. If the inverse is replaced by zero on zero-support histories, the omitted pass moment there is the whole $p_t$.
+
+**A division-free option with a testable premise.** Use an observed source event $u$ fixing a single response distribution $p_u$ regardless of older history. Assume the predictive update is closed, so a fixed $(u,a,o)$ also fixes the next response law $p_{uao}$. Then on observed records alone estimate
+$$
+ \begin{aligned}
+ X_u&=\mathbb E[W_t\mid u,A_t=1],\\
+ Y_{a,o,u}&=\Pr(o\mid u,A_t=a)\,
+     \mathbb E[W_{t+1}\mid u,A_t=a,o,A_{t+1}=1] .                    \tag{196}
+ \end{aligned}
+$$
+These are raw frequencies, with no inverse selection weights. Zero-probability symbols have zero joint row. For each nonzero symbol counted in a row of $Y$, require support of both the source act and the measured successor take. Conditional constancy and predictable selection prove the equalities despite adaptive prices. They need no lower bound on individual take probabilities if the **total** relevant sample counts diverge and the source meanings are fixed. For example bounded martingale increments at successive actual observations give exponential deviation tails in sample count at fixed accuracy. Consistency of the map on its exposed span follows by (182), with the usual conditioning cost.
+
+The proposed previous-row sources already include sufficient examples on this body. A public replacement fixes $U$. A surviving high report fixes $H$ and a surviving low report fixes $L$. An observed reward attached to either report does not change it. Each is an immutable event, independent of later changes to the memory. The three response rows are independent by the rank check after (183). This identifies each operator on the whole reachable span if the requisite paths occur at each such source, or on the relevant subspace if some paths are structurally unnecessary. After this choice $X$ can be shared across source acts. This is a proof for this observation law, not a universal way of discovering landmarks. The latest raw zero word alone is a mixture of sources with probabilities .7, .1 and .9 at $U,H,L$ respectively. Under such a mixture (196) need not be true. Taking more rows under a changed mix does not heal this bias. A remedy is to retain an identifiable refinement of the source or use appropriate selection correction on the supported part.
+
+**A later take.** Suppose after $(u,a,o)$ the first subsequent take occurs after $k$ surviving passes, with no intervening reset or new observation other than survival. At fixed $k$, if the pass update is identity, the conditional law in (196) is unchanged. Pooling across all such $k$ is then valid for a fixed predictive source. For general mixed sources even identity has a censoring problem. If a history with constant take chance $f$ faces replacement chance $r$ on a pass, the chance of seeing a take before any replacement is $f/[r+(1-r)f]$. The next observed word disproportionately represents histories with large $f$. If all future takes are collected even across replacement, the new subject's law contaminates the answer as well.
+
+For a common, as yet unknown, linear survival operator $K$ on normalized response rows, survival likelihood independent of the hidden kind, the observed laws at fixed delay are instead
+$$
+                     Z_{u,k}=p_u K^k .                              \tag{197}
+$$
+Here $u$ is now the stable starting event just before the run of passes. Preceding policies and delays may have different frequencies. Conditional on such a fixed event and delay, with no further hidden selection or other signals, they do not change the word law. If the paired supported rows $(Z_{u,k},Z_{u,k+1})$ have first components spanning all needed inputs, ordinary linear regression on these pairs uniquely identifies $K$ on that span. One need not observe every delay from every source. For a known invertible $K$ on the span, $Z_{u,k}K^{-k}$ can recover a missing starting law, with a conditioning price that can grow exponentially with $k$. A singular operator can permanently erase directions.
+
+There is no general uniqueness from the next-take device. If from two distinct stable starting states only even pass counts are observed before readout, identity and the binary flip agree on every measured product, although they require opposite writes on odd steps. This can arise from availability of the readout only after paired physical steps; it is not a proposed sampling schedule. Even when every run ends with a take the two operators have exactly the same measured fixed-point equations. An abandoned comparison can also matter for pay, as in (179) and (180). Observing a later take can recover missing evidence at some histories with $\pi_t=0$. It cannot create an unobserved factor of a product under which the likelihoods agree.
+
+**Likelihood as a second check.** For a finite family the full observed-word likelihood in (175) needs no inverse take probabilities. The reader's probability of its own issued action given the same observed history is the same factor under every candidate. Survival, pass and replacement symbols still have their actual likelihoods. Uniqueness of the resulting prediction only on the observed support is exactly the issue in (177). No law under which an unsupported action behaves differently can be separated by assigning likelihood to a missing word.
+
+**Ridge.** With finitely many stable source rows observed at linear counts and bounded conditional sample variances, $n_u\mathbb E\|\hat X_u-X_u\|^2$ can indeed stay of constant order at deterministic or well-concentrated counts. This premise breaks under diverging inverse moments or denominator failures. Both factors in $\hat X^\top W\hat X$ and $\hat X^\top W\hat Y$ have errors. Their cross errors need not cancel. A fixed ridge on summed moments vanishes relative to order-$n$ eigenvalues. On the remaining six directions of the nine-word space the true rank-three design provides no such domination. Sample fluctuations of order one in the **summed** null block compete with an order-one ridge indefinitely. Even if convergence on the true span holds, a write that leaves the span can use a poorly identified extension on the next row. Least squares also need not respect probabilities or structural zeros. These are reasons to measure separately the fit on occupied directions, the off-span part of the written state and the survival of wrong small components. None proves the cause of the reported loss.
+
+### Why the zero word can change the order of a loss
+
+Hold the true subject at unknown until the first report or replacement. Examine a wrong initial mixture $\epsilon$ of low into unknown, $0<\epsilon<1/2$, then exact conditional updates on the surviving blank path. The low-to-unknown odds after $k$ quiet takes are $(\epsilon/(1-\epsilon))(9/7)^k$ because the zero word has probability .9 at low and .7 at unknown. Let $p_k$ be the corresponding low mass and $r=9/7$. With fixed take probability $f$ at each visit on that path, the probability of one more quiet surviving take before replacement is
+$$
+        a(f)=\sum_{j\ge0}[(1-f).98]^j f\cdot .7\cdot .97
+             =\frac{.679 f}{.02+.98 f}.                              \tag{198}
+$$
+For the cumulative squared contamination at the initial visit and successive quiet arrivals, the expectation is exactly $\sum_{k\ge0}a^k p_k^2$. Counting every intervening row multiplies this by $1/(.02+.98f)$. For $a>0$ put $\gamma=-\log a/\log r$. Split at the first $k$ with odds at least one. Up to that index $p_k$ is within a factor two of the odds. Thereafter it is between $1/2$ and 1. Two geometric sums give
+$$
+ \sum_{k\ge0}a^k p_k^2 \asymp
+ \begin{cases}
+  \epsilon^2 & ar^2<1,\\
+  \epsilon^2\log(1/\epsilon)& ar^2=1,\\
+  \epsilon^\gamma & ar^2>1 .
+ \end{cases}                                                         \tag{199}
+$$
+At the informed unknown comparison $f\simeq.4344916$, $a\simeq.6617735$, $ar^2\simeq1.09395$, $\gamma\simeq1.64269$. At the informed low comparison $.1421445$, even $ar^2\simeq1.00154$ exceeds one. The critical frequency is $.02/(.679(9/7)^2-.98)\simeq .1404213$.
+
+The same exponent at $f(0)$ holds for a fixed Lipschitz response $f(p_k)$ uniformly bounded away from zero, with no other changes during a blank run. The prefix probabilities are products of $a(f(p_i))$. Up to first saturation their log ratios to $a(f(0))^k$ are bounded in absolute value by a constant times $\sum_{i<k}p_i=O(1)$. After saturation the remaining expected contribution is bounded above by a geometric sum with ratio at most .679, and below by the first saturated term. If the cutoff is the linear interpolation of the two true thresholds, the conditional act gap at unknown is exactly $(d_U-d_L)^2p_k^2/2$. In that particular comparison (199) thus also gives a pay price. Initial error $n^{-1/2}$ gives order $n^{-.82135}$ per such stretch instead of $1/n$. This calculation is for a single leak followed by exact updating until exit. Ongoing leakage, changes in other coordinates, clipping and re-estimation can all change it. It diagnoses a possible departure from the stable hypothesis in (183), not a measurement of the fitted write.
+
+**Proof status.** AveragingPrice.lean checks the scalar inverse and smoothing bounds, a coordinate shift from the normal equation, the act comparison, unweighted selection with constant conditional mean, even-pass ambiguity, the propensity cancellation, quiet survival equation, strict second-moment amplification for $f\ge.142$ and the pre-saturation odds bounds. The quotient, graph and matrix arguments in (192)–(194), conditional sampling, rank and censoring statements and geometric asymptotics in (195)–(199) are by hand. No new simulation.
