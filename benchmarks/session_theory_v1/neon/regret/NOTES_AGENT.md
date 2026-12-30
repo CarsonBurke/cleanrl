@@ -1930,3 +1930,46 @@ An unstructured critic $\hat{V}(\mu, \sigma, n)$ cannot extrapolate beyond train
 ### 4. Lean vs Hand
 - **Proved in Lean (`ConnectedLifeWorth.lean`, zero sorries, standard axioms):** `leverage_effective_horizon`, `common_factor_joint_scaling_exact`, `common_factor_S_only_breaks_row1`, `anisotropic_spread_error_floor`, `dead_end_vs_hub_connected_failure`, `correlated_acts_dominated`.
 - **By hand:** Non-orthogonal leverage formula $\phi_a^\top S_t M_{\text{fut}} S_t \phi_a$, log-det $O(d \log T)$ effective option count, and ridge/step-size scaling caveat.
+
+
+---
+
+## 39. Post-Write Worth $W(x', b')$, Local-Read Bottleneck, One-Passage 466 Root, and Minimal Agent (`3d14ac29`, Theory Only)
+
+*Conceded drift:* `n_eff / M_fut` is dropped as a feature (analysis only).
+
+**Guesses (stated before proof):**
+1. Lead's post-write worth $q(x, b, a) = \mathbb{E}[r + W(x', b') \mid x, b, a]$ **fixes (b)** unconditionally for any $W$ (when $\phi_1 = \phi_2$), **and fixes (a)** when some hub acts have $\mu_+ > c$ — **PROVIDED** $q$ integrates over the random post-write mean $m'$ (plugging in deterministic $(m, S')$ reverses Blackwell's sign on finite-horizon $V^*$!). Without a hub trigger ($\mu_{\text{hub}} < 0$), dead-end tries still leave the hub locked.
+2. Local-only $W$ misses cross-place belief updates whenever **even one** intermediate place $x_1$ has local features orthogonal to the updated direction: the recursion is severed completely.
+3. On a one-passage shrinking-$S_t$ chain (non-stationary), 466's RLS-TD root is exact when noiseless and realizable, **but** its denominator $A_n = \sum x_t(x_t - x_{t+1}) \le x_0^2 = O(1)$ collapses, causing noise variance to **diverge as $\Omega(\log n)$** when $x_t = 1/\sqrt{t+1}$ (and when misspecified, weighting early large-$S$ rows instead of future small-$S$ rows).
+
+### 1. Audit of Lead's Rival Claim: (b), (a), and the Mean Plug-In Trap (`PostWriteWorth.lean`: 1–3)
+- **(b) Proved (`post_write_fixes_correlated_acts`, Lean):** Two acts sharing $\phi_1 = \phi_2$ and landing $x'$ with known offset $\delta$ induce the **exact same** post-write belief distribution $(m', S')$, so $\mathbb{E}[W(x', b') \mid a=1] = \mathbb{E}[W(x', b') \mid a=2]$ and $q_1 - q_2 = \delta$ for **any** $W$. *(Only if $\phi_2 = c\phi_1$ with $c \ne 1$ do their $S'$ differ, in which case information genuinely differs.)*
+- **(a) Works with hub trigger, locks without it, AND requires integrating over $m'$ (`mean_plugin_sign_reversal`, `dead_end_no_hub_trigger_lock`, Lean):**
+  - At $x_{\text{dead}} \to x_{\text{hub}}$, trying the dead-end act shrinks $v_{\text{dead}}$ without touching $v_{\text{hub}}$, so $W(x_{\text{hub}}, b')$ is identical across dead-end acts (no false bonus at dead ends).
+  - With **465's hub trigger** (some hub acts $\mu_{\text{hub}, +} > 0$), hub tries land back at $x_{\text{hub}}$ with $v' = 0$ and random $m' = \theta_{\text{hub}}$, teaching convex $W(x_{\text{hub}}, m', 0) = (n-1)\max(0, m')$ and cascading to $\mu_{\text{hub}} < 0$ via $\mathbb{E}_{m'}[W(x_{\text{hub}}, m', 0)]$.
+  - **Without a hub trigger** ($\mu_{\text{hub}} = -\delta < 0$ for all hub acts), `dead_end_no_hub_trigger_lock` (Lean) shows $W_{\text{dead}} = \mu_A$, $W_{\text{hub}} = 0$ has **exact zero Bellman residual** on every lived row, leaving the hub locked forever.
+  - **Crucial sign check (`mean_plugin_sign_reversal`, Lean):** For finite-horizon $V^*(m, v, n-1)$ (which is **increasing** in $v$ by Blackwell!), plugging in the deterministic mean landing $(m' = \mu, v' = 0)$ gives $\mu + V^*(\mu, 0, n-1) = \mu < 0 \le V^*(\mu, \sigma, n-1)$, **punishing learning for every $\mu < 0$**! Either $q$ must **average over random $m' \sim \mathcal{N}(m, S - S')$**, OR $W$ must be average-pay $h$ (subtracting martingale $n G^*$ so $h^*$ is decreasing in $v$, as in 352).
+
+### 2. Local-Read Bottleneck (`local_read_severs_3place_recursion`, Lean)
+Local-only $W(x, \text{local}(x, b))$ suffices only under 1-step Markov sufficiency (next place's acts already span the updated direction). Smallest break: **3-place chain $x_0 \to x_1 \to x_2$** with fair $\theta = \pm 1$: at $x_0$, `probe` pays $-\delta$ ($\delta \in (0, 1)$) and reveals $\theta$ ($S: 1 \to 0$); `skip` pays $0$ ($S = 1$). Both land at unrelated intermediate place $x_1$ whose local acts have $\phi = 0$ (identical local input `(0, 0)` for $S = 0$ and $S = 1$), then land at $x_2$ paying $|\theta| = 1$ if known vs $0$ if unknown. Every local-only $W_1$ at $x_1$ gives $q_{\text{probe}} - q_{\text{skip}} = -\delta < 0$, **severing the recursion completely** and losing $1 - \delta$ per episode (same mechanism as item 207).
+
+### 3. Meaning of 466's Exact Root on One Non-Stationary Passage (`PostWriteWorth.lean`: 5a–5b)
+- **Noiseless realizable (`one_passage_noiseless_root_exact`, Lean):** If $W^*(x_t) = w^{*\top} x_t$ with zero noise, $b_n / A_n = w^*$ is exact on one passage — no stationarity needed.
+- **Noisy one-passage divergence (`one_passage_rls_td_denom_bounded`, `one_passage_rls_td_var_lower`, Lean):** On ANY monotonically shrinking passage $x_0 \ge x_1 \ge \dots \ge x_n \ge 0$ (no return!), the denominator $A_n = \sum_{t=0}^{n-1} x_t(x_t - x_{t+1}) \le x_0^2 = O(1)$ is **uniformly bounded for all $n$**! Under noise variance $\sigma_\varepsilon^2$, $\operatorname{Var}(w_n - w^*) \ge \frac{\sigma_\varepsilon^2}{x_0^4} \sum_{t=0}^{n-1} x_t^2$, which **diverges as $\Omega(\log n)$** for $x_t = 1/\sqrt{t+1}$ (posterior std)! Recurrence (jumping $x_t$ back up across fresh options/directions) is what makes $A_n = \Omega(N)$ grow and $\operatorname{Var} = O(1/N) \to 0$. Under misspecification, 466's root is the Galerkin projection weighted by the **past** one-passage visit measure (large past $S_t$), not future small $S_t$.
+
+### 4. Smallest Complete Agent Supported (10 Lines: `derived / chosen / unknown`)
+1. **State:** `(x, β)` — current observation `x` plus carried belief `β` of room `B` (**derived**: 455/463; budget `B` **chosen**).
+2. **Pre-write belief:** exact Bayes update `(β, x, a, r, x') → b_pre` (**derived**: 459/463 — start from Bayes, never from nothing).
+3. **Write (drop):** pick `β' ∈ P_B(b_pre)` maximizing `<b_pre, V_B(·; x', β')>` holding `b_pre` fixed (**derived**: 455/461/463; family `P_B` **chosen**; Lloyd co-adaptation gap **unknown**).
+4. **Worth target:** per-setting small-memory continuation `V_B(ω; x, β)` (or average-pay `(G_B, h_B)`) (**derived**: 461/463 — must be `V_B` of THIS memory; scalar reduction for learnt writes **unknown**).
+5. **Worth features:** local act reads PLUS non-local carried belief summary (**derived** need via 3-place break; how to learn the non-local summary without hand features is **unknown**).
+6. **Worth update:** 466 RLS-TD / belief-push root on lived rows, no learning rate (**derived** for fixed recurring linear continuation; moving greedy max / nonlinear net / one-passage shrinking `S` **unknown**).
+7. **Act:** greedy `argmax_a E_{b_pre ~ q_β}[r + <b_pre, V_B(·; x', β'*)>]`, averaging over random `m'` — NOT deterministic mean plug-in (**derived**: mean plug-in reverses Blackwell sign; no bonus/noise).
+8. **Cold start:** natural diversity of options/directions with `μ_+ > c` + cross-mean sharing triggering 465's put-call cascade (**chosen** body assumption; locks if all priors sit below safe).
+9. **Spread calibration:** jointly learned `(S_0, τ²)` (e.g. 354/360) (**derived**: 467 — `S_0`-only or anisotropic spread errors break self-levelling).
+10. **Open core:** (i) learnt non-local belief summary for `V_B`, (ii) stable rate-free worth update under moving greedy max without 460 locks / 462 branch explosion, (iii) escaping 463's Lloyd trap.
+
+### 5. Lean vs Hand
+- **Proved in Lean (`PostWriteWorth.lean`, zero sorries, standard axioms):** `post_write_fixes_correlated_acts`, `mean_plugin_sign_reversal`, `dead_end_no_hub_trigger_lock`, `local_read_severs_3place_recursion`, `one_passage_noiseless_root_exact`, `one_passage_rls_td_denom_bounded`, `one_passage_rls_td_var_lower`.
+- **By hand:** Average-pay $h$ sign contrast with finite-horizon $V^*$, $\Omega(\log n)$ harmonic sum for $x_t = 1/\sqrt{t+1}$, and past-visit weighting under misspecification.
