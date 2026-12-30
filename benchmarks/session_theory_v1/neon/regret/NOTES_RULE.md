@@ -1358,3 +1358,195 @@ for i = 2,3,...
 ```
 
 The cached share is a further scalar if the short and long totals are overwritten each turn. The two-trace rule is an order result. In particular neither using the old broad statistic to set the pilot nor inverse-variance weighting proves the best leading constant. The coefficient version for pooled outputs is also valid at $m=1$ for direct observations, but the two finite-life constants have not been compared.
+
+## Return to acts after 348. Rivals before calculation
+
+* I expect the relevant drop to be the change of the **conditional law** given the memory, not the norm of the deleted eigenvalue or a frozen Gaussian reconstruction. The exact multiplier should be a difference of supporting continuation pay vectors. Mere linear one-step facts should give neither small curvature nor a uniform bound on these vectors, even with bounded one-step pay and a well-defined scalar average equation. My rival for a memory lower bound is a repeated collision of two covariances with the same complete mean and the same retained spectrum.
+* I expect the split into three nonnegative prices to require nested observation or program classes. A comparison of actual fits with learned and supplied scales can be signed. I will distinguish a best-in-class split from a split on one course, since the best small reader may pay an act deficit to avoid a later write.
+* I predict a one-state asymmetric case with known noise, exact one-dimensional posterior and zero physical relative value can lose linearly by freezing belief. I will check whether it actually has a scalar Bayes average equation. If it fails that test I expect a recurrent body with the same trap and fresh hidden uncertainty to work. I will identify only the missing reference quantity.
+
+**Rival for connecting the actual harmonic drop.** A one-write Gaussian log-determinant bill is plausible only on the first calibrated row. Further rows need an account for the discrepancy between the honest conditional law and the represented Gaussian. I predict a chain-rule cancellation across writes, leaving the log-density ratio of the two fitted distributions evaluated under the honest law. I will check when the resulting upper bound can be read from spectra alone.
+
+**Rival for a physical collision.** I expect a bounded, literal linear measurement with a positive-probability zero to hide the measured direction even from the projection traces. A three-point prior and independent noise of the same law should admit a zero outcome whose conditional variance equals the Gaussian covariance update. A later compulsory cue can then make the orientation matter to a commitment without letting the commitment change which facts are revealed.
+
+**Rival for the smallest acting failure.** With a permanent unknown high or low payoff a scalar average equation generally fails on the two known bodies. I will instead let an exogenous observed renewal happen with probability one half, encoded in the pay, so there is still just one public state. I expect the belief value to be a hinge. The exact finite-life excess should be linear after only two rows even though the small memory can store the whole conditional law.
+
+### A bill for the small reader on its own visits
+
+Assume a common scalar average gain $\rho$ and a reference bias $H$ on public states and **honest beliefs**, satisfying
+$$
+ \rho+H(x,b)=\max_a Q(x,b,a),\qquad
+ Q(x,b,a)=\mathbb E_b[r+H(x',b^+)\mid x,a].
+$$
+Here $b^+$ conditions on the whole newly observed row as well as the old belief and act. The latent variable includes everything required to give the law of subsequent observations. A private seed can be conditioned on or included with the inputs. For any particular course write $W_t$ for the small state including $x_t$, $U_t=(W_t,a_t,\text{row}_t)$, $W_{t+1}=f_t(U_t)$. Denote the actual conditional laws of the latent state at the appropriate times by $b_t$ given $W_t$, $p_t$ given $U_t$, and $c_t$ given $W_{t+1}$. The last is $b_{t+1}$ and
+$$
+                  c_t=\mathbb E[p_t\mid W_{t+1}].
+$$
+These laws depend on the agent generating the visits. In particular $b_t$ need not equal the Gaussian represented by $(m,aI+B^TB,\text{scales})$. A wrong but invertible recoding of a belief can have **zero** memory loss.
+
+For the actual course let $A_t=\rho+H(x_t,b_t)-Q(x_t,b_t,a_t)$ and $J_t=\mathbb E[H(x_{t+1},p_t)-H(x_{t+1},c_t)]$. Then
+$$
+ T\rho+\mathbb E H(x_0,b_0)-\mathbb E[\textstyle\sum r_t+H(x_T,b_T)]
+          =\sum_{t<T}(\mathbb E A_t+J_t).
+ \tag{13}
+$$
+The expectation of the next fine worth is exactly the one in $Q$ because the act uses only the current signal and fresh randomness. The telescoping is otherwise algebraic. The act deficits are nonnegative. Convexity of $H(x,\cdot)$ makes the write charges nonnegative **in conditional expectation**. This assumption follows, for instance, for a pointwise limit of finite-life optimal worth minus common constants, since a fixed full-record continuation has affine expected pay in its starting belief. Existence of an average equation alone does not imply convexity of every solution. With zero reward and a frozen unobserved bit, every function of its unchanged belief solves the equation. A strictly concave solution gives a negative write charge if an informative birth signal about the bit is subsequently erased. For finite-life values replace $H$ by the remaining-life reference at each step and $\rho$ by zero. There is then no terminal correction and convexity is automatic. A common scalar gain, bounded bias or a convergent normalization cannot be assumed for arbitrary unknown persistent bodies.
+
+**What changes times how much it matters.** For finite latent state, write $g_c$ for a supporting slope of $H(x',\cdot)$ at the coarse belief. Whenever such a slope exists and is integrable, the following are exact:
+$$
+ J_t=\mathbb E D_H(p_t,c_t),\qquad
+ D_H(p,c)=H(x',p)-H(x',c)-g_c\cdot(p-c).
+$$
+The linear term has conditional mean zero. More explicitly with a supporting slope $g_p$ at the fine belief,
+$$
+ 0\le D_H(p,c)\le (g_p-g_c)\cdot(p-c)
+        \le \underbrace{\operatorname{span}(g_p-g_c)}_{\text{change in relative continuation pay}}
+           \underbrace{\operatorname{TV}(p,c)}_{\text{change in honest belief}} .
+ \tag{14}
+$$
+Here TV is half the one-norm. If $p\ne c$ one can make the product exact by using the secant slope on this chord minus the initial supporting slope, per unit TV. Another exact expression integrates the directional slope change along the chord. The multiplier ignores a common payoff offset and even a common affine dependence on the hidden law. For a finite optimum written as an envelope of continuation pays the two slopes can be those continuation pay vectors. If their difference is at most $L\operatorname{TV}(p,c)$ in span on every subchord from $c$ to $c+t(p-c)$ with the bound scaled by $t$, integration gives $D_H\le L\operatorname{TV}(p,c)^2/2$. At a kink it can be first order. A uniform Lipschitz bound on $H$ alone gives the simpler expected bound $J_t\le L\mathbb E\operatorname{TV}(p,c)$, without needing supporting slopes at the boundary. For continuous latents the same inequalities use integrable supporting functions, essential spans and dual pairings when available. A bound only on the pay of the present act does not bound the slopes of future continuation pay.
+
+**Best small versus best full.** Fix the small write architecture, including which auxiliary statistics it really carries. For a fixed writer with arbitrary readers at the successive ages define $C(\pi)=\sum J_t(\pi)$. Take the common birth signal and use the terminal-corrected objective in (13). The best full-record reader has zero total deficit. The best small reader's loss $L_{\rm small}$ satisfies
+$$
+ \inf_{\pi\ \rm small} C(\pi)
+ \ \le\ L_{\rm small}
+ =\inf_{\pi\ \rm small}\sum_t(\mathbb E A_t+J_t)
+ \ \le\ \sup_{\pi\ \rm small} C(\pi).
+ \tag{15}
+$$
+For the upper bound one needs the existence of a small course with zero act deficits. For finite states and actions it follows by induction on the law of the occupied memory cells. Given the distribution through a turn, every occupied cell has a conditional belief and a nonempty set of equality cases in the reference equation. Simultaneous equality in those cells is feasible for an unrestricted time-dependent reader. Its current choices do not change the already occupied cells. Repeat for the next distribution. The last supremum in (15) can therefore be replaced by the write sum on any such equality course. This is an existence argument only. It gives no procedure for learning those conditional laws or choices. A stationary reader without age or a restricted function family may not realize the equalities. In that case its approximation error must remain. An actual optimal small reader can incur positive act deficits to reduce subsequent write loss, so its own write sum is generally a **lower** bound. For a family of writers take an infimum of the writer-specific upper bounds. No search is needed to state a bound for any one fixed writer.
+
+For ordinary total pay the full-versus-small difference departs from the corrected one by at most the global span of $H$ at the terminal states, provided it is finite. This follows by sandwiching the two maxima between their terminal extrema, which costs one span in the difference. For the average price divide by $T$ and take limits when justified. A loss on the actual agent's course always bounds the loss of the best agent allowed to use that course, but replacing the equality course in the upper bound by an arbitrary observed policy and deleting its act losses is not justified.
+
+### What the harmonic drop itself certifies
+
+Suppose a write starts calibrated, the fine posterior is $N(m,C)$ with $C$ positive definite, and the represented coarse law is $N(m,\tilde C)$ with the bottom certainty block of $K$ directions replaced by the harmonic precision, equivalently replacing the corresponding covariance eigenvalues $v_j$ by $\bar v=\sum v_j/K$. At a given stored state the honest coarse law is a mixture. The Gaussian with covariance $\tilde C$ is only a reference candidate determined by the write. For any candidate $q'$ measurable in the stored state,
+$$
+ \mathbb E\operatorname{KL}(p\Vert q')=
+ \underbrace{\mathbb E\operatorname{KL}(p\Vert c)}_{I_t}
+          +\mathbb E\operatorname{KL}(c\Vert q').
+ \tag{16}
+$$
+This follows by inserting $c$ in the log ratio and conditioning. The Gaussian candidate therefore gives an upper bound on $I_t$ of
+$$
+ \tfrac12\mathbb E\big[K\log\bar v-\sum_j\log v_j\big]
+$$
+per independent output with that covariance. The trace correction is zero. In this precise sense harmonic dropping minimizes the forward Gaussian divergence among isotropic replacements of that block. This is not the optimality of the drop for pay. With a chord slope bound $L$ the Lipschitz argument and Pinsker give $J_t\le L\sqrt{I_t/2}$, or $J_t\le L I_t/4$ under the smooth version in (14).
+
+**Repeated writes.** Let $q_t$ be the represented belief, $q_t^+$ its exact one-row update before projection, $q_{t+1}$ the actual representation. Put $E_t=\mathbb E\operatorname{KL}(b_t\Vert q_t)$. For a common true conditional kernel and integrable logarithms, the chain rule, marginalizing any obsolete hidden variables, gives
+$$
+ I_t+E_{t+1}
+ \le E_t-\mathbb E\operatorname{KL}(P_{\rm row}\Vert Q_{\rm row})
+       +\mathbb E_{U_t}\int p_t(dz)\log\frac{dq_t^+}{dq_{t+1}}(z).
+ \tag{17}
+$$
+The two row laws condition on the small state and act before seeing the row. A wrong kernel adds its conditional KL under the true pre-row law to the right. Summing cancels the representation errors except at birth and the end. If one upper bounds $\sum I_t$ by $D$ this gives $\sum J_t\le L\sqrt{TD/2}$ or $LD/4$ respectively. For unequal sensitivity constants apply weighted Cauchy or keep the individual factors in (14). The final integral in (17) is the harmonic log-determinant cost **plus** the integral of its log ratio against $p_t-q_t^+$. For equal-mean Gaussians the latter is half the trace of $(\tilde C^{-1}-C^{-1})$ times the error in the second moment about $m$. Thus correct first and second moments suffice at this step. With the wrong moments it need not vanish, and the uncorrected spectrum alone cannot price repeated writes. If a fitted point law on scales is singular relative to the honest law, this KL comparison can be infinite. Equation (13) still applies. The bounds use actual-course conditional laws, not claims that a single physical trajectory reports their values.
+
+### Three prices, and which experiment each prices
+
+**Whole programs.** For ordinary expected pay over the same life let $V$ be the full optimum, $V_M$ the best with the specified memory interface and admissible scale writes, $V_L$ the best with the same memory but the actual learned scale recurrence imposed, and $P$ the present reader's pay. Specify the writer, its auxiliaries, the inputs it may use and any permitted alternatives before taking these optima. With the full interface able to simulate the smaller ones,
+$$
+        V-P=(V-V_M)+(V_M-V_L)+(V_L-P).
+ \tag{18}
+$$
+All three are nonnegative. They price the memory restriction, the extra restriction to the scale learner, and the present frozen reader relative to the best read of what that learner actually retains. The first is bounded by (14)–(17) plus the endpoint under the given assumptions. The second may also reflect a bad scale *interface*. Neither the true latent scale nor a second learned rule is automatically an admissible alternative. When a scale is unknown even to Bayes, providing the true scale only to the middle comparator breaks nesting. If the small writer is already entirely fixed there is just one fixed-writer optimum, and a separate nonnegative scale price requires specifying a larger admissible family. A gain from retroactively supplying true scales is a different comparison and can have either sign. The last term measures purely ignoring future changes of belief only when the present frozen score is the correct optimal frozen score for that memory. Otherwise it includes read or model error too.
+
+**One course.** The practical contrast is clearer if we keep the actual memory and visits fixed. Let $a_F$ be a best read from the honest conditional facts with belief frozen at that turn, with physical continuation included. Use a common tie rule since two equally good frozen acts can differ in full value. It is a comparator at the same cell, not an extra trajectory. Let $a$ be the act actually read. Write $Q_F=Q(x,b,a_F)$ and $Q_a=Q(x,b,a)$. Then (13) becomes
+$$
+ \begin{split}
+ T\rho+\mathbb E H_0-\mathbb E[\textstyle\sum r_t+H_T]
+ ={}&\sum J_t
+   +\sum\mathbb E[Q_F-Q_a]
+   +\sum\mathbb E[\rho+H(x,b)-Q_F].
+ \end{split}
+ \tag{19}
+$$
+The first prices the writes actually made. The last prices freezing even an honest belief. The middle is the effect on reference pay of a miscalibrated read. It is a scale term alone only if the remaining factual and physical read is correct. It can be negative. In particular when freezing strictly loses, an error moving a read from the inferior act to the equality case cancels the entire last term. For a benchmark given by the full average-optimal course, subtract its terminal worth from the small reader's terminal worth on the right to recover ordinary pay difference. For finite-life optimum use remaining-life values, no endpoint. Equation (18) uses different endogenously visited courses. Equation (19) does not equate the actual sum of write charges to the optimal memory restriction in (18).
+
+One can split lost *information* about scales nonnegatively on one course as well. Insert between $U_t$ and $W_{t+1}$ the pair $(W_{t+1},\mu_t)$, where $\mu_t$ is the conditional distribution of scales given $U_t$. The two successive Jensen gaps sum to $J_t$. The second is the additional cost of discarding that scale posterior given what is retained. The first includes all residual distinctions, including dependence between scales and coefficients. No actual scale parameter has been disclosed. This construction does not charge an invertible but badly interpreted scale estimate as lost information.
+
+**Orders.** None of the three terms in (18) is generally sublinear even for bounded pay. With uniformly bounded bias the endpoint is bounded. Summable sensitivity-weighted drops give bounded memory loss. In an exogenous quadratic decision with common observations and no action effect on future evidence or state, the frozen optimum is the conditional mean, the last term vanishes for an honest read, and half the squared mean error is exactly the per-use scale or fit cost. The uniform scalar feedback result for (12) consequently gives $O(r(1+\log T))$ in that same-course quadratic comparison. It gives no such general control guarantee when policies change the rows or the unknown model class is wrong. The examples below make each separate linear obstruction explicit.
+
+### What can cost a positive amount every cycle
+
+**A dropped direction that matters even with the whole mean.** Fix any slot budget $k$. Give the precision $k$ stronger nuisance directions, all with eigenvalues strictly larger than $2/v$, and two other coordinates with common prior precision $1/v$. Take the latter two independent, each supported on $-1,0,1$ with masses $t,1-2t,t$, $t=(3-\sqrt3)/6$, $v=2t$. All scales are known. A compulsory row shows a uniformly random coordinate $J\in\{1,2\}$ and the linear measurement $Y=\theta_J+\epsilon$ with independent noise of the same law. There is no action before this write that can store the index in the world. The next public state is constant. The later decision commits to one of the two coordinates. Then a compulsory public cue reveals **both** coordinates and the committed index. The final pay is $a\theta_{\rm committed}-a^2/2$ for $|a|\le1$. No act changes which observations of the two unknowns are available. The conditional best final pay is $\theta_{\rm committed}^2/2$. The next cycle starts independently.
+
+The measurement mean update is exactly $Y/2$ on the measured coordinate by exchangeability. At $Y=0$, which has probability $(1-2t)^2+2t^2=2t=v$, the updated mean is zero on both coordinates and
+$$
+ \mathbb E[\theta_J^2\mid Y=0,J]=2t^2/v=v/2,
+ \qquad \mathbb E[\theta_{3-J}^2\mid Y=0,J]=v .
+$$
+Thus even the true measured variance agrees with the linear covariance update on the collision. The exact precision there has eigenvalues $2/v,1/v$ in the weak plane, with their order determined by $J$. Harmonic dropping leaves covariance $3v/4$ in both directions and retains the same $k$ nuisance eigenpairs in either case. The mean, precision, known scales and zero-initialized 343 projection offsets and totals are identical. A zero measurement changes neither projection trace. The best small reader can earn $3v/8$ in that cell while full evidence earns $v/2$. At $Y\ne0$ the mean identifies $J$ and $Y$ exactly. Thus the loss is **$v^2/8$ per cycle** even for the best read of this fixed write. This is a cost in acts. It arises before the compulsory final revelation, despite the commitment having no effect on what will be revealed. The physical pay and measurement are bounded and linear in the unknowns after known terms are removed. The finite cycles have bounded relative worth and a common average by independence of the next cycle. On the decision plane the reference worth is half the maximum of two conditional second moments. It has a kink.
+
+This is a family indexed by the budget, with $M=k+2$, not a fixed finite Gaussian body defeating exact precision at $k=M-1$. It concerns the precision as a matrix, no free channel in basis signs, raw dropped rows, index tags or extra scale statistics. A permitted alternative writer could preserve the useful direction and discard a nuisance one. Retaining long score Grams would also distinguish the two records. Such registers must be counted if they are available to the actor. An unrestricted real number can code arbitrarily many bits. A dimension count alone cannot lower-bound the best of all maps from a discrete history to reals.
+
+**Even optimized finite codes.** For any $C$ bits of total carried state, let a forced cue show $k$ independent fair signs, then only a fresh uniform index, then pay $a\theta_J$ for $|a|\le1$. Repeat independently, with no other channel. The full payoff per use is one. Each of the at most $2^C$ codes induces a vector of mean answers in $[-1,1]^k$. The expected maximum dot product with the signs is at most $\sqrt{2k C\log2}$, by bounding its exponential moment by $2^C\exp(k\lambda^2/2)$ and minimizing over positive $\lambda$ (or taking the limit for $C=0$). This holds conditionally on any common random seed independent of the signs. Dividing by $k$ bounds the small reader's pay. For $k\ge8 C\log2$ at least half a unit is lost per use. This covers any choice of what to keep in a finite code. It is distinct from the spectral collision for a specified real-valued writer.
+
+**Scale information alone.** Here is a bounded example of the second restriction in (18). In each independent two-row cycle draw $\theta=\pm1/4$ fairly and an observed quality $s=1/2$ or $1$ fairly and independently. A compulsory measurement $Y$ has probabilities $(s+\theta)/2,(s-\theta)/2,1-s$ at $1,-1,0$ respectively. Its mean is $\theta$, its noise variance is $s-1/16$. The next public state is constant, with one use paying $a\theta-a^2/2$. The honest mean when quality is retained is $Y/(16s)$ by conditioning. It fits in a single register and is exactly the linear update using that row's noise variance. If the scale interface is forced to pool the two qualities, so every written statistic depends on $Y$ and independent previous cycles alone, even the best reader can only use $\mathbb E[\theta\mid Y]=Y/12$. For $Y\ne0$ the two quality weights are $1/3,2/3$, giving conditional variance of the informed mean $2/(9\cdot16^2)$. Since $\Pr(Y\ne0)=3/4$, the extra loss is **$1/3072$ per cycle**. A pooled mean reader realizes that optimum and loses nothing further by freezing. This example prices a specific blind scale interface. It is not a lower bound for estimating a correctly specified common scalar with (12). If quality is never observed by anyone, that comparison is invalid.
+
+### Exact acting-only loss with one public state
+
+At birth a bit $\theta$ has probability $p=1/3$ of being one. It stays unchanged with probability $1/2$, otherwise is renewed independently from that same prior. The renewal event is observed. There is only one public physical state and two acts $a=0,1$. The pay is
+$$
+               a(\theta-2/5)+Z ,
+$$
+where $Z=1$ on renewal and $-1$ otherwise, drawn independently of the current bit and act. Thus the sign of pay itself tells renewal, and the remaining component is a noiseless linear fact. The latent law evolves independently of acts. Known renewal, no nuisance variance to estimate, and an exact scalar mean suffice. At the reachable beliefs $b=0,p,1$ that mean is the entire posterior. A known bit stays known until renewal. The neutral row from the prior remains at the prior. There is no precision drop or uncertainty about the scales. The physical frozen model has relative value $h=0$ and immediate contrast $b-2/5$. Starting at $p$ the frozen optimum is strict and earns zero in expectation on every row.
+
+For comparison only, the reference average equation has
+$$
+ \rho=1/15,\qquad H(b)=\max\{-2/15,8b/5-8/15\}.
+$$
+Indeed $H(p)=0$, $H(0)=-2/15$, $H(1)=16/15$. The two right sides are $(H(b)+H(p))/2$ and $b-2/5+[H(p)+(1-b)H(0)+bH(1)]/2$. Their maximum is $\rho+H(b)$ for every $b$. On the actual frozen course every write charge and every calibration term is zero and the reference act deficit is exactly $1/15$ per turn. The small interface can realize the full comparator on every possible course because it stores the posterior exactly.
+
+The finite-life cost is also exact. Write $V_n(0),V_n(1),V_n(p)$ for the full optima with $n$ rows remaining and $e_n=[2V_n(0)+V_n(1)]/3-V_n(p)$. At the known endpoints both acts have the same successor law. At the prior the two candidate excesses over $V_n(p)$ are zero and $-1/15+e_n/2$. Hence $e_0=0$, $e_{n+1}=1/5+e_n/2-\max(0,-1/15+e_n/2)$. This yields $e_1=1/5$, $e_n=4/15$ from $n=2$ onward. The ordinary total loss is zero for $T=0,1$, and
+$$
+                     V_T(p)=(T-2)/15+1/30\qquad(T\ge2).
+$$
+One turn cannot exhibit this loss, one act cannot disagree and one known latent possibility removes learning. This example uses the minimum counts in those senses. A permanent unknown good or bad arm with different known-body rates would not have supplied the common scalar equation requested.
+
+**What the reference has that the physical read lacks.** It is the expected change of continuation worth across the possible posterior resolutions at the same physical landing. In this example the nonrenewal branch has Jensen gap $(1-p)H(0)+pH(1)-H(p)=4/15$, weighted by $1/2$ to give $2/15$. The immediate deficit is $1/15$. This gap is invariant to an additive constant in pay or bias. It is not another bit of the current posterior. Here $m$ already determines that posterior exactly. What $m$ and the physical $h=0$ do not supply by themselves is the **reference dependence of future pay on posterior resolution**. The two continuation pay levels and their probabilities matter. There is no prescription here for choosing acts using that quantity.
+
+For a direct check that linear facts do not give a uniform sensitivity bound, allow nonrenewal probability $q<1$ and cost $c\in(0,1)$ in the same family, with the known renewal payoff marker centered and separated if needed. At the known endpoints $H(1)-H(0)=(1-c)/(1-q)$ by subtraction of their equations. The chord slope on the linear rising branch is $1+q(1-c)/(1-q)$ with a kink at $c/[1+q(1-c)/(1-q)]$. This follows from the two affine successor scores and the self-loop on the neutral branch. The relative slope change can be arbitrarily large for bounded one-turn pay. Even for fixed $q$ the kink defeats a uniform quadratic bound across merging cells that straddle it. No number of precision slots implies smoothness of the reference.
+
+[SmallMemoryPay.lean](SmallMemoryPay.lean) checks the two splitting identities, the centered cell bound from support and sensitivity premises, the one-state average equation and the exact finite-life recursion and value. The probabilistic interpretation, program comparisons, Gaussian and KL bounds, collision and scale examples are by hand.
+
+**Rival for a tighter spectral price.** The KL route may be needlessly weak. If the reference has affine supports consistent through one full Bayes update, I expect the supporting payoff vectors themselves to telescope on a represented-belief equality course. This should price the newly replaced covariance directly plus a signed correction for incoming miscalibration. I will check whether the discrepancy of the honest belief and its representation gets charged twice.
+
+### Stronger direct bound for a sequence of represented drops
+
+There is a way around an accumulated calibration penalty under a stronger property of the reference. Normalize the supporting vector at a represented law $q$ to a payoff function $G_{x,q}(z)$ satisfying
+$$
+        H(x,b)\ge\langle b,G_{x,q}\rangle,\qquad
+        H(x,q)=\langle q,G_{x,q}\rangle .
+$$
+Here $z$ is latent and additive constants are fixed by contact. Require **consistency through one observation**. On some small course with equality at the represented beliefs, the chosen supports satisfy, conditional on each actual latent state,
+$$
+ \rho+G_{x,q}(z)=
+  \mathbb E[r+G_{x',q^+}(z')\mid x,z,a].
+ \tag{20}
+$$
+Here $q^+$ is the exact update of the represented law on the newly observed row, before the small write changes it to $q'$. The model kernel must be common and the equality valid even for latent states the representation rules out if those states actually occur. This condition is much stronger than equality only after integrating against $q$. It is an existence condition for a bound, not an assumed ability to find these supports on lived data.
+
+For finite-life values such supports exist by backward induction with a common choice at each belief, since each fixed continuation has a payoff vector. In the average equation with a finite latent space, convex $H$, interior $q$ and well-defined updates, the following explains a sufficient condition. Back up a supporting payoff vector at each successor and subtract $\rho$. At a current equality case this is an affine lower support of $H$ touching at $q$ by the Bayes conditioning identity. If the normalized support there is unique, the backup must be that support, giving (20). At boundary beliefs equality on the actual latent support or an explicit extension needs checking. Multiple supports can instead be allowed if consistent selections exist. Neither (20) nor Lipschitz dependence of the selections follows from the mere existence of a scalar average equation.
+
+Put $E_t^H=\mathbb E[H(x_t,b_t)-\langle b_t,G_{x_t,q_t}\rangle]\ge0$. Averaging (20) over the real data gives a telescoping identity distinct from changing the physical law to the fitted law:
+$$
+ \begin{split}
+ T\rho+\mathbb E H_0-\mathbb E[\textstyle\sum r_t+H_T]
+ &=E_0^H-E_T^H+\sum_{t<T}\mathbb E\langle p_t,G_{x',q_t^+}-G_{x',q_{t+1}}\rangle,\\
+ \langle p,G_{q^+}-G_{q'}\rangle
+ &=D_H(q^+,q')+\langle p-q^+,G_{q^+}-G_{q'}\rangle .
+ \end{split}
+ \tag{21}
+$$
+In the second line $x'$ is fixed. The first term there is nonnegative. The correction can have either sign. There is **no sum of past calibration errors** in addition to these terms. For exact birth, discarding the nonpositive end term yields a direct upper bound on the loss of the best agent allowed that small interface. Ordinary total pay again needs at most one span of $H$. If (20) fails, the missing summand is precisely its left side minus its right side in expectation, which need not be small.
+
+The simplest norm version of (21) bounds each charge by $\|G_{q^+}-G_{q'}\|_\infty$ on the actual latent support. Consequently if the normalized supporting payoffs have local Lipschitz constant $L_t$ along the covariance replacement in trace norm, the bound for a common mean and harmonic drop is
+$$
+ \boxed{\quad V-V_M\le \operatorname{span} H+E_0^H+
+       \sum_{t<T}\mathbb E\left[L_t\sum_{j\in\text{dropped block}}|v_j-\bar v|\right].\quad}
+ \tag{22}
+$$
+Here the norm is on the shared covariance parameter, with the multiplier including all its uses. For the usual one new direction discarded into a baseline of multiplicity $K-1$, with precision $a$ and surplus $s$ on that direction, the trace distance is exactly $2(1-1/K)s/[a(a+s)]$. This follows from one eigenvalue $1/(a+s)$ and $K-1$ at $1/a$. If $G$ is differentiable along the drop one can instead integrate its derivative paired with the actual conditional law over that segment, keeping directions and cancellation. On unbounded latent spaces a weighted supremum and a bound on the corresponding actual latent moment suffice. At a kink the normalized supporting payoffs may jump even for arbitrarily small drops. Equations (14) and (21) then say different things. The first uses the honest coarsening and needs no fidelity of the represented model. The second directly prices the actual matrix replacement, with a stronger reference requirement and no identification of its multiplier from the eigenvalues. Neither gives an automatic small uniform price for linear facts.
+
+The `represented`, `represented_bound` and `harmonic_distance` theorems in [SmallMemoryPay.lean](SmallMemoryPay.lean) check the telescoping in (21), the product bound given the consistency and sensitivity premises, and the exact trace distance. For (22) the entire difference between the one-row represented posterior and what is written must be that harmonic replacement. If other parts change as well, use the full difference in (21) or add their charges. The finite-life support argument and the average-equation conditions are by hand.
