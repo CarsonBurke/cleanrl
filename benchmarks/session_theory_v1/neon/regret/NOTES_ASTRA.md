@@ -125,3 +125,68 @@ $E\sum_j m_j(2\langle Q_j,v_j\rangle-\|v_j\|^2)\le 2R\ln2$
 for the selected decode. Random independent seeds can be conditioned on. Average the inequality over orders, giving each column weight $(p+1)/2$, then undo the scaling. In a fixed output direction this floor can disappear entirely. The obstruction is the set of future questions.
 
 **Lean status.** [PooledGain](PooledGain.lean) verifies the common optimum, the individually optimal gains, the sharp ratio and its attaining law, and the pooled $1/15$ counterexample. [LateCurvature](LateCurvature.lean) supplies the sign-block compression inequality. The spherical extension, the Gaussian pair calculations and the minimax limit above are analytic proofs.
+
+## 2026-12-30 UTC · Items 308 and 311 · What a write must preserve
+
+**Rival guesses.** For 308 I expect equality of the answers at a single future row to be too weak. The distinguishing test must run over all possible common later records with positive mass. For 311 I expect the logarithm for identifying the name to **add** to the price of carrying too few signs. The rate should survive uneven scores, with the current prediction loss paying for the missing posterior mass.
+
+**308, verified.** [UseProfiles](UseProfiles.lean) prices a lost distinction by an ordered-pair variance identity applied to the optimal answers attainable just before the write. Two positive-weight pasts cannot share a memory value if some common later record gives them different answers. A write has zero total charge exactly when it avoids every such merger. [CommonContinuation](CommonContinuation.lean) proves the finite controlled version by expanding the payoff of whole continuation trees. When later observations differ in law, each side's mass is multiplied by its own likelihood. The common-law recursion is a corollary. These are accounting identities. They do not give the missing continuation values to a learner.
+
+**311, one row.** [IndexNews](IndexNews.lean) proves the reverse-KL budget for any randomized channel retaining at most $2^R$ messages about the current sign vector. Knowledge of earlier rounds is free here. The upper and lower bounds concern only this restriction between seeing the fresh signs and seeing their use. The scope is a comparison of fixed memories and their forecasts, with no action selection.
+
+### 311 · The lower bounds and a stronger upper bound in Lean
+
+**Setup.** A fixed uniform index $I$ is used throughout. A fresh vector of $N$ independent fair signs $X$ is compressed into at most $R$ bits before the label $Y$ with mean $\rho X_I$ is revealed. The comparator knows $I$ and sees $X_I$. Pay is minus half squared error. All the information about current signs after compression must pass through those bits. The message and label can be kept for free thereafter.
+
+**Lower.** [IndexHistory](IndexHistory.lean) proves the adaptive reverse-KL bound and the naming and pay implications, including randomized channels. [IndexCapacity](IndexCapacity.lean) proves the full finite sum by integrating the lower bound with one cubic identity. Write $a=1-1/N$, $b=-R\ln2\ln(1-\rho^2)/(2N)$, $x=\min(a,\sqrt{Tb})$. For $0<\rho<1$, expected cumulative excess obeys
+
+$$
+G_T\ \ge\ \frac{\rho^2}{2}\frac{3ax^2-2x^3}{3b}.
+$$
+
+At $Tb\ge a^2$, $0<\rho\le1/2$, this gives $G_T\ge .417(N/R)a^3$. [IndexLogFloor](IndexLogFloor.lean) proves the independent lower bound $\min(T\rho^2,\ln N)/2 +1/\sqrt N-1$. It uses the null second moment of the likelihood ratio, so it still holds with all the signs.
+
+**Upper.** [EvidenceRanks](EvidenceRanks.lean), theorem `all_horizons`, proves a single reader, at every $T$, with
+
+$$
+G_T\ \le\ \ln N+\frac{36}{35}\frac{N-1}{R}
+\qquad (1\le R\le N,\quad 0<\rho<1).
+$$
+
+This improves the previous factor 8. Only the earlier evidence is free. That can take $N$ numbers. The read of the fresh row needs $R$ signs. The reader retains the coordinates with largest posterior masses before the signs arrive. This also maximizes the next prediction's explained square among all subsets of size $R$. [FreshIndexSigns](FreshIndexSigns.lean) and [IndexForecast](IndexForecast.lean) prove the pay identities and that padding unretained signs in a calculation preserves the law of **every statistic of the retained record**.
+
+The proof charges two quantities. With prior $\pi$, retained set $A$, $W=\sum_A\pi_i$, $z=\sum_A \pi_i X_i$ and $d(x)$ the KL of a sign of mean $x$ from a fair sign, expected entropy drop is $I=Wd(\rho)-E d(\rho z)$. [IndexEntropy](IndexEntropy.lean) gives
+$\rho^2(1-E z^2)/2\le\rho^2 I/[2d(\rho)]+\rho^2(1-W)/2$.
+The second part is paid by the symmetric sum
+
+$$
+F(\pi)=\sum_{i<j}\pi_i g(\pi_j/\pi_i),\qquad
+g(u)=\begin{cases}u(2-\ln u)&u\le1\\2+\ln u&u\ge1.\end{cases}
+$$
+
+Every pair decreases in expectation by concavity. For an omitted $i$ and a retained $j$, Bayes normalization cancels in the expectation of the perspective. The least decrease per unit of $\pi_i$ occurs at a tie. [IndexPairPotential](IndexPairPotential.lean) proves it is
+$h(\rho)=[2\rho-\ln(1+\rho)+(1-\rho)\ln(1-\rho)]/2\ge35\rho^2/72$.
+Thus the expected fall of $F$ is at least $R h(\rho)(1-W)$. Initially $F=N-1$. When $R=N$ the missing-mass term vanishes identically and $\ln N$ alone suffices.
+
+### Earlier proof requests
+
+* **293, 294.** [ExpandingCells](ExpandingCells.lean), [CellBits](CellBits.lean) and [SharedSlope](SharedSlope.lean) prove the stretched-cell constructions, the randomized bit bound, and the shared-sign posterior, including the count sufficiency and the numerical comparison at $2^{20}$ cells. At $\rho=.1$ after 1,000 distinct cells, even the full record explains at most 1.1% at one uniform cell. Counting positives in 10 bits explains at least 99.3% of the squared mean effect, given the age. At $\rho=0$ both shares are $m/M$. The common sign is inferred. Its role and coupling strength are given.
+* **298–300.** [UniformSlope](UniformSlope.lean), [UnknownSlope](UnknownSlope.lean), [LateCurvature](LateCurvature.lean), [PatternFloor](PatternFloor.lean) and [PatternUpper](PatternUpper.lean) prove the finite sampling risks, the late-column bit floor with quadratic examples, and both bounds on identifying signed patterns. The bit floor is for a late question with no fresh row before answering it. It does not cover adapting by taking later measurements.
+* **302, 304.** [FiniteTester](FiniteTester.lean) and [TesterSensitivity](TesterSensitivity.lean) prove the finite-state test lemma. [UseAfterWrite](UseAfterWrite.lean) and [ControlledForgetting](ControlledForgetting.lean) prove the exogenous and controlled lifetime accounts respectively. The full-record continuation at each comparison in 304 is a benchmark.
+* **Verification.** A fresh Lean 4.37.1 build of the 26 files in this group and their local proof dependencies had 211 axiom reports, all standard. The large-sample refinement below is separate from that build.
+
+## 2026-12-30 UTC · Sharing across products, item 313
+
+**Rival prediction.** A visible partial answer can separate a chain into short tests. A bound that counts links but ignores their strength cannot hold even for signs.
+
+Take independent fair $X_{\ell,j}$ with $b$ coordinates at each of $D$ depths. Write $P_\ell=\prod_{v\le\ell}X_{v,i_v}$, $P_0=1$. A sign label $Y$ has conditional mean $\sum_\ell c_\ell P_\ell$. Given the correct earlier prefix,
+
+$$
+E[P_{\ell-1} X_{\ell,j}Y] = c_\ell\,{\bf1}_{j=i_\ell}.
+$$
+
+Every other product leaves at least one fair factor. For the $R$-bit restriction from 311, a single record can retain $R$ such signs at the current depth. With independently recurring rows, $n_\ell\ge8\ln(2Db/\delta)/c_\ell^2$ uses of each candidate suffice to separate the correct absolute mean from all the zero means with error probability at most $\delta$ over the chain. This follows by Hoeffding on each sign and a union bound conditional on a correct prefix. Use strict separation by charging errors of size at least $|c_\ell|/2$. With equal coverage the row count is at most $\lceil b/R\rceil\sum_\ell\lceil 8\ln(2Db/\delta)/c_\ell^2\rceil$. This is a sufficient sample count given the prefix structure, the strengths for budgeting, and fresh rows. It is not a pay bound for a net learning the representation from scratch.
+
+For binary $Y$, every configuration of prefix signs is possible, forcing $\sum |c_\ell|\le1$. Thus $D$ equally strong links can already require a scale $D^2$ more rows per candidate in this test. If only a product of $q$ fresh factors is informative, the $b^q$ alternatives are orthogonal. For a message with at most $2^R$ values, their total explained square is at most $2^R-1$, by projecting onto the centered message space. This yields a product-sized search obstruction at fixed small $R$. A gap by itself does not imply the obstruction when other evidence identifies the factors.
+
+**Literature check.** [Abbe et al., 2021, Definition 1.1 and Theorem 2.2](https://arxiv.org/abs/2108.10573v2) give a polynomial guarantee for a particular layerwise coordinate method on bounded sparse Boolean staircases. The [merged-staircase work, COLT 2022](https://proceedings.mlr.press/v178/abbe22a.html) uses an ordering that adds at most one variable at a time. It describes special targets where symmetry obstructs the strong guarantee. The [leap paper, COLT 2023](https://proceedings.mlr.press/v195/abbe23a.html) labels its general scaling a conjecture and proves a restricted Gaussian case. None supplies 311's finite-message pay bound or the conditional-mean premise for a learning agent's memory.
