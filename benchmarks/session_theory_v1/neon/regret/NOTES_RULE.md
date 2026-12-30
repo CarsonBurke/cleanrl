@@ -6814,8 +6814,38 @@ With $k=Cx/(1+x^\top Cx)$ and $(b,z)=Y-M^\top x$, update $C\gets C-kx^\top C$, $
 $$
  w+y(b+z^\top w)/(1-z^\top y).                                      \tag{318}
 $$
+The numerator $b+z^\top w=r+w^\top x'-w^\top x$ is the TD error since $q+Pw=w$. With matched initial normal equations, (318) is [Bradtke and Barto’s recursive LSTD (1996)](https://all.cs.umass.edu/pubs/1995_96/bradtke_b_ML96.pdf).
 A rank-one inverse update gives $O(d^2)$ work and storage when defined. This is no exact posterior mean formula. Even a scalar Gaussian denominator with density at zero can destroy finite moments.
 
 **Price.** Arbitrary C already has $d(d+1)/2$ entries identifiable by polarization in (317). General unstructured matrix-weight covariance can require order $d^4$. For any specified finite output vector, keeping r principal covariance directions loses the eigenvalue tail in total variance and $\lambda_{r+1}$ in worst unit contrast. A rank-r factor costs order rd for d outputs. The dense mean remains. Dropping a positive direction entirely gives infinite forward KL.
 
 Exact conditional solutions bypass 460's update traps and 462/464's branch and tolerance choices. Local access, unknown continuations, class error and approximate body posteriors still matter. WorthPush.lean verifies (318) and finite normalization. FactSlope.lean verifies the covariance contraction. Other steps by hand.
+### When the next act changes
+
+**Prediction.** One flip costs one outer product. Exact revaluation can need every landing.
+
+**The record.** [Lagoudakis and Parr (2003), §5](https://jmlr.org/papers/volume4/lagoudakis03a/lagoudakis03a.pdf) re-evaluate next actions on stored samples. For $A_\pi=\sum x(x-\phi'_\pi)^\top$, $b=\sum xr$, changing one landing s gives
+$$
+ A_{\rm new}=A_\pi-c_s\Delta\phi_s^\top,\qquad c_s=\sum_{i:s'_i=s}x_i.       \tag{319}
+$$
+Each inverse change costs $O(d^2)$ if nonsingular. If $\max_a\phi(s,a)^\top w=\psi(s)^\top f(w)$, store $\sum x\psi'^\top$ alongside the Gram and b. This preserves the greedy equation. Recovering each selector matrix by differentiation also works off ties.
+
+All N choices can flip on one new row. N compulsory rows $x=e_0$ pay zero and land at terminal menus $\{0,(0,1,-t_i)\}$, lived terminal features zero. Calibration rows $e_1,e_2$ pay 0,1 and end. Append $e_1$ paying $2z$, $0\le z\le1/2$. The unique root changes from $(0,0,1)$ to $(\sum_i(z-t_i)_+/N,z,1)$. Give each knot L possibilities in its own disjoint interval inside $(0,1/2)$. The curve identifies all knots, forcing $N\log_2 L$ bits even at d=3 for exact empirical revaluation under arbitrary appends.
+
+**Closure.** Fix the law, time in state, finite horizon m, exact conditional means and full feature rank. Closure for every evaluated policy makes the projected root exact by backward induction. Greedy improvement then gives $T_{\pi'}Q^\pi=T_*Q^\pi\ge Q^\pi$, hence monotonicity by iteration. Max closure alone suffices at a greedy fixed point. A sampled law gives this conclusion only for that law under the same conditions. With sup closure error $\delta$, at a greedy root we have $\zeta=\|(I-\Pi)T_*Q\|_\infty\le (1+\|\Pi\|_\infty)\delta$ since the lived projection $\Pi$ fixes the class. Actual residual $\zeta$ bounds greedy loss by $2m\zeta$ by telescoping.
+
+**Two rows.** Three equiprobable contexts, compulsory zero pay then A or B. For small $e>0$ set $\ell=(e,-1,1-e)$, $N=\ell^\top\ell$. Linear scores are first-row q with $\ell^\top q=e^2(v-u)$ and terminal
+$$
+ A=(u,eu+(1-e)v,v),\qquad B=(0,(1-2e)v,(1-2e)v/(1-e)).
+$$
+Terminal rewards use $u=v=1$, so optimal Q fits. With A probabilities $a_i$ the first target has contrast $e[(a_1-a_2)u+(a_3-a_2)v]$. Constant acts close exactly. Every selector closes within $2e$ for $|u|,|v|\le1$ by correcting the middle coordinate.
+
+Fix lived A frequencies $(e^3/16,e^3/16,1/2)$. Evaluate B with probability t in context one, A otherwise. Let T be the terminal Gram on $(u,v)$ summing the three contexts, $h=(-1,1)^\top$. Fitting frozen first targets y costs $(e^2(v'-u')-\ell^\top y)^2/N$ after eliminating q. Differentiate before setting $\ell^\top y=-etu$ at the root. Then
+$$
+ T+e^4hh^\top/N=\begin{pmatrix}e^3a&e^3b\\e^3b&d\end{pmatrix},\quad
+ \begin{pmatrix}a&b\\e^3b&d\end{pmatrix}\binom{u-1}{v-1}
+ =\binom{1}{-e^3}tu/N.                                               \tag{320}
+$$
+Here $(a,b,d)\to(1/16,0,2)$. Elimination gives $u=1+Ktu$, $K=(d+e^3b)/(N(ad-e^3b^2))\to8$, $v\to1$ for $t=1/2,1$. Thus $u\to-1/3,-1/7$ respectively. Greedy changes a fair first tie to B and stays there, doubling loss from $1/6$ to $1/3$ per episode. This concerns exact solves on fixed data. FlipRoot.lean checks elimination and signs given coefficient bounds. Other steps by hand.
+
+**Belief as place.** Keep historical features at C and its actual successor $C'$. Revalue the selector there. Shrinking C never invalidates (318)'s algebra. It can leave some directions without further observations. Current variance alone need not suffice. For two unit marginal variances and correlation 0 or $1/2$, observing coordinate one with unit noise leaves coordinate two variance 1 or $7/8$. Only a sufficient state with correct conditional equations and identified, exact greedy root includes the future pay of learning by construction. Observing one successor supplies a sample. The Gaussian covariance claim in (317) still needs its separate linear noise assumptions.
