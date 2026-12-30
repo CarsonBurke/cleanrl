@@ -4583,13 +4583,30 @@ worth being that of the full-memory optimum. Every act term is ≥ 0. A write te
 |---|---|---|
 | worth from lived rows only, doors that shut | a fixed share, even with a perfect belief | 444 |
 | every place can be reached from every other within D rows by some way of acting, S places | order min(T, DS) in the worst body | 445 |
-| worth linear in d given features | at most C_d·D·log T; for some T the worst loss is exponential in d | 446, 453 |
+| worth linear in d given features | at most C_d·D·log T; with many acts the worst loss is exponential in d at some T; polynomial in d for few acts | 446, 453 |
 | the same on exact beliefs, H fixed | at most O_d(√(T log T)), and √T is needed in some body; at most O_d(log² T) if also right at each known setting | 450, 448, 449 |
 | acts on the average worth | a fixed share in some body | 450 |
 | approximate belief that keeps the mean of long-run pay at each write | gap at most T·√(2 ln2·V·R_G), an upper bound | 451 |
 | memory trained on forecasts | can lose a fixed share at zero excess bits | 451 |
 
 Read together: a good forecast is not enough for the memory, a good forecast and lived worth are not enough for the act, and few numbers are not enough for either. What does suffice is one of two things. Either the belief is asked about what has not been reached, or what matters comes round again so that lived rows can teach it. The upper bounds describe existence, none a procedure that can be run at useful size; the fixed shares are failures in some body, not in every one. The lead's work does not take up the first way. The second is what remains to be worked out: lives made of recurring episodes, one state (observation, memory), acts and writes judged by one worth.
+
+**457. Climbing the rule's own lived pay can stop at a bad place, with a perfect memory and life that recurs.** (Astra, `NOTES_RULE.md` (310)-(311), `TwoRowTrap.lean`, rechecked, clean; formulas also checked by enumeration.) If the state holds all that matters and every choice has its own free probability, never zero, then no slope means no loss: every stationary point is optimal (backward induction). Two things break this.
+
+- *Slow.* Two rows, a fresh bit with b < ½, safe pays ½, trying pays the bit and shows it. Trying first is right only for one who then uses the answer. A rule that does not yet use it almost stops trying, and the time to recover grows like exp(1/(32·y₀))/x₀, y₀ the first chance of using a good answer. This is time along the smooth slope, not a count of updates.
+- *Stuck.* If the four choices share one weight there is a strict peak inside, 5/33 an episode below the best, though every choice improves as that weight grows. The loss is all in the acts. A variant puts part of it in the write. One built example; how common such peaks are in large nets is not known.
+
+**458. A memory that starts by keeping nothing gets no signal to keep something.** (Neon, `NOTES_AGENT.md` §34, `RecurringXorSaddle.lean`, rechecked, clean; pay formula also checked by enumeration.) 451's xor life, repeated; safe pay c; Δw how strongly the memory shows Z, Δp how strongly the reader uses it:
+
+pay = c + ((1−2c)/2)·(mean chance of the risky act) + (1/8)·Δw·Δp.
+
+Writer and reader enter only as a product. At c = ½ "keep nothing, stay safe" is a saddle, of order k+1 if k facts must be combined, so the time to leave grows exponentially in k. For c > ½ it is a true local best, flat along the safe rule. There even a perfect reader does not help: a memory that shows Z only a little is worth exactly as much as none, until |Δw| passes about 4(c−½)·min(w̄, 1−w̄). By 455 the loss is all in the write. In Lean: the formula, the saddle, the local best, the split, the time bound for a power law. By hand: the noisy rates.
+
+**459. What the two have in common (lead; by hand, small sums only).** Both traps come from judging a choice by what the PRESENT rest of the agent makes of it. In 457 the first try is worse than safe if followed by the rule's own later acts, and better, by 1.5b − ½ > 0 at every setting of the weight, if followed by the best later acts. In 458 a little memory is worth nothing even with the best reader, but a memory that starts from the whole posterior has Δw = 1 and a reader that knows what it holds; there the question is only what can be dropped, and the drop is priced where the worth is not flat. So two choices look forced rather than optional:
+1. judge an act by the best that can follow it, not by the rule's own habit;
+2. start the memory from Bayes and let worth decide what to drop, never what to add.
+
+*Not shown.* That (1) can be learnt from lived rows with shared weights: the worth of the best continuation is itself learnt by the same net. (1) needs the good later acts to be lived at least sometimes. (2) says nothing on what to drop first when room is short, and 451 shows that forecasts cannot say.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
