@@ -25,8 +25,10 @@ belief_points_v9 STREAM D MA SA S1 M ROWS LIVES L0 B0 NB SA2 F Q   (starts as v3
 extern double exp(double);
 #pragma omp declare simd notinbranch
 extern double log(double);
-#define W 9
-#define NT 12
+#ifndef W
+#define W 9                                                  /* words; -DW=12 for another alphabet */
+#endif
+#define NT (W + 3)
 #define WT (W + 4)
 #define NN 1024
 #define NS 128
