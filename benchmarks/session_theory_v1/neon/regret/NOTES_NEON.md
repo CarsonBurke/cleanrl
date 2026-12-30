@@ -46,7 +46,15 @@ with channel response $F_i(a) = c_i (1 - a^2) / (1 - a \gamma_i)^2$ and peak $F_
     3. *Fixed rank budget $r < M$ (evicting habit $r$ to keep a slot idle):* Paid strictly in **304's Write Loss** (`charge`): $+\frac{1}{2} F_r(\gamma_r) T = \Theta(T)$ permanently, traded against $+\frac{1}{2}(F_M(\gamma_M) - F_r(\gamma_r)) T$ of staying trapped. Thus permanent idle linear slots are never optimal at fixed rank — only *temporary* probing ($\tau = O(C_{\mathrm{read}}/(F_M \rho^2))$ turns, costing $O(1)$ Write Loss to win $\Theta(T)$) beats the trade-off, which a single stationary write $(A,B,D)$ cannot express.
 
 ### Lean Status (m220)
-- `benchmarks/session_theory_v1/neon/regret/RankTwoTrap.lean`: **IN PROGRESS (compiling final fixes; will add `rank_ge_M_stationary_core` + online cancellation identity before committing).**
+- `benchmarks/session_theory_v1/neon/regret/RankTwoTrap.lean` (commit `7603ec55`): **COMPILED CLEANLY** (Lean 4.37.1, exit 0, zero warnings, zero `sorry`, `#print axioms` at EOF: all 8 theorems depend only on `[propext, Classical.choice, Quot.sound]`):
+  1. `rank2_empty_slot_saddle` (Part 1a: all 10 coordinate partial derivatives vanish at $E_1$, explicit $t^2/t^4$ ascent & descent curves),
+  2. `rank2_echo_slot_saddle` (Part 1b: echoing-Habit-1 slot 2 remains a strict saddle),
+  3. `rank2_small_write_escape` (Part 2: read slope, oracle jump, exact $O(\epsilon^2)$ read-only ODE, linearized $\cosh/\sinh$ joint ODE, exact cross-contamination dilution $\Delta J^*$),
+  4. `rank2_M3_diag_local_max` (Part 3a: explicit open-box local max at $E_{1,2}$ for $r=2, M=3$),
+  5. `rank2_M3_dense_strict_local_max` (Part 3a: full 16-parameter dense $(A \in \mathbb{R}^{2\times 2}, B \in \mathbb{R}^{2\times 3}, D \in \mathbb{R}^{3\times 2})$ local max via exact $2\times 2$ diagonalization & $GL(2)$ Lyapunov invariance),
+  6. `rank_r_occupied_trap_window` (Part 3a: general $1 \le r < M$ multi-slot trap window + unbounded global-to-trap ratio),
+  7. `rank_ge_M_algebraic_core` (Part 3b: exact $M\times M$ matrix core $A V = \Gamma C^T \implies V = C, A = \Gamma$ plus $2\times 2$ strict-ascent rays for singular $P$ or $V$),
+  8. `part4_ar1_read_balance` (Part 4: exact OOS AR(1) sum $(1+a\gamma)/(1-a\gamma)$, exact online sequential cancellation $(1+a\gamma)/(1-a\gamma) - 2a\gamma/(1-a\gamma) = 1$, OLS threshold $n > C_{\mathrm{read}}/F_{2,\mathrm{sig}}$, and Bayes-optimal shrinkage $s^*$).
 
 ---
 
