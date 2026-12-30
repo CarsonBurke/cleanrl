@@ -4993,7 +4993,7 @@ equal but for C's own first choice. Proof: with the best such choice E<b_t, β_{
 - No margin has to be put in if the body's law is known and what counts is mean pay: the worth averaged over the belief is already the honest number, so a change is good when its mean gain is above zero. "Known" must include that what is seen says nothing about unknown pay which then moves the writes; and the mean gain must be the real one, not 466's estimate put in its place. The spread of a gain needs the two worths' errors together, not each code's own spread. A wish to be safe with some chance needs that chance from outside; the objective does not give it.
 - If the body's law is itself only believed, two biases stay. The worth of the mean body is not the mean worth (a loop kept with chance 0 or .8: 3 against 5/3), and how often a write is lived goes together with how much it gains, which averaging each alone loses (+1/2 against −1/2). 466's push has the first bias.
 
-**495. The loss to the Bayes-best agent, split in three, exactly.** (Astra, by hand; checked by the lead; not in Lean yet.) Let V* be the Bayes-best worth and H_t(b) the best worth among the ways known, taken as a common yardstick, zero at the end. On our own life, with honest beliefs:
+**495. The loss to the Bayes-best agent, split in three, exactly.** (Astra, by hand; checked by the lead; sums in Lean, `SpareLedger.lean`.) Let V* be the Bayes-best worth and H_t(b) the best worth among the ways known, taken as a common yardstick, zero at the end. On our own life, with honest beliefs:
 
 E V*_0 − J = E[V*_0 − H_0] + Σ_t E[H_t(before the drop) − H_t(after it)] + Σ_t E[H_t(after the drop) − pay_t − H_{t+1}(before the next drop)].
 
@@ -5008,6 +5008,8 @@ E_b[max_α α(θ)] − H(b) = (E_b[max_α α(θ)] − V*(b)) + (V*(b) − H(b)).
 - The first part is the price of not knowing; the Bayes-best agent pays it too. The second is max_α E_b[α − α_h]: the largest gain on average by ONE way, not the average of the largest gains. None of it is forced on an agent by its not knowing.
 - A forced part comes only from memory: if just a coarser Z of the past is kept, with B the full belief and B̄ its mean given Z, at least E[V*(B) − V*(B̄)] is lost, zero just when one way is best for all pasts put together. At birth there is none.
 - So how unsure the belief is does not say how much is missing: wide beliefs may have no better way, and the spread alone gives no floor.
+- The gap cannot be read from belief, record and full-knowledge pay together (Astra, by hand): d equally likely settings, a safe way paying 1/d. If all other ways guess the setting, nothing is missing; add one way that pays 1 whatever the setting, and 1 − 1/d is missing. Belief, known pays and the pay under full knowledge are the same in both.
+- Acting by the way that is best at a wrong belief b' loses H(b) − H(b') − <b−b', α_h'>, at most 2·range·TV(b,b'); this is separate from ways not known.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
