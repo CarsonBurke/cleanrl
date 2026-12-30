@@ -3051,7 +3051,24 @@ By 30000 turns all hold .994 or more of the best pay on average. This fits the c
 
 The fault of the own read is steady: more rows do not mend it. The size is modest in these bodies (4 to 5 percent at the median, 15 to 16 at the tenth worst for g = .9 and .99), and Astra's examples show it can be made large. The full trace pays in noise: with long reach and few rows it is worse. That is 315 again from the other side, where bootstrapping found long chains in far fewer rows. So neither end is the answer. In the mean .9 was as good as 1, but that number is set by hand and I do not propose it.
 
-*A guess to be broken.* What to keep and how to read it want different evidence. The read may be learnt from its own next read once the kept space is right. The kept space needs the whole later pay, but any forecast may be taken off that pay to quiet it, because it cancels over the life (Astra's (2)). So bootstrapping would serve to cut noise, never to define the target. The open question is what the least noisy such cancellation is, and whether it wins back 315's gain on long chains.
+*A guess, broken.* I guessed that forecasts could be taken off the later pay to quiet it, because they cancel over the life. They cancel on every single record and not only on average, so the complete sum is the very same number and no noise is saved (Astra, `DelayedRead.md`). 327 says where the saving does come from.
+
+**327. What bootstrapping is worth is pooling, and pooling is honest only if what is seen is enough (lead).** Same bodies as 326, same lived rows, two closed-form fits, each cut to its best 2 directions. *Pooled* solves the one-step equation, so what follows a state is shared among all visits to it. *Whole* regresses on the whole later pay. "Sees 4" means four of the 8 numbers never reach the learner; the score is then against the best 2 directions of what it sees. Median share (tenth worst), reach .99:
+
+| rows | sees all 8: pooled | whole | sees 4: pooled | whole |
+|---|---|---|---|---|
+| 200 | .948 (.88) | .276 (−1.23) | .802 (.52) | .404 (−1.06) |
+| 1000 | .990 (.98) | .795 (.42) | .822 (.52) | .820 (.41) |
+| 5000 | .998 (1.00) | .953 (.88) | .822 (.51) | .961 (.88) |
+| 50000 | 1.000 (1.00) | .995 (.99) | .821 (.50) | .996 (.99) |
+
+With the whole state seen, 200 pooled rows do about what 5000 whole-return rows do. At reach .9 the gain is smaller (.963 v .890 at 200 rows). With part of the state hidden, pooling stops at a wrong answer however many rows come (.86 at reach .9). With one number hidden it stops at .97 to .98.
+
+So 326's noise was avoidable, and the fault of the own read was not bootstrapping as such. It was bootstrapping through a memory too small to say what comes next. Both fits keep M-by-M sums, so this says what the rows contain and not what a small memory can get.
+
+*What follows for what to keep.* A kept thing earns in two ways: it foretells pay, and it makes the rest of what is kept foretell itself, which is what lets lives be pooled. Kin: bisimulation, self-predictive states, predictive state representations.
+
+*The two fits are one condition read at two places.* Pooled asks that the miss be unrelated to what is seen now. Whole asks that it be unrelated to the running sum of all that was seen. If what is seen is enough, the miss is unrelated to anything seen earlier, and both hold at once (321 again). Then there are more conditions than unknowns, and the least noisy way to weigh them is set by the rows' own noise, not by hand (kin: Hansen 1982; Ueno and others 2011 for this very case). When it is not enough they disagree, and the disagreement can be seen on lived rows. *Guess to be broken:* one objective, the misses weighed by their own spread against everything seen before them, gives pooling's few rows where the state is enough and the whole return's right answer where it is not. The weak point I expect: with too little seen, the best weights for noise need not be the ones that lead to the right answer. `pooling_worth_v1.py`; by run only.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
