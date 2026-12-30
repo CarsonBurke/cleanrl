@@ -277,6 +277,72 @@ Lead's confound hypothesis (`e00df04f`): `V_pool` climbs from `0` early in life 
   - *Exact no-go:* Whenever the default greedy act `a=0` produces zero TD surprise (from rest `s_0=0`, or whenever the known reward `s - a^2/2` is not initialized at `0`), `delta_t ≡ 0` and `w_lstd ≡ 0` identically for life (`a_t ≡ 0`, `0/2000` nonzero acts, losing `+0.30`/turn).
   - *Code run starting from `s_0 = +1` with unknown `r`-slope (`m=0`):* Even with that free `delta_1 = +1` shock, `stoch=False` still trapped at `0` for life (`nonzero_acts = 1/2000`, `mean_pay = -0.0002` vs `+0.30` opt). `stoch=True` escaped (`1988/2000`, `mean_pay = +0.2920`) **only** because random `s = ±1` landings plus unknown `m[1,0]` injected `delta = ±1` shocks that happened to exceed `0.5` on `u([s,±1]) > u([s,0])`. Lead's no-go stands: **from 0 everywhere, without a nonzero initial `delta` on the default path (such as `R(s,0) ≠ 0` lifting `V` above `0`), lived-pay `f(u)` stays `0` forever.**
 
+---
+
+## 7. Pay-Shift Invariance Attack & Lived-Row Attribution (`d7b1317e`)
+
+Lead's attack: adding a constant $C$ to every pay changes no best act, so an honest worth of uncertainty must not move. Under zero-prior pooling (`R_hat = Y/(c+k_r)`), shifting pay by $C$ biases unseen pairs by $-C$, so `4_fix_detP_R+` (`+.151`) may just be the pay's zero point.
+
+### 7.1 Pre-registered Rival Predictions (Written Before Launching Any Run)
+1. **Unmodified zero-prior shift sweep (`shift_attack_v1.py`, `shift ∈ {-1, 0, +1}`, `g=.9` & `.99`, `S=60` tables & Case 4 `det_P`):**
+   - **Lead's attack lands completely on the zero-prior agent:**
+     - At `shift = -1`: zero-prior `base` becomes optimistic (`0 > -1`), jumping up sharply in pay and `tried`; `bins` and `u_poly` see negative surprise on unseen pairs, learn **negative** values at `c=0`/`u=1`, try fewer acts, and **reverse** (`Δbase < 0`) on both `S=60` and Case 4.
+     - At `shift = +1`: zero-prior `base` becomes pessimistic (`0 < +1`) and drops sharply; `bins` and `u_poly` learn large positive numbers and `Δbase` balloons (`+.15` to `+.25`).
+     - Because `base` swings asymmetrically, the raw mean of `Δbase` over `{-1, 0, +1}` stays positive (`+.04–.07`), which would be misleading; only exact shift-invariant forms settle what truly survives.
+2. **Exact shift-invariant forms (`shift_invariant_v1.py`, machine-precision invariant to $C$):**
+   - **`inv_seen` (shrink unseen $\hat R$ to unbiased EB seen-pair mean $\bar\mu_{\text{seen}}$, LSTD from $t \ge 2$):**
+     - `S=60` tables: `base_inv_seen` matches `base(0)` (`.666`). `bins_inv_seen` retains $\ge 80\%$ of `+.056` (`g=.9`) and `+.072` (`g=.99`), and `u_inv_seen` retains $\ge 80\%$ of `+.036` (`g=.9`), each beating its own scrambled control decisively.
+     - Case 4 (`det_P, fixed_ties, R ~ U[-.5, +.5]`): `base_inv_seen` unfreezes (`tried` rises from `.05` to `~.12`), so `u_poly`'s `+.151` collapses sharply down to `~.02–.05` at `g=.9` (confirming most of `+.151` was zero-point artifact!).
+   - **`inv_rbar` (shrink unseen $\hat R$ to running lived average pay $\bar r_t$) & `inv_rbar_tilde` / `inv_rho_tilde` (subtract $\bar r_t$ or $\rho_t$ in value equation):**
+     - `base_inv_rbar` itself gains shift-invariant optimism (`.70–.72` on `S=60`) because $\bar r_t$ climbs above the mean of random actions; extra `bins`/`u` gain over `base_inv_rbar` shrinks near `0` (negative $\delta_R$ cancels positive $\delta_{\text{lvl}}$).
+     - Subtracting $\bar r_t$ or $\rho_t$ inside $\tilde\delta_t$ (`inv_rbar_tilde`, `inv_rho_tilde`) subtracts $\Delta\bar r_t/(1-g)$, **killing** the positive contrast and the gain.
+   - **Exact 4-way additive attribution ($w = w(\delta_R) + w(\delta_P) + w(\delta_{\text{lvl, write}}) + w(\delta_{\text{lvl, }\mu_0}) + w(\delta_{\text{rel}})$):**
+     - Under `inv_seen`, $w(\delta_R) \approx 0$ and $w(\delta_P) \approx 0$; **`> 80%`** of any surviving positive contrast at `c=0`/`u=1` is paid for by `δ_lvl_write` (asymmetric policy-improvement jumps $\Delta\bar V > 0$ when an untried act beats the current greedy act and is adopted, vs zero drop when worse and discarded).
+
+### 7.2 Results & Plain Concession (`mlq` jobs `51148`–`51155`, CUDA)
+
+**Verdict: Lead's attack kills the claim completely.** None of `+.036`, `+.056`, `+.072` (nor `4_fix_detP_R+`'s `+.151`) survive pay-shift invariance. **We drop the claim *"the shape emerged from what learning is worth"* everywhere.**
+
+#### Part A — Unmodified Zero-Prior Shift Sweep (`shift_attack_v1.py`, jobs `51148`–`51151`, unshifted `pay0 = pay - sh`, `n=50, T=2000`)
+
+| Suite | `sh` | `base` (`tried`) | `bins` (`Δ`, `tried`, `f1 [dR, lvl]`) | `u_poly` (`Δ`, `tried`, `f1 [dR, lvl]`) |
+|---|---|---|---|---|
+| `S=60, g=.9` | `-1` | `+.8065` (`.86`) | `+.5581` (`-.2484`, `.53`, `-2.46 [-2.41, -.09]`) | `+.7518` (`-.0547`, `.73`, `-1.81 [-1.79, -.06]`) |
+| `S=60, g=.9` | `0` | `+.6656` (`.60`) | `+.7212` (`+.0556`, `.67`, `+0.18 [+.03, +.13]`) | `+.7014` (`+.0358`, `.65`, `+0.11 [+.02, +.06]`) |
+| `S=60, g=.9` | `+1` | `+.3089` (`.41`) | `+.7779` (`+.4690`, `.96`, `+2.62 [+2.33, +.31]`) | `+.7069` (`+.3980`, `.78`, `+1.00 [+.85, +.05]`) |
+| `S=60, g=.9` | **AVG** | `+.5937` | `+.6857` (`+.0921 ± .0065`) | `+.7200` (`+.1264 ± .0065`) |
+| `S=60, g=.99` | `-1` | `+.8025` (`.86`) | `+.1078` (`-.6948`, `.39`, `-6.88 [-2.73, -4.19]`) | `+.3899` (`-.4126`, `.49`, `-4.44 [-2.21, -1.80]`) |
+| `S=60, g=.99` | `0` | `+.6641` (`.60`) | `+.7358` (`+.0717`, `.95`, `+1.89 [+.03, +1.90]`) | `+.6689` (`+.0047`, `.85`, `+0.81 [+.02, +.77]`) |
+| `S=60, g=.99` | `+1` | `+.3117` (`.41`) | `+.5559` (`+.2442`, `1.00`, `+10.49 [+4.40, +5.86]`) | `+.1661` (`-.1457`, `1.00`, `+15.43 [+3.04, +12.51]`) |
+| `S=60, g=.99` | **AVG** | `+.5928` | `+.4665` (**`-.1263 ± .0125`**) | `+.4083` (**`-.1845 ± .0108`**) |
+| `Case 4, g=.9` | `-1` | `+.3347` (`.86`) | `+.2800` (`-.0546`, `.65`, `-6.07 [-5.56, -.26]`) | `+.1338` (`-.2009`, `.33`, `-5.64 [-4.42, -1.10]`) |
+| `Case 4, g=.9` | `0` | `+.1961` (`.11`) | `+.2145` (`+.0184`, `.17`, `+0.21 [+.01, +.15]`) | `+.2078` (`+.0117`, `.16`, `+0.25 [+.06, +.17]`) |
+| `Case 4, g=.9` | `+1` | `-.0250` (`.05`) | `+.1807` (`+.2057`, `.44`, `+6.63 [+6.23, +.48]`) | `+.1262` (`+.1512`, `.39`, `+8.05 [+7.63, +.39]`) |
+| `Case 4, g=.9` | **AVG** | `+.1686` | `+.2251` (`+.0565 ± .0105`) | `+.1559` (**`-.0127 ± .0158`**) |
+| `Case 4, g=.99` | `-1` | `+.3387` (`.86`) | `+.2269` (`-.1118`, `.69`, `-24.07 [-13.86, -8.21]`) | `-.0128` (`-.3515`, `.08`, `-40.17 [-7.97, -30.79]`) |
+| `Case 4, g=.99` | `0` | `+.1961` (`.10`) | `+.2078` (`+.0117`, `.42`, `+1.47 [-.08, +2.35]`) | `+.0888` (`-.1073`, `.22`, `-0.40 [-.38, -.58]`) |
+| `Case 4, g=.99` | `+1` | `-.0250` (`.05`) | `+.1519` (`+.1769`, `.56`, `+22.88 [+14.98, +13.81]`) | `+.1010` (`+.1260`, `.38`, `+40.99 [+24.71, +15.12]`) |
+| `Case 4, g=.99` | **AVG** | `+.1699` | `+.1955` (`+.0256 ± .0143`) | `+.0590` (**`-.1109 ± .0151`**) |
+
+- **Lead's prediction confirmed 100%:** At `sh = -1`, `f1` turns strongly negative, trying drops, and every single gain reverses (`-.055` to `-.695`). On `4_fix_detP_R+` (`Case 4, sh=+1`), `dR = +7.63` out of `f1 = +8.05` (95% pure zero-point bias!). At `g=.99`, even the 3-shift average is negative (`-.126` / `-.185` on `S=60`; `-.111` on Case 4).
+
+#### Part B — Exact Shift-Invariant Forms (`shift_invariant_v1.py`, jobs `51152`–`51155`, verified `max|Δpay0| ≤ 3.55e-15`, `max|Δw| ≤ 1.09e-13`)
+
+| Suite | `inv_seen base` | `inv_seen bins` (`scram`) | `inv_seen u_poly` (`scram`) | `inv_rbar base` | `inv_rbar bins / u` (`Δrbar`) | `inv_rbar_tilde bins / u` (`Δrbar`) | `inv_rho_tilde bins / u` (`Δseen`) |
+|---|---|---|---|---|---|---|---|
+| `S=60, g=.9` | `+.6632` | `+.6713` (`+.008` < scram `+.023`) | `+.6853` (`+.022` v scram `+.011`) | **`+.7788`** (`+.116`) | `-.068 / -.043` | `-.030 / -.028` | `+.019 / +.028` (`f1 -.06/-.03`) |
+| `S=60, g=.99` | `+.6639` | `+.3588` (**`-.305`**) | `+.3421` (**`-.322`**) | **`+.7805`** (`+.117`) | `-.398 / -.415` | `-.016 / -.039` | `+.022 / +.001` (`f1 -.03/-.02`) |
+| `Case 4, g=.9` | `+.1891` | `+.1530` (**`-.036`**) | `+.0999` (**`-.089`**) | **`+.2936`** (`+.105`) | `-.112 / -.163` | `-.050 / -.067` | `-.021 / -.042` (`f1 -.03/-.07`) |
+| `Case 4, g=.99` | `+.1760` | `+.0832` (**`-.093`**) | `+.0629` (**`-.113`**) | **`+.2917`** (`+.116`) | `-.205 / -.226` | `-.069 / -.137` | `-.026 / -.062` (`f1 -.12/-.33`) |
+
+- **My `inv_seen` survival prediction FAILED completely — and the 5-way attribution explains why:**
+  - In `inv_seen`, the positive write-value piece `wr` IS present (`S=60 g=.9`: `wr = +0.12`; `S=60 g=.99`: `wr = +0.82`; `Case 4 g=.99`: `wr = +0.82`), **but** estimating the unknown pay zero-point $\mu_0 = \bar\mu_{\text{seen}}$ online creates a negative selection/drift piece `mu0` (`-.08`, `-1.10`, `-3.63`) that cancels or swamps `wr`, sending `f1` to `-0.01 / -0.14 / -3.68` and collapsing pay (`bins` loses to scrambled at `g=.9`, crashes `-.305` at `g=.99`, loses on Case 4).
+  - The earlier `sh=0` gains (`+.056`, `+.072`, `+.036`) depended critically on freezing $\mu_0 \equiv 0$ right at the true mean $E[R] = 0$ (zero `mu0` drift). Once the zero point is unknown and must be estimated from lived pay, the LSTD `Q(mu, count)` / `Q(mu, u)` mechanism does **not** survive.
+  - Under `inv_rbar`, `inv_rbar_tilde`, and `inv_rho_tilde`, LSTD `bins`/`u_poly` learn negative `f1` and lose (or sit below `inv_seen` scrambled `+.023`).
+- **Incidental observation (not a worth-of-uncertainty claim):** Plain greedy `inv_rbar base` (zero bonus, zero LSTD, zero noise, shift-invariant to $10^{-15}$, simply shrinking unseen $\hat R$ to running average lived pay $\bar r_t$) hit **`.779 / .781`** on `S=60` (`+.116` over `inv_seen base`, beating tuned softmax `.737`) and **`.294 / .292`** on Case 4 (`+.105 / +.116`). This is NOT learned worth of uncertainty — it is a shift-invariant optimistic prior (assuming untried acts equal current running average pay $\bar r_t$, which rises above the mean of random acts once good acts are found).
+
+
+
 
 
 
