@@ -3140,3 +3140,199 @@ $$
 This is (78) with zero constants, since $\mathbb E[u_t\hat\rho_t]=0$. If the running baseline was subtracted from both parts, restore $\hat z_t\hat\rho_t$ on that row. If yesterday's worth at the landing was used, the missing correction is the change in the landing read times $\hat z_t+u_t$. Either error can be first order. In (86), $e_t=h_t-V_t$ uses the actual program's remaining pay. A stationary bias can be far from this, and a stationary transpose fit need not be near the time-dependent arrival credit. The product identity alone gives no small-error guarantee. It is an expectation identity for one evolving record, while (85) is algebra for a common fit over a completed prefix. Neither requires future observations to compute its left-hand statistic.
 
 **Proof status.** `ReopenPrice.lean` checks the pathwise count in (79), the occupancy comparison in (80) given the two gain bounds, its finite telescope, summation of delay charges and the symmetric contrast bound given the cell comparison. It checks the conditional four-sign algebra for the strict lock, scalar (82), prefix centering and the product in (85) given the two fit equations. The stationary balance premises, binary-channel induction, full optimality and interpretation of the examples, posterior conditioning in (82)–(83), matrix construction in (84) and moving-program calculation in (86) are by hand. No new run.
+
+## After 370. Rivals before calculation
+
+* I expect (85) to give the requested first derivative for **fixed source and score rows**, provided the fact regressors carry the score contrasts. A state-only pay and landing fit need not carry them. If the source distribution itself must be differentiated there should be an extra term. An unrestricted Gaussian perturbation of landing can put density arbitrarily close to a singular bias equation. I predict the exact slope may then have no second moment, even at tiny noise.
+* I predict a drop has zero immediate cost for a plug-in mean read. Its future price should involve the covariance of the change of the mean, not the change of the stated posterior variance. For a fixed spectral write I expect a weighted mean variance on the tail and an exact cost for choosing which of the $r+1$ directions to drop, computable with small storage under balanced later information. I expect the lead's single-pass ranking against an unweighted average to fail even in two or three directions. For mixed evidence the optimal paid directions may be rotated.
+* For feedback I expect a bound in terms of actual movement of both ends of the derivative and a separate response to the intervening inputs. Even if every paid direction is known, indefinite erasure is possible without fresh evidence in the relevant subspace. I will check whether the error from **one** mistaken certainty drop can be summable and whether the posterior itself can price a moving slope.
+
+**Sharper rivals.** For balanced prefix Grams $nI$ I expect the cost of a single omission to be a Jensen gap in the scalar posterior variance $v/(1+nv)$. A tie or even a rank reversal as $n$ changes would rule out a universally optimal current drop from the paid weights alone. I will test $v=(1,2,4)$ with little paid weight on the most certain direction. Off-diagonal weights should make the best spectral drop improvable by a tiny rotation. For the Gaussian envelope I will use a one-mode transition coefficient to test the pole, and a change in the population of a two-state chain to test the source derivative.
+
+**Revised target after the lead's 370 run.** I accept the failure of the tested proxy. I predict the backward price along the measured rows is a coupled sensitivity in the mean and the covariance. A first derivative alone should average to zero at a calibrated fit. Even with stationary, fully mixed isotropic inputs the summed second-order price should retain the paid direction in the long-memory limit. In particular with $C=\epsilon I$ and a perturbation $\epsilon D$, I predict the infinite static sum of quadratic charges tends to $\operatorname{tr}(W D^2)/2$ as $\epsilon$ decreases. This would defeat universal indifference to $g$. I will check that limit, a finite all-later-rows counterexample with one slot, and what additional mixing would make the weight isotropic.
+
+**Rival for steady drift.** To separate mixing from a lucky choice of axes, I will also use uniformly oriented unit inputs and actual drift along the row just seen, of the size restoring isotropic uncertainty at every step. The backward weight for the mean should have two eigenvalues, on the scalar and traceless parts, with a strictly positive response to both. I expect covariance errors on unpriced directions to cost something there through mixed rows.
+
+**Sharper prediction for the whole static bill.** The integrated price for a finite relative covariance error should be a matrix logarithm remainder. I predict forward Gaussian KL when the mean is used for forecasting the very same distribution of rows that supplied information. In whitened inputs, general paid directions should instead weight the matrix logarithm by the mean paid matrix. I will derive it without requiring the two covariances to commute. This tests 339 on a summed future cost, not a present variance.
+
+### What the same facts give, and what must be held fixed
+
+On a given prefix in (84) keep source features $\phi$, centered source $X$, act score $v$ and regressors $p$ fixed. Write the mean answers as $p^\top T=(p^\top q,p^\top P)$ for pay and landing, in place of the realized answers. Define
+$$
+ J=\langle Xp^\top\rangle,\quad L=\langle X\phi^\top\rangle,\quad
+ k=\langle p v\rangle,\quad l=\langle\phi v\rangle,\quad
+ M=L-JP,\quad b=Jq,\quad c=P^\top k-l.
+$$
+Then $w=M^{-1}b$, $a=M^{-\top}c$ and the stationary value of (85)'s functional is
+$$
+ F(T)= k^\top q+c^\top w,\qquad
+ g=k+J^\top a=\langle p(v+X^\top a)\rangle,\qquad y=\binom{1}{w}.
+$$
+These reads require the systems to be nonsingular in the chosen coordinates. There is no independent noisy credit label if the facts resolve the act contrasts and the score-source moments are available. When regressing the **realized** answers on the prefix without penalty, residuals orthogonal to $X$ and $v$ give the same moments as (84). A sufficient condition is that each lies in the column span of the design. Ridge fits need not do this. A state-only fit is insufficient in general. In one state at fair signs $a$, pay $a$ or $-a$ has the same mean and landing law, yet opposite slope for score $a$. The input or a cross moment must carry that contrast. The scalar gives a stationary saddle read, not a joint extremum for every write.
+
+For a fact error $E=[e,N]$ let $w'$ solve the new system. Subtract the two forward solves to obtain $(M-JN)(w'-w)=JEy$. Using the **old** transpose solve to cancel $M(w'-w)$ in the value difference gives the exact formula
+$$
+ F(T+E)-F(T)
+ =g^\top E y+g^\top N(M-JN)^{-1}J E y
+ =g^\top E\binom{1}{w'}. \tag{87}
+$$
+Equivalently one can use the new $g'$ and old $w$. No extra derivative of the fitted credit or worth is needed in the first term. This is also the finite error formula for a common-record drop that has moved the mean facts.
+
+**Gaussian uncertainty.** Suppose $E=\sigma Z$ with centered matrix normal law $\mathbb E Z_{ij} Z_{kl}=C_{ik}\Omega_{jl}$. For any pair of requested slopes on these same answers, the linear terms have exact covariance
+$$
+     \sigma^2(g_1^\top Cg_2)(y_1^\top\Omega y_2). \tag{88}
+$$
+In particular the second factor for one slope is the luck of pay plus landing worth, **including** the cross covariance. Only the span of the requested $g$'s matters for this present linear variance. For arbitrary Gaussian covariance use the full quadratic form on $\operatorname{vec}(gy^\top)$. The second term in (87) is bounded by $\|g\|\|y\|\|J\|\|(M-JN)^{-1}\|\|E\|^2$. For example on $\|M^{-1}JN\|\le1/2$ the inverse norm is at most twice the original. If the inverse has uniformly bounded fourth moment for small $\sigma$, the variance is (88) plus $O(\sigma^4)$. Indeed replacing the inverse by $M^{-1}$ leaves a quadratic term uncorrelated with the linear one by Gaussian symmetry. The remaining error has root mean square $O(\sigma^3)$ by the resolvent identity and Cauchy. The bias of the plug-in value can be $O(\sigma^2)$.
+
+**An unqualified Gaussian variance claim is false.** With one fitted bias mode take centered source $s$ and score $v$ independent fair signs, $p=(s,v)$, pay $s$ and predicted landing $\theta s+v$. Then $M=1-\theta$, $b=c=1$, $F=1/(1-\theta)$. A Gaussian on $\theta$ of any positive variance has positive density at 1. The second moment diverges, even far from 1 at the mean. This is a Gaussian regression read, not a stochastic matrix for every parameter. An honest uncertainty claim must either be local, restrict support or control the inverse. No small positive Gaussian scale removes this pole.
+
+**Changing the occupied rows is a different derivative.** For a stationary fine chain let $d$ be its invariant law, $H$ its bias, and a dot the policy derivative at fixed facts. The true stationary slope is $F=\dot\rho$. Differentiating the ordinary fact sensitivity $\delta\rho=d\pi(\delta r+\delta P H)$ in the policy coordinate gives
+$$
+ \delta F=(\dot d\pi+d\dot\pi)(\delta r+\delta P H)
+                +d\pi\,\delta P\dot H . \tag{89}
+$$
+Products here sum over states and acts. This assumes differentiability, a common support and held policy parameters under the fact perturbation. The last term is absent in (87). For a fresh sign with mean $\theta$ on every landing, pay $s a$ and common mean act $b$, the gain is $\theta b$ and $H=b s$ up to a constant. At $b=0$ the first term of (89) is zero for a change of landing mean. The true slope $\theta$ changes one for one, all through the last term. Thus (88) can miss the entire physical uncertainty of a stationary slope. For (89) use both outer products in the gradient, with both cross terms in its variance. The two derivatives answer different questions even for a perfect actor-conditional fact representation.
+
+### Exact later sensitivity on the rows that were taken
+
+Hold the actual row sequence, score inputs and scale updates fixed first. The accounting concerns one covariance change on that record. Use noise units in which the row's covariance is $\Omega$ and the coefficient covariance is $C_t\otimes\Omega$ in row-by-row order. Let $T_t$ be the pre-row mean matrix and $x_t$ the input. Omitting time indices on a single step, write
+$$
+ s=1+x^\top Cx,\quad K=Cx/s,\quad U=I-Kx^\top,\quad e=y_{\rm obs}-T^\top x,\quad
+ T^+=T+K e^\top,\quad C^+=UC+Q.
+$$
+Here $Q$ is any common added covariance. For perturbations $D$ in $C$ and $B$ in $T$ the exact differential recursion is
+$$
+ D^+=UDU^\top,\qquad B^+=UB+UDx e^\top/s,\qquad B_0=0. \tag{90}
+$$
+In fact for a **finite** difference of two readers on these rows the same equations hold with the leftmost $U$ of each product replaced by $\tilde U$ of the changed reader, all other quantities taken from the original. This follows from $\tilde K-K=\tilde U D x/s$ and subtraction. A further drop must itself be differenced or differentiated, as must feedback of the fitted scales if they are allowed to change. At a tied spectral decision an ordinary derivative can fail to exist.
+
+For a sum of actual squared misses in a scalar read $F_t$, let $l_t$ be its derivative with respect to $T_t$, e.g. $2(F_t-F_t^*)g_t y_t^\top$ for a fixed target in (87). Starting from zero after the last use, run the following transpose calculation backward on the record:
+$$
+ R_t=l_t+U_t^\top R_{t+1},\qquad
+ Z_t=U_t^\top Z_{t+1}U_t+
+  \operatorname{sym}\big[U_t^\top R_{t+1}e_t x_t^\top/s_t\big]. \tag{91}
+$$
+Here $\operatorname{sym}(A)=(A+A^\top)/2$. The derivative at the cut is $\operatorname{tr}(Z_0 D_0)$ by the Frobenius pairing in (90). This is an audit of the actual rows. It holds for adaptive rows held fixed in the comparison. It does not differentiate their law or claim that the reference target was observable. It is not an online backward pass available at the cut.
+
+**The first derivative averages to zero at an honest conditional mean for a linear target.** The relevant expected price is quadratic. Suppose the designs and uses are exogenous conditional on the cut, the original filter is calibrated, innovations have covariance $s_t\Omega$, and the systems thereafter use the same known drift and luck without new drops. For a scalar linear read $g_t^\top T_t y_t$ define $W_t=(y_t^\top\Omega y_t)g_tg_t^\top$, adding such matrices for a sum of squared errors. Equivalently a full matrix gradient $G_t$ contributes $G_t\Omega G_t^\top$. For a smooth nonlinear plug-in read this prices its linearization only. In general the posterior mean of the nonlinear target differs from its plug-in read. With $Y$ zero after the last use set
+$$
+ Y_t=W_t+\tilde U_t^\top Y_{t+1}\tilde U_t,\qquad
+ \boxed{\quad \text{excess}=
+ \sum_t\frac{x_t^\top D_t\tilde U_t^\top Y_{t+1}\tilde U_t D_t x_t}{s_t} .\quad} \tag{92}
+$$
+Use the finite $D_t$ recursion in (90). Indeed the changes to the mean are sums of centered orthogonal innovations, each propagated by the later $\tilde U$ factors. Conditional mean optimality leaves exactly the square of this difference. A use at the cut itself costs zero. Replacing all $\tilde U$ by $U$ gives the quadratic part. In particular even $g^\top D=0$ need not protect a paid read. For $C=cI$, $D=d e_2e_2^\top$, $g=e_1$ and $x=(1,1)^\top$, the first changed gain on the paid coordinate is $-cd/[(1+2c)(1+2c+d)]$. This confirms the lead's mechanism. It does not apportion the six observed losses. With adaptive future inputs one cannot generally condition on them and still orthogonalize the innovations. Use (90) on the record or an appropriate conditional bound.
+
+### A limit of the summed price with no chosen horizon
+
+Here is a case in which (92) has a simple answer even though the rows need not be individually balanced. Static facts, no more drops, unit row noise, an exogenous sequence with $H_n=\sum_{i=1}^n x_i x_i^\top$, $H_n/n\to I$. Use bounded positive semidefinite $W_n$ after $n$ rows, with Cesàro average tending to $W$. Let the honest covariance at the cut be $\epsilon C$ and the replacement $\epsilon B$, with fixed positive definite $B,C$ and identical means. These assumptions can hold on almost every realized design, including dense isotropic designs. Expectations below condition on that design. The infinite sum of expected excess **squared** errors has limit
+$$
+ \boxed{\quad \lim_{\epsilon\downarrow0}\mathcal L_\epsilon(B,C)
+   =\operatorname{tr} W\left[\log B-\log C+
+        D\log_B[C-B]\right].\quad} \tag{93}
+$$
+This is the divergence generated by $-\operatorname{tr}(W\log C)$, evaluated at the true covariance from the written one. Neither matrix need commute with the other or with $W$. There is no factor $1/2$ with this loss convention.
+
+**Derivation.** Put $G=\epsilon H_n$, $R_B=(B^{-1}+G)^{-1}$ and similarly for $C$. Conditional mean error covariance at this use, less that of the true filter, divided by $\epsilon$, is
+$$
+ (I+BG)^{-1}(C-B)(I+GB)^{-1}+R_B-R_C .
+$$
+Indeed the first term corrects the prior covariance of the error under the gain computed with $B$. The other terms compare matched errors. At scaled time $t=\epsilon n$ this tends to
+$$
+ (I+tB)^{-1}(C-B)(I+tB)^{-1}
+       + B(I+tB)^{-1}-C(I+tC)^{-1}.
+$$
+The two resolvents in the first term are $O(1/(1+t))$ for all sufficiently large $n$, by factoring through $R_B$. The remaining difference is $R_B(C^{-1}-B^{-1})R_C$, giving the same integrable $O((1+t)^{-2})$ bound for the total. Finitely many initial rows vanish in the sum. On compact scaled intervals the limiting integrand is continuous and the convergence away from zero is uniform. Approximation by step functions and the Cesàro hypothesis thus turn the sum into the integral against $W$. The first integral is $D\log_B[C-B]$ by setting $s=1/t$ in the resolvent integral for the derivative of the logarithm. The other two integrate together to $\log B-\log C$, by integrating to a common finite endpoint first. In fact the integrand also equals
+$$
+ t (I+tB)^{-1}(C-B)(I+tC)^{-1}(C-B)(I+tB)^{-1},
+$$
+which is positive semidefinite. With $C=I$, $B=I+\delta D$, the limit is $\delta^2\operatorname{tr}(WD^2)/2+O(\delta^3)$. This dependence on the paid direction survives even perfectly mixed inputs.
+
+**When indifference is right.** For $W=I$ the limit is $\operatorname{tr}(B^{-1}C-I)+\log\det B-\log\det C$, twice the forward Gaussian KL for one answer. In the precision family $aI+B_{\rm slot}^\top B_{\rm slot}$ it is minimized by 339. Indeed align the largest precisions with the smallest true variances by the trace rearrangement inequality, fit those exactly, and put their omitted mean variance on the rest. If $H_n/n\to S\succ0$, use (93) with $C,B$ replaced by $S^{1/2} C S^{1/2},S^{1/2} B S^{1/2}$ and $W$ by $S^{-1/2} W S^{-1/2}$. So $W$ proportional to the evidence Gram per row suffices even for anisotropic evidence, by KL invariance. Mere unpredictability of $g$ is insufficient. Its weighted second moment must match the use in question. In particular, frequent and consequential directions need not coincide.
+
+**A useful middle ground under feedback.** My prediction is that matching between use and evidence also gives a finite upper bound without freezing the design. For one scalar answer assume $W_t\preceq k\,\mathbb E[x_t x_t^\top\mid\text{past}]$ and $\tilde s_t\le s_{\max}$, with predictable $W_t$, same row-generation law conditional on the record, Gaussian calibrated full filter and the same physical drift law for the two filters. Then
+$$
+ \sum_t\mathbb E[(\tilde m_t-m_t)^\top W_t(\tilde m_t-m_t)]
+ \le 2 k\,s_{\max}\,{\rm KL}(\text{full at cut}\Vert\text{written at cut}). \tag{94}
+$$
+Indeed the one-row predictive Gaussian KL contains the squared predictive mean difference divided by $2\tilde s_t$ plus a nonnegative variance term. The conditional chain rule and data processing bound their sum by the initial divergence. This accounts for two ordinary filters without further approximation. For multiple outputs whiten the common noise, use the squared norm of the vector of prediction differences and the corresponding joint KL. One can charge further drops by the signed discrepancy in (17), not by assuming every pre-drop belief is calibrated. An unknown worst use within this domination class gives a reason to minimize the KL upper bound even though it generally does not minimize the actual paid loss.
+
+### What to write under the limit, and when it fails
+
+For a **spectral** write after a single new row let the $r+1$ active variances be $v_i$ and the remaining $m-r-1$ be $\tau\ge\max_i v_i$. Keep the mean whole. Put $w_i=u_i^\top W u_i$ and $w_0=\operatorname{tr} W-\sum_i w_i$. For a candidate omitted axis $i$ use
+$$
+ b_i=\frac{w_i v_i+w_0\tau}{w_i+w_0},\quad
+ L_i=w_i\log(b_i/v_i)+w_0\log(b_i/\tau). \tag{95}
+$$
+Retain all other active variances exactly and set the omitted block to $b_i$. Among feasible candidates $b_i\ge\max_{j\ne i} v_j$, minimize $L_i$. A block of zero total weight can use $\tau$ and costs zero. The new scalar precision is $1/b_i$, with retained precision surpluses $1/v_j-1/b_i$. These statistics fit in $O(rm)$ space if the quadratic weights and their trace are available in that space. They use no chosen later length.
+
+To verify (95) in this family, each replaced coordinate contributes $w_j[\log(b/v_j)+v_j/b-1]$ to (93). The derivative of the tail sum has the sign of $b-b_i$, and the linear terms cancel at $b_i$. With background $b$ fixed, exactly fit as many $v_j<b$ as slots permit, since a smaller variance cannot help on an axis with $v_j\ge b$. One can take $b\le\tau$ by lowering any higher background while preserving all useful fits. If a candidate leaves some retained $v_j>b$, the slot capped at $b$ is unused. Switching it to an omitted $v_i<b$ can only improve the price. More explicitly, at an optimum with an unused slot every positive-weight $v_i<b$ is already matched. Then increasing $b$ toward the next unmatched positive-weight variance improves or preserves the cost, until the remaining block can be taken as in (95) or has zero loss. Zero-weight axes can occupy spare slots. Equivalently, for a fixed omitted index include in the tail all other active $v_j>b$ and minimize the resulting piecewise scalar loss. This last version also handles ties. A repeated active eigenvalue permits choosing the least weighted omitted direction within its eigenspace. With isotropic use the answer is 339. Ranking squared distances from an unweighted mean and averaging the rest without payment weights, as in 370, implements a different criterion.
+
+**The finite-ordering rival checked.** With a single use after information $nI$, the price of the same weighted tail is the Jensen gap for $v/(1+nv)$ by (1). For the two tail levels it is
+$$
+ \frac{w_i w_0}{w_i+w_0}\frac{n(\tau-v_i)^2}
+ {(1+nv_i)(1+n\tau)(1+nb_i)} .
+$$
+Take variances $(1,2,4)$ with weights $(1/4,1,1)$ and one slot. The ratio of omitting 1 to omitting 2 is $(9/10)(1+2n)(1+3n)/[(1+n)(1+17n/5)]$. It is below one at $n=1/10$ and above one at $n=1$. Both weighted backgrounds are feasible. The proxy in 370 instead retains 4, since the three weighted squared distances from $7/3$ are $4/9,1/9,25/9$. That is a signed slot, outside the positive precision family used in (95). Its unweighted replacement of 1 and 2 by $3/2$ is improvable even keeping that signed slot by using the weighted variance $9/5$. No single ordering from the current weights can optimize both finite comparisons in the positive spectral family.
+
+**Limit of the spectral restriction.** For $C=\operatorname{diag}(1,3,4)$, $W=I+(e_1e_2^\top+e_2e_1^\top)/2$, the best spectral one-slot solution is $B=\operatorname{diag}(1,b,b)$, $b=7/2$. Rotate the retained axis toward $e_2$. In (93) the derivative is
+$$
+ -2W_{12}(1-b)(3-b)\int_0^\infty\frac{ds}{(1+s)(b+s)^2}<0 .
+$$
+Indeed the derivative in $B$ of the bracket is $D^2\log_B[\dot B,C-B]$. Differentiate the two inverses in the resolvent integral, using $\dot B_{12}=\dot B_{21}=1-b$. Thus (95) is not a global optimizer among freely rotating slots. Equation (93) supplies the full limiting objective. There is no claim that it is exact at a finite covariance or after repeated drops.
+
+**Smallest counterexample for a positive slot budget.** Take $m=3,r=1$, $C=\operatorname{diag}(1,2,4)$, paid weight $W=e_2e_2^\top$. With independent uniformly selected coordinate observations of unit strength on every turn, 339 writes $(1,3,3)$. A paid write $(5/2,2,5/2)$ is feasible and pays zero excess on **every** later use. Indeed no other coordinate affects the posterior on 2. After $j$ observations of 2, the 339 excess is exactly
+$$
+ (3/(1+3j)-2/(1+2j))^2(j+2j^2)
+       =j/[(1+2j)(1+3j)^2].
+$$
+The expected sum is positive and finite since each positive count lasts three rows on average. Two dimensions with one slot can always be exact. With zero slots two unequal variances already suffice. For dense isotropic inputs scale these two covariances by $\epsilon$. Under (93) the paid write still has limiting excess zero and 339 has $\log(3/2)-1/3>0$. Thus even on a dense, fully exciting sequence the paid write wins for sufficiently small positive $\epsilon$ on that sequence. A deterministic bounded example repeats any orthonormal basis with no zero entries, scaled by $\sqrt{3}$ in dimension three. This is a fact about the observed design, not a sampling prescription. The comparison concerns one drop followed by exact updates.
+
+### Does continual isotropic mixing erase the payment weight?
+
+Even with stationary drift there need not be convergence to an indifferent price. Take dimension $m\ge2$, independent uniform unit inputs $x$ and calibrated covariance $cI$ with $c>0$. Each row is followed by fresh Gaussian drift of covariance $c^2xx^\top/(1+c)$, restoring the prior covariance exactly. This is a specified physical process for an existence calculation. The reader uses its correct, common drift law. Put $\alpha=c/(1+c)$, $s=1+c$, $U=I-\alpha xx^\top$, and use constant weight $W$. For quadratic sensitivity in (92), $U$ is evaluated at the true covariance.
+
+Write $\bar W=I\operatorname{tr}(W)/m$, $W_0=W-\bar W$. The infinite backward mean weight in expectation is
+$$
+ \mathbb E Y=\frac{\bar W}{1-r_0}+\frac{W_0}{1-r_1},\qquad
+ r_0=1-\frac{2\alpha-\alpha^2}{m},\quad
+ r_1=1-\frac{2\alpha}{m}+\frac{2\alpha^2}{m(m+2)} . \tag{96}
+$$
+Indeed the map $Y\mapsto\mathbb E[UYU]$ has these two eigenvalues by the second and fourth moments of the uniform sphere. Both are below one. The expected weight on a traceless component relative to the scalar component is $(1-r_0)/(1-r_1)$, between $(m+2)/(2m+2)$ and 1. Averaging infinitely many later rows need not remove even half of that relative dependence.
+
+**Check on covariance itself.** Consider the sum of the quadratic coefficients of all later losses for a perturbation $D_0=u u^\top$, $\|u\|=1$. Under (90) the next such vector is $Uu$, now shorter. I predict the difference of these summed coefficients between unit directions $u,v$ is a strictly positive multiple of $u^\top W u-v^\top Wv$.
+
+Take any orthogonal unit $v$ for the constants below. Write $z=x^\top u$, $z'=x^\top v$. The new innovation charge in (92) averaged over this row and all its later uses is $\mathbb E[z^2 (Uu)^\top(\mathbb E Y)(Uu)]/s$. The difference between the parallel and transverse eigenvalues of $\mathbb E[z^2(Uu)(Uu)^\top]$ is
+$$
+ A=\mathbb E[z^2(1-\alpha z^2)^2-\alpha^2 z^4(z')^2]
+   =\frac1m-\frac{6\alpha}{m(m+2)}+\frac{12\alpha^2}{m(m+2)(m+4)}>0.
+$$
+Use the sphere moments of orders two, four and six, obtainable by normalizing independent Gaussians and canceling the independent radial moments. The expression decreases up to $\alpha=1$, where its numerator over the common denominator is $m^2-4$. Hence the strict sign for finite $c$. Subsequent innovation charges propagate the degree-four function $\|u\|^2 u^\top W_0 u$ by the factor
+$$
+ \eta=\mathbb E\left[\|Uu\|^2\big((u^\top Uu)^2-(v^\top Uu)^2\big)\right].
+$$
+To see this, $\mathbb E[\|Uu\|^2(Uu)(Uu)^\top]$ has one eigenvalue along $u$ and one on its orthogonal complement by rotations fixing $u$. The trace part cancels against $W_0$, leaving their difference. Homogeneity supplies the factor $\|u\|^4$ for nonunit arguments relative to the normalized direction. Since $|\eta|\le\mathbb E\|Uu\|^4<1$, the series converges. The scalar component also contracts by $\mathbb E\|Uu\|^4$. Thus the difference for **any** two unit starting directions $u,v$ is
+$$
+ \frac{A}{s(1-r_1)(1-\eta)}(u^\top W u-v^\top W v). \tag{97}
+$$
+An apparently unpaid direction is not free either. Already $\alpha^2\mathbb E[z^4(z')^2]>0$ charges it for a perpendicular rank-one use. Both the lead's cross-effect and a permanent dependence on the paid direction occur in the same isotropic body. This is a limit of finite-horizon quadratic coefficients. It does not claim uniform Taylor control over infinitely many repeated changes of representation.
+
+### The cost of using yesterday's directions
+
+Let $B_t$ now denote the **actual mean difference** on the shared rows, and $G_t$ the requested matrix gradient there. A fixed-record comparison of two weights needs no independence. Write $P(G)=\sum_t\langle G_t,B_t\rangle_F^2$, where the pairing is Frobenius. For frozen directions $G_0$,
+$$
+ \left|\sqrt{P(G)}-\sqrt{P(G_0)}\right|
+ \le\left(\sum_t\|B_t\|_F^2
+       [\|g_t-g_0\|\|y_t\|+\|g_0\|\|y_t-y_0\|]^2\right)^{1/2}
+ \tag{98}
+$$
+for $G_t=g_t y_t^\top$. Apply the triangle inequality twice. For an exact plug-in difference use (87) with the new $y_t$ and old $g_t$ at each time. Otherwise (98) concerns linearized reads. If a drop minimizes $P(G_0)$ over a class on the same design, the excess in root price over the best drop for $G$ is bounded by the sum of the two right sides for those drops, by inserting both frozen prices. The same argument in mean square gives the corresponding expected-risk version. Conditional spread of today's $G$ can be included by averaging the quadratic price with its **joint** law with $B_t$. Only with the relevant conditional independence can one replace its outer product by a separate posterior second moment. This accounts for uncertain facts under a fixed way. It implies no bound on a later change of the way, as the example following (83) shows.
+
+**Recovery.** My prediction for a single wrong drop is summable excess with uniform growth of static information, but a permanent bill if the paid query moves to a direction that stopped receiving rows after the mean changed. In the static case on the actual record, after the single drop from $C$ to $\tilde C$ and no further drops,
+$$
+ B_n=(\tilde C^{-1}+H_n)^{-1}(\tilde C^{-1}-C^{-1})(m_0-m_n)
+$$
+where $m_n$ is the full posterior mean and $m_0$ the common initial mean. This follows by subtracting normal equations. It is the **transmitted** error in the read that must decay. Full coverage $H_n\succeq\lambda n I$ suffices for $O(n^{-2})$ expected squared cost with bounded gradients and a square-integrable static prior, since the true posterior mean is bounded in mean square even under predictable feedback. In the coordinate example above, the relevant count $j$ alone suffices, with charge of order $1/(1+j)^2$ after the first measurement. Infinitely many returns can still give a divergent total if the intervening waits grow fast enough.
+
+For a permanent case, use two coordinates, no slot, true covariance $(1,2)$ and the scalar write $2I$ exact on the currently used second coordinate. Observe the first coordinate once with unit noise, then only the second forever. If subsequent use changes to the first, the two gains on its one observation were $1/2$ and $2/3$. The difference in the means now costs $2(2/3-1/2)^2=1/18$ each use forever. A covariance drop by itself before any further observation had changed neither mean. It was the allocation of the intervening miss that could not be undone.
+
+**Proof status.** FactSlope.lean checks the finite-row envelope cancellation, pulling credit back to the regressors, the separable contraction in (88) and scalar (87) from the two forward solves and transpose solve. The Gaussian moments, singularity, stationary derivative, backward recursions, limiting matrix logarithm, writes and movement bounds are hand derivations. No new simulation. The lead's 370 result concerns a different, repeatedly compressed filter. None of (92)–(97) predicts its six numbers.
