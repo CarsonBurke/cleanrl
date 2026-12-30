@@ -1849,3 +1849,152 @@ $$
 The stack after an observation appends row $x^T/\sqrt R$ to $B$. Its projection appends $f^T/\sqrt R$ to $R_B$. Its Gram appends off-diagonal $R_B f/\sqrt R$ and diagonal $f^Tf/R$. The spectral rotation and rescaling of the rows are therefore known in slot coordinates. Apply those same left factors to the projected stack and its Gram, updating $a$ by the full-dimensional harmonic formula. The subsequent isotropic drift changes eigenvalues only. This uses $O(kp_0+k^2)$ numbers beyond means and scales for $k$ slots, or $O(kp_0+k)$ with orthogonal canonical slot rows since then $H_B$ is diagonal. It assumes ties are resolved in available slot coordinates. A convention consulting unrecorded physical coordinates may break closure. The ambient dimension in the harmonic formula must still be known. This is a sufficiency result for the compressed update. The true external row law and hence $h$ can still depend on forgotten distinctions as in (28).
 
 [BeliefReadLimit.lean](BeliefReadLimit.lean) checks the scalar residual reduction, the occupation cancellation, crossing sensitivity, the incompatible ordering and its unconditional price, the four-type moment equations, strict signs and price, and scalar covariance identities. The root and contraction inequalities are checked by exact rational polynomial arithmetic in [belief_limit_certificate.py](belief_limit_certificate.py). The occupation argument, probabilistic conclusions and matrix closure proof are by hand. I did not run a learning experiment.
+
+## After 353, rivals before calculation
+
+* I expect knowing the shared landing law to be sufficient only if its action on the **current value class** is identified. Fitting a rich value does not identify it at a resolved place that is never seen. Conversely, common renewal terms should drop from comparisons, so neither the entire law nor the absolute level of worth need be known. I will look for a pair of row-span tests and a combined exact test.
+* I expect four kinds to fail for the broad interaction fit and mix to pass its design test. The decisive quantity should be the leverage of the asked contrast under the tried rows after removing nuisances, not the mass of tries alone. A stronger law may make even one kind enough. I will distinguish rank from the time required for a reliable sign, and from approximation error.
+* I expect a maximum of two smooth act reads to represent the reference kink only when both continuation branches smooth the next kink or the nonsmooth component cancels. In the bit body declining can return to the very same belief. I predict one of its actual full act values is itself kinked. I will test whether the difference or a separate stopped comparison is smooth and identifiable on lived rows. A common shift must pass through a free gain, not through the separate action intercepts.
+
+**Sharper rival before computing the ranks.** In 353 the promoted and declined stake-one kinds A, C, D share exactly the same persistent place $(s,k)$. The pay-only active rows at D should span the *affine* landing contrast at C using resolved highs as well as fresh attempts, but should fail the unconstrained quadratic landing test used by the script. Conditioning on the revealed bit may even make one fresh type sufficient at that place. I expect the four kinds to leave the second place unidentified for an unrestricted endpoint law. The mixed law should have a positive but possibly ill-conditioned active Gram. I will calculate its directional leverage at C and distinguish that from a guarantee that the fitted value is correct.
+
+**Rival for the kink.** In this example the continuation on decline is a known self-loop plus an observed common renewal law. A self-loop can be eliminated algebraically from a comparison without observing any new actions or computing an information reward. I expect the two resulting branches to be smooth on the bit body, although the ordinary one-step action values are not. I will check the scalar-offset cancellation and what local rows identify these branches.
+
+**Rival before pricing policy changes.** Finite identification for one settled way need not persist when the actor changes which rows it supplies. If the next stationary occupation dominates the reference on the states with unresolved positive advantages, I expect the remaining gain to contract in proportion to the fraction of the available gain actually realized. Independent renewals may give this domination on fresh bits for free. If a changed act can be transient under the new way, strict one-step gain alone should not imply strict average gain.
+
+**Rival for a direct time scale.** If the first active outcome is shown, the two conditional payments through the exogenous renewal are themselves facts of the lived way. I predict conditioning on this outcome gives a much smaller price than extrapolating the script's quadratic in q. For the missed profitable C in four, with only D active at fresh bits, I expect a nonzero but small signal relative to the payoff noise, on the scale of thousands of rows. I will price this contrast and the corresponding mixed law without assuming independence of overlapping returns.
+
+### What one active place can establish
+
+Write $s$ for stake, $k$ for cost as in `belief_place_v1.py`. First fix the current way $\pi$, **including** its behavior after every landing. Use the hypotheses of (23), in particular a common average rate, and require the conditional pay and successor moments used in a controlled comparison to transfer from the lived information to that comparison. A current bias $h_\pi$ is the worth of continuing that way. The mere availability of a rich class for $h$ does not determine which continuation values it takes.
+
+Suppose the current act at $z$ is $a$ and the comparison is to $b$. Use the fixed value class $h_\pi=\phi^T\theta$ and let $d$ be the contrast of the two conditional successor feature means, in order $b-a$. Let $c$ be their difference of expected immediate pay, assumed known or identified. The advantage difference in reference pay **under this continuation** is
+$$
+                      c+d^T\theta. \tag{31}
+$$
+Both features and the law must include the place when it persists. On the lived conditional rows let $L$ have rows $(1,\phi(z)-\mathbb E_\pi[\phi(z')\mid z])$, and let $y$ be their mean pay column. Let the measured landing facts be $Y=X B$, where $X$ is the array of observed row arguments and $B$ is an unknown common linear map to the requested successor features. Known terms may be removed first. The following is a sufficient, and in the separate linear tests necessary, certificate:
+$$
+            v^T X=x_b^T-x_a^T,\qquad
+            d^T=v^T Y,\qquad w^T L=(0,d^T).
+            \tag{32}
+$$
+Then (31) equals $c+w^T y$. The second witness has zero sum. Use the sign of a comparison only if the available uncertainty leaves it unchanged. A common shift of all pay cancels from $c$ and $w^Ty$. The witnesses concern conditional expectations, not a regression of the value on a realized noisy successor. They require the shared landing law only on functions the continuation uses. A fit of $(m',u')$ alone need not transport a nonlinear continuation of $m',u'$.
+
+One can sometimes identify the comparison even with neither entire object identified. In a joint **linear** description of all observationally equivalent parameter values, let $(d,\theta)=(d_0,\theta_0)+(e,v)$ range through an affine space of solutions. The rate and other variables are omitted from the notation for a null direction. For identification of the number (31) it is necessary and sufficient that on **each joint null direction**
+$$
+               d_0^Tv+e^T\theta_0=0,\qquad e^Tv=0 . \tag{33}
+$$
+Indeed along a line the difference is linear plus quadratic in the displacement. Evaluating in opposite directions proves necessity. Local two-sided freedom suffices at an interior point. If the two sets of solutions vary independently this says each ambiguity kills the opposite fitted object **and** the two ambiguities annihilate one another. If they share restrictions, the joint version matters. For nonlinear or one-sided classes use constancy on the feasible set for identification of a number. Strict preference alone only requires a fixed strict sign, which can hold even when the number is not identified. Rank failure in a permissive moment model does not prove two feasible physical bodies have opposite preferences.
+
+**A failure of the literal conjecture.** A fresh A and a fresh D alternate, with a possible resolved sojourn after each. The present way declines A for zero and accepts D for zero. Accepting in either place goes deterministically to the resolved copy of that same place, so there is exactly one completely shared and identified active landing law. The resolved D row pays zero and goes to fresh A. At resolved A the present way earns $3/4$ each step and stays with probability $p$, otherwise moving to fresh D. Accepting A would cost one upfront. All immediate payments may be known. The observed course is always fresh A, fresh D, resolved D and repeat. Its rate and normalized biases there are zero. The unvisited resolved A value is $3/[4(1-p)]$, so the comparison at A has opposite signs at $p=0$ and $p=1/2$. The active landing is identical. The missing law is the **later** continuation in a different place. The resolved stages here have compulsory transitions. If instead the complete conditional law, including the present continuation on all necessary successors, is fixed by the available information, this ambiguity disappears. Equations (32)–(33) state exactly which linear reads are needed without supplying those unseen laws.
+
+### From identified strict comparisons to optimality
+
+Take the controlled Markov state to be the whole retained $(\text{place},\text{belief})$, including any needed controller state, or assume the conditional transfer property in (28) for every comparison. A guarantee among small-state ways does not remove a gap to a fuller-information comparator. Assume fixed dynamics, bounded pay and bounded policy biases, well-defined scalar rates, and the usual balance of the attained long-run occupations. In finite unichain models these conditions follow for a fixed deterministic way. At a settled way let
+$$
+ A_\pi(z,b)=r(z,b)+P_b h_\pi-\rho_\pi-h_\pi(z),\qquad
+ d_\pi(z)=\max_b A_\pi(z,b)\ge0 .
+$$
+These are accounting quantities. For a current deterministic act, $A_\pi$ is (31). For a mixed way use its action average for the baseline. By (28) every attainable stationary comparator $\sigma$ has
+$$
+      \rho_\sigma-\rho_\pi=\mathbb E_{\mu_\sigma} A_\pi
+        \le\mathbb E_{\nu_\sigma} d_\pi
+$$
+where $\mu$ denotes occupied state-act pairs and $\nu$ the state marginal. Hence if there is an average gain left, there is a strict positive comparison on a set of positive mass under an improving occupation. If the tests hold on those states and rows, an exact settled evaluation cannot miss all such strict preferences. If all identified advantages are at most $\epsilon$, all relevant ones identified, the gap is at most $\epsilon$. If not, the exact obstruction is (28), including the costs of reaching an uncovered gain.
+
+This statement alone does not guarantee that the life will make progress. At each change the old advantage averaged under the **new** occupation is precisely the gain realized. For example if all changes have nonnegative old advantage and there is a strict one at a state recurrent under the new way, average pay increases strictly. With finitely many deterministic ways, common recurrent support, persistent identification at **each** settled way and exhaustion of such improvements, strict improvement terminates at optimum. More generally, if the realized next way has conditional old advantage at least $\alpha d_\pi$ everywhere and its state occupation dominates $\beta\nu_*$ on the positive part of $d_\pi$, the remaining gap contracts by at least the fraction $\alpha\beta$ by integration. These are conditions on improvements already made, not instructions to choose actions. In a continuous opposite case, a change on a set of zero occupation can have zero average effect. With partial identification the new way can also remove the only source of needed rows. Improving a finite-data estimate while keeping old-policy bootstrap answers does not meet the premises merely by having a rich read.
+
+In 353 every fresh type keeps its exogenous probability per renewal under every way. The rate of renewals is $1/2$. Thus the **fresh** comparison does not lose support when choices change. This fact by itself says nothing about coverage of the resolved continuations. The next calculation uses the fixed immediate-pay way with the correct known-bit behavior. It diagnoses the information available at startup, not the limiting behavior of the actual changing fit.
+
+### How many tries identify a landing
+
+For a fixed way, consider one scalar component of a linear conditional landing mean. Write $f$ for the predictable row argument, including the indicator of being in the relevant group of rows (zero otherwise). For a requested argument or contrast $x$ define
+$$
+ G=\mathbb E ff^T,\qquad
+ \ell(x)=\inf_{\mathbb E[wf]=x}\mathbb E w^2
+ =\begin{cases}x^TG^\dagger x & x\in\operatorname{range}G,\\
+                 +\infty & \text{otherwise.}\end{cases} \tag{34}
+$$
+This measures the spread **per physical turn**. The minimizing witness is $w=x^TG^\dagger f$ since all other solutions differ by something orthogonal to it. Replace expectations by row averages to check it on the actual course. For two independent parameter blocks for two acts, the leverages for their difference add. For shared parameters use the difference as one argument, removing any common terms first. For an affine dependence on one variable, with group frequency $p$, conditional mean $\bar q$ and variance $V>0$, this gives $[1+(q-\bar q)^2/V]/p$. With zero variance, only the observed point is identified in that family.
+
+Here is a finite-data bound with explicit qualifications. Take rank $j>0$ and conditionally centered $\sigma$-sub-Gaussian scalar errors given the entire pre-landing history including each predictable row, and suppose rows lie in the population span. Except on an event of probability at most $\delta$, **whenever** the observed Gram per turn lies between $G/2$ and $2G$, ordinary least squares at a fixed age $T$ satisfies
+$$
+ |x^T(\hat b-b)|\le 4\sigma\sqrt{j\ell(x)\log(2j/\delta)/T}. \tag{35}
+$$
+In coordinates whitened by $G$ on its range, each coordinate of the summed row times error has absolute value at most $2\sigma\sqrt{T\log(2j/\delta)}$ except with the stated probability on the Gram event. Multiply the conditional exponential bounds, use that the coordinate sum of squares is at most $2T$, and take both tails and the union over coordinates. The inverse summed Gram has norm at most $2/T$ in these coordinates and the transformed request has norm $\sqrt{\ell(x)}$. This avoids conditioning on future rows. The Gram event itself needs time to occur. Under the independent finite-mean renewal cycles here it holds eventually almost surely by the law of large numbers. No such promise follows for an arbitrary moving way.
+
+Thus for landing error alone at fixed dimension the scale to resolve a gap $\Delta$ is $\sigma^2\ell/\Delta^2$, up to confidence, dimension and time to fill the span. This dependence is necessary already for independent designs with Gaussian noise. Two slopes differing by $2\Delta G^\dagger x/\ell(x)$ can give opposite signs $\pm\Delta$ after centering. For $0<\ell<\infty$ the expected log likelihood ratio is $2T\Delta^2/(\sigma^2\ell)$, which must be bounded below by a positive constant to distinguish the signs with both errors below $1/4$ by the binary likelihood inequality. This is a statistical submodel, not a lower bound for every structured bit law. For (31) one must also pay for estimating the immediate difference, the bias error of (26), and the interaction. In detail the continuation error is $d^T\delta\theta+\delta d^T\theta+\delta d^T\delta\theta$. Fit error outside the assumed classes survives arbitrarily many rows.
+
+### Four and mix under the immediate-pay way
+
+Use A, B, C, D in the order of `belief_place_v1.py`. The persistent place is $(s,k)$, so A, C and D are all at $(1,.4)$. The fresh chance is $q$, the current chance is $m$. Write $v=(1,s,k,sk)$ and $f_j=v\otimes(1,m,\ldots,m^j)$. With the free constant, $f_2$ spans the script's place and belief products. Its two landing blocks are equivalent in population to separate maps on the two acts. Every declined type contributes its entire fresh-type probability to the passive row at $q$. A type accepted at once contributes half its probability to the active row at $q$, another $q/2$ times its probability to the active high endpoint, and $(1-q)/2$ times its probability to the passive low endpoint. This follows by counting one first turn and one further turn in expectation per renewal cycle.
+
+* **Four.** The two active arguments have $m=.6,1$ with masses $1/8,3/40$. The passive arguments are A, B, C and the low endpoint at D. Active rank is 2, passive rank 4 and pooled rank 4. The two-block fit has rank 6 of 24. The column $(m-.6)(m-1)$ vanishes on the active rows but equals $.21$ at C. Thus even unlimited data of this way fail to fix the active quadratic there. The separate bins lose the sharing between D and C altogether. There is also a distinct value error. Relative to the common low baseline, A, C and the low endpoint have value zero at the same place, D has positive value. No quadratic in $m$ fits these four values.
+* **Mix.** The probability $q>k$ per fresh draw is $7/16$. The active fresh and active known masses per turn are $7/32$ and $25/192$, giving $67/192$ together. Both fresh regions have interior in $(q,s,k)$, so no nonzero polynomial of the stated basis vanishes on either. Each landing block has rank 12. Their true means for $f_2$ are in class because renewal adds a common constant, holding on decline preserves $f_2$, and resolution mixes its two endpoint values affinely in $m$. The current policy value can still jump at $q=k$. Full rank does not fix that error.
+
+The active part of (34) in mix uses
+$$
+ G_1=\tfrac12\mathbb E_{\rm fresh}\,
+ 1_{q>k}\big[f_j(q)f_j(q)^T+q f_j(1)f_j(1)^T\big].
+$$
+The exact moment calculation gives these multipliers, rounded. The requests are the **same** C and B coordinates in the continuous distribution.
+
+| Request | Active quadratic | Passive quadratic | Active affine |
+|---|---:|---:|---:|
+| C | 137.106 | 6.027 | 18.386 |
+| B | 2516.697 | 20.462 | 315.168 |
+
+**The missed profitable C is nevertheless identified in four under a smaller shared law.** Suppose conditional on the revealed bit the active landing law at this place is independent of the previous chance, including when that chance was one. This is true here. For any test function of the successor $(s',k',m')$, which forgets the fresh type index on resolution, the active mean is affine in $m$. Thus it is $7/4$ times the D mean minus $3/4$ times the known-high mean at C's requested argument. Its leverage is $(7/4)^2/(1/8)+(3/4)^2/(3/40)=32$. Both endpoint values under the present way are also seen at this place, even with a separate value for each visited $(s,k,m)$ cell. The script’s bins retain the fresh type index at resolution and do not have this property. The passive C row is seen. Hence (32) works with this landing restriction and a sufficiently rich continuation. Equivalently, the two conditional means given the shown bit can use just the fresh D outcomes, with masses $.075,.05$ and leverage $.3^2/.075+.7^2/.05=11$ for equal conditional noise. The comparison does not require anybody to hand over what knowing pays.
+
+For B there are no active or resolved rows at its place. Even affine dependence on $m$ with unrestricted $v$ interactions does not identify a new endpoint function there. For example $s-1$ is invisible to all active rows. This is a limitation of that class. Additional known structure tying the endpoint payments and persistence across places can fix more. Thus “four insufficient, mix sufficient” is true for the two landing blocks of the script, false as a general statement about the profitable comparison, and insufficient as a claim about a particular learning run.
+
+### A maximum of which two functions?
+
+Use $b$ for the passive pay including any common shift, and $\lambda$ for the exogenous renewal probability. Let $\bar h$ be mean worth on a fresh draw and put
+$$
+ h_0=(b-\rho+\lambda\bar h)/\lambda,\qquad x=h-h_0.
+$$
+This is the value at a permanently passive bit and the value at a low endpoint under either of the ways compared here. At a fresh bit the centered passive one-step branch is $(1-\lambda)x$. Denote the centered active branch by $B$. In 353 both the immediate-pay way and the optimum have the same continuation at known bits, since acts there affect neither evidence nor transition. Thus $B$ is the same for both. It is the conditional mean of the **actual sum of pay minus $b$ per turn from an active fresh row up to, excluding, the next renewal**, under the observed endpoint continuation. To verify this, subtract $h_0$ in the average-pay equation. The rate and renewal mean cancel, leaving one excess payment plus the continuation only on nonrenewal. Iterate to the first renewal. Bounded bias and geometric survival make the tail vanish. This is a fact about a lived stretch with an observable end, with no forecasts of unpaid answers. For other ways the endpoint behavior has to be checked anew.
+
+Under the immediate-pay way $x_\pi=1_{q>k}B$. It jumps at $k$ for $s>0$, $0<k<1$ and $0<\lambda<1$, since there the immediate comparison is zero and the observed high continuation pays strictly more than the low. The reference satisfies
+$$
+ x_*=\max\{(1-\lambda)x_*, B\}
+ \quad\Longleftrightarrow\quad x_*=\max\{0,B\}. \tag{36}
+$$
+The true passive one-step branch $(1-\lambda)x_*$ itself has a kink at a simple zero of $B$. A smooth fit to each **actual one-step action value** is therefore misspecified even here. The right hand maximum in (36) has two smooth branches in this example. One is the passive baseline through renewal. The other is an affine mixture in $q$ of conditional excess payments with the stated place interactions. This representation exploits the exact self-loop and common renewal law, not just the outer maximum. In particular it represents the optimum, not the discontinuous current-policy bias. More generally $x=\max_a(b_a+p_a x)$ for finitely many $p_a<1$ is equivalent to $x=\max_a b_a/(1-p_a)$ by comparing each inequality and the attaining equality. This need not yield smooth branches. If both acts go to a different state with value $\max(z,0)$, both can inherit its kink even without a return.
+
+A shift by $c$ moves both $\rho$ and $b$ by $c$ and leaves every centered branch and its maximum unchanged. On finite rows subtracting the observed constant passive payment **each turn** has this property exactly. An uncentered stopped total changes by $c$ times its random length. In general use a free rate and the actual duration for a stopped comparison. Regularizing the rate (even the script's $10^{-6}$) can spoil exact finite-sample shift equivariance.
+
+### Time to read the paid comparison in 353
+
+One can price the preceding identification more directly than by bounding a full fit. This calculation uses only disjoint completed renewal cycles of the fixed initial way. The script already knows the immediate mean contrast. Remove that first payment entirely and consider the remaining sum $Z$ of observed excess payments before renewal, including zero for immediate renewal. At a revealed low it is identically zero. At a high, the remaining number of payments has mean 1 and variance 2, independent of the unit-variance luck. The conditional variance of $Z$ is therefore
+$$
+ V(s,k)=1+2s^2(1-k)^2 .
+$$
+The high conditional mean belongs to the span of $v$. These are properties of the given body used to price the inference. Fitting the mean from high outcomes requires no worked-out information reward. In $n$ independent complete cycles the chance of no such active fresh high is $(1-p)^n$ with $p=3/20$ for four and $25/96$ for mix. Seeing one does not fix a noisy mean.
+
+For four at C the high outcomes at D have rate $.075$ per turn. The coefficient of the asymptotic variance in units of $1/T$ is $.3^2 V(1,.4)/.075=2.064$. With signed difference $.08$, one asymptotic standard error equal to the signal corresponds to about **323 turns**, below my prediction of thousands. Including the already known first contrast as a noisy payment instead would waste precision. For mix, let $H$ denote a fresh active high event, $G_H=\mathbb E 1_H vv^T$, $V_H=\mathbb E 1_H V(s,k)vv^T$ per turn. The coefficient for a read at $(q,s,k)$ is
+$$
+            (qv)^T G_H^{-1} V_H G_H^{-1}(qv).
+$$
+Indeed the normal equations sum independent mean-zero cycle scores at the true slope. The cycle count divided by $T$ tends to $1/2$. Replacing it by $T/2$ in the normalized centered score costs $o_P(1)$ by the maximal inequality for sums over a window of $o(T)$ cycles, even though durations and scores are dependent. The normalized design tends to $G_H$. This proves the stated limiting normal variance with the per-turn factors. At C the coefficient is 1.400 and the corresponding age about **219**. At B it is 8.813 and the signed difference is $-.018$, giving about **27,201** turns. These are signal-to-noise scales for one identified comparison, neither confidence guarantees nor times for the changing estimator in 353. The unit-noise comparison (34) and this heteroscedastic paid comparison use different labels.
+
+[SharedLanding.lean](SharedLanding.lean) checks the two-witness identification and shift cancellation, joint ambiguity expansion and two-sided test, affine transfer and the missing quadratic, the scalar contraction rearrangement and (36). [LivedWorth.lean](LivedWorth.lean) proves the separate linear span criterion. [landing_span_certificate.py](landing_span_certificate.py) computes the four ranks and continuous design moments, leverages and paid variance coefficients by rational arithmetic. The model assumptions, occupation and probability arguments, and interpretation of the two branches are by hand. No new learning run.
+
+**Rival before checking finite startup.** For mix the first fresh active rows should reach exact quadratic rank almost surely as soon as their count reaches 12. I expect this to be tens of turns, well before the paid sign at B is reliable. A high-probability bound for the Gram should also follow from independent fresh cycles alone. I will separate both from a sign guarantee.
+
+**Finite startup from fresh rows alone.** Number turns starting at 1, with a fresh bit on the first. In mix each act's conditional fresh design has a density on an open region. Given fewer than 12 independent rows, any nonzero vector perpendicular to them defines a nonzero polynomial. Its zero set has measure zero by induction on the variables, so the next fresh row for that act increases the rank almost surely. The expected turn of the twelfth active fresh row is $2(12/(7/16))-1=377/7$, about 54. The passive counterpart is $2(12/(9/16))-1=125/3$. These are separate sufficient clocks. For fresh-group probability $p$ the probability of still having fewer than 12 such rows by turn $T$ is exactly
+$$
+ \Pr\{\operatorname{Bernoulli}(p)+\operatorname{Binomial}(T-1,p/2)<12\}
+$$
+with independent summands. Resolved rows can only help rank. For four this count cannot repair the absent directions.
+
+For a bound on conditioning let $G_f$ denote (34) **per fresh draw**, including zeros for the other group, with rank $j$ and $K=\sup f^TG_f^\dagger f$ on its support. This is finite for the bounded features here. For $n$ fresh draws the probability of the Gram event in (35) failing on this design is at most
+$$
+                 2\cdot 9^j \exp[-n/(40K)] .
+$$
+Indeed on a unit direction in whitened coordinates the squared projection lies in $[0,K]$, has expectation one and variance at most $K$. Bernstein's bound gives the displayed exponential at deviation $1/4$ before the net factor. A $1/4$-net of size at most $9^j$ follows by packing disjoint balls of radius $1/8$ into a ball of radius $9/8$. On this net deviation at most $1/4$ gives operator deviation at most $1/2$ by the triangle inequality. Thus (35) has an unconditional version on the first $n$ fresh rows with this extra failure probability, using $n,G_f$ in place of $T,G$. For a turn budget $T$ add the chance that $1+\operatorname{Binomial}(T-1,1/2)<n$. This proof uses observed renewal times and fixed-policy laws. The age in a probability statement is not an imposed schedule.
+
+**Rival for the strongest reading of “shared”.** If common persistence and the known stake and cost factors apply even at unseen resolved places, I expect D to supply B's remaining contrast too. This would break an unconditional claim that four cannot teach every strict preference.
+
+In fact, suppose the law after resolution is a common hold or common renewal on either act, and the observed endpoint continuation always takes the known immediate-pay act. Write $x_H$ for the high endpoint bias relative to the passive baseline. The endpoint equation gives $x_H(s,k)=s(1-k)+(1-\lambda)x_H(s,k)$, while $x_L=0$. Thus $x_H/[s(1-k)]$ is common wherever defined. In particular the B endpoint contrast is $1/15$ of D's. The common factor can be identified on D, and the conditional mixture of the two endpoint labels transfers under the shared resolution law. There is then no need for a separate B landing example. This stronger assertion uses restrictions on the **future payment law and continuation**, over and above the assumption that the first landing mixes two endpoints affinely. It is an identification argument for this body only.
