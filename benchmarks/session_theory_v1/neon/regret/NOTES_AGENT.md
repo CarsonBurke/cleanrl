@@ -1216,3 +1216,109 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
   - **Held:** `v16` won `384` and `swap` on 30k mean and median; `CTW` lost badly on `384` (`2,131`) and `swap` (`1,541`); `Transformer` lost to `GRU`/`LSTM` on `swap` (`798` vs `468`/`490`); on `leaky`, every rival crushed `v16` (`6,234`, right inside our `4,000–12,000` prediction) and `LSTM`/`GRU` landed right inside `400–1,800` (`1,080` / `1,281`, `5.8×` and `4.9×` better than `v16`!).
   - **Surprises (our side nearly lost!):** Tuned `GRU` and `LSTM` beat our `1,000–3,500` predictions by `2×` (`723 / 752` on `384`, `468 / 490` on `swap` — only `1.5×–2.0×` behind `v16`!), **`GRU` actually beat `v16` on `384` late-life bits (`10k→30k`: `+99.2` vs `+219.6`)**, and **`GRU`/`LSTM` beat `v16`'s worst life by `3.5×` on `swap` (`669` vs `2,325`)** and on seeds 1–2 of `384` (`920/933` vs `1,166/1,152`)! Also `TF` (`2,144`) struggled more than `GRU`/`LSTM` on `leaky` (slightly above our `500–2,000` guess), and `CTW` (`2,131` / `1,541`) was sharper than our `3,500–9,000` guess while costing `< 1 us/row`.
   - **Bottom line:** `v16`'s genuine edge over online gradient-descent recurrence is **first-3k-row sample efficiency (`3×` fewer bits)** when its discrete-automaton prior matches the world (plus `3–4×` cheaper CPU compute on matching worlds). Its two major liabilities exposed here are **room-500 tail drops (`worst 2,325` on `swap`, worse late mean slope than `GRU` on `384`)** and **catastrophic linear misspecification (`6,234` bits, `102 us/row`)** on continuous latent dynamics where `LSTM`/`GRU` cope cleanly in one life.
+
+
+---
+
+## 23. Attacking `belief_bounded_v1` (`cd3f6050`)
+
+### 23.1 Code Review, Two Harder Streams (`wide8`, `hybrid`), & Pre-Registered Guesses (Written Before Any Run)
+
+**Code review of `belief_bounded_v1.c` (things that flatter it + scaling limits):**
+1. **Hardcoded `nw | a` oracle bypass (line 106):** `belief_bounded_v1` predicts `nw` with a separate exact `Beta(1/2, 1/2)` counter per act `a`, never through its memory `m` — assuming `nw` never depends on hidden state, saving early bits and 2 Laplace output heads relative to neural nets that learn `nw` from memory.
+2. **Factorized two-substep symbol feed (line 107):** `act(w/9)` then `act(10 + nw)` gives `nw = 1` its own shared transition matrix `A_{11}, c_{11}` across all 10 prior tokens. Our §22 nets received 20 unfactorized joint tokens `2*tok + nw`, splitting the ~25 early `nw = 1` events 10 ways.
+3. **`M = 8` Bayes-weighted copies + `MA = 1` identity-retention prior vs `M = 1` constant-LR net:** §22 nets had only 1 copy and a fixed step size.
+4. **Hardcoded `1024` static arrays & `O(M W NT^2 D^4)` scaling wall (lines 30, 67):** `T[16*1024]`, `H[W*1024]`, `HG[W*1024]` overflow if `N = D + NT*(D^2+D) + W*(D+1) > 1024` (already hit at `D = 8, NT = 30, W = 27` where `N = 2,411`), and the full-covariance Laplace update scales as `O(M W N^2) = O(M W NT^2 D^4)`.
+5. **No process-noise / covariance floor + unsymmetrized `P` update (lines 44, 78–83):** Single-Gaussian EKF/Laplace shrinks `P` monotonically (`O(1/t)`), locking onto biased weights when `erf` is misspecified (explaining the steady `~23 bits/1k` late slope on linear `leaky`).
+
+**Two harder streams fixed BEFORE running anyone (`T = 30,000`, `12` lives, seeds `1–4`):**
+- **(a) `wide8` (`8` separate discrete contents, `W = 27` words, `NT = 30` symbols):** Hidden state `s ∈ {0..7}`, `a ~ Bern(0.25 + 0.08*s)`, `nw ~ Bern(REP[a])`. When `a = 1`, emit `w = 3*y + cue ∈ {0..26}` with `P(y = s | s) = 0.68`, `P(y = (s+1)%8 | s) = 0.12`, `P(y = 8 | s) = 0.08`, other 6 outcomes `0.02` each; independent `cue ∈ {0, 1, 2}` with `[0.76, 0.12, 0.12]` driving transitions `stay`, `(s+1)%8`, `(s+3)%8`. On `a = 0` (`tok = 27`), stay; on `nw = 1` (`tok = 29`), deterministic reflection `s <- 7 - s` (no simple reset; full dihedral `D_8` dynamics across 8 contents, `~20k` bits of signal).
+- **(b) `hybrid` (discrete + continuous hidden parts simultaneously required, `W = 9` words, `NT = 12` symbols):** Hidden state `(mode ∈ {0, 1}, z ∈ R)`. `nw = 1` flips `mode <- 1 - mode` (and does NOT reset `z`!). Continuous `z <- 0.92 z + 0.55 a (u - 1)` where `u ~ Unif{0, 1, 2}` is `w % 3`. Word `y = w // 3` is drawn from `softmax(2.2 * [-s_eff, 0, +s_eff])` with `s_eff = (2*mode - 1) * z` (bilinear XOR/sign-flip product: knowing only `z` or only `mode` fails!). `a ~ Bern(0.25 + 0.50 * sigmoid(s_eff))`.
+
+**Pre-registered guesses (30k mean over 36 lives, seeds `1–3`):**
+1. **Part 1 (Upgraded nets: factorized input + `M = 8` Bayes mixture + warm-decaying LR + `Muon`/second-order option, tuned on seed 4 only):**
+   - `leaky`: strong `LSTM`/`GRU` **passes `belief_bounded_v1` (`1,064`) cleanly** at **`650–900` bits**.
+   - `384`: strong `GRU`/`LSTM` drops from `723` to **`480–620` bits** (dead heat or narrowly passing `belief_bounded_v1`'s `602`).
+   - `swap`: strong `GRU`/`LSTM` drops from `468` to **`300–400` bits** (close race with `309`).
+   - `Muon` / second-order gives `0–50` bits over warm-decaying `AdamW` + `M=8` Bayes mix (bulk of gain comes from factorization + `M=8` + warm decay).
+2. **Part 2a (`wide8`, 8 contents, 30 symbols):**
+   - `belief_bounded`: `D = 2` (`N=263`) struggles badly (**`6,000–15,000` bits**); `D = 4` (`N=739`) improves to **`1,500–4,500` bits** (`~1–3 ms/row` CPU); `D = 8` (`N=2,411`) hits the `O(M W NT^2 D^4)` wall (`~15–40 ms/row`, **`1,500–5,000` bits**).
+   - Strong `GRU`/`LSTM` (`M=8`, GPU `~50–100 us/row`): **`1,200–2,800` bits** — crushes `D = 2`, beats or ties `D = 4/8` at `20×–300×` less compute/row. `CTW`: **`12,000–22,000` bits**.
+3. **Part 2b (`hybrid`, discrete `mode` × continuous `z`):**
+   - `belief_bounded`: `D = 2` (`N=101`) **fails catastrophically (`5,000–10,000` bits)** (linear readout cannot compute `mode * z`); `D = 4` (`N=289`) & `D = 8` (`N=953`) improve via `erf` nonlinearity to **`2,000–5,500` bits** (`D=4`) and **`2,000–6,000` bits** (`D=8`).
+   - Strong `GRU`/`LSTM` (`M=8`): **crushes `belief_bounded` at ALL sizes (`D = 2, 4, 8`)** at **`1,000–2,200` bits** (`2×–5×` better!). `TF`: **`2,500–5,500` bits**; `CTW`: **`5,000–9,000` bits**.
+
+### 23.2 Complete 5-Stream Results (`belief_grouped_v6` vs Universal Bayes Neural Portfolios, `e3eb2052`, `22291093`, `6451cf21`)
+
+**Code-review & protocol updates adopted:**
+1. **Hardcoded `nw | a` oracle bypass confirmed & removed:** Measured directly via `nw_gap` on `nn_rivals_v2.py`, the hardcoded `Beta(1/2, 1/2)` reply counter in `v1–v5` & `v16` gifted `+45 to +110` bits per 30k life on `384 / swap / leaky`. Lead pushed `belief_grouped_v6.c` (linear in symbols/words via `KEEP=3` grouped covariance, and predicting replies out of memory `m` with the same `word()` step). Removing the oracle bypass added `+25 to +95` bits on replies for `v6` (`nw = 38–41` at `D=2`, `51–65` at `D=4`, `83–109` at `D=8`), putting `v6`'s reply cost on par with `BAYES-lstm` (`nw = 62–113`).
+2. **Scaling wall confirmed on `v3_gen` before switching to `v6`:** On `wide8` (`W=27, NT=30`), full-covariance `belief_bounded_v3_gen` (`52280`–`52284`) hit `742 us/r` (`D=2, N=263, 12,288` bits), `4,142 us/r` (`D=4, N=739, 8,420` bits), and **`41,089 us/r` (`41.1 ms/row`, `D=8, N=2,411` — overflowing `v3`'s static `1024` buffer)**. `v6` cut `wide8 D=8` to `4,430 us/r` (`9.3×` faster) and improved `wide8` scores across every `D` (`10,032 / 7,461 / 6,578`), while costing `+500` bits on `hybrid D=4` (`4,765` vs `v3_gen` `4,246`) and `+200` on `leaky` from dropping cross-group covariances.
+3. **Zero per-problem tuning as headline (`6451cf21`):**
+   - **`v6 BAYES(D=2,4,8)`:** exact per-life Bayes weighting `-log2(mean_D(2^{-b_D(l)}))` over `D ∈ {2, 4, 8}` (`M=8, B0=1, NB=4, SA2=0.3`).
+   - **Neural rivals (`nn_rivals_v2.py --mode portfolio`):** ONE fixed universal portfolio across all 5 streams, weighed strictly causally row-by-row by exact sequential Bayes (factorized inputs `emb_tok + emb_nw`, warm-decaying LR, `lr_spread`, `AdamW` + 2nd-order 5-step Newton-Schulz `Muon`).
+     - `BAYES-lstm` & `BAYES-gru` (`K = 4 × 8 = 32` models/life): `P0 (d=32 AdamW 1e-2 sp=2.0)`, `P1 (d=32 AdamW 3e-3 sp=2.5)`, `P2 (d=48 AdamW 5e-3 sp=2.5)`, `P3 (d=32 Muon 8e-3 sp=2.5)`.
+     - `BAYES-tf` (`K = 3 × 8 = 24` models/life): `P0 (d=16 2L AdamW 3e-3 S=128)`, `P1 (d=32 2L Muon 1e-2 S=64)`, `P2 (d=32 2L Muon 5e-3 S=64)`.
+     - Seed-4 exploratory settings tried before locking the universal portfolio: `10` (`tf`, where `Muon` beat `AdamW` on all 5 streams and `M=8` beat `M=1` by `50–4,031` bits) and `6–8` (`gru`/`lstm`, where factorized inputs + `M=8` + warm decay delivered the bulk of the gain while `Muon` helped `tf` and mixed on `lstm`/`gru`).
+
+**Complete 5-stream benchmark (`seeds 1–3`, `30,000` rows, strictly pre-row bits behind truth; `n=36` lives unless noted):**
+
+| Body (`Uniform` / `No-mem`) | Learner (`n`, compute/row) | `1k` mean | `3k` mean | `10k` mean | **`30k` mean (med / max)** | **`word` / `nw` 30k** |
+|---|---|---|---|---|---|---|
+| **`384`** (`49,758` / `6,993`) | **`v6 BAYES(D=2,4,8)`** (`n=36`) | — | — | — | **`414.6`** (`417.4` / `554.1`) | — |
+| | `v6 D=2 / 4 / 8` (`65 / 114 / 579 us`) | `129/132/144` | `220/225/261` | `363/343/411` | `529.2 / 432.5 / 494.8` | `490/379/407` / `40/54/88` |
+| | **`BAYES-lstm`** (`n=36`, `924 us` GPU) | `189.1` | `265.2` | `352.7` | **`453.2`** (`436.1` / `698.6`) | `388.7` / `64.5` |
+| | `BAYES-gru` (`n=12`, `1332 us`) | `178.3` | `249.8` | `351.8` | `458.3` (`450.8` / `574.5`) | `381.2` / `77.1` |
+| | `BAYES-tf` (`n=12`, `620 us`) | `213.5` | `343.4` | `576.2` | `898.8` (`898.4` / `979.0`) | `782.5` / `116.3` |
+| | `CTW d=4` (`n=36`, `0.16 us`) | `215.4` | `440.4` | `989.5` | `2,131.1` (`2,125` / `2,226`) | — |
+| **`swap`** (`62,217` / `5,358`) | **`v6 BAYES(D=2,4,8)`** (`n=36`) | — | — | — | **`202.9`** (`200.4` / `249.4`) | — |
+| | `v6 D=2 / 4 / 8` (`81 / 138 / 681 us`) | `111/112/125` | `148/162/195` | `179/198/263` | `211.3 / 224.1 / 308.6` | `173/173/225` / `38/51/83` |
+| | **`BAYES-lstm`** (`n=36`, `1373 us` GPU) | `149.4` | `184.9` | `228.9` | **`286.6`** (`270.3` / `452.8`) | `225.0` / `61.7` |
+| | `BAYES-gru` (`n=12`, `1275 us`) | `155.9` | `200.0` | `256.4` | `310.5` (`298.8` / `395.2`) | `241.0` / `69.5` |
+| | `BAYES-tf` (`n=12`, `587 us`) | `178.7` | `295.2` | `481.1` | `698.9` (`690.0` / `781.5`) | `596.5` / `102.4` |
+| | `CTW d=4` (`n=36`, `0.14 us`) | `202.4` | `386.0` | `779.1` | `1,541.2` (`1,529` / `1,683`) | — |
+| **`leaky`** (`32,124` / `6,449`) | **`v6 BAYES(D=2,4,8)`** (`n=36`) | — | — | — | **`554.3`** (`554.9` / `667.5`) | — |
+| | `v6 D=2 / 4 / 8` (`89 / 156 / 734 us`) | `166/184/202` | `268/300/366` | `414/439/598` | `600.0 / 577.7 / 840.7` | `561/520/742` / `39/58/99` |
+| | **`BAYES-lstm`** (`n=36`, `1521 us` GPU) | `210.6` | `365.2` | `591.2` | **`883.5`** (`878.7` / `1,021.1`) | `821.6` / `61.9` |
+| | `BAYES-gru` (`n=12`, `1216 us`) | `221.1` | `378.4` | `641.9` | `997.7` (`990.2` / `1,163.8`) | `929.7` / `68.0` |
+| | `BAYES-tf` (`n=12`, `241 us`) | `279.3` | `592.8` | `1,185.2` | `2,042.2` (`2,084.2` / `2,227.5`) | `1,952.0` / `90.1` |
+| | `CTW d=12` (`n=36`, `0.71 us`) | `211.1` | `518.5` | `1,412.0` | `3,563.2` (`3,557` / `3,759`) | — |
+| **`hybrid`** (`33,679` / `7,745`) | **`BAYES-lstm`** (`n=36`, `644 us` GPU) | `313.7` | `732.7` | `1,980.7` | **`4,261.0`** (`4,217.5` / `4,921.3`) | `4,193.2` / `67.8` |
+| | **`v6 BAYES(D=2,4,8)`** (`n=36`) | — | — | — | **`4,439.0`** (`4,454.1` / `4,832.0`) | — |
+| | `v6 D=2 / 4 / 8` (`90 / 149 / 688 us`) | `255/261/276` | `625/641/660` | `1770/1804/1862` | `4,862.6 / 4,765.4 / 4,442.1` | `4825/4712/4354` / `38/54/88` |
+| | `BAYES-gru` (`n=36`, `859 us`) | `309.1` | `725.9` | `1,994.3` | `5,053.4` (`5,125.8` / `5,389.4`) | `4,985.5` / `67.8` |
+| | `BAYES-tf` (`n=12`, `550 us`) | `334.0` | `809.9` | `2,305.8` | `5,804.4` (`5,787.7` / `6,060.6`) | `5,733.2` / `71.2` |
+| | `CTW d=12` (`n=36`, `0.75 us`) | `289.2` | `730.9` | `2,175.4` | `6,136.6` (`6,136` / `6,293`) | — |
+| **`wide8`** (`53,401` / `20,573`) | **`v6 BAYES(D=2,4,8)`** (`n=9` matched) | — | — | — | **`6,579.2`** (`6,562.9` / `6,895.6`) | — |
+| | `v6 D=2 / 4 / 8` (`354 / 821 / 4430 us`) | `671/668/684` | `1704/1592/1630` | `4343/3676/3628` | `10,032.4 / 7,461.0 / 6,577.7` | `9992/7397/6468` / `41/65/109` |
+| | **`BAYES-lstm`** (`n=36`, `1272 us` GPU) | `747.8` | `1,684.3` | `3,561.2` | **`6,618.1`** (`6,669.7` / `7,157.2`) | `6,505.1` / `113.1` |
+| | `BAYES-gru` (`n=36`, `1117 us`) | `734.0` | `1,649.1` | `3,687.1` | `7,343.0` (`7,351.4` / `7,706.6`) | `7,197.9` / `145.1` |
+| | `BAYES-tf` (`n=12`, `483 us`) | `830.5` | `2,080.4` | `5,266.3` | `11,373.6` (`11,421.2` / `11,641.7`) | `11,214.2` / `159.4` |
+| | `CTW d=4` (`n=36`, `0.30 us`) | `706.3` | `1,797.5` | `4,884.1` | `13,274.2` (`13,242` / `13,663`) | — |
+
+*(Note: `BAYES-lstm` compute/row sums all `K=4 × 8 = 32` models; a single `M=8` config `P1` runs at `135–320 us/r` GPU, vs `v6 D=8` at `4,430 us/r` CPU on `wide8`. On the exact same 9 matched `wide8` lives `l=0..2` across `s1–3` where `v6 D=8` ran: `v6 BAYES(D=2,4,8) = 6,579.2` [`med 6,562.9, max 6,895.6`] vs `BAYES-lstm = 6,550.3` [`med 6,529.2, max 6,946.9`] vs `BAYES-gru = 7,360.2`.)*
+
+**Which rows carry the loss (`[DIAG]` late `10k..30k` `a=1` word loss breakdown):**
+1. **Identical mechanistic split on BOTH `hybrid` and `wide8`:**
+   - **Right after `nw=1` (`age 0–2`), `v6` wins decisively:** `hybrid` `v6 D=8` `0.300 b/r` vs `BAYES-lstm` `0.401 b/r`; `wide8` `v6 D=8` `0.384 b/r` vs `BAYES-lstm` `0.564 b/r`. `v6` has an explicit per-symbol transition matrix `A_{nw=1}` that immediately applies the reset/flip to `m`, whereas `LSTM` uses additive `emb_tok + emb_nw` and `S=64` truncated BPTT.
+   - **Deep in a chain (`age 11+`, ~75% of rows), `BAYES-lstm` wins:** `hybrid` `age 11-30 / 31+`: `LSTM` `0.208 / 0.191 b/r` vs `v6 D=8` `0.255 / 0.239 b/r` (winning `10k..30k` by `~300` bits via multiplicative output gating on `(2*mode - 1)*z`); `wide8` `age 31+`: `LSTM` `0.281 b/r` vs `v6 D=8` `0.300 b/r` (`0.392 b/r` at `v6 D=4`).
+2. **On `wide8`, 74–85% of all late word loss sits on `sharp (p > 0.37)` rows:** `v6 D=2` loses `1.00 b/r` on sharp vs `0.18 b/r` on flat; `v6 D=8` loses `0.435 b/r` (`2,125b`) on sharp vs `0.173 b/r` (`796b`) on flat; `BAYES-lstm` loses `0.469 b/r` (`2,297b`) on sharp vs `0.157 b/r` (`719b`) on flat. Neither side finishes locking onto all 8 dihedral states by row 30k.
+3. **On `hybrid`, BOTH sides still lose `~2,280–2,580` bits in `10k..30k`:** neither `v6` (linear readout `R m`) nor `LSTM` (`S=64` replay windows starting with unknown `mode`) solves the bilinear discrete×continuous interaction cleanly.
+
+**Pre-registered guesses scored:**
+- **Held:** Upgraded nets slashed §22 losses dramatically (`384: 723 → 453`, `swap: 468 → 287`, `leaky: 1,080 → 884`, beating `v1` `602/309/1,064` on ALL three!); `BAYES-lstm` beat `v6` at every `D ∈ {2,4,8}` on `hybrid` (all 3 seeds); `v6 D=2` struggled badly on `wide8` (`10,032`) and `v3_gen D=8` hit our predicted `41 ms/row` wall; `CTW` landed right in our `12k–22k` (`wide8 13,274`) and `5k–9k` (`hybrid 6,137`) windows.
+- **Refuted:** Expected `LSTM` to crush `v6` by `2×–5×` on `hybrid` (`1,000–2,200`) and get `1,200–2,800` on `wide8` — both streams proved far harder for 1-life GD than guessed (`LSTM` landed at `4,261` on `hybrid`, beating `v6 BAYES` `4,439` by `178` bits, and `6,618` on `wide8`, dead even with `v6 D=8` `6,578`). Also `v6` still kept a genuine lead over `BAYES-lstm` on `384` (`415 v 453`), `swap` (`203 v 287`), and `leaky` (`554 v 884`) even after removing the hardcoded `nw` oracle bypass.
+
+### 23.3 Sealed Blind Streams (`blind1`, `blind2`) — One-Shot Unchanged Portfolio Scores (`bc25cb23`)
+
+*(Generator kept sealed outside repository and notes until every learner is scored once on seeds `1–3`.)*
+
+- **`blind1` (`W = 12`, `n = 36` lives, seeds `1–3`, No-memory `6,885.3` [med `6,848.3`, max `7,238.8`]):**
+  - `BAYES-lstm` (`1,025 us/r`): `1k: 272.9`, `3k: 590.0`, `10k: 1,137.0`, **`30k: 1,831.9`** (`med 1,816.4`, `max 2,102.3`).
+  - `BAYES-gru` (`1,127 us/r`): `1k: 283.8`, `3k: 612.3`, `10k: 1,239.0`, **`30k: 2,056.6`** (`med 2,049.5`, `max 2,175.5`).
+  - `BAYES-tf` (`599 us/r`): `1k: 319.5`, `3k: 775.6`, `10k: 2,067.3`, **`30k: 4,661.1`** (`med 4,686.6`, `max 4,957.7`).
+  - `CTW d=8` (`0.83 us/r`): **`30k: 4,761.3`** (`d=4: 4,876.6`).
+- **`blind2` (`W = 16`, `n = 36` lives, seeds `1–3`, No-memory `8,961.3` [med `8,950.8`, max `9,328.9`]):**
+  - `BAYES-lstm` (`1,390 us/r`): `1k: 386.1`, `3k: 952.9`, `10k: 2,337.8`, **`30k: 5,074.7`** (`med 5,078.1`, `max 5,414.1`).
+  - `BAYES-gru` (`1,185 us/r`): `1k: 386.2`, `3k: 945.0`, `10k: 2,333.2`, **`30k: 5,077.1`** (`med 5,111.7`, `max 5,306.9`).
+  - `BAYES-tf` (`454 us/r`): `1k: 425.2`, `3k: 1,035.9`, `10k: 2,789.1`, **`30k: 7,240.7`** (`med 7,248.9`, `max 7,410.5`).
+  - `CTW d=8` (`0.70 us/r`): **`30k: 6,236.2`** (`d=4: 6,302.1`).
