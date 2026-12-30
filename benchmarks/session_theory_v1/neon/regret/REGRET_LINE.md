@@ -3489,6 +3489,24 @@ It is better at every age, most of all early. A constant added to pay again chan
 
 *Principle.* What is the agent's own doing, how its belief moves when it sees something, is one law everywhere. What belongs to the world must be learnt place by place, or shared only as far as the rows allow.
 
+**356. The first whole agent: its own learnt and squeezed memory as the state, and worth learnt from its own rows. It renews stale knowledge by itself where that pays, does harm where nothing is to be gained, and trails tuned luck (Neon, `NOTES_AGENT.md` §10, `whole_agent_v2.py`, `hc_lock_check_v1.py`).** Three acts, one with a shown safe pay and two whose pay is a read of hidden weights that wander, 100 lives, 5000 turns. The memory is 354's rule. The state is the believed pay of each act and its variance x'A^-1 x. The landing of these after each act and an average-pay h are learnt from own rows. Nothing is added for exploring. A constant added to pay changes no figure.
+
+| body | pay only | h without uncertainty | uncertainty of another life | whole agent | tuned softmax | tuned bonus | told the weights |
+|---|---|---|---|---|---|---|---|
+| safe pay .2 to .55 | .375 | .375 | .399 | .641 | .693 | .714 | .808 |
+| same, no slot in the memory | .375 | – | .391 | .607 | – | .706 | – |
+| same, fresh contexts | .375 | .375 | .420 | .629 | .692 | .713 | .809 |
+| safe pay −.2 to .8 | .701 | .685 | .669 | .672 | .700 | .707 | .795 |
+| safe pay always .5 | .500 | – | – | .500 | – | .756 | .862 |
+| one direction common, one rare | .250 | .253 | .258 | .301 | .443 | .490 | .547 |
+| same, h reads the covariance too | | | | .382 | | | |
+
+The tuned columns pick their setting by the final score, so they are not agents one could run. In the first body the whole agent wins 79 ± 2% of what lies between pay only and the tuned bonus, and with another life's uncertainty 7%. The weight on uncertainty comes out negative by itself.
+
+*What fails.* (1) Where pay only already tries enough, h costs .03: it is smooth where the true worth bends, and its landing is noisy. (2) With one constant safe pay that beats every unknown act at birth, nothing starts, as in 352. (3) One variance per act is not enough when directions differ in use, as 353 said. Reading the covariance raises the share won from 21 to 55%, and it then tries the common direction four times as often as the rare one.
+
+*354 corrected.* The learnt change on HalfCheetah was a lock and not the truth. Births at 100, 1 and .0001 end at different values, and a change held at .001 of the luck does better (.0665 for .0714 in the second half) and also by the memory's own forecast score. The slope was taken in the log of the change, so it dies as the change gets small. The lead over Adam stands and there is more to win.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
