@@ -6322,3 +6322,90 @@ $$
 With two codes, A is the unique best first retention up to names for (283). It saves a full bit. Any other full bit would have to be determined by the future, in which B remains noisy at each A. But keeping A costs $1-h_2(e)$ on the second forecast. The last forecast costs at least one bit because two independent fair bits must be read from one. Keeping B, then C, attains zero excess on the second forecast and one on the last, globally optimal. Equivalently the write charges are $(1-h_2(e),1)$ for the greedy first write followed by keeping C, versus $(1,0)$ for the optimal pair. Both readers can be calibrated. Repeating independent triples makes the gap linear. The failure is the later competition for the same slot.
 
 **Checks.** ForecastWrite.lean defines finite tape entropies from the cell masses, with indices shifted down by one. It checks nesting of the contexts, the report and write telescopes, the lifetime identity, the log-score centroid algebra and finite KL nonnegativity. The identification of differences of conditional entropies with mutual information, the conditional-law recursion, and the strict example are by hand.
+
+### What it costs to enter an old report at the old mean
+
+**Rivals.** I expect a finite total cost of stale centers in a regular concentrating basin. I expect both a wrong lock at zero staleness and a linear stale cost when later likelihoods have a blind tangent. I expect no fixed linear summary sufficient for exact repeated re-entry in the recurrent class. My candidate for the best one-number local repair is the direction of largest predictable forecast error in log-score units.
+
+**The comparison.** Use nats. Fix a prefix of t reports. Let $\ell_s(\theta)$ be the log likelihood of the observed report s, including the dependence of the memory on the same weights through the preceding symbols. The second Taylor polynomial in the weights at a is
+$$
+ Q_s(a;\theta)=\ell_s(a)+\nabla\ell_s(a)^\top(\theta-a)
+        +\tfrac12(\theta-a)^\top\nabla^2\ell_s(a)(\theta-a).
+$$
+Use the actual entry centers $a_s$ and current mean m on this prefix. Let O denote the law proportional to prior times $\exp\sum_s Q_s(a_s)$ and R the same expression with center m throughout. This first comparison assumes both integrals exist. It re-enters the old rows once at the *lived* center. It does not replace the past centers with ones from another course. A center selected using later observations than t would leak the future. Put $D_s=Q_s(m)-Q_s(a_s)$, $D=\sum_s D_s$. For next likelihood $f_y(\theta)$, set $o_y=E_O f_y,\ r_y=E_R f_y,\ O_y=f_y O/o_y$. On the actual next report the saving is exactly
+$$
+ \log(r_y/o_y)=\log E_{O_y}e^D-\log E_O e^D
+   =\sum_{s\le t}\int_0^1
+   \frac{\operatorname{Cov}_{G_u}(f_y,D_s)}{E_{G_u}f_y}\,du,\quad
+   G_u\propto Oe^{uD}.                                                   \tag{286}
+$$
+The second equality differentiates the log forecast, assuming the indicated integrability. Under the true conditional law p this averages to $D_{\rm KL}(p\Vert o)-D_{\rm KL}(p\Vert r)$. Under r it is $D_{\rm KL}(r\Vert o)$. The first price can have either sign. The integral allocates the interactions along a specified common path. Other paths need not give each row the same attribution.
+
+**For an actual Gaussian trajectory.** v9 does not write these Taylor polynomials. Where its static laws have positive densities on common support, let O now be the actual static law, and $H_s=\log O_s-\log O_{s-1}$ the change in log density. For a mixture include the component index and its odds in the law. Use each component's own centers. For exact posterior P from the same birth,
+$$
+ \log(P/O)=\mathrm{constant}+
+ \sum_s\big[(Q_s(a_s)-H_s)+(Q_s(m)-Q_s(a_s))+(\ell_s-Q_s(m))\big].        \tag{287}
+$$
+The brackets distinguish initial factor error, changing the center, and nonquadratic remainder at the current center. Take $G_u\propto O^{1-u}P^u$ in (286) and insert each bracket separately into the covariance. Their sum is $\log(p_y/o_y)$. Add $\log(o_y/q_y)$ for the gap from integrating the exactly transported content under O to the actual issued forecast q. This also covers the effect of conditional memory errors at the read. It does not require the re-entered quadratic to be normalizable. It does require the log ratios and derivatives to be integrable. Static covariance failure invalidates this calculation for that Gaussian. None of these true-law identities is an estimator from the projected belief alone.
+
+**How the means enter.** For a displacement v, differentiating the polynomial with respect to its center cancels the first and second derivatives and leaves
+$$
+ \partial_a Q_s(a;\theta)[v]=\tfrac12\nabla^3\ell_s(a)[v,\theta-a,\theta-a].
+                                                                            \tag{288}
+$$
+One may integrate along consecutive mean moves, or directly along the chord from each $a_s$ to m. Set $h=\theta-m,\ v_s=m-a_s,\ T_s(u)=\nabla^3\ell_s(a_s+u v_s)$. Then $D=\mathrm{constant}+d^\top h+h^\top B h/2$ with
+$$
+ d=\sum_s\int_0^1(1-u)T_s(u)[v_s,v_s,\cdot]\,du,\qquad
+ B=\sum_s\int_0^1 T_s(u)[v_s,\cdot,\cdot]\,du.                            \tag{289}
+$$
+The signed contractions can add or cancel. A positive or negative change to precision is possible, so a universal relaxation toward birth is not implied.
+
+**Sufficient rates.** In the Taylor comparison let $O=N(m,A^{-1})$, $R=N(m+(A-B)^{-1}d,(A-B)^{-1})$. Assume both precisions dominate $ctI$, uniformly bounded third derivatives along all chords, and bounded dimension. For uniformly Lipschitz likelihoods, a common standard normal in the two Gaussian integrals gives
+$$
+ \|o-r\|\le C\left(t^{-1}\sum_s\|v_s\|^2+
+                       t^{-3/2}\sum_s\|v_s\|\right)=:e_t.                 \tag{290}
+$$
+Indeed the mean motion is bounded by $\|d\|/(ct)$. For the inverse square roots use $A^{-1/2}=\pi^{-1}\int_0^\infty x^{-1/2}(A+xI)^{-1}dx$ and subtract the resolvents. Their norm difference after integration is at most $\|B\|/(2(ct)^{3/2})$. For finite alphabets and forecasts bounded below, Taylor expansion of log around o and $\sum_y(r_y-o_y)=0$ bound the absolute *conditional expected* saving by $C'(e_t^2+\|p-o\|e_t)$. This is not a claim of pathwise absolute summability of realized log ratios.
+
+If centers approach one point at rate $O(s^{-1/2})$ and $\|p-o\|=O(t^{-1/2})$, the two sums in (290) are $O(\log(1+t))$ and $O(\sqrt t)$. The bound is summable, with integrable constants needed for an unconditional expectation. Even convergence without a rate, to a wrong point, makes (290) vanish by Cesàro averaging. Under the other stated bounds that gives a sublinear staleness bill while total forecast loss may still be linear. Without bounded transport derivatives, information growth, or a well-posed R, no such conclusion follows.
+
+**Two different locks.** Let $g(x)=B_0\operatorname{erf}(\sqrt\pi x/(2B_0))$ with $B_0>0$. The odd increasing function $F(x)=2g(x)-g(2x)$ has zero first and second derivative at zero. Use a binary logit $kF(x)$, $k>0$, available from a two-unit affine input with tied scalar coefficient followed by the squash and a linear readout. With a centered Gaussian prior on x, every report has a constant quadratic at zero. The old and re-entered beliefs agree forever, predicting a half. A fixed true x away from zero gives strictly positive per-report KL. Even under the prior the cumulative gap against exact Bayes is linear. The true conditional code gains a positive mean amount per report against a half, and the exact mixture loses at most $\log(T+1)$ against that code since the count suffices. All of this gap survives re-entry.
+
+For a *positive linear cost of staleness itself*, take $\theta\sim N(0,1)$, first sign S with $P(S=+1)=\sigma(\theta)$, logistic sigmoid $\sigma$. Orient $X=S\theta$. After the first Taylor entry at zero the mean is $m=.4$ and precision $1.25$. All subsequent logits are $kF(X-m)$, reports independent given X. The shift .4 is a fixed constant of this counterexample. Old forecasts are always a half. Re-evaluating the first term at m increases the mean by $b/J$ with $b=\sigma(-m)-m\in(0,.002)$, $J=1+\sigma'(m)$. All later terms still have constant quadratics at m.
+
+As k grows, the fresh forecast tends to $1/2+d$ with $d=\Phi(b/\sqrt J)-1/2<.4b$. Given the first sign, X has density $h(x)=2\phi(x)\sigma(x)$. Its true marginal chance of a later positive sign tends to $1/2+\delta$. For $x\ge0$, $h(m+x)/h(m-x)\ge e^{2bx}$, since the derivative of the log ratio is at least $2b$ by the addition formula for tanh. Thus
+$$
+ \delta=\tfrac12\int_0^\infty[h(m+x)-h(m-x)]\,dx
+       \ge b\int_0^\infty x h(m-x)\,dx > .27 b.
+$$
+My first estimate missed the leading half. The corrected bound uses $2\sigma(m-x)\ge1.18-.5x$ by the chord of tanh on $[0,.2]$ and its tangent bound on negative arguments. Also $\phi(m-x)\ge(.92+.4x)\phi(x)$. The product is a lower bound even where the first factor is negative. Integrating x times the product gives $(1.18\cdot.92-.4)/\sqrt{2\pi}+(.4\cdot1.18-.46)/2>.27$. Since $\delta>.6d$ and $d<1/12$, the limiting saving
+$$
+ \tfrac12\log(1-4d^2)+\delta\log((1+2d)/(1-2d))>0                         \tag{291}
+$$
+is strictly positive. Bounded convergence preserves the sign for sufficiently large finite k. Each forecast in the comparison ignores all subsequent evidence, so the same gain holds per later row in expectation conditional on the first sign, not necessarily on each full prefix. Only the first factor is stale. The precision growth hypothesis fails. This is a read-only re-entry comparison, not a statement about the course if the means were changed recursively.
+
+
+**What a linear store can retake.** At one common center the gradient already transports to first order using the Hessian. The quadratic as a function changes to first order by (288). For arbitrary moves, the aggregate symmetric third derivative suffices for that one move and is recoverable from all such responses by polarization. If each of d coordinates is free, the full tensor has $\binom{d+2}{3}$ entries. This is a count for unrestricted symmetric tensors, not a lower bound for every model. Its own exact update in general needs the fourth derivative. For a fixed finite set of genuinely distinct likelihood functions counts suffice at any center.
+
+There is a useful distinction between exact current derivatives and transporting a surrogate. Enter the cubic of each log term at its own center, sum the coefficients and keep the sum in coordinates about the current center. For displacement v the exact transport of this cubic changes the gradient by $Hv+T[v,v,\cdot]/2$, the Hessian by $T[v,\cdot,\cdot]$, and leaves the third derivative T unchanged. This re-enters the original quadratics to first order **in displacement from their own entry centers**. With fourth derivatives bounded by M on the chords the respective errors at m against the true sum are bounded by $M\sum_s\|v_s\|^3/6$ and $M\sum_s\|v_s\|^2/2$. This is not first-order accuracy about every later center. Nor does an unrestricted cubic exponent define a normalizable Gaussian correction. Computing new derivatives at a moved center also needs the memory as a function of the weights. It is not supplied by this coefficient transport.
+
+For an obstruction take one scalar A and identical maps after either word, $u_j=g(Au_{j-1}),\ u_0=1$, with word probability $\sigma(u_j)$. An initial known cue can set a nonzero constant instead. Along every tape the difference of word-one and word-zero log factors at j is $u_j(A)=A^j+O(A^{j+1})$. For $j=3,\ldots,n$ their third derivatives start at distinct powers $j-3$ with nonzero coefficients. Even the **sum** of the required curvature responses over rows therefore needs rank at least $n-2$ for a report-linear sketch read linearly at arbitrary query centers. Fix every bit but those from 3 to n. A one-bit change supplies one of the independent functions. This is the triangular argument of ResponseOrders.independent after scaling the leading coefficient. The same obstruction holds for real row weights and differentiable exact recovery on an open set, by differentiating the composed decoder at enough independent queries. For binary tapes a store in bits must distinguish at least $2^{n-2}$ possible inputs, since no two give the same function. Unbounded precision with an arbitrary nonlinear decoder evades a lower bound in numbers. Pair counts alone fail even for 0010 and 0100, with the same endpoints and adjacent pairs but a nonconstant log difference $u_3-u_2$ with nonzero third derivative at zero. The no-go assumes arbitrary re-entry centers, not a single predetermined query or a restriction to a smaller set of reachable center and tape pairs.
+
+**Which single coefficient.** Without a precision or read class there is no unique real-number answer. One unrestricted extra bit for one read at state Z is the binary partition maximizing $I(\mathrm{bit};Y\mid Z)$ by (282). A permanent bit with later raw suffix available is priced by (283). With repeated storage constraints it faces (285).
+
+For a small correction in one fixed cell, there is a sharper linear answer. Under $O=N(m,C)$ the first change of $o_y$ on tilting O by $\exp(\epsilon D)$ is
+$$
+ \dot o_y=\operatorname{Cov}_O(f_y,D)
+  =(E_O\nabla f_y)^\top C d+
+     \tfrac12\langle C(E_O\nabla^2 f_y)C,B\rangle .                        \tag{292}
+$$
+Use Gaussian integration by parts twice, under the usual integrability of the derivatives. In a small move from a common center d starts at second order while B starts at first. The second term is the contraction of the missing third derivative with the move and the forecast curvature. A large likelihood third derivative in an unread direction can be worthless.
+
+Let U be available centered correction statistics across histories in this cell, whitened on their support, and let the baseline forecast o be positive. For the local problem let the true forecast have first perturbation $\dot p$, so $p=o+\epsilon\dot p+O(\epsilon^2)$. To price re-entry in isolation take $\dot p=\dot o$ from (292). Otherwise the true residual, not the re-entry residual, defines the target. Choose one linear scalar $w^\top U$ with logit read $\epsilon v_y w^\top U/\sqrt{o_y}$, $v\perp\sqrt o,\ \|v\|=1$. For finite histories, the gain in expected log score over o is
+$$
+ \epsilon^2\left(v^\top M w-\tfrac12\|w\|^2\right)+O(\epsilon^3),\qquad
+ M=E\left[(\dot p/\sqrt o)U^\top\mid Z\right].                             \tag{293}
+$$
+Indeed the normalizer has zero first derivative and second derivative $(w^\top U)^2$. Completing the square gives $w=M^\top v$, hence the leading right singular direction of M, scaled by its singular value, and gain $\epsilon^2\sigma_1(M)^2/2$ to second order. It is a local statement about the exact joint law given a bank of candidate statistics and a fixed scalar read class. It does not give the bank, singular vectors or their repeated update for free. The price of storing those vectors is additional unless they are known shared structure.
+
+**Checks.** StaleEvidence.lean checks the scalar center derivative, the telescoping split of log densities, the finite reweighting identity, strict positivity of (291) under the numerical inequalities, and completing the square for a fixed contrast. ResponseOrders.lean supplies the triangular independence algebra. The calculus on distributions, concentration bound, examples realizing the inequalities, rank interpretation and singular-vector optimization are by hand. No learner change or new measurement.
