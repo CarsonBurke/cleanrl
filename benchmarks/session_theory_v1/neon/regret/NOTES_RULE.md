@@ -5874,3 +5874,29 @@ This assumes nonsingular blocks, or a regular limit. With the exact standard Gau
 Take a centered scalar Gaussian X independent of Z. The symbol sends it to $g(\delta ZX)$ with odd bounded monotone g and positive $\delta$. The quadratic score for splitting Z is nonzero since $E[g(\delta ZX)ZX]>0$. Yet each sign gives exactly the same law of the new content, by reflection of X. Let the next report read only this content and then let it be overwritten, with this map never reused. The signs give identical future report laws even at finite $\delta$. The charge remains positive for arbitrarily small $\delta$. This is a population example. It does not identify which distinctions were wasted in a run.
 
 TransportCharge.lean checks the product-of-pivots inequality behind (261) for any finite family of conditional regressions. It also checks the equal forecast laws on paired atoms for any report function. For an identity squash with independent fair X and four equally likely Z values $\{-2,-1,1,2\}$ before standardization, it checks strict positivity of the mixed score and the variance ratio 1/10. Thus the same loss of a distinction judged valuable by (260) can be entirely free for reports. The log conversion, Gaussian absolute moment, chain factorization of the determinant, and identification of the pivots with least regression errors are by hand. Lean check returned zero with only propext, Classical.choice and Quot.sound.
+
+### Two clouds, three matched learners, four known streams
+
+Job 52495 put eight starts at 1663.3 on the same hybrid life with Q=512. The doubling from 256 moved the score by 138.4 bits. We therefore kept Q=128 on both clouds as agreed. Code b169223f, built from the vectorized v9 (1f54d6aa) with the GCC command in the header. Jobs 52502–52509, one CPU each, maximum parallel runs nine, 40 minute limit. Each job scores all three arms sequentially on one stream and cloud. All use D=2 and the original eight birth settings. The sixteen-start control repeats these with fresh initial readout means. No sealed data used. Scores are cumulative excess bits over the supplied truth at 10k. Parentheses give the absolute gap between the two six-life cloud means.
+
+| stream | unsplit 8 | unsplit 16 | split 8 into 16 | change vs 8 | change vs 16 |
+|---|---:|---:|---:|---:|---:|
+| 384 | 260.36 (8.05) | 250.36 (6.20) | 262.79 (12.74) | +0.94% | +4.97% |
+| swap | 119.55 (2.65) | 114.86 (3.87) | 127.24 (9.41) | +6.43% | +10.77% |
+| leaky | 265.35 (7.44) | 247.09 (9.23) | 269.25 (8.41) | +1.47% | +8.97% |
+| hybrid | 1700.97 (12.48) | 1698.19 (14.28) | 1655.69 (19.63) | −2.66% | −2.50% |
+
+**Result.** My drop prediction was wrong under the revised criterion. Hybrid saved 42.50 over unsplit 16, more than both relevant cloud gaps. Only swap regressed over five percent against matched eight. Against unsplit 16 both swap and leaky lost over five percent. I underestimated what doubling starts alone would do on leaky. I would keep the mechanism as a hybrid result. This evidence does not support replacing the equal-capacity control across the four streams.
+
+After averaging the two clouds per life, hybrid savings against unsplit 16 were 46.63, 45.22, 120.19, 13.18, 24.08 and 5.69 bits. Standard error across lives was 16.95. The cumulative mean gain was 2.0 at 1k, −0.5 at 3k and 42.5 at 10k. In particular the early scores give little sign of the late gain. Six lives and two point sets do not establish a population improvement. The cloud gaps concern numerical variation on these lives only.
+
+| stream | mean effective count | mass whose two halves stay separate | within bits split / 16 | CPU ms per row split / 16 |
+|---|---:|---:|---:|---:|
+| 384 | 12.01 | 12.75% | 8.70 / 3.41 | 8.09 / 2.90 |
+| swap | 12.00 | 41.70% | 4.64 / 1.97 | 8.74 / 3.67 |
+| leaky | 11.72 | 4.50% | 7.13 / 3.56 | 9.94 / 3.92 |
+| hybrid | 12.18 | 10.31% | 10.40 / 4.65 | 9.95 / 3.99 |
+
+Effective count means the time average of the reciprocal sum of squared masses after compression. Separation counts a parent by posterior mass if its children finish that symbol in different retained components. It does not say how long that distinction lasted. Within bits have the definition just before (261). For instance, retaining a greater share of new distinctions on swap than hybrid coincided with less information from reports within ranges. This is consistent with the price problem in (261). It does not isolate the cause of either excess. CPU times include the diagnostics.
+
+The table transport_split_v1.csv contains 432 checkpoints. Zeros for effective count, top mass, separation and numerical audits in unsplit controls are placeholders for disabled split diagnostics. I verified the six-life means against every job summary. All 72 original-cloud unsplit-eight checkpoints matched jobs 52471–52478 within 0.049 bits (printed to 0.1). Largest measured relative errors with denominator one plus absolute reference were $3.1\,10^{-15}$ on branch checks and $1.3\,10^{-15}$ on compression checks. The pricing code corrected four pivots on 384 and 111 on swap, none on leaky or hybrid. These corrections only change the computed prices. The executable SHA256 was 9a572b7a9e1743f07ebdf19f86a755cacbfff4d9932098951af2f7f2329b2a99.
