@@ -6645,3 +6645,32 @@ vanishes exactly on survivors of that row. Each strict exclusion requires a line
 A local positive result for G alone follows if all setting pay functions have Hessian norm at most L and gradients at today's mean in one k-space. The intercept and k projected posterior means suffice on all later rows with probability $1-\alpha$ at error $L\,{\rm tr}(C)/(2\alpha)$ for current covariance C. Taylor around today's fixed mean and apply the nonnegative martingale maximal inequality to conditional squared distance from it. This says nothing about updating those means.
 
 **Lean.** HammingWorth checks the linear form, diagonal, triangle and early loss given the hit bounds. Remaining arguments by hand.
+
+### What Bayes closes and when closure pays
+
+**Prediction.** Polynomial degree in the Gaussian mean survives. A finite list of covariance coefficients need not.
+
+**Exact.** For static setting $\theta$, let $F_u(x,b)=\int u(x,\theta)\,db$. Given a fixed act a, posterior conditioning gives
+$$
+ P_aF_u=F_v,\qquad v(x,\theta)=E[u(x',\theta)\mid x,\theta,a].        \tag{308}
+$$
+Thus all functions linear in the belief close together. A finite span suffices when the corresponding u span is invariant under these conditional place operators. Without place, posterior integrals are fixed. Conversely a function fixed under every experiment must be such an integral by taking full disclosure.
+
+For $Y=X_{x,a}\theta+\xi$, independent Gaussian noise of covariance $R>0$, Gaussian prior $(m,C)$,
+$$
+ C'=C-CX^\top(XCX^\top+R)^{-1}XC,\qquad m'=m+Z,\quad
+ Z\sim N(0,C-C').
+$$
+Average any degree-k polynomial in $m'$ at $C'$ by expansion in Z. Degree stays at most k, with $\binom{p+k}{k}$ monomials for p weights. This counts coefficient **functions** of C. Even scalar C with repeated unit observations generates $C/(1+nC)$ for every n, independent by distinct poles. But the same count of posterior raw moments through k gives a genuine finite invariant space since each is fixed, e.g. $mm^\top+C$. Independence follows from leading monomials. With q place coordinates, joint affine Gaussian $(x',m')$ in $(x,m)$ with noise and $C'$ depending only on C and act gives $\binom{p+q+k}{k}$ coefficient functions. Arbitrary place dependence need not preserve degree.
+
+**Polynomial price.** Suppose the optimal gain and bias are representable and **all** candidate slacks $r_a+P_a h-h-G$ lie in one given d-space, separately per act. This follows from fixed-act closure including pay. For each candidate allow arbitrary coefficient witnesses $l_a$ agreeing with these slacks on reached rows and obeying the geometric identity
+$$
+ \forall z\in\phi(\mathcal X),\quad \exists a:\ l_a\cdot z=0.           \tag{309}
+$$
+Truth witnesses it. On any new row in the span both actual and witnessed slacks are the same linear combination of previous ones for every act. Hence at most d strict cuts. The proof of (307) gives $(d+2)H$ or $O(\sqrt{HT(d+1)}+H(d+1))$ for moving gains. This needs the common feature image and truth there. Testing the identity can be costly. No other policy's worth need fit. For finitely many acts with polynomial slacks on an open domain, the product vanishes identically, forcing one tight act throughout.
+
+**Breaks.** (306) closes under transitions alone. A named jump always lands at its name, interpreting self as stay. The pay correction at self is a point indicator. Closing both pay and transitions still leaves optimal realizability open. Take M leaves labelled $x=0$ and two scores $x=\pm1$. Every act pays $(1+\sigma x)/2$ for chosen sign and jumps to a named leaf or requests a score. The latter stays put at ordinary leaves, gives fair signs at the rich leaf and returns scores to a fixed leaf. Next x has mean zero. Features $(1,x)$ close. Gain is $3/4$, biases $0,-1/4,1/4$ at rich, ordinary and scores. Diameter at most four. From a leaf, for $M\ge4T$, null coupling gives expected pay at most $T/2+T/8$ averaged over rich locations. Already three places with uniform landings and these two sign rewards have a nonaffine maximum.
+
+Approximate memory inherits (308) only for moments it preserves under its own consistent forecasts. Lived bits do not ensure it under the true law.
+
+**Lean.** FixedActSpan checks the shared row implication, finite second-moment algebra and three-place kink. The rest is by hand.
