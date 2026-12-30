@@ -7,8 +7,8 @@ belief is made Gaussian again only here, after the report. Averaged over its own
 (remaining variance + variance of the new mean) = old variance, exactly, for every old coordinate. A wide belief is read far
 out, a narrow one near its centre, where this becomes the first-order rule; nothing switches.
 Why: rules reading only derivatives at the centre can lock while the belief is wide (411, 413, 419). Known limit: one Gaussian
-that starts exactly on a symmetric point still loses linearly (412), so starts are off-centre as in v7: spread split into
-F between the starts' means and 1-F inside. No guarantee is known for many weights. The reply is learnt like any word (v6).
+that starts exactly on a symmetric point still loses linearly (412). F = 0: starts as in v6, only the word readouts' means
+differ. F > 0: off-centre as in v7, spread split into F between the starts' means and 1-F inside; in v7 that was worse. No guarantee is known for many weights. The reply is learnt like any word (v6).
 gcc -O3 -march=native -fopenmp-simd -o belief_points_v8 belief_points_v8.c -lm
 belief_points_v8 STREAM D MA SA S1 M ROWS LIVES L0 B0 NB SA2 F Q   (starts as v3: range B0 2^(i mod NB), map spread SA or SA2) */
 #include <math.h>
@@ -33,7 +33,7 @@ static inline int o1(int o) { return D + o * n1; }
 static inline int o2(int k) { return D + NT * n1 + k * n2; }
 static void birth(bel *b) {
   memset(b->x, 0, 8 * N); memset(b->P, 0, 8L * N * N); b->lw = 0; const double e = sqrt(F), v = 1 - F;
-  for (int k = 0; k < WT; k++) for (int j = 0; j < n2; j++) { int q = o2(k) + j; b->P[q * N + q] = v * S1 * S1; b->x[q] = e * S1 * gau(); }
+  for (int k = 0; k < WT; k++) for (int j = 0; j < n2; j++) { int q = o2(k) + j; b->P[q * N + q] = v * S1 * S1; b->x[q] = F > 0 ? e * S1 * gau() : k < W && j < D ? S1 * gau() : 0; }
   for (int o = 0; o < NT; o++) for (int j = 0; j < n1; j++) { int q = o1(o) + j; double s = j < D * D ? SA : S1; b->P[q * N + q] = v * s * s; b->x[q] = (j < D * D && j / D == j % D ? MA : 0) + e * s * gau(); }
 }
 static float XI[NS][QX];
