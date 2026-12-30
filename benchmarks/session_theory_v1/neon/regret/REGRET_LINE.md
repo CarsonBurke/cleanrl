@@ -3843,6 +3843,22 @@ Body of 379-382. The agent starts with one label and is not told that beliefs ex
 - *How small an error locks (Astra, exact three-state sums, all else true).* 2.0% weight on losing the good subject to "unknown", or 1.4% on "bad", is enough to stop passing, at 4.3 per 1,000 rows. So holding the link as a weighted guess instead of one guess will not cure it.
 - *Limits.* The test looks one row ahead, so labels differing only later look alike. What a row can show, the price law and the shared replacement fact are given. One small body.
 
+**385. First acting agent of this line on HalfCheetah: it fails, below random acts (Neon, `hc_act_v1.py`, jobs 51680, 51706, 51713; numbers read from the logs by the lead).**
+One network for pay and landing (one version, K = 1), worth linear in 128 fixed random features (a placeholder), best act under pay + worth, one update per row, no noise. 8 lives per arm, stopped at row 5,000, average pay per episode there. Uniform random acts on the same seeds: -266 (se 10).
+
+| arm | return |
+|---|---|
+| worth of past acts | -377 |
+| past acts + hand-picked uncertainty input | -381 |
+| worth of the present way | -473 |
+| short-sighted (no worth) | -502 |
+
+- *It locks in poor habits.* At its chosen acts the agent forecasts pay well (over by .007). At random acts it forecasts too little pay (-.58 against a true -.32), though those acts pay more than the chosen ones (-.42). It never finds out. This is 379's lock with a network. The lead's guess was the opposite, that it would overrate untried acts.
+- *Worth is wrong as well.* With the true body in place of learnt facts (measurement only, 3 lives), the short-sighted read gets -45 and adding the learnt worth gives -111. One-step pay cannot make this body run, and the learnt worth does not supply what is missing.
+- *The present way's worth is unstable here.* In 380 it was an exact solve on a table. Here it is a linear fit on old rows with today's acts put in, and that system comes near to having no solution (smallest singular value 9e-5, against .68 for past acts on the same rows; weights reach 196,000). The bookkeeping agrees with a direct solve to 4e-5, so it is not a bug. So: past acts are stable and lock; the present way does not lock on a table and is unstable in a fit.
+- *Cost.* About 53 ms a step for 32 lives: two eigen or Cholesky steps in the belief (22 ms), the worth solve (17 ms), the act search (19 ms). Not the network. Keeping the present way fresh needs re-reading 64 stored rows a step, so it still keeps every row and is not yet the memory we want.
+- *Limits.* 5,000 rows is five episodes. Nothing here tests 378 or 382, whose premises (known belief update, recurring subjects, a table) do not hold.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
