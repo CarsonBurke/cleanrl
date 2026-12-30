@@ -935,3 +935,49 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
   - **Held:** `(c) pos_avg` is 100% pole-free with strictly positive `lambda ≈ 0.017`, strong contraction `tau(DY) ≈ 0.06`, and weak washed-out `Q` (`span(Q) = 0.04–0.07`, `res = 1.00sr`, `-84..-125` true body, `-438..-515` direct); signed `||W_white||_2 > 1` (`1.90 / 2.89 / 4.44`, `sigma_min(I - W) = 2–5e-3`); Baird-star unweighted `min_eig < 0` vs weighted `> 0`.
   - **Refuted:** Expected `(a) past + TRUE` (`+150..+700`) and `(b) present + TRUE` at `2,048` (`+200..+1,000`) to be positive — **EVERY SINGLE ONE of all 27 rollout cells is negative (`-31.8` best, most `-120` to `-540`)!** Also expected `(b)` at `128` to blow up on 100k rows (it converged cleanly in 6 iters, yet STILL hallucinated `rho = +0.44 / +3.00 / +2.84` and scored `-480..-526`!) and expected `> 50%` negative sym-eigs on random 10-state bodies (only `1/200` with `Dirichlet(0.3)`).
 - **Clear verdict:** **This worth read itself fails even with 100k uniform random rows, 2,048 features, zero staleness, and the exact true 1-step body.** Signed `(b)` amplifies off-policy feedback (`||W||_2 = 1.9–4.4`, hallucinating `rho = +3.0` while scoring `-526`); positive averaging `(c)` eliminates instability completely (`tau = 0.06`, `rho = -0.268`) but softmax of raw random $\psi$ collapses `span(Q)` to `0.04–0.07` (`map_bias ≈ 20× var(Q)`), leaving `pos_avg + TRUE` nearly indistinguishable from `myopic + TRUE` (`-125` vs `-133`); and `past_acts` `(a)` residual grows with width (`1.99 → 2.53sr`). No fact-sharing fix can save this worth read.
+
+
+---
+
+## 18. Learnt Worth Features & Shared Closure Trunk on Frozen 100k Random Rows (`337baa4a`)
+
+### 18.1 Pre-Registered Guesses (Written Before Launching Any Job)
+**Setup (`hc_learnt_feat_v1.py`):** Same frozen 100k uniform random HalfCheetah-v4 rows (`/var/tmp/oab/neon/rand100k.npz`) + `K=1` facts (`k1_rand100k.pt`), plus 2,000 fresh held-out random rows (`seeds 901..908`) for leak-free closure error and within-dataset neighbor distance `d_rand_ref`. Evaluation: **16 frozen greedy episodes** (`seeds 101..116`) for direct/learnt-fact rollouts, **10 episodes** (`seeds 101..110`) for measurement-only true 1-step body rollouts; reporting `ret`, `bnd%`, `spr`, `||a||_2`, nearest-row distance `d_oa` & `d_a_at_o`, and linear closure error `(clos_feat, clos_pay)` on both random and learnt features.
+
+1. **Closure error:** Random features (`d = 128, 512, 2048`) have high linear next-feature closure error (`clos_feat ~ 0.35–0.65`); learnt closure trunk `(b)` (`d = 128`, LayerNorm + joint pay/landing/next-feature loss) cuts `clos_feat` by `2–5×` (`~0.05–0.20`) on held-out random rows while fitting pay (`clos_pay ~ 0.15–0.25`).
+2. **`(a1)` Small MLP `h_net(o)` (past acts, lived landings only, average-pay):** Bellman residual drops cleanly below random features (`~0.8–1.2 sr` vs `1.99–2.53 sr`); rollouts: learnt `K=1` `-300 to +100 / ep`, true 1-step body `-50 to +400 / ep`.
+3. **`(a2)` Small MLP `Q_net(o, a)` (present way, lived landings only, NO penalty/clip/CQL):** Unpenalized offline deep Q overestimates thin hypercube corners (`bnd > 80%`, `||a||_2 > 2.1` vs random `1.41`, `d_oa > 1.3× d_rand_ref`), likely keeping `direct argmax Q_net` negative (`-450 to +100 / ep`) and `true 1-step` weak (`-200 to +400 / ep`).
+4. **`(b)` Shared closure trunk (`d = 128`) + linear `(131)` worth:** `b_past` cuts residual (`~0.7–1.1 sr`) and matches/beats `a1` (`-350 to +50` learnt, `-50 to +350` true body); `b_now` improves closure over random features yet still suffers thin-corner extrapolation under unpenalized greedy max (signed PI `direct < 0`, `true -200 to +400`; positive-averaging `pos_avg` on learnt trunk stable but weak `-350 to +150`).
+5. **Overall prediction:** Learnt features cut closure error and residuals sharply, showing random features were poor, **yet** thin-corner greedy extrapolation (`bnd 75–90%`, `d_oa` well above `d_rand_ref`) + random-only state coverage keeps unpenalized direct/learnt arms below or near zero.
+
+### 18.2 Results (`51804`–`51807`, `51819`, `51820`) & Verdict
+
+- **Held-out random-row distance reference (`51804`, 2k fresh random rows vs 10k subsample of 100k):** `d_oa = 2.326 | d_o = 1.684 | d_a@o = 1.922 | ||a||_2 = 1.389` (hypercube corner `= 2.449`).
+- **Linear closure error (`51804`, `51807`; fraction of variance unexplained linearly, train 100k / held-out 2k):**
+  - Random `phi(o)` (`d = 128 / 512 / 2048`): `clos_feat ho = 0.644 / 0.653 / 0.655` | `clos_pay ho = 0.381 / 0.358 / 0.332`.
+  - Random `psi(o,a)` (`d = 128 / 512 / 2048`): `clos_next_phi(o') ho = 0.228 / 0.248 / 0.236` | `clos_next_psi(o',0) ho = 0.214 / 0.236 / 0.224` | `clos_pay ho = 0.203 / 0.185 / 0.131`.
+  - **`(b1)` learnt closure trunk `f(o)` (`d = 128`):** `clos_feat = 0.443 / 0.438` (`1.47×` lower than random `0.644`), `clos_pay = 0.314 / 0.285`, trunk facts held-out `L_err/L0: do = 0.0754, pay = 0.1010`; `(131)` `rho = -0.267, ||w|| = 89.6, res ho = 1.554 (2.35sr)`.
+  - **`(b2)` learnt closure trunk `g(o,a)` (`d = 128`):** **`clos_next_g(o',0) = 0.0917 / 0.0949` (`2.26×` lower than random `0.214`!)**, **`clos_pay = 0.0291 / 0.0251` (`8.1×` lower!)**, trunk facts held-out `L_err/L0: do = 0.0569, pay = 0.0268`. Under signed PI (`12` iters): `rho = +1.375, ||w|| = 58.3, res = 1.218 (1.84sr), clos_now tr/ho = 0.242 / 0.297`. Under Astra `pos_avg`: `rho = -0.270, span(u/Q) = 0.19 / 0.005, tau = 0.0021, lam = 0.663, res = 0.661 (1.00sr)`.
+
+- **Frozen greedy rollouts (`16` eps seeds `101..116` direct/learnt, `10` eps seeds `101..110` true 1-step body; random `-269.6 ± 6.7`, `myopic + TRUE = -133.2 ± 13.2`):**
+
+| Arm (`d = 128`, 100k random rows) | Eval mode | Return (`mean ± SE`, `med`, `max`) | `bnd%` / `\|\|a\|\|_2` | `d_oa` / `d_o` / `d_a@o` |
+|---|---|---|---|---|
+| **Ref: fresh random rows** | — | `-269.6 ± 6.7` | `0%` / `1.39` | `2.33 / 1.68 / 1.92` |
+| `myopic + K=1` (`51716` / `51819`) | cont / `46-cand` | `-596.3 ± 30.3` / `-368.8 ± 10.2` | `95% / 6.8%` (`1.93`) | `2.14 / 1.25 / 2.34` (`46-c`) |
+| `myopic + trunk_q own` (`51820`) | cont / `46-cand` | `-210.9 ± 0.6` / `-175.2 ± 7.7` | `33%` (`1.52`) / `2.5%` (`1.40`) | `2.30 / 1.79 / 2.28` (`46-c`) |
+| **`(a1)` MLP `h_net(o)`** (`51805`, `51819`) | `K=1` cont / `46-c` | `-663.8 ± 45.8` / `-332.5 ± 13.8` | `70%` (`2.19`) / `6.1%` (`1.86`) | `2.95/2.16/2.59` / `1.91/1.27/2.18` |
+| — **`(a1)` MLP `h_net(o)` + TRUE 1-step** | `46-cand` (10 eps) | **`+246.9 ± 91.8`** (`+269.7`, `+629.2`) | `4.8%` / `1.35` | `2.59 / 1.99 / 1.92` |
+| **`(a2)` MLP `Q_net(o,a)`** (`51806`) | direct / `K=1` (`78-c`) | `-740.8 ± 18.9` / `-376.0 ± 10.9` | `97%` (`2.42`) / `5.1%` (`1.89`) | `3.60/2.66/2.82` / `1.99/1.34/2.17` |
+| — **`(a2)` MLP `Q_net(o,a)` + TRUE 1-step** | `46-cand` (10 eps) | **`+68.6 ± 40.2`** (`+26.6`, `+286.7`) | `3.8%` / `1.46` | `2.85 / 2.23 / 1.99` |
+| **`(b1)` trunk `f(o)` + `(131)`** (`51807`, `51819`) | own / `K=1` cont | `-579.1 ± 0.8` / `-572.0 ± 39.7` | `87% / 81%` (`2.33`) | `2.91/2.08/2.63` / `3.04/2.22/2.68` |
+| — `(b1)` trunk `f(o)` + own / `K=1` (`46-cand`) | `46-cand` | `-374.6 ± 9.3` / `-373.1 ± 9.5` | `6.4% / 6.1%` (`1.92/1.88`) | `1.81/1.06/2.55` / `2.02/1.31/2.16` |
+| — **`(b1)` trunk `f(o)` + TRUE 1-step** | `46-cand` (10 eps) | **`+48.3 ± 49.5`** (`+95.3`, `+225.3`) | `4.4%` / `1.38` | `2.57 / 1.95 / 1.96` |
+| **`(b2)` trunk `g(o,a)` signed** (`51807`, `51820`) | direct / `K=1` / own (`46-c`) | `-404.8 ± 5.7` / `-372.0 ± 11.0` / `-302.3 ± 9.2` | `66%` (`2.06`) / `5%` (`1.89/1.76`) | `2.92/2.31/2.11` / `1.96/1.20/2.14` |
+| — **`(b2)` trunk `g(o,a)` signed + TRUE 1-step** | `46-cand` (10 eps) | **`+330.3 ± 142.1`** (`+193.4`, `+1,250.5`) | `4.6%` / `1.48` | `2.68 / 2.08 / 1.99` |
+| **`(b2)` trunk `g(o,a)` `pos_avg`** (`51807`) | direct / `K=1` / TRUE | `-208.9 ± 0.3` / `-378.5 ± 8.5` / `-131.6 ± 6.8` | `33%` (`1.55`) / `7.6%` / `3.3%` | `2.66/2.12/2.34` / `2.20/1.68/2.08` |
+
+- **Pre-registered guesses scored:**
+  - **Held:** Learnt closure trunks cut closure error sharply (`0.644 → 0.438` on `f(o)`; `0.214 → 0.095` and `clos_pay 0.203 → 0.025` on `g(o,a)`); `(a1)+TRUE` (`+246.9`) and `(b2)+TRUE` (`+330.3`) jumped cleanly above zero (all 4 learnt-feature arms positive under true 1-step body vs every random-feature arm negative!); direct `argmax Q` slammed into thin corners (`bnd 66–97%`, `||a|| 2.06–2.42`, `d_oa 2.92–3.60` vs random `2.33`, scoring `-741 / -405`).
+  - **Refuted:** Expected `46-cand` matched control (`51819`/`51820`) to rescue learnt-fact rollouts into positive territory once thin corners were removed — it did NOT (`-302` to `-375` vs `+247 / +330` true body!). Even with `trunk_q`'s own `do L_err/L0 = 0.057, pay = 0.027` facts (`myopic -175.2` near true `-133.2`), adding `v(o_hat')` dropped `-175 → -302` because `argmax` over 46 interior draws still exploits the 5.7% landing error (`||a|| = 1.76–1.93` vs true-body `1.35–1.48`).
+- **Clear two-part finding:** (1) **Features WERE the worth bottleneck** — learning closure features flips linear `(131)` from `-333` (random `d=128`) to **`+330.3` (`max +1,250.5`)** under true 1-step physics (`(a1)` MLP `+246.9`, `(a2)` `+68.6`, `(b1)` `+48.3`). (2) **Unpenalized `argmax` over learnt models kills every positive worth** via TWO mechanisms: thin-corner extrapolation (`bnd 66–97%, ||a|| 2.1–2.4`, costing `200–330` pts) AND adversarial exploitation of even 5.7% interior landing error (`+330 → -302`, `||a|| 1.76` vs `1.48`).

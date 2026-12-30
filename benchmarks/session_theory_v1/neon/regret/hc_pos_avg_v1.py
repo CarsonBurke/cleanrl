@@ -44,6 +44,7 @@ class Args:
     n_eval_eps: int = 5
     lambda0: float = 1.0
     seed: int = 1
+    varq_only: bool = False     # fast exact Var(Q), Cov(Q,e), span(Q_greedy) audit (no rollouts/signed SVD)
 
 
 @torch.no_grad()
@@ -297,9 +298,11 @@ def main(args: Args):
         u_val32 = u_val64.to(F32)[None, :]
 
         if it in (0, 1, 2, 4, 9, 14, args.n_pi - 1) or mean_da < 1e-3:
-            # Exact Bellman residual & mapping bias price E_i[Var_{j~b_i}(u_j)] over all 100k rows
+            # Exact Bellman residual, Var(Q), Cov(Q, e), span(Q_src), span(Q_greedy), mapping bias over all 100k rows
             sq_res = 0.0
             var_u_sum = 0.0
+            q_sum = 0.0; q2_sum = 0.0; qe_sum = 0.0; e_sum = 0.0
+            qn_min, qn_max = 1e30, -1e30
             q_min, q_max = 1e30, -1e30
             u2_64 = u_val64 * u_val64
             for s0 in range(0, N, chunk):
@@ -308,25 +311,42 @@ def main(args: Args):
                 Y_b = torch.softmax(feats_q.psi(ON[s0:s1], a_star[s0:s1]), dim=-1).to(F64)
                 q_c = X_b @ u_val64
                 q_n = Y_b @ u_val64
-                sq_res += float(((R[s0:s1] + q_n - rho_p - q_c) ** 2).sum().item())
+                e_i = R[s0:s1] + q_n - rho_p - q_c
+                sq_res += float((e_i * e_i).sum().item())
+                e_sum += float(e_i.sum().item())
+                q_sum += float(q_c.sum().item())
+                q2_sum += float((q_c * q_c).sum().item())
+                qe_sum += float((q_c * e_i).sum().item())
                 var_i = (X_b @ u2_64) - q_c * q_c
                 var_u_sum += float(var_i.clamp(min=0.0).sum().item())
                 q_min = min(q_min, float(q_c.min().item()))
                 q_max = max(q_max, float(q_c.max().item()))
+                qn_min = min(qn_min, float(q_n.min().item()))
+                qn_max = max(qn_max, float(q_n.max().item()))
             res_p = math.sqrt(sq_res / N)
             bias_price = var_u_sum / N
+            q_mean = q_sum / N
+            e_mean = e_sum / N
+            var_q = max(0.0, q2_sum / N - q_mean * q_mean)
+            cov_qe = qe_sum / N - q_mean * e_mean
+            slope_tq = 1.0 + bias_price / max(var_q, 1e-30)
             tau_val = dobrushin_tau(K_mat)
             smin_p = float(torch.linalg.svdvals(M_pos)[-1].item())
             span_u = float((u_val64.max() - u_val64.min()).item())
             span_q = q_max - q_min
+            span_qn = qn_max - qn_min
             print(
-                f"    POS PI {it+1:2d} ({time.perf_counter()-ti:4.1f}s): rho={rho_p:+.4f} span(u)={span_u:6.2f} span(Q)={span_q:5.2f} "
-                f"da={mean_da:.3f} res={res_p:.4f}({res_p/std_r:.2f}sr) | "
-                f"tau(DY)={tau_val:.4f} min_s(M)={smin_p:.3e} map_bias={bias_price:.4f}",
+                f"    POS PI {it+1:2d} ({time.perf_counter()-ti:4.1f}s): rho={rho_p:+.4f} span(u)={span_u:6.2f} "
+                f"span(Qsrc/Qgry)={span_q:.4f}/{span_qn:.4f} da={mean_da:.3f} res={res_p:.4f}({res_p/std_r:.2f}sr) | "
+                f"tau={tau_val:.4f} min_s={smin_p:.3e} | Var(Q)={var_q:.3e} map_bias={bias_price:.3e} "
+                f"Cov(Q,e)={cov_qe:.3e} E[e]={e_mean:+.2e} ratio={bias_price/max(var_q,1e-30):.1f}x slope={slope_tq:.1f}",
                 flush=True,
             )
             if mean_da < 1e-3 and it >= 2:
                 break
+
+    if args.varq_only:
+        return
 
     # 3. Frozen greedy rollouts for Positive Averaging arm (same 5 seeds 101..105!)
     print(f"  --- POS_AVG FROZEN GREEDY ROLLOUTS dim={d} (5 eps, seeds 101..105) ---", flush=True)
