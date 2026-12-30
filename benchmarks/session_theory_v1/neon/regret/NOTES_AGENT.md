@@ -341,6 +341,71 @@ Lead's attack: adding a constant $C$ to every pay changes no best act, so an hon
   - Under `inv_rbar`, `inv_rbar_tilde`, and `inv_rho_tilde`, LSTD `bins`/`u_poly` learn negative `f1` and lose (or sit below `inv_seen` scrambled `+.023`).
 - **Incidental observation (not a worth-of-uncertainty claim):** Plain greedy `inv_rbar base` (zero bonus, zero LSTD, zero noise, shift-invariant to $10^{-15}$, simply shrinking unseen $\hat R$ to running average lived pay $\bar r_t$) hit **`.779 / .781`** on `S=60` (`+.116` over `inv_seen base`, beating tuned softmax `.737`) and **`.294 / .292`** on Case 4 (`+.105 / +.116`). This is NOT learned worth of uncertainty — it is a shift-invariant optimistic prior (assuming untried acts equal current running average pay $\bar r_t$, which rises above the mean of random acts once good acts are found).
 
+---
+
+## 8. Attack on "Untried = Running Average Pay" (`inv_rbar`) & "Unknown = $\rho$" (`8703741f`)
+
+Lead's reading: `inv_rbar` is **optimism by selection** (untried acts are believed to pay the running average earned by chosen acts, which rises above the true mean of untried acts as choices improve). It is shift- and scale-invariant with zero extra parameters, **and it is a false belief**.
+
+### 8.1 Pre-registered Rival Predictions (Written Before Launching Any Run)
+1. **Question 1 — Where `inv_rbar` wins vs where it LOSES (`rbar_grid_v1.py`):**
+   - *Exact scale invariance (`×0.1, ×1, ×10`):* `inv_rbar`, `inv_rho`, `inv_seen`, and seen-pay quantiles are invariant to `< 1e-12` under positive pay rescaling (confirmed numerically).
+   - *Wins:* On `S=60, A=3` (`g=.9/.99`), `S=60, A=10`, and **most-acts-worse-than-average** (`Exp(1)-1`, rare jackpots `10% +3 / 90% 0`), `inv_rbar` beats `inv_seen` decisively (`+.10` to `+.25`), beats best tuned hindsight softmax on `S=60, A=3`, and tracks the best fixed seen-pay quantile (`q75–q90`).
+   - *LOSES #1 — Small bodies (`S=6, A=3` and `S=6, A=10`, `g=.9/.99`):* With only 18–60 pairs over 2000 turns, `inv_rbar` stops exploring a state as soon as its first act exceeds $\bar r_t$, so it **loses** to best tuned hindsight softmax and high fixed quantiles (`q90/q95`).
+   - *LOSES #2 — Most acts better than average (`-(Exp(1)-1)`, rare cliffs `10% -3 / 90% 0`):* `inv_rbar` loses to `inv_seen` or gains near zero, because untried acts carry negative tail risk while most acts are already near the top.
+2. **Question 2 — Post-discovery cost & Ruinous rows (`rbar_ruin_v1.py`):**
+   - *Cost once everything is known (`c >= 1` everywhere):* On noiseless rewards (`k_r → 1e-4`), late-life cost is `~0`. On **noisy** rewards (`y = R + N(0,1)`) with heterogeneous state baselines (`mu_s ~ N(0, 3)`), shrinking low-count suboptimal acts in poor states UP toward $\bar r_t$ pulls them above optimal acts, causing persistent re-pulls and measurable late-life loss over `inv_seen`.
+   - *Ruinous row #1 — Many-cliffs body (`S=60, A=10` and `S=6, A=20`: 1 act `+1`, 1 act `0`, remaining acts `-10`):* **`inv_rho` is catastrophically ruinous** (keeps stepping into `-10` cliffs whenever a state plays `0 < rho`, losing `1–3/turn`!), and **`inv_rbar` loses badly** to `inv_seen` and best tuned softmax (each `-10` cliff brakes $\bar r_t < 0$ temporarily, then as soon as $\bar r_t > 0$ it steps into the next `-10` cliff!).
+   - *Ruinous row #2 — Heterogeneous state baselines (`S=60, A=10`, `mu_s ~ N(0, 3)` + `eps ~ N(0, 1)`):* `inv_rbar` and `inv_rho` over-explore poor states and under-explore rich states, **losing decisively** to best tuned hindsight softmax (and `inv_seen` + softmax).
+3. **Question 3 — Derivation vs Coincidence ("unknown = $\rho$" in average pay):**
+   - **Verdict: COINCIDENCE (zero-prior shrinkage on global-centered pay $\tilde R = R - \rho$), NOT a derivation from Bayes / the one objective.**
+   - *Smallest separating body (`S=2, A=2`, deterministic alternation `s_hi <-> s_lo`):* `s_hi: (+10, +100)`, `s_lo: (0, -100)`, `opt = +50.0`. Both `inv_rho` and `inv_rbar` see $\rho = \bar r = +5$ after visiting `a_0` in both states, so they **ALWAYS** jump into the `-100` trap in `s_lo` (`0 < +5`) and **NEVER** try the `+100` jackpot in `s_hi` (`+10 > +5`), suffering **linear regret `45/turn` forever** (pay `+5.0` vs `+50.0`)!
+   - *Separating `inv_rho` from `inv_rbar` (`S=2, A=10`: `s_hi = +10`, `s_lo: a0=0, a1..a9=-100`, and `S=1, A=10`: `a0=+1, a1=+2, a2..a9=-50`):* `inv_rho` steps into all cliffs immediately; `inv_rbar` self-brakes after one cliff (missing `+2` forever on `S=1`, and spacing out cliffs on `S=2`).
+
+### 8.2 Results (`mlq` jobs `51199`–`51204`, `51215`–`51217`, CUDA)
+
+#### Q1 — Grid, Scaling, and Skews (`rbar_grid_v1.py`, `T=2000, n=50`, pay/scale)
+
+- **Exact scale invariance verified (`scale ∈ {0.1, 1.0, 10.0}`):** `max|Δ(pay/scale)|`: `seen 5.55e-16`, `rbar 1.22e-15`, `rho 9.99e-16`, `q90 7.77e-16` (`S60_A3_g90` gave `+.7788` identically at `0.1` and `10.0`).
+
+| Body (`opt`) | `seen` | `rbar` (`Δseen`) | `rho` | Best `q` (`q*`) | `sm_best` | `rbar - sm` / `rbar - q*` |
+|---|---|---|---|---|---|---|
+| `S6, A3, g=.9` (`1.015`) | `.824` | `.951` (`+.127`) | `.962` | **`.996`** (`q95`) | `.982` | `-.031` / `-.045` |
+| `S6, A3, g=.99` (`1.018`) | `.821` | `.949` (`+.128`) | `.961` | **`1.002`** (`q90`) | `.984` | `-.035` / `-.053` |
+| `S6, A10, g=.9` (`1.591`) | `.898` | `1.443` (`+.545`) | `1.505` | **`1.510`** (`q95`) | `1.433` | `+.009` / `-.067` |
+| `S6, A10, g=.99` (`1.592`) | `.911` | `1.441` (`+.530`) | `1.510` | **`1.511`** (`q95`) | `1.446` | `-.005` / `-.070` |
+| `S60, A3, g=.9` (`0.885`) | `.663` | `.779` (`+.116`) | `.800` | **`.805`** (`q90`) | `.738` | `+.041` / `-.027` |
+| `S60, A3, g=.99` (`0.885`) | `.664` | `.781` (`+.117`) | `.800` | **`.807`** (`q90`) | — | — / `-.027` |
+| `S60, A10, g=.9` (`1.531`) | `.755` | `1.102` (`+.347`) | `1.134` | **`1.193`** (`q90`) | `.985` | `+.118` / `-.090` |
+| `S60, A10, g=.99` (`1.531`) | `.753` | `1.097` (`+.344`) | `1.133` | **`1.197`** (`q90`) | `1.017` | `+.080` / `-.100` |
+| `S60, A3, pos_skew` (`.884`) | `.684` | `.765` (`+.081`) | `.778` | **`.787`** (`q95`) | `.721` | `+.044` / `-.022` |
+| `S60, A3, neg_skew` (`.673`) | `.528` | `.603` (`+.075`) | `.617` | **`.620`** (`q75`) | `.575` | `+.028` / `-.017` |
+| `S60, A3, rare_jackpot` (`1.055`) | `.915` | **`.925`** (`+.010`) | `.922` | `.905` (`q95`) | — | — / `+.020` |
+| `S60, A10, pos_skew` (`1.988`) | `.958` | `1.396` (`+.438`) | `1.467` | **`1.502`** (`q95`) | `1.203` | `+.193` / `-.106` |
+| `S60, A10, neg_skew` (`.899`) | `.550` | `.712` (`+.162`) | `.678` | **`.750`** (`q75`) | — | — / `-.038` |
+
+- **Verdict on Q1:** Lead's reading ("optimism by selection") is confirmed. `rbar` beats `seen` on every homogeneous body (`+.075` to `+.545`, including `neg_skew`, where my loss prediction failed) and beats `sm_best` on large homogeneous bodies (`+.028` to `+.193`), **but** loses to `sm_best` on small `S=6, A=3` (`-.031 / -.035`) and **loses to fixed high seen-pay quantiles (`q75/q90/q95`) on 12 of 13 homogeneous rows** (`-.017` to `-.106`).
+
+#### Q2 — Cost Once Known & Ruinous Rows (`rbar_ruin_v1.py`, jobs `51204`, `51215`–`51217`)
+
+- **Q2a — Once everything is known (`c ≥ 1` prefill, `T=4000`, `S=6, A=3`):**
+  - Noiseless: **zero cost** (`seen = rbar = rho = q90 = +1.0046`, `late = +1.0061`, `Δ = 0.0000`).
+  - Noisy (`noise = 1.0`): **no penalty — slight gain** (`homogeneous`: `rbar +.949` v `seen +.930`, `Δ = +.019 ± .007`; `heterogeneous mu_s ~ N(0,3)`: `rbar +1.932` v `seen +1.894`, `Δ = +.038 ± .035`, `Δlate = +.052`, `rbar - sm = +.012`). Optimistic shrinkage rescues good arms that took one unlucky noisy draw; my noisy-hetero post-discovery loss prediction failed.
+- **Q2b — Ruinous rows (`n=25, T=2000`):**
+  - **`Q2b_manycliffs_S60_A10`** (1 `+1`, 1 `0`, 8 cliffs `-10`, `opt=+1.00`): `seen -.331`, `rbar -.344` (`Δ = -.013`, self-braked because cliffs drove `rbar < 0`, beat `sm_best -.400`), **`rho -1.673` (`Δ = -1.342 ± .020`, `tried 1.00` — RUINOUS!)**, **`q90 -1.635` (`Δ = -1.304`, `tried .99` — RUINOUS!)**.
+  - **`Q2b_manycliffs_S6_A20`** (`S=6` small enough that finding `+1` pays off over `T=2000`): `seen -2.803` (`tried .26`), `rbar +.314` (`+3.12`), `rho +.397` (`late +.997`), `sm_best -.112`.
+  - **`Q2b_hetero_S60_A10`** (`mu_s ~ N(0,3) + eps`, `opt=+1.835`): `seen +.377`, `rbar +.639` (`+.262`), **`rbar` LOSES to `sm_best +.713` (`-.074 ± .038`)**, `q90 +.930`, `rho +1.056`.
+
+#### Q3 — Derivation vs Coincidence & Smallest Separating Bodies (`rbar_ruin_v1.py`, job `51215`)
+
+- **Verdict: COINCIDENCE, not a derivation from the one objective.** In average pay, $h(s) = \max_a [(R(s,a)-\rho) + P h(s)]$ measures a *state's* excess pay over global $\rho$; setting an untried pair's excess pay to $0$ ("unknown = $\rho$") conflates state wealth with action novelty and ignores cliff costs and remaining life.
+- **Smallest separating bodies:**
+  1. **`S=2, A=2` alternating (`s_hi: +10/+100`, `s_lo: 0/-100`, `opt=+50.0`, fixed ties):** Separates both exact `unknown = rho` and `unknown = rbar` from Bayes (`sm_best +49.82`). After seeing `a_0` in both states, exact $\rho = \bar r = +5$, so in `s_lo` (`0 < +5`) they jump into `-100`, and in `s_hi` (`+10 > +5`) they **never try `+100`**, getting **`+4.95` (`late +5.00`) vs `opt +50.0` (`-45/turn` linear regret forever!)**. *(Code note: 1-step-lagged `rho_{t-1}=+10` at `t=2` broke the tie and hit `+49.86`; exact current fixed-point `rho_2 = +5` traps at `+5.0` identically to `rbar`.)*
+  2. **`S=2, A=10` alternating (`s_hi: +10`, `s_lo: 0` + 9 cliffs `-100`, `opt=+5.0`):** Separates `rho` from `rbar` — at `T=100`, `seen = +4.00` (1 cliff), `rbar = +2.00` (`Δ = -2.00`, 3 cliffs — self-brakes when `rbar < 0` then re-triggers), **`rho = -4.00` (`Δ = -8.00`, all 9 cliffs immediately!)**; by `T=2000`, both `rbar` and `rho` hit all 9 cliffs (`+4.55` vs `seen +4.95`, `Δ = -0.40`).
+  3. **`S=1, A=10` bandit (`+1, +2, 8×-50`, `opt=+2.0`):** `rbar` freezes after cliffs and misses `+2` (`+1.43`, `late +1.52`, same as `seen`), whereas `rho` pays all 8 cliffs then finds `+2` (`+1.76`, `late +2.00`).
+
+
+
 
 
 
