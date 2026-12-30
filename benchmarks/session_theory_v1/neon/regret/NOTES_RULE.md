@@ -766,3 +766,203 @@ $$
 Its next-payment mean squared error is $32/27$, compared with $1$ for the long mean and $24/25$ for the correct predictor. All values are for the same stationary record law. The lag-two covariance of differences is $-\rho(1-\rho)^2$, nonzero where the independent random-walk model requires zero. This exposes misspecification on lived rows, not a unique physical cause. The scales identify the drift and noise of their assumed model only when its conditional equations hold.
 
 [SharedCertainty.lean](SharedCertainty.lean) checks contraction and the directional price, the relative-risk inequality from weighted Cauchy, noncommuting precision gaps, strict ordering of the cycle factors, and the stationary error calculation from its moment equations. The open-set proof, full matrix comparisons and statistical arguments are by hand.
+
+## Whole agent after 345, rival predictions before calculation
+
+* I predict only a boundary if the true relative value is kept fixed in the accounting, plus the sum of nonnegative act deficits and a martingale. Using the **moving** value alone will add a transport term at every write. I expect the sum of squared *errors on taken acts* alone to fail even when zero. For smooth strongly concave pay the right errors should be slope errors on the taken acts, not errors in their levels.
+* I expect a nontrivial positive result on controlled bodies with random visits and exact linear facts. On genuinely noisy stationary facts I suspect the learned-drift rule can miss even the square-root benchmark despite coverage. I will distinguish a certificate on the actual adaptive gains from a design-only claim.
+* I predict one state and one unknown coefficient suffice for a nonsymmetric trap at a **nonzero** effort. I also expect a direct leakage check in the network score, and that even the sign of the inferred drift can depend on the coordinates used for the weights.
+
+**Rival before checking stationary noisy control.** Even if the inferred drift is only $O(t^{-1/2})$, one can perhaps show coefficient errors of order $t^{-1/8}$ by bounding the response of the fitted facts to martingale noise on the same life. That is too slow for a general quadratic gap to cost only $\sqrt T$. It should suffice for strict decision margins, and may be sharp for smooth controls. I will seek a rate certificate computed from the gains and actual inputs, and an explicit input class implying it.
+
+**Sharper rival for the matrix bound.** Products of the actual precision contractions may have bounded total variation in reverse time even when their directions rotate. Their norm envelope should sum to at most a constant times the present smallest precision under fixed-window coverage. The obstruction I anticipate is a large one-step variance increase washing out the beginning of a window. I will charge those windows to geometric decay instead of assuming a fixed lower gain.
+
+**Rival for smooth controls.** On a one-dimensional constant coefficient with direct bounded noisy measurements I predict a sharper lower bound than the previous $\sqrt T$. Freezing only the scales in the last order $t^{1/4}$ observations for the purpose of comparing two reads on the same data should show that the injected variance sticks around, costing at least order $T^{3/4}$. No physical drift or missing inputs are needed.
+
+## Charging the whole acting reader
+
+Let the true average-pay pair satisfy $\rho+h(s)=\max_a [q(s,a)+P_{sa}h]$, with bounded $h$, where $q$ is mean pay and $P_{sa}h$ is the conditional mean of the next value. The representative of a relative value is arbitrary. Write $F=q+Ph$, $\hat F_t=\hat q_t+\hat P_t\hat h_t$ before acting and $a_t$ a maximizer of that read. Let $a_t^*$ denote a true maximizer at the actual state **for the proof only**. Set $\Delta_t=\rho+h(s_t)-F(s_t,a_t)\ge0$. Along the actual path
+$$
+ T\rho-\sum_{t=1}^T r_t
+ =h(s_{T+1})-h(s_1)+\sum_t\Delta_t-\sum_t\xi_t,
+ \quad \xi_t=r_t+h(s_{t+1})-F(s_t,a_t).
+$$
+The last sum is a martingale, zero in expectation but not generally small on a single sample path. Against any comparator on the same body from the same start, including the full Bayes learner, the expected shortfall is at most $\operatorname{span}(h)+\sum\mathbb E\Delta_t$. This bound first conditions on the body, then averages. Different policies need not visit the same states.
+
+**Which error pays.** Write $e_t=\hat F_t-F$. Then exactly
+$$
+ \Delta_t=e_t(s_t,a_t)-e_t(s_t,a_t^*)-
+       [\hat F_t(s_t,a_t)-\hat F_t(s_t,a_t^*)].
+$$
+A common offset costs nothing. With a differentiable true $F$ that is $\mu$-strongly concave on a convex act set and a differentiable fitted score, first-order optimality for the read and completion of the square give
+$$
+  \Delta_t\le \|\nabla_a e_t(s_t,a_t)\|^2/(2\mu).
+$$
+Only the slope at the taken act enters this bound. Neither the true slope nor the missed alternative is in general observed. The score error decomposes as
+$e_t=(\hat q_t-q)+(\hat P_t-P)h+\hat P_t(\hat h_t-h)$.
+An error in the moving value can thus cost pay **at each use**. It does not disappear when one-step facts on the chosen act are exact.
+
+**What happens when one telescopes the estimated values.** Let $\hat\rho_t$ be the estimated rate, $b_t=\hat\rho_t+\hat h_t(s_t)-\hat F_t(s_t,a_t)$ the solution residual, and $l_t=r_t+\hat h_t(s_{t+1})-\hat F_t(s_t,a_t)$ the actual combined miss. On every path
+$$
+ \begin{split}
+ T\rho-\sum r_t={}&\sum_t(\rho-\hat\rho_t+b_t-l_t)
+ +\hat h_T(s_{T+1})-\hat h_1(s_1)\\
+ &+\sum_{t=2}^T [\hat h_{t-1}(s_t)-\hat h_t(s_t)] .
+ \end{split}
+$$
+Only the endpoints are paid once. Every write appears in the last sum. It can cancel large apparent rate errors and is not a nonnegative forgetting bill. Normalize the values at a common reference to interpret that sum. A change of origin moves terms between it and the endpoints. Setting $b_t=0$ presupposes that the facts actually admit a solved equation. Arbitrarily fitted transitions need not do so. These are identities for accounting, not instructions to plan in a fitted body.
+
+## A certificate on the lived rows, including compressed gains
+
+Suppose the world facts used in the read admit the one-turn regression $y_i=\Theta^T x_i+\epsilon_i$ with bounded predictable features and bounded martingale noise, including zero noise. Known terms can be subtracted first. A changing actor is allowed. Write the actual mean update as $m_i=m_{i-1}+K_i(y_i-m_{i-1}^Tx_i)^T$, $K_i=G_i x_i$, before or after fitting scales as implemented. Define $F_i=I-K_i x_i^T$, $\Phi_{tj}=F_t\cdots F_{j+1}$, $W_{ti}=\Phi_{ti}G_i$ for $1\le i\le t$ and **$W_{t0}=0$**. In particular $\Phi_{tt}=I$. Then
+$$
+ m_t-\Theta=\Phi_{t0}(m_0-\Theta)+
+   \sum_{i=1}^t(W_{ti}-W_{t,i-1})\sum_{j=i}^t x_j\epsilon_j^T .
+$$
+This is summation by parts after expanding the actual updates. Future factors can depend on earlier noise. One cannot treat the final coefficients as predictable. Instead bound all unweighted intervals simultaneously. By the bounded martingale inequality on each entry and a union bound, for fixed $t$ outside probability $O((t+1)^{-3})$,
+$$
+ \|m_t-\Theta\|_F \le \|\Phi_{t0}\|\,\|m_0-\Theta\|_F+
+ C\sqrt{\log(t+2)}\,\underbrace{\sum_i \|W_{ti}-W_{t,i-1}\|\sqrt{t-i+1}}_{B_t}.
+ \tag{4}
+$$
+For example the scalar exponential-moment bound for increments bounded by $b$ gives tails $2\exp[-u^2/(2b^2(t-i+1))]$ before the union bound. Constants may depend on dimension. The contraction and $B_t$ are functions of the actual input and gain record, independent of unobserved true coefficients in their computation. They can be audited backward on the given life. They need not fit in the agent itself. The certificate remains valid for harmonic truncation, estimated scales, nonsymmetric gain operators and current-row updates. Generalizations that control only the paid contrasts can premultiply the same factors by the desired read map.
+
+To turn (4) into pay, suppose in a neighborhood of the truth that the span over actions of the score error is at most $L_0\|m_t-\Theta\|_F$ uniformly in visited states, with bounded true deficits everywhere. This is a condition on the body's value equation as well as on the features. For instance if the true transition laws across state-act pairs have total-variation diameter $\beta<1$, and the fitted one-step operator on the fitted bounded value differs from the true one by at most $c\|m_t-\Theta\|_F$, span contraction gives
+$\operatorname{span}(\hat h-h)\le2c\|m_t-\Theta\|_F/(1-\beta)$.
+Indeed subtract the two maximized equations, using that the differences of maxima lie between the minimum and maximum of the pointwise differences. The same bound controls action contrasts of the score error. Bounded fitted spans locally follow, for example, for stochastic fitted kernels whose diameters stay below one by a fixed amount. Under bounded derivatives of the features and kernel in the act, the corresponding local slope bound gives the squared estimate above. A flat or ill-conditioned value solve is not covered merely by good observed predictions.
+
+With $b_t^*$ denoting the right side of (4), the expected loss contribution at turn $t+1$ is controlled by $b_t^*$ for unrestricted actions and $(b_t^*)^2$ for strongly concave scores (plus the bounded exceptional contribution, with the small-error neighborhood handled by increasing constants). For finitely many actions with a uniform positive gap to suboptimal ones it is zero whenever $b_t^*$ is small enough. In particular, if the certificate decays like any negative power with bounded deterministic constants, or random constants of all finite moments, then **the expected total number of mistakes is finite** under the gap assumption. The latter follows from Markov's inequality at a sufficiently high power. There is no assertion that a declining error in predicting the lived pay by itself is such a certificate.
+
+### When a body supplies the certificate
+
+Here is a sufficient result for the **actual learnt scales** rather than an assumption of true stationary certainty. It covers the full precision recursion, hence also the harmonic write at $r=M-1$ and bodies where truncation is exact. The observable test (4) applies separately at smaller budgets. First take fixed feature dimension $M$, bounded inputs with norms bounded away from zero and the stationary linear facts above. Assume bounded fresh noise with constant positive conditional mean squared norm per output (correlation between outputs is allowed). Pool the 343 balances across outputs. Use an initially positive finite precision. Assume throughout that fitted measurement variances are positive and that their reciprocals have bounded moments of every order uniformly over time. A sufficient start condition avoiding this extra tail assumption is discussed below.
+
+Condition on a fixed body with finite initial error. Noise centering and constant pooled energy hold conditional on the past and current input. Integration over bodies requires integrable bounds. For clarity take a fixed integer $L$ and $\kappa>0$ with
+$\sum_{i=j+1}^{j+L}x_ix_i^T\succeq \kappa I$ at every time. Both these quantities can be assessed on lived inputs. Under this hypothesis the projection and tangent errors in 343 are uniformly bounded by the block contraction proof because the shocks are bounded. Consequently the accumulated centered balances have bounded martingale differences. For every $\epsilon>0$, the fitted scalar drift $d_i$ and measurement variance $r_i$ satisfy
+$$
+  d_i\le C_\epsilon i^{-1/2+\epsilon},\qquad
+  |r_i-r_{i-1}|\le C_\epsilon i^{-1+\epsilon},\qquad
+  c\le r_i\le C.
+$$
+The constants and $1/c$ have all finite moments. Indeed the martingale tail bound summed over times gives the first estimate, since the true drift is zero. Consecutive ratios of bounded running sums with linearly growing denominators change by $O(1/i)$, also after clipping. The variance approaches a positive constant with summable tails of every polynomial order. Combine this with the assumed inverse moments by Hölder and summing the exceptional contributions. For the code's positive fractional floor, if at least one initial normalized squared miss has a deterministic positive lower bound on the first row, then $1/r_i\le C i$ before concentration, which suffices for that same argument. This is a condition on a run, not a new floor. For 343's uncluttered projection with no positive lower floor, exact zeros need a defined covariance update; the positive-precision proof here does not cover those singular steps.
+
+Write $A_i$ for precision **after** observation $i$ and before its predicted drift, $D_i=(I+d_iA_i)^{-1}$, $X_i=x_ix_i^T/r_i$. Then
+$$
+ A_{i+1}=D_i A_i+X_{i+1},\quad
+ W_{ti}=A_t^{-1}D_{t-1}\cdots D_i/r_i,\quad
+ \Phi_{t0}=A_t^{-1}D_{t-1}\cdots D_1 A_0
+$$
+with $A_0$ the initial prediction precision. These are algebraic identities, including when the scale was fitted using the present miss. Set $l_i=\lambda_{\min}(A_i)$, $u_i=\lambda_{\max}(A_i)$, $\alpha_i=1/(1+d_i l_i)$, $b_i=\prod_{j=i}^{t-1}\alpha_j$ for this terminal $t$. Then
+
+1. **Conditioning.** $u_t\le C(1+l_t)$. Indeed let $a_i=\prod_{j=i}^{t-1}(1+d_j u_j)^{-1}$. From the largest eigenvalue recursion $u_t\le u_0+C\sum a_i$, while $A_t\succeq\sum a_i X_i$ by iteration. Since $a_i$ increase to one, full length-$L$ blocks give $l_t\ge c_1(\sum a_i/L-2)$. To see the comparison, each block's minimum weight dominates the preceding block's maximum, leaving at most two boundary blocks.
+2. **Growth.** $l_t\ge c_2 t^{1/4-\epsilon}$ for large $t$. Start a comparison precision at zero $m=\lfloor t^{1/4-\epsilon}\rfloor$ rows from the end. The map $A\mapsto A(I+dA)^{-1}$ preserves positive-semidefinite order by the inverse identity (extend to singular matrices by continuity). The comparison has maximum eigenvalue at most $Cm$. Thus every row in that tail retains weight at least $\exp(-Cm^2\max d_i)$ where the maximum is over that tail. The exponent is bounded since $d_i\le C_\epsilon t^{-1/2+\epsilon}$ there. For all $t$ beyond a polynomial in the random constants the exponent has magnitude at most one. Apply coverage. This argument also gives a time-uniform positive lower bound on $l_i$ with inverse of all finite moments, by using the last fixed $L$ rows and the finite prior for shorter prefixes.
+3. **Total effective weight.** $\sum b_i\le C(1+l_t)$. On a block $k+1,\ldots,k+L$, put $b=\prod_{j=k}^{k+L-1}\alpha_j$. Always $l_{k+L}\ge b l_k$. If $b\ge1/2$, in fact $l_{k+L}\ge b l_k+c_3$. Start the block comparison at $l_k I$ and propagate a scalar baseline $s_{j+1}=s_j/(1+d_js_j)$, $s_k=l_k$. The excess above $s_jI$ is positive and has norm at most $CL$. Under prediction an excess eigenvalue $u$ becomes $u/[(1+d_js_j)(1+d_j(s_j+u))]$. All factors have a common lower bound over this fixed block since $d_js_j\le d_jl_j\le1$ and $d_j$ is bounded. The accumulated excess is therefore bounded below by a multiple of the block Gram. Also $s_{k+L}\ge b l_k$. Iterating the good-block additions bounds the sum of the terminal weights of good blocks by $l_t/c_3$. The terminal weights of the other blocks sum to at most two, since every such block halves the earlier weights. Charging at most $L$ rows to each terminal weight proves the claim.
+4. **Variation.** The norm of $I-D_i$ is at most $C(1-\alpha_i)$ by the conditioning bound. Consecutive backward products therefore differ in norm by at most $C(b_{i+1}-b_i)$, meaning the norm of their difference. Treat the first weight as a jump from zero. The weighted sum of those jumps with factors $\sqrt{t-i+1}$ is at most $C\sqrt{\sum b_i}$ by Cauchy and telescoping. Variation of $1/r_i$ contributes at most $C\sqrt{t}\sum b_i i^{-1+\epsilon}$ before multiplication by $A_t^{-1}$. Since the weights increase and $i^{-1+\epsilon}$ decreases, this is at most $C_\epsilon t^{-1/2+\epsilon}\sum b_i$ by the reversed sum inequality. Hence
+$$
+ B_t\le C_\epsilon(l_t^{-1/2}+t^{-1/2+\epsilon}),\qquad
+ \|\Phi_{t0}\|\le C/l_t .
+$$
+
+Thus for arbitrarily small fixed $\epsilon>0$ the fact error is $O(t^{-1/8+\epsilon})$ outside summably rare events, with random prefactors having all finite moments. This costs **bounded expected total shortfall** on finite-action bodies with uniformly separated best and inferior scores and the stated stable read. The same proof bounds total loss by $O(\sqrt T)$ when the smallest positive gap at the actual state has lower tail at most $C u^\alpha$ at argument $u$, uniformly in time, for any $\alpha>3$. Indeed on a high-probability event the deterministic error threshold can be taken $t^{-1/8+2\epsilon}$ by using sufficiently high moments. A mistake then both requires a gap below the threshold and costs at most that threshold. Choose $\epsilon$ with $(1+\alpha)(1/8-2\epsilon)>1/2$. No independence of gap and read is required.
+
+### Audit of the network read
+
+I read the script and did not run it. In both `net_belief_v1.py` and `lived_rows_v1.py`, each life's 18 labels are divided by their **own full 6000-turn standard deviations before learning**. This gives the update future normalization information. The full-record mean in the denominator alone is an offline scoring convention, but the scale in the update changes effective prior units, pooled noise, slopes and baselines. Thus the quoted comparison is on retrospectively scaled rows. Its ranking might or might not survive a strictly causal normalization. The network script also retains a proportional measurement-noise floor throughout.
+
+For a full-row-rank Jacobian $J$ the Cholesky projection with no jitter gives orthonormal rows $Z$. Replacing the single-row projection by $Z^TZ$ and the noise contribution by $r\operatorname{tr}(JJ^T)^{-1}$ is legitimate under isotropic fresh answer errors and an exact linear equation. With correlated error covariance $R$ the noise contraction is $\operatorname{tr}((JJ^T)^{-1}R)$, generally changing with the state. The $10^{-9}$ jitter also makes the orthogonality approximate. None of those facts turns the all-weight tangent equation into an exact observation of a common weight vector.
+
+For any fixed candidate $\theta$, the extra response is $f(\theta,x)-f(m,x)-J(m,x)(\theta-m)$ even with an exact static network and noiseless labels. Its product with the previous tangent is unconstrained. For instance $f(w,x)=w+xw^2$, $\theta=1$, linearization at zero, and a stationary sign $x$ of persistence $1/5$ give exactly the earlier apparent drift $8/25$ in direct units. This is an algebraic example at a fixed linearization, not a prediction of the network trajectory. Also $3120\cdot6000\cdot 0.00014\simeq2621$ is on the scale of an initial squared parameter displacement, which was never measured. A positive estimate there does not by itself diagnose curvature, physical drift or a particular amount of either.
+
+### When the body's luck supplies coverage
+
+A sufficient condition on a bounded design is that the conditional second moment of the next input before the fresh state cue be at least $\kappa I$, for the actual greedy policy. For example it suffices that every measurable choice of one feature from each possible cue has this bound under the next cue law. An act column identical to a linear combination of state columns on the chosen acts fails this test. Motion of the reader helps through the inputs it actually produces. The measurable checks are block eigenvalues on the lived rows and the two factors in (4). No other acts need be evaluated to compute them.
+
+For random coverage the fixed-block proof extends to intervals of logarithmic length. Apply the bounded martingale inequality to each entry of $xx^T$ minus its conditional mean. Each length-$L$ interval fails $\sum xx^T\succeq \kappa L I/2$ with probability at most $C\exp(-cL)$. For a fixed terminal $t$ take $L=C_0\log(t+2)$ rounded up, large enough that all such intervals up to $t$ pass except with probability $O(t^{-4})$. This choice is for the proof only.
+
+With norms bounded above and away from zero, the conditional moment bound gives uniformly bounded moments of every order for both projection vectors by the argument in 341. This uses coverage conditional on the history containing the coefficients and the previous projection vectors before drawing the cue. The empirical bounds on $r_i$ and $d_i$ still hold with arbitrary $i^\epsilon$ slack and prefactors of all finite moments, by bounding high moments of the martingales and summing their polynomial tails. The change in the variance estimate is $O(i^{-1+\epsilon})$ since the individual squared terms are $O(i^\epsilon)$ with such a prefactor.
+
+For the matrix argument, a fixed $L$ needs only polynomial factors in the random constants. In the last $L$ rows a comparison from zero is bounded by $CL I$, so each row retains at least $(1+CL\sup d_j)^{-L}$ of its weight. For growing $L$ instead discard the **analysis** of an initial prefix of length $t^\epsilon$, retaining its actual terminal matrix and mean. On the remaining rows $d_j L^2=o(1)$ uniformly except with probability $O(t^{-4})$, by taking high polynomial moments. Allow the first $2L$ further rows in that prefix so that every later $l_j$ is bounded below by a multiple of $L$ from the preceding block. The conditioning estimate now has $u_j\le C(l_j+L+u_{\rm start}a_{\rm start})$ if restarted, or simply $u_j\le C(l_j+L)$ using coverage on the whole record. Thus $u_j/l_j$ is bounded by random constants with finite moments there. On a good block the excess retention product is at least
+$$
+ \prod_j(1+d_jl_j)^{-2}\prod_j(1+CLd_j)^{-1}
+ \ge \tfrac14\exp(-CL^2\max_j d_j).
+$$
+Here take $C$ bounded by $t^{\epsilon/8}$ on the good event, decreasing the exponent slack in the drift bound if necessary. This yields $c_3$ proportional to $L$ times a positive random constant. Bad blocks still have total terminal weight at most two, so the envelope sum is $O(l_t+L)$. These estimates apply to the suffix. The initial segment contributes at most $O((t^\epsilon+2L)/l_t)$ to the actual error by propagating its information vector with $D_i$ of norm at most one and bounded $x_i\epsilon_i^T/r_i$. The same contribution to (4) can instead be controlled by using (4) on the suffix with this initial error bound. Hence the preceding rate and margin conclusion hold with arbitrarily small exponent slack. All events excluded per terminal time have summable probabilities. This is a sufficient result, not a test of the conditional law from finitely many data.
+
+**A slightly wider condition matters when the state is itself yesterday's landing.** The preceding one-input conditional test may then be impossible. It suffices that some fixed block of consecutive actual inputs has conditional probability at least $p_0>0$ of Gram minimum at least $c_0>0$, given the entire history at block start, uniformly in that history. Group disjoint blocks. Conditional exponential moments of the negative success count are bounded by $(1-p_0+p_0 e^{-u})^n$ at argument $u>0$ for $n$ blocks, giving an exponentially small lower tail at half the expected minimum count. Thus the logarithmic-window argument still works. The product of unforced projection maps contracts in norm by a fixed factor $\gamma<1$ on successful blocks and never expands. Its $L^p$ norm over $n$ blocks is at most $(1-p_0+p_0\gamma^p)^{n/p}$, by the same conditioning. Sum the forced responses by the triangle inequality in $L^p$ to bound the projection error uniformly. For the second vector use Hölder on each product times the first vector's forcing, with exponent $2p$ for each. This proves the needed moment estimates even though the previous projection and the landing may be correlated.
+
+**A controlled example.** States and acts are signs. Let $0<\lambda<1$ and use the actual row $x=(1,s+\lambda a)$. Let the two facts, pay and next sign, have conditional means
+$$
+ b_0+b(s+\lambda a),\qquad p_0+p(s+\lambda a).
+$$
+Take $b\ne0$, $p\ne0$ and the second mean bounded in magnitude by $1-\delta$ for $\delta>0$. For example take a centered independent sign times the square root of one plus the squared second mean as the pay error. The two noises together have constant conditional mean squared norm two. An initial zero forecast of the next sign ensures a nonzero first miss. Any two successive states have opposite signs with conditional probability at least $\delta/2$. On that event the second coordinates differ by at least $2(1-\lambda)$ for **any** acts, giving the required two-row Gram bound by the determinant and a bounded trace. This covers feedback without treating the chosen act as independent of the state. The relative value is $h(s)=u s$, $u=b/(1-p)$, the rate is $b_0+p_0 u+\lambda|u|$ and the act gap is $2\lambda|u|$. The fitted formula is smooth locally. The coverage argument allows arbitrary acts until the solve is well-defined and stable. If the fitted pair is invalid early, the agent must still have a defined read to give an actual trajectory. One slot in two dimensions suffices for exact precision here. With a known additional term $c s a$ in pay, the best act can depend on state. In that case the formula changes to $u=(b+\operatorname{sign}(c)\lambda b)/(1-p-\operatorname{sign}(c)\lambda p)$ whenever $|c|>|\lambda(b+pu)|$ with this new $u$. This follows by matching the constant and sign in $|c s+\lambda(b+pu)|$. The gap is again separated under the strict inequality.
+
+**An alternative check for finite acts.** If the observed fitted gap from the chosen act to the runner-up exceeds the certified bound on the span of score error, the choice is optimal on that event. Otherwise charge at most the span bound, capped by the largest true deficit. This uses only the fitted gap at each visited state and (4), given bounds on the body constants. It does not identify a general unseen comparison from selected pay.
+
+### Why even perfect coverage can miss the square-root target
+
+For the literal 343 balances with proportional floor and no additive constant, let one state pay
+$$
+ a(\theta+\epsilon_i)-a^2/2,\qquad 1\le a\le2 .
+$$
+Use the observed fact $Y_i=(r_i+a_i^2/2)/a_i$ with input one. No alternative outcome is needed. Take $\theta$ in $[1.45,1.55]$, independent equiprobable noise $\epsilon_i=\pm1/4$, initial mean $1.5$ and positive variance. All means stay interior by convexity. Greedy effort is the current mean and its expected deficit is precisely half the squared estimation error. The noise variance is $R=1/16$. This body has a perfectly conditioned design and no physical drift.
+
+By the earlier zero-drift balance, $S_n+2J_n$ divided by $\sqrt n$ converges in law to a centered normal with variance $8R^2$. Only bounded initial and final terms separate the numerator from the sum of $2\epsilon_i(\epsilon_{i-1}-\epsilon_{i-2})$. Also $S_n/n\to 2R$ and $-J_n/n\to R$ in probability. Fix $L=\lfloor t^{1/4}\rfloor$ and $n=t-L$. There is an event **measurable at $n$** of probability bounded below on which
+$$
+ c/L^2\le d_n\le C/L^2,\qquad R/2\le \hat R_n\le2R.
+$$
+Indeed restrict the scaled numerator to a compact subinterval of the positive half-line and the other two ratios to their typical neighborhoods. The proportional lower noise floor is then inactive. Throughout the remaining $L$ rows each fitted scale differs from its value at $n$ by at most $C L/t$ **on every continuation**, by bounded increments of the sums and Lipschitz clipping.
+
+For the proof alone compare the mean on those very rows with the same scalar recursion using the scales at $n$ held fixed, starting at the identical prediction variance and mean. The variance map $PR/(P+R)$ is 1-Lipschitz in each argument. Predicted variances thus differ by $O(L^2/t)$, and gains differ by the same order because measurement variance is bounded away from zero. The means differ at most $O(L^3/t)=O(1/L)$ by nonexpansion and bounded observations. This permits the actual gain to depend on its current noise.
+
+In the fixed-scale comparison the prediction variance is at least $c'/L$ throughout the final half of the interval. Below that level measurements cost at most $2(c')^2/(R L^2)$ in variance while prediction adds at least $c/L^2$. Choose $c'$ small enough that the level is reached by halfway even from zero, and monotonicity prevents crossing back down. Thus gains are at least $c''/L$ there. The total weight of the fresh independent observations in that half is bounded away from zero by the product formula for retained weight. Conditional on the history through $n$ and the body, these comparison weights are deterministic. By Cauchy their squares sum to at least a constant over $L$, giving conditional mean squared error $\Omega(1/L)$. The $O(1/L)$ **root** mean squared difference of the two reads cannot cancel a root error of order $1/\sqrt L$ by the triangle inequality. The event itself has probability bounded below, so summing gives
+$$
+             \mathbb E\sum_{i\le T}\Delta_i=\Omega(T^{3/4}).
+$$
+This strengthens the earlier one-innovation lower bound and applies even to the current-row scales of 343. It is also an excess of this order against Bayes for a prior supported on the indicated interval. The running average of the observed facts already gives logarithmic expected total deficit, since the facts do not depend on the actions after the observed rescaling. This is a lower bound on this particular drift rule, not on greedy reads with arbitrary memory. An additive positive constant in the measurement estimate that is also subtracted in the drift balance changes the asymptotics. The theorem concerns 343, not the $10^{-12}$ variant in 344.
+
+### Strict asymmetric absorption
+
+One state, two acts $1,2$ and one unknown slope suffice. The mean pay is
+$$
+          b+\theta(a-1)-(a-1)^2/2 .
+$$
+Take $\theta=1$ with probability $1/4$, otherwise zero. The exact prior mean $1/4$ strictly prefers act 1. Its observations are independent of $\theta$ so the conditional slope mean never changes, even under exact updating. This is neither a sign symmetry nor a tie. To give 343 nonzero inputs, also fit the intercept with rows $(1,a-1)$, start with diagonal precision and use bounded fresh pay noise $\pm1/10$. The repeated row $(1,0)$ preserves diagonality under harmonic dropping and isotropic drift and has zero slope gain. The intercept cancels from the read's contrast. On the high body the loss is $T/2$, on the low body zero, for $T/8$ in prior expectation against perfect knowledge. With known $b$, the first-row pay laws at act 2 have disjoint supports. The Bayes value in excess of $Tb$ is exactly $\max(0,T/8-3/8)$ by partitioning histories by the first occurrence of act 2. Before it the prior has not changed, its expected deficit against perfect knowledge is $3/8$, and the continuation deficit can be zero. Delaying that occurrence by a row costs another $1/8$ in expected deficit. This calculation prices a small body and gives no act prescription. The same separation holds with an independent unknown $|b|\le1/10$ and initial estimate zero. One may choose $b=\pm1/20$ to ensure the first intercept miss is nonzero.
+
+[OwnCoursePay.lean](OwnCoursePay.lean) checks both pathwise identities, the exact contrast, the slope inequality given first-order optimality, squared Cauchy and strong concavity, the scalar stationary numerator identity, the suffix weight inequality and absorption given zero slope gain on act 1. Matrix, stochastic, Bayes and rate arguments here are by hand. No run was done for these claims.
+
+**Rival before testing a genuine compression.** I expect zero retained directions, a single scalar precision shared across all columns, to suffice for bounded total shortfall under the same strict gap and random block coverage. This would extend the result beyond the case where every precision direction fits. The gain might contract too slowly for a uniform polynomial exponent across bodies. I will try to get some positive exponent for each fixed body.
+
+### The strict gap survives even with zero retained directions
+
+Under the same bounded stationary facts, positive pooled energy, stable read and block coverage, the harmonic write with **zero slots** also makes only a finite expected number of inferior choices for a uniform positive gap. Here the entire certainty is one scalar for all features and all outputs. The proof below covers arbitrary feature dimension, the 343 floor with initial squared miss bounded below by a deterministic positive constant, and both fixed and conditional random blocks. It need not give the same exponent as full precision. I have no interpolation theorem for intermediate ranks.
+
+Write $p_i$ for prediction variance in each direction, $R_i$ for estimated measurement variance and $d_i$ for the drift estimate. Harmonic dropping preserves covariance trace, so with $z_i=\|x_i\|^2$ the exact recursion is
+$$
+ g_i=\frac{p_i}{R_i+p_i z_i},\quad K_i=g_i x_i,\quad
+ p_{i+1}=p_i-\frac{p_i^2 z_i}{M(R_i+p_i z_i)}+d_i .
+$$
+Thus $F_i=I-g_ix_ix_i^T$ is nonexpansive on every row. The norm of the coefficient error grows at most linearly even on exceptional paths, since $\|K_i\|\le 1/\|x_i\|$.
+
+**Bounds on a dyadic interval.** For any sufficiently small $\eta>0$, from a random age with moments of all orders onward,
+$$
+ c/i\le p_i\le C i^{-1/4+\eta},\quad c\le R_i\le C,\quad
+ |R_{i+1}-R_i|\le C i^{-1+\eta}
+$$
+with deterministic positive constants depending on the body. Indeed the scale estimates give $d_i\le i^{-1/2+\eta}$ eventually, with such an age by using smaller exponent slack and high moments. The measurement estimate converges to a positive constant. For the lower bound $1/p_{i+1}\le 1/p_i+z_i/R_i$. The early contribution has all moments because the proportional floor and first miss give $1/R_i\le C i$. For the upper bound on the last half of a prefix ending at $i$, the measurement decrement is at least $c_1\min(p_j^2,p_j)$. Above $i^{-1/4+\eta}$ it dominates twice the drift for large $i$. The update without drift is increasing in $p$, so this threshold cannot be crossed upwards on that half. Until the crossing downwards the decay is geometric above one, then the reciprocal grows by a positive constant per step. The initial variance on that half is at most $p_1+\sum_{j<i}d_j$, at most linear in $i$ times a random constant with all moments. Hence the crossing occurs by $i$ for all sufficiently large ages with the asserted tails.
+
+**Short blocks in the proof only.** Partition $n,\ldots,2n-1$ for dyadic $n$ into consecutive blocks of lengths between $m=\lfloor n^{1/8}\rfloor$ and $2m$. Every block has Gram minimum at least $c m$ eventually by the exponential block tails. On every subinterval of a block, $\|\sum x_i\epsilon_i^T\|_F\le C m^{3/4}$ eventually by the bounded martingale inequality and a union bound. Both last failure ages have moments of all orders. Let $P=C n^{-1/4+\eta}$ bound the variances on the interval. Then $mP=o(1)$. For a block beginning at $j$, put $S_j=\sum p_i$ and $V_j=\sum |p_{i+1}-p_i|$ over that block.
+
+* The product of $F_i$ on the block has norm at most $q_j=1-c_2 m p_j$. Each $p_i$ there is at least $p_j/2$ by the bound on its possible decrease. Thus $g_i\ge c_3p_j$. A unit vector moves at most $C mP=o(1)$ under any partial product. By the Gram bound the sum of the squared projections of the evolving vector onto the successive $x_i$ is still at least $c m/2$ for large $n$. The decrease in squared norm per step is at least $g_i$ times that squared projection. Taking the square root gives the claim.
+* Noise added within the block, propagated up to its end, has norm at most $C m^{3/4}(S_j/m+V_j)$. Indeed $\max p_i\le S_j/m+V_j$. The variation of $g_i$ within the block is bounded by $C[V_j+(P+n^{-1+\eta})S_j]$ from the displayed formula, even with arbitrary changes of $z_i$ in its bounded range. Variation of the trailing products multiplying $g_i$ costs at most another $C P S_j$, since each factor differs from identity by at most $C p_i$. Now apply summation by parts as in (4), including the initial jump. Use $m(P+n^{-1+\eta})=o(1)$.
+
+For any prefix of complete blocks let $w_j$ be the product of the subsequent $q$'s up to its end. The weights increase to one and $\sum w_j m p_j\le 1/c_2$ by telescoping. Put $S=\sum w_j S_j$, $V=\sum w_j V_j$. Since each drop in variance is at most $C p_i^2$, weighted telescoping gives
+$$
+ V\le P+2C P S,\qquad S\le 2/c_2+2m V .
+$$
+The first inequality sums the signed increments plus twice their negative parts. The second uses $p_i\le p_j+V_j$ on each block. Hence $S=O(1)$ and $V=O(P)$. The accumulated noise on every such prefix is at most $C(m^{-1/4}+m^{3/4}P)$. A partial block at the end costs at most $CmP$ even without cancellation.
+
+Finally the contraction over the entire dyadic interval is at most a fixed $q<1$ since $p_j\ge c/(2n)$ and the block lengths sum to $n$. Thus at successive doublings the error is at most $q$ times the previous error plus $O(n^{-1/32})$ for small $\eta$. Iteration gives $O(n^{-a})$ for any $0<a<\min(1/32,-\log_2 q)$, also in between doublings by the prefix bound. The prefactor has all finite moments by the linear worst-case growth up to the last failure age. The separated-gap conclusion follows. This also proves the controlled sign example with no retained certainty directions, where coverage comes from the body's own transitions. None of the block sizes, constants or ages is an input to the write.
+
+The zero-slot proof uses `weighted_variation` and `absorb` in [OwnCoursePay.lean](OwnCoursePay.lean). The probabilistic arguments, product estimates and dyadic iteration are by hand.
+
+**Coordinate check on the network prediction above.** Even the sign of the *raw* drift balance can depend on parameter units under misspecification. Take two direct outputs $f_j(w)=c_jw_j$ with fixed positive slopes. Use two centered stationary sign series of lag-one correlations $1/5$ and $-1/5$ with independent Markov transitions between series. With no jitter the normalized rows are coordinate vectors. The projection residuals after initialization are the successive differences divided by $c_j$. The stationary mean of the raw numerator increment from each series is $2(\rho_j-\rho_j^2)/c_j^2$, by expanding its lag-one difference covariance. Thus the sum is $0.32/c_1^2-0.48/c_2^2$. Changing only $c_2$ from one to two at $c_1=1$ changes its sign without changing the output family or observed process. Clipping removes negative values. This is a diagnostic for interpreting the scale, not an explanation of the observed network score.
