@@ -2128,3 +2128,56 @@ If $(1 - \varepsilon) b(\omega) \le (g \cdot b)(\omega) \le (1 + \varepsilon) b(
 ### 4. Lean vs Hand
 - **Proved in Lean (`ConvexCeilingAudit.lean`, zero sorries, standard axioms):** `alp_ceiling_soundness`, `sample_max_minimizer_equals_ymax`, `nonneg_weights_preserve_convexity`, `signed_ols_breaks_convexity`, `untried_act_pushed_down`, `shared_convex_hull_ceiling_valid`, `scheme_i_operator_nonconvex`, `lloyd_trap_zero_residual_under_J`.
 - **By hand:** Gaussian $\Theta(h\sigma\sqrt{2\ln n})$ sample-max scaling, balanced-orbit $O(h\sqrt{|\mathcal{O}|\ln|\mathcal{O}|/n})$ vs rare-orbit $O(h)$ spike, and bilinear non-convexity of joint $(\pi, Q)$.
+
+
+---
+
+## 44. Nonnegative Test-Function Ceilings, Width Trade-Off, and the Least to See 463's Drop Trap (`61f9cadc`, Theory Only)
+
+**Relaxed ceiling:** $b_{\mathcal{F}_+}(Q) := \sup_{f \in \mathcal{F}_+} \sum_{i=1}^n f_i (\hat{T}_i Q - Q_i)$ over nonnegative $f$ of pre-find `(place, belief kind, act)` ($\sum f_i = 1$, never looking at the find), $J_{\mathcal{F}_+}(Q) := \frac{1}{n}\sum_i Q_i + \bar{h}\,b_{\mathcal{F}_+}(Q)$. Since $f_i \ge 0$ is pre-find, $J_{\mathcal{F}_+}$ stays **convex in $Q$** and $\xi_i = \hat{T}_i Q - (TQ)_i$ is zero-mean conditional on $f_i$.
+
+**Guesses (stated before proof):**
+1. Effective width $W = 1/\|f\|_2^2 \in [1, n]$ trades upward sample-max bias $O(\sigma_{\text{find}}\sqrt{\ln(n/W)/W})$ against rare-row dilution $k_{\text{rare}}/W$. Variance-penalized dual weights recover $W = 1$ automatically where $\sigma_i = 0$ and pool noisy rows, **except** the multiple-testing constant $c \sim \sqrt{2\ln M}$ (or prior residual scale $\tau_0$) still enters from the test family size.
+2. In a no-luck body, the find (and post-write mean) is random while known dynamics keep place exact; narrow $f$ still fails late because early lucky finds sit in an unweighted max forever and recurring unknowns (465) arrive fresh.
+3. 460 and 469 wrong rests return as soon as global width $W$ dilutes their rare telling rows ($W \gtrsim 5\,k_{\text{rare}}$ on 460; $\Theta(\varepsilon^3 n)$ on 469). Orbit-local pooling avoids cross-orbit dilution.
+4. On 463's Lloyd trap with an unknown body law, merged rows of $\pi_{\text{bad}}$ are information-theoretically blind to whether the split helps or hurts; one must live at least one separating split (or temporarily spend 1 extra bit).
+
+### 1. Width Trade-Off and Belief-Derived Adaptive Width (`WeightedCeilingAudit.lean`: 1–2)
+Normalize $f \ge 0$, $\sum_{i=1}^n f_i = 1$, effective width $W = 1/\|f\|_2^2 \in [1, n]$:
+- **Narrow-$f$ bias (hand):** Over a family $\mathcal{F}_W$ of $M$ pre-find weightings of width $W$ (for disjoint width-$W$ bins, $M = n/W$), each weighted noise sum $\sum f_i \xi_i$ has variance $\le \sigma_{\text{find}}^2 / W$, giving $\mathbb{E}[\sup_{f \in \mathcal{F}_W} \sum f_i \xi_i] = O\big(\sigma_{\text{find}} \sqrt{\frac{\ln(2M)}{W}}\big)$ (times $\bar{h}$ in $J$): $\Theta(\sigma_{\text{find}}\sqrt{\ln n})$ at $W = 1$, $O(\sigma_{\text{find}}/\sqrt{n})$ at $W = n$.
+- **Wide-$f$ dilution of rare violations (`wide_f_rare_dilution`, Lean + hand):** On a rare violating set $S_{\text{rare}}$ of size $k_{\text{rare}} = p_{\text{rare}} n$ ($\Delta_{\text{bad}} > 0$) against non-violating rows ($-\Delta_{\text{neg}} \le 0$), Cauchy-Schwarz forces $(\sum_{i \in S_{\text{rare}}} f_i)^2 \le k_{\text{rare}}/W$ (and uniform width-$W$ support puts mass $\alpha \le k_{\text{rare}}/W$). Mixing across orbits hides violations once $W \ge k_{\text{rare}}(1 + \Delta_{\text{bad}}/\Delta_{\text{neg}})$ (for uniform support; squared factor for arbitrary $\|f\|_2^2 \le 1/W$).
+- **Belief-derived adaptive width (`variance_adaptive_width_scaling`, Lean + hand):** The variance-penalized dual
+  $$b_{\text{var}}(Q) := \sup_{f \ge 0,\; \sum f_i = 1} \Big[\sum_{i=1}^n f_i(\hat{T}_i Q - Q_i) - c \sqrt{\sum_{i=1}^n f_i^2 \sigma_i^2}\Big]$$
+  (or empirical-Bayes per-orbit shrinkage $s_o = \frac{N_o/\sigma_o^2}{\tau_0^{-2} + N_o/\sigma_o^2}$) sets $W = 1$ with **zero penalty** (`1^2·0^2 = 0`, Lean) where $\sigma_i = 0$ (no-luck exact row) and pools $W$ noisy rows to variance $\sigma^2/W$ (`W·(1/W)^2·σ^2 = σ^2/W`, Lean).
+- **Two honest limits:** (a) **Convexity in $Q$** holds if $\sigma_i$ is a $Q$-independent envelope (e.g. belief find spread $\times h_i$, or frozen outer iterate); letting $\sigma_i(Q)$ vary live inside $-\sqrt{\sum f_i^2 \sigma_i(Q)^2}$ breaks convexity. (b) **Not fully hand-free:** the multiplier $c \sim \sqrt{2\ln M}$ (multiple-testing size of $\mathcal{F}_+$) or prior residual scale $\tau_0$ still must come from the family complexity / empirical Bayes; it does not vanish by itself.
+
+### 2. No-Luck Bodies with a Belief State (`WeightedCeilingAudit.lean`: 3)
+- **Random vs exact part of the landing:** With known deterministic dynamics $x_{t+1} = F(x_t, a_t)$ and unknown deterministic pay $r_\theta$, the landed **place $x_{t+1}$** is exact while the **find $r_t$** and **post-write mean $m_{t+1}$** are random (linear-Gaussian $S_{t+1}$ is deterministic). With unknown deterministic dynamics $F_\theta$, **both** $x_{t+1}$ and $m_{t+1}$ are random.
+- **Late-life find variance (hand):** On one fixed noiseless linear-Gaussian body ($\tau = 0$), $S_t = 0$ after $d$ independent rows, so find variance hits **exact 0**. With observation noise $\tau > 0$ after $N_t$ rows, posterior variance drop is $\Delta v_t = O(\tau^2/N_t^2)$, giving $\operatorname{Var}(V^*(m_{t+1}) \mid b_t) \le L_V^2 \Delta v_t = O(h^2 \tau^2 / N_t^2)$ (plus $\tau^2$ on pay).
+- **Does narrow $f$ ($W = 1$) become right by itself as the belief sharpens? NO, for two reasons:**
+  1. **Early lucky finds persist forever (`early_lucky_find_persists`, Lean):** Even if all late rows $t \ge 1$ are exact ($\sigma_t = 0$, surprise $= 0$), an unweighted $\max_{0 \le i \le n}$ keeps row 0's lucky find $d_0 > 0$ forever ($\max(d_0, 0) = d_0$). Only variance-penalized / belief-weighted $f$ (as in $b_{\text{var}}$) downweights old uncertain rows automatically.
+  2. **Recurring fresh unknowns (465):** Every newly arrived option/direction starts at prior spread $\sigma_0$, so fresh-option rows carry full $\Theta(h^2 \sigma_0^2)$ find variance forever, regardless of $n$.
+
+### 3. Return of 460 / 469 Wrong Rests and Exact Critical Width (`WeightedCeilingAudit.lean`: 4)
+Take 460's exact body ($Q_0 = 1+w$, $Q_{1a} = 1+2w$, $Q_{1b} = 0$; episode row shares $(1/2, p/2, (1-p)/2)$, horizons $(2, 1, 1)$ so $\bar{h} = 3/2$; $k_{1a} = pn/2$) under the canonical width-$W$ nonnegative family $\mathcal{F}_W = \{f \ge 0 : \sum f_i = 1, f_i \le 1/W\}$ ($W \le n/2$, $\alpha = \min(1, k_{1a}/W)$):
+- **Exact phase transition at $W_c = \frac{6}{1 + 2p} k_{1a} = \frac{3p}{1 + 2p} n$ (`wrong_rest_460_critical_width`, Lean):**
+  - For **$W < W_c$** ($\alpha > \frac{1+2p}{6}$): **$w^* = 0$ is the unique global minimizer** of $J_W$ over all $\mathbb{R}$ (wrong rest killed!).
+  - For **$W_c < W \le n/2$** ($\alpha < \frac{1+2p}{6}$, which exists iff $p < 1/4$ — **the exact 460 threshold!**; at $p = 1/8$, $W_c = 4.8\,k_{1a} = 0.30\,n$): **$w^* = -1$ becomes the unique global minimizer** of $J_W$ over all $\mathbb{R}$, strictly beating $w = 0$ and flipping the greedy act ($Q_{1a}(-1) = -1 < 0 = Q_{1b}$, losing the **entire pay of 1**, identical to 471's lasting trap!).
+  - At **$W = n$** (all rows averaged, $b = \max(0, \bar{e})$): unique global min is $w^* = -\frac{1}{1+2p} < -\frac{1}{2}$ for all $p < 1/2$ ($-4/5$ at $p = 1/8$, still full loss 1; without $\max(0,\cdot)$, exact tie $w^* = -1/2$).
+- **469 (hand):** Telling rows occur with share $\varepsilon^3/16$ ($k_{\text{rare}} = \frac{\varepsilon^3}{16} n$), so cross-orbit width-$W$ pooling restores 469's wrong rest once $W = \Omega(k_{\text{rare}}) = \Theta(\varepsilon^3 n)$.
+- **Structural separation:** The failure is **cross-orbit mixing**, not averaging finds. Restricting $\mathcal{F}_+$ to **orbit-local** weightings ($f_o(i) = \mathbf{1}[i \in o]/N_o$, pooling only within the same `(place, belief orbit, act)`) keeps $\alpha = 1$ on every rare telling orbit (exact on 460 and 469 for all $p > 0$) while still averaging finds within each orbit at $O(\sigma_{\text{find}}/\sqrt{N_o})$.
+
+### 4. The Drop Question (463's Lloyd Trap): What Sees It and the Least That Must Be Lived (`WeightedCeilingAudit.lean`: 5)
+Separate the two regimes cleanly:
+- **Known body law ($b_{\text{pre}}$ already known):** Nothing extra needs to be lived; the trap is purely algorithmic (coordinate-wise k-means on $(\pi, a)$, escaped by joint partition+act search over $\mathcal{P}_B$).
+- **Unknown body law + strict $B$-bit room (`lloyd_invisibility_from_merged_rows`, Lean):** Construct two 3-outcome, 3-act, 1-bit bodies with outcome probabilities $(0.1, 0.6, 0.3)$ and act pays $(1-\theta, 0.68, \theta)$:
+  - **Body A:** $b = (0, 0.55, 1.0)$ (463's exact body).
+  - **Body B:** $b = (0, 0.70, 0.70)$.
+  Under $\pi_{\text{bad}} = \{\{0\}, \{1, 2\}\}$, **both Body A and Body B produce 100% identical** code-0 posterior ($0$) and code-1 posterior ($7/10$), hence **identical `(code, act, pay)` distributions across all 3 acts** (pay $0.73$). Yet switching to $\pi_{\text{alt}} = \{\{0, 1\}, \{2\}\}$ **gains $+23/500$ ($+0.046$)** in Body A ($0.776$) and **loses $-44/1000$ ($-0.044$)** in Body B ($0.686$)!
+- **The least that must be lived (no score on $\pi_{\text{bad}}$'s merged rows can beat chance):**
+  1. **Under a hard $B$-bit room on every episode:** Must live at least **one alternative write split** separating the merged pre-write beliefs ($Y_0 = 1$ vs $Y_0 = 2$) on some episodes — i.e., **comparing two write rules in one life** (minimum = 2 rules, or randomizing the split on a subset of episodes) is strictly necessary.
+  2. **Cheaper if room may exceed $B$ temporarily:** Spend **1 extra bit** during learning to carry the pre-write distinction ($Y_0$) alongside the code until pay $r_1$ arrives (a single $(B+1)$-bit pass identifies both $b_1$ and $b_2$ and prices every $B$-bit drop offline without running two full memories in parallel), then compress back to $B$ bits.
+
+### 5. Lean vs Hand
+- **Proved in Lean (`WeightedCeilingAudit.lean`, zero sorries, standard axioms):** `wide_f_rare_dilution`, `variance_adaptive_width_scaling`, `early_lucky_find_persists`, `wrong_rest_460_critical_width`, `lloyd_invisibility_from_merged_rows`.
+- **By hand:** $O(\sigma_{\text{find}}\sqrt{\ln(2M)/W})$ sample-max rate, $b_{\text{var}}$ convexity caveat and multiple-testing $c / \tau_0$, $O(h^2\tau^2/N_t^2)$ late-life find variance, 460 at $W = n$ and 469 $\Theta(\varepsilon^3 n)$ width, and orbit-local pooling separation.
