@@ -1380,3 +1380,89 @@ Root causes identified in `nn_rivals_v2.py`: (1) `refresh_len = 64` wiped `h_cur
 | `52632` | `384` `mlstm2` | — | — | `401.5` | **`498.1`** (`433.9 / 64.2`) | `330–410` | **MISSED** (worse than `v2` `453`) |
 
 - **Plain concession:** All three pre-registered guesses missed. On `hybrid`, `mlstm2` cut `age 0–2` (`.410 → .348`) but gave it back on `age 31+` (`.221 → .231`), buying nothing over plain `lstm1` (`4,590 v 4,587`) and losing to `v2` (`4,261`). Dropped; moving directly to the one-pass memory update rule.
+
+
+---
+
+## 25. Causal Split-Half Ceiling & One-Pass Streaming Memory Update Rule (`690b7159`)
+
+### 25.1 Part 1 — Attacking the Hindsight Ceiling (`causal_ceiling_v1.py`, Pre-Registered Guesses Written Before Running)
+
+**Attack on the `13–153` bits/10k target:** In item 424, `15` bits/10k came from fitting `D = 4` (`306` weights) on **42 other lives (1.26M rows)**, and `70–120` bits/10k came from **30,000 rows** of one life; fitting on **one life's first 10,000 rows** (`52577`, `52578`) already overfit training rows (`-17.4` bits/1k train) and lost **`243–646` bits/10k** on held-out lives! So `13–153` per 10k over the first 10k rows of ONE life is an unfair hindsight target: early in life (`n = 300, 1000`), `306` weights are not yet identified by one life's rows.
+
+**Test (`causal_ceiling_v1.py`):** Exact `v9` / `class_ceiling_v1.py` body (`D = 4, W = 9`), `seed 4, lives 0..3`, `K = 16` restarts per life, fitted ONLY on rows `0..n` of life `l` and scored ONLY on rows `n..2n` of THAT SAME life `l` (carrying `m` causally from `0` through `2n`), for **`n ∈ {300, 1000, 3000, 10000}`**, reporting BOTH:
+1. **Raw MLE** (exact unregularized `class_ceiling_v1.py` objective, best restart on `0..n`), and
+2. **Prior-MAP** (exact negative log-posterior with `v9`'s own Gaussian birth prior `A_o ~ N(I, 0.3^2), c_o, R, b ~ N(0, 1^2)`, reporting both best MAP restart and uniform average over the top-4 MAP restarts on `n..2n`).
+
+**Pre-registered guesses (bits per 10k rows = `bits(n..2n) * 10000 / n`, mean over lives `0..3`):**
+- **`n = 300` (`300..600`):** Raw MLE massively overfits (`2,500–8,000` bits/10k); Prior-MAP prevents blowup yet `300` rows only contain ~15–25 `nw=1` events so data do not settle `D = 4` (**`700–1,800` bits/10k**).
+- **`n = 1,000` (`1000..2000`):** Raw MLE still overfits rare symbols (`1,200–3,000` bits/10k); Prior-MAP drops to **`250–650` bits/10k**.
+- **`n = 3,000` (`3000..6000`):** Raw MLE **`350–1,000` bits/10k**; Prior-MAP settles most of `hybrid`'s structure (**`100–300` bits/10k**).
+- **`n = 10,000` (`10000..20000`):** Raw MLE **`150–450` bits/10k**; Prior-MAP **`50–180` bits/10k** (well under `300`/10k, proving the late-life gap `~100–150` vs `v9`'s `1,460`/10k is real, while the cumulative `0..10k` statistical floor integrating `0..300..1k..3k..10k` is **`250–500` bits**, NOT `13–153`).
+
+**Results (`52697`–`52700` `P=8/16, 1500 iters`; `52716`–`52719` converged `P=64, 2500 iters`; `hybrid s4, lives 0–3, D=4`, bits/10k on `n..2n`):**
+
+| `n` (fit `0..n` → score `n..2n`) | Mode & Setting | Train (`0..n`, /10k) | `test_best1` (/10k) | `mix_top4` (/10k) | `mix_all16` (/10k) | Per-life `mix_all16` (`l0 / l1 / l2 / l3`) |
+|---|---|---|---|---|---|---|
+| `300` (`300..600`) | `RAW_MLE` (`52697`) | `-7,622.2` | `126,753.7` | `49,043.9` | `21,109.5` | `16,368 / 23,939 / 25,680 / 18,452` |
+| `300` (`300..600`) | `PRIOR_MAP` (`52697`) | `-4,917.9` | `134,658.2` | `31,665.4` | `13,005.1` | `11,893 / 14,557 / 16,243 / 9,327` |
+| `1,000` (`1k..2k`) | `RAW_MLE` (`52698`) | `-1,370.9` | `20,415.6` | `11,206.5` | `8,776.7` | `6,769 / 11,073 / 8,811 / 8,454` |
+| `1,000` (`1k..2k`) | `PRIOR_MAP` (`52698`) | `-819.1` | `13,949.4` | `9,278.0` | `6,744.3` | `6,420 / 6,310 / 6,210 / 8,037` |
+| `3,000` (`3k..6k`) | `RAW_MLE` (`52699` / `52716 P64`) | `+637 / +222` | `4,013 / 7,250` | `3,583 / 5,096` | `2,742 / 3,377` | `P64: 3,049 / 3,449 / 3,028 / 3,984` |
+| `3,000` (`3k..6k`) | `PRIOR_MAP` (`52699` / `52717 P64`) | `+432 / -73` | `3,029 / 4,878` | `2,768 / 3,632` | `2,250 / 3,330` | `P64: 3,329 / 3,559 / 2,461 / 3,973` |
+| `10,000` (`10k..20k`) | `RAW_MLE` (`52700` / `52718 P64`) | `+824 / -108` | `1,308 / 695.2` | `1,302 / 404.5` | `1,304 / 331.1` | `P64: 245.2 / 401.8 / 317.4 / 359.9` |
+| `10,000` (`10k..20k`) | `PRIOR_MAP` (`52700` / `52719 P64`) | `+455 / -122` | `929 / 541.8` | `896 / 341.9` | `898 / 269.7` | `P64: 232.3 / 329.7 / 267.7 / 249.0` |
+
+- **Verdict (conceded by Lead in `d0279308`, "under 300 per 10k" withdrawn as an early target):**
+  1. **Early (`n <= 3,000`):** Point-estimate refitting over stored rows severely overfits `306` weights (even with `v9`'s Gaussian prior and 16-restart mixing: `13,005 / 6,744 / 2,250–3,330` bits/10k, **losing badly** to `v13`'s `~835–1,585`/10k on `3k..10k`). My pre-registered MAP guesses at `n = 300, 1000, 3000` (`700–1,800`, `250–650`, `100–300`) were far too optimistic because MAP lacks predictive variance!
+  2. **Late (`n = 10,000 → 10k..20k`, converged `P = 64`):** ALL 4 lives break out of the saddle (`PRIOR_MAP` `test_best1 = 541.8`, `mix_top4 = 341.9`, **`mix_all16 = 269.7`/10k**: `232 / 330 / 268 / 249`), confirming a real **`4–5×` late-life gap** against `v9`/`v13`'s `~1,460`/10k!
+
+### 25.2 Part 2 — One-Pass Streaming Rule: Exact-RTRL Logit-Bayes + Movement-Driven Prior-Reverting Curvature (`rtrl_bayes_v1.c`, Pre-Registered Derivation & Guesses)
+
+**First-principles diagnosis of why `v9`–`v13` lose `1,204–1,768` (`0..10k`) and `~1,460/10k` late on `hybrid`:**
+1. **Gaussian projection of $(m_t, \theta)$ through `erf` breaks multi-step credit & creates false certainty:** Astra (`431`) proved no finite list of moments closes and Gaussian projection after nonlinear moves can reverse update direction (`1.34×` Mahalanobis jump); our `v6_age_audit` showed `erf` squashes `Cov(m, θ)` by `0.47–0.72×` per row; Astra (`433`) showed the hindsight solution falls below birth density by row 27 (life 0) and row 1 (life 1) and covariances go numerically indefinite by row 100–300.
+2. **Stale-linearization curvature lock:** Even with exact derivatives, accumulating $P_t^{-1} = P_0^{-1} + \sum_{s=1}^t H_s(\mu_s)$ permanently fuses curvature evaluated at early random-birth points $\mu_s$, shrinking $P_t \sim O(1/t)$ before $\mu_t$ can escape the `~1,100–1,450`/10k linear saddle into `hybrid`'s nonlinear `erf` gating basin.
+
+**The one-pass rule (`rtrl_bayes_v1.c`, ZERO stored rows, ZERO passes, NO stages/resets/cut-offs, `CUT = 0`):**
+Exact same `v13` body (`D = 4`, `W = 9`, $N = 305$ weights $\theta$) and exact same Gaussian birth prior $P_0$:
+1. **Exact deterministic state + exact infinite-horizon RTRL sensitivity (NO Gaussian projection of $m_t$):**
+   On symbol $o$: $u_t = A_o m_{t-1} + c_o$, $J_u = A_o J_{t-1} + \partial u_t / \partial \theta$, $m_t = B\operatorname{erf}(h u_t)$, $J_t = \operatorname{diag}(g'(u_t)) J_u$ ($h = \sqrt{\pi}/(2B)$). Exact chain rule back to $t = 0$ in $O(D^2 N)$ per substep (`~2 us`).
+2. **Exact Helmert-contrast logit-space Bayesian tilt (guaranteed PSD, zero learning rate):**
+   At report $y \in \{0..K-1\}$ with logits $\bar{z} = R m_t + b$ and exact Jacobian $G_z = R J_t + \partial \bar{z}/\partial\theta$, project onto the $d = K - 1$ orthonormal Helmert contrasts $H$ (idle constant shift untouched): $G_\eta = H G_z$, $C = P G_\eta^\top$, $S = G_\eta C = L L^\top$, $U = C L^{-\top}$. In whitened coordinates $\xi \sim \mathcal{N}(0, I_d)$ ($z(\xi) = \bar{z} + H^\top L \xi$):
+   - For replies ($d = 1$): exact 24-pt Gauss-Hermite centered at the 1D concave Laplace mode $(\xi^*, r)$ (machine precision for any steepness $s$).
+   - For words ($d = W - 1$): exact $d$-dim concave Newton mode $\xi^*$ (Hessian $B(\xi^*) \succeq I_d$) + $Q_{\text{is}} = 64$ fixed antithetic Laplace-centered importance samples for exact $\log p(y)$, $m_\xi$, $V_\xi \succeq 0$.
+   - Exact guaranteed-PSD update: $\Delta\mu = U m_\xi$, $\mu \leftarrow \mu + \Delta\mu$, $P \leftarrow (P - U U^\top) + U V_\xi U^\top \succeq 0$.
+3. **Exact first-order pre-activation state transport:** $u^+ = u + J_u \Delta\mu$, $m \leftarrow B\operatorname{erf}(h u^+)$, $J \leftarrow \operatorname{diag}(g'(u^+)) J_u$ (keeps $m \in (-B, B)$ smoothly without clipping and equals the exact Kalman state shift $\operatorname{Cov}(m, z) S^{-1}(\hat{z} - \bar{z})$ to first order).
+4. **Movement-driven prior-reverting curvature relaxation (exact asymptotic $O(1/t)$ convergence, zero stages/resets):**
+   $$d_{0,t}^2 = \sum_{i=0}^{N-1} \frac{(\Delta\mu_i)^2}{P_{0,ii}}, \qquad \gamma_t = 1 - \exp(-\kappa \, d_{0,t}^2), \qquad P \leftarrow (1 - \gamma_t) P + \gamma_t P_0.$$
+   When moving out of birth/saddles, $d_{0,t}^2$ is large so stale curvature relaxes smoothly toward $P_0$; once settled near $\theta^*$, $d_{0,t}^2 = O(1/t^2) \implies \sum \gamma_t < \infty$, recovering exact asymptotic $O(1/t)$ Bayes precision! Rather than fixing $\kappa$ by hand, the Bayes mixture spans $\kappa \in \{0, 0.05, 0.5, 5.0\}$ alongside $B$ (and we ablate $\kappa = 0$ alone vs the Bayes $\kappa$-mixture, `CUT = 0` always).
+
+**Pre-registered guesses (written BEFORE compiling or running):**
+1. **Speed:** `M = 8` versions at `D = 4` runs at **`~0.6–1.5 ms/row`** on 1 CPU core (`10–30×` faster than `v13`).
+2. **Static exact RTRL-Bayes (`KAP = 0`, `M = 8`, `D = 4`, `CUT = 0`):** matches/beats `v13` on `384` (`180–260`), `swap` (`90–140`), `leaky` (`220–300`) at 10k; on `hybrid` (`seed 4, lives 0–3`), early wrong-point curvature still limits it to **`900–1,450`** on `0..10k` and **`800–1,350`/10k** on `10k..20k`.
+3. **Bayes $\kappa$-mixture (`KAP ∈ {0, 0.05, 0.5, 5.0}`, `M = 16` or `32`, `D = 4`, `CUT = 0`):** beats `v13` (`1,204 / 1,768` on lives `0 / 1`) cleanly on `hybrid`: **`650–1,050`** on `0..10k` (mean `< 1,000`), **`350–750`/10k** on `10k..20k`, and **`250–600`/10k** on `20k..30k` — without hurting `384, swap, leaky` (`±15%` of `v13`).
+4. **Failure watch:** If `||J_t||` blows up before `erf` saturates, or if even the $\kappa$-mixture stays `> 1,100/10k` on `10k..20k`, then local first-order transport along single moving trajectories is insufficient to escape `hybrid`'s gating saddle.
+
+### 25.3 Results (`52720`–`52725`, `52764`) & Exact Curvature Non-Closure (`CurvatureNonClosure.lean`)
+
+**1. `rtrl_bayes_v1.c` fails against `v13` on all four streams (`kap = 0` derived headline, `CUT = 0`):**
+
+| Stream (`s4`, `M=8`) | Rule / Job | `1k` | `3k` | `10k` | `10k–20k` | `20k–30k` | `maxJ` | `us/row` |
+|---|---|---|---|---|---|---|---|---|
+| `hybrid D=4 l0..3` | **`v13` ref (`52739`–`52742`, `F=0`)** | `263` | `631` | **`1,598`** (`1,204/1,768/1,683/1,737`) | **`849`** (`198/1,042/923/1,235`) | — | — | `13,283` |
+| `hybrid D=4 l0..3` | **`rtrl_v1 kap=0` (`52720`–`52721`, `F=0, TR=1`)** | `301` | `681` | `1,829` (`1,792/1,838/1,841/1,843`) | `1,433` (`1,369/1,541/1,302/1,519`) | `1,420` (`1,333/1,604/1,167/1,577`) | `388–9,147` | **`798`** |
+| `hybrid D=4 l0..1` | `rtrl_v1 kap=0` (`52722`, `F=0, TR=0`) | `313` | `728` | `1,865` (`1,854/1,875`) | `1,497` (`1,460/1,535`) | `1,586` (`1,615/1,557`) | `655–12,759` | `851` |
+| `hybrid D=4 l0..1` | `rtrl_v1 kap=0` (`52764`, `F=0.25, TR=1`) | `303` | `707` | `1,822` (`1,766/1,877`) | `1,496` (`1,442/1,550`) | `1,493` (`1,601/1,384`) | `849–9,559` | `586` |
+| `384 / swap / leaky` (`D=2, l0..3`) | `rtrl_v1 kap=0` (`52725`) | `107/90/160` | `195/119/231` | **`322.9 / 155.6 / 297.7`** | — | — | `up to 2.5e7` | `88–133` |
+
+- **Pre-registered guesses scored:**
+  - Speed (`0.6–1.5 ms/row`) held (`798 us/row`, `~16.6×` faster than `v13`).
+  - **Failed:** `rtrl_v1` (`kap = 0`) lost to `v13` on all 4 streams (`384: 323 v ~235`, `swap: 156 v ~118`, `leaky: 298 v ~270`, `hybrid 10k–20k: 1,433 v 849`). Notably, `v13` (`52739`) ALREADY escaped the saddle on `life 0` (`10k–20k = 197.7`, beating our converged 16-start offline `PRIOR_MAP` `232.3`!), while lagging `3–4×` on `lives 1–3` (`923–1,235` vs `249–330`).
+  - **Diagnostic Part 4 (`kap ∈ {0, .05, .5, 5}`, `M=32`):** `kap > 0` lost `100%` of Bayes weight to `kap = 0` on EVERY stream (`hybrid` lives `0, 2` in `52723`/`52724`, cancelled after lives `0, 2`; and all 12 lives of `384, swap, leaky` in `52725`). Conceded Part 4 was not derived; it also failed empirically.
+  - **Mechanism:** Linearizing bounded `B erf(A m + c)` at a single point $\mu_t$ lets the local tangent explode (`maxJ` up to `9,559` on `hybrid` and `2.5×10^7` on `swap`), blowing up $S = G P G^\top$ while missing the finite-width nonlinearity of `erf` that `v13`'s `(m, u)` cloud integrates over. Breaking birth symmetry (`F = 0.25`) did not fix it (`1,496/10k`).
+
+**2. Exact first-order curvature correction & fixed-store non-closure (`CurvatureNonClosure.lean`, verified via `check.sh`, zero warnings, zero sorries, standard axioms only):**
+- **Exact 3-term 3rd derivative (`first_deriv_ell`, `second_deriv_ell`, `third_deriv_chain_decomp`):** For $\ell(\theta) = y z(\theta) - A(z(\theta))$ with $g = z', d = z'', e = z'''$, $-\ell''' = \kappa_3 g^3 + 3 W g d - (y - p) e$. First tangents $g$ give **only Term (I)** ($\kappa_3 g^3$, costing $O(N^3)$ storage to sum over rows), missing Jacobian rotation Term (II) ($3 W g d$, needing $d = \nabla^2 z$) and Term (III) ($e = \nabla^3 z$).
+- **Fixed-size non-closure even in 1D linear logistic regression ($d = e = 0$):**
+  - `logistic_curvature_gap_witness`: 4 balanced pairs at $x = 1$ ($H_A$) vs 1 balanced pair at $x = 2$ ($H_B$) match gradient (`0`), Hessian (`2`), and 3rd derivative (`0`) at $\theta = 0$, yet $H_A(\theta) - H_B(\theta) = \frac{8 e^\theta (e^\theta - 1)^2 (e^{2\theta} + e^\theta + 1)}{(1 + e^\theta)^2 (1 + e^{2\theta})^2} > 0$ for EVERY $\theta \neq 0$.
+  - `no_polynomial_matches_shifted_curvature`: For every finite order $M$, no polynomial $\sum_{k=0}^M c_k x^k$ equals $x^2 \sigma(x)(1 - \sigma(x))$ on $\mathbb{R}$ (bounded in $[0, 2]$ yet non-constant), so no fixed linear map of stored derivatives $E^{(0)}(0), \dots, E^{(M)}(0)$ recovers shifted curvature $H(1)$.
