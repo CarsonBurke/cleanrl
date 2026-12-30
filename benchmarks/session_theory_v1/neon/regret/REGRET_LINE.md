@@ -4325,6 +4325,18 @@ hybrid is not repaired. Measured in v3: from 3,000 rows on, the variance of its 
 
 Astra's rival carries each symbol's response whole for life, with sign-flip transports in which at most one symbol departs. Seed 4, lives 0-2, 10k, carried / projected each row: hybrid 735 / 1,644 (per life gaps 71, 1,535, 1,122), 384 551 / 558, swap 160 / 219, leaky 711 / 728, wide8 4,036 / 4,050. Carrying helps in all 15 pairs, decisively only on hybrid, whose generator the prior resembles.
 
+Sealed bodies (built by Neon, generator known to Neon only; settings frozen on the five known bodies; one attempt; seeds 1-3, 36 lives, bits at 30k, worst life where known):
+
+| learner | blind1 | blind2 |
+|---|---|---|
+| no memory | 6,885 | 8,961 |
+| v6, sizes 2, 4, 8 weighed by Bayes | 1,337 (1,501) | 3,671 (3,922) |
+| v6 per size 2 / 4 / 8 | 1,687 / 1,374 / 1,448 | 4,708 / 3,933 / 3,712 |
+| Astra's rival, carried | 3,706 | 6,204 |
+| the same, projected each row | 4,062 | 6,253 |
+
+Carrying beats projecting in all 72 lives, by 9% on blind1, still growing at 30k, and by 1% on blind2, mostly won by 3k. So the cost of repeated projection is real outside the matched body, and much smaller there than on hybrid (55%). As a learner the rival is far behind v6. Nets not in yet. v9 not entered yet.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
