@@ -6599,3 +6599,25 @@ Keep (303)'s anchor while $G_a-G_z\ge-c(W+8\delta/c)/4$. Its lower certificate w
 **Switch count.** At selection $(G_a-G_z)/(W+8\delta/c)\ge-c/8$. In a maximum determinant basis v from $K-K$, coordinates of $a-z$ have magnitude at most one by column replacement. Hence crossing requires a fixed fractional move in some positive martingale $M=W+8\delta/c\pm G_v$. Otherwise sums and differences keep every normalized coordinate within $O(\text{fraction})$. Over stopped stretches charge $x-1-\log x$ for $x=M_{\rm end}/M_{\rm start}$. Expected charges telescope to $O_d(\log(2T))$ per block since $8\delta/c\le M\le6+8\delta/c$. Exhaustions still cost one per cell. Total expected loss is $O_d((H+1)\log^2(2+(H+1)T))$ including endpoints.
 
 **Approximation.** Lived bits alone certify neither pure rows nor untried acts, even at zero by (300). Expected course KL of R bits under each of learner and comparator separately adds at most $2T\sqrt{R\ln2/2}$ by Pinsker for fixed policies compared across laws. PureGain.lean checks the two deficit inequalities given their premises. Conditioning, geometry and stopping are by hand.
+
+### Average worth, average loss and the bits carried between rows
+
+**Prediction.** Greed for the average pair can lose a fraction of pay under its own prior. Here the pair means gain and bias. A prior on the unknown identity of a known law models the access restriction of 445.
+
+**Two places suffice.** At A stay for half or enter B for zero. At B return for zero or stay for one or zero with equal prior chances, fixed for life. The exact pairs $(g,h_B-h_A)$ are $(1,1)$ and $(1/2,-1/2)$. Both survive every stay. Mean entry scores a quarter, so mean greed stays forever. For $T\ge4$ the informed prior average is $3T/4-1/2$, Bayes with local access gets $3T/4-1$, mean greed $T/2$. Indeed entry after k stays with a row left gives $3T/4-1-k/4$, using the now disclosed B law. Last-row entry is dominated. Consequently sublinear loss requires departing from mean greed. This does not force maximization of gain.
+
+Even an arbitrary **fixed** positive weighting $p,1-p$ on two pairs fails for some common row. Use two such leaves, exactly one rich, hub stay pay c. Both gains are one, biases relative to hub $(1,-1)$ and $(-1,1)$ for every $c<1$. Take $|2p-1|<c<1$. Both mean entries lose to staying in both bodies. This argument requires weights fixed across c.
+
+**Sufficient bits.** Count only persistent state. Give the class and current laws as in (303). A radius $\delta$ cover in max of centered bias sup norm and gain sup norm needs $K\le(1+2(H+1)/\delta)^d$ points for d total dimensions. K bits suffice to remember which meet all reached Bellman equations within $3\delta$, including the current one. A neighbor of truth survives.
+
+For any positive multiplier L let $\Phi=\max_i(LG_i+h_i)$ over survivors with common bias normalization. A maximizing witness has gain at least $G^*-\delta-2H/L$. On its tightest row its own gain is a martingale. The old list's next maximum dominates that witness, giving
+$$
+ G^*-E r\le E\Phi'-\Phi+E[\text{loss of next maximum from exclusions}]+4\delta+2H/L. \tag{305}
+$$
+Each deletion costs at most $L+2H$, at most K times. Add one such range and H for endpoints. Optimizing over L gives $o(T)$ even with a logarithmic bit budget at fixed d,H since K can grow arbitrarily slowly. This is a capacity result. It gives no interpretation of an ellipsoid as the surviving set.
+
+**Also improves 448.** Use (305) on (303)'s cells with all original points a as witnesses $(3a-z)/2$ while any u survives in the cell. The row supported by u gives the same lower estimate for a even after a is excluded. The best effective gain is within $\delta$ from below since z belongs to the surviving thickened hull. Only cell extinctions and block cuts incur drops. With $J=O_d(\log(2+(H+1)T))$, $\delta=1/T$, loss is $O(\sqrt{(H+1)TJ}+(H+1)J)$ without pure rows.
+
+**Necessary bits.** Fresh uniform context i among m, act $a\in[0,1]$ for zero, then at $(i,a)$ collect $1-(a-\theta_i)^2$ and renew, or name next context for zero. Diameter at most three. Gain half, context bias zero, score bias $1/2-(a-\theta_i)^2$, linear in $2m+1$ features. For independent uniform coordinates, B bits before a fresh context leave mean square error at least $2^{-2B/m}/(2\pi e)$ by Gaussian maximum entropy applied to the vector of possible answers. For an override use a hypothetical independent context and charge at most one to that override. Each round is charged at most twice. Thus error $\epsilon$ needs $\Omega(m\log(1/\epsilon))$ bits including all channels carrying past rows.
+
+**Lean.** MeanReading checks the two payoff calculations and (305)'s row arithmetic. Remaining arguments by hand.
