@@ -1,6 +1,7 @@
 /* v4 plus: the one-row birth of a link is what the same act and symbol did from the OTHER contents: how often it left
 the content unchanged, else where it led (`pool`; `own` = v4). `seen` start: birth landing says only which symbol was
-last seen (a random content per symbol), `rand` = v4.  Extra last args: own|pool rand|seen (R must be given, 0 = none).
+last seen (a random content per symbol, so symbols share contents), `rand` = v4.  Extra last args: own|half|pool rand|seen (R must be given, 0 = none).
+   `pool` with no rows anywhere already guesses half `unchanged`; `half` keeps that guess and borrows no evidence.
    Same body and loss as learnt_memory_v2/v3. The memory is a belief phi over K contents; a row (act a, seen o) writes
 phi <- phi A[a,o] / total, with A[a,o](s,s') = chance of seeing o and going on as s'. A is learnt by likelihood: the
 agent's own act chances cancel, so nothing is weighted by them. Evidence is kept as E[k][o][s][s'] = expected number of
@@ -58,7 +59,7 @@ static double TR[3][W];                                     /* true word law at 
 static double E[KM][O][KM][KM], F[KM][O][KM][KM], A[O][KM][KM], CT[O][KM][KM], PR[O][KM][KM];
 static double psi(double x) { double r = 0; while (x < 6) { r -= 1 / x; x++; } double f = 1 / (x * x); return r + log(x) - .5 / x - f * (1. / 12 - f * (1. / 120 - f / 252)); }
 int main(int argc, char **argv) {
-  long seed = atol(argv[1]), T = atol(argv[2]); int L = atoi(argv[3]), n = atoi(argv[4]); double C = atof(argv[5]); long R = atol(argv[8]); int pool = !strcmp(argv[9], "pool"), seen = !strcmp(argv[10], "seen"); int vb = !strcmp(argv[6], "vb"), watch = !strcmp(argv[7], "watch");
+  long seed = atol(argv[1]), T = atol(argv[2]); int L = atoi(argv[3]), n = atoi(argv[4]); double C = atof(argv[5]); long R = atol(argv[8]); int half = !strcmp(argv[9], "half"), pool = half || !strcmp(argv[9], "pool"), seen = !strcmp(argv[10], "seen"); int vb = !strcmp(argv[6], "vb"), watch = !strcmp(argv[7], "watch");
   double ds[3]; best(ds); double pb[3] = {QH, 1, 0};
   for (int d = 0; d < 2; d++) for (int y = 0; y < 2; y++) TR[0][(y ? 2 : 0) * 3 + 1 + d] = SHOW * (d ? 1 - QH : QH) * ((y ? .1 : .9) + (d ? 0 : (y ? .8 : -.8)));
   TR[0][0] = 1 - SHOW; for (int s = 1; s < 3; s++) { TR[s][3] = .1 + .8 * pb[s]; TR[s][0] = 1 - TR[s][3]; }
@@ -83,10 +84,10 @@ int main(int argc, char **argv) {
         static double RW[O][KM][KM], BR[O][KM][KM];
         for (int o = 0; o < O; o++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) { double c = 0; for (int k = 0; k < n; k++) c += phi[k] * E[k][o][i][j]; RW[o][i][j] = c; BR[o][i][j] = PR[o][i][j]; }
         if (pool) for (int i = 0; i < n; i++) for (int a = 0; a < 2; a++) {
-          int lo = a ? 2 : 0, hi = a ? O : 2; double Na = 0; for (int o = lo; o < hi; o++) for (int k = 0; k < n; k++) if (k != i) for (int j = 0; j < n; j++) Na += RW[o][k][j];
+          int lo = a ? 2 : 0, hi = a ? O : 2; double Na = 0; for (int o = lo; o < hi; o++) for (int k = 0; k < n; k++) if (k != i && !half) for (int j = 0; j < n; j++) Na += RW[o][k][j];
           for (int o = lo; o < hi; o++) {
             double st = 0, mv[KM] = {0}, mt = 0, p0 = 0; for (int j = 0; j < n; j++) p0 += PR[o][i][j];
-            for (int k = 0; k < n; k++) if (k != i) for (int j = 0; j < n; j++) { if (j == k) st += RW[o][k][j]; else { mv[j] += RW[o][k][j]; mt += RW[o][k][j]; } }
+            for (int k = 0; k < n; k++) if (k != i && !half) for (int j = 0; j < n; j++) { if (j == k) st += RW[o][k][j]; else { mv[j] += RW[o][k][j]; mt += RW[o][k][j]; } }
             double e = (st + mt + p0) / (Na + 1), ps = (st + .5) / (st + mt + 1);
             for (int j = 0; j < n; j++) BR[o][i][j] = e * (ps * (j == i) + (1 - ps) * (mv[j] + PR[o][i][j] / p0) / (mt + 1));
           }

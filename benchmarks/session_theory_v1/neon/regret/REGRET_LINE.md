@@ -3885,9 +3885,18 @@ Runs only, one seed, one small body. Nothing here is in Lean.
 - *Observed moments never go stale but waste evidence.* With the best agent acting, the memory's error at unknown is .41 / .26 / .12 at 10k / 100k / 1M rows. My guess that 386 alone would beat v2 was wrong.
 - *Likelihood needs no weighting by act chances:* they cancel, because the act depends only on what the agent has seen. Evidence is kept as "expected rows, given what the content is now", so a new row re-credits all earlier ones. This is known (online EM); rows credited under an older write still go stale.
 - *Near the truth it holds.* The cold start is the open part. 100 good rows are worth more than 100,000 of its own from a poor start.
-- *With a perfect write, the loss of 455 is one lock:* pass at good is never tried, and the even guess for an untried link shuts it. Guessing from what the same act and symbol did elsewhere brings most of it back. That guess is an assumption about bodies (an act does alike in different contents), not a theorem. With 3 contents and a perfect write it still shuts take at bad in 5 of 24 lives.
+- *With a perfect write, the loss of 455 is one lock:* pass at good is never tried, and the even guess for an untried link shuts it. Guessing from what the same act and symbol did elsewhere is an assumption about bodies (an act does alike in different contents), not a theorem. See the correction for what it buys.
 - *Retracted before use:* the first truth-start runs (named `lm4_..._1000` and `lm4_..._100`) wrote raw counts over the true write. Only the rerun (`lm4b_`) counts.
 - *Knobs still in it:* number of contents, fading share, the last-symbol start. None is derived.
+- *Correction (caught by Astra).* The arm that borrows also guesses, with no rows at all, that half of the untried links leave the content unchanged. The table above credits both to borrowing, and its truth-for-100-rows pair also differs in room (3 v 6 contents). Matched rerun, 64 lives, jobs 51771-51779, loss at 100k (se):
+
+| start | neither | built-in guess only | guess and borrowed evidence |
+|---|---|---|---|
+| cold, 8 contents | 2,642 (75) | 1,599 (84) | 800 (72) |
+| truth for 100 rows, 6 contents | 1,402 (125) | 1,001 (113) | 293 (53) |
+| true write throughout, 3 contents | 472 (20) | 459 (15) | 421 (41) |
+
+  Both parts matter. From cold, a little over half the gain is the built-in guess. Borrowing does not remove the lock from cold: 51 of 64 lives still never pass at good (54 with neither). It does after 100 true rows (46 to 11). With a perfect write it unlocks half the lives at good and gains nothing clear on average. So its gain from cold is mostly a better reading, not exposure. The start is also not "the last symbol": symbols are sent to contents at random and share them.
 
 **388. Present-way worth under approximation: a stable read exists, stability is not the bottleneck on HalfCheetah (Astra (184)-(199), PositiveRead.lean, AveragingPrice.lean; Neon `hc_frozen_worth_v1.py`, `hc_pos_avg_v1.py`, jobs 51714-51718, 51737-51739; table checked against the logs).**
 - *More rows cannot save the signed fit (191).* Two states, acts without effect on landings, every act tried, one feature with distinct values: the population equation reads 0 w = 1.2. Checked by hand (2.61 on both sides).
