@@ -3852,3 +3852,213 @@ The three-coordinate check is exact. With equal masses, identity component covar
 Specifically take the passive disclosure chance $1/4$, retaining the active chances 1 and 0 and initial type probability $2/5$. The passive read is $1/4$ versus $-1/10$. Its rows show each $z=-1,0,1$ infinitely often almost surely. Neither the sign nor the occurrence of disclosure gives any evidence about the active frequency. The shared-type belief stays at its prior. Relative to always receiving the passive mean, the first active comparison has mean $-7/20$. Once the type is resolved, the high type has a per-offer advantage $1/4$ and the low type zero over passive. The exact gap over $n$ offers is consequently $\max(0,n/10-9/20)$. Recurrence of all local belief values, and even exact intervening worth at each of them, do not supply an unobserved controlled landing contrast. The example does not claim visits to every possible posterior over the **global** law.
 
 **Proof status.** RecurringOffers.lean checks the visit-weighted residual inequality (124), the two-error and exposure transfer to squared deficits, the squared-distance and multiplicity bounds in (123)–(125), and the entropy telescope in (130) given the row balances. It checks the central posterior variance inequality, the finite induction (127) under the normalized value inequalities and posterior moment premises, the constants in (128), and the three counterexample value recursions. By hand are the identification of those premises with the physical laws and the Bayes comparison, conditioning on the adaptive record, survival accounting, information and martingale arguments, the final Cauchy and endpoint bounds, and the implementation review. No new simulation. The $\sqrt T$ comparison keeps type entropy, expected duration and coverage ratio bounded independently of $T$. It is a worst-case result for the exact greedy read on that restricted class, with no corresponding claim for arbitrary controlled changes of the next problem.
+
+## After 377. Predictions before derivation
+
+I choose the second wall. The relevant test is whether a newly written belief about a shared unknown changes which unresolved problems will pay later, and whether this can be learned from completed experience without controlling for information. A comparison between two distributions of visits alone would assume that this state and its read already exist.
+
+1. I expect that reading a sufficient posterior for a recurring unknown can remove 376's square-root **within each recurrence**. There can still be a square-root loss across recurrences from an uncertain *common* law. I predict bounded loss in a fixed finite controlled class with exposure, strict gaps and a recurrent physical chance of a new problem. In that class acts should be able to change the next belief, the future comparisons and the length of exposure to the present unknown. I will try to obtain this with no simulated continuations, by feeding actual paid continuations or individual lived successor values back into the read. I expect recurrence without exposure to fail even there.
+2. A lock like (129) should survive recurrence of many unknowns when the records actually used are independent of the disputed comparison. A fresh unknown drawn many times does not by itself change the posterior about that comparison. I predict a linear bill on a single fixed population, and a distinction between a missing common law and an unseen use of an otherwise known law.
+3. If every version is wrong, I expect excess conditional log loss to the **true conditional distribution**, including its approximation error, still to control bounded-pay errors on covered rows. A difference of two log scores should not even order mean error. I predict that the appropriate alternative is a proper squared score on pay plus next worth (or the needed conditional moments), scored before observing the row. Its irreducible term can change when the worth, context distribution or action changes. I will check what is and is not identified by 377.
+
+**Sharper rival.** I will use the exact accumulating moment fit of the rows actually played, including their old acts. A new unknown is a physical change of subject, with probability at least $\delta>0$ given any row, and not a timeout. I predict that for every fixed exposed finite-state class with nonzero minimum strict gap the greedy read makes only finitely many expected mistakes, even when $\delta$ is tiny and the holding time depends on actions. The point to break is that its fitted worth evaluates the historical mixture of actions, not a greedy policy. My proposed proof uses the small change over a short *proof interval* of that empirical linear solve and the sign of its average residual. No such intervals will be used by the reader. I will also test a family with shrinking gaps at the common-law level.
+
+**Revised rival after expanding the update.** I expect an almost componentwise monotone worth even with a changing policy. The historical solve cannot have a negative optimality residual beyond its factual error, while the nonnegative inverse multiplies the newest residual. Harmonic visit counts should then contract the largest remaining deficit. For a bounded density of near-ties I predict this crude polynomial contraction improves itself to $O(\log T)$ cumulative loss without any gap threshold in the agent, by a second application of the historical solve to the squared local margin cost. I will check the latter in mean square, not only with high probability.
+
+### Learning worth on the recurring posterior, with decisions throughout
+
+**Result.** There is a controlled class in which one accumulating read of the rows actually taken has **bounded** expected loss to Bayes with a fixed strict gap, and **$O(\log(1+T))$** loss with a bounded density of near-ties. The local unknown can persist for many offers. Decisions can change its posterior, which future problems arrive, and when it is replaced. Every row can have a consequential choice. No optimal continuation, counterfactual visit frequencies or model iteration appear in the bound. The constants need not be small. In particular this is not uniform in the time a subject lasts, the coverage constants or the number of distinguishable posteriors.
+
+**Class and actual reader.** Fix an unknown common law $\xi$ for the life. Work conditionally on this law for the proof. Require the following uniformly to average over the common prior.
+
+* Before the fresh offer on each row there is a finite observable state $s$ including the posterior summary for the current subject. Its update must be available from the actual observations without knowing $\xi$. Given $\xi$, that state must be sufficient even against an observer of the full past. Examples include repeated hidden bits with public disclosure, or a finite set of posterior levels generated by common likelihood ratios. A change in the unknown law that changes the meaning of those summaries without any observable correction is outside the claim.
+* Conditional on $s$ the fresh context $x$ has fixed law $D_s$. It specifies available acts from a finite set and observed pay offsets $b(s,x,a)$. After subtracting the offset the unknown conditional mean pay $r_{sa}$ and next-state law $P_{sa}$ depend only on $(s,a)$ given $\xi$. Pay and offsets are bounded. The rows need not have independent noise, only the stated conditional means and laws given the past. Next states include the **actual landing of the posterior**. Assume $P_{sa}\ge 2\lambda\nu$ for some probability law $\nu$ and $0<2\lambda\le1$. For example every act has a common chance of an independent replacement, and some acts can also end the current subject early. This is a comparison hypothesis. Neither $\lambda$ nor $\nu$ is given to the read.
+* For every needed pair the number of observations before $t$ exceeds $\alpha t$ except with probability at most $C\exp(-ct)$ for sufficiently large $t$, for some $\alpha,c>0$. This concerns frequencies of **issued acts**. It suffices to have a uniform positive conditional chance of each pair somewhere in every fixed-length block, by a bounded martingale estimate on disjoint blocks. Natural compulsory contexts, or different offers sharing the same controlled law on which that act already wins, can supply exposure. Contexts alone do not ensure state visits. No variation is added by the learner. A separate estimate at a never tried row is unnecessary when it is identifiable from a common row class after subtracting known offsets, as in 376.
+
+On the actual record keep the counts, mean offset-corrected rewards and landing frequencies per controlled row. Also keep the per-state mean of **total** pay and landing frequencies over all actions actually used there, written $\bar r_t,\bar P_t$. Solve just the empirical policy equation of that record,
+$$
+ \hat\rho_t\mathbf 1+h_t=\bar r_t+\bar P_t h_t.
+ \tag{131}
+$$
+The usual centered solve (84) in a complete basis is equivalent. A constant in $h_t$ is immaterial. Read greedily from the fitted payment including the fresh offset and the fitted mean next worth. The new row updates both sets of means. There is no stored policy, replay, or solve under an improved hypothetical policy. This is one pass with $O(|S|^2|A|)$ numbers for the table and one state-sized linear solve. Exact sufficient counts can replace the table under sharing. The guarantees hold for **any** birth choices, singular-prefix behavior and tie resolution satisfying the stated exposure and conditional sampling premises. They do not conjure a unique birth rule on a missing comparison. All irregular prefixes will be charged below. The usual empirical means suffice even if no parametric version is true.
+
+**Why a common-law comparison works.** In the proof only, set $R_{sa}=P_{sa}-\lambda\nu$, with nonnegative entries and mass $q=1-\lambda$. Define the analysis operator
+$$
+ (\mathcal T h)(s)=\mathbb E_{x\mid s}\max_{a\ {\rm available}}
+           [b(s,x,a)+r_{sa}+R_{sa}h].
+$$
+It is monotone and contracts sup norm by $q$. Denote its unique fixed point by $h_*$, with $\rho_*=\lambda\nu h_*$. These satisfy the ordinary average optimality equation because the subtracted term is common to all acts. They are never computed by the agent. For the issued act write $\ell_t$ for the true deficit from the maximum in this expression at $h_*$ and the observed context. Summing the conditional Bellman differences for Bayes and the reader from the same start gives
+$$
+ 0\le V_{\rm Bayes}(T)-\mathbb E\sum_{t<T}r^{\rm paid}_t
+ \le\mathbb E\,\operatorname{span}(h_*)+\sum_{t<T}\mathbb E\ell_t . \tag{132}
+$$
+Indeed even a full-record agent told $\xi$ has a nonnegative deficit on its own visits and at most the endpoint span in the difference of terminal biases. The shared type need not be identified globally. It suffices to learn its controlled conditional moments. This argument permits different future visits, including visits to different belief states. The proof will control the right side of (132), without feeding $h_*$ into the reader.
+
+### Why the historical solve corrects its own continuation
+
+Normalize (131) in the proof by subtracting $\lambda\nu$ from each empirical state transition row and solving
+$$
+ h_t=G_t\bar r_t,\qquad G_t=(I-\bar P_t+\lambda\mathbf 1\nu)^{-1}.
+$$
+This just picks an additive constant whenever the subtracted rows are nonnegative. On those prefixes $G_t$ is nonnegative, dominates $I$ entrywise and has row sums $1/\lambda$. In particular $\|h_t\|_\infty$ is bounded by a constant $B$ that bounds $\|h_*\|_\infty$ too. In estimates off these regular prefixes use a bounded surrogate (zero, say) and charge an arbitrary action error. The surrogate is only in the proof.
+
+Fix $N$. Except for probability $C_1\exp(-c_1\sqrt N)$ the following facts hold simultaneously for all $t\ge N$, enlarging constants for small $N$. Counts are at least $\alpha t$, empirical transitions dominate $\lambda\nu$, and errors in all controlled comparisons at any $\|h\|\le B$ are at most $C t^{-1/4}$, with norms henceforth sup norms on states. This follows by bounded martingale concentration for count-weighted residuals of rewards and each successor indicator and the assumed count tails. For domination only the positive coordinates of $\nu$ need checking. The mean of the true context maximum on old visits to each state also differs from its population mean by at most $C t^{-1/4}$ uniformly on that ball. For this last statement use indicators of the source before drawing the fresh context, a mesh of spacing $t^{-1/4}$ in fixed dimension and Lipschitz continuity in $h$. The polynomial mesh size and prefix union are absorbed in the stretched exponential. The same argument for the **chosen** rows only needs reward and indicator martingales since the dependence on $h$ is linear. No independence of $h_t$ from the old observations is used.
+
+Let $f_t=\mathcal T h_t-h_t$. On this event
+$$
+ f_t(s)\ge-Ct^{-1/4}\quad\text{for every }s.
+ \tag{133}
+$$
+The empirical equation averages the old **issued** actions at that state. On each old context their true conditional answers evaluated at today's $h_t$ are bounded above by the maximum there, regardless of how poorly those actions were chosen. Apply the uniform bounds. Monotonicity or contraction then gives $h_t\le h_*+Ct^{-1/4}\mathbf 1/\lambda$ componentwise. This is the one-sided fact needed below. Evaluation of the historical mixture need not approximate evaluation of the current way.
+
+For $s=s_t$ and $N_t(s)$ its number of previous visits, subtraction of the two empirical systems gives exactly
+$$
+ h_{t+1}-h_t=
+ \frac{G_{t+1}e_s}{N_t(s)+1}
+ \left[r^{\rm paid}_t+h_t(s_{t+1})-\lambda\nu h_t-h_t(s)\right].
+ \tag{134}
+$$
+Here $e_s$ is the unit source vector. The inverse identity and change of one row give $\|G_{t+1}-G_t\|\le 2/[\lambda^2(N_t(s)+1)]$ in maximum row-sum norm. Replacing $G_{t+1}$ by the predictable $G_t$ in (134) thus costs $O(t^{-2})$. Before seeing the fresh offer, the bracket has conditional expectation at least $f_t(s)-Ct^{-1/4}$ by the greedy comparison and the fact errors. Hence the conditional drift of coordinate $j$ in the predictable version is at least
+$$
+ \frac{1_{\{s_t=j\}}}{t+1}[f_t(j)]_+-Ct^{-5/4}.
+$$
+Use (133), nonnegativity and the unit diagonal lower bound on $G_t$. To apply concentration, zero the predictable multiplier on prefixes where the count or inverse bound fails. Also use the bounded surrogate on such prefixes. The resulting centered martingale increments are bounded by $C/t$ on **all** histories. A maximal exponential bound using $\sum_{t\ge N}t^{-2}\le C/N$ controls every partial sum from $N$ by $O(N^{-1/4})$ with the same type of exceptional probability. Intersect the events only after this argument. For $u\ge n\ge N$,
+$$
+ h_u(j)-h_n(j)\ge \sum_{i=n}^{u-1}
+    \frac{1_{\{s_i=j\}}}{i+1}[f_i(j)]_+-B_N,\qquad B_N=C N^{-1/4}.
+ \tag{135}
+$$
+This is near-monotonicity on the actual adaptive record, not in a separate fixed-policy experiment.
+
+Let $d_t=\max(0,\max_j(h_*(j)-h_t(j)))$. For $m=\lceil 2n/\alpha\rceil$ choose $j$ attaining a positive $d_m$ (otherwise the bound below is automatic). Then for $n\le i<m$, (135) gives $d_i\le d_n+B_N$ and $h_i(j)\le h_m(j)+B_N$. Thus $f_i(j)\ge d_m-q d_n-2B_N$. The harmonic mass of visits to $j$ in the interval is at least $(\alpha m-n)/m\ge\alpha/2$. Writing $a=\alpha/2$, (135) yields
+$$
+ d_n-d_m+B_N\ge a(d_m-q d_n-2B_N),\quad
+ d_m\le\left(1-\frac{a\lambda}{1+a}\right)d_n+2B_N .
+ \tag{136}
+$$
+The same argument works at any $m\ge2n/\alpha$. These intervals are solely a proof device. For any fixed $\eta>0$, iterate a fixed number of times sufficient to reduce the initial bound $2B$ below $\eta/3$. Taking $N$ proportional to the final age with a sufficiently small fixed proportion makes room for those iterations. For large ages the summed $B_N$ terms and the upper error from (133) are below the remaining tolerance. Consequently
+$$
+ \Pr(\|h_t-h_*\|>\eta\text{ or irregular prefix})\le C_\eta\exp(-c_\eta\sqrt t).
+ \tag{137}
+$$
+The constants can deteriorate sharply with $\eta,\lambda,\alpha$. If all nonzero act gaps are at least $\gamma>0$, a sufficiently small fixed $\eta$ and sufficiently accurate facts ensure a maximizing choice. The residual probabilities are summable. This proves bounded expected total loss in (132). No smallest gap is needed by the reader. Ties of truly equivalent best acts do not count as mistakes.
+
+### A smooth distribution of comparisons buys the faster rate
+
+Suppose for every state the chance over its fresh context that the smallest **strictly positive** gap at $h_*$ is at most $b$ is bounded by $L b$ for all $b>0$. No positive gap means no mistake is possible on that context. For example bounded densities of all available pairwise offset differences suffice by a finite union bound. This is a property of the world, not a smoothing of the reader.
+
+Write $E_t=\|h_t-h_*\|$ using the bounded surrogate, $u_t=\|E_t\|_{L^2}$ and $A_t$ for the maximum absolute error of any controlled conditional mean answer on the ball of radius $B$. The controlled error uses the residual reward and landing estimates only. It is independent of the *current* fresh draw given the prefix and state. Enlarge $A_t$ by a fixed error allowance on irregular prefixes. Then $\|A_t\|_{L^4}\le C/\sqrt{t+1}$ by bounded martingale fourth moments or integrating the fixed-age concentration bound with linear count lower bounds. No mesh is needed for this finite vector of moments. Conditional on the state and record before the fresh draw, indicated by a subscript minus, an erroneous choice costs at most $2(A_t+E_t)$ and requires a strict gap at most that size. Thus
+$$
+ \mathbb E_-[\ell_t]\le4L(A_t+E_t)^2 . \tag{138}
+$$
+
+To improve (137), evaluate the actual historical moment system once more, now at the fixed $h_*$. On regular prefixes
+$$
+ h_t-h_*=G_t\left[\bar r_t+(\bar P_t-\lambda\mathbf 1\nu)h_*-h_*\right].
+$$
+Within a source the bracket is the average of bounded centered row noise minus the average of $\mathbb E_-\ell_i$ over its previous visits. Indeed the conditional mean of the paid row plus the next normalized reference value, less the current one, is exactly minus the conditional mean gap. This includes noise in the fresh context. The gap on one realized row need not be quadratic. Bounding the noise sums in $L^2$ before dividing by the lower count bound, and using (138) and Minkowski for the means gives
+$$
+ u_t\le C/\sqrt{t+1}+\frac{C}{t}\sum_{i<t}\|E_i\|_{L^4}^2
+ \qquad(t\ge1). \tag{139}
+$$
+The irregular event costs $O(\exp(-c\sqrt t))$ in the bounded norm. The controlled fact contribution $O(\log(t+1)/t)$ is absorbed in the first term. For any fixed $\eta>0$, (137) gives
+$\|E_i\|_{L^4}^2\le\eta u_i+4B^2 C_\eta^{1/2}\exp(-c_\eta\sqrt i/2)$
+by splitting at $\eta$. Choose $\eta$ small enough that $8C\eta<1$ in this proof. The last summable sequence contributes $O_\eta(1/t)$. Induction using $\sum_{i<t}1/\sqrt{i+1}\le2\sqrt t$ gives $u_t\le C'/\sqrt{t+1}$. Thus
+$$
+ \boxed{\quad V_{\rm Bayes}(T)-\mathbb E\sum_{t<T}r^{\rm paid}_t
+                     \le C''(1+\log(1+T)).\quad} \tag{140}
+$$
+Only controlled pay and landing means and the actual historical equation are estimated. Neither a simulation of later subjects nor a separate labeling of what the unknown is worth occurs in this result.
+
+**What the class buys.** A physical task can repeatedly draw a hidden bit, let inactive observations leave it unresolved, and let a paid row sometimes disclose it. A public replacement returns it to its birth belief with some probability bounded below, which may differ by action. A revealed sign persists until replacement. At any of the three beliefs a new offer has a visible price, and the act can change the next belief. For example, on ordinary rows a passive act pays zero while the active one pays the bit minus the visible price, disclosing the bit. Unresolved, revealed-high and revealed-low beliefs are sufficient if the prior chance is shared and known and replacement flags are observed. The unknown replacement probabilities are facts of the common law. If there is also a positive frequency of naturally single-act offers of each kind, and survival and both bit probabilities are bounded below, all six pairs recur with exponentially controlled counts by disjoint short blocks. This is a property of available contracts. With a continuous ordinary price of bounded density the pair gap condition holds. The replacement probabilities and the historical pay read are learned across subjects. The transition of uncertainty is observed in the same rows. The gain from using it need not wait until a whole sequence of favorable decisions has been observed consecutively.
+
+One can use several posterior levels instead of immediate disclosure, provided the map from the observable evidence to those levels is known and sufficient conditional on the common law. No result here reconstructs that map under unknown local likelihood ratios. Treating every possible posterior as a separate recurring table entry when the levels form a continuum would violate the premises. A sequence of harder subjects with vanishing replacement probability also has no uniform constant in (140). The proof does not say that merely adding one scalar 'uncertainty' to 376's fixed record beats its lower bound.
+
+### Direct test on the hard family of 376
+
+**Rival.** If the *same* difficult shared law is redrawn at a recurring physical change of subject, I predict the square-root deficit of (128) repeats for the old read, but a table of the score of the current subject's evidence and its observed age suffices for bounded **total** loss in the number of subjects. I expect a bad dependence on how many offers one subject lasts. I will keep the transition of this evidence observable without giving the new reader the size of the separation.
+
+Use the sign experiment of (126)–(128) with scale one, now with a fresh independent type for each subject. A public subject lasts exactly $n$ offers of two rows each, then is replaced. The remaining contract length is public. This is a physical law of the comparison class, not a horizon selected by the agent. Only the favorable contract is available on favorable offers and only the passive contract on unfavorable ones. Both are available on ordinary offers. This restriction leaves both inequalities in (126) intact and leaves the old reader's behavior unchanged. The lifetime record, shared factual counts and worth fit never restart. Fix $n\ge1600$, $\epsilon^2=400/n$ and the same probabilities as in (128). The shared separation may even be unknown to the new reader.
+
+At an offer keep the public age and $j$, the number of disclosures minus blanks **on active rows of this subject**. An active landing immediately increments or decrements $j$, and passive leaves it unchanged. At the intervening row also retain the local sign posterior. Conditional on the fixed common population law the current odds of the subject's positive type are exactly
+$$
+              \frac23\left(\frac{1+\epsilon}{1-\epsilon}\right)^j .
+$$
+Thus $j$ is a lossless label for the posterior without requiring the unknown $\epsilon$ to be evaluated. Action selection probabilities cancel at fixed observed prefixes. Every reachable $(\text{age},j)$ has positive probability under the compulsory offers alone, whatever the ordinary choices. Both offer controls there and each reachable intervening posterior also recur. There is no need for both sign responses to occur at an intervening posterior. At scale one the paid row discloses $S=a r^{\rm paid}$ under either response, and the next age and evidence are the same for both. The shared sign mean and landing therefore suffice to compare them. The historical equation still uses the actual pay. Across successive subjects the indicators therefore have exponentially small lower-count tails, though the smallest guaranteed probability can decay exponentially in $n$.
+
+This periodic process need not have the one-step common component assumed above. Instead, in (131) ground the value at the public change of subject and use the actual intervening and offer equations with that boundary. Adding back the next-subject level and subtracting the gain per row shifts all comparisons by the same number at a given age, since the time to replacement is fixed. The historical equations are triangular in age and phase. They can be maintained with rank-one factual changes and one linear solve. No optimality backup on invented rows is needed.
+
+Here is a direct finite-age argument for the cost. Fix the common law. For a fixed tolerance, the mean action facts and the means of row pay plus the **reference** successor worth minus its pre-context expectation have exponentially small deviation probabilities in the number of observed subjects. The latter difference must be centered for the *issued* act, retaining a separate nonnegative reference deficit. Use counts bounded below as above, bounded martingale increments and a union over later subject indices. The same statement holds when only the historical policy equation at a state is used. At the last phase, wrong strict decisions thus have exponentially small probability beyond subject $k$. Ties have zero deficit. Suppose this holds for later phases at every fixed positive accuracy of their fitted worth. At the preceding phase an erroneous strict choice after $k$ requires a factual or successor error at least a fixed fraction of the smallest positive gap there. The probability of any such error after $k$ is exponentially small. For the **historical** worth at that phase, the equation evaluated at reference values leaves centered noise minus the mean of its earlier issued deficits, plus at most the current successor fit error. With probability $1-Ce^{-c\eta k}$ there have been no wrong strict choices at that phase after subject $\lfloor\eta k\rfloor$. The first $\eta k$ choices contribute at most $2n$ times their fraction of the state count, up to a fixed reward-range factor. Given any desired tolerance, take $\eta>0$ sufficiently small in this proof. This gives the same exponential tail for its value error beyond $k$, completing backward induction. The finite number of states and positive gaps are used **for each fixed population**. If no positive gap exists at a phase there are no erroneous choices to bound there.
+
+The full comparator told the common law cannot outperform the per-subject Bayes optimum in expectation, because each subject is fresh. Summing the exponentially decaying per-subject mistakes gives, for $B$ completed subjects,
+$$
+ \begin{aligned}
+ V_{\rm Bayes}-\mathbb E R_{\rm posterior\ state}&\le C(n,\epsilon,\alpha),\\
+ V_{\rm Bayes}-\mathbb E R_{\rm old\ frozen}&\ge
+             B\,w\sqrt n/5\qquad\text{when the population law is given to Bayes and the old read}.
+ \end{aligned} \tag{141}
+$$
+The second line uses the single-subject normalized gap $n/50$ times $w\epsilon/2$, without the first exceptional stretch in (128) since the scale is already one. It compares the same population on both lines. There are $O(n^2)$ age and evidence cells and a constant number of phase and local posterior labels per cell. Only a bounded number of distinct successors per controlled cell are possible, so the sparse factual counts and the triangular solve use $O(n^2)$ numbers. A final partial subject contributes at most its bounded payoff range. The new read removes the **repeating** square-root cost using information from earlier subjects about what a given evidence state predicts. This is not a uniform guarantee for an unbounded first subject. The count bound may require far more than a lifetime when $n$ is large.
+
+### Where the lock survives
+
+For (141) remove the favorable offers and give only ordinary opportunities, still replacing subjects every $n$ offers. Use the two landing laws of (129). On all-passive records the evidence label remains zero. The next subject always starts at the same state of uncertainty. The continuing law of all observations on those records is identical under either type and under every hyperprior on their frequency. If the birth read has a strict passive preference there and the fitted continuation on unvisited resolutions never reverses it, the lock repeats on every subject. For example keep the known zero passive expectation, exact one-row prior moments and the exact local sign response, with zero further offer worth assigned to unvisited subject resolutions. Then the active read is $-1/10$ even counting the intervening response. Here the passive mean is known by sign symmetry. Estimating it from noisy realized payments without that constraint need not give an absorbing set. With known zero passive value the exact price for $B$ subjects is $B\max(0,n/5-3/10)$. Each replacement renews the loss, not the missing evidence.
+
+The precise invariance test for an absorbing set of read states is that the issued comparison stays passive there and the law of **all** successors of those issued rows remains in the set with probability one from the reachable start. Then induction suffices. Conversely, if an active comparison becomes strictly preferred on a passive-record event of positive probability before the end, permanent passive behavior is impossible on that event. Identical likelihoods alone force unchanged odds, not unchanged time-dependent preferences. In particular, knowing from birth the correct continuation on those other evidence states can break the lock without sampling a disputed comparison. That is a stronger birth assumption than knowing its first payoff or landing distribution. The empirical principle by itself does not force a particular off-support extension. The results here concern reads on the actual record and their loss, never an instruction to select acts for information.
+
+### When no version is true
+
+**Rival for a robust bound.** I predict a cumulative mean-square miss on the actual paid continuation label controls (123) directly without any likelihood. In the controlled recurrent class I expect vanishing average excess on that score to imply vanishing average loss under context overlap, even without uniform convergence of the forecaster. The historical worth solve must still use actual pay and landing. I will check this by retaining the forecast error as a harmonic charge in (135).
+
+**Log score.** For a fixed collection of forecast processes $Q^j_t$ evaluated on the actual rows, exact likelihood weighting gives the following bound even when every process is wrong. Write $P_t$ for the true conditional law and $Q_t$ for the mixture, with initial weights $w_j>0$:
+$$
+ \sum_t\mathbb E\,{\rm KL}(P_t\Vert Q_t)
+ \le\inf_j\left\{\log(1/w_j)+\sum_t\mathbb E\,{\rm KL}(P_t\Vert Q^j_t)\right\}. \tag{142}
+$$
+The product of the mixture forecasts is the weighted sum of products, hence at least any one weighted product. Take the expected log ratio against the truth. This needs the same conditioning and the same actual acts in each forecast. Merging histories can destroy that product equality. For an actual merged process add the expected sum of log ratios of the unmerged mixture density to the density actually forecast. No assumption makes that charge small or always positive. The approximation term on the right of (142) can grow linearly.
+
+For bounded tests a squared mean error is at most half the squared range times $\operatorname{KL}(P_t\Vert Q_t)$ by TV and Pinsker. The test must be bounded under **both** laws. A Gaussian approximation to a bounded body can use the expectation of the bounded observable, not automatically its raw unbounded mean. In general $P=\delta_0$ and $Q=(1-\epsilon)\delta_0+\epsilon\delta_{1/\epsilon^2}$ have KL tending to zero and mean error diverging. A known sub-Gaussian proxy variance $v$ under the forecast gives squared error at most $2v\,{\rm KL}(P\Vert Q)$ for the corresponding test, by applying the log-moment inequality at both signs and optimizing its scalar argument. Claiming a larger variance makes this bound weaker. A reported **difference** between two log scores measures neither absolute KL to truth. Even for bounded outcomes a predictive law close in likelihood need not order means correctly. For equiprobable $\pm1$, the forecast assigning $0.4,0.4,0.2$ to $-1,+1,0$ has exact mean. The forecast assigning $0.45,0.55$ to the two signs gives greater geometric mean probability to the observed outcomes and misses the mean by $0.1$.
+
+**The forecast score that directly prices the read.** For a fixed pre-row function $h$, score a forecast $f$ of $Y=R+h(S')$ by $(Y-f)^2$, using zero at the end of an intervening stretch in 376. For $m=\mathbb E[Y\mid\text{actual past and issued act}]$,
+$$
+ \mathbb E[(Y-f)^2-(Y-m)^2\mid\text{past, act}]=(m-f)^2. \tag{143}
+$$
+This works under misspecification. If comparing two forecasts, use the **same predictable** $h$, units and rows to cancel the irreducible term. If $h$ is itself recomputed from the row's answer, this proper-score argument fails. Neither an average of normalized component errors nor a comparison of log scores is the excess in (143).
+
+For (123) use the launch worth $\tilde h_i$ on each actual row of that block. Write $\mathcal S_T$ for the sum of expected squared errors of the predicted conditional means of this label **relative to the type-conditional means**. Then under the same physical hypotheses and representable bounded reads,
+$$
+ \mathcal L_T\le 2H+2D U_T+
+       2\sqrt{\kappa T D\,(\mathcal S_T+4D^2H)} . \tag{144}
+$$
+In (124) apply Cauchy to the actual residual $d_k$ and its square without the TV relaxation. The last unobserved rows contribute at most $4D^2 H$. There is no true-version hypothesis. The type-conditional mean error separates by conditioning into the ordinary observable-history mean error of (143) plus the conditional variance of the type-specific mean. The latter sums to at most $2D^2 I_T$ by Pinsker on the true conditional rows. Equivalently the uncentered squared score itself upper-bounds $\mathcal S_T$ in expectation, but that bound may retain a full noise term every row. The corresponding log calculation adds the true information $I_T$ to the conditional KL to the forecast, evaluated at the same row indices and prediction times. Immediate online score results need not describe a frozen launch prediction later in the stretch.
+
+**Misspecified forecaster, controlled recurrent class.** Keep (131) as an actual occupied-row fit. Replace the action-specific forecasts by any bounded predictable mean and valid landing predictions. With offsets removed, put
+$$
+ b_t=\max_a\left|(\hat r_{s_ta}-r_{s_ta})+
+                 (\hat P_{s_ta}-P_{s_ta})h_t\right|
+$$
+before the fresh context. As above use a bounded surrogate on irregular prefixes and pay the exceptional probability. Require the forecast independent of that draw given the state and past, apart from the known offset. For this statement suppose each needed class is issued with conditional probability at least $\beta>0$ over those contexts. This is stronger than retrospective counts and is guaranteed by the compulsory-offer example. Then $\beta\sum_{t<T}\mathbb E b_t^2$ is at most the summed type-conditional excess (143) on the **issued rows**, up to a bounded irregular-prefix allowance. Indeed the largest squared error receives probability at least $\beta$. If comparing to an observer not told the common law, add the type-information term as above, with the actual range of the test. Without that overlap the paid score of one comparison need not constrain its competitor.
+
+In (133) nothing changes. The historical fit never uses these possibly wrong forecasts. In (134) the conditional greedy shortfall now costs at most $2b_t$, so throughout an interval $[n,m]$ the allowance in (135) increases by $C\sum_{i=n}^{m-1} b_i/(i+1)$. The centered noise bound still holds for the actual bounded realized pay and next read. Taking $n=\lfloor\alpha m/2\rfloor$ for large $m$, applying (136) on the good event, and bounding the exceptional contribution by its probability times a constant gives
+$$
+ \mathbb E d_m\le r\,\mathbb E d_n+C m^{-1/4}
+      + C_\alpha\sqrt{\frac1m\sum_{i<m}\mathbb E b_i^2},
+ \qquad r=1-\frac{a\lambda}{1+a}<1 . \tag{145}
+$$
+The last bound is Cauchy on the harmonic weights. Thus if the average issued mean excess goes to zero and the mean type-information charge vanishes, the limsup of bounded $\mathbb E d_m$ is zero by (145). The opposite error is bounded by (133). Apply $\ell_t\le2(E_t+b_t)$ to get vanishing average loss against Bayes. With persistent average squared error $e$ in the type-conditional forecasts the same proof gives a limsup allowance $O(\sqrt{e/\beta})$ with body-dependent constants. Neither statement requires any individual version to be true. Loss of state sufficiency or of the historical solve is a separate issue. A log-score reduction when both models retain a linear approximation error cannot establish convergence.
+
+**377 measurement correction.** In hc_alike_v1.py the squared-error read is the network at the probability-weighted average of the weights, while the component densities in the log score use each version's network prediction. A nonlinear network generally has $f(\sum w_k m_k)\ne\sum w_k f(m_k)$. Thus those MSEs do not directly test the mean of the scored mixture. Also the printed final median $p_O$ is a fitted probability, not the fraction of rows assigned to that component. The peer confirmed both and added separate measurements to hc_diag_v1.py. Neither observation establishes how much of the numerical gap it explains. Even a comparison with consistent means would not by itself determine (143) or the unsupported-action error on HalfCheetah.
+
+**Rival for the common-law price.** I still expect a square-root worst member when the unresolved sign belongs to the population itself. I will try to force it even when either issued act reveals the same sufficient observation, using the exact empirical fact means of (131). I do not predict such a lower bound for a reader given the exact population posterior as its fact read.
+
+Take an even life length $T$, one state and $a=\pm1$. Paid reward is $aX$ for fresh iid signs of conditional mean $\theta=\pm d$, with $d=1/(8\sqrt T)$ and prior probability $9/10$ of the positive mean. Both acts are always available. Each actual row reveals $X$ by multiplying pay by the act. Thus both comparisons use one fully exposed fact, its empirical mean. The landing is constant. For an odd number $t<T$ of past rows, a negative empirical mean forces the negative choice. Under fair signs that event has probability $1/2$. Under the positive law its probability is at least $3/8$, since the KL of $t$ positive-law signs to fair ones is at most $td^2$ by $\log(1+u)\le u$ and TV is at most $1/8$ by Pinsker.
+
+Compare total pay to the feasible constant positive act, hence a lower bound on the Bayes gap. Each negative act under the positive law loses $2d$, while under the negative law its gain is at most $2d$. Counting just the $T/2$ odd prefixes on the positive side,
+$$
+ V_{\rm Bayes}-\mathbb E R_{\rm empirical}
+ \ \ge\ 2dT\left(\tfrac9{10}\tfrac12\tfrac38-\tfrac1{10}\right)
+ \ =\ \tfrac{11}{640}\sqrt T . \tag{146}
+$$
+Here $d$ indexes a family of physical laws, never an input to the empirical update. A bounded fixed pseudo-count at birth can change only the empirical comparisons in a bounded-width band around zero. The largest fair binomial mass at age $t$ is $O(t^{-1/2})$ by the central binomial coefficient bound, so applying the same TV argument to the smaller event outside that band changes the lower bound by at most $O(1)$. The exact population posterior would be optimal on this body since observations do not depend on the act after recoding. There is no lower bound here on all small memories. This locates a cost of discarding the common prior beyond a fixed pseudo-count, separate from failing to represent a current subject's uncertainty.
+
+**Proof status.** RecurringWorth.lean checks the one-row empirical residual identity, historical lower bound from the two error premises, conditional drift inequality from the inverse coefficient bounds, residual comparison, visit aggregation and contraction (136). It also checks the finite-context margin calculation (138), induction for the scalar rate recursion given its envelope sum bound, and the finite squared-score identity (143). RecurringOffers.lean checks the earlier lower certificate used in (141) and the value recursion in (129). By hand are the matrix inverse and reference comparison, concentration on adaptive histories, passage to the scalar rate premises, finite-age and posterior arguments, transfer of the lock across subjects, misspecification bounds and (146). The implementation comparison is a code review. No new simulation.
