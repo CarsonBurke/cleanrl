@@ -2716,3 +2716,155 @@ by replacing the mixed denominator by $(1-p)v_0$ and multiplying second likeliho
 Equation (64) gives no automatic guarantee for the repeated moment-matching implementation of 363. In particular it retains the exact marginal of $Z$, which may itself be too large. It does quantify what preserving dependence is worth beyond preserving that marginal. If the marginal also changes, a new discrepancy must be paid. The two hazard simplification cannot be assumed for arbitrary ages affecting future rows in other ways.
 
 The `hazard_density` and `hazard_product` lemmas in [VersionMerge.lean](VersionMerge.lean) check the binary density identity and the exact finite product of the two separation factors in (64). The log-loss contraction, count sufficiency and upper bounds on flag separation are by hand.
+
+## After 365. Rivals before calculation
+
+* I expect logarithmic cost per actual redraw under full Bayes with a prior having mass near the endpoints. I expect it to fail even for arbitrarily low positive birth in the carried count. A redraw can invisibly return to the same observational class. Even with exact conditional states, the count then sees only a fraction of the evidence against itself. I will price that fraction and distinguish log loss from squared error.
+* Equal conditional laws of pay and next kept content for **all** acts should be closed under coarsening by a fixed writer, provided the claim is about every history represented by a cell. Agreement merely under the acts tried or in pooled rows should fail. I predict an average-pay bound with successor differences multiplied by the span of one bias, plus a term for the motion of the test itself. I will test exact and approximate iteration separately, distinguishing a realized-record claim from one about another course.
+* I expect a log score with pay included to pick a useless high-entropy distinction over a low-entropy one that changes the best act. I will try for the smallest strict example where even the **only** forecast answer is pay and every action has support. The weight supplied by a record should be the conditional continuation contrast times occupied flow. Whether that also suffices for a policy which acts differently is the main question.
+
+**Sharper rival for one record.** A merge to its occupied conditional mean has zero signed error on those very rows, even when it costs pay. I predict the exact transfer price is a covariance between the conditional residual of pay plus next bias and the *within-cell* change in occupied flow toward a better way. This should allow a sharper bound than a uniform coverage ratio and a martingale estimate on a single record. Across nested coarsenings I expect orthogonal increments for one common final bias, while moving successor labels should destroy an identity that uses each old critic separately.
+
+**Rival for the smallest log-score break.** Three fresh types and two deterministic choices with two memory cells may suffice. If the same action wins on two types with very different paid magnitudes, log loss may prefer to separate one of them, leaving two close types needing opposite acts in the same cell. I will test this even with binary pay, equal positive action coverage and no nuisance observation.
+
+**Rival for a long-lived consequence.** With two decision types and one rewarding place, let success and return both be rare. I expect all act-conditional one-row discrepancies to vanish with their frequency, but a constant average-pay gap even with full support. This should locate a necessary sensitivity multiplier beyond any choice of KL versus square. For the birth question I will use a redraw among equally likely labels with several observational duplicates, then compare to exact integration of the redraw probability.
+
+### Low birth is not a logarithmic guarantee for 365
+
+Let the current label be redrawn uniformly with probability $h$ as in 365, and otherwise persist. Of $G$ labels, a fraction $1-\alpha$ always emit zero and the rest emit one, with $0<\alpha<1$. Start in the zero class and take a true constant zero-class label. This is a finite exact emission model, without any Gaussian approximation. A redraw can return invisibly to the zero class. The total count among the still possible labels stays common by symmetry (take the starting label uniform in its class). A redraw on the next row has posterior responsibility on the zero record
+$$
+               u(h)=\frac{(1-\alpha)h}{1-\alpha h}.
+$$
+There is no later indication of which earlier redraws stayed in this class. In particular transporting the count among the indistinguishable surviving labels does not change the increment. With one initial count weight, $h_1=h_0\in(0,1)$ in the script's birth notation, the successive estimates satisfy
+$$
+ h_{t+1}=h_t\left(1-\frac{\alpha(1-h_t)}{(t+1)(1-\alpha h_t)}\right),
+ \qquad h_t\sim c(h_0,\alpha)t^{-\alpha},\quad 0<c<\infty . \tag{65}
+$$
+Indeed the factor multiplying $1/(t+1)$ lies between its positive value at birth and $\alpha$. The product first gives a polynomial upper bound, hence $\sum h_t/t<\infty$. Expanding the log product, the difference from $-\alpha\sum_{j<t}1/(j+1)$ converges absolutely, apart from the fixed birth constant. This proves the asymptotic with positive constant.
+
+Forecasting the next emission, the wrong-symbol mass is $\alpha h_t$. Cumulative extra log loss against the constant label is $\Theta(T^{1-\alpha})$. Cumulative half square loss is $\Theta(T^{1-2\alpha})$ for $\alpha<1/2$, logarithmic at equality and bounded for $\alpha>1/2$. Already three labels with two identical suffice for the power in **both** losses. Thus no positive fixed small birth guarantees the conjectured order on this class. This counterexample concerns the carried-count principle, not an estimate of the asymptotic exponent of the eight Gaussian rates in 365. High interior birth also escapes eventually here. With directly reported redraw flags the count instead shrinks as $1/t$ on the same zero-redraw record from every interior birth. Complete nonidentification freezes both high and low birth, as in (54). The observed asymmetry in 365 is not a theorem about all changing bodies.
+
+**Exact Bayes.** There is no unique ignorant prior. With a uniform prior on $h$ the exact posterior on the same zero record after $n$ transitions is proportional to $(1-\alpha h)^n$. The evidence is $[1-(1-\alpha)^{n+1}]/[\alpha(n+1)]$, so the predictive wrong-symbol probability is asymptotic to $1/(n+2)$ by the ratio of successive evidences. The forecast starts with prior mean $1/2$ yet incurs logarithmic log loss and bounded cumulative squared loss here. The count formula $\mathbb E[h\mid Y]=(1+\mathbb E[N\mid Y])/(2+n)$ is exact for this prior and hidden redraw total $N$. It requires smoothing **jointly over $h$ and the flags**. Plugging a new point estimate into the next increment and carrying only the old averages does not do that.
+
+More generally on $n$ opportunities a specified pattern of $S$ redraws has integrated probability
+$$
+        \int_0^1 h^S(1-h)^{n-S}\,dh
+           =\frac{1}{(n+1){n\choose S}} .
+$$
+This follows by integration by parts. With $G$ uniform labels, a specified initial label and $S$ redraw destinations cost another $G^{-(S+1)}$. The exact predictive product contains the corresponding component. The total excess **log loss** compared with the conditional predictor for that path is at most
+$$
+        \log(n+1)+\log {n\choose S}+(S+1)\log G . \tag{66}
+$$
+This holds on the record, including predictable inputs with a common feedback convention. A path of label *changes* can use the pattern with redraws just at those changes, provided the conditional law does not depend separately on silent redraws. The comparator is a rate-path predictor, not one told additional physical shocks or latent values. For bounded scalar answers in $[0,1]$, the corresponding expected sum of squared mean differences under that component is at most half (66) by the conditional TV bound. For Gaussian mixtures one needs variance or tail control as in (57). No automatic unweighted square-loss guarantee follows for unbounded inputs or for repeated projection. Nor is a count of physical jumps in `change_law_v4.py` automatically the cost of a realizable rate path.
+
+A prior bounded away from zero near $h=0$ also gives a cheap constant-label path. In contrast a single fixed positive $h$ charges order $n$ for a specified no-redraw sequence, and $h=0$ excludes every redraw. The uniform mixture is symmetric between endpoints and a particular sparse path still costs only order $(S+1)\log(n+1)$ for fixed $G$. It need not start with a small mean. If the complete observed laws coincide even Bayes cannot identify $h$. The object that (66) requires is sufficient **prior mass on persistent paths**, not a low point estimate. A fixed law with $h$ bounded away from zero can have cheap predictions even with an expensive named path if many other paths have the same output.
+
+### When a memory can test its own next content
+
+Let $X$ be a sufficient fine state, possibly the accessible history together with place and full memory. Include the actual write in the transition. Let $Z=f(X)$ be all the proposed kept information available at choice time, including any place information still observable. In a place merge the disputed cue must actually be erased or its use disallowed. The controlled condition is equality, within each cell and for each admissible act, of the conditional law of
+$$
+                              (r,Z') . \tag{67}
+$$
+The act must be available throughout the cell. $Z'$ must be the **actual** successor under the specified writer, with the same interpretation wherever the test is used. The controller must be able to realize this transition from the retained information and the observed row. A map on fine histories need not be implementable by a small writer merely because its conditional law is simple. For expected additive pay, equality of the mean payment and the successor distribution separately suffices.
+
+Under these premises the retained conditional law is well defined no matter how visits to a cell were selected by the previous history. Iterated conditioning gives the same controlled future row laws under a common policy using only $Z$. The fine and retained optimal finite total expected pay also agree, by induction from the constant terminal value since each conditional expectation of a retained function agrees. For average pay a bounded solution of the retained average equation lifts to the same fine equation. If each of several successive coarsenings satisfies the condition on the preceding state, the composition does too. Every earlier retained successor maps to the final one. The same argument permits time-dependent maps if each test uses the correct map at the **next** time and a common law across the histories it joins.
+
+**Where 'tried there' breaks.** Even infinitely many equal observed rows do not authorize an untried comparison. With two equiprobable fresh places and independent renewal every turn, a safe control pays zero at both. Another pays $+1,-1$ respectively. If only safe was tried, (67) on tried controls holds exactly. Any reader forgetting the place earns at most zero and the best fine reader earns $1/2$. If each act has been seen somewhere in the cell but not at both sources, one can instead have zero observed payment at both issued pairs and payment one at both unobserved alternatives. Then the fine optimum earns one and the merged optimum only a half. Positive **pooled** counts do not repair the missing conditional laws. Even full empirical support does not certify equality of true probabilities from finitely many stochastic rows. The issues of missing acts, sampling, and true state sufficiency must remain explicit.
+
+### An empirical closure identity for approximate merges
+
+Fix one real record of $T$ transitions with fine starting state, issued action, pay and fine successor. First take the empirical law $\mu$ giving each row mass $1/T$. For nested deterministic compressions $Z_0=X,Z_1,\ldots,Z_m=Z$, each $Z_j$ a function of $Z_{j-1}$, label the successors correspondingly. All expectations in this paragraph are averages over this very table. Put $Y_j=(r,Z'_j)$ and
+$$
+ D_j=I_\mu(Z_{j-1};Y_j\mid Z_j,A).
+$$
+This is the average within-merge KL of forecasts of pay and next content, with the **same actual act** and the pooled empirical law as denominator. Then
+$$
+ I_\mu(X;Y_m\mid Z,A)
+   =\sum_{j=1}^m I_\mu(Z_{j-1};Y_m\mid Z_j,A)
+   \le\sum_{j=1}^m D_j. \tag{68}
+$$
+The first identity telescopes the conditional entropies on one table. The inequality uses that $Y_m$ is a function of $Y_j$. It survives arbitrary data-dependent **nested** grouping on this table. It does not make an empirical KL an unbiased estimate, especially if individual real-valued payments identify entire rows. If the fine state is already a lossy pooling, (68) cannot recover earlier distinctions it was never given.
+
+For pay there is a sharper orthogonal identity. Use any bounded common final bias $h$ on $Z$, and put $Y=r+h(Z')$, $b_j=\mathbb E_\mu[Y\mid Z_j,A]$, $\delta=b_0-b_m$. Then
+$$
+           \mathbb E_\mu\delta^2
+       = \sum_j\mathbb E_\mu(b_{j-1}-b_j)^2
+       \le \frac{(R+\operatorname{span}h)^2}{2}\sum_j D_j . \tag{69}
+$$
+Here $R$ is the width of a known interval bounding all payments, not the observed sample width. Each conditional difference has zero mean given the coarser row, so all cross terms vanish. For the upper bound apply the bounded-mean TV inequality and Pinsker to the final answer on each pair of conditional laws, then (68). One can use a local range or directly the left sum without any KL comparison. A constant added to every payment changes none of the differences.
+
+There is also a way to preserve the identity when rows are discarded in a sequential accumulation. If a linear row statistic has group weight $w$ and conditional sum $s$, joining two groups with values $s_i/w_i$ adds
+$$
+              \frac{w_1 w_2}{w_1+w_2}
+                     (s_1/w_1-s_2/w_2)^2
+$$
+to the within-group sum of squares. This is exact even with unequal group weights. For a **fixed** scalar answer that is enough when joining completed fine-pair aggregates. It does not suffice if a forgotten child can recur. For two unit-weight children with values $(0,1)$ or $(1,0)$, the pooled sum and merge cost agree. Append payment one to the first child. The resulting unnormalized between-child sums of squares are $1/6$ and $2/3$, respectively. A retained total row variance also includes within-child noise. For $Y=r+h(Z')$ with $h$ still changing, the stored difference must instead act on the vector of pay and successor indicators. Each join adds a rank-one quadratic form on $(1,h)$ and remapping successor labels pushes this form forward. Thus an exact running bill can itself cost a full matrix. Keeping only the squared difference for yesterday's $h$ can give zero on every join and a positive price today. For instance a zero-pay row reaching one of two later cells has equal values under a constant old bias and a unit difference if their new biases differ by one. Retaining the **law** in (67) avoids this dependence on the old read.
+
+Changing the write so that old successor labels split or get new meanings is different. If two rows have the same old label but different new labels, the new conditional law is not the pushforward of the old one. No inequality like (68) follows just by adding the old merge costs. For example two starting places can lead deterministically to two distinct zero-paid successors whose old label was common. All old tested first-row forecasts agree. An updated representation distinguishing those successors makes the same first-row forecasts disjoint. The lost starting distinction cannot be inferred from its aggregate. An online bound then needs the actual transport discrepancies of the changed writer, or row-wise tests using the correct time-dependent maps, as in (26).
+
+### The pay multiplier supplied by the course
+
+Here is the exact accounting link to average pay. Suppose for clarity a finite fine Markov state and finite actions with a fixed conditional law. The algebra also applies to any comparison with an attainable balanced occupation $\nu$ whose controlled laws transfer to these states. For an empirical covered pair $(x,a)$ let $\hat b(x,a)=b_0(x,a)$ from (69), and let
+$$
+ B(x,a)=\mathbb E[r+h(Z')\mid x,\text{ issue }a],\qquad
+ \zeta=B-\hat b .
+$$
+Choose a scalar $\rho$ and define the covered coarse slack
+$$
+             g(z,a)=\rho+h(z)-b_m(z,a).
+$$
+One can use the current recorded read and its rate, regardless of how obtained. In particular $g\ge0$ is an inequality to be checked on the covered table, not a consequence of a projected critic. If the average equation holds there with equality on the executed acts, $\mathbb E_\mu g=0$. Denote by $C$ the covered fine pairs and put $w=\nu/\mu$ there, $\bar w=\mathbb E_\mu[w\mid Z,A]$. Write $\bar r_T$ for the actual average pay. Then
+$$
+ \begin{aligned}
+ \rho_\nu-\bar r_T
+   ={}&\mathbb E_\mu g-\sum_C\nu g
+      +\mathbb E_\mu[(w-\bar w)\delta]+\sum_C\nu\zeta\\
+    &+\sum_{C^c}\nu\,[B-\rho-h(Z)]
+      +[h(Z_T)-h(Z_0)]/T .
+ \end{aligned}\tag{70}
+$$
+Indeed the potential cancels on the balanced flow, and the empirical sum of the same differences telescopes to the two endpoints. Subtract the results and use $\mathbb E_\mu[\delta\mid Z,A]=0$. The exact multiplier for a transfer is the change of occupancy **inside** each retained state and action, not the whole flow ratio. A large flow ratio constant on each such class is harmless for this term.
+
+If $g\ge0$ the first line is bounded above by
+$$
+ \mathbb E_\mu g+
+ \sqrt{\mathbb E_\mu(w-\bar w)^2}
+    \sqrt{\sum_j\mathbb E_\mu(b_{j-1}-b_j)^2}
+        +\sum_C\nu|\zeta| . \tag{71}
+$$
+Use (69) for its log-score version. With a ratio bound $w\le K$ the first square root is at most $\sqrt K$, since $\mathbb E_\mu w\le1$. A second bound for the signed transfer is $\sum_C\nu|\delta|$ or just $\max_C|\delta|$. These formulas bound average pay by the **summed empirical forecast disagreement**, normalized by the life length, with explicit acting, coverage, sampling and endpoint allowances. If $g$ has either sign retain its negative part under $\nu$. For comparison to the best full reader the occupation is its attained flow. It need not be identifiable on the actual record. If no information on that flow is available use uniform bounds over the covered rows and charge the uncovered mass separately. Zero error for the present way alone cannot bound the latter.
+
+For a concrete sampling allowance assume the fine state space was fixed in advance and each fine controlled row has the same conditional law given the past. Let $N$ be its number of states and $M$ the number of actions. With probability at least $1-\eta$, simultaneously on all pairs of positive count $n_{xa}$,
+$$
+ |\zeta(x,a)|\le
+ (R+N\operatorname{span}h/2)
+     \sqrt{\frac{\log(2NM(N+1)T/\eta)}{2 n_{xa}}}.
+$$
+Apply the bounded martingale inequality to conditional rewards and each fine successor indicator through each fixed visit count, using the stopped exponential inequality if that count may not be reached. Union bound over the counts and coordinates. The simultaneous vector bound permits any retrospective partition of the fixed states and any final $h$ by centering it at midrange. It does not license a learned fine representation that silently changes the conditional laws. If a particular comparison also uses a finite course rather than a balanced flow, keep its endpoint term and its sampling error. If the coarse bias itself is changed along the course, summing row differences acquires the corresponding transport term from (26). All identities with a common final $h$ require that its evaluation on the past labels be well defined.
+
+**Why the weight can grow.** At a decision, a fresh equiprobable place bit is shown. Either of two acts may match it. A match reaches a rewarding place with probability $\epsilon$ and a mismatch never reaches it. A failure gives another independent decision. Decision pay is zero. The rewarding place pays one and returns to a fresh decision with probability $\epsilon$, otherwise stays there. Merge the two decision bits. For each fixed act the two laws of (67) differ in TV by $\epsilon$ and their equal-weight Jensen–Shannon cost tends to zero. Both acts can have full support in the recorded decision rows. The full reader's average is $1/2$ and any reader with the bit erased before the choice gets $1/3$ by balancing entry and exit. Even the best such reader loses $1/6$ for every $\epsilon>0$. The coarse bias difference is $2/(3\epsilon)$ since the rewarding exit rate is $\epsilon$ and its excess payment is $2/3$. This multiplier compensates precisely for the rare transition. No body-independent bound tending to zero with average one-row disagreement alone holds, even with bounded immediate payments.
+
+### Is information about later rows the common price?
+
+For an honestly observed distinction erased before later prediction, the cumulative ideal extra log loss is the conditional mutual information between that distinction and those later rows. For an unresolved rate whose **association** is erased, (55)–(64) give a different observable divergence. Both are conditional log-score comparisons. The observation of pay as one coordinate does not turn either into expected pay. A lower bound on what action comparisons need is different from a distance between forecasts.
+
+**Three fresh types suffice, with binary payment only.** Each row the type is uniform on A, B, C and independent of all past events. The safe act pays a Bernoulli with mean $1/2$. The other act pays a Bernoulli with means $0,3/8,5/8$ in those types. Allow two memory labels after seeing the type and before acting. Take equal coverage of both acts in every type for measuring forecast loss. Future types and later answers at fixed common control laws add no further information about the current type. The next label is independent. There are no high-entropy nuisance observations.
+
+Up to a common positive factor the log forecast cost of a pair merge is its equally weighted Bernoulli Jensen–Shannon divergence on the second act. For B,C it is at most $1/16$ by KL bounded by chi-square against their mean $1/2$. For A,B it is at least $9/128$ by Pinsker against their mean. For A,C it is at least $25/128$. Hence the unique best pair under log loss joins B,C. The best act is tied there and the average pay lost is $(5/8-1/2)/3=1/24$. Joining A,B instead preserves every optimal choice and costs zero pay. This is minimal for a strict ranking of deterministic pair merges with nontrivial choices. Two inputs with one slot force the only merge, and one act has no acting loss. Even squared conditional mean loss ranks B,C as the closest here. A constant rescaling of pay log loss cannot help.
+
+The exact one-decision price in this body is the occupied mean of the best separate conditional means minus the best pooled conditional mean. This is zero whenever one act weakly wins throughout a cell, even if its payment distribution changes substantially. It can be positive with a very small difference across a change of winner. In a controlled course the relevant answer becomes pay plus the **same** next bias. The observed pay sets the units, the signed flow of the record identifies relative bias through (32) when those witnesses exist, and (70) gives the exact dependence on changes of occupancy. The record can supply disagreements and weights for flows it identifies. It cannot in general assign a unique weight for every future way or missing act. Thus a single conditional forecast test can be sufficient for closure with the right coverage, but the right ranking under a fixed budget does not follow from counting bits of lost answers.
+
+**Rival for a local price.** The covariance in (70) should itself split exactly at every nested join. I predict the signed charge of one pair is its usual count factor times the difference in conditional paid answers times the difference in *relative* traffic under the comparison. This would distinguish an unidentified multiplier from an arbitrary knob and specify when even a large difference is free.
+
+**The exact pair price.** Define $w_j=\mathbb E_\mu[w\mid Z_j,A]$ with $w$ on the occupied pairs as in (70). Then
+$$
+ \mathbb E_\mu[(w-\bar w)\delta]=
+   \sum_j \mathbb E_\mu[(w_{j-1}-w_j)(b_{j-1}-b_j)]. \tag{72}
+$$
+Indeed in each difference of $b$ one can replace $w$ by $w_{j-1}$ by conditioning, and subtract $w_j$ by centering. For a join of two children of positive empirical masses $u,v$ at a given action the summand on that pair is exactly
+$$
+        \frac{uv}{u+v}\,(w_1-w_2)(b_1-b_2)
+$$
+where the subscripts here denote the two children. Add across the actions. This prices nested merges with **one fixed final read and one comparison flow**. It is signed, so taking only absolute amounts can discard cancellation. In particular if the reader follows an identified second way on a later part of the record with the same conditional law, its measured within-cell relative visit changes can supply the flow multiplier, subject to sampling and endpoints. Without such a relation, the missing multiplier is part of the problem. Formula (64) also exposes a product of distinctions but squares it in likelihood units. The signed price need not even have the same ordering.
+
+[ControlledClosure.lean](ControlledClosure.lean) checks the redraw recursion, orthogonal sum of squared forecast differences, empirical transfer identity under the balance and centering premises, weighted square bound, two-child variance and signed price, and the rare-transition and three-type arithmetic. The likelihood asymptotics and path bound, chain rule for repeated merges, sampling and occupancy arguments and statistical interpretations are by hand. No new learning run.
