@@ -3119,6 +3119,19 @@ A longer life brings more acts to credit as fast as it brings evidence. So with 
 
 *How much is new.* Little of the frame: this is why actor-critics exist (Williams 1992; Konda and Tsitsiklis 2000), and the before-the-write rule is the usual rule for baselines. What it adds here is that 328's bet cannot be declined. In 326 to 328 an honest learner could fall back on the whole return and pay in rows. When acting within one life that fallback does not settle. So the agent must keep a state that is enough, and the only honest test of enough is whether its misses are unrelated to what came before. *Open:* 328's price under control, and with weights that move.
 
+**331. A critic need not wait for fresh rows to notice that its own actor has moved (lead; first look, by run).** Taken from "the state is the observation and the weights". If V depends on the weights θ, a write u changes it by about u·G(s), with G = dV/dθ. G obeys its own one-turn equation on lived rows: G(s) = E[miss × slope of log act + g·G(s')]. So the critic can learn G beside V and move with each actor write. Exact to first order in u.
+
+My run: 100 random tables (6 situations, 3 acts, reach .9, 12000 turns, one life each, after the first tenth), actor moved along the exact pay slope, the same for all. Median critic error over the spread of V, at each critic's best step in hindsight:
+
+| actor step | plain | told, G learnt from the same rows | told, true G |
+|---|---|---|---|
+| 0 | .307 | .307 | .307 |
+| .001 | .393 | .138 | .086 |
+| .01 | .185 | .116 | .072 |
+| .1 | .171 | .169 | .078 |
+
+It helps most when the actor moves slowly for the whole life. When the actor has mostly finished before G is learnt, it gives nothing. *Limits:* tables, everything seen, an actor given its true slope, critic steps picked in hindsight, and G as big as situations × weights. No test yet of whether pay improves when the actor uses this critic. Kin: critics of the policy's slope (Tosatto and others 2022). `moving_weights_critic_v1.py`.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
