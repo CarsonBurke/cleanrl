@@ -4821,6 +4821,27 @@ Known: the linear program for the worth (de Farias & Van Roy 2003), here with it
 
 What is left of 474: an exact answer to false rests for short lives, known means, everything tried.
 
+**476. One objective for worth and actor, with no false joint rest.** (Astra, by message, not yet in the notes; proof by hand, re-derived by the lead; not in Lean; `shared_objective_check_v1.py`.) Setting of 474: worth linear in its weights, row means known, everything covered, steps left h read from the place; the actor a table of chances over acts.
+
+  J(Q, π) = mean over rows of Q + mean over places of Q(place, π) + 2·mean(h)·max over rows of (r + E Q(next, π) − Q)
+
+The worth goes down J, the actor goes up J. The middle term is what 475's joint-rest example lacked: it asks the actor for its act at every lived place, landing or not.
+
+- *Why no false rest.* If π is not greedy at some place, moving a little towards a better act there raises the middle term and cannot lower the last. So at a rest π is greedy. J is then the largest over all actors, which is convex in the worth, so Q is at the one bottom. If the class holds the right worth, Q plus its shift is exactly right.
+- *Tried* (lead; both moving a little at every step, 60,000 steps, 10 random lives each; share of the possible gain lost, median / worst):
+
+  | life, class error | act read from the worth | the actor itself |
+  |---|---|---|
+  | 3 steps, 0 | 0 / 0 | .016 / .33 |
+  | 6 steps, 0 | 0 / 0 | .002 / .15 |
+  | 6 steps, .1 | .023 / .034 | .053 / .33 |
+  | 6 steps, .3 | .137 / .46 | .215 / .41 |
+  | 6 steps, 0, middle term left out | 0 / 0 | .79 / 1.06 |
+  | 6 steps, .1, middle term left out | .017 / .042 | .71 / .93 |
+
+  The actor lags in some lives. The proof is about rests; that small joint steps get there is only seen here, not proved.
+- *Still open:* 475's limits on length, luck, untried acts and drops all stay. An actor that is a net can have false rests of its own.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
