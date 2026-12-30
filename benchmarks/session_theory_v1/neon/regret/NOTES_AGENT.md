@@ -466,6 +466,58 @@ Lead's reading: `inv_rbar` is **optimism by selection** (untried acts are believ
 
 - **Verdict:** (1) `tang_1s` confirms replacing 343 alone does **not** cure `r=64`'s burst when one shared luck covers 18 answers spanning `12,000×` in variance (`pay 4.085`). (2) `tang_Gs_v2` (per-answer luck $s_g^2$ from the same forecast score + dimensionless head coordinates) cures the burst (`pay 2.996 → .203` 1st half, `.101 → .077` 2nd half), cutting `r=64` first half by **61%** vs `v3` (`.1028` v `.2642`) and beating Adam's best (`.143 / .087`) by **-28% first half** and **-18% second half**, with no floor, window, or rate. (Caveat: `r=64` 1st-half pay `.203` still slightly exceeds `r=18`'s `.106`, and learnt `l ≈ 1e-10` treats HalfCheetah as near-stationary, trailing `v3`'s `.0702` by `.0012` in 2nd-half mean while tying median `.0689`.)
 
+---
+
+## 10. Whole Agent: 354 Memory + Belief-as-State Average-Pay Worth (`a1ab0b3b`)
+
+### 10.1 Pre-registered Guesses (Written Before Launching Any Run)
+1. **HalfCheetah `l → 1e-10` lock-or-truth check (`hc_lock_check_v1.py`, `H=64, r=64`):**
+   - Birth values `l_0 ∈ {1e-4, 1.0, 100.0}` will all converge to `l < 1e-8` and matching MSE (`.103 / .071`), showing it is **truth for the forecast score $\mathcal{L}_T$**, not a lock — though fixed `l = 1e-4` may edge out `1e-10` slightly in 2nd-half MSE if `tanh` bending acts like small effective drift.
+2. **Whole agent on drifting linear arms (`whole_agent_v1.py main`, `K=3` [safe varied pay + 2 OU-drifting arms in $\mathbb{R}^3$], 354 memory with learnt $(d, s^2)$, zero bonus/luck/reach):**
+   - *Shift invariance (`±1`):* Exact to `< 1e-12` (zero change in any act or figure).
+   - *Emergent renewal:* `h_u` (reading believed pay `m'x` and `u = x' A^-1 x`) will learn a **negative** weight on `u_a`, spontaneously try slightly-worse-at-once stale arms, beat `pay_only`, `h_no_u`, and `h_u_scram`, capturing `35–65%` of the gap between `pay_only` and hindsight `ucb_best` (standing in for the ideal alongside `oracle_th`).
+   - *Landing vs fresh contexts:* `h_u` will capture a **larger** gap share with persistent contexts ($\rho_x = 0.5$) than fresh i.i.d. contexts ($\rho_x = 0$), where `h_xu` (including `tr(A^-1)`) will beat plain `h_u`.
+   - *Expected weakness:* Early transient (`t < 500`) while 354's $(d, s^2)$ and `h`/`B_a` settle may trail `ucb_best` or dip slightly below `pay_only`.
+3. **Where it will NOT start & variety needed (`whole_agent_v1.py nostart`):**
+   - With constant safe pay `k_t ≡ 0.5` (stale arms start at `0 < 0.5` and never look best at once): `h_u` will **not start (`0%` of gap)**. Widening variety (`narrow [0.2, 0.55]` → `spread [-0.2, 0.8]`) will lift gap share from `0%` → `25–50%` → `50–70%`.
+4. **Where one scalar variance `u = x' A^-1 x` fails (`whole_agent_v1.py aniso`, 353's break):**
+   - `D = 2` with frequent $e_1$ (80%), rare $e_2$ (5%), and mixed probe $(e_1+e_2)/\sqrt{2}$ (15%): `h_u` treats equal `u` on $e_1$ and $e_2$ alike (over-probing useless $e_2$ and under-probing valuable $e_1$), trailing `h_cov` (full covariance entries of $A^{-1}$ + $x$), and `h_xu` will still trail `h_cov` on the ambiguous probe direction.
+
+### 10.2 Results (`mlq` jobs `51274`–`51276`, `51281`–`51284`, `51289`–`51291`)
+
+#### HalfCheetah Lock-or-Truth Check (`hc_lock_check_v1.py`, `H=64, r=64`, jobs `51274`–`51276`) — **LOCK CONFIRMED (guess failed)**
+
+| Setting (`tang_Gs_v2`, `r=64`) | 1st half (pay) | 2nd half (pay) | `NLL/t` 1st / 2nd | Final `l` (`a`) |
+|---|---|---|---|---|
+| `birth l0 = 1e+02` | `.1529` (`.730`) | `.0837` (`.161`) | `-9.12 / -17.09` | `2.0e-13` (`22.2`) |
+| `birth l0 = 1.0` (`51260`) | `.1028` (`.203`) | `.0714` (`.077`) | — | `1.1e-10` (`24.4`) |
+| `birth l0 = 1e-04` | `.1084` (`.128`) | `.0751` (`.074`) | `-14.46 / -18.49` | `1.9e-05` (`16.0`) |
+| **`fixed l = 1e-04`** | `.1057` (`.130`) | **`.0696` (`.066`)** | **`-14.61 / -19.01`** | `1e-04` (`6.15`) |
+| **`fixed l = 1e-03`** | **`.1023` (`.127`)** | **`.0665` (`.057`)** | **`-14.51 / -19.10`** | `1e-03` (`1.70`) |
+| `fixed l = 1e-10` | `.1089` (`.129`) | `.0778` (`.080`) | `-14.41 / -18.32` | `1e-10` (`24.1`) |
+
+- **Verdict:** HalfCheetah's `l → 1e-10` IS a real lock: different births end at `2e-13`, `1.1e-10`, and `1.9e-5`, while fixed `l = 1e-4` and `1e-3` beat `1e-10` on BOTH MSE (`.0665` v `.0778`, `pay .057` v `.080`) and exact Gaussian forecast score `NLL/t` (`-19.10` v `-18.32`). Once early overshoot drives `l` small, `g_eta = O(l)` cannot climb back against the unit prior `1.0` in `1 + H_data`.
+
+#### Whole Agent: 354 Memory + Belief-as-State Average-Pay `h` (`whole_agent_v1.py`, `whole_agent_v2.py`, `n=100, T=5000`, exact `±1` pay-shift invariance `max|Δpay| = 0.00e+00`)
+
+Stand-ins for the ideal: `ucb_best` (same 354 memory + hindsight-tuned `β√u`) and unreachable `oracle_th` (true $\theta_{t,a}$ every turn). `h_u_scram` in `v2` uses batch-rolled `u` from another life (fixing `v1`'s linear-invariant column swap for `K_arm=2`).
+
+| Body (gap `ucb - pay_only`) | `pay_only` | `h_no_u` | `h_u_scram` | `h_u` (`w_u`) | `h_xu` / `h_cov` | `sm_best` | `ucb_best` | `oracle` |
+|---|---|---|---|---|---|---|---|---|
+| `NOSTART_k=0.5` (`+.256`) | `.5000` | — | — | `.5000` (`0%`, `[0,0]`) | `.5000` (`0%`) | — | `.7563` | `.8618` |
+| `NARROW_LAND r=2` (`+.339`) | `.3750` | `.3750` (`0%`) | `.3985` (`+7±5%`) | **`.6410`** (**`+79±2%`**, `[-.52,-.65]`) | `.6341` / `.6243` | `.6929` (`+94%`) | `.7137` | `.8083` |
+| `NARROW_LAND r=0` (`+.331`) | `.3750` | — | `.3908` (`+5±5%`) | **`.6073`** (**`+70±2%`**, `[-2.89,-1.36]`) | — | — | `.7062` | — |
+| `NARROW_FRESH r=2` (`+.338`) | `.3750` | `.3750` (`0%`) | `.4199` (`+13±5%`) | **`.6294`** (**`+75±3%`**, `[-.52,-.68]`) | `.6284` (`+75%`) | `.6920` (`+94%`) | `.7129` | `.8085` |
+| `SPREAD_LAND r=2` (`+.006`) | **`.7009`** | `.6852` (`-.016`) | `.6694` (`-.031`) | `.6722` (`-.029`, `[-.44,-.47]`) | `.6450` (`-.056`) | `.7000` (`-.001`) | `.7073` | `.7951` |
+| `ANISO 80/5/15` (`+.240`) | `.2499` | `.2530` (`+1%`) | `.2578` (`+3±3%`) | `.3010` (`+21±3%`, `[.00]`) | `h_x_u .325` / **`h_cov .382` (`+55±4%`)** | `.4426` (`+80%`) | `.4903` | `.5469` |
+
+- **353's one-variance failure shown cleanly (`ANISO`, 80% `e1`, 5% `e2`, 15% probe `(e1+e2)/√2`):**
+  - `h_u` collapses from `.410` (500) to `.301` (5000) with `w_u = [0.00]` and `try(e1, e2, pr) = (.06, .07, .06)` (cannot separate frequent `e1` from rare `e2`).
+  - `h_x_u` partially separates (`try = .14, .06, .09`, `+31%`), while **`h_cov`** (`x, m'x, C_11, C_12, C_22, u`) learns **`w(C_11, C_12, C_22) = [-1.36, -0.24, -0.18]`** (`7.5×` stronger weight on frequent `C_11` than rare `C_22`!), hits **`.3816` (`+55% ± 4%`, `2.6×` `h_u`)**, and tries `e1` `4×` more than useless `e2` (`try = .37, .09, .20`, whereas hindsight `ucb(1.0)` blindly tries `e2` `.56` > `e1` `.44`).
+- **Honest failures:** (1) When `pay_only` already explores (`SPREAD_LAND`, gap `.006`), linear `h` hurts (`-.016` to `-.056`) because true `h` is even/convex in signed `m'x` and noisy `B_a` perturbs close choices; (2) `h_u` / `h_cov` still trail best hindsight softmax (`sm_best`) by `.05–.06` across `NARROW` and `ANISO`; (3) Constant `k=0.5` confirms zero start (`0%`); (4) On HalfCheetah, 354's `l` locks (`1e-10`) before we fix that lock — **not ready for HalfCheetah yet**.
+
+
+
 
 
 
