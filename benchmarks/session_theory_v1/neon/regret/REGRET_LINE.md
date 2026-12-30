@@ -4789,6 +4789,28 @@ The spread is known work (Dearden et al. 1998, Engel et al. 2005, O'Donoghue et 
 
 Known: invariance in decision problems (Blackwell & Girshick 1954), homomorphisms of decision processes (Ravindran & Barto 2001), invariants of rotations (Weyl).
 
+**474. The worth as one convex problem on lived rows.** (Astra, `NOTES_RULE.md` (322)-(323), `LiveUpper.lean`, rechecked, clean for the shift, the weighted step and the leverage step; the rest by hand, the main line re-derived by the lead; `convex_worth_check_v1.py`.) Q linear in its weights, h_i the steps left at row i, T the one-step operator with the best next act, row means known, every place and act covered.
+
+  J(Q) = (mean of Q over the rows) + (mean of h) · b, with b = max over rows of (TQ − Q).
+
+- *Why.* Q + h·b meets U ≥ TU on every row, so it lies above the best worth. J is the mean of that ceiling, and is pushed down. No target held still, no discount, no count of visits beyond the mean. J is convex, so there is one bottom and no false rest.
+- *When the class does not fit:* with r free directions, the mean taken so that no row has more than r times its share of pull, and one shift per stage, greedy loss per act is at most r·(sum of error ranges of the best member + how far J is from its bottom). For average pay the same holds if all rows share some chance of landing alike; for a life of unknown length if a bound on the steps left is part of the state.
+- *It mends 471.* No weights 2^t. Those can also be cut to a bounded size, but only where any two rows share more than half their landings.
+- *Moving knowledge.* If the row means shift as the agent learns, the ranges plus the error of the means still bound the loss at each moment, but steady descent is not promised.
+- *One step* needs only the row where b is reached and costs the size of the weights. How far to go along it cannot be told from that row alone (example).
+- *Tried* (lead; 20 random lives each, 6 steps, 8 weights, rates uneven by 10^4, share of the possible gain lost, median / worst):
+
+  | class error | with luck: J / least squares | no luck: J / least squares |
+  |---|---|---|
+  | 0 | 0/0, 0/1.41 | 0/0, 0/.04 |
+  | .03 | .001/.012, .001/.83 | 0/.005, 0/.27 |
+  | .1 | .010/.083, .012/.68 | .008/.089, .019/.44 |
+  | .3 | .119/.34, .150/1.66 | .139/.78, .161/.77 |
+
+  Plain mean over rows was used, not the balanced one. J beats least squares mostly by avoiding ruin in the worst life; at .3 without luck it does not.
+
+Known: the linear program for the worth (de Farias & Van Roy 2003), here with its shift solved out. Not covered: rows not lived, one landing taken for a mean, a net in place of a linear class (convex in Q, not in the weights), a best next act that must itself be searched for.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
