@@ -4896,7 +4896,12 @@ Loss against a full memory:
 - *One write rule for all moments:* "keep the flag only if it was up and this is minus" is one change from "keep nothing", if the flag starts up. It then reaches the best bit at once.
 - *If the reader is held fixed* while the write changes, no change of the write pays: the reader does not yet use the bit. So a write must be judged by how its content would be read once it is there, as 463 has it, and not by the present reader.
 
-What it says for the agent (lead): one set of weights that writes at every step is not only cheaper than separate rules, it takes away a flat stretch that grows as sharing gets less likely. This is an argument for a recurrent rule from the objective itself. Not covered: small changes of a net in place of whole changes of a rule, and q or lives where the best rule changes with the time left (480, last rows).
+What it says for the agent (lead): one set of weights that writes at every step is not only cheaper than separate rules, it takes away a flat stretch that grows as sharing gets less likely. This is an argument for a recurrent rule from the objective itself. Not covered: q or lives where the best rule changes with the time left (480, last rows).
+
+*Small changes* (Astra, by hand; `small_write_change_check_v1.py` agrees with both formulas). Let the flag survive a minus with chance α and move α up from 0, the reader always Bayes for the present writes. The lead guessed a flat start and was wrong for smooth pay. What α moves is how OFTEN the flag is up, not how much it means: a raised flag says something sharp from the first.
+- Smooth pay: the gain starts in proportion to α, for every q > 0.
+- Sharp pay (¾ for playing safe): it starts like α if q > ½, else like α^k₀. No flat interval, but at q = .1 a gain of fifth order, too small to follow.
+- At α = 0 the flag is never up, and nothing lived says how to read it. The slope is there only if the reader takes the meaning from Bayes and not from lived use. A reader that keeps its old answer for the unused flag sees no gain.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
