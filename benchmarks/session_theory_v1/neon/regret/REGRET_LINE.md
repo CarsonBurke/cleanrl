@@ -4573,7 +4573,7 @@ R_G the excess forecast bits on rows whose report can move G, V the total square
 
 pay lost against full-memory Bayes = Σ (worth at b_pre − worth at b_hon) + Σ (best worth at b_hon − worth of the act taken),
 
-worth being that of the full-memory optimum. Every term is ≥ 0. A memory that is sound but believes wrongly has no write loss; all of it is in the acts. With the memory's own belief in place of b_hon a third term appears, the forecast error, and a write can look better than it is.
+worth being that of the full-memory optimum. Every act term is ≥ 0. A write term is ≥ 0 on average given the new memory, not for each single write: dropping bad news can look like a gain. A memory that is sound but believes wrongly has no write loss; all of it is in the acts. With the memory's own belief in place of b_hon a third term appears, the forecast error, and a write can look better than it is.
 
 *Learning it from lived rows* works, by the argument of 450, if: a bad write can be made good later (H much less than T); the law on (place, memory) does not change with the way of writing; forecasts are right for acts and writes not taken; the worth is in the class. Each can fail alone at linear cost. Judging a raw memory state by its past worth invites writing the state that did well instead of what was seen: loses (T−1)/2. In 451's xor life, lived once, no one-bit memory blind to the coming row does better than (T−2)/8 lost in one of two bodies. If such episodes recur, the write can be learnt, provided the carried state says which fact it holds. In Lean: the account, the sign, the counts over all 16 codes and the final sums. By hand: the conditioning and the recurring case.
 
@@ -4582,14 +4582,14 @@ worth being that of the full-memory optimum. Every term is ≥ 0. A memory that 
 | what the agent has | loss against Bayes-optimal | item |
 |---|---|---|
 | worth from lived rows only, doors that shut | a fixed share, even with a perfect belief | 444 |
-| every place comes again, S places | order min(T, DS) | 445 |
-| worth with d free numbers | log T, but the constant is exponential in d and must be | 446, 453 |
-| the same on exact beliefs, H bounded | order √T; log² T if also right at each known setting | 450, 449 |
-| acts on the average worth | a fixed share | 450 |
-| approximate belief | errors on what long-run pay depends on, times the life left | 451 |
+| every place can be reached from every other within D rows by some way of acting, S places | order min(T, DS) in the worst body | 445 |
+| worth linear in d given features | at most C_d·D·log T; for some T the worst loss is exponential in d | 446, 453 |
+| the same on exact beliefs, H fixed | at most O_d(√(T log T)), and √T is needed in some body; at most O_d(log² T) if also right at each known setting | 450, 448, 449 |
+| acts on the average worth | a fixed share in some body | 450 |
+| approximate belief that keeps the mean of long-run pay at each write | gap at most T·√(2 ln2·V·R_G), an upper bound | 451 |
 | memory trained on forecasts | can lose a fixed share at zero excess bits | 451 |
 
-Read together: a good forecast is not enough for the memory, a good forecast and lived worth are not enough for the act, and few numbers are not enough for either. What does suffice is one of two things. Either the belief is asked about what has not been reached, or what matters comes round again so that lived rows can teach it. All rows but the first describe existence, none a procedure that can be run at useful size. The lead's work does not take up the first way. The second is what remains to be worked out: lives made of recurring episodes, one state (observation, memory), acts and writes judged by one worth.
+Read together: a good forecast is not enough for the memory, a good forecast and lived worth are not enough for the act, and few numbers are not enough for either. What does suffice is one of two things. Either the belief is asked about what has not been reached, or what matters comes round again so that lived rows can teach it. The upper bounds describe existence, none a procedure that can be run at useful size; the fixed shares are failures in some body, not in every one. The lead's work does not take up the first way. The second is what remains to be worked out: lives made of recurring episodes, one state (observation, memory), acts and writes judged by one worth.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
