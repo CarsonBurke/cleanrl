@@ -3186,6 +3186,16 @@ Astra shows the totals' estimate tends to a spread-out law and never to c. Econo
 
 *Small memory.* A one-pass state that must keep even one coefficient of 333's fit exactly, under any later rows, needs M(M+1)/2 numbers (Astra, by hand). So a small rule has to aim at pay and give up the exact fit. `totals_chance_v1.py`.
 
+**335. A first objective for the whole agent, on paper (Neon, `NOTES_AGENT.md`, `SingleObjectiveSaddle.lean`; my objections). Nothing has been run.** State is (situation, weights), over a life of known length. Find the least V, against the best acts, writes and multiplier α ≥ 0, of: V at birth + sum of α × miss − (α − 1)²/2.
+
+*In Lean.* The value of this game is the best life pay the memory allows, with weights moving. Its gap to Bayes ties to 304's bill. No plain "maximise everything" or "minimise everything" score of this kind can do it: each either shuns or courts risk.
+
+*What it amounts to.* With α at its best it is about life pay plus half the squared mean miss. That is a known form (Dai and others 2018).
+
+*What I hold against it.* (a) The half has units: scaling all pay changes the balance, so a price is hidden in it. (b) It does not choose what to keep. A bad write can still excuse itself (Neon's own example), as in 326. (c) V must be known at weights never lived. One life passes each weight once.
+
+*What I think is alive in it.* Let the critic read, for each act, its believed worth and how little is known of it, and not the raw weights. Then one situation's lived experience of learning teaches the worth of learning in others, within one life. This would answer (c), and is the "small experiences into longer ones" idea in a form that can fail. Being tested on 332's tables, with the reading of uncertainty starting at nothing.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
