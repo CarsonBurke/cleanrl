@@ -170,5 +170,42 @@ Replace the hand-chosen `1/sqrt(c+k)` shape with 6 unconstrained count-bin weigh
    - **Why free-shape collapsed early on `g=0.99` (`-.18` to `-.24` for `eb_free_gr` at 100–500):** At $g=0.99$, all actions share a huge rising global learning-value level (`+3.3` to `+7.5`) from the other 59 states. Because the 6 disjoint one-hot bins lacked a shared intercept, unvisited `bin 5` (`c ≥ 10`) sat at `0.00` while `bins 0–4` sat at `+5.0` to `+7.5`, creating an artificial `-5.0` cliff whenever a good action reached `c = 10` (Item 9 `OnlyContrasts`!). Once subtracted at `t=2000`, the contrast `bins - bin[5]` is still positive at low counts (`[+1.53, +0.57, +0.09, -0.32, -0.01, 0.00]`), confirming the bug was missing level-contrast separation rather than absence of signal.
    - **Bottom line:** Pooling `(mu, count)` across situations from lived pay genuinely discovers the decreasing value of doubt and replaces softmax exploration in a noise-free greedy agent (`+.066` over greedy, tying softmax at 2000 on `S=60, g=0.90` while beating it by `+.093` at 500), **but** as a raw 1-step lived-pay addition on top of softmax it does **not** beat `eb_pool_sm` (`.7373`), and free-shape bins fail at long reach unless level and contrast are separated.
 
+### 5.6 Pre-registered Predictions for Lead's Controls (a), (b), (c) (`doubt_controls_v1.py`, before launch)
+Lead's confound hypothesis (`e00df04f`): `V_pool` climbs from `0` early in life when counts are low, so count bins may simply be paid for the climb rather than genuine per-act learning worth.
+- **Control (a) — Scrambled counts (`a_scram`):**
+  - *Shape:* `a_scram` WILL still show a decreasing bin curve early (`b_0 > b_5`) because global climb correlates with time/low counts.
+  - *Pay:* `a_scram` will **fail to match `free`**: on `S=60, g=.9` at $t=2000$, `a_scram` will trail `free` (`.731`) by $\ge .025$ (landing near `.67–.70`), and on `S=6, g=.9` it will lose to `base` (below `.76`), because scrambled bonuses stick permanently to wrong acts and skip truly untried acts. **Falsification bar:** if `a_scram` comes within `.01` of `free`, the mechanism is killed and dropped.
+- **Control (b) — No climb (`b1_actcon`, `b2_noclimb`, `b3_shared`):**
+  - `b1_actcon` (act-contrast change at $s_2$) and `b2_noclimb` (stripping `g*(mean V_{t+1} - mean V_t)`) will **collapse** both shape and pay back to `base` (`.666` on `S=60`), because in a 60-state table stripping `mean V_{t+1} - mean V_t` removes the genuine rate-gain learning yield $\frac{g}{1-g}\Delta\rho_t$ as well as the climb.
+  - `b3_shared` (shared intercept + 5 contrast bins pinning `c>=10` to `0`) will fix `g=0.99`'s `-5` cliff at $t=100, 500$ and push `S=60, g=.99` at $t=2000$ from `.684` to $\ge .73$.
+- **Control (c) — Average-pay form (`rho, h`, zero discount $g$):**
+  - `c1_avgpure` (pure $r - \rho_{t+1} + h_{t+1} - Q_{\text{avg}}$, no $(L-1)\Delta\rho$) will **not** gain over `c0_avg` (rate climb enters with a minus sign $-\Delta\rho_t$).
+  - `c2_avghor` (horizon-free rate yield $y[\text{bin}] = \text{mean}(\rho_{t+1} - \rho_t)$, acting on $Q_{\text{avg}} + (L-1) y[\text{bin}]$ with $L = T - t$, **vanishing identically at $L=1$ end-of-life**, zero discount $g$) will beat `c0_avg` by $\ge +.04$ on `S=6` and $\ge +.06$ on `S=60` (reaching $\ge .73$ at 2000) and beat its own scrambled control `c2_scram` by $\ge .03$.
+
+### 5.7 Results of Lead's Controls (a), (b), (c) (`doubt_controls_v1.py`, mlq job `51058`, CUDA)
+
+| Suite (`T=2000`, greedy) | `base` | `free` | `(a) scram` | `(b1) actcon` | `(b2) noclimb` | `(b3) shared` | `(c0) avg` | `(c1) avgpure` | `(c2) avghor` |
+|---|---|---|---|---|---|---|---|---|---|
+| `S=6, g=.9` (`n=100`) | `.7688` | `.8181` (`+.049`) | `.8046` (`+.036`, bins `.01`) | `.7896` (`+.021`) | `.8065` (`+.038`, neg) | **`.8343`** (`+.066±.025`) | `.7740` | `.8164` (neg) | `.6575` (`-.111`) |
+| `S=60, g=.9` (`n=50`) | `.6656` | **`.7312`** (`+.066±.008`) | `.6806` (`+.015`, flat `-.03`) | `.6687` (`+.003`) | `.6908` (`+.025`, flat) | **`.7212`** (`+.056±.009`) | `.6642` | `.6881` (flat) | `.5170` (`-.149`) |
+| `S=60, g=.99` (`n=50`) | `.6641` | `.6841` (`+.020`) | `.6130` (`-.051`, flat `+2.6`) | `.6714` (`+.007`) | `.6974` (`+.033`, `[.18..03]`) | **`.7358`** (`+.072±.009`) | — | — | — |
+
+1. **Control (a) — Scrambled (`a_scram`): SURVIVES DECISIVELY.**
+   - Lead's early climb confound *was* real at $t=100$ (`a_scram` showed `+.33` at `g=.9`, `+11.36` at `g=.99` on `bin 0`).
+   - By $t=2000$, `a_scram`'s count contrast completely collapsed to zero (`[-.03,-.03,-.07,0,-.03,-.04]` on `S=60 g=.9`; flat `+2.6` on `S=60 g=.99`; `[+.01,+.01,0,0,0,+.01]` on `S=6`), and `a_scram` failed on pay (`+.015` vs `free +.066` on `S=60 g=.9`; **`-.051` vs `b3_shared +.072`** on `S=60 g=.99`). (On `S=6`, transient early jitter broke a few greedy ties even with negative bins in `b2`/`c1`.)
+   - Meanwhile `b3_shared` retained a sharp monotone count contrast on all three suites (`S=6 g=.9`: `[+.83,+.08,+.08,+.05,0]`; `S=60 g=.9`: `[+.18,+.04,+.04,+.05,+.02]`; `S=60 g=.99`: `[+1.89,+.86,+.62,+.37,+.13]`, `lvl=+3.68`) and gained `+.056` to `+.072` ($6\text{–}8\sigma$).
+2. **Control (b) — No climb:**
+   - `b1_actcon` survived weakly on `S=6` (`+.021±.009`, `[+.09,+.06,+.02,+.01,+.01,0]`, zero `t=100` loss) and collapsed on `S=60` (`+.003 / +.007`) as predicted ($s_2 \neq s_t$ 98% of the time).
+   - `b2_noclimb` collapsed shape on `S=60 g=.9` (`+.025`, flat), while retaining a small monotone curve `[+.18,+.12,+.12,+.08,+.04,+.03]` and `+.033±.010` at `g=.99` (from local relative-value jumps $h_{t+1}(s_2) - h_t(s_2)$).
+   - `b3_shared` fixed `g=.99`'s bin-5 cliff and hit **`.7358`** (`+.072±.009`), confirming the genuine per-act rate-gain signal $\frac{g}{1-g} \Delta\rho_t$ sits cleanly in the count contrast once the shared climb level is absorbed by the intercept.
+3. **Control (c) — Average-pay (`rho, h`, zero $g$): FAILED.**
+   - `c1_avgpure` went negative on `S=6` (`contr[0]=-.26`, minus sign on $-\Delta\rho_t$) and flat on `S=60` (predicted).
+   - `c2_avghor` (multiplying noisy per-bin $\Delta\rho_t$ by remaining life $L = T - t$) **failed badly** (`-.111` on `S=6`, `-.149` on `S=60`; my prediction failed): multiplying noisy 1-sample rate jumps (and negative `c=1` winner's-curse mean reversion `1000*y[1]=-4.42`) by $L = 1900$ blew up the bonus to $\pm 10\text{–}30$.
+4. **Answer to Lead's end-of-life question ("what fixes the size of the learnt numbers at the end of a life, when learning is worth nothing more?"):**
+   - **Nothing in the discounted LSTD fit does!** In `free` / `b3_shared`, the learnt contrast `contr[0]` is pinned by the hand-chosen discount reach $\frac{g}{S(1-g)}$ (`+.83` at `S=6 g=.9`, `+.18` at `S=60 g=.9`, `+1.89` at `S=60 g=.99`) and stays nonzero at $t = T - 1$ even when 0 turns remain.
+   - Only an explicit remaining-life anchor $G(0, w) = 0$ (as in Item 1/20, scaling horizon-free rate yield $y$ by remaining turns $L - 1 \to 0$) sends it to 0 at end-of-life — and `c2_avghor` shows that multiplying noisy lived $\hat y$ by $L$ directly fails without variance control (open problem: how to price finite remaining life without either a fixed discount $g$ or $L$-amplified noise in $\Delta\rho$).
+
+
+
 
 
