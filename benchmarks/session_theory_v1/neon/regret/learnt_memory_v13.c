@@ -63,11 +63,11 @@ static void prune(void) {
 #define BIN(q) ({ double x_ = (mx - R[q].lm) * (4 / M_LN2); x_ > 400 ? 401 : (int)x_; })
   for (int q = 0; q < nm; q++) { int b = BIN(q); double e = exp(R[q].lm - mx); bm[b] += e; bn[b]++; z += e; }
   double may = eps * T_ / (T_ + 1.) - spent, d = 0; int c = 401, left = nm; while (c > 0 && (d + bm[c]) / z <= may) { d += bm[c]; left -= bn[c--]; }
-  spent += d / z; int part = 0; double f = 0;                /* bins <= c stay */
-  while (left > cap) { int over = left - cap; if (bn[c] <= over && c > 0) { f += bm[c]; left -= bn[c--]; } else { f += bm[c] * over / bn[c]; part = over; left = cap; } }
-  forced += f / z; int n = 0;
-  for (int q = 0; q < nm; q++) { int b = BIN(q); if (b > c) continue; if (b == c && part && R[q].lm < mx) { part--; continue; } if (n != q) R[n] = R[q]; n++; }
-  nm = n;
+  spent += d / z; int part = 0; double f;                    /* bins <= c stay */
+  while (left > cap) { int over = left - cap; if (bn[c] <= over && c > 0) left -= bn[c--]; else { part = over; left = cap; } }
+  int n = 0, one = 1; f = 0; for (int b = c + 1; b < 402; b++) f += bm[b]; f -= d;  /* belief dropped for room, exactly */
+  for (int q = 0; q < nm; q++) { int b = BIN(q); if (b > c) continue; if (b == c && part) { if (R[q].lm == mx && one) one = 0; else { part--; f += exp(R[q].lm - mx); continue; } } if (n != q) R[n] = R[q]; n++; }
+  forced += f / z; nm = n;
 }
 static double setm(const int *c) {                            /* chance of the kinds seen, summed over the 7 sets */
   static const double fa[] = {1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600, 6227020800., 87178291200., 1307674368000., 20922789888000.};
