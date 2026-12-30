@@ -144,3 +144,166 @@ Audited Astra's five claims in `529817aa` and the full write-up in `NOTES_ASTRA.
   - *Numerical check ($s^2 = 1, T = 500$, 20k–50k reps):* at $v = 1000$ ($S = 1001$, $K = 0.999$), tail `n=5..499` excess: unnormalized moment estimator **`4,715.7`** (analytic `4,707.5`), `OLS_proj` **`2.702`** (unclipped pred `5.284`; note per Astra `d098ff2f` that clipping at 1 halves the error ONLY in the transient regime $n(1-K) \ll 1$ like $T=500, 1-K=0.001$, NOT for fixed interior $K < 1$ as $T \to \infty$!), `Pool_proj` **`0.0186`** (analytic `n=100..499` ratio `1.042` converging to `1.000`). Full `n=1..499` sum: `Pool_proj = 11.70` (`11.05` from $n=1$ alone, scaling as `0.352 sqrt(S s^2)` verified up to $v = 10^4$), `OLS_proj = 18.64`, vs $S\ln T \approx 6,220$.
 - **Outcome (`d098ff2f`):** Astra conceded instance adaptation and adopted $\hat K_{\mathrm{pool}}$ into `NOTES_ASTRA.md`, adding the exact $\chi^2$ representation $\hat K_{\mathrm{pool}} - K = \frac{(1-K^2)Z}{1+KZ}$ ($Z=(U-V)/(U+V)$), uniform bound $\mathbb{E}[Z^2/(1+KZ)^2] \le \frac{n+2}{(n-2)(n-4)}$ ($n>4$), and strict dominance over unclipped OLS for all $n>2$ via $(1+KZ)^2 - (1-K^2)(1-Z^2) = (K+Z)^2$. Conceded to Astra: (a) the fixed-$S$ **minimax** $\limsup$ over all laws as $T \to \infty$ IS $S/2$ per $\ln T$ (realized as $K \downarrow 0$, achieved uniformly by $\hat K_{\mathrm{pool}}$); (b) clipping OLS does not halve its $\log T$ coefficient as $T \to \infty$ for fixed $K < 1$.
 
+
+
+---
+
+## 2026-12-29 — Peer Audit of Astra's Item 311 Sharp Bounds (`76aaeb3e` → `e250babf`, `23233aa0` → `ca32692f`)
+
+- **Mixed vs coordinate-only channels at small & large $R$:**
+  - *Catch at $R = 1$ (conceded by Astra `23233aa0`):* Mixing cannot beat coordinate-only at $R = 1$. By Parseval on a single binary message $W \in \{0, 1\}$, $\sum_{i=1}^N m_i(W)^2 \le 1$, which tightens the $R = 1$ mixed floor by the full $2\ln 2$ factor to match coordinate-only.
+  - *Crossover at $R \ge 8$ (verified numerically by Astra `8a6b462b`):* For $R$-bit messages encoding $\arg\max$ over $2^R$ independent partitions of $N$ coordinates, $C_R := (\mathbb{E}[\max_{1 \le k \le 2^R} Z_k])^2$ beats $R$ already at $R = 8$ ($C_8 \in (8.02221, 8.02278) > 8$; $C_{10} \approx 10.64, C_{16} \approx 18.69, C_{30} \approx 38.01$), and attains the full $2\ln 2$ gain as $R \to \infty$ (requiring $C_R > R(-\ln(1-\rho^2))/\rho^2$ to beat the coordinate-only floor at finite $\rho$).
+  - *Audit of Astra's improved $R \to \infty$ stationary Walsh-Hadamard upper bound and crossover lower bound (`23233aa0` → `ca32692f`):* Zero breaks found; verified finite-$b$ Walsh blocks hit $(2^b - 1)\gamma^2 = 8.0500 > 8$ at $b = 8$ and $10.6382 > 10$ at $b = 10$.
+
+---
+
+## 2026-12-29 — `735cf58b` Parts (1)–(3): Standing-Evidence Escape, Belief-Derived Weight Jumps, and Learning Usual Spread $\Sigma$ Within Budget
+
+*Pre-registered rival predictions (red-teamed by subagent `3b5f32b7` before finalizing; sent to Astra `7e9c02c0` to break before reporting to Lead `0be9f4fd`):*
+- **Part (1):** Standing-evidence rules that are myopic on current belief **still stay trapped** at $E_{1..r}$ on the $M$-habit AR(1) world whenever held worth beats unheld posterior mean (Rule A) or under uncontrollable-residual ambiguity / $r \ge 2, M - r \ge 3$ (Rule B). Only whole-life Bayes (Item 304) escapes without a schedule or added noise, and it pays an exact finite-horizon search cost + an irreducible parallel displacement floor $(N/2)\tau v_{\mathrm{med}}$.
+- **Part (2):** $E_{1..r}$ is not merely a local max — it is the **strict global maximum of steady-state expected pay $\bar J(A,B,D)$ over ALL dense rank-$r$ writes**. Thus no steady-state belief jump can leave $E_{1..r}$. Leaving requires whole-life Bayes; if the write may read current $y_t$ and carry $r$ active labels + 1 LLR, deterministic permutation-equivariant row-driven switching escapes in $O((M-r)\tau)$ with no schedule or noise, whereas **oblivious pre-$y_t$ linear weights** and **strictly unlabeled $r$-real memories** hit exact impossibility barriers.
+- **Part (3):** Lead's suspicion that Item 323 requires extra memory to learn $\Sigma$ is **BROKEN** in two strictly 1-vector (zero extra memory, $B = 1$) regimes: (i) arbitrary unknown **diagonal** $\Sigma$ for all $D \ge 3$ (exact scale-invariant Winsorized median-ratio rule achieves $\Theta(1)$ of oracle log-decay rate with Gaussian stationary kurtosis, and at $D=3$ Guarded Adaptive-Harmonic proves deterministic contraction); (ii) unknown **rotated** rank-1 spike $\Sigma_u = I_D + (M^2 - 1) u u^T$ ($u \perp c$) at $D = 3, 4$ via $O(D-1)$-equivariant Quiet-Loud Ping-Pong with **zero $\log M$ dependence** in State Q. True barriers for 1-vector zero-extra-memory learning are oblique $u$ ($u^T c \ne 0$), $p \ge 2$ unknown rotated loud directions, and large-$D$ rotated spikes, where Brand's rank-$p$ incremental SVD exhibits a sharp phase transition at $p_{\mathrm{track}} = p$ vs $p - 1$.
+
+---
+
+### Part (1): Does a Standing-Evidence Rule (No Schedule, No Noise, No Reset) Leave $E_{1..r}$?
+
+#### Observation-Channel Subtlety (Lag-0 Leak in Same-Turn Quadratic Pay)
+- If per-coordinate pay $r_{t,m}$ is revealed, unheld $v_m = \frac{c_m}{2(1-g_m^2)}$ leaks immediately with zero slots.
+- **Even with scalar total quadratic pay** $R_t = -\frac{1}{2}\sum_{i=1}^M c_i(u_{t,i}-\theta_{t,i})^2$ under same-turn timing $\theta_{t,m} = g_m \theta_{t-1,m} + y_{t,m}$ (observing $(y_t, R_t)$ together), letting $D_t := -2 R_{t,\mathrm{res}} - \mathbb{E}[-2 R_{t,\mathrm{res}} \mid y_t]$ gives exact conditional heteroskedasticity (`lag0_quadratic_heteroskedasticity_leak` in `BeliefJumpAndSelfWhiten.lean`):
+  $$\mathrm{Cov}(D_t^2,\, y_{t,m}^2 - 1) = \frac{8 c_m^2 g_m^2}{1 - g_m^2} = 16 c_m g_m^2 v_m > 0,$$
+  leaking $g_m^2/(1-g_m^2)$ at lag 0 with **zero fast slots**, even when all unheld $c_m$ are identical! *(Verified numerically at $c_1=c_2=1, g_1=0.2, g_2=0.9$: $m=2$ empirical `32.044` vs exact `34.105`, ratio `0.940`.)*
+- **Clean causal channel matching Item 311:** Use exact 1-step-delayed timing $\theta_{t,i} = g_i \theta_{t-1,i} + y_{t-1,i}$ (pay $R_t$ depends only on $y_{<t}$, not on fresh $y_t$, and $y_t$ is discarded unless written into one of the $r$ slots). Stationary explained pay $J_{\mathrm{full}}(A, B, D)$ is **bit-for-bit identical** to Items 283 & 322, while unheld habits ($m > r$) are strictly unidentifiable in both $c_m$ and $g_m$ without allocating a slot.
+
+#### Verdict on Standing-Evidence Rules (Splitting Three Rules)
+Suppose slots $1..r$ hold habits $1..r$ with worths $v_1 \ge \dots \ge v_r > 0$, while $K = N := M - r$ unheld habits $\{r+1, \dots, M\}$ are exchangeable under the prior: with prior probability $q \in (0, 1]$ one hidden unheld superstar has worth $v_M > v_r$ (and $K - 1$ duds have worth $0$), and with probability $1 - q$ all $K$ are duds (or residual $V_{\mathrm{res}}$ is uncontrollable weather $\zeta_t$ / split equally across $K$ habits of parameters $(c_M/K, g_M)$, whose sum has **bit-for-bit identical** Gaussian process law to one habit $(c_M, g_M)$!).
+1. **Literal 1-step myopic standing evidence:** A newly swapped-in unheld habit starts cold ($\theta_0 \sim \mathcal{N}(0, (1-g_m^2)^{-1})$), earning only $\frac{1}{2}\mathbb{E}[c_m \mid H_t]$ on step 1 instead of steady-state $\bar v_m$. In Item 283's trap window $c_M < \frac{(1-g_1 g_M)^2}{1-g_1^2}$, this traps **even at $M = 2, r = 1$ with KNOWN parameters**!
+2. **Rule A (steady-state expected worth $\bar v_i := \mathbb{E}[v_i \mid H_t]$):** Traps at $E_{1..r}$ whenever $\min_{i \le r} \bar v_i > \max_{m > r} \bar v_m$. Even when exact noiseless residual variance $V_{\mathrm{res}} = \sum_{m>r} v_m$ is observed, exchangeability gives $\bar v_m = V_{\mathrm{res}}/K$, so Rule A traps whenever $K = M - r > V_{\mathrm{res}} / \min_{i \le r} v_i$ (`myopic_ruleA_ruleB_trap_conditions`). Trapping holds with probability $1$ when $v_{1..r}$ are known; when $v_{1..r}$ are unknown and estimated from noisy pay, downward random-walk fluctuations give trapping with **strictly positive probability** $p_{\mathrm{trap}} > 0$ (by Spitzer/Ville, not a.s.), still producing $\Omega(T(v_M - v_r))$ linear expected regret.
+3. **Rule B (posterior top-$r$ probability $\mathbb{P}(i \in \mathrm{top}\text{-}r \mid H_t)$, literal Item 311):**
+   - Escapes at $q = 1, r = 1$ if exact noiseless $V_{\mathrm{res}} > v_1$ certifies habit 1 is not the best ($\mathbb{P}(1 \text{ is best}) = 0 < 1/K$).
+   - **Still traps** in two clean regimes (`myopic_ruleA_ruleB_trap_conditions`):
+     - Under uncontrollable-residual ambiguity (weather $\zeta_t$ or $K$-way split $(c_M/K, g_M)$ with prior probability $1 - q$), $\mathbb{P}(1 \text{ is best}) \ge 1 - q > q/K \iff q < \frac{K}{K + 1}$.
+     - **Even at $q = 1$ (no ambiguity)** whenever $r \ge 2$ held habits are tied (or nearly tied) and $K = M - r \ge 3$: each held habit has $\mathbb{P}(i \in \mathrm{top}\text{-}r) = \frac{r - 1}{r} \ge \frac{1}{2} > \frac{1}{K} = \mathbb{P}(m \in \mathrm{top}\text{-}r)$!
+4. **Whole-life Bayes (Item 304 — Gittins / without-replacement finite-horizon search) DOES leave $E_{1..r}$ with no schedule, no added noise, and no reset rule:**
+   - Testing up to $m \le N = M - r$ exchangeable untried habits one by one (costing $\tau$ turns per test to certify superstar vs dud) over remaining horizon $T > \frac{N+1}{2}\tau$ has exact net expected pay gain (`finite_horizon_N_arm_search_gain`):
+     $$\Delta(m) = \frac{q m}{N}\!\left(T - \frac{m + 1}{2}\tau\right)v_M - \left[\frac{q m}{N}T + \left(1 - \frac{q m}{N}\right) m\tau\right]v_r.$$
+     Testing all $N$ arms beats staying trapped ($\Delta(N) > 0$) iff
+     $$v_r < \frac{1 - \frac{N + 1}{2}\frac{\tau}{T}}{1 + \frac{1 - q}{q}\frac{N \tau}{T}}\, v_M$$
+     (strictly above the myopic threshold $q v_M$ for large $T$, and dropping to $0$ at $T = \frac{N+1}{2}\tau$).
+
+#### Exact Costs of Escape (Regret, Parallelism, AR(1) Test Time $\tau$, and Evidence Billing)
+- **Parallel search irreducible displacement floor (`parallel_search_displacement_floor`):** Freeing $s \in \{1, \dots, r\}$ mediocre held slots of worth $v_{\mathrm{med}} < v_M$ to test $s$ unheld habits in parallel (at $q = 1$) gives total search regret
+  $$\mathrm{Regret}(s) = \frac{N/s + 1}{2}\tau(v_M + (s - 1)v_{\mathrm{med}}) = \underbrace{\frac{N/s + 1}{2}\tau(v_M - v_{\mathrm{med}})}_{\text{waiting cost } (\propto 1/s)} + \underbrace{\frac{N + s}{2}\tau v_{\mathrm{med}}}_{\text{displacement floor } > \frac{N}{2}\tau v_{\mathrm{med}}}.$$
+  Parallelism divides waiting cost by $s$, **never** the $\frac{N}{2}\tau v_{\mathrm{med}}$ displacement floor! Optimal $s^* = \mathrm{clip}\!\big(\sqrt{N(v_M/v_{\mathrm{med}} - 1)},\, 1, r\big)$; using all $s = r$ slots is **strictly worse** than $s = 1$ iff $N(v_M - v_{\mathrm{med}}) < r v_{\mathrm{med}}$.
+- **Exact AR(1) test time $\tau$ and warm-up cost:**
+  - Cold-starting a matched slot on habit $M$ incurs exact transient warm-up regret $\frac{v_M g_M^2}{1 - g_M^2} = \frac{c_M g_M^2}{2(1-g_M^2)^2}$.
+  - Under a linear 1-step-delayed scalar channel $Y_t = \sqrt{c_M}\theta_{t,M} + \eta_t$ with background variance $\sigma_\eta^2$ ($\rho := c_M/\sigma_\eta^2$), the Szegő/Whittle exact asymptotic KL rate between hypothesis $M$ and null $\eta_t$ is
+    $$\mathrm{KL}_{\mathrm{rate}} = \frac{1}{2}\ln\alpha, \qquad \alpha + \frac{g_M^2}{\alpha} = 1 + g_M^2 + \rho \quad (\alpha > 1)$$
+    *(verified to 6 significant digits against the spectral integral across $g \in \{0.5, 0.9, 0.98\}, \rho \in \{0.001, 0.05, 0.5\}$).*
+    A matched AR(1) slot achieves $\tau^* = \Theta(\sqrt{\sigma_\eta^2 / c_M})$ in the trap regime $\rho \gg (1 - g_M)^2$ (quadratic speedup over lag-1 testing $\Theta(\sigma_\eta^2 / c_M)$), and $\tau^* = \Theta(\sigma_\eta^2 / v_M)$ in the huge-noise regime $\rho \ll (1 - g_M)^2$.
+- **Billing standing evidence:** Tracking $N$ separate posterior scores takes $O(M)$ slow numbers (matching Item 311's free $L_1..L_N$). A cyclic SPRT-barrier sweep needs only $\lceil \log_2 M \rceil$ bits (one pointer) + 1 LLR scalar (barrier $b = \ln 2$) and achieves $O(M\tau)$ with **NO $\ln M$ and NO $\ln T$** factor — **but** the cyclic pointer IS an explicit schedule.
+
+---
+
+### Part (2): Is There a Belief-Derived One-Step Update of the Weights?
+
+#### Theorem 2A — Global Steady-State Impossibility (Stronger Than Local!)
+For ANY stable dense rank-$r$ linear write $(A \in \mathbb{R}^{r \times r}, B \in \mathbb{R}^{r \times M}, D \in \mathbb{R}^{M \times r})$ with state covariance $V = \sum_{i=1}^M V_i$ ($V_i = \sum_{k \ge 0} A^k B e_i e_i^T B^T (A^T)^k \succeq 0$) and cross-covariance $C_i = (I - g_i A)^{-1} B e_i$, Cauchy–Schwarz on $x_i = (1, g_i, g_i^2, \dots) \in \ell^2$ gives
+$$0 \le \beta_i := (1 - g_i^2) C_i^T V^+ C_i \le \min\!\big(1,\; \mathrm{tr}(V^+ V_i)\big), \qquad \sum_{i=1}^M \mathrm{tr}(V^+ V_i) = \mathrm{tr}(V^+ V) \le r.$$
+Therefore (`steady_state_top_r_global_bound` in `BeliefJumpAndSelfWhiten.lean`):
+$$\bar J(A, B, D) := \mathbb{E}\big[J_{\mathrm{full}}(A, B, D) \mid H_t\big] \le \sum_{i=1}^M \beta_i \bar v_i \le \sum_{j=1}^r \bar v_{(j)},$$
+with **strict inequality** whenever $\min_{i \le r} \bar v_i > \max_{m > r} \bar v_m$ and any positive allocation $\sum_{m > r} \beta_m > 0$ is given to unheld habits!
+- **Consequence:** Under Rule A's condition $\min_{i \le r} \bar v_i > \max_{m > r} \bar v_m$, $E_{1..r}$ is the **STRICT GLOBAL MAXIMUM of steady-state expected pay $\bar J(A, B, D)$ over ALL dense rank-$r$ writes**. Thus **NEITHER** any local update (gradient, natural gradient, Newton, Fisher–Kalman, Laplace) **NOR** a non-local belief jump to $\arg\max_{(A,B,D)} \bar J(A, B, D)$ can leave $E_{1..r}$. Escaping requires maximizing **Item 304's whole-life pay** (whose Bellman jump swaps discrete slots rather than moving smoothly along $\nabla \bar J$).
+
+#### Theorem 2B — Row-Driven Write Breaks Symmetry WITHOUT Schedule or Added Noise
+If the write $w_t = f(w_{t-1}, y_t)$ is allowed to **inspect the incoming row $y_t$ before writing** AND the slow state carries $r$ permutation-equivariant active indices ($r\lceil\log_2 M\rceil$ bits) + 1 LLR scalar, then when whole-life 304 calls for testing an unheld habit, choosing
+$$m^*(y_t) := \arg\max_{m \notin \mathrm{active}} |y_{t,m}|$$
+is **100% deterministic, permutation-equivariant on unheld indices, zero-schedule, zero-added-noise**, and literally 1-step-ahead belief-optimal given $y_t$ (since $\mathbb{E}[\theta_{t+1,m}^2 \mid y_t] = g_m^2/(1-g_m^2) + y_{t,m}^2$ is maximized by the largest $|y_{t,m}|$!). Paired with an SPRT barrier ($b = \ln 2$; reject $\to$ pick next $\arg\max |y_{t,m}|$), it leaves $E_{1..r}$ and finds habit $M$ in $O((M-r)\tau)$ turns without any schedule or noise!
+
+#### Theorem 2C — Exact Impossibility Barriers (When No Belief-Derived Weight Step Exists)
+1. **Oblivious (pre-$y_t$) linear weights with zero unheld standing evidence:** Any deterministic, permutation-equivariant rule choosing linear write matrices $(A_t, B_t)$ *before* seeing $y_t$ must assign identical write columns $B_{t,:,m} = \beta_t$ to all $K = M - r$ unheld habits. By `oblivious_equal_mix_dilution`, its explained pay on a single unheld superstar is diluted to $\le v_M / (M - r)$ (strictly below $v_r$ once $M - r > v_M / v_r$), and the sum $\sum_{m>r} y_{t,m}$ is permutation-invariant, so $I(m^*;\, w_{1..T}, R_{1..T}) = 0$ — it **never** identifies $m^*$.
+2. **Strictly unlabeled $r$-real memory (billing state + weights together under Items 238/307, zero $M$-indexed labels/matrices):** Even if the update reads $y_t$, full permutation equivariance on $\{r+1, \dots, M\}$ forces $u_{t, r+1} = \dots = u_{t, M}$ identically, so no slot can lock onto a single unheld habit.
+
+---
+
+### Part (3): Can Item 323's Usual Spread $\Sigma$ Be Learnt Within the Budget, and What Does It Cost?
+
+Answer: **YES — STRICTLY WITHIN $B = 1$ (ZERO EXTRA MEMORY!) for arbitrary unknown diagonal $\Sigma$ at ALL $D \ge 3$ AND even for unknown rotated rank-1 spikes $\Sigma_u = I_D + (M^2 - 1) u u^T$ ($u \perp c$) at $D = 3, 4$!** Beyond those regimes, learning $\Sigma$ exhibits a clean four-tier memory hierarchy with an exact phase transition.
+
+#### Tier 0 — Strictly $B = 1$ Reading ($D + 1$ numbers total, ZERO extra memory!)
+Store only the single normalized reading $w_t$ ($c^T w_t = 1$, $w_t \in \mathbb{R}^D$, plus scalar reading $y_t = w_t^T \theta$).
+
+1. **Arbitrary unknown positive diagonal $\Sigma = \mathrm{diag}(\sigma_0^2, \dots, \sigma_{D-1}^2)$ ($c = e_0$, ALL $D \ge 3$):**
+   Let $z_{\mathrm{norm}} := z_t / z_{t,0}$ and coordinate ratios $r_j := w_j / z_{\mathrm{norm}, j}$ ($j = 1, \dots, D - 1$). Every $r_j$ is **identically invariant** to $(\sigma_0, \dots, \sigma_{D-1})$. Let $\hat\varepsilon := \mathrm{median}_{j \ge 1} |r_j|$ and $q_j := r_j / \hat\varepsilon$.
+   - *Exact scale-invariance theorem (`zero_mem_median_ratio_scale_invariance` & `zero_mem_ratio_psi_scale_invariance`):* Both the weighted rule ($s_j^2 = w_j^2 + (a \hat\varepsilon z_{\mathrm{norm}, j})^2$) and any ratio-score rule
+     $$u_t = \frac{\hat\varepsilon^2 - c_{\mathrm{step}}\,\hat\varepsilon\,\frac{1}{D-1}\sum_{j=1}^{D-1} \psi(q_j)}{1 + \hat\varepsilon^2}, \qquad w_{t+1} = (1 - u_t) w_t + u_t z_{\mathrm{norm}}$$
+     produce trajectories **BIT-FOR-BIT IDENTICAL** (in whitened coordinates $\tilde w_j = (\sigma_0/\sigma_j) w_j$) for ANY positive diagonal $\Sigma$ — zero dependence on $M$ or dynamic range!
+   - **Self-caught high-$D$ kurtosis-collapse instability & Winsorized cure:**
+     - *Redescending weights* $1/(w_j^2 + (a \hat\varepsilon z_{\mathrm{norm}, j})^2)$ correspond to $\psi(q) = q / (q^2 + a^2)$. While their **1-step Gaussian** efficiency is $\frac{a(3-a)}{2(1+a)}$ (verified numerically to 3 digits, peaking at $a^* = 1 \to 0.500$) and at $D = 3$ ($a = 1$) they achieve `44.0%` of oracle (`med = 7.60e-10` at $T = 50, M = 1000$; `2.93e-22` at $T = 100$), at large $D \ge 10$ the redescending tail ignores outlier $|w_j| \gg \hat\varepsilon$, causing **kurtosis collapse** (`kurt` grows $6.9 \to 31.4 \to 81.2$ out of $159$ at $D = 10, 40, 160$, dragging true multi-step efficiency down to `0.030` at $a=1$ and `0.085` at $a=2, D=160$).
+     - *Winsorized ratio score* $\psi(q) = \mathrm{clip}(q, [-C, C])$ cures this! Exact 1-step Gaussian efficiency is $\mathrm{eff}(C) = I_1(C)^2 / I_2(C)$ at $c_{\mathrm{opt}} = I_1/I_2$ ($I_1 = \mathbb{E}[GZ\,\psi(G/Z)], I_2 = \mathbb{E}[\psi(G/Z)^2]$), with exact outlier escape threshold $x_{\mathrm{crit}}(C) = \frac{2 C \sqrt{2/\pi}}{I_1(C)}$:
+       - $C = 4$: $I_1 = 0.8432, I_2 = 4.1979, c_{\mathrm{opt}} = 0.201, \mathrm{eff} = 0.169, x_{\mathrm{crit}} = 7.57\sigma$.
+       - $C = 6$: $I_1 = 0.892, I_2 = 6.70, c_{\mathrm{opt}} = 0.133, \mathrm{eff} = 0.119, x_{\mathrm{crit}} = 10.7\sigma$ ($\mathbb{P}(|G| > 10.7) \sim 10^{-26}$).
+     - *Deep-asymptotic multi-step verification (`init eps = 1e-6`, $T = 40 D$, 20 reps; `oracle_rate` $= \psi(\frac{D-1}{2}) - \psi(\frac{D-2}{2})$):*
+
+       | Rule (strictly 1 vector, ZERO extra mem) | $D = 10$ ratio (`kurt`) | $D = 40$ ratio (`kurt`) | $D = 160$ ratio (`kurt`) |
+       |---|---|---|---|
+       | Redescending $a = 1.0$ (1-step Gauss `0.500`) | `0.075` (`7.22`) | `0.030` (`12.56`) | `0.030` (`14.01`) |
+       | Redescending $a = 2.0$ (1-step Gauss `0.333`) | `0.156` (`6.92`) | `0.129` (`31.38`) | `0.085` (`81.23`) |
+       | **Winsorized `clip(q, 4)`, $c = 0.20$** (exact `0.169`) | **`0.155`** (`2.67`) | **`0.172`** (`3.32`) | **`0.172`** (`3.86`, max `5.11`) |
+       | **Winsorized `clip(q, 6)`, $c = 0.133$** (exact `0.119`) | **`0.123`** (`2.66`) | **`0.119`** (`2.94`) | **`0.122`** (`3.38`, max `4.33`) |
+
+       Converged raw error for `clip(q, 4)` from cold start ($M = 1000$, 100 reps): $D = 10, T = 1000 \to$ `mean 4.05e-4, med 8.78e-6`; $D = 40, T = 3500 \to$ `mean 2.00e-3, med 2.31e-4`; bit-for-bit identical whitened rate on 6-order-of-magnitude `wild_diag` (`0.02199` vs `0.02198`). Thus on ANY diagonal $\Sigma$, zero extra memory achieves the **exact oracle $O(D \log M)$ scaling** at only a $\sim 5.8\times$ constant factor ($2.3\times$ at $D = 3$ via $a=1$).
+     - *Honest scope notes:* (i) For any fixed $C$ as $T \to \infty$, an exponentially rare fluctuation $> x_{\mathrm{crit}}(C)$ could still spike (scaling $C = \sqrt{2\ln D}$ eliminates even exponentially rare escapes at a $\Theta(1/\sqrt{\ln D})$ cost); (ii) any rule that depends on $z_t$ linearly in the error hits $\lambda = 0$; (iii) diagonal rules fail on rotated $\Sigma$ (`rot12`: `0.434`).
+   - *Construction 3D-1 (elementary non-asymptotic contraction at $D = 3$, all 3 scales unknown; `guarded_adaptive_harmonic_contraction` in Lean):* With ratios $\rho_j = w_j / z_j$ ($j = 1, 2, 3$), whenever $\rho_2, \rho_3$ share sign opposite to $\rho_1$ (prob $1/4$ per step, WLOG $0 < \rho_2 \le \rho_3$, $r = \rho_3 / \rho_2 \ge 1$), both pure harmonic $\alpha_H = -\frac{2\rho_2\rho_3}{\rho_2+\rho_3}$ (strict contraction $(r-1)/(r+1) < 1$ on both nuisance coords while $|w_1|$ strictly grows!) and adaptive harmonic $\alpha_A = -\frac{\rho_2(2\rho_3+\rho_2)}{\rho_3+\rho_2}$ (strict contraction $\le r/(r+1) < 1$) contract deterministically on every active step with ZERO $\sigma$-dependence (`sig=(1, 1000, 1), T=100`: pure harmonic `med = 3.12e-14`; `sig=(100, 1e5, 0.01)`: bit-for-bit identical `med = 3.12e-14`!).
+
+2. **Unknown ROTATED rank-1 spike $\Sigma_u = I_D + (M^2 - 1) u u^T$ ($u \perp c$, $u$ and $M$ unknown) at $D = 3, 4$ — Construction 3D-2 (Quiet-Loud Ping-Pong, ZERO extra memory, 100% $O(D-1)$-equivariant!):**
+   - Purely projective 1-vector rule on $w = (1, w_\perp)$ (normalize $c^T w = 1$):
+     - **State Q (Quiet, $\|w_\perp\| \le \tau_Q \|z_\perp\|$):** $w_\perp$ sits nearly orthogonal to the loud spike $u$, while $z_\perp \approx M b_t u$ points along $u$. Take $\alpha_A = -\|w_\perp\|^2 / (w_\perp^T z_\perp)$ whenever the angular gate holds and $w_0 + \alpha_A z_0 \ne 0$ (moving $w_\perp$ to State L, carrying a large multiple of $u$ while $w_0$ is almost untouched).
+     - **State L (Loud, $\|w_\perp\| > \tau_Q \|z_\perp\|$):** Take the exact Euclidean-285 drop $\alpha_B = -(w_\perp^T z_\perp) / \|z_\perp\|^2$, which cancels the loud $u$-component using the fresh loud row $z_\perp$ and snaps $w_\perp$ straight back onto State Q ($w_{\perp}' \perp z_\perp$).
+   - *Exact finite-$M$ 2-step cycle identity (`pingpong_exact_2step_recurrence` in `BeliefJumpAndSelfWhiten.lean`, verified to $2 \times 10^{-16}$):* Starting on State Q ($w_u = -q_k s_k / M, w_v = q_k$) and executing Branch Q $\to$ Branch L lands **strictly** on the next State-Q ray $w_{2,u} = -w_{2,v} s_{k+1}/M$ ($s_{k+1} = v_B/b_B$) with exact amplitude multiplier
+     $$\frac{q_{k+1}}{q_k} = \frac{1}{(1 + \alpha_A v_1)(1 + \alpha_B v_1'')} \cdot \frac{s_{k+1} - s_k}{1 + s_{k+1}^2 / M^2} \cdot \left(\frac{s_k}{M^2} + \left(1 + \frac{s_k^2}{M^2}\right)\frac{b_A}{v_A - s_k b_A}\right).$$
+     Notice that as $M \to \infty$, the amplitude ratio approaches the **completely $M$-independent** limit $\frac{s_{k+1}-s_k}{1} \frac{b_A}{v_A - s_k b_A}$ — **ZERO $\log M$ dependence in State Q**! With threshold $\tau_A > 4/3$, the closed-form Lyapunov bound gives $\lambda(\tau_A) \le \log\frac{1 + \sqrt{\tau_A^2 + 1}}{2\tau_A} < 0$.
+   - *Empirical verification (200 trials, unknown rotated $u \perp c$):*
+     - $D = 3, M = 10^6$: `T = 100 -> mean 0.114, med 2.43e-4`; `T = 200 -> mean 0.096, med 4.08e-7`; `T = 400 -> mean 0.041, med 4.51e-12`; **`T = 600 -> mean 0.0187, med 7.50e-19`** (zero $\log M$ slowdown from $M = 10^3$ to $M = 10^6$!).
+     - $D = 4, M = 1000, T = 200$: `mean 0.162, med 8.19e-3`.
+   - **Exact failure boundaries of 1-vector Ping-Pong (verified numerically):**
+     1. **Oblique spike ($u^T c \ne 0$):** **FAILS** (`D = 3, M = 1000, T = 200, oblique: mean 0.570, med 0.637` vs `5.33e-7` for $u \perp c$ — because $z_0$ carries $O(M)$ noise from $u$, corrupting the $w_0 = 1$ normalization on every Branch-L snap).
+     2. **$p \ge 2$ unknown rotated loud directions:** **FAILS** (a single vector orthogonal to one fresh row $z_B$ still has $O(M)$ projection onto the remaining $(p-1)$-dimensional loud subspace, so it can never return to State Q).
+     3. **Large $D \ge 5$:** degrades exponentially in $D$ (`D = 5, T = 400: mean 0.276, med 0.107`), since the random quiet projection angle shrinks with $D$.
+
+#### Tier 1 — $D$ Extra Scalars (Running Diagonal Variance $\hat\sigma_j^2$, Total $2D + 1$ Numbers)
+- Eliminates Tier 0's $\sim 2.3\text{--}6\times$ constant factor on **any** diagonal $\Sigma$ (`D = 3, M = 1000, T = 50: diag_causal med 8.99e-24` vs `oracle med 8.85e-25`, vs `285 med 0.384`).
+- Exact imperfect-whitening contraction: given $\hat\Sigma$ with residual condition number $\kappa_{\mathrm{res}} := \kappa(\hat\Sigma^{-1/2}\Sigma\hat\Sigma^{-1/2})$,
+  $$\mathbb{E}[r_T \mid \hat\Sigma] \le \kappa_{\mathrm{res}}\,\kappa(\Sigma)\,\exp\!\left(-\frac{T - t_0}{\kappa_{\mathrm{res}}(D - 1)}\right),$$
+  requiring only $t_0 = O(\log D)$ warm-up rows (zero $M$-dependence!). Fails completely on rotated $\Sigma$ (`rot12: mean 0.433`; `rot_full: mean 0.568`).
+
+#### Tier 2 — $p$ Extra Vectors ($p D + p$ Numbers via Brand's Rank-$p$ Incremental SVD, Zero Learning Rate)
+- Breaks **all three** Tier-0 Ping-Pong barriers (oblique $u$, $p \ge 2$ rotated loud directions, arbitrary $D$, graded spectra) in $O(p)$ rows to capture the top-$p$ loud eigenspace, forming $\hat\Sigma^{-1} = \hat\sigma_\perp^{-2}(I_D - U_p \mathrm{diag}(1 - \hat\sigma_\perp^2/\hat\lambda_k) U_p^T)$.
+- **Exact $2 \times 2$ principal-angle whitening perturbation (`spiked_2x2_exact_condition_number` in Lean):** If the estimated loud axis misses true $u$ by angle $\theta$, the whitened covariance in the $(u, u_\perp)$ plane has $2\times 2$ principal block $A = \begin{pmatrix} 1 & -\alpha \\ -\alpha & 1 + \alpha^2 \end{pmatrix}$ ($\alpha \approx M \sin\theta$), with exact $\det(A) = 1$, $\mathrm{tr}(A) = 2 + \alpha^2$, and exact condition number
+  $$\kappa(A) = \left(\frac{2 + \alpha^2 + |\alpha|\sqrt{\alpha^2 + 4}}{2}\right)^2 \in \big[(1 + \alpha^2)^2,\; (2 + \alpha^2)^2\big].$$
+  Since $\sin^2\theta = \Theta(D / (M^2 t_0))$ after $t_0$ rows, $\alpha^2 = \Theta(D / t_0)$, so $\kappa_{\mathrm{res}} = \Theta((1 + D/t_0)^2)$ reaches $O(1)$ at $t_0 = \Theta(D)$ rows (**fixing** an earlier missing square in $\kappa_{\mathrm{res}}$!).
+- **Sharp phase transition at $p_{\mathrm{track}} = p$ vs $p - 1$ (rotated $D = 10, M = 1000, T = 200$, 500 reps):**
+  - `p_true = 1, p_track = 1`: `incSVD(1)` **`mean 5.79e-6, med 2.89e-7`** (oracle `3.06e-6 / 1.25e-7`, 285 `0.781 / 0.818`).
+  - `p_true = 3, p_track = 2`: `incSVD(2)` **`mean 0.736, med 0.794` (TOTAL STALL = 285 `0.731`)**.
+  - `p_true = 3, p_track = 3`: `incSVD(3)` **`mean 1.48e-4, med 1.23e-5`** (oracle `1.90e-5 / 8.99e-7`).
+- **Honest budget caveat:** Adding $p$ extra vectors expands memory by $(p + 1)\times$. Under Item 323's scalar-target budget, spending those same $p$ vectors as $B = 1 + p$ valid readings already hits zero immediate 285-bill (`scalar_B2_zero_bill_loophole`), though for rank-$B$ targets ($B$ readings + $p$ covariance vectors) $p \ll B$ is a small overhead.
+
+#### Tier 3 — Full Covariance $\hat\Sigma$ ($\frac{D(D+1)}{2}$ Numbers)
+- Required when $p = \Theta(D)$ unknown rotated loud directions exist (arbitrary rotated $\Sigma$), taking $t_0 = \Theta(D)$ rows. **Not within a small $B \ll D$ budget:** storing $\frac{D(D+1)}{2}$ numbers is already half the memory needed to store all $D$ exact rows and solve $\theta$ with **zero error** in $D$ steps!
+
+---
+
+### Lean Status & Explicit Scope (`BeliefJumpAndSelfWhiten.lean`)
+- `benchmarks/session_theory_v1/neon/regret/BeliefJumpAndSelfWhiten.lean`: **COMPILED CLEANLY** (Lean 4.37.1, exit 0, zero warnings, zero `sorry`, `#print axioms` at EOF: all **11 theorems** depend only on `[propext, Classical.choice, Quot.sound]`):
+  1. `lag0_quadratic_heteroskedasticity_leak` (Part 1: exact conditional variance & lag-0 $\mathrm{Cov}(D_t^2, y_{t,m}^2 - 1) = 16 c g^2 v > 0$),
+  2. `myopic_ruleA_ruleB_trap_conditions` (Part 1: exact Rule A & Rule B trapping inequalities, including $q=1, r\ge 2, M-r\ge 3$),
+  3. `finite_horizon_N_arm_search_gain` (Part 1: exact finite-horizon $N$-arm net gain $\Delta(N) > 0$ threshold),
+  4. `parallel_search_displacement_floor` (Part 1: exact waiting vs $(N/2)\tau v_{\mathrm{med}}$ displacement floor + $s = r$ worse than $s = 1$ condition),
+  5. `steady_state_top_r_global_bound` (Part 2: global optimality of top-$r$ allocation over ALL $0 \le \beta_i \le \min(1, \alpha_i), \sum \alpha_i \le r$, with strict inequality on positive bottom allocation),
+  6. `oblivious_equal_mix_dilution` (Part 2: equal-mix pay dilution $\le v_M / (M - r)$),
+  7. `zero_mem_median_ratio_scale_invariance` (Part 3: exact bit-for-bit diagonal scale invariance of 1-vector weighted self-whitening for any $D \ge 2$),
+  8. `zero_mem_ratio_psi_scale_invariance` (Part 3: exact bit-for-bit diagonal scale invariance of 1-vector ratio-score rules $u = (\hat\varepsilon^2 - c\hat\varepsilon\,\bar\psi)/(1+\hat\varepsilon^2)$ for arbitrary $\psi$, including Winsorized `clip(q, [-C, C])`),
+  9. `guarded_adaptive_harmonic_contraction` (Part 3: $D = 3$ scale invariance + deterministic contraction of pure and adaptive harmonic 1-vector rules),
+  10. `pingpong_exact_2step_recurrence` (Part 3: exact finite-$M$ State-Q $\to$ State-L $\to$ State-Q 2-step recurrence of 1-vector $O(2)$-equivariant Quiet-Loud Ping-Pong),
+  11. `spiked_2x2_exact_condition_number` (Part 3: exact $\det = 1, \mathrm{tr} = 2 + \alpha^2$, and $\kappa(A) = ((2+\alpha^2+|\alpha|\sqrt{\alpha^2+4})/2)^2 \in [(1+\alpha^2)^2, (2+\alpha^2)^2]$).
+- **Explicit boundary (paper-proved / numerically checked, not mechanized in `BeliefJumpAndSelfWhiten.lean`):** (i) Spitzer/Ville positive-probability trapping for noisy $v_{1..r}$ and Szegő/Whittle spectral KL integral $\frac{1}{2}\ln\alpha$; (ii) $\ell^2$ Cauchy–Schwarz derivation of $\beta_i \le \min(1, \mathrm{tr}(V^+ V_i))$ from Lyapunov $V = \sum V_i$ (the allocation bound itself is mechanized in Theorem 5); (iii) large-$D$ Gaussian efficiency integrals for `clip(q, C)`, outlier threshold $x_{\mathrm{crit}}(C)$, stochastic Lyapunov negativity of Ping-Pong, and random-matrix Wishart/spiked-PCA angle rates $\sin^2\theta = \Theta(D/(M^2 t_0))$.
