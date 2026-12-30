@@ -519,3 +519,142 @@ Two running sums and the previous difference suffice. Consistency follows by gro
 Even a tiny genuine drift changes the sparse-axis failure in 337: after $k$ prediction steps without an observation in a decoupled direction its uncompressed predicted variance has grown by $kd$, so the next direct observation regains influence. This is a consequence of the drift law, not a justification for installing a positive drift in a stationary body.
 
 [LandingFacts.lean](LandingFacts.lean) checks the finite exponential code-selection inequality and second-moment transfer behind (3), the one-sign likelihood multiplier, the centered-action sum of squares, drift in precision coordinates, commutation with tail averaging and the scalar drift price. The body construction, reduction to directional alignment, dimension lower bound, identification and asymptotic arguments are by hand.
+
+## 341, rivals before calculation
+
+* I predict that a scalar input fed back from previous misses, even selected adversarially from them, permits one-pass separation of process variance and observation variance when it stays bounded above and away from zero. Ordinary conditional-on-design calculations need not be valid. I expect a logarithmic total price for matching the known-variance read at positive drift, and trouble at zero drift.
+* For the full vector, I expect that the right object is the law of the next innovation conditional on the past. At the true scales the score should be a martingale even under feedback. I do not expect likelihood alone to justify a finite summary of the exact joint posterior, or a calibrated score after certainty compression. I will seek a route with a finite summary and an explicit price.
+* Sign symmetry of a prior alone does not force every possible reader to issue the fixed point. I expect a pathwise result for deterministic equivariant readers under reflection-invariant zero-act histories, with no assumption on the numerical value of uncertainty. Symmetry in distribution is weaker.
+
+**Rival before the vector calculation.** There might be an exact balance from movement of squared parameter error. For the write that makes the latest scalar miss exactly zero, I expect boundary terms involving squared error and a linear combination of the two variances. The key test is whether a second independent condition comes from the *same* projection, without a supplied gain or a second copy of the body.
+
+**Sharper rival before checking the cross term.** Differentiate that balance in a hypothetical multiplier of the projection, at the unique write of minimum Euclidean movement that meets the row. The direct derivative of the squared-error decrease should vanish. I predict one tangent vector driven by the same misses then isolates just the observation variance. No multiplier needs to be chosen or perturbed in the method.
+
+**Rival for the price.** I expect mean squared scale errors of order $1/t$ under coverage, also when rows react to previous noise. Under positive fixed drift I predict logarithmic excess for tracking the correct scalar filter, and for a vector filter under a suitable stability condition. At zero drift I predict a direct plug-in of a positive-part drift will confound the sampling fluctuation with a real walk. For uneven directions the scalar balance should return the trace per coordinate even under feedback, not a direction-specific law.
+
+**Rival for uneven drift.** Replacing the scalar tangent input $z$ by $H z$ should recover the drift projected against any prescribed symmetric matrix $H$ with one more vector. I predict the unobserved term from differentiating in that direction cancels against the change in the $H$-weighted error. If true this avoids equating measured drift in a loud unused subspace with the drift on paid directions.
+
+**Cross-check before simplifying the noise term.** Could observation noise disappear from the drift estimate pathwise at zero drift, leaving only an endpoint? I expect the scalar case to falsify that stronger claim because products of adjacent noisy differences still have nonzero long-run variance.
+
+## Separating drift and measurement noise from the reader's own misses
+
+**Result by hand.** Two extra vectors, four totals and one pass suffice under the coverage and noise assumptions below. The equations work for arbitrary predictable inputs, including feedback of all previous pay and previous scale estimates. The main mean can be the actual harmonically compressed read. It need not be close to right. There is no length, forgetting factor, variance ratio or step to choose in these equations.
+
+Use $y_t=x_t^T\theta_t+\epsilon_t$, then $\theta_{t+1}=\theta_t+\eta_t$. The row $x_t$ is known before the two new shocks. Given the past and the row, the first shock is centered with variance $r$. Given those and $\epsilon_t$, the second is centered with covariance $D$. For 341, $D=dI_M$. Here $r$ denotes measurement variance, not the number of slots. An observed landing may serve as the label. It cannot also be treated as a predictable regressor by assumption.
+
+Write $z=x/\|x\|$, $u=1/\|x\|$, current mean $m$, its miss $l=y-x^Tm$. Start $c=v=0$, $m$ the prior mean. On each nonzero row use the old vectors on the right:
+$$
+ \delta=u l-z^Tc,\qquad
+ S\gets S+\delta^2,\quad J\gets J+\delta z^Tv,\quad U\gets U+u^2,\quad n\gets n+1,
+$$
+$$
+ v\gets v+z(\delta-z^Tv),\qquad c\gets c+z\delta-(m_{\rm new}-m).
+$$
+The two raw estimates are
+$$
+                 \hat r=-J/U,\qquad \hat d=(S+2J)/(Mn).
+$$
+For nonnegative variances take $\hat r$ projected onto $[0,S/(2U)]$, then $\hat d=(S-2U\hat r)/(Mn)$. This preserves the total balance exactly. On a zero input take $z=u=\delta=0$, count the elapsed step in $n$ and transport the offset with any mean change. The balances then ignore this measurement. If $U=0$ they give no ratio for $r$, although zero-input labels are pure measurement noise. This is a method-of-moments belief, not an exact finite Bayesian posterior over variances. At finite age the estimates can hit a boundary. A zero-noise measurement with zero predicted variance is uninformative within the fitted law if consistent, and exposes model error otherwise.
+
+**What the write means.** $w=m+c$ is the projection of the previous such point onto the present observed equation, $w^+=w+z\delta$. This is the minimum Euclidean displacement meeting the row. It is used for accounting. The paid mean still takes the belief's own gain. The second vector is the derivative of this projection recursion with respect to a hypothetical multiplier of the displacement, evaluated at one with the external record fixed. No multiplier is run or fitted. Equivalently, its update is the same projection with label $\delta$. The tangent makes two different scale equations from the same movement. It is precisely the dependence of today's miss on previous corrections that separates drift from noise. The offset subtracts any intervening change of the paid read, including a change due to compression.
+
+**Connection to the main write.** With prior covariance $C$ the gain is $Cx/(r+x^TCx)$ and drift adds $dI$ to the updated covariance before the next row. In precision coordinates use $xx^T/r$ for the new information at positive $r$. Keeping the absolute precision avoids retroactively rescaling old evidence when the noise estimate changes. The harmonic projection and drift addition above still commute. Use previous scale estimates in the gain when predictability is required. No exact assertion about a prior at birth follows from the balances. They use the miss and the actual displacement but no additional copy of the body's facts.
+
+### Why feedback does not bias the balances
+
+Let $e=w-\theta$, $p=z^Te$, $b=z^Tv$. Then $\delta=u\epsilon-p$ and $e^+=e+z\delta-\eta$. Conditioning just before the measurement gives
+$$
+ \mathbb E[\Delta\|e\|^2+\delta^2]=2u^2r+\operatorname{tr}D,\qquad
+ \mathbb E[\Delta(e^Tv)-\delta b]=u^2r.
+$$
+Here $\Delta$ means new minus old and the expectations are conditional. The endpoint terms are real. Even with no boundary bias in the numerator one must not take an expectation through the random denominator $U$. The proof below controls the actual ratios.
+
+**Uneven drift.** For a specified symmetric $H$, use $v_H^+=v_H-z(z^Tv_H)+Hz\delta$ and $B_H=e^THe-2e^Tv_H$. Direct expansion gives
+$$
+ \begin{split}
+ \Delta B_H+\delta^2 z^THz+2\delta z^Tv_H
+  ={}&2u\epsilon z^Tv_H+\eta^TH\eta\\
+    &+2\eta^T[v_H^+-H(e+z\delta)].
+ \end{split}
+$$
+Its conditional mean is $\operatorname{tr}(HD)$. Thus one extra vector per wanted quadratic form suffices. $H=I$ uses the same $v$ as the noise estimate. For a given orthogonal paid subspace use its projector and divide by its dimension. A drift of $Md/p$ in $p$ paid directions and zero elsewhere has the same trace as isotropic drift $d$, but its paid estimate differs by $M/p$. This is a way of measuring that difference if the subspace is available. An arbitrary changing $H$ does not telescope without additional terms. Estimating a general dense covariance is a different storage problem.
+
+### Precision of the two estimates
+
+Sufficient assumptions for the raw and nonnegative estimates to have mean squared error $O(1/n)$ are as follows. Assume initial errors and both shocks have bounded fourth moments, uniformly conditionally for the shocks. For predictable feedback rows require norms bounded above and away from zero and some fixed $L,\kappa>0$ such that every $L$ consecutive normalized rows obey $\sum zz^T\succeq\kappa I$. These numbers enter the proof only. Actual identifiability may require much less.
+
+To see the stability, put $P_t=I-z_tz_t^T$. Along an unforced product $b_{j+1}=P_j b_j$ each squared norm decrease is $d_j=(z_j^Tb_j)^2$, also the squared displacement. The coverage argument used for paid evidence gives
+$$
+ \kappa\|b_t\|^2\le\sum_{j=t}^{t+L-1}(z_j^Tb_t)^2
+ \le [2+L(L-1)]\sum_{j=t}^{t+L-1} d_j.
+$$
+Thus the product contracts uniformly per block, even if the directions depend on earlier noise. The forced recursion for $e$ has input $zu\epsilon-\eta$. Taking fourth-moment norms and summing the geometric bound gives a uniform fourth moment for $e$, then for $\delta$ and $v_H$. Each centered balance is a martingale difference with bounded second moment. The variance of its sum is $O(n)$ and the boundary difference has bounded second moment. Divide by $n$ or by $U$, which here is at least a fixed positive multiple of $n$. The nonnegative projection also works: the raw drift and noise sum to the observed $S$ with positive weights, so clipping either negative value forces the other toward its true value or past it by at most the weighted original error. Equivalently each projected value is the nearest point to the raw value in its allowed interval and the opposite raw error bounds any interval violation by the truth.
+
+For **341's unbounded Gaussian rows** there is a second sufficient condition. Just before drawing the next input, conditional even on the hidden past, let $\mathbb E zz^T\succeq\kappa I$ and let both $\|x\|$ and $u$ have uniformly bounded eighth moments, with analogous eighth moments on the shocks and initial error. For $2\le p\le8$ and any past vector $b$, $\mathbb E\|P_tb\|^p\le(1-\kappa)\|b\|^p$ by the squared decrease and nonexpansion. The same recursion gives bounded eighth moments. Martingale sums of the centered balances now have fourth moment $O(n^2)$: expanding the fourth power conditionally kills the linear term, and Hölder bounds the increase by $C(1+\sqrt{\mathbb E M_{n-1}^4})$ for the partial sum $M_{n-1}$. Induction suffices. Also $(n/U)^4\le n^{-1}\sum\|x_t\|^8$ by convexity. Cauchy therefore controls the random denominator without conditioning on the design. A fixed nonsingular Gaussian law in dimension 20 satisfies the input conditions, because its density is bounded near zero and $20>8$. This proves a scale-estimation rate for that law. It is not a measured return for 341.
+
+**What is not identified.** If only a proper subspace is visited, drift confined to its orthogonal complement can be arbitrary for independent components. With $x=0$ only measurement noise is seen. Even perfect normalized coverage need not save the noise estimate if the input norm grows without bound. In one dimension with $x_t=2^t$ and positive independent Gaussian drift the normalized levels have summably small measurement noise. More directly, their successive differences have covariance $dI+rK$ apart from the start, with $K$ positive semidefinite and trace bounded independently of life from $\sum 4^{-t}<\infty$. Two nearby positive noise levels then have bounded relative entropy by diagonalizing the difference covariance (take the initial parameter to have independent variance $d$ as well). No uniform consistency follows there.
+
+Contemporaneous dependence also matters. The $H$-balance for drift still works with correlated shocks centered given the pre-measurement past, because $v_H^+-H(e+z\delta)=(I-zz^T)v_H-He$. The estimate of $r$ needs the missing cross moment to vanish. For $x=1$ and $\eta_t=c\epsilon_t$ the lag-one product estimates $(1-c)r$ instead. Deterministic regressors and fresh marginal errors alone do not prove the joint law.
+
+**Rival before deriving the lower price.** I predict a matching logarithmic lower bound in excess prediction pay already with one scalar, direct observation and $r=1$ known. A fixed test of the posterior derivative can average to zero, so I will use the newest difference of measured levels as a multiplier. It is independent of the unknown scale as a function of the observed record.
+
+**Rival for the zero boundary price.** The positive-part drift estimate should have excursions of order $t^{-1/2}$ even under a constant coefficient. On such excursions the gain should be at least order $t^{-1/4}$ for many turns. I predict at least order $\sqrt T$ excess over the stationary oracle from newly injected noise alone. This would be a limitation of the proposed projection, not a lower bound on all learners at zero.
+
+### A price in pay, not just squared scale estimates
+
+**Scalar tracking, positive drift and noise.** Use independent Gaussian shocks, known initial Gaussian law, scalar inputs predictable from the past record and $0<c_0\le |x_t|\le c_1$. Compare pre-measurement reads of $\theta_t$ on exactly that same life. The two estimated scales above attain order **at most $1+\log T$** total excess half-square loss against the filter knowing both true scales. Constants may depend on the body. No universal constant as $d\downarrow0$ is claimed. This is not a comparison between two controllers changing which rows arrive.
+
+Here are details of the update and proof. Write $Y_t=y_t/x_t$, $R_t=r/x_t^2$. With prediction variance $P_t$, the full scalar update has level gain $K_t=P_t/(P_t+R_t)$, new mean $m_t=m_{t-1}+K_t(Y_t-m_{t-1})$, and $P_{t+1}=R_tK_t+d$. Run the same recursion with the past nonnegative estimates for the gain and the latest available drift for prediction, using an initial mean and variance from the birth law and a finite convex first update when the scales are absent. Use the previous mean if both estimated variances in a gain are zero. The theorem is insensitive to that initial convention. The scalar projection totals can also be read directly as differences of the $Y_t$ with correction for input magnitude.
+
+For each fixed even $p$, the scale error has $L^p$ norm $O(t^{-1/2})$ by the balance proof with higher moments. To see the martingale step, the binomial expansion of an even moment of a partial sum has no term of degree one in the new difference after expectation. Hölder bounds the increment by $C_p(1+(\mathbb E|M_{t-1}|^p)^{1-2/p})$. Induct. For the variance map $F(P,R)=RP/(P+R)$, changing $R$ costs at most the change in $R$, including at zero. Comparing any $P'\ge0$ to the true $P_t\ge d$ at true $R_t$, the ratio of output error to input error is
+$$
+ \frac{R_t^2}{(P'+R_t)(P_t+R_t)}\le \rho=\frac{r/c_0^2}{d+r/c_0^2}<1.
+$$
+Thus prediction-variance error has the same $L^p$ rate by geometric summation. Gains do too, by smoothness near the true values and boundedness outside.
+
+Let $b_t$ be the difference of updated means and $\nu_t=Y_t-m_{t-1}$ the oracle innovation. Then
+$$
+ b_t=(1-\widehat K_t)b_{t-1}+(\widehat K_t-K_t)\nu_t.
+$$
+The second term has $L^2$ norm $O(t^{-1/2})$ by conditional centering and bounded innovation variance, since the gain is predictable. Except on an event of probability $O(t^{-8})$ the first multiplier is at most $(1+\rho)/2$ by the sixteenth-moment bound. On the exceptional event, use the crude $\|b_{t-1}\|_4=O(t)$ obtained by summing fourth norms of innovations, since all gains are in $[0,1]$. Its exceptional contribution to the second norm is $O(t^{-1})$ by Hölder. Geometric summation gives $\mathbb E b_t^2=O(1/t)$. Conditional orthogonality gives exactly $\mathbb E b_t^2/2$ as the excess price for the next prediction.
+
+**Matching lower bound already for direct observations.** Take $x_t=1$, $r=1$ known, $P_1=1$ and a smooth prior on $d\in[1,2]$ vanishing sufficiently fast at the ends, for example density proportional to $(d-1)^4(2-d)^4$. For any estimate $f_t$ of the oracle posterior mean $m_t(d)$ from observations through $t$, multiply the error by $Z=Y_t-Y_{t-1}$ and the score $S$ of the *complete* joint law including the prior and true increments with respect to $d$. Integration by parts at fixed data gives
+$$
+ \mathbb E[(f_t-m_t)ZS]=\mathbb E[Z\partial_d m_t].
+$$
+The score is used only to prove the lower bound. Given $d$, $Z$ has bounded fourth moment and the sum of independent centered Gaussian variance scores has fourth moment $O(t^2)$. The prior score has finite fourth moment. Thus $\mathbb E Z^2S^2=O(t)$.
+
+At fixed $d$ write a prime for the derivative at fixed observations. $P_t=d+K_{t-1}$, $K_t'= (1+K_{t-1}')/(1+P_t)^2$ for $t\ge2$. The newest innovation is orthogonal to all previous data, $\mathbb E[Z\nu_t\mid d]=1+P_t$, and $\mathbb E[Z m'_{t-1}\mid d]=-K'_{t-1}$ since the previous measurement noise enters that derivative with coefficient $K'_{t-1}$. Hence
+$$
+ \mathbb E[Z m_t'\mid d]=K_t'(1+P_t)-(1-K_t)K'_{t-1}=1/(1+P_t)\ge1/4 .
+$$
+Cauchy gives integrated mean squared error at least $c/t$. This is one common prior over all ages, so the summed lower bound is logarithmic, including for the worst fixed $d$ for each lifetime. The comparison is to being told $d$, not to Bayes given the same prior.
+
+**Break at zero drift.** The previous upper price is not uniform. For the stated positive-part plug-in, take direct scalar observations, $r>0$, $d=0$ and a positive initial prior variance. After the first two rows $\delta_t=\epsilon_t-\epsilon_{t-1}$ and $v_t=\epsilon_{t-1}-\epsilon_{t-2}$. By the directional balance $S_n+2J_n$ is a sum of $2\epsilon_t v_t$ plus an endpoint of bounded second moment and initial terms. The summands have variance $8r^2$, zero cross correlations by predictability, and are stationary two-dependent after initialization. The finite-dependence central limit theorem gives a nondegenerate centered normal limit after division by $\sqrt n$. Equivalently separate long blocks by two discarded terms, use independence and the fourth-moment bound on block sums, then let block lengths grow slower than $n$.
+
+Consequently with probability bounded below, over the last $\lceil n^{1/4}\rceil$ steps the fitted drift is at least $c/\sqrt n$ and the fitted measurement noise lies between $r/2$ and $2r$. Indeed the sum starts this interval above $2c\sqrt n$ with positive limiting probability. Its changes are $o_P(\sqrt n)$ by the martingale maximal inequality and a union bound on the endpoints. Noise estimates are uniformly close on that interval by their squared error bound. On this event prediction variance reaches at least $c' n^{-1/4}$ by the end. Below that level the loss of variance to a measurement is at most $2(c')^2 n^{-1/2}/r$ while drift adds at least $c n^{-1/2}$. Choose $c'$ small enough for the level to be reached, then monotonicity of the variance map prevents recrossing. Thus the fitted gain at the next update is at least a constant times $n^{-1/4}$ with probability bounded below, while the oracle gain is $O(n^{-1})$. The fresh innovation term in the mean difference alone costs at least order $n^{-1/2}$ in expected squared error. Summed excess is at least order $\sqrt T$ for this method. This does not prove the same cost for every learner at the boundary.
+
+## The sign trap and the exact assumptions
+
+Let $J$ reflect the learner state, $R$ reflect acts, with the neutral act 0 the only fixed point of $R$. Include in the state every cue, weight, counter and random seed available to the reader. The following is pathwise for the rows in question.
+
+1. Birth is fixed by $J$.
+2. Whenever a fixed state issues 0, the next state under every possible neutral row is fixed by $J$.
+3. The reader is deterministic and equivariant, $a_t(Jw)=R a_t(w)$.
+
+Then **all acts are zero**, by induction. At a fixed state the issued act is fixed, hence zero, and the next state is fixed. In the unknown signed-effect example $\pm b$ the observed row law at zero is identical for both signs. The physical sign can be reversed while keeping every neutral observation the same. If the learner transforms those identical inputs equivariantly and starts with no distinction between the signs, the hypotheses hold. A symmetric distribution of internal seeds is not pointwise invariance of each realization. A pair of opposite outcomes can have a symmetric distribution with no mass at zero.
+
+There is a second theorem that does not need an equivariant reader. On neutral histories let the expected immediate gain have a strict maximum at 0. Let the learnt continuation term at every other act be no larger than at 0. Require these two properties at birth **and preservation on every neutral row**. Any optimizer of their sum must stay at zero. An unvisited-action valuation that begins flat, remains unchanged where there are no samples, and never earns a relative advantage over the visited act has this property. Beginning at zero and updating from lived data alone does not imply it. Shared parameters can alter unvisited scores, relative scores can change when the neutral estimate falls, and the objective can itself imply a nonzero future term even for an untried act. The stronger claim without a preservation or equivariance hypothesis is unjustified.
+
+**What has to give.** Under the first theorem at least one of the three numbered conditions must fail for a departure. Under the second, some nonneutral act must cease to be strictly dominated in total score, or the reader must cease to maximize it. If both theorems apply, both obstructions have to be removed. Changing a symmetric valuation alone cannot make a deterministic equivariant reader output one of two opposite nonzero acts at a fixed state. Conversely an asymmetric tie preference alone cannot defeat a strict deficit. More lives made entirely of the same symmetric records cannot help. A different prior, a different history or an externally supplied fact helps only if it changes one of these premises. A single life itself is not a mathematical cause of the trap. These are necessary conditions and give no prescription for choosing an act.
+
+[FeedbackScales.lean](FeedbackScales.lean) checks the pathwise induction, the equivariant and strict-gap versions, the scalar balance expansions, the contracted directional identity, telescoping and the derivative identity in the price lower bound. The conditional moment, stability and price results are by hand.
+
+**Rival before quantifying the noise floor.** Under isotropic independent Gaussian inputs I expect the raw drift estimate to be as noisy at 3000 rows as the smaller drift rates in 341, even though the scales are identifiable. I will check the leading mean squared error at zero drift on the isotropic control, not extrapolate it to the mixed design.
+
+For $x\sim N(0,I_M)$ independent across rows, $M>8$, $d=0$, put $\tau=\mathbb E u^2=1/(M-2)$. Radius and direction are independent. The second moment of $e$ contracts by $1-1/M$ with input $\tau r$, so it tends to $M\tau r$. Thus $\mathbb E\delta^2\to2\tau r$. Since $v^+=(I-zz^T)v+z\delta$, its squared norm has expectation tending to $2M\tau r$. The centered drift sum has orthogonal increments $2u\epsilon z^Tv$ apart from the bounded endpoint. Their second moments tend to $8\tau^2r^2$. Hence
+$$
+          \lim_{n\to\infty} n\,\mathbb E \hat d_{\rm raw}^2
+              =\frac{8 r^2}{M^2(M-2)^2}.
+$$
+At $M=20$, $r=1$ the leading root mean squared error at 3000 rows is about $1.43\cdot10^{-4}$. This is a warning about weak drift, not an experimental number or a lower bound for every estimator.
