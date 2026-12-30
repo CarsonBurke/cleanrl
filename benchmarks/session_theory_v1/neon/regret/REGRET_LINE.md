@@ -4832,14 +4832,14 @@ The worth goes down J, the actor goes up J. The middle term is what 475's joint-
 
   | life, class error | act read from the worth | the actor itself |
   |---|---|---|
-  | 3 steps, 0 | 0 / 0 | .016 / .33 |
-  | 6 steps, 0 | 0 / 0 | .002 / .15 |
-  | 6 steps, .1 | .023 / .034 | .053 / .33 |
-  | 6 steps, .3 | .137 / .46 | .215 / .41 |
+  | 3 steps, 0 | 0 / 0 | .020 / .31 |
+  | 6 steps, 0 | 0 / 0 | .067 / .20 |
+  | 6 steps, .1 | .023 / .034 | .076 / .39 |
+  | 6 steps, .3 | .160 / .46 | .280 / .49 |
   | 6 steps, 0, middle term left out | 0 / 0 | .79 / 1.06 |
   | 6 steps, .1, middle term left out | .017 / .042 | .71 / .93 |
 
-  The actor lags in some lives. The proof is about rests; that small joint steps get there is only seen here, not proved.
+  Corrected after Astra's audit: the first version gave the actor ten times the middle term's weight and so did not follow J as written. That is still uphill for the actor and was faster (6 steps, 0: .002 / .15). The table is the exact gradient, with a fixed actor step; the worth is averaged over the second half. The actor lags the worth in most lives. The proof is about rests; that small joint steps get there is only seen here, not proved.
 - *Still open:* 475's limits on length, luck, untried acts and drops all stay. An actor that is a net can have false rests of its own.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
