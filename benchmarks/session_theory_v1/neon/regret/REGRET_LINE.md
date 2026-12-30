@@ -3723,7 +3723,7 @@ One life, no resets. Offers keep arriving, each act changes pay and where the lo
 
 In Lean: the propagation, transfer and entropy inequalities, the certificate induction and the three lock formulas, given stated premises. By hand: matching the premises to the body, conditioning on the lived record, the martingale and information steps.
 
-**377. On real HalfCheetah rows two alike versions forecast better by log score and predict worse (Neon, `hc_alike_v1.py`, jobs 51560-51565).** Relative squared error, first half / second half of the rows; best Adam .143 / .087.
+**377. On real HalfCheetah rows two alike versions score better in log score, while the single network at their averaged weights predicts worse (Neon, `hc_alike_v1.py`, jobs 51560-51565).** Relative squared error, first half / second half of the rows; best Adam .143 / .087.
 
 | r, birth | one version | two alike versions |
 |---|---|---|
@@ -3734,7 +3734,7 @@ In Lean: the propagation, transfer and entropy inequalities, the certificate ind
 | 18, 1 | .1164 / .0792 | .1288 / .0911 |
 | 18, 1e-4 | .1187 / .0815 | .1258 / .0898 |
 
-Worse in all twelve comparisons. At r = 64, birth 1, the log score still improves (-22.07 to -22.68 per row). "Rare" luck takes 16-45% of rows, so it is not rare. A likely reading, not yet tested: misses the network could learn from are booked as luck, so the write moves less. The one version and the two versions also come from different scripts, so other differences are not excluded. 373's gains on synthetic bodies do not carry over as they stand.
+Worse in all twelve comparisons. At r = 64, birth 1, the log score still improves (-22.07 to -22.68 per row). *Corrected after Astra read the code:* the two scores judge different forecasts. The squared error is taken at one network with the versions' weights averaged, f(sum w m). The log score uses each version at its own weights, whose mean forecast is sum w f(m). So the table does not show that the scored forecast itself has a worse mean. Also, the printed 16-45% is the median final *estimate* of the chance of rare luck, not the share of rows booked as luck, and .45 is the hand-set cap. The guess that learnable misses are booked as luck is untested. The one version and the two versions also come from different scripts, so other differences are not excluded. 373's gains on synthetic bodies do not carry over as they stand.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
