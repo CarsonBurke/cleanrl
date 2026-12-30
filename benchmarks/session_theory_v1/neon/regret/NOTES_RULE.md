@@ -303,3 +303,122 @@ by Cauchy and the movement bound. Sum over $j$, then $t$. The whole sum of squar
 Example with $h$ learnt: two alternating states with signs $z=\pm1$, $h(z)=zH/2$, pay $a g-a^2/2+zH$, unknown $g\in[1,2]$ and $H$. Choose $a$ by clipping the current estimate of $g$. Fit the adjusted payment to $x=(a,z)$, estimating both unknowns. Every consecutive pair has determinant of magnitude at least 2, squared Frobenius norm at most 10 and each normalizing denominator squared at most 6. Thus $L=2$, $K=15$ suffice. No separate sign value is shown. If all future equations instead have $x=(1,1)$, they never separate the two unknowns. In a still smaller feedback failure $x=a$, $y=ag$ with signed acts and a zero initial read, $a=0$ makes both the estimate and all subsequent evidence zero. Neither failure is repaired by a larger sketch alone.
 
 With independent unit noise the same energy expansion adds $x^TCx/(1+x^TCx)$ in conditional expectation at each step. Repeated forgetting can keep this cost positive forever. The exact-row guarantee does not settle the general noisy control problem.
+
+## 337, rivals before examining retained-mean certainty
+
+* I predict that spreading a discarded eigenvalue over all $M$ dimensions inflates certainty where it was already exact. Even with one slot in dimension two it should be wrong. The family $aI+B^TB$ itself should lose **nothing** there. I expect context-dependent prices, with no universal averaging constant when there are more unrepresented directions.
+* I expect permanent error from the proposed spread on a repeatedly observed but infrequent direction, even if full evidence keeps learning it. I expect an exact retained-mean write in the common case where the precision is a scalar background plus a few directions, and will seek a guarantee relative to full evidence when that structure fails.
+* I expect $h$ to cause two distinct problems. A random realized successor makes the regressor endogenous even if the target is correctly specified in conditional mean. A deterministic but misestimated $h$ should be reparable using the same equations if the design actually separates it from the paid effect.
+
+**Sharper rivals for the calculation.** For future supplied evidence with equal precision in all directions I expect a *harmonic* mean on the discarded subspace and no change of the retained eigenvalues. If only one low-rank set of uses matters and the intervening Gram is given, I expect an oblique retention of the right columns to achieve zero one-drop loss, even for a mixed design. For repeated online use I doubt either projection by itself controls the price of many overlapping errors. I will look for a pathwise charging identity.
+
+**Rival for the smallest failure.** One unusually precise reading can pin the only retained direction. If individually weaker, frequent orthogonal readings feed the scalar background, the retained direction itself may never recover from the first error. I predict positive limiting error in dimension two with one slot for the original spread. For the harmonic alternative in dimension three the retained direction should be protected but a third infrequent axis may stay wrong. I expect polynomial rather than linear loss on some strictly periodic variants.
+
+## What to spread when all the means survive
+
+Assume a genuine Gaussian belief $(m,A^{-1})$ at this cut, in prior units. The incoming row has already been used. Keep $m$ whole. For (1) and its symmetry extension, future rows and use weights are fixed or independent of the hidden parameter and observation noise conditional on this cut. Among writes $\widetilde A=aI+B^TB$, $a>0$, $B$ with $r$ rows, there is **no preferred spread for the immediate use**. The act is unchanged. The price is paid when new evidence moves it. For subsequent supplied rows $X$ of unit noise before a use of weight $W$, put
+$$
+ H=X^TX,\quad R=(A+H)^{-1},\quad \widetilde R=(\widetilde A+H)^{-1}.
+$$
+The read difference is $(\widetilde R-R)X^T(y-Xm)$. Hence the exact expected loss for that use, with no further compression, is
+$$
+ \tfrac12\operatorname{tr} W (\widetilde R-R)(H+HA^{-1}H)(\widetilde R-R).
+ \tag{1}
+$$
+This follows by conditioning on the retained mean and using posterior orthogonality. Sum (1) over later uses and average over their given law to define a one-drop objective. Without a law for which rows will intervene, $W$ alone does not specify it. Take two different precisions, no slot and $W=I$. If only the first coordinate is measured the best scalar equals its precision, and if only the second is measured the other is best.
+
+**Exact when only a few uses matter at a given later cut.** Suppose $W$ has range spanned by the columns of $V$, at most $r$. Let $a\le\lambda_{\min}(A)$, $R_0=(aI+H)^{-1}$ and $D=R_0-R$. Then
+$$
+ \widetilde R=R_0-DV(V^TDV)^+V^TD
+$$
+matches $RV$ exactly. The subtraction is positive semidefinite and bounded above by $D$, by writing it as a projection between square roots of $D$. Thus $R\preceq\widetilde R\preceq R_0$, and $\widetilde R^{-1}-H-aI$ is positive semidefinite of rank at most $r$. This is an admissible write attaining zero loss. It requires the specific intervening Gram, not just its average. It is a characterization for a specified use, not a procedure to obtain future rows.
+
+### The exact harmonic write for balanced further evidence
+
+Suppose each later use in (1) has $H=nI$, $n>0$ possibly different by use, and equal weight in every direction. If $A$ has eigenvalues $\lambda_1\ge\cdots\ge\lambda_M$, retain the largest $r$ **at their existing levels** and put
+$$
+       a=\left(\frac{1}{M-r}\sum_{i>r}\frac1{\lambda_i}\right)^{-1}
+$$
+on the remainder. In plain terms the quantity to average is uncertainty. Among diagonal writes the answer also holds for one new observation of equal strength on a uniformly chosen precision eigenvector.
+
+**Proof for $H=nI$.** Write $k_i=1/(\lambda_i+n)$, $c=1/(a+n)$, $s_i=n(1+n/\lambda_i)$. A feasible $\widetilde R$ is $cI-P$ where $0\preceq P\prec cI$ has rank at most $r$. Twice (1) in this basis is $\sum_i s_i\|(c-k_i)e_i-Pe_i\|^2$. If $k_i\ge c$ the best contribution is at $Pe_i=0$ by positivity. For the remaining columns, projecting onto the range of $P$ can save at most $s_i(c-k_i)^2$ times their squared projections there. Those squared projections are in $[0,1]$ and sum to at most $r$. The bound is attained by keeping the largest eligible savings exactly. For $\lambda_i>a$ these savings increase with $\lambda_i$, since they are proportional to $(\lambda_i-a)^2/[\lambda_i(\lambda_i+n)]$. Even giving the first $r$ columns for free, the least tail loss therefore bounds the optimum below.
+
+The tail is a quadratic in $c$, minimized at $\sum s_i k_i/\sum s_i=1/(a+n)$ with the harmonic $a$ above. This permits keeping the first $r$ columns exactly, attaining the bound simultaneously for all $n$. Averaging the one-axis experiment gives the same optimum **among diagonal writes**. For commuting unequal pay weights and balanced $H$, multiply the savings by those weights and, for a fixed retained set, use the weighted harmonic mean on the rest whenever feasible. The optimal retained set need not be the loudest.
+
+**Online form.** Before compression, $A=a_0 I+N^TN$, $N$ consists of the previous $B$ with the new row appended. If rank exceeds $r$, write $w_1\ge\cdots\ge w_r\ge\delta$ for the positive eigenvalues of $NN^T$ and $k=M-r$. The unrepresented eigenvalues are $a_0+\delta$ and $k-1$ copies of $a_0$. Hence
+$$
+ a\gets a_0+\Delta,\quad \Delta=\frac{a_0\delta}{k a_0+(k-1)\delta},
+ \qquad B_i\gets \sqrt{w_i-\Delta}\,u_i^T
+$$
+for the right singular vectors $u_i$ retained. If rank already fits, do nothing. Use the pre-compression linear solve to update $m$, as in 337. The small row Gram and right singular vectors take $O(rM)$ space for $r\ge1$. With $k=1$, $\Delta=\delta$ and this is the **exact full fit on every record**. No restriction on future design or distribution is then necessary for algebraic equality. Adding $\delta/M$ to the scalar without subtracting it on the retained axes can err even then. This derivation is for (1) in the stated law. Neither the Gaussian random rows of the lead's run nor an unknown controlled body are asserted to satisfy $H=nI$ at every use.
+
+## Repeated uses and a lifetime bound
+
+After many compressions the internal matrix need not be the inverse error covariance. Do not add (1) across drops. Here is a comparison to full evidence that still applies. Write $A_t^*$ for the exact precision, $A_t$ for the compressed one, $K_t=A_{t-1}^{-1}x_t/(1+x_t^TA_{t-1}^{-1}x_t)$ and use a star on the full gain and mean. Index $t$ after the row, both initial means zero and precisions $I$. With $d_t=m_t-m_t^*$ and full innovation $\nu_t=y_t-x_t^Tm_{t-1}^*$, simple subtraction gives
+$$
+ A_t^* d_t=A_{t-1}^*d_{t-1}+q_t(\nu_t-x_t^Td_{t-1}),\qquad
+ q_t=(A_{t-1}^*-A_{t-1})K_t .
+ \tag{2}
+$$
+Indeed $(A_{t-1}+x_tx_t^T)K_t=x_t$. Equivalently, writing $J_i=A_i-A_{i-1}-x_ix_i^T$ for each signed precision change due to compression,
+$A_t^*d_t=\sum_{i\le t} J_i(m_i-m_t)$.
+The price involves **how the mean moved after the drop**. The precise excess conditional expected pay loss is $d_t^TW_td_t/2$ for a common squared use after row $t$, given the current full record and a correct posterior. This is not an off-policy comparison if the two readers generate different records.
+
+**A sufficient bound with an explicit closeness condition.** For supplied Gaussian rows, assume $\|x_t\|\le L$, $A_t^*\succeq\lambda(t+1)I$, and $\|q_t\|\le Q$ where $2QL<\lambda$. These are comparison conditions, not algorithm inputs. For example a sufficient test for the last bound is $\|(A_{t-1}^*-A_{t-1})A_{t-1}^{-1}\|\le Q/L$. Define $u_t=(\mathbb E\|d_t\|^2)^{1/2}$. The innovation term in (2) sums in mean square by conditional centering, and each innovation variance is at most $1+L^2$. The remaining sum obeys the triangle inequality. Thus
+$$
+ \lambda(t+1)u_t\le Q\sqrt{t(1+L^2)}+QL\sum_{j<t}u_j,
+ \qquad
+ u_t\le\frac{Q\sqrt{1+L^2}}{(\lambda-2QL)\sqrt{t+1}}.
+$$
+Induct using $\sum_{j<t}(j+1)^{-1/2}\le2\sqrt t$. For $0\preceq W_t\preceq I$ this bounds lifetime excess by $Q^2(1+L^2)(1+\log T)/(2(\lambda-2QL)^2)$ on $T$ uses. This checks a candidate sketch on a given design. The harmonic write does not guarantee the closeness hypothesis. At $M=r+1$ it gives $Q=0$ automatically. The next cases show why there cannot be a uniform logarithmic bound.
+
+### Where the scalar background never recovers
+
+Take independent unit normal coordinates with unit observation noise. Each row measures one axis of the hidden vector, and $e_i$ denotes a coordinate vector. Use independent squared-pay evaluations of the indicated coordinate throughout, so a rarely measured direction can matter often. All means start at zero. Along such scalar observations the error propagates as $e^+=(1-\eta)e+\eta\epsilon$ for a row of unit strength, where $\eta=1/(1+\text{precision before row})$. If the sum of these gains on the paid coordinate is finite, the initial uncertainty survives with positive weight, since all gains are below one and the product of $1-\eta$ stays positive. Independent subsequent noise cannot cancel that variance. Full evidence has variance tending to zero as soon as the number of those rows tends to infinity.
+
+* **337, $M=2,r=1$.** First row $2e_1$, thereafter unit $e_1$ on turns $2^j$ for $j\ge1$, $e_2$ otherwise. The slot never lets go of 1. Every reading on 2 adds $1/2$ to the scalar certainty, also on 1. At return $j$ the gain on 1 is $O(2^{-j})$. Thus the squared-pay price on 1 stays positive, a linear excess over full evidence. This is minimal with one slot. The harmonic write is exact. Even $r=0$ fails on two coordinates by the same argument, while one coordinate with zero slots is exact.
+* **337 with positive fixed frequencies.** After the same first row repeat $k$ unit readings of 2 then one of 1. The gain on 1 at cycle $n$ is $1/[(1+k/2)n+O(1)]$. Squaring the product gives order $n^{-4/(k+2)}$ by taking logarithms. For $k>2$ the cumulative excess is at least of order $T^{1-4/(k+2)}$ even scoring only visits to 1. The full fit loses $O(\log T)$. This case converges, but slowly.
+* **Harmonic, $M=3,r=1$.** Each cycle measures $2e_1$ then $e_2$, and also $e_3$ only in cycles $2^j$. Each off-axis row adds $a/(2a+1)\in[1/3,1/2)$ to the scalar and subtracts the same amount from the retained surplus. Direction 1 stays retained, gaining four units per cycle. Direction 3 returns infinitely often but the sum of its gains is finite, again giving linear excess on repeated uses of 3. This is minimal in dimension for one slot under the harmonic rule. No turning of axes is needed.
+
+The powers of two specify counterexample data, not a sampling scheme for the learner. All three examples are for the scalar-background restriction. For a known orthogonal coordinate system the **exact** $M$ diagonal counts fit the allowed extra storage and cure them. An individual discarded direction $u$ of strength $\delta$ then contributes $\delta u_i^2$ on each diagonal. If directions mix, saving this diagonal alone loses the cross terms. Replacing an arbitrary rank-one matrix by a scalar is not imposed by the memory budget.
+
+**Rival before controlled one-turn calculation.** Even with full precision, I expect two states to admit an exactly absorbing wrong set of greedy reads under least squares on realized potential differences. I also want a stronger case where a predictable one-turn equation on the same record *does* identify both the paid slope and the relative value. The distinction is whether a predictable designation of the rows has full rank.
+
+## When the act is the read and relative value is learnt
+
+**A controlled failure even with exact full precision.** Two states $s=\pm1$. The effort is $a=s+z$, $0\le z\le1$. The next sign $s'$ has mean $z/5$ with fresh draws. Pay is deterministic at the current state and act:
+$$
+ r=sa-a^2/2+8(s-z/5)=1/2-z^2/2+8(s-z/5).
+$$
+The relative value is $h(s)=8s$, and average optimal pay is $1/2$ with $z=0$. There is no additional hidden store. The conditional equation is
+$$
+ y=r-sa+a^2/2=b a+H(s-\mathbb E[s'\mid s,z]),\qquad (b,H)=(0,8).
+$$
+The read maximizes $(s+\hat b)a-a^2/2$, so $z$ is $\hat b$ clipped to $[0,1]$. This is a linear fit to the conditional optimality equation with a known part $sa-a^2/2$. It does not impose the nonlinear maximization constraint again in estimating the coefficients.
+
+Suppose the reader is at $z=1$. Then the signs are independent with mean $1/5$ in stationarity. Regressing $y$ on the **realized** row $x=(s+1,s-s')$ gives
+$$
+ \mathbb E xx^T=\frac1{25}\begin{pmatrix}60&24\\24&48\end{pmatrix},
+ \qquad \mathbb E xy=\frac1{25}\binom{192}{192}.
+$$
+The unique fit is $(2,3)$, confirming exactly that same clipped act. At the true coefficients the residual $8(s'-1/5)$ is fresh conditional on the past, yet its product with $s-s'$ has expectation $-8(24/25)$. The regressor error is present even at the right $h$. If $H=8$ were known and held fixed, fitting only $b$ would be consistent here since its regressor is predictable. The wrong act comes from fitting both jointly.
+
+This can be a true online trap, not merely a population fixed point. Start the ordinary fit at $(2,3)$ with finite precision $cI$. On the constant-$z=1$ law, put $G_t=\sum xx^T$, $b_t=\sum xy$. By the strong law on the odd and even transition pairs, $G_t/t$ tends to the positive definite matrix above and $[b_t-G_t(2,3)^T]/t\to0$ almost surely. Thus
+$$
+ \sup_t \|(cI+G_t)^{-1}[b_t-G_t(2,3)^T]\|\to0
+$$
+almost surely as $c\to\infty$. Indeed the tail is uniformly small even without the ridge, and each fixed initial segment shrinks to zero. For some finite $c$ the supremum is below $1/2$ with positive probability, as close to one as desired by increasing $c$. On that event induction gives the very same trajectory for the live greedy reader. This is a coupling proof, not an alternative course generated by the algorithm. By telescoping in expectation the excess loss against the optimal policy is $\sum\mathbb E z^2/2$ up to one bounded endpoint. Hence linear loss, despite full-rank rows. Since $M=2,r=1$, the harmonic write implements this very fit exactly.
+
+**The same record can teach the right pair.** Multiply the miss by the predictable pair $(1,s)$ instead. At $z=1$ the two columns of the resulting mean equation are $(6/5,6/5)^T$ and $(0,24/25)^T$. They identify $(0,8)$ uniquely from the lived rows. This does not require the learner to know the transition law. The use of a predictable instrument removes the bias in this example. In general the instrumented system is nonsymmetric and is not the positive precision sum of 337. Compressing that sum more accurately cannot fix this failure. Deterministic landings with honest linear rows have no such regressor noise, though they still require coverage.
+
+**Rival before relaxing balanced future rows.** I predict the same harmonic tail, conditional on the retained axes, is optimal for arbitrary intervening evidence if the law of future inputs and uses is invariant under rotations of just the omitted space. The reason to test is that risk at a fixed gain is affine in the true covariance before subtracting the optimum.
+
+### More useful than balanced rows, symmetry of what comes later
+
+The prediction holds even if **no individual future Gram is balanced**. Fix the axes retained at this cut. Let $Q$ run over signed permutations of an orthonormal basis of the omitted space, acting as the identity on the retained space. Suppose the law of $(X,W)$ at a use is invariant under $(XQ^T,QWQ^T)$. It suffices to take this symmetry separately at each use. The reader may choose any precision on the retained space and a scalar on the rest. For this choice the gain $K=(\widetilde A+X^TX)^{-1}X^T$ transforms to $QK$. Before subtracting the full-fit loss the conditional risk is half the trace against $W$ of
+$$
+  (I-KX)C(I-KX)^T+KK^T,\qquad C=A^{-1}.
+$$
+It is affine in $C$. Its expectation is the same with $C$ replaced by $Q^TCQ$ for every such $Q$, so it is the same with their average. The average preserves the retained block, erases cross terms and gives the tail its **mean variance**. The resulting ordinary Kalman gain minimizes risk for that averaged covariance for every $X$ simultaneously, by completing the square. This proves the harmonic prescription for the specified retained space and any number of later uses with that symmetry, including one spherical future row. It does not prove the choice of retained space for an arbitrary design. If all future queries distinguish one particular tail direction, symmetry is precisely what is missing.
+
+[KeptCertainty.lean](KeptCertainty.lean) checks the exact scalar excess for a weighted balanced tail, the harmonic step and its one-tail limit, the component identity behind (2), and both population fits by enumerating the four state pairs. The matrix, symmetry, stochastic convergence and lifetime arguments are by hand.
