@@ -3675,6 +3675,32 @@ In Lean: finite parts of the slope and covariance algebra. By hand: the limit ab
 - With the belief as part of the state, the same F contains the pay from what a write revealed, under the present continuation. But following the slope can stop at a strictly worse place although every act is tried everywhere: 351's body with one shared softmax number has a strict local best at -1/45, with 1/15 reachable.
 In Lean: cancellation in the curvature, the quadratic best, speed inequalities, both bodies' algebra. By hand: calculus, probability.
 
+**373. Two versions, all alike, do better than forty with fixed settings on five of nine bodies (Neon, `NOTES_AGENT.md` §12-13, `alike_merge_v2.py`; runs, not Lean).** Born as one version. Each row each version splits into: as usual / a rare change / rare luck, with chances and sizes learnt from forecasts; when over budget, the pair whose merge costs least (364's price) is merged. 20 numbers, 48 bodies, half squared error, rows 1500-3000:
+
+| body | told | 40 versions (363) | cast by hand | alike, 2 | alike, 4 |
+|---|---|---|---|---|---|
+| no change | 7.1 | 7.5 | 9.6 | 9.1 | 9.1 |
+| change 1e-4 | 163.1 | 163.2 | 163.6 | 163.8 | 163.8 |
+| change 1e-2 | 2986 | 2986 | 2987 | 2990 | 2988 |
+| one jump | 181.5 | 205.5 | 209.5 | 186.2 | 186.3 |
+| 1e-4 and a jump | 315.6 | 342.8 | 343.4 | 321.3 | 320.3 |
+| ten jumps | 800.4 | 919.7 | 919.3 | 824.8 | 820.8 |
+| ten small jumps | 214.3 | 264.4 | 279.6 | 297.0 | 291.7 |
+| rare luck (2%, 10x) | 6.7 | 2236 | - | 8.6 | 8.5 |
+| luck and jumps | 528.5 | 2533 | - | 588.1 | 575.5 |
+
+- "Never changes" and "luck, not change" come out by themselves. The lead asked for this after the hand-made cast ("one version that never changes") had failed on HalfCheetah rows, where foot contacts were read as change (.133 to .156 v .079).
+- The 40 versions had no word for rare luck, so those two rows compare models, not budgets.
+- Limits: the sizes at birth (1 for change, 100 for luck) are the true ones here. Ten times off costs up to 56% on one jump and sevenfold on rare luck (60.8, still far under 2236). All else moves at most 6% per tenfold. Small jumps are merged away before later rows confirm them. The three kinds of row are given. Each version still holds a full certainty; one shared basis cost under 2% with an earlier version of the rule.
+- The +23% with shuffled uncertainty (360): the shuffled number still grows with idle time, and a chance sign wakes 54 of 100 lives; pure noise wakes none. So that part of the gain is a clock, not knowledge.
+- HalfCheetah rows with this rule: not run yet.
+
+**374. The whole agent as one statement, with its gaps named (Astra, `NOTES_RULE.md`, "After 372. One row of the proposed agent"; no new result in Lean).** Order of one row: versions, facts, worth and credit, the way's move, certainty, places; each with its scalar and where the principle gives no answer. The bill is 304's exact sum of what each act and each write loses.
+- Weakest: the way's own numbers. One place, pay 0 or 1, one logit at 0: slope 1/4, curvature 0, no best finite move, though nothing is uncertain.
+- A belief cannot be scored on a landing label that is the same belief being fitted. A drop can change the slope at once, outside 371's later price. 368 prices places that already share one way, not forcing two ways into one.
+- Birth, features and slot budget are not given by the principle. Width 256 with six outputs: one curvature matrix is 9 MiB and about 1.2e9 operations a row.
+- Next guess (lead): no numbers for the way at all; the act is a reading of the belief.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
