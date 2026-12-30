@@ -4249,3 +4249,80 @@ For recurrent use fix a reference with unique demanded responses on the historie
 **Failure of the squared score as a choice of memory.** Let a fresh $X$ be uniform on $-9,-1,1,9$. One bit is sent and a sign response earns $aX$. Multiplying by the sign recovers the response fact. At fixed sign during scoring, minimizing the squared score after best conditional mean refitting maximizes the second moment of the cell means. Isolating either extreme gives $(81+3\cdot9)/4=27$, isolating either inner point gives $1/3$, the three balanced splits give $25,16,0$. Randomization cannot improve the maximum, since each cell contribution is a squared sum divided by its mass, convex in assignment probabilities. Both extreme-isolating optima earn only $(9+3\cdot3)/4=4.5$ after best sign reading. Grouping by sign earns 5. The score controls a bill through (150)–(151). Its minimizer under a tight budget need not maximize pay.
 
 **Proof status.** WriteResponse.lean checks (147) for two labels, the strict write and read responses, full optimum and squared error of the lock, the finite residual comparison from the two return balances, the supported square inequality and the missing-row bound, and (153) given orthogonality. It also checks the suffix interpolation and nonpositive closure, the strict price comparisons and endpoint signs of the example, the contradiction for a coherent mean optimum, the finite variance split in (156) and the finite information inequality given the two moment bounds for (159). By hand are minimality and local stability, the conditional probability and telescoping steps, projection and identifiability, the historical equations and mapping of counts to the example, uniform-price integration, value inclusion, differentiation and integration by parts, the recurring profile argument and the score counterexample. No new simulation.
+
+## After 380. Predictions before derivation
+
+1. I expect the pooled present-way arm of v3 to give its own exposure and $O(\log T)$ expected loss against the full informed optimum. The proof I will try uses only the fitted law's own optimality residual to control one improvement per row. If taking at unknown is absent, the gain would have to be zero. If passing everywhere is absent, the gain would have to be at least half, exceeding the mature take pay. Once a pass somewhere fixes its replacement rate at every label, a known subject cannot stop taking forever. This argument may fail for the separate rates.
+2. I predict a more general sufficient condition. For every set of factual counts that have become accurate, every compatible greedy read has some appreciable traffic on the missing facts or enough information already for all its answers. A condition on a stationary read alone might fail while the read is moving. I will try to control its changes by the logarithmic total variation of sample means and common renewal.
+3. The write example of (147)–(148) should survive even exact present-way revaluation. I expect the same condition on visits to suffice for those write comparisons that really do have an invariant shared outcome law, but the whole joint optimization will still fail when the meaning of a code is defined by its reader.
+
+### Endogenous exposure from the present way
+
+**Claim.** For the unforced pooled present-way arm of worth_on_belief_v3.py, expected loss against the informed optimum is $O(1+\log T)$. This also bounds loss to Bayes. With the smooth prior of (159) the order against informed is sharp. The proof uses the known price law of v3. Neither compulsory offers nor added variation are needed.
+
+Here is a more general sufficient condition. Work conditionally on a common law. Assume finite sufficient labels, bounded fitted and true rewards and offsets, a known fresh context law given the label and fixed positive true common renewal mass at $U$. Count observations of **shared primitive facts** such as a replacement flag, rather than occurrences of all controlled cells. Each of $J$ counts increases by zero or one per row. The moments they estimate must be invariant given the opportunities used to collect them, or recoverable as a stable function of such moments. Write $\Theta_t$ for fitted reward and landing rows, $\Delta_t$ for their maximum change since the preceding row with landing measured in absolute row sum.
+
+* Except for probability $Ce^{-cm}$, simultaneously at every sample count at least $m$ each primitive estimate is accurate to a small fixed tolerance. On this event every fitted model even at smaller counts has common reset mass at least $c/m$ on $U$. Total movement $\sum_{t<N}\Delta_t\le C(1+\log N)$, as for ordinary means by summing the reciprocal of each fact's own count. At mature counts require fixed positive renewal and stable moment estimation with bounded sample increments of order inverse count. For ratios require the denominator bounded away from zero in normalized units.
+* Assume probability of a changed response under the same fresh context is Lipschitz in the vector of answers before known offsets. Bounded densities of pairwise offset differences suffice. Use (138)'s near-tie bound at truth for the rate. The v3 read at the new facts takes greedy responses to the previous worth, evaluates **that** response by one average-pay solve, then issues the greedy response to the resulting worth. All labels are evaluated. There is no iteration to an optimum inside a row.
+* Let $\sigma_t$ be the optimum under the current fitted model, used only as a reference in this proof. Write $v_j(\sigma)$ for stationary probability of observing fact $j$ under a fixed response in the **true** body. For each compatible fit on the stated event, put $D_t=\{j:N_t(j)<m\}$. For fixed $p\ge0$ require
+$$
+ D_t\ne\varnothing\ \Longrightarrow\
+ \sum_{j\in D_t}v_j(\sigma_t)\ge c m^{-p},\qquad
+ D_t=\varnothing\ \Longrightarrow\
+ \min_j v_j(\sigma_t)\ge c .                                       \tag{160}
+$$
+Only one missing fact needs traffic at a time. A fact already identified from the others need not be counted separately. This condition will be checked algebraically on v3. The method estimates no stationary distributions.
+
+**Tracking.** For comparison fix $m$ and subtract $\lambda=\min(1/2,c/m)$ times unit mass at $U$ from every fitted transition row throughout. This picks an additive constant. Denote the resulting maximum operator by $T_t$, its single-response version by $T_t^\pi$, its optimal fixed point by $u_t$, the normalized actual evaluation by $y_t$. These monotone contractions have modulus $q=1-\lambda$. For the policy $\pi$ evaluated at row $t$,
+$$
+ y_t=T_t^\pi y_t,\quad T_t^\pi y_{t-1}=T_t y_{t-1},\quad
+ T_{t-1}y_{t-1}\ge y_{t-1},\quad y_t\le u_t .
+$$
+All values have sup norm at most $C/\lambda$. By contraction $\|u_t-u_{t-1}\|\le C\Delta_t/\lambda^2$. Also $T_t y_{t-1}\ge y_{t-1}-C\Delta_t/\lambda$. The nonnegative inverse for the current $\pi$ has row sum $1/\lambda$. Summing successive geometric lower bounds on its residual gives $y_t\ge T_t y_{t-1}-C\Delta_t/\lambda^2$. Thus with $E_t=\|u_t-y_t\|$,
+$$
+ E_t\le q E_{t-1}+C\Delta_t/\lambda^2,\qquad
+ \sum_{t<N}E_t\le C m^3(1+\log N).                                  \tag{161}
+$$
+The first evaluation costs $O(1/\lambda)$. Issued responses differ from $\sigma_t$ with probability at most $C E_t$ on any label. Summed variation of $\sigma_t$ is at most $C m^2(1+\log N)$ by the bound on optimal fixed points and Lipschitz context assumption.
+
+**Traffic.** For a fixed $\sigma$, let $P^\sigma$ be its true transition matrix and $g_j^\sigma(s)$ its conditional probability of observing fact $j$. Both change at most by a constant times probability of a changed act under common contexts. The equation
+$$
+ \psi_j^\sigma-P^\sigma\psi_j^\sigma=g_j^\sigma-v_j(\sigma)\mathbf1
+$$
+has a bounded solution Lipschitz in those response changes by the fixed **true** renewal subtraction and inverse identity. Multiplying by stationary traffic identifies its constant. For a set of counts add the solutions. Let $I_t(j)$ indicate that the actual row adds to $j$. For a predictable set $D_t$ changing at most $J$ times, on a fixed interval among the first $N$ rows,
+$$
+ \left|\sum_t\sum_{j\in D_t}[I_t(j)-v_j(\sigma_t)]\right|
+ \le C m^3(1+\log N)+|M| .                                          \tag{162}
+$$
+Indeed center the actual sum of indicators **plus** the corresponding $\psi$ on the next observed state before the fresh draw. Its mean differs from that under $\sigma_t$ by at most $C E_t$. Apply the equation and telescope the state terms. Endpoints and set changes cost $O(1+J)$ times a fixed bound. Remaining variation is bounded by that of the reference responses. The centered sum $M$ has bounded increments even on inaccurate prefixes because the true renewal bound holds for every response. The estimate is applied on the accuracy event, but centering is done before intersecting it.
+
+Take $m=\lceil N^\epsilon\rceil$ **only for this proof**, $0<\epsilon<\min(1/(p+3),1/(2p+2))$. Apply (162) to the missing set on the first half. It only shrinks and the summed observed indicators while missing are at most $Jm$. If still nonempty at halfway, (160) requires summed mass at least $c\lfloor N/2\rfloor m^{-p}$, exceeding $Jm+C m^3(1+\log N)$ by order $N m^{-p}$. A bounded martingale tail and the original accuracy event exclude this except with probability $C\exp(-cN^\eta)$ for some $\eta>0$. On the second half apply (162) separately to each count, now with constant lower stationary masses. Hence
+$$
+ \Pr\{\min_j N_N(j)<c' N\}\le C\exp(-c N^\eta).                       \tag{163}
+$$
+
+**Pay.** Apply (163) at age $\lfloor N/2\rfloor$ and use bounded conditional mean concentration at linear counts thereafter. Up to stretched-exponential probability redo (161) on this interval with a fixed $\lambda>0$ and $\Delta_t\le C/N$. The first evaluation on this interval is bounded by the now uniform inverse, regardless of older policies. Thus $E_N\le C/N$ there. The fitted optimal comparison differs from the true one by at most a constant times current model error by the same fixed contraction. At linear counts the expected squared error on regular prefixes is $O(1/N)$ by the martingale second moment divided by the squared lower count bound. Apply (138) before the current price, charging exceptional prefixes by bounded true gaps. This gives row loss $O(1/N)$ and $O(1+\log T)$ in (132). A fixed strict gap and exponential concentration at linear counts give bounded expected total instead.
+
+### Checking (160) on v3 pooled
+
+Use five counts. Takes at $U,H,L$ estimate their gross pay means $\mu_s$. At $U$ the same takes estimate the conditional surviving landing frequencies by a ratio. All takes pooled estimate $k_1$ and all passes pooled estimate $k_0$, their replacement chances. At known labels the conditional surviving landing is exactly stay, including its birth row. At $U$ passing always stays at $U$ as a label. By bounded martingale concentration at each sample number followed by a union, beyond $m$ samples each mean stays close to truth with failure $Ce^{-cm}$. For $U$ takes apply this also to the survival and joint survival-landing indicators. Survival fraction then exceeds .9, so the ratio is accurate. Summed movement is harmonic separately for conditional counts. Before $m$ samples the positive half-counts imply $\mu_s,k_0,k_1\ge c/m$, and at known labels $\mu_j\le1-c/m$. These inequalities remain true at mature counts on the good event. Every fitted transition gives at least $\min(k_0,k_1)$ mass to $U$. At mature counts use small fixed tolerances ensuring $\mu_U<.5$, $k_0\ge.015$, $k_1>k_0$ when both rates are mature. In the last condition use tolerances smaller than .005. All constants work uniformly for the good-subject prior range in (159).
+
+For the optimal reference at the fitted facts let $d_s$ be the advantage before price, $f_s$ its clipping to $[0,1]$ and $g=\phi(d_U)$ the gain, normalizing $h_U=0$. The following implications concern this reference, with actual decisions connected by (161)–(162).
+
+1. At known labels $h_j\ge-g/k_0$ by the option of passing. Hence $d_U\ge\mu_U-g/k_0$. Necessarily $d_U>0$. For $d_U\le1$, $g=d_U^2/2\le d_U/2$, so
+$$
+ f_U\ge \min(1,2k_0\mu_U/(1+2k_0))\ge c/m^2 .                        \tag{164}
+$$
+Under the true law $U$ has stationary mass at least .02 by renewal. Takes there thus cover any shortage of $U$ takes or pooled takes. They also give each known label stationary mass at least $c/m^2$ because both surviving disclosures occur with fixed positive probability.
+2. Once $U$ take facts are mature, $\max_s\mu_s\le1-c/m$. Fitted stationary average pay cannot exceed $\max_s\phi(\mu_s)$, since even the best immediate response at each label has that upper bound. Thus $d_U\le\max_s\mu_s$. Passing at $U$ has mass at least $c/m$ and covers any shortage of pooled passes. Passes at $U$ report replacement even though the retained label is unchanged. The flag must be observed.
+3. Once both pooled rates are mature, set $\delta=(k_1-k_0)/k_0>0$, bounded above. At either known label, as in (157),
+$$
+ d_j+\delta\phi(d_j)=\mu_j+\delta g\ge\mu_j .
+$$
+Thus $f_j\ge\min(1,\mu_j/(1+\delta))\ge c/m$. Together with step 1 this gives stationary mass at least $c/m^3$ for any remaining take count. When all five counts are mature every lower bound becomes a positive constant.
+
+This proves (160) with $p=3$. The constants can be very small. The reported zero flags in 400 lives neither imply this theorem nor estimate its constants. The result here concerns the given v3 measurement arm with its exact conditional sharing and known context law. With unpooled rates a pass at $U$ no longer measures the missing pass rate at high. On a label that never passes, the estimated pass rate can remain $.5$ while the take rate is near $.03$. Then the sign of $\delta$ reverses and the pass comparison need not open. Thus this proof genuinely uses the sharing premise.
+
+**What transfers to writes.** Equation (161) needs the same physical conditional law given the pre-decision label and the choice as the response changes, apart from the separately controlled $\Delta_t$. This applies if a write is itself an issued control on a sufficient retained state with invariant measurable consequences and the same exposure and smoothing premises. It does not generally hold when the nominal successor state is a message whose meaning changes as its encoder changes. The example in (147)–(148) already uses exact present responses on both sides and a single fresh pair at a time. Replacing all historical responses by present ones leaves the strict lock unchanged. The result is a sufficient exposure theorem for a present read under identified sharing, not a general theorem about learning the labels from scratch.
+
+**Proof status.** PresentExposure.lean checks the inverse tail inequality, the perturbed improvement step and summation in (161), the finite traffic charge given the discrepancy bound, (164) on the interior range and the known-label equation and lower bound. The operator and matrix arguments, concentration, occupancy and Poisson comparison, verification against the v3 code and full loss result are by hand. The proof concerns the exact arithmetic arm in the indicated file. No new simulation.
