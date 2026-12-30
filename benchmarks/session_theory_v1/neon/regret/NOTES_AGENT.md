@@ -2181,3 +2181,45 @@ Separate the two regimes cleanly:
 ### 5. Lean vs Hand
 - **Proved in Lean (`WeightedCeilingAudit.lean`, zero sorries, standard axioms):** `wide_f_rare_dilution`, `variance_adaptive_width_scaling`, `early_lucky_find_persists`, `wrong_rest_460_critical_width`, `lloyd_invisibility_from_merged_rows`.
 - **By hand:** $O(\sigma_{\text{find}}\sqrt{\ln(2M)/W})$ sample-max rate, $b_{\text{var}}$ convexity caveat and multiple-testing $c / \tau_0$, $O(h^2\tau^2/N_t^2)$ late-life find variance, 460 at $W = n$ and 469 $\Theta(\varepsilon^3 n)$ width, and orbit-local pooling separation.
+
+
+---
+
+## 45. Evaluating Splits from Lived Pre-Write Beliefs $b_{\text{pre}}$ (`77247fce`, Theory Only)
+
+**Claim:** $W(G) := \sum_{g \in G} \max_{a \in \mathcal{A}} \sum_{i \in g} \langle b_{\text{pre}, i}, r_a \rangle$ evaluates any candidate $K$-split $G$ from lived pre-write beliefs without living $G$. *(Reconciling 478: in 478 the body law $P(\theta \mid Y_0)$ was unknown, so merged rows lacked $b_{\text{pre}}$; here $b_{\text{pre}}$ is available at each write.)*
+
+**Guesses (stated before proof):**
+1. Exact by the tower property for one terminal use (and recurring exogenous uses) when $b_{\text{pre}}$ is honest and $P(b_{\text{pre}})$ is $G$-independent; fails when next writes depend on $G$ (upstream distribution shift + coupled downstream writes) or $b_{\text{pre}}$ is miscalibrated.
+2. Beliefs enter only through $|\mathcal{A}|$-dim act-pay vectors $v_i = R\,b_{\text{pre}, i}$; optimal $K$-splits dualize to $K$-subsets of acts ($\binom{|\mathcal{A}|}{K}$ running scalars, no stored $b_{\text{pre}}$'s, but lower-order $< K$ sums cannot suffice). Primal single-write moves hit a 477 cliff; dual act swaps move entire kinds at once and are monotone submodular.
+3. With believed pay $\hat{r}$: honest Bayes plug-in is **exact** (no flattering) for 1 use, **underrates** untried uncertain splits for $\ge 2$ uses (value of learning missed), and **flatters** untried splits only under uncalibrated noisy $\hat{r}$ or in-sample/finite-$n$ reuse.
+
+### 1. When $W(G)$ Is Exact and Where It Fails (`PreWriteSplitAudit.lean`: 1–2)
+- **One use after the write (`one_use_split_exact_tower`, Lean):** If $b_{\text{pre}}$ is honest ($P(\theta, y) = P(y)\, b_{\text{pre}}(y, \theta)$) and $P(y)$ does not depend on $G$, then for every split $G$ and group acts $a(g)$,
+  $$\sum_{g} \sum_{y \in g} \sum_\theta P(\theta, y)\, r_{a(g)}(\theta) = \sum_{g} \sum_{y \in g} P(y)\, \langle b_{\text{pre}}(y), r_{a(g)} \rangle,$$
+  so maximizing $a(g)$ per group yields $W(G)$ **exactly** (on finite $n$ lived writes, $\frac{1}{n}\sum_g \max_a \sum_{i \in g}$ has $O(K/\sqrt{n})$ positive sample-max bias, vanishing as $n \to \infty$). On Body A/B this gives $.776$ and $.686$ (or $.698$ for best 2-act split on B) from rows lived under $\pi_{\text{bad}}$.
+- **Use recurring after one write (hand):** Still **exact** if code $g$ is reused $m$ times with exogenous contexts $x_1..x_m$ and no belief update (replace $r_a$ by $\sum_t \mathbb{E}_{x_t} r_{x_t, a_t}$ or contingent policies $\pi(x)$); even with future observations (no later lossy writes), still exact in principle if $\mathcal{A}$ is expanded to all contingent continuation policies $\pi$ (exponentially many).
+- **Next writes depending on $G$ — FAILS (`sequential_xor_lived_bpre_blind`, Lean + hand):**
+  1. *Upstream distribution shift:* In 2-write XOR ($\theta, Z \in \{0,1\}$ uniform; write 1 sees $Z$, write 2 sees $\theta \oplus Z$), dropping $Z$ at write 1 collapses every lived $b_{\text{pre}, 2}$ to $1/2$, so every split $G_2$ on lived $b_{\text{pre}, 2}$ scores $1/2$ (blind to the true $1$ under $G_1^{\text{opt}}$).
+  2. *Coupled downstream writes:* Scoring write 1 using fixed old downstream pay ($1/2$ for all $\theta$) scores $1/2$ for **every** split $G_1$, missing the $+1/2$ gain unlocked only by changing $(G_1, G_2)$ jointly.
+  3. *Miscalibrated $b_{\text{pre}}$ (hand):* If $b_{\text{pre}}$ inherits an earlier approximate projection ($\mathbb{E}[b_{\text{pre}} \mid g] \ne P(\theta \mid g)$), exactness breaks even for one use.
+
+### 2. Room Needed to Compare Splits and Relation to 477's Cliff (`PreWriteSplitAudit.lean`: 3–5)
+Let $v_i \in \mathbb{R}^{|\mathcal{A}|}$ be $(v_i)_a := \langle b_{\text{pre}, i}, r_a \rangle$ (full $|\Theta|$-dim $b_{\text{pre}}$ is never needed; only the $(|\mathcal{A}|-1)$-dim act contrasts enter).
+- **Exact Partition-to-Act-Subset Duality (`optimal_split_equals_act_subset_dual`, Lean):**
+  $$\max_{|G| \le K} \sum_{g=1}^K \max_{a_g \in \mathcal{A}} \sum_{i \in g} (v_i)_{a_g} \;=\; \max_{S \subseteq \mathcal{A},\; |S| \le K} \sum_{i=1}^n \max_{a \in S} (v_i)_a.$$
+  Every optimal $K$-split is pinned by its $K$-subset of acts $S$ (each write $i$ auto-assigns to $\arg\max_{a \in S} (v_i)_a$). Keeping **$\binom{|\mathcal{A}|}{K}$ running scalars** $Z(S) = \sum_i \max_{a \in S} (v_i)_a$ — **independent of $n$ and $|\Theta|$** (just **3 numbers** on 463!) — finds the **exact global optimum** in one pass with **no stored $b_{\text{pre}}$'s**!
+- **Lower bound on room (`parity_lower_order_blindness`, Lean):** Lower-order sums ($|S| < K$) do **not** suffice: on $\{0, 1\}^3$ ($K = 3$), even- vs odd-parity distributions match on all 3 singletons ($1/2$) and all 3 pairwise maxes ($3/4$), yet differ on the 3-act split ($3/4$ vs $1$). Thus exact room is $\min\big(\binom{|\mathcal{A}|}{K},\; |\text{kinds}|\cdot(|\mathcal{A}|-1)\big)$ (or a coreset in $\mathbb{R}^{|\mathcal{A}|-1}$ when both $|\mathcal{A}|, K$ are large).
+- **Relation to 477's cliff (`bodyA_primal_cliff_vs_dual_escape`, `act_subset_submodular`, Lean):**
+  - *Primal (moving writes between groups, 463's Lloyd step) has an exact 477 cliff:* On Body A with $N$ copies ($N, 6N, 3N$), moving any $k \in (0, \frac{32}{23}N]$ writes of kind $Y_0=1$ from group 1 to group 0 keeps group 0's act at $a_0$ and **strictly loses $k/10$** (even up to $\frac{32}{13}N \approx 41\%$ of the kind still loses!), while moving all $6N$ together flips group 0 to $a_m$ and gains $+\frac{23}{50}N$. Single-write price is negative; kind price is large.
+  - *Dual (act-subset facility location) dissolves the cliff:* $S \mapsto \sum_i \max_{a \in S} (v_i)_a$ is **monotone submodular** (`act_subset_submodular`, Lean). Swapping **one act** automatically moves the **entire kind** of writes that prefer it (`{a_0, a_1} → {a_m, a_1}` jumps straight $.730 \to .776$!), giving Nemhauser, Wolsey & Fisher (1978, *Math. Program.*) guarantees: $1 - 1/e$ greedy, $1/2$ 1-swap, no unbounded cliff.
+
+### 3. Believed (Unknown) Per-Setting Pay: Honest, Underrating, or Flattering? (`PreWriteSplitAudit.lean`: 6)
+Three sharply different regimes:
+- **(a) Honest Bayes posterior, 1 use — EXACT, NO FLATTERING (`believed_pay_honest_bayes_vs_noisy_flatter` (a), Lean):** If $\hat{r}_a = \mathbb{E}[R_a \mid \text{data}]$ is Bayes-calibrated and $R \perp \theta_i \mid H_{\text{pre}, i}$ (fresh writes), then by linearity of expectation, for **every** split $G$ — **even the winning untried $\hat{G} = \arg\max_G \widehat{W}(G)$** — the posterior-expected actual 1-use pay of running $(\hat{G}, \hat{a})$ equals $\widehat{W}(\hat{G})$ **exactly**.
+- **(b) Honest Bayes posterior, $\ge 2$ uses — UNDERRATES untried uncertain splits (`(b)`, Lean):** Plugging in $\hat{r}$ drops the **value of learning $R$**: an untried act with posterior $50/50$ on $\{0, 1\}$ (mean $.5$) loses to safe $.6$ under plug-in $\widehat{W}$, even though 2-use Bayes value is $1.3 > 1.2$ — reproducing 450/465's cold-start lock when an untried act's prior mean sits below the current split.
+- **(c) When it DOES flatter untried splits (`(c)`, Lean + hand):** (i) **Uncalibrated / unshrunk noisy $\hat{r}_a = r_a^* + \eta_a$:** on 2 acts with $r^* = 0$ and symmetric noise $\pm\sigma$, $\mathbb{E}[\max(\eta_1, \eta_2)] = \sigma/2 > 0$, strictly flattering noisier untried splits (optimizer's curse); (ii) **In-sample / finite-$n$ reuse (hand):** scoring splits on the same past writes that trained $\hat{r}$ couples $\hat{r}$ with realized $\theta_i$, and $\max_{G, a}$ overfits finite $b_{\text{pre}, 1..n}$.
+
+### 4. Lean vs Hand
+- **Proved in Lean (`PreWriteSplitAudit.lean`, zero sorries, standard axioms):** `one_use_split_exact_tower`, `sequential_xor_lived_bpre_blind`, `optimal_split_equals_act_subset_dual`, `act_subset_submodular`, `parity_lower_order_blindness`, `bodyA_primal_cliff_vs_dual_escape`, `believed_pay_honest_bayes_vs_noisy_flatter`.
+- **By hand:** Recurring exogenous / contingent-policy extensions, miscalibrated $b_{\text{pre}}$ bias, finite-$n$ sample-max / in-sample reuse bias, Nemhauser-Wolsey-Fisher (1978) $1-1/e$ and $1/2$ bounds, and coreset room scaling.
