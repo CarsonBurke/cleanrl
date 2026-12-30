@@ -4748,6 +4748,38 @@ Neon's list had the act averaging over findings drawn from its own belief. That 
 
 So a form that counts use cannot be the whole state. It misses that learning changes what one will do.
 
+**471. A score for the worth with no false rests, when the right worth is in the class.** (Astra, `NOTES_RULE.md` (321), `SpanRest.lean`, rechecked, clean for the summing and for the lasting trap; the rest by hand and re-derived by the lead; `span_descent_check_v1.py`, `span_descent_trap_v1.py`.) A life of m steps, a worth linear in its weights, the mean of each row known, every place and act covered.
+
+- *The trap of 460 lasts* even when exact re-solving goes on with rows of the agent's own acting: the weight goes from −2/3 to −1 and every life loses 1. So 469's escape is not general. A wrong way of acting cannot last if the class fits the worth of that way of acting too and its own rows fix all weights. Turning in circles stays possible.
+- *The score.* Let S_t be the largest minus the smallest error of the worth's equation at step t. The loss is at most ΣS_t, so the agent can bound its own loss. With G = Σ 2^t·S_t, going straight towards the right worth lowers G at a rate of at least ΣS_t from anywhere. So no point is a false rest. Reason: moving part of the way makes the max bend by no more than the later errors, and the weights 2^t pay for that.
+- *Counts do not enter.* A row once lived counts in full.
+- *Tried* (lead; descent by one linear program a step). From 469's wrong rest and 300 random starts at each of four e: always the right acts. On 30 random lives each, with rows met at very uneven rates (6 places, 3 acts, 8 weights), share of the possible gain lost:
+
+  | life, class error, spread of rates | the score: median / worst | least squares by count: median / worst |
+  |---|---|---|
+  | 6 steps, 0, 10^3 | 0 / 0 | 0 / 1.36 |
+  | 6 steps, 0, 10^6 | 0 / 0 | 0 / 1.07 |
+  | 10 steps, 0, 10^4 | 0 / 0 | 0 / .25 |
+  | 6 steps, .03, 10^4 | .001 / .007 | .001 / .83 |
+  | 6 steps, .1, 10^4 | .008 / .032 | .017 / .68 |
+  | 6 steps, .3, 10^4 | .125 / .37 | .150 / 1.66 |
+
+  With even rates the two are alike, so the gain is all in the rare rows.
+- *Limits.* (1) Weights 2^t can prefer a worth that loses 1 over one that fits to within 2·2^(2−m). With equal weights the lowest point is good (loss at most 2m times the class error) but false rests return. Neither does both. (2) Dividing each error by how well its row is known, the lead's guess, is wrong: a tiny error on a well-known row then outweighs a loss of 1. Errors must be counted in units of pay. (3) Means are taken as known; one lived landing is not a mean. (4) Keeping the score exact with few rows can need exponentially many of them.
+
+**472. The worth's own spread sees one change of act, not two.** (Neon, `NOTES_AGENT.md` §41, `OwnSpreadWorth.lean`, rechecked, clean; small examples.) The lead proposed that the worth read the spread of its own values, which 466 gives from the belief about the body. For fixed later acting, two acts that lead to the same place differ only in their pay now, so all that was learnt on the way cancels.
+
+| body | repaired? |
+|---|---|
+| two acts on one unknown; one act on two unknowns | yes |
+| branch taken at once and for good | yes |
+| branch reached after two changes, or after coming back | no |
+| learn now, pass a place where it does not matter, use later | no |
+| things that return against things that do not | no |
+| slot life, xor | no, spread is zero |
+
+The spread is known work (Dearden et al. 1998, Engel et al. 2005, O'Donoghue et al. 2018); learning its use from pay instead of setting a bonus does not widen its sight. So uncertainty in the critic is useful but cannot be the state. With 468 and 470: every hand-made summary tried so far fails on a body of three places or fewer, or on 461's slots.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
