@@ -119,7 +119,7 @@ int main(int argc, char **argv) {
     memcpy(phi, p, sizeof phi);
     int s = 0, bit = rnd() < QH, m = 0; long next = 1; double T1[2][KM][KM], rr[KM];
     for (long t = 1; t <= T; t++) {
-      if (t >= next) {                                      /* compute saver: re-read every 0.5% more rows */
+      if (t >= next) {                                      /* compute saver: re-read every 2% more rows */
         next = t + 1 + t / 50;
         double mk[2] = {(nk[0] + .5) / (n1[0] + 1), (nk[1] + .5) / (n1[1] + 1)}, f0[KM][KM], f1[KM][KM], mw[KM][KM], e[KM][W] = {{0}}; mean_map(10, f0); mean_map(11, f1); memset(T1, 0, sizeof T1);
         for (int i = 0; i < K; i++) for (int c = 0; c < K; c++) { double a = 0; for (int w = 0; w < W; w++) a += F[i].em[c][w]; for (int w = 0; w < W; w++) e[c][w] += p[i] * F[i].em[c][w] / a; }

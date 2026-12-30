@@ -4046,9 +4046,10 @@ One row at a time, no record, no fade, no stage: the chance of each content now,
 | cold, contents leaning at random, three starts | 753-833 | 703-1,029 | 86-99 | |
 | keep-or-overwrite, exact, cold (391) | 40-42 | | | 0 |
 
-- *Holds:* with the contents known, every effect, set and act is learnt and most lives pass at good without being made to. This is the first run of the prior in 394, where keep and overwrite are found and not named.
+- *Holds:* with the contents' word laws known, forecasts come close to the truth and 28 of 32 lives pass at good without being made to. The fitted sets themselves were not checked: maps that differ only where the agent never goes look the same. This is the first run of the prior in 394, where keep and overwrite are found and not named.
 - *Not solved:* 4 of 32 lives still lock, so the mean is much worse than the median.
-- *Fails cold,* as I expected for contents that start alike: they are interchangeable, and averaging over which is which wipes out what was learnt. Leaning them at random helps little. 391 escaped because a content was named by the symbol that wrote it, which is seen.
+- *Fails cold,* as I expected for contents that start alike: they are interchangeable, and averaging over which is which wipes out what was learnt. Leaning them at random helps little. 391 escaped because its prior sends an overwrite to the symbol's own name. Seeing the symbol is not enough: under a prior that looks only at the size of a set, renaming contents after symbols changes nothing (Astra).
+- *Shortcuts in v10 (Astra):* chances below 1e-12 and 1e-7 are dropped, the acting read averages maps and word laws apart before multiplying them, and it is refitted every 2% of the life.
 - *Withdrawn before use:* a first round of the leaning starts (51858-51860) gave NaN from an unsafe compiler flag. The other arms came out the same without it.
 - *In Lean (Astra, ReadingBits, ReadingSpread; rechecked):* the sum behind 391's bits bound (sharpened to 347 on 384 at 100k), given scalar counting bounds that are by hand, and the bill for putting a posterior back into a simpler form.
 - *On corners (Astra, by hand):* if one act's effect is linear in each torque, rows at the corners fix the interior exactly. If it bends, corner rows can never show it: 1-a^2 and -(1-a^2) look alike there for ever. And a purely linear score has its best act at a corner anyway. So sharing across acts alone does not explain mild acts; the bend must be seen or assumed.
