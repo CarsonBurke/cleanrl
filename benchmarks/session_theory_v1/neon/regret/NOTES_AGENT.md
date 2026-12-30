@@ -516,6 +516,79 @@ Stand-ins for the ideal: `ucb_best` (same 354 memory + hindsight-tuned `β√u`)
   - `h_x_u` partially separates (`try = .14, .06, .09`, `+31%`), while **`h_cov`** (`x, m'x, C_11, C_12, C_22, u`) learns **`w(C_11, C_12, C_22) = [-1.36, -0.24, -0.18]`** (`7.5×` stronger weight on frequent `C_11` than rare `C_22`!), hits **`.3816` (`+55% ± 4%`, `2.6×` `h_u`)**, and tries `e1` `4×` more than useless `e2` (`try = .37, .09, .20`, whereas hindsight `ucb(1.0)` blindly tries `e2` `.56` > `e1` `.44`).
 - **Honest failures:** (1) When `pay_only` already explores (`SPREAD_LAND`, gap `.006`), linear `h` hurts (`-.016` to `-.056`) because true `h` is even/convex in signed `m'x` and noisy `B_a` perturbs close choices; (2) `h_u` / `h_cov` still trail best hindsight softmax (`sm_best`) by `.05–.06` across `NARROW` and `ANISO`; (3) Constant `k=0.5` confirms zero start (`0%`); (4) On HalfCheetah, 354's `l` locks (`1e-10`) before we fix that lock — **not ready for HalfCheetah yet**.
 
+---
+
+## 11. Fixing the Two Faults: Direct-$l$ Belief (No Lock) & Bent Worth vs Shared Belief Landing (`cd0f7e92`)
+
+### 11.1 Pre-registered Guesses (Written Before Launching Any Run)
+1. **Part 1 — Direct-$l$ (and direct-$v = s^2$) belief on $[0, \infty)$ with gain/precision averaged over $p(l)$ (`direct_l_scales_v1.py`):**
+   - *Design:* Carry exact tangents in $l$ directly ($\partial_l$, NOT $l\partial_l$, so the score slope at $l=0$ is finite and nonzero) and luck $v = s^2$ directly. Maintain truncated-Gaussian natural-parameter beliefs $p_t(l) = \mathcal{N}_+(\mu_l, h_l^{-1})$ on $[0, \infty)$ (zero prior $h_0=0, b_0=0$ so birth $l_0$ only sets step 0; Fisher-metric curvature transport $\rho(l; v_{\text{post}}) = (l + v_{\text{post}}^2)^{-3/2}(1+l)^{-1/2}$ for $l$ and $v^{-2}$ for $v$ so past steps keep equal sample weight across scale moves) and average the post-drift precision across $Q = 5$ exact quantiles of $p_t(l)$ (no point read as certain).
+   - *FD check:* Exact (`< 1e-8`) at `r = 0` including AT `l = 0`; `< 10%` score-gradient error at `r = 4, 19`.
+   - *200 made-up lives (`M=20, T=3000`):* At `d = 0, r = 4`, loss `≤ 20.1` (guess `17.5–19.8` vs `told 16.2`); at steady `d ∈ {1e-4, 1e-3, 1e-2}` and `sd ∈ {0.1, 1, 3}`, within `3–8%` of `told`.
+   - *Real HalfCheetah (`H=64, r=64` and `r=18`, births `l_0 ∈ {100, 1, 1e-4}`):* All three births converge to the same `l` within `2–3×` (around `3e-4..2e-3`), curing the lock; `r = 64` reaches 2nd half `0.066–0.068` (matching fixed `l=1e-3`'s `.0665`) and 1st half `0.102–0.108`; `r = 18` improves 2nd half from `.0898` to `0.084–0.087`. Risk: early large nonlinear `tanh` errors could push `l` high transiently and raise 1st-half pay slightly (`0.13–0.18`).
+2. **Part 2 — Separating Suspect A (bent $h = \max_a q_a$) vs Suspect B (355 shared belief landing) (`whole_agent_v3.py`):**
+   - *My bet:* **Suspect B (`lin_shared`)** is the main cause of `SPREAD_LAND`'s harm (`-.029`), recovering to `0.698–0.703` (no harm, `h_no_u ≈ 0.700–0.701`) by eliminating `90` noisy `B_all` weights on `k_next`/`x_next`.
+   - **Suspect A (`bent_q`: $q_a(s) = (\hat r_a(s) - \rho) + \theta_a^\top[1, f(s)]$, exact SARSA-LSTD, pay centred)** alone cuts `SPREAD_LAND` harm roughly in half (`0.688–0.697`), with slightly higher variance than shared landing early on `NARROW` and `ANISO`.
+   - **`bent_shared` (A + B)** does no harm on `SPREAD_LAND` (`0.700–0.705`), keeps `≥ +75–82%` on `NARROW_LAND` (`r=2` and `r=0`), `≥ +75%` on `NARROW_FRESH`, and `≥ +55–65%` on `ANISO` `h_cov`.
+   - *Controls:* Exact `0.00e+00` shift invariance (`±1`) on all variants; `h_no_u` and cross-life `h_u_scram` near `0%` (`±10%`) on `NARROW` and `ANISO`, and `~0.700` on `SPREAD_LAND`.
+3. **Part 3 — Scoring direct-$l$ tangents (and `+ Var(d) u_d u_d'`) on 358's `surprise_write_v1.py` bodies (`68b318ff`, `surprise_direct_l_v1.py`):**
+   - *Guesses before running:*
+     - At `d = 0, J = 0` (`1500-3000`): direct-$d$ tangents close **most (>75%) of `one`'s `60.1 → bank 7.4` gap**, landing around **`8–15`** (end rate `~1e-6`), confirming the lead's explanation that carrying the tangents $(m', C')$ is the needed part.
+     - At steady `d = 1e-4, J = 0` and `d = 1e-2, J = 0`: `dir_l` matches `bank` within `5–10%` on `1500-3000`.
+     - At **`d = 0, J = 1` (single jump at `T/2 = 1500`)**: **failure prediction** — because pure cumulative $h_d$ has accumulated $O(1500^4)$ curvature during the stationary first half, `dir_l` will react **more slowly** to the sudden jump at $T/2$ and **trail `bank`** on `1500-3000` (and slightly at `d = 1e-4, J = 1`).
+     - **`+ Var(d) u_d u_d'` column (`dir_l+v`):** modest improvement early (`0-300`, when $\operatorname{Var}(d)$ is large), near-neutral on `1500-3000` at steady `d` (where $\operatorname{Var}(d)$ is small), and small help on jumps only if `Var(d)` stays nontrivial.
+
+### 11.2 Results (`mlq` jobs `51300`, `51312`–`51316`, `51341`–`51351`, `51355`–`51357`)
+
+#### Part 1 — Direct-$l$ & Direct-$v$ Belief on $[0, \infty)$ (`direct_l_scales_v1.py`, `direct_l_scales_v2.py`)
+- **FD check AT `l = 0` (`51300`):** `l0 = 0, r = 0`: `g_l anal = +110.6281`, `fd = +110.6282` (`rel 2.6e-7`), `g_v rel 2.1e-10`; `l0 = 0.01, r = 0`: `9.97e-11` (**exact**); `r = 4, 19`: `g_l` within `5.7–15%`, `g_v` within `0.1–1.2%`.
+- **Two lessons caught along the way:** (1) Transporting `h` upward (`rat > 1`) invents fake certainty and blows up (`v1` NaN on synthetic; `l = 1.1` on HC), while one-sided `rat <= 1` leaks `h` on noise fluctuations (`21.2` v `20.1`). Pure Bayesian natural-parameter accumulation `H += C, b += C*theta - g` (`v2`, zero ratchet/floor/window/rate) eliminates both. (2) On HalfCheetah (`G = 18`), holding `S_t` fixed in `g_v = 0.5*(1 - et*invS_e)/v` conflated observation noise with weight uncertainty `J A^-1 J'`, letting `l0 = 100` collapse `s17 → 0.001` and trap `l = 1.1`. Exact observation-noise derivative `g_v = 0.5*(invS_diag - invS_e^2)/v` (`v2`) cured that trap.
+- **200 made-up lives (`direct_l_scales_v2.py`, `51342`–`51345`, exact 2×2 joint `(l, v)`):**
+  - `d = 0, r = 4`: **`21.1 ± 0.8`** (`told 16.2`, `l = 2.4e-7 [2e-7, 4e-7], v = 1.00`) — **honest miss by `1.0` vs `tang2`'s `20.1 ± 0.7`** (flat improper prior on `[0, inf)` over-forgets in the first ~20 turns despite `30×` tighter final `l`); `d = 0, r = 0`: `26.5 ± 1.4` (`told 44.2`); `d = 0, r = 19`: `20.1 ± 0.6` (`told 10.6`).
+  - Steady `r = 4`: `d = 1e-4`: `35.4 ± 0.8` (`told 31.4`, `l = 9.8e-5`); `d = 1e-3`: **`91.0 ± 1.0`** (`told 88.2`, `l = 9.5e-4, v = 1.00`); `d = 1e-2`: **`476.2 ± 3.2`** (`told 471.2`, beats `tang2` `481.6`, `l = 9.4e-3`); `sd = 0.1`: `55.2 ± 0.8` (`v = 0.026`); `sd = 3.0`: **`205.2 ± 2.6`** (`told 195.1`, `v = 8.9`, beats both `tang2` `208.1` and `343` `207.7`).
+  - **Birth invariance (`d = 1e-3, r = 4`):** `l0 = 100`: `90.7 ± 1.0` (`l = 9.6e-4`); `l0 = 1`: `91.0 ± 1.0` (`l = 9.5e-4`); `l0 = 1e-4`: `91.6 ± 1.1` (`l = 9.5e-4`) — **identical across 6 decades!**
+- **Real HalfCheetah (`H = 64`, unscaled answers, `direct_l_scales_v2.py`, `51346`–`51351`):**
+
+| Setting (`v2`, direct `l` + exact `g_v`) | 1st half (pay) | 2nd half (pay) | `NLL/t` 1st / 2nd | Final `l` [10%, 90%] (`a`) |
+|---|---|---|---|---|
+| `r = 64, l0 = 1e+02` (`51346`) | `.2260` (`2.135`) | `.0781` (`.181`) | `-12.21 / -21.06` | `9.5e-4 [7e-4, 1e-3]` (`1.90`) |
+| **`r = 64, l0 = 1.0`** (`51347`) | **`.0985` (`.136`)** | **`.0658` (`.052`)** | **`-18.81 / -22.12`** | **`2.7e-4 [2e-4, 8e-4]`** (`3.57`) |
+| **`r = 64, l0 = 1e-04`** (`51348`) | **`.0983` (`.091`)** | **`.0675` (`.055`)** | **`-18.55 / -21.83`** | **`2.3e-4 [7e-5, 6e-4]`** (`4.52`) |
+| `r = 18, l0 = 1e+02` (`51349`) | `.1299` (`.106`) | **`.0785` (`.064`)** | `-9.42 / -20.37` | `5.5e-4 [4e-4, 1e-3]` (`3.13`) |
+| **`r = 18, l0 = 1.0`** (`51350`) | **`.1166` (`.095`)** | **`.0781` (`.066`)** | `-16.52 / -20.18` | `2.6e-4 [1e-4, 4e-4]` (`5.24`) |
+| **`r = 18, l0 = 1e-04`** (`51351`) | **`.1191` (`.100`)** | **`.0809` (`.070`)** | `-16.29 / -19.82` | `2.3e-4 [2e-4, 4e-4]` (`5.57`) |
+
+  - **Verdict:** Lock is cured: `r = 64` (`l0 = 1`) reaches **`.0658`** (pay `.052`, `NLL/t -22.12`) by itself, beating fixed `l = 1e-3` (`.0665`, pay `.057`, `-19.10`), and `r = 18` beats Adam's best (`.143 / .087`) on BOTH halves across all three births (`.0781–.0809`, down from `tang_Gs_v2`'s `.0898`). Honest remaining weakness: `r = 64, l0 = 100` drops `10^5×` to `9.5e-4` (no lock), but has an early pay transient (`2.135`, 1st `.2260`) and ends `3.5×` higher (`2nd .0781` vs `.0658/.0675`).
+
+#### Part 2 — Separating Suspect A (Bent `h = max_a q_a`) vs Suspect B (355 Shared Belief Landing) (`whole_agent_v3.py`, `51312`–`51316`, `51341`)
+Exact `±1` pay-shift invariance (`max|Δpay| < 1e-11`) verified on all 4 architectures and all 6 bodies; `NOSTART (k=0.5)` gives `0.5000` (`0%`) on all 4.
+
+| Body (`n=100, T=5000`) | `pay_only` | `lin_joint` (`v2`) | **`lin_shared` (B)** | `bent_q` (A) | **`bent_shared` (A+B)** | `sm_best` / `ucb_best` |
+|---|---|---|---|---|---|---|
+| **`SPREAD_LAND`** (`h_u` / `h_no_u`) | **`.7009`** | `.6715` / `.6740` | **`.6985`** / **`.7001`** | `.5999` / `.6247` | **`.6995`** / **`.7006`** | `.7000` / `.7073` |
+| **`NARROW_LAND r=2`** (`h_u` / `scram`) | `.3750` | `+78%` / `+7%` | **`+89±2%` (`.6756`)** / `+23%` | `+59±4%` / `+21%` | **`+86±2%` (`.6667`)** / `+22%` | `+94%` / `.7137` |
+| **`NARROW_LAND r=0`** (`h_u` / `scram`) | `.3750` | `+73%` / `+5%` | **`+79±2%` (`.6376`)** / `+24%` | `+54±4%` / `+15%` | **`+79±2%` (`.6360`)** / `+23%` | `+92%` / `.7062` |
+| **`NARROW_FRESH r=2`** (`h_u` / `scram`) | `.3750` | `+76%` / `+13%` | **`+85±2%` (`.6637`)** / `+20%` | `+58±4%` / `+26%` | **`+84±2%` (`.6603`)** / `+26%` | `+94%` / `.7129` |
+| **`ANISO 80/5/15`** (`h_cov` / `h_u` / `scram`) | `.2499` | `+53%` / `+22%` / `+0%` | **`+51±5%` (`.3724`)** / `+25%` / `+10%` | `+52±5%` / `+36%` / `+8%` | **`+52±5%` (`.3746`)** / `+27%` / `+9%` | `+80%` / `.4903` |
+
+- **Verdict:** **Suspect B (noisy per-act landing `B_all`) caused >92% of the `SPREAD_LAND` harm.** 355's shared belief landing (`lin_shared` and `bent_shared`) eliminates the `SPREAD_LAND` harm (`.6985/.6995` vs `pay_only .7009`, within `0.7 SE`, `h_no_u .7001/.7006`), jumps `NARROW_LAND` to **`+89%` / `+86%`** (`+79%` at `r=0`, `+85%` fresh), and preserves `ANISO`'s `h_cov` gain (`+51–52%`, `w(C11,C22) = [-1.50, -.28]` / `[-1.72, -.28]`, `try = (.34,.11,.21)` / `(.39,.17,.24)`). `bent_q` alone fails badly on `SPREAD_LAND` (`.5999`) from per-act `θ_a` noise. Note: `h_no_u = 0%` on all `NARROW`/`ANISO` bodies for `lin_shared`/`bent_shared`; cross-life `h_u_scram` rises to `+20–26%` on `NARROW` (`sub = .12–.15` vs true `h_u`'s `.03–.04`) from random noise occasionally triggering arm tries.
+
+#### Part 3 — 358's Exact Bodies (`surprise_direct_l_v1.py`, `51355`–`51357`, `M=20, n=100, T=3000, G=19`)
+
+| Body (`d, J`) | `0-300` (`told / bank / one / dir_l / dir_l+v`) | `300-1500` | `1500-3000` | End rate (`bank / one / dir_l`) |
+|---|---|---|---|---|
+| **`0, 0`** (`l0=1`) | `169.8 / 170.7 / 205.5 / 222.6 / 222.1` | `17.2 / 18.1 / 78.1 / 28.8 / 27.7` | **`7.0 / 7.7 / 65.4 / 11.5 / 11.0`** | `2.9e-7 / 5.9e-5 / 5.0e-7` |
+| `0, 0` (`l0=100 / 1e-4`) | `266.2 / 217.1` (`dir_l`) | `30.4 / 28.6` | **`11.7 / 11.5`** (`+v: 11.1 / 11.0`) | `5.1e-7 / 5.0e-7` |
+| **`1e-4, 0`** | `179.1 / 180.1 / 207.9 / 225.8 / 225.4` | `129.8 / 131.1 / 139.1 / 131.6 / 131.2` | **`160.8 / 160.9 / 162.3 / 161.1 / 161.1`** | `1.0e-4 / 1.1e-4 / 1.0e-4` |
+| **`1e-2, 0`** | `706.0 / 708.0 / 713.3 / 731.1 / 731.0` | `2401.9 / 2402.0 / 2407.6 / 2402.9 / 2402.8` | **`2993.1 / 2993.1 / 2997.9 / 2993.3 / 2993.3`** | `1.0e-2 / 1.0e-2 / 9.9e-3` |
+| **`0, 1` (jump)** | `169.8 / 170.7 / 205.5 / 222.6 / 222.1` | `17.2 / 18.1 / 78.1 / 28.8 / 27.7` | **`7709.9 / 567.3 / 591.5 / 1690.2 / 1358.4`** | `3.8e-4 / 2.0e-4 / 3.5e-5` |
+| **`1e-4, 1` (jump)** | `179.1 / 180.1 / 207.9 / 225.8 / 225.4` | `129.8 / 131.1 / 139.1 / 131.6 / 131.2` | **`729.0 / 543.4 / 592.1 / 681.9 / 655.2`** | `4.4e-4 / 2.6e-4 / 2.5e-4` |
+
+- **Verdict:** Lead's explanation holds: direct-$d$ tangents close **93.4% (`11.5`) / 94.3% (`11.0`)** of `one`'s `65.4 → 7.7` gap at `d=0`, match `bank` to `0.2` at `d=1e-4` and `1e-2`, and converge identically across `l0 ∈ {100, 1, 1e-4}`. **Honest failures:** (1) On jumps (`0, 1` and `1e-4, 1`), quadratic curvature $h \sim 1500^4$ from the stationary first half slows recovery vs `bank`/`one` (`1690` v `567`/`592`), though `+ Var(d) u_d u_d'` (`dir_l+v`) cuts `d=0, J=1` loss by **`-332 ± 8` (`-20%`, `1358.4`)** and helps in every cell; (2) Flat improper prior on `[0, inf)` over-forgets in `0-300` (`222` v `bank 171`).
+
+
+
+
 
 
 
