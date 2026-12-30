@@ -4531,6 +4531,28 @@ O_d((H+1) · log²(2+(H+1)T)).
 
 *Limits.* Existence only, constants exponential in d or worse, features given, belief exact, law of each setting known. H is the Bayes-optimal agent's own cost of learning (448) and one h must serve every n up to a bounded error. The agent keeps every pair not yet excluded and acts from one of highest gain; whether a high start is necessary or only convenient is open.
 
+**450. The order √T is reached without the extra condition, and acting on the average worth fails.** (Astra, by message, by hand; I checked both; written proof to come.)
+
+*A shorter argument than 448's repair.* Setting of 448. Hold the pairs (G_i, h_i) not yet excluded, and act by the one with the highest L·G_i(b) + h_i(place, b): the highest claim for L more rows. Its row pays at least G_i minus the expected change of h_i. Each G_i is a martingale, so the highest claim on the next row is on average at least the present one plus that change. The sum telescopes, and the claim falls otherwise only when the leader is excluded, by at most L+H. For K pairs the loss is at most order TH/L + (K+1)(L+H), so √(KHT) with the best L. For d free numbers Astra applies it to the cells of 446:
+
+O_d(√((H+1)·T·log(2+HT+T)) + (H+1)·log(2+HT+T)).
+
+This replaces the T^(2/3) of 448 and meets its √T example up to the logarithm. No window γ is needed. L is a constant of the proof, not a horizon for an agent.
+
+*The average is not enough.* Staying pays ½; a door leads for nothing to a place that pays 1 or 0 for ever, evens, with return. Under the average of the two pairs, entering scores ¼ and staying ½, so it never enters and nothing changes. Mean pay T/2, against 3T/4 − 1 for the Bayes-optimal agent under those same odds and 3T/4 − ½ for one told. My guess that the average does well on average over its own prior was wrong. What Bayes pays for not knowing the worth is only ½. So a high start is not shown to be needed, but uncertainty about the worth has to be looked through, not averaged out.
+
+**451. An approximate belief: early errors in what long-run pay depends on are paid for the rest of the life.** (Neon, `NOTES_AGENT.md` §32, `DriftFromApproxBelief.lean`, rechecked, clean.) The memory writes the lived row by Bayes and then drops things, keeping the mean of every linear G. Measured by the true optimal G, the gap summed over the life is exactly the sum over rows of (rows left) × (how far the true law and the memory's own forecast differ about the coming move of G). Hence
+
+|total gap| ≤ T·√(2 ln2 · V · R_G),
+
+R_G the excess forecast bits on rows whose report can move G, V the total squared movement of G. The order T√(R·I) is reached with two settings and one early report, for I ≤ 1 (I the bits learnt). Errors on rows that never move G are not multiplied: they cost at most order (1+H)√(T·R), as in 442, if the right pair survives. In Lean: the identity, the bound for one row, the example's numbers. By hand: the sums.
+
+*Correction.* The notes cap V at order 1. That holds under the memory's own law. Under the true law the carried G can drift, and the same inequality gives only order 1+R. The bound says something only when R_G is well below one bit. It also gives no credit for later rows that repair an early error, although the identity does.
+
+*What a write must keep.* Not all forecast bits, and not just the present G. Two fair bits θ and Z, long-run pay θ. Row 0 shows Z, row 1 shows θ xor Z. A memory that drops Z after row 0 has G exactly right at that moment and loses (T−2)/4. (Lean has the final difference; the rest is by hand.)
+
+*Why forecasts cannot teach this* (lead, by hand). In that example the memory without Z still forecasts row 1 perfectly well: it is a fair bit either way. If it then stays with the safe pay, nothing it lives is ever forecast worse. Zero excess bits, a quarter of the pay lost. So the lived forecast loss, which is what v1-v14 were trained and scored on, cannot by itself decide what to keep. My guess that a write should keep G before all else was also too narrow: Z matters only through a row not yet seen.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
