@@ -2145,3 +2145,152 @@ $$
 Again $F_3$ is nonzero and depends only on the third parameter, so the level-set proof applies, with all other coordinates fixed. The obstruction persists for sufficiently small positive drift near any such point with $m\ne y$. Indeed the necessary condition for a differentiable integrating factor is $F\cdot(\nabla\times F)=0$ by taking the curl of $\mu F$ and dotting with $F$. At zero drift this is $-F_3\partial_a F_1\ne0$ and the slot writes vary smoothly through zero drift away from equal eigenvalues. This latter argument assumes a $C^2$ potential. The result concerns the given coordinates and a common scalar. It still allows more general metrics and reparameterizations.
 
 [MovingReader.lean](MovingReader.lean) checks the merger identity, the two-score inequality and the finite course bound (38), the coordinate reversal, the scalar rectangle and mixed-partial implications, the active minimum-norm quadratic and negative variance in 355, and the scalar scores in the three phases. The conditional laws, sensitivity, span and tracking arguments, cycle interpretation and calculus are by hand. No learning run.
+
+## After 357. Rivals before testing a common partial optimum
+
+* Bayes conditioning over facts and scales is a reverse relative-entropy fit to the exact posterior. I expect 339 over all slot orientations to be a forward relative-entropy fit. I predict disagreement even for a single paid row if the free energy is minimized over the small family directly. A different single functional may recover the posterior on a larger space, but an independent one-way projection conflicts with a regular common objective when both blocks can vary freely.
+* A stronger obstruction should not need derivatives at all. I expect a strict loop in the two *partial optima* of a fitted average-pay critic and a greedy actor, even with perfectly shared landing facts. Exact policy evaluation on fixed full cells rules out such a loop in finite communicating bodies, so I will locate precisely which approximation or support premise makes it possible. I will test both common and opposite extrema. A stationary equation alone is weaker than a partial optimum.
+* The birth problem is a distinction between two **laws of future pay after the same first departure**, not necessarily a difference in immediate optimism. I expect a one-bit separation of prior classes in the smallest body. The loss of the wrong side can be constant on a reversible body and linear in life on both sides with persistence. I will price it relative to Bayes for each prior, without giving an act rule.
+
+**Rival for the finite loop.** Try two places numbered 0 and 1, with one decision at 0 changing the chance of visiting 1, and a fixed return rate. A regularized bias contrast will be shrunk by a factor depending on the visit rate. I predict that a rare rewarding landing under one way can be undervalued enough to stay there, but identified enough under the other way to stay there too. This gives two strict fixed points, excluding opposite extrema. Reversing the sign of all payments changes the two fixed points into a strict loop, excluding equal extrema. I will check which version of a fitted equation on the same conditional rows has this dependence.
+
+**Rival for the same rows with no ridge.** Adding a third, uninformative landing pooled with the rewarding one should make the *on-policy* average-pay fit cross the wrong way even with exact conditional means and no ridge. This will distinguish a critic required to evaluate each candidate way from an update using a permanently fixed set of old policy labels. I will also check the literal fixed-row free energy without varying the policy law.
+
+**Rival for a no-go on one fixed paid row.** Hold all other arguments fixed and change just the incoming prior on a single normal mean, keeping its variance fixed. If all dependence on that prior is through the usual relative entropy, an exact posterior partial optimum for every incoming mean should force the rest of the functional to be constant in the posterior mean. I expect a finite partition argument using the squared displacement to establish this even without smoothness of the other terms, including for opposite extrema. Indirect dependence through an old input used separately is a real qualification.
+
+**Rival for a changed write.** I expect a single conditional log score of the tilted joint law to recover the harmonic compression and the exact evidence odds over scales, if scales can be kept. Sharing one Gaussian across scales should require adding spread between their means, absent from a plug-in write. Minimizing ordinary reverse free energy over a compressed conditional family should instead tilt the scale odds toward laws that cost less to compress. I will check that difference and the condition for positive support at a boundary.
+
+**Rival for the birth price.** Even identical marginal one-turn forecasts and the same prior mass on a favorable first outcome may require opposite prior commitments. Compare a permanent fair hidden sign with independent fair signs, where the unknown action pays $+1$ or $-2$ and only it discloses the sign. I expect a bounded false-start loss and a linear refusal loss. A cost sustained after commitment should raise both to linear, including when the visible immediate payoff law stays the same. I will separate regret against each law's own Bayes optimum from an oracle that knows the sign.
+
+### A common partial optimum on the paid row
+
+**Correction to the short reading of 357.** In (38) the fifth sum $\sum U_t$ is needed unless every occupied cell has an identified best comparison. It can grow linearly. The terminal span is a separate allowance. Continuing change does not force any of the four other prices to stay positive, as discussed below (40). The field-times-curl and implicit level-set arguments in 357 are by hand. The scalar rectangle algebra is in Lean.
+
+Fix the row just received, including the act already issued. Let $p^-$ be the predictive law over latent facts and scales before the answer and $\ell$ the conditional likelihood of that answer. Include the transition of moving facts in $p^-$. If $0<Z=\int\ell\,dp^-<\infty$, then
+$$
+ \mathcal E(q)=\mathbb E_q[-\log\ell]+D_{\rm KL}(q\Vert p^-)
+             =D_{\rm KL}(q\Vert p^+)-\log Z,\qquad
+ p^+=\ell p^-/Z . \tag{41}
+$$
+Assume the separate terms are defined with no indeterminate subtraction, or define the left side by its combined log ratio. The minimum over distributions is the honest joint posterior. The likelihood conditions on the issued act, not a candidate future choice. It is a negative log score. A squared miss alone with unknown noise omits the term involving log noise variance. An incoming prior that assigns a change rate zero mass cannot learn positive posterior mass there by (41). Distinguish an atom of no change from a density that is merely small near zero.
+
+There is a fixed-row obstruction independent of 357's curl calculation. Suppose the other coordinates are $v$ (a compressed copy, critic, or actor). Let the objective for the factual block be (41), times a positive fixed constant, plus $G(q,v)$ and terms independent of $q$. The incoming prior enters the **coupling** only via $q$. Require that for every incoming prior and every fixed $v$, the full posterior is still a partial minimum. Use one fixed scalar Gaussian observation and vary just the incoming mean at fixed positive variance. Its posterior has fixed variance $V$ and its center $x$ ranges over $\mathbb R$. With $q_y=N(y,V)$ the condition implies
+$$
+       G(q_x,v)\le G(q_y,v)+c(y-x)^2\qquad\text{for all }x,y,\quad c>0.
+$$
+Split the interval into $n$ equal parts and sum the inequalities. The bound becomes $c(y-x)^2/n$. Reverse the interval. Thus $G(q_x,v)$ is **constant in the posterior mean**, for every $v$. This requires no differentiability. The other partial optimizers therefore cannot depend on that mean, at a fixed value of the incoming prior and data. In particular neither a separate drop preserving the input mean for all inputs nor an actor whose unique best choice changes with the input mean is a partial optimum of this same free energy. The argument allows the other block to minimize or maximize. A flat block with every answer optimal does not specify a write.
+
+There is also a local version allowing arbitrary prior dependence. At a fixed prior let $x_*$ be the uncompressed optimum and $z$ the copied mean. Suppose a $C^2$ objective has $x_*$ as an interior partial optimum for every $z$, and $z=x$ as the other partial optimum for every nearby $x$. Then $F_{xz}(x_*,x_*)=0$ by the first condition and $F_{zx}+F_{zz}=0$ there by the second. So $F_{zz}=0$, impossible for a proper quadratic-curvature KL projection. This version needs curvature. A nonsmooth objective like $2|x-x_*|+|z-x|$ has both requested partial minima. More generally one can insert already computed answers into the objective, or require correctness only at the particular argument reached in one ordered pass. In the latter interpretation even $ (x-x_*)^2+(z-x)^2$ suffices if initialized with $z=x_*$. Such constructions do not show that the unchanged writes are partial optimizers for arbitrary values of the other coordinates. The no-go concerns a proper prior-plus-loss form or the stated regular local conditions.
+
+**Rival for the actual size of the changed write.** For a common Gaussian prior with unknown isotropic drift and scalar luck, I predict the whole forward projection on the new row needs a matrix only on the old slots plus the new direction. But the covariance change there can have either sign. A sufficiently surprising observation can increase uncertainty above every unobserved axis, so positive precision slots can be exactly the wrong side of the background. I will price a single observed scalar with two indistinguishable prior decompositions of its variance.
+
+### Which divergence buys which drop
+
+Let $P$ have finite second moments with mean $m$ and positive definite covariance $C$. In the forward direction the part of $2D_{\rm KL}(P\Vert N(z,A^{-1}))$ depending on $z,A$ is
+$$
+          (m-z)^T A(m-z)+\operatorname{tr}(AC)-\log\det A .
+$$
+Use expected negative log density whenever KL is infinite, including when $P$ has no density or its differential entropy is minus infinity. The mean stays whole. In the class $A=aI+B^TB$ with at most $r$ slots the largest precisions pair with the smallest covariance eigenvalues. To see this write the trace as the sum of pairwise eigenvalue products weighted by squared overlaps. These weights are doubly stochastic. Equivalently decompose the precision excess into positive multiples of nested projections. Each rank-$j$ projection has trace against $C$ at least the sum of the $j$ smallest eigenvalues, by expanding its diagonal in the eigenbasis. All bounds can be attained together. For sorted $v_1\le\ldots\le v_M$ of $C$, the first $r$ free precision optima are $1/v_i$, the remaining common precision is
+$$
+                         a=\frac{M-r}{\sum_{i>r}v_i}.
+$$
+This minimizes each term $v_i\lambda-\log\lambda$ or its grouped sum. The ordering constraints hold, proving global optimality over orientations too. This is 339, including the reduction of retained surpluses when $a$ rises.
+
+For Gaussian $P$, minimizing (41) **directly** over this same small class minimizes the reverse divergence. The tail variance $w$ now minimizes $w\sum_{i>r}1/v_i-(M-r)\log w$. The common precision is the arithmetic average of the tail precisions. The same ordering argument applies to $\operatorname{tr}(C^{-1}A^{-1})$. For just two tail precisions $a,b$ the two optimal precisions differ by $(a-b)^2/[2(a+b)]$. Thus constraining the ordinary free energy at the start and doing 339 at the end are different operations even on a single paid row.
+
+Let $\lambda$ denote the scales. If the approximating belief can keep a separate small conditional Gaussian for each scale, the chain rule gives a further difference. Write $w$ for the **posterior** law of $\lambda$ after this row. Minimizing the reverse divergence first within each conditional family leaves
+$$
+          D_{\rm KL}(q_\lambda\Vert w)+\mathbb E_{q_\lambda} c(\lambda),
+$$
+where $c$ is the least reverse divergence of that conditional fit. Its optimum is proportional to $e^{-c(\lambda)}w(d\lambda)$, by the same identity as (41). Two equally likely rates can be assigned unequal odds just because one is harder to compress. Forward divergence preserves $w$ when it is unrestricted. These descriptions compare mathematical objectives, not procedures for maintaining every conditional fit.
+
+### A different one-row write forced by the forward score
+
+There is one ordinary **conditional log score** for facts, scales and compression on this row if a shared Gaussian is mandatory. Minimize
+$$
+       -\int p^-(d\lambda,d\theta)\,\ell(y\mid\lambda,\theta)
+            \log\big[q_\lambda(\lambda) N(\theta;m_*,C_*)\big] . \tag{42}
+$$
+Take densities with respect to fixed dominating measures. The normalization is common, so the scale optimum is $w$ and the Gaussian optimum matches the **marginal** posterior moments before the forward projection above. If the scale family is restricted the scale optimum is its own forward projection of $w$. This differs from treating the posterior distribution as an independent variable whose optimum must be unchanged for all possible copies. In (42) the target measure is supplied by the old prior and the single observed likelihood. No actor or critic has been inserted in it.
+
+Suppose the incoming fact approximation is $N(m,C)$ independent of the scales, drift is $dI$ and measurement variance is $r$, both conditional on $\lambda$. For a predictable row $x$ define the lived miss $e=y-x^Tm$, $C_d=C+dI$, $s=x^TC_d x+r$, and $K=C_dx/s$. The posterior scale law has density relative to its predictive law proportional to $s^{-1/2}\exp[-e^2/(2s)]$. Gaussian conditioning and total covariance in (42) give
+$$
+ \boxed{\quad m_* = m + e\,\mathbb E_w K,\qquad
+ C_{\rm raw}= C + (\mathbb E_w d)I
+    -\mathbb E_w[s K K^T] + e^2\operatorname{Cov}_w K .\quad} \tag{43}
+$$
+Project $C_{\rm raw}$ by the forward rule. The last positive term is mandatory. Even a perfect average of the conditional covariances omits disagreement between their answers. In particular the precision need not increase in the measured direction. No observations from other possible lives enter (43).
+
+For $k$ old slots, $C=a^{-1}I$ plus a correction on their span. Both $Cx$ and $K$ lie in the span of those slots and $x$. All deviations of (43) from $(a^{-1}+\mathbb E_w d)I$ are confined to this at-most-$(k+1)$-dimensional space. The scale moments needed besides $\mathbb E_w d$ are $\mathbb E_w[d^i/s]$ and $\mathbb E_w[d^i/s^2]$ for $i=0,1,2$, by expanding $(Cx+dx)(Cx+dx)^T$. The eigenvalues need only the small eigensolve and the multiplicity of the untouched background. If the positive precision projection retains part of a repeated untouched eigenspace outside that small span, it also needs an orthogonal-complement tie convention to write the chosen axes. A posterior **law** for the next scale update is a separate cost. Those few integrals do not generally determine its next tilt. Projecting to a product also loses dependence between means and scales for future rows. This is exact for the specified one-row projection, not repeated exact Bayes filtering of the body.
+
+**Opposite sign in one observation.** Start at $C=I$, $x=e_1$. Two equally likely decompositions $(d,r)=(0,3),(2,1)$ give the same $s=4$ and hence still have equal posterior mass at any answer. The two gains along $x$ are $1/4,3/4$, the two posterior variances there both $3/4$. At $e=5$ their mean disagreement adds $25/16$, giving variance $37/16$, above the untouched directions' average variance 2. A point rate or the average conditional variance says the axis has become more certain. A positive precision slot attached to the old background cannot express the required excess uncertainty. With many untouched directions, representing this particular covariance exactly needs $M-1$ positive slots but just **one signed covariance correction**. A signed low-rank covariance with positivity of the whole matrix enforced is therefore a different possible memory at the same order of space. The result does not prove that family best for pay. The two cases are a counterexample, not a menu of rates to install.
+
+### A critic can have a stationary objective. Its optimum need not share one with the actor
+
+On covered rows, write $A u=b$ for the average-pay moment system with a free rate and a bias normalization. For example use the means of $(1,\phi)$ times $r-\rho-(\phi-\phi')^T h$ on the record. If $A$ is square and nonsingular, $\|A u-b\|^2/2$ has the system as its unique stationary point since $A^T$ is invertible. Equivalently an auxiliary vector in $v^T(Au-b)-\|v\|^2/2$ makes the moment system a saddle stationarity condition. These are functions of **accumulated conditional moments**, not sums of squared realized successor errors. The latter generally penalize successor variance and change the result. In the exact table equation with stationary frequencies $d$, if $d_iP_{ij}=d_jP_{ji}$, the normalized bias is also stationary for
+$$
+ \tfrac14\sum_{ij}d_iP_{ij}(h_i-h_j)^2-\sum_i d_i(r_i-\rho)h_i .
+$$
+Without reversibility the raw flow matrix need not be symmetric. The squared moment construction does not need reversibility. Stationarity alone is easy. Requiring the **same scalar** to have the prescribed actor and fitted critic as exact partial optima is stronger.
+
+**Two places with ridge.** At 0 choose between two rows indexed by $p=1/4,1$. They pay $-p$ and go to 1 with probability $p$, otherwise back to 0. Place 1 pays 2 and returns to 0. With feature $1_{x=1}$, free rate, and ridge $1/5$ on the coefficient in the per-turn moment system, the settled fit under each way is
+$$
+ h_p=\frac{p(2+p)}{(1+p)(p+(1+p)/5)} .
+$$
+Indeed $\rho=p/(1+p)$ and $p(2-\rho-h)/(1+p)=h/5$. The two fits are $.9$ and $15/14$. The bigger $p$ has higher score exactly when $h>1$. Each fit strictly confirms itself, and negating every payment reverses the two responses. A fixed ridge on *summed* rows fades, so this example alone says little about long lives.
+
+**Three places without ridge.** Fix one table of actually measured conditional rows. From 0, A and B go to 1 with respective probabilities $p=1/4,3/4$, to 2 with probability $1/4$, otherwise to 0. Their pay is $-s p$ with $s=1$ or $-1$ fixed for the body. Both landings return to 0, with pay $2s$ at 1 and 0 at 2. The same table can come from a single finite record containing four departures of each type, each followed to its return. The counts of landings $(1,2,0)$ can be $(1,1,2)$ for A and $(3,1,0)$ for B. The two sets of closed stretches give the exact empirical equations for the two constant ways, without unobserved actions, row simulation or any fitted transition rollout.
+
+The bias has just one coefficient for place 1 or 2 together, with baseline 0 at the choice. For each supplied way require the partial critic optimum to evaluate that way on its corresponding occupied rows. The two projected equations are
+$$
+ \rho=-sp+(p+1/4)h,\qquad
+ \rho+h=2sp/(p+1/4).
+$$
+Thus at $s=1$, $h_A=5/6$, $h_B=9/8$. The score difference B minus A is $(h-s)/2$. The fitted values confirm A and B respectively. At $s=-1$ the fits negate and now each **strictly prefers the other**. Both signs use the same controlled frequencies. There is no rank failure for the two scalar fits.
+
+Write $F_{ij}=F(h_i,j)$ at fixed facts and fixed record, suppressing the other blocks, with the rate included in the critic block if fitted with it. Assume its partial minimum is the unique stated fit. Then $F_{AA}<F_{BA}$ and $F_{BB}<F_{AB}$. For the same direction of optimization the $s=-1$ actor requires $F_{AB}<F_{AA}$ and $F_{BA}<F_{BB}$. This closes a strict circle. For opposite directions the $s=1$ actor requires the **same** two inequalities, again impossible. Negate the objective if the critic maximizes. Thus no universal assignment of min or max to these two blocks works on this family, without any smoothness or prior-additivity premise. Exact partial optima here means the optimal sets must specify the responses, not an everywhere flat objective plus outside tie rules.
+
+The obstruction uses **the bias of the candidate way on its own occupied rows**, approximated by pooling. The two conditional tables and the record stay fixed throughout the comparison. It does not apply to the exact, fully separated Poisson equation, or to a write that ignores the candidate way entirely and always evaluates one fixed historical mixture. The latter can have a triangular objective but then has not in general evaluated the present way. Nor does this prove that 356 follows this loop on its changing record. To retain both exact responses one must at least remove the offending pooling or weaken one of the requirements. An occupation multiplier can enforce balance, but stationarity of a linear multiplier is not a unique critic best response.
+
+### What must differ at birth
+
+A lack of favorable immediate acts does not logically force a particular birth belief. A program can have a hard-wired asymmetry, a tie convention or a prior over continuations. If all non-belief parts are common, including the objective and tie rules, **the birth information must distinguish laws requiring different commitments before their common record ends**. No statistic learned on that common record can do it. A prior merely assigning positive mass to change, to a good outcome, or to a high variance need not distinguish them. There is no universal numerical minimum without specifying the law class and loss tolerance.
+
+Here are two exact prices. Let $T>2$ be the life used in the comparison, not an agent schedule. There is one place and safe pay zero forever. The first payment on departure from safety has exactly the same law under both possibilities. Its time, including never, has the same distribution under both for a common birth. All comparisons below are among complete courses. The comparator knows its **prior law**, not the hidden outcome.
+
+**Reversible.** On departure, payment is a fair $+1$ or $-2$. In P that sign persists, in I it is fresh and independent on each use. The first departure also discloses which regime holds. This extra disclosure makes the two lower bounds attainable on the same course with the same first departure time. Here the first payment law is identical, the post-departure regime cue is different. Without that cue the two pure-prior lower bounds below still apply. With $n\ge1$ turns remaining including the first payment, the greatest expected total conditional on departure is $(n-2)/2$ under P and $-1/2$ under I. Indeed the initial mean is $-1/2$. Each later turn has maximal expected contribution $1/2$ under P, since the good half pays one and the bad half admits zero, and zero under I. The benchmarks are $A=(T-2)/2$ and zero. Relative to those two Bayes benchmarks, if $q$ is the common probability of ever departing,
+$$
+ R_P\ge A(1-q)+\tfrac12\mathbb E[(T-n)1_{\rm depart}],\qquad
+ R_I\ge q/2 . \tag{44}
+$$
+Thus a refusal can cost order $T$, and a false start costs at least a half unit when certain. For the mixed prior assigning mass $p$ to P the exact Bayes value with disclosure is $[p(T-1)-1]_+/2$, by averaging the conditional totals and taking their largest value including zero. The relevant distinction is on the **persistence** of consequences, even though the two first payoff distributions agree. A change of mass across $1/(T-1)$ changes the strict comparison. This is a value identity, not a mechanism for choosing acts.
+
+**Irreversible.** Departure pays $-c$ immediately with $c>0$, then binds every remaining turn to one stream. The stream pays $g>0$ or $-b<0$ according to a hidden regime. Write $H=T-1$ and $u(p)=pg-(1-p)b$ for the prior mean of the stream. Even the entire first departure row can be identical. The Bayes value for prior $p$ is $[Hu(p)-c]_+$ by conditioning on departure time. Consider two priors with $u=u(p_+)$, $v=u(p_-)$ for which $A=Hu-c>0$ and $B=c-Hv>0$. Neither prior need be certain of the regime. For the common-birth course put $w$ equal to the expected number of post-commitment turns, counting zero if no departure. It satisfies $0\le w\le Hq$. Then
+$$
+ \begin{aligned}
+ R_+&=A-wu+cq, & R_-&=cq-wv,\\
+ B R_+ + A R_- &= AB+c(u-v)(Hq-w) \ \ge AB. &&
+ \end{aligned}\tag{45}
+$$
+This prices delayed mistakes too, even if delaying a bad commitment makes it cheaper. Both wrong extremes can cost order $T$ for bounded pay and fixed $u>0>v$. In both (44) with $B=1/2$ and (45) the worst loss is at least $AB/(A+B)$. When external mixtures of whole courses are permitted for the comparison this bound is sharp by convexity of the two endpoint pay vectors. No such mixture is required or supplied as an agent. In the deterministic common-record case there is no random timing before departure. In (44) the best worst-case loss among deterministic courses is $\min(A,B)$ with the extra cue, while in (45) delay itself can trade off the costs.
+
+**Least birth information on this family.** The strict sides of the Bayes comparison form two equivalence classes, so one bit is sufficient to distinguish the optimal courses for a fixed life and this class. The one-turn payoff distribution does not contain it. For exact simultaneous optimality with both strict priors, the bit must be recoverable at birth up to null events. Quantitatively, let the birth signal have laws $P_+,P_-$, with a common program thereafter. Put $\delta=\operatorname{TV}(P_+,P_-)$. On the common submeasure of these laws, of mass $1-\delta$, apply the two-prior inequality conditional on each birth signal. This assumes the signal carries which prior applies but no additional within-prior information about the hidden outcome. The unmatched parts have nonnegative conditional regret. Hence
+$$
+             R_+/A+R_-/B\ge 1-\delta. \tag{46}
+$$
+This is sharp as a class bound by a signal that reveals the prior class on an independent fraction $\delta$ of lives and is identical otherwise. Arbitrarily small normalized losses on both sides require almost mutually singular birth information. For (44) any identical randomness in the safe record can be included in the conditioning. In the irreversible example both normalized prices remain meaningful as the life grows. These are lower bounds on prior mismatch. They do not assert that a known prior must be replaced by an optimistic one.
+
+**Rival before solving the signed version.** With the same slot count but allowing either sign, I expect the forward divergence to keep eigenvalues on both sides of a contiguous interval. The interval itself should be determined exactly by a scalar loss, and should give a simple measurable change of gain in the two-scale example.
+
+### A signed slot has an exact one-pass projection too
+
+Allow covariance $wI+U^T J U$ with $J$ diagonal in $\{+1,-1\}$ and positive final covariance. For ordered positive eigenvalues $v_1,\ldots,v_M$ of (43), the forward optimum with $k<M$ slots leaves $k$ directions at their own eigenvalues and sets the other $m=M-k$ to their common arithmetic mean. The optimal group to average is **a contiguous block in that order** minimizing
+$$
+          m\log\left(\frac{\sum_{i\in B}v_i}{m}\right)
+                      -\sum_{i\in B}\log v_i . \tag{47}
+$$
+The orientation argument above applies to the precision eigenvalues of every admissible approximation. For fixed background $w$, the excess cost of replacing $v$ by $w$ in twice the log score is $v/w-1-\log(v/w)$. It decreases up to $w$ and increases thereafter, so the smallest $m$ costs form a contiguous block with some resolution of ties. Free axes may each keep their exact value. Optimize the background for that block to get (47). Conversely all such blocks give feasible projections by taking signed corrections $v_i-w$ outside the block. Only $k+1$ block starts exist. Repeated background eigenvalues are counted by multiplicity. This is a finite algebraic minimization over the slot spectrum of the lived write. It needs no additional physical rows or act comparisons.
+
+For $M=3,k=1$ and the measured example, the one positive precision slot of 339 must retain one of the untouched axes by an arbitrary tie convention, averaging $2$ and $37/16$ to $69/32$ on the other two. The signed version retains the measured axis exactly and leaves its two untouched partners equal. For another unit-luck scalar measurement of the same direction with no intervening drift, the corresponding scalar gains are $69/101$ and $37/53$. The average conditional variance alone would give $3/7$. These gains describe the respective Gaussian reads, not exact inference in the unresolved mixture. The result identifies a change in the actual write implied by (42) and the enlarged slot family. There is no claim of greater lifetime pay from the forward score alone.
+
+[PartialOptima.lean](PartialOptima.lean) checks the fixed-row constancy theorem including its real-variable bound, two-precision discrepancy, mixture and excess variance algebra, the projected critic signs and strict-table contradiction, the birth identities, tradeoff, worst-case inequality and finite overlap bound. Conditional measure identities, matrix projection arguments, interpretation of the empirical rows and birth examples are by hand. No new learning run.
