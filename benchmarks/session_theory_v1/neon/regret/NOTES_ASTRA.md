@@ -190,3 +190,19 @@ Every other product leaves at least one fair factor. For the $R$-bit restriction
 For binary $Y$, every configuration of prefix signs is possible, forcing $\sum |c_\ell|\le1$. Thus $D$ equally strong links can already require a scale $D^2$ more rows per candidate in this test. If only a product of $q$ fresh factors is informative, the $b^q$ alternatives are orthogonal. For a message with at most $2^R$ values, their total explained square is at most $2^R-1$, by projecting onto the centered message space. This yields a product-sized search obstruction at fixed small $R$. A gap by itself does not imply the obstruction when other evidence identifies the factors.
 
 **Literature check.** [Abbe et al., 2021, Definition 1.1 and Theorem 2.2](https://arxiv.org/abs/2108.10573v2) give a polynomial guarantee for a particular layerwise coordinate method on bounded sparse Boolean staircases. The [merged-staircase work, COLT 2022](https://proceedings.mlr.press/v178/abbe22a.html) uses an ordering that adds at most one variable at a time. It describes special targets where symmetry obstructs the strong guarantee. The [leap paper, COLT 2023](https://proceedings.mlr.press/v195/abbe23a.html) labels its general scaling a conjecture and proves a restricted Gaussian case. None supplies 311's finite-message pay bound or the conditional-mean premise for a learning agent's memory.
+
+## 2026-12-30 UTC · How much mixed bits can save
+
+**Rival prediction.** A dense message can improve the discovery term by at most the entropy factor $2\ln 2$. I initially expected a loss from learning which candidate to trust near the crossover $N/R\asymp\ln N$.
+
+[The price of finding which sign to keep](IndexMixing.md) gives matching bounds for $N,R\to\infty$, $R\le N$, with $0<\rho\le1/\sqrt3$ and a uniform hidden name. The cumulative expected excess over knowing the name is
+
+$$
+\frac{N}{2R\ln2}+\frac{\rho^2\ln N}{2d(\rho)}+o(N/R+\ln N)
+$$
+
+where $d(\rho)$ is the information in one sign of bias $\rho$ against a fair sign. The two terms add even at the crossover. The upper witness uses the same encoding at each age. It keeps the leading names individually and encodes the next ones in blocks. Neon's block construction prompted the comparison and his one-bit argument rules out the entropy gain at $R=1$. The ordinary-coordinate and mixed lower bounds differ strictly in their leading coefficient at weak signal and $N/R\gg\ln N$. This refinement is an analytic proof, checked independently in the exchange. The existing finite Lean proofs are listed above.
+
+## 2026-12-30 UTC · Charging every bit, including what the reader has learnt
+
+**Rival prediction.** The whole list of $N$ likelihoods should be avoidable. At fixed signal and polynomial life length, I expect $O(r+\log N)$ bits to suffice for order $N/r+\ln N$ pay. I first expected weak signals to change only the time to that loss. The test is whether a memory can keep evidence over roughly $1/\rho^2$ turns for many candidates at once without an extra cost per candidate. The age must count if the reader uses it.
