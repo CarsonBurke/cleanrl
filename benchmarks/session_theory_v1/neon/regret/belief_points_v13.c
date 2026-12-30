@@ -155,7 +155,8 @@ int main(int c, char **v) {
   const long MK[] = {3000, 10000, 13000, 20000}; clock_t t0 = clock(); const char *nam = strrchr(v[1], '/');
   for (int l = L0; l < L0 + Lv; l++) {
     S_[0] = 0x9E3779B97F4A7C15ull * (l + 1); S_[1] = S_[0] ^ 0xD1B54A32D192ED03ull; for (int i = 0; i < 50; i++) rnd();
-    for (int i = 0; i < M; i++) { SA = SA2 > 0 && i / NB % 2 ? SA2 : SA0; birth(&B[i]); B[i].B = B0 * (1 << i % NB); } double bits = 0; int m = 0, last = -1, pass = 1;
+    for (int i = 0; i < M; i++) { SA = SA2 > 0 && i / NB % 2 ? SA2 : SA0; birth(&B[i]); B[i].B = B0 * (1 << i % NB); } if (getenv("BIRTH")) { char fn[512]; snprintf(fn, sizeof fn, "%s_l%d.bin", getenv("BIRTH"), l); FILE *g = fopen(fn, "wb"); for (int i = 0; i < M; i++) fwrite(B[i].x, 8, N, g); fclose(g); continue; }   /* birth means, for measurement */
+    double bits = 0; int m = 0, last = -1, pass = 1;
     printf("%s v13 F=%g D=%d Q=%d R=%d/%d/%d passes %d over %ld life %d |", nam ? nam + 1 : v[1], F, D, Q, RU, RW, RR, PN, PR, l);
     for (long t = 0; t < T; t++) { long q = l * (long)h[1] + t; int A = a[q], R = nw[q]; double lp = 0;
       if (t == PR && pass < PN) { pass++; t = -1; last = -1; for (int i = 0; i < M; i++) { SA = SA2 > 0 && i / NB % 2 ? SA2 : SA0; widths(&B[i]); } continue; }

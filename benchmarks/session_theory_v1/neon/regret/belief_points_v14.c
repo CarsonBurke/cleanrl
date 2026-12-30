@@ -5,7 +5,7 @@ gone only the positive part is left (exact reversal for one weight: SilentCurvat
 K_i = E d2 m_i / dtheta2 and J_i = E dm_i / dtheta, averages over the belief and not values at a point. Per step, with u = A m + c, g = B erf:
   J <- E g' (A J + m x dA + dc);  K <- E g' (A K + dA x J + J x dA) + E g'' Ju x Ju.
 v13's cloud already holds the products made within the step; what it lacks is the carried part G = E g' (A K). A report with mean score
-s_i for m_i then adds, to first order in G: Cov += Cov (sum s_i G_i) Cov; m_i's slope += G_i dmu; m_i's mean += (dmu' G_i dmu + tr G_i dCov) / 2;
+s_i for m_i then adds, to first order in G: Cov += Cov (sum s_i G_i) Cov (applied as a linear map of the weights); m_i's slope += G_i dmu; m_i's mean += (dmu' G_i dmu + tr G_i dCov) / 2;
 and J += K dmu. Each addition averages to zero over the learner's own forecast, so total width is kept as in v13. BEND=0 gives v13.
 BEND=1 is the learner; env VER=i runs birth i alone and prints its own loss (births are independent, so the mixture follows afterwards).
 Below, text of v13.
@@ -183,6 +183,9 @@ static double bent(bel *b, int o, int k0, int K, int y) {
   for (int k = 0; k < N; k++) for (int l = 0; l < W_; l++) C[k * W_ + l] = P[k * N + D + l];
   static float *Z, *Ct; if (!Z) { Z = malloc(4L * N * N); Ct = malloc(4L * N * W_); } for (int k = 0; k < N; k++) for (int l = 0; l < W_; l++) Ct[(long)l * N + k] = C[k * W_ + l];
   mul(CS, C, S, N, W_, W_); mul(Z, CS, Ct, N, W_, N);
+  /* the report's stretch as a linear map, theta <- theta + Cov S (theta - mean) / 2: covariance stays one; + Cov S Cov S Cov / 4 beyond first order */
+  static float *Zt, *St, *Q4; if (!Zt) { Zt = malloc(4L * N * W_); St = malloc(4L * W_ * N); Q4 = malloc(4L * N * N); } for (int k = 0; k < N; k++) for (int l = 0; l < W_; l++) { Zt[k * W_ + l] = Z[k * N + D + l]; St[(long)l * N + k] = CS[k * W_ + l]; }
+  mul(Q4, Zt, St, N, W_, N); for (long k = 0; k < (long)N * N; k++) Z[k] += .25f * Q4[k];
   for (int k = 0; k < N; k++) for (int l = 0; l <= k; l++) P[l * N + k] = P[k * N + l] += .5 * ((double)Z[k * N + l] + Z[l * N + k]);
   for (int k = 0; k < N; k++) if (!(P[k * N + k] > 0)) { bad++; break; }
   return lp;
