@@ -205,6 +205,80 @@ Lead's confound hypothesis (`e00df04f`): `V_pool` climbs from `0` early in life 
    - **Nothing in the discounted LSTD fit does!** In `free` / `b3_shared`, the learnt contrast `contr[0]` is pinned by the hand-chosen discount reach $\frac{g}{S(1-g)}$ (`+.83` at `S=6 g=.9`, `+.18` at `S=60 g=.9`, `+1.89` at `S=60 g=.99`) and stays nonzero at $t = T - 1$ even when 0 turns remain.
    - Only an explicit remaining-life anchor $G(0, w) = 0$ (as in Item 1/20, scaling horizon-free rate yield $y$ by remaining turns $L - 1 \to 0$) sends it to 0 at end-of-life — and `c2_avghor` shows that multiplying noisy lived $\hat y$ by $L$ directly fails without variance control (open problem: how to price finite remaining life without either a fixed discount $g$ or $L$-amplified noise in $\Delta\rho$).
 
+---
+
+## 6. Joining with 339/340 Memory (`u = x' A^-1 x`) and Determinism / No-Go Ablation (`6303edbb`)
+
+### 6.1 Pre-registered Rival Predictions (Written Before Launching Any Run)
+1. **Part 1a — `S=60` tables (`join_table_u_v1.py`, `g=.9` & `.99`, smooth polynomial `f(u) = c_1 ũ + c_2 ũ^2 + c_3 ũ^3` with shared intercept `c_0`, all from `0`, `ũ = u/u_0`):**
+   - *Full `A`:* Smooth `f(u)` matches or slightly beats the 6 count bins (`b3_shared`: `.721 / .736`), hitting `~.725–.735` at `g=.9` and `~.735–.745` at `g=.99`, and beats `u_scram` decisively.
+   - *339 harmonic drop (`r = 6, 20, 60` of `M = 180`):* **Negative rival prediction.** On `M = 180` orthogonal table entries, `r = 6` or `20` collapses the 160+ dropped pairs onto the same background `1/a`, so the `u`-read gain will shrink sharply or die (`r = 6, 20` losing most of the `+.056/.072` gain; `r = 60` partial survival `+.02–.03`).
+2. **Part 1b — Shared-feature linear MDP (`join_linear_u_v1.py`, `S=24, A=8, M=12` features, `g=.9`, `T=2000`):**
+   - *Full `A`:* Smooth `f(u)` (`u = phi' A^-1 phi`) strictly beats both `base_full` ($\ge +.02$) and per-pair count bins `bins_full` (sharing features across actions eliminates false novelty on already-identified acts), and beats `u_scram`.
+   - *339 harmonic drop (`r = 0, 2, 4, 6` of `M = 12`):* Unlike the `M=180` table, `r = 4` and `r = 6` survive (retaining $> 70\%$ of full `A`'s gain over `base_r`), whereas `r = 0` (isotropic `a I`) loses the `u`-gain.
+3. **Part 2 — Determinism & No-Go (`join_nogo_det_v1.py`):**
+   - *`S=60` (`R ~ N(0,1)`), fixed-order ties + stochastic `P`:* Gain survives $\ge 85\%$ intact (variation comes from `R(s,0)` sign and magnitude, not tie-break luck).
+   - *`S=60` (`R ~ N(0,1)`), fixed-order ties + certain `P`:* Both `base` and `u_poly` rise; `u_poly` still gains $\ge +.04$ over `base` (does not rely on unlucky landings).
+   - *`S=60` (`R ~ U[0.5, 1.5]`), fixed-order ties + certain `P` (no negative-reward switching, no tie luck, no landing luck):* `u_poly` still wakes up and gains $\ge +.04$ over `base`, because `R(s,0) > 0` lifts `V` above `0` and teaches `f(u_high) > 0` exceeding low-`R` states.
+   - *Astra's 0-trap body (`r = s - a^2/2`, `E[s'|a] = b*a`):* **Exact no-go holds** — from `0` everywhere with fixed-order ties, `a_t ≡ 0` and `f(u) ≡ 0` for life (loses `b^2/2` per turn).
+
+### 6.2 Results of Joining with 339/340 Memory (`u = x' A^-1 x`) and Determinism / No-Go Ablation (`mlq` jobs `51091`, `51092`, `51093`, CUDA)
+
+#### Part 1a — `S=60` Tables (`join_table_u_v1.py`, job `51091`, `A=3, M=180, n=50, T=2000`, greedy)
+
+| Method (`T=2000`) | `g=0.90` pay | `Δfull` (`g=.9`) | `g=0.99` pay | `Δfull` (`g=.99`) | Pure `u`-gain (`u_r - base_r`) |
+|---|---|---|---|---|---|
+| `base_full` (EB neutral) | `.6656 ± .0111` | `0` | `.6641 ± .0111` | `0` | — |
+| `bins_full` (`b3_shared`) | **`.7212 ± .0162`** | `+.0556 ± .0092` | **`.7358 ± .0126`** | `+.0717 ± .0087` | — |
+| `u_full` (`u = k_p/(c+k_p)`) | `.7014 ± .0132` | `+.0358 ± .0066` | `.6689 ± .0198` | `+.0047 ± .0192` | `+.0358` / `+.0047` |
+| `u_scram` (scrambled `u`) | `.6655 ± .0112` | `-.0001 ± .0068` | `.6585 ± .0099` | `-.0056 ± .0079` | `-.0001` / `-.0056` |
+| `base_r6` / `u_r6` (339 drop) | `.6982` / `.7021` | `+.0326` / `+.0365` | `.7024` / `.7092` | `+.0382` / `+.0451` | `+.0039` / `+.0068` |
+| `base_r20` / `u_r20` (339 drop) | `.6918` / `.6998` | `+.0262` / `+.0342` | `.6980` / `.7110` | `+.0339` / `+.0469` | `+.0080` / `+.0130` |
+| `base_r60` / `u_r60` (339 drop) | `.6823` / `.6969` | `+.0167` / `+.0313` | `.6832` / **`.7182`** | `+.0190` / `+.0540` | `+.0146` / `+.0350` |
+
+- **Prediction 1a (full `A`) FAILED to match bins:** Smooth cubic `f(u)` beat `u_scram` (`-.0001` / `-.0056`) cleanly at `g=0.90` (`+.0358`, $5.4\sigma$), **but** trailed `bins_full` by `-.020` at `g=0.90` and collapsed to `+.0047 ± .0192` (`-.067` behind bins) at `g=0.99`.
+  - *Why:* Under Dirichlet(`0.3`) transitions on `S=60`, empirical-Bayes `k_p ≈ 18` makes `u = k_p / (c + k_p)` squeeze `c=0` (`1.00`) and `c=1` (`0.947`) within 5%, so a low-degree polynomial cannot resolve the sharp `c=0 → c=1` cliff of noiseless rewards (whereas in 339 drop with fixed `a_0 = 1.0`, `u(0)=1.0` vs `u(1)=0.5`, which is why `u_r60` at `g=0.99` beat `u_full` by `+.049`!).
+- **Prediction 1a (339 drop) HELD:** Separating `u_r - base_r` from `base_r`'s own lift (growing background `a_bg` from `1 → 9.1` slows early greedy lock-in by `+.033–.038`), small `r` (`r=6`: `+.004 / +.007`, `r=20`: `+.008 / +.013`) loses most of the `u`-read gain on `M=180` orthogonal pairs, while `r=60` retains `+.015` (`g=.9`) and `+.035` (`g=.99`).
+
+#### Part 1b — Shared-Feature Linear MDP (`join_linear_u_v1.py`, job `51092`, `S=24, A=8 [SA=192], M=12` Dir(0.5) features, `n=50, T=2000`, `opt=1.0701`)
+
+| Method (`T=2000`) | `g=0.90` pay | `Δbase` (`g=.9`) | `g=0.99` pay | `Δbase` (`g=.99`) | Pure `u`-gain (`u_r - base_r`) |
+|---|---|---|---|---|---|
+| `base_full` (340 full `A`) | `1.0464 ± .1035` | `0` | `1.0448 ± .1034` | `0` | — |
+| `bins_full` (per-pair counts) | `1.0221 ± .1021` | `-.0243 ± .0030` | `.8581 ± .0924` | `-.1866 ± .0183` | — |
+| `u_full` (`u = phi' A^-1 phi`) | **`1.0492 ± .1040`** | `+.0028 ± .0013` | `1.0295 ± .1025` | `-.0152 ± .0029` | `+.0028` / `-.0152` |
+| `u_scram` (scrambled `u`) | `1.0448 ± .1031` | `-.0016 ± .0013` | `1.0148 ± .0986` | `-.0299 ± .0058` | `-.0016` / `-.0299` |
+| `base_r0` / `u_r0` (`a I`) | `1.0111` / `1.0156` | `-.0353` / `-.0309` | `1.0084` / `1.0097` | `-.0363` / `-.0351` | `+.0045` / `+.0013` |
+| `base_r2` / `u_r2` | `1.0341` / `1.0390` | `-.0123` / `-.0074` | `1.0335` / `1.0232` | `-.0112` / `-.0215` | `+.0049` / `-.0103` |
+| `base_r4` / `u_r4` | `1.0392` / `1.0433` | `-.0072` / `-.0031` | `1.0398` / `1.0265` | `-.0049` / `-.0183` | `+.0041` / `-.0133` |
+| `base_r6` / `u_r6` | `1.0418` / `1.0456` | `-.0046` / `-.0008` | `1.0417` / `1.0281` | `-.0031` / `-.0167` | `+.0038` / `-.0136` |
+
+- **Prediction 1b — MIXED (beats bins decisively, small gain at `g=.9`, FAILED at `g=.99`):**
+  - Per-pair count bins hurt catastrophically (`-.0243`, $-8\sigma$ at `g=.9`; `-.1866`, $-10\sigma$ at `g=.99`) because they treat already-identified actions as novel. Smooth `f(u)` crushed `bins_full` by `+.0271` (`g=.9`) and `+.1714` (`g=.99`) and beat `u_scram` (`+.0044` / `+.0147`).
+  - Over `base_full` (which already sits at `1.046` vs `1.070` opt, leaving only `.024` headroom because 12 shared features identify quickly), `u_full` gained a small `+.0028 ± .0013` at `g=0.90` (and survived 339 drop across `r=0,2,4,6` with `+.0038` to `+.0049`, letting `u_r6` match `base_full` at half slots; even `r=0` gained `+.0045` from `||phi||^2 / a_bg` norm variation!).
+  - At `g=0.99`, `u_full` **failed** (`-.0152 ± .0029`, losing `-.242` at `t=100` from inflated `w=[+7.1,+0.25,-0.02]` over-exploring once the 12 features were already identified) — the exact same `g=.99` over-pricing of late-life uncertainty across every `r`.
+
+#### Part 2 — Determinism & No-Go Ablation (`join_nogo_det_v1.py`, job `51093`, `S=60, A=3, n=50, T=2000` + Astra 0-trap body)
+
+| Regime (`T=2000`) | `base` pay (`tried`) | `u_poly` pay (`tried`) | `Δbase` | Median `w = [c1, c2, c3, c0]` |
+|---|---|---|---|---|
+| `1_rand_stoch` (`g=.9`, rand ties, stoch `P`) | `.6656` (`.60`) | `.7014` (`.65`) | `+.0358 ± .0066` | `[-.03, -.00, +.11, +.01]` |
+| `2_fix_stoch` (`g=.9`, fixed ties, stoch `P`) | `.6680` (`.60`) | `.7005` (`.65`) | `+.0324 ± .0060` | `[-.12, -.04, +.22, +.08]` |
+| `3_fix_detP` (`g=.9`, fixed ties, **certain `P`**) | `.5657` (`.11`) | `.6646` (`.15`) | **`+.0989 ± .0484`** | `[+.42, +.13, -.02, +.01]` |
+| `4_fix_detP_R+` (`g=.9`, fixed ties, certain `P`, **all-pos `R~U[.5,1.5]`**) | `.9750` (`.05`) | **`1.1262`** (`.39`) | **`+.1512 ± .0341`** ($4.4\sigma$) | `[+3.76, +2.46, +1.83, +.05]` |
+| `5_fix_detP_99` (`g=.99`, fixed ties, certain `P`, `R~N(0,1)`) | `.6101` (`.11`) | `.3152` (`.19`) | **`-.2949 ± .0965`** | `[+.77, -1.44, -1.88, +1.16]` |
+
+- **First variation does NOT depend on tie-breaks or unlucky landings (Predictions 2a–2c HELD at `g=.9`):**
+  - Fixing tie order kept **91%** of the gain (`+.0324` vs `+.0358`).
+  - Making landings certain nearly **tripled** the gain (`+.0989 ± .0484`, though with larger across-seed variance because deterministic graphs trap `base` on short cycles, `tried=.11`).
+  - Removing negative-reward switching too (`4_fix_detP_R+`, `R ~ U[0.5, 1.5]`, fixed ties, certain `P`) gave the **largest** gain of all: `+.1512 ± .0341` ($4.4\sigma$), lifting action coverage from `5%` (`base` stuck forever on `a=0`!) to `39%` (`u_poly`). The first variation comes purely from `R(s,0) > 0` lifting `V` above `0`, teaching `f(u_high) > 0` across states!
+- **Cubic collinearity failure on deterministic `P` at `g=.99` (`5_fix_detP_99`, FAILED):** `u_poly` crashed by **`-.2949 ± .0965`**. Because landings are certain, EB drives `k_p → 1e-3`, collapsing `u = k_p/(c+k_p)` onto two points `{0.001, 1.000}`; fitting 3 powers `[u, u^2, u^3]` + intercept to a 2-point support becomes ill-conditioned and flips `f(1) < 0` (`+.77 - 1.44 - 1.88 = -2.55`).
+- **Astra's 0-trap no-go (`r = s - a^2/2, E[s'|a] = 0.8 a`, `a ∈ {-1, 0, +1}`, true average opt `b - 0.5 = +0.30`):**
+  - *Exact no-go:* Whenever the default greedy act `a=0` produces zero TD surprise (from rest `s_0=0`, or whenever the known reward `s - a^2/2` is not initialized at `0`), `delta_t ≡ 0` and `w_lstd ≡ 0` identically for life (`a_t ≡ 0`, `0/2000` nonzero acts, losing `+0.30`/turn).
+  - *Code run starting from `s_0 = +1` with unknown `r`-slope (`m=0`):* Even with that free `delta_1 = +1` shock, `stoch=False` still trapped at `0` for life (`nonzero_acts = 1/2000`, `mean_pay = -0.0002` vs `+0.30` opt). `stoch=True` escaped (`1988/2000`, `mean_pay = +0.2920`) **only** because random `s = ±1` landings plus unknown `m[1,0]` injected `delta = ±1` shocks that happened to exceed `0.5` on `u([s,±1]) > u([s,0])`. Lead's no-go stands: **from 0 everywhere, without a nonzero initial `delta` on the default path (such as `R(s,0) ≠ 0` lifting `V` above `0`), lived-pay `f(u)` stays `0` forever.**
+
+
+
 
 
 
