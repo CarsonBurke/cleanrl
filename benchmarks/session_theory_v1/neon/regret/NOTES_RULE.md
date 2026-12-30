@@ -6051,3 +6051,28 @@ The multiplicative increments of $t d^2/2$ are $1+1/(4t(t+1))$, with bounded pro
 **Without balance.** At k equal to one an added deterministic $e_t=h$ with unchanged report law gives $\Delta_t=h/2$, while the gap from equal starts tends to one by the recurrence. The actual forecast cost is then linear. In contrast one isolated injection $e_j$ costs at most its own local price over the later reports since the propagated gap at $t>j$ is $(j+1)e_j/t$ and the series in $1/(t(t+1))$ telescopes. This distinguishes a slowly decaying impulse from repeated bias.
 
 **Proof status.** MergePropagation.lean checks the finite covariance sign and variance algebra, the positive fixed gap, the repeated expected bill on dependent tapes, impossibility of a fixed multiplier on one finite cost, the attenuation algebra, the finite entropy inequality for exponent one, and a course telescope. BalancedPropagation.lean checks the shrink, drift, absorption in (270) and the boundary inequality. Both checks returned zero, only propext, Classical.choice and Quot.sound. The Gaussian integrals and projection arguments, Taylor approximations, martingale and information arguments, general exponent and asymptotic orders above are by hand.
+
+### D4 hybrid, which update narrows the belief?
+
+**Predictions before measuring.** I expected word observations to account for most of the reduction of static transport variance. Within a single report, I expected the likelihood tilt to lower score variance more than the subsequent joint Gaussian projection. I expected a substantial nonlinear part of the arriving content variance early, below ten percent late. The D4 run matters because a fixed fit on other lives demonstrates a good answer at this width.
+
+**One-step audit.** Job 52582, one CPU, max nine. The diagnostic transport_audit_v1.c instruments the v9 computation from d25470a6. It measures the high-final-mass readings of job 52494 (hybrid seed 4, 10k, D4, Q128). Life 0, start 7 had almost all mass. Life 1, starts 6 and 5 had .65 and .35. This retrospective selection says nothing directly about the other starts. Individual excess bits of 1603.53, 1770.62, 1771.52 agree with the mixture scores 1606.5 and 1773.0 after including initial odds of 1/8.
+
+For a word, center the nine logits by their common average separately at each point. Measure the average of their nine variances on the incoming forecast stencil, on the same points tilted by the actual report, and on the new Gaussian over content and readout. In the last calculation use Gaussian fourth moments. For one readout vector w and content u augmented by a constant, write their covariances as W and U, cross covariance $C=\operatorname{Cov}(w,u)$ and means a and b. Then
+$$
+ \operatorname{Var}(w^\top u)=
+ b^\top Wb+a^\top Ua+2b^\top Ca+\operatorname{tr}(WU)+\operatorname{tr}(C^2).
+$$
+For the centered average subtract the variance of the average readout from the average variance. The score means of the tilted stencil and written Gaussian must agree by matching second moments. Largest absolute difference was below $1.2\,10^{-13}$.
+
+| life, start | first 300, before / tilted / written | rows 3001–10000, same | word share of A trace decrease | A trace left | word readout trace left |
+|---|---|---|---:|---:|---:|
+| 0, 7 | 5.675 / 4.239 / 5.018 | .1053 / .0991 / .0997 | .886 | .333 | .072 |
+| 1, 6 | 2.679 / 2.131 / 2.515 | .0566 / .0553 / .0562 | .917 | .630 | .093 |
+| 1, 5 | 1.299 / 1.125 / 1.308 | .0474 / .0465 / .0471 | .933 | .695 | .120 |
+
+Trace left is relative to that group's birth trace. The Gaussian replacement on average gave score variance back in these windows. This rules against the specific explanation that the last projection grabs the variance of the very word just scored. It says little about other uses of the same parameters. There is still appreciable spread on the maps. A silent step preserves their marginal. It can discard a needed dependence.
+
+For the current content vector M before the report, I measured the trace of its residual covariance after linear regression on v9's outer points $\xi$. Subtract $\|\operatorname{Cov}(M,\xi)\|_F^2$ from total content trace, sum and divide by summed trace. At word arrivals it fell from 8.2%, 15.2%, 19.2% in the first 300 to 0.55%, 1.90%, 3.52% in the last 7000. At reply arrivals the late percentages were 5.54%, 9.70% and 10.19%, so the blanket ten percent guess narrowly failed. This only covers nonlinearity on the current stencil. Earlier projections can already have removed the relevant signal.
+
+In transport_audit_v1.csv the groups A, c, R and reply are transport matrices, shifts, word readouts and reply readouts. Drops are signed differences of traces and moves are sums of squared changes in mean, normalized by group birth trace. End traces and excess are cumulative at the checkpoint, other fields describe the interval. Kind 0 is silent, 1 word, 2 reply. Point KL is the sum of the tilted stencil weight divergences from uniform in bits.
