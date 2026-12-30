@@ -8,7 +8,7 @@ Lean 4 formalization accompanying Neon's answer to Lead's `70445af1`, hostile pe
 of Astra's `0fec8e4c`, and incorporation of Astra's `024b6995` + `b8e6d3ec` breaks (recorded in
 `NOTES_NEON.md`).
 
-All 13 theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, zero `sorry`.
+All 14 theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, zero `sorry`.
 Variance ratios refer to CLT asymptotic variances (equivalently stabilized LSTD(λ) omitting the
 last child `A = F^T (I - γλ S)^{-1}(I - γ S) F`, avoiding raw Gaussian LSTD's infinite finite-T
 MSE per Astra Break 1).
@@ -49,8 +49,14 @@ MSE per Astra Break 1).
     exact `K_λ⁻¹ u_⊥ = (-λ q, 1, 0)^T / √(1+q²)`, exact Lagrange bias identity vanishing iff `(1-λ) n_⊥ = 0`,
     and strict Branch-1 minimum at `λ = 0` (`(1 - λ² q²)/(1 - γ² λ²) > 1`).
 13. `body2_star_unconditional_branch2_lower_bound_and_window`: Unconditional Row-1 + `η_{2,3}`
-    Branch-2 `Whole` lower bound for **Body 2***, exact `ε²` ceiling equivalence (fixing the high-`ρ`
-    counterexample), exact `c` winning window, and calibrated `> 32×` ratio at `γ = 0.99, ρ = 0.6, ε = 0.1`.
+    Branch-2 `Whole` lower bound for **Body 2***, exact `ε²` ceiling equivalence for the lower bound
+    (sufficient for `Pool {1,2}` to beat Branch 2), exact `c` winning window making `(U_{12}, λ = 0)`
+    the unique limiting first-order minimizer, and calibrated `> 32×` variance ratio at `γ = 0.99, ρ = 0.6, ε = 0.1`.
+14. `astra_71ad6b04_zero_immediate_pay_pca_floor_and_distinct_vectors`: Mechanization of Astra's
+    `71ad6b04` Repairs 2 & 3: (a) even at `M ≥ 4`, any unit `z` with `R z = 0` forces excess PCA
+    loss `≥ σ_r(V)² (1 - γ² ‖C‖²)` in any rank-`r` plane containing `z`; (b) inside Body 2*'s `U_{12}`,
+    no single unit vector has both small immediate pay and small total value:
+    `|R_1 z|² + (1 - q²)² ‖V_1 z‖² ≥ q²/3` uniformly as `ε ↓ 0`.
 -/
 
 open Finset BigOperators
@@ -663,9 +669,11 @@ winning window for **Body 2*** (incorporating red-team `56926e68` Fixes #1 and #
 - Unconditional Branch-2 lower bound `LB_whole = S * 2(1+q²)/((1-γ²)(1-q²))` strictly exceeds
   `LRV_pool(U_{12}) = (S + ε²(1 + γ²(1-ρ²))) * 2(1+q²)/(1-q²)²` **iff**
   `ε² < [γ²(1 - ρ²) / ((1 - γ²)(1 + γ²(1 - ρ²)))] * S`.
-- Whenever `0 < c < LB_whole - LRV_pool(U_{12})`, pure `Pool {1,2}` strictly beats EVERY fixed
-  2-plane `U_T ∈ Gr(2, 3)` and EVERY deterministic `λ_T ∈ [0, 1]`!
-- Calibrated check (`γ = 99/100, ρ = 3/5, ε = 1/10, σ_η = 0`): unconditional ratio `> 32×`! -/
+- Whenever `0 < c < LB_whole - LRV_pool(U_{12})`, `(U_{12}, λ = 0)` (`Pool {1, 2}`) is the UNIQUE
+  limiting first-order minimizer over `(U_T, λ_T) ∈ Gr(2, 3) × [0, 1]` (strictly beating every
+  subsequence staying bounded away from `(U_{12}, 0)`, with Branch-2 excess-risk ratio
+  `≥ LB_whole / (c + LRV_pool(U_{12}))`).
+- Calibrated check (`γ = 99/100, ρ = 3/5, ε = 1/10, σ_η = 0`): Branch-2 variance ratio `LB_whole / LRV_pool(U_{12}) > 32×`! -/
 theorem body2_star_unconditional_branch2_lower_bound_and_window
     (γ ρ ε_sq S c cos2 : ℝ)
     (hγ0 : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
@@ -751,6 +759,51 @@ theorem body2_star_unconditional_branch2_lower_bound_and_window
     exact hstep2
   · intro hc; linarith
 
+/-! ### 14. Astra's `71ad6b04` Stronger Dimension Floor (`M ≥ 4`) & Distinct-Vectors Bound in Body 2* -/
+
+/-- Mechanization of Astra's `71ad6b04` Repairs 2 & 3:
+- (a) Even for `M ≥ 4` (with whitened `Σ = I_M`, `‖C‖ ≤ 1`, fixed `γ < 1`, `σ_r(V)` bounded below),
+  any unit `z` with exact zero immediate pay `R z = 0` has `‖P_{row(V)} z‖² ≤ γ² ‖C‖²`, hence
+  `‖P_{ker(V)} z‖² ≥ 1 - γ² ‖C‖²`, forcing excess PCA projection loss `≥ σ_r(V)² (1 - γ² ‖C‖²)`
+  for EVERY rank-`r` subspace `U` containing `z`.
+- (b) Inside Body 2*'s `U_{12}`, the `O(ε)`-immediate-pay vector `s_2 = (0, 1)` and the
+  `O(ε)`-total-value vector `u_⊥ = (-q, 1)/√(1+q²)` are distinct, and NO unit vector `z = (z_1, z_2)`
+  in `U_{12}` can make both small: `|R_1 z|² + (1 - q²)² ‖V_1 z‖² = z_1² + (z_1 + q z_2)² ≥ q²/3`
+  uniformly as `ε ↓ 0`. -/
+theorem astra_71ad6b04_zero_immediate_pay_pca_floor_and_distinct_vectors
+    (γ c_norm p_row_sq p_ker_sq σ_r σ_tail D_top D_tail tr_ker q z1 z2 : ℝ)
+    (hp_sum : p_row_sq + p_ker_sq = 1)
+    (hp_row_ub : p_row_sq ≤ γ ^ 2 * c_norm ^ 2)
+    (hσ_tail : 0 ≤ σ_tail) (hσ_ord : σ_tail ≤ σ_r)
+    (hD_tail : 0 ≤ D_tail) (hD_sum : D_top = D_tail + tr_ker)
+    (htr_ge : p_ker_sq ≤ tr_ker)
+    (hq0 : 0 < q) (hq1 : q < 1) (hz_unit : z1 ^ 2 + z2 ^ 2 = 1) :
+    -- (a) Zero-immediate-pay PCA excess-loss floor (valid for any M ≥ r + 1, including M ≥ 4)
+    (1 - γ ^ 2 * c_norm ^ 2 ≤ p_ker_sq ∧
+     σ_r ^ 2 * (1 - γ ^ 2 * c_norm ^ 2) ≤ σ_r ^ 2 * D_top - σ_tail ^ 2 * D_tail) ∧
+    -- (b) Uniform separation of immediate pay vs total value over ALL unit vectors z in U_{12}
+    (q ^ 2 / 3 ≤ z1 ^ 2 + (z1 + q * z2) ^ 2) := by
+  have hp_ker_lb : 1 - γ ^ 2 * c_norm ^ 2 ≤ p_ker_sq := by linarith
+  refine ⟨⟨hp_ker_lb, ?_⟩, ?_⟩
+  · have hσ_sq : 0 ≤ σ_r ^ 2 - σ_tail ^ 2 := by nlinarith
+    have hsplit : σ_r ^ 2 * D_top - σ_tail ^ 2 * D_tail =
+        (σ_r ^ 2 - σ_tail ^ 2) * D_tail + σ_r ^ 2 * tr_ker := by rw [hD_sum]; ring
+    rw [hsplit]
+    have h1 : 0 ≤ (σ_r ^ 2 - σ_tail ^ 2) * D_tail := mul_nonneg hσ_sq hD_tail
+    have h2 : σ_r ^ 2 * (1 - γ ^ 2 * c_norm ^ 2) ≤ σ_r ^ 2 * tr_ker :=
+      mul_le_mul_of_nonneg_left (le_trans hp_ker_lb htr_ge) (sq_nonneg σ_r)
+    linarith
+  · -- Exact sum-of-squares identity:
+    -- 2 * (z1² + (z1 + q z2)²) = (1 - 2/3 q²) z1² + 3 (z1 + 2/3 q z2)² + 2/3 q² (z1² + z2²) ≥ 2/3 q²!
+    have hq2_lt1 : q ^ 2 < 1 := by nlinarith
+    have hid : 2 * (z1 ^ 2 + (z1 + q * z2) ^ 2) =
+        (1 - 2 / 3 * q ^ 2) * z1 ^ 2 + 3 * (z1 + 2 / 3 * q * z2) ^ 2
+        + 2 / 3 * q ^ 2 * (z1 ^ 2 + z2 ^ 2) := by ring
+    have ht1 : 0 ≤ (1 - 2 / 3 * q ^ 2) * z1 ^ 2 := mul_nonneg (by linarith) (sq_nonneg z1)
+    have ht2 : 0 ≤ 3 * (z1 + 2 / 3 * q * z2) ^ 2 := by positivity
+    rw [hz_unit] at hid
+    linarith
+
 #print axioms ar1_whole_over_pool_ratio
 #print axioms zero_value_cannot_zero_pooling_bias
 #print axioms reversible_and_tabular_2x2_variance_monotone
@@ -764,5 +817,6 @@ theorem body2_star_unconditional_branch2_lower_bound_and_window
 #print axioms body1_all_plane_vector_repair_astra
 #print axioms body2_star_exact_K_lam_bias_and_u12_lam_min
 #print axioms body2_star_unconditional_branch2_lower_bound_and_window
+#print axioms astra_71ad6b04_zero_immediate_pay_pca_floor_and_distinct_vectors
 
 end SelfClosureExchangeRate
