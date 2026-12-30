@@ -5044,3 +5044,144 @@ $$
 For $m=12,K=13,d=9$ this is 112,125 or .855 MiB. Two copies plus scratch are needed in the direct update. The corresponding packed all-subsets expression replaces 7 by $2^{K+1}-1$ and $4(K+1)-2$ by $(K+1)2^K-(K+1)$, giving 235,116,141 doubles per copy. At two fields per row, the seven-set form still costs about 2.92 million parent-by-coordinate contributions before sparsity, about 87 billion over 30k rows per life. These are operation counts only. For passive tokens, parent weights $p_i z_{ij}/p'_j$ form one common matrix. Applying it to face mass, face mass times conditional means, and face mass times each row's expected squared norm gives the v10 moment projection in bulk, after division by arriving face mass. This avoids recomputing source concentrations for each endpoint. Active rows still need their own conditioning.
 
 The v10 run is approximate beyond the product restriction. It matches row moments, drops very small endpoint and incoming-parent weights, and multiplies separate marginal maps and emissions in the acting read. In particular averaging a product conditional on current content need not equal multiplying the unconditional means. The source refits at intervals of $1+\lfloor t/50\rfloor$ despite the $0.5\%$ comment. These facts do not identify the cause of any particular locked life.
+
+### 398. Predictions before calculation
+
+1. Requiring the same role at all entries of a token should cost order $2\log_2 n$ per token under the proposed unit concentrations, instead of one bit. I expect the resulting recommendation to preserve high when it is never seen to fail for any possible number of observed sources, if read via the mean transition and losing high is genuinely bad. I expect a concentration scaled to the number of addresses to have a structural interpretation as a prior on the number of exceptions, but no unique concentration to follow from the likelihood.
+2. I expect no polynomial worst-case peak in a list of distinct predictive laws, even if the filter delays all unvisited choices and merges exact equivalents. I expect a smaller symbolic representation when many unresolved choices can be encoded as one conditional factor. The meaning of a merge is equality of predictions under future inputs, stronger than equality of the current content and of the next read.
+3. I predict an exact negative pruning correction to the log bill against any surviving path. The correction applies to forecasts scored before pruning and does not give a bound against a fixed true word law on the probability of dropping that path. The log cost on the actual record also cannot cover an unobserved comparison.
+
+**Rival for concentration.** I will ask for at most one extra bit over the model with one role throughout each token column on the entire table. Within symmetric Dirichlets I predict the largest such concentration gives about $.01$ per role at $12$ tokens and $13$ contents. This is an explicit prior balance between no exception and some exception. I expect transfer to pass the isolated threshold test after two or more distinct stays. Equal mass on the two events is a modeling assumption.
+
+**Peak rival.** I expect the exponential obstruction already on a string of distinct words in 391, even after all exact future-law merges and budgeted drops. A reading ending in an overwrite to a fresh name has a diagnostic pair of future probabilities for each earlier token. I will bound how much prior mass can disappear on the prefix by the number of collisions within each name's emission counts, rather than assuming that a life-wide pruning bound controls the final missing mass on each record.
+
+**Rival for the broader table.** I expect even integrating every unqueried entry leaves an exponential peak in a list of distinct conditional laws. On the first visit to each of a sequence of new symbols, its role still has the uniform distribution. A second occurrence from a fresh address uses a different entry but shares the inferred role propensity. I predict one can read the old stay/nonstay bits from these repeat probabilities when the number of distinct words is a small constant fraction of the vocabulary and the concentration is at most one.
+
+**Rival for a stronger bill.** I expect that even if the true reading is dropped there is a total variation bound over whole records under the common prior and policy, via the shared surviving subprobability measure. I expect no corresponding finite general log bound without a floor on the surviving predictions. I will check whether 391's half-count floor suffices without a factor $\log T$ per row.
+
+### Before v15
+
+I predict the anonymous injection will reduce the first token split from 13 to 3 and the first two-token peak from 169 to under 20. I do not expect a smaller **maximum** in a capped run. Resolving an old anonymous address and then splitting its outgoing edge can multiply the live count twice before pruning. I expect both room 100 and room 2,000 to bind early. My point prediction for 384 at room 100 is loss 95 at 10k (better than 108, still worse than 49 with 2,000). I expect swap to have a larger tail at small room. The exact forecast comparison should agree within $10^{-9}$ before pruning. I predict that the peak still grows exponentially. The likeliest **class** can change when represented by total mass instead of a single concrete table, so identical forecasts need not make the same acting choice.
+
+**Rival for the prior after v15.** Exchangeability alone should not force a unique prior. An exchangeable partition of destinations by token makes an overwrite emerge by repetition but should be actively wrong about identity after distinct inputs all stay. I expect a joint law that distinguishes an equality between the source and its assigned destination can learn both. A diffuse base with no reuse across symbols should put zero mass on many swaps. A global exchangeable partition should restore positive mass. I will price a concrete choice before treating that choice as inevitable.
+
+**Rival for recovery.** Constant-cost resurrection requires retaining enough evidence to reconstruct the discarded law, or a class in which the surviving states dominate it. A permanent fallback mixture can bound additional bits if computable. Without that sufficiency I expect no horizon-independent price for every old discarded reading, even with deterministic rows and no change.
+
+**Concrete unnamed rival.** Let the number of latent groups of inputs per token be geometric from one, with its probability of one chosen to make one group everywhere have probability one half. Each group gives a pointer either to the input or to an exchangeable global content. I predict a short code for both bodies and preservation of an untried high after two distinct low and unknown stays under the stated prior. The two slots are a way of encoding whether the output is bound to the input. There is no token-named slot.
+
+### 402. Predictions before derivation
+
+I expect a stronger result than the proposed birth fee. When a comparator path is removed its normalized mass is no larger than the incoming mass of the new birth. Thus I predict **no** additional share fee after already paying for that path to date. There is a fresh within-segment code at every forced switch. A fixed external birth time still needs its entry price. The true starting content on the suffix can differ, and a fresh model must be able to describe that suffix. An exact mixture over ordinary unpruned segment learners seems false if the removal decision can depend on the reading. I expect the right law to be a filter with state-dependent resets. I predict the named anonymous form with reinjection at room 100 will improve the 384 median but will not confidently beat v16's 149 mean. I expect swap at room 100 to remain below 100 on average. My rival for selection is that no score on current mass alone can price two exact copies, while even a perfect score on current next-row laws cannot price an unseen act.
+
+**Rival for selection.** I predict no universal exact future KL based on the present record alone without an exposure assumption. However, I expect the reset law itself to give a common measure for **all** readings after transporting their current contents to start. The squared density overlap under that law should give a closed-form upper bound on future KL with no simulation, exact zero for pooled copies and a large cost for dropping a unique singular alternative. A raw moment bound may be dominated by nearly impossible completions. I will separate a bound against one deletion from what repeated projection can claim.
+
+### 398–401. What a deterministic entry costs
+
+Take one exchangeable role probability vector per token, Dirichlet$(a,a,a)$, and a permanent independent role conditional on it for each newly used source. The third role in v13 chooses uniformly outside the source and own destination. If source equals own, the first two roles coincide **in destination only**. A specified role at $n$ distinct sources costs
+$$
+ b_a(n)=\log_2 3+\sum_{j=1}^{n-1}\log_2\frac{j+3a}{j+a},\qquad n>0.   \tag{218}
+$$
+This is the negative log of $(a)_n/(3a)_n$. With $a=1$ the probability is $2/[(n+1)(n+2)]$. Under the v8 representation of 384 there are six possible boundary names including start. Pass, word 0, and both flags can each use six sources. Word 3 uses four. Four disclosure words use two each. Thus the sufficient role event costs $4b_1(6)+b_1(4)+4b_1(2)=33.4762$ bits in place of 9. If neither good label ever passes, the path need only specify four pass entries, reducing this to 32.5757. Requiring all 13 inputs of nine tokens even off support costs 60.4282. These are charges for particular role assignments, not lower bounds on the evidence of a predictive law.
+
+After $n$ distinct verified stays with no other roles, the next stay probability is $(n+a)/(n+3a)$, irrespective of repeats. With unit concentrations this is at most $5/7$ after the four non-high copies and $13/15$ even after twelve. The isolated comparison (173) requires over .97992 if mistakes all go to unknown, .98554 if all go to low. The .969 in 394 was a fitted **act threshold**, not the probability required. This test does not imply a lock in v13. An unused own name has its own value, both flags can act subsequently, and the selected table and its other facts need not be the ones in (173).
+
+One a priori choice of $a$ puts equal odds on every token having a constant role across its whole column versus at least one disagreement anywhere. Equivalently give at most one additional bit on every constant-role table relative to one uniform role per token, and take the largest $a$ satisfying this. Then $m[b_a(K)-\log_2 3]=1$, strictly increasing on the left for $K>1$ from zero to $m(K-1)\log_2 3$. At $m=12,K=13$ this gives $a=.00939451118$. The 384 charge above is 14.66475 bits. The first dissent after $n$ stays costs $\log_2[(n+3a)/a]$ for a specified different role before naming a destination. After one, two, four stays the total dissent probabilities are .018274, .009264, .004664. Choosing equal odds here is an assumption. It favors columns with no exceptions. Its run with another merge in 400 gave no evidence of superiority.
+
+### Survival, forecasting and the peak
+
+Write $z_t$ for forecast likelihood before deletion, $d_t$ for the fraction cut from the surviving list after scoring and $p_t$ for the normalized share of a fixed component. Include latent entries in the component even before they are accessed. For any surviving component of prior probability $\pi$ and successive likelihoods $\ell_t$,
+$$
+ p_{t+1}z_t(1-d_t)=p_t\ell_t,\qquad
+ \log_2\frac{\prod_t\ell_t}{\prod_t z_t}
+ =-\log_2\pi+\log_2 p_T+\sum_t\log_2(1-d_t).                          \tag{219}
+$$
+Thus no positive extra bits. A sufficient event of tables works if **all** its mass survives and its readings agree on these observed outcomes. If some descendants were lost, use only the surviving prior mass. A fixed categorical truth also pays (202) within that component. SurvivorCode.path and bill prove the product and log bound in Lean. The event probability in PruneBudget averages over the specified prior including any integrated emission parameters. A fixed table and fixed emission parameters are a different experiment.
+
+On a common actor's records, let $S$ be the subprobability of paths whose reading survives, $P$ the full law and $Q$ the prequential pruned law. Then $S\le P$ and $S(h)=Q(h)\prod_t(1-d_t(h))\le Q(h)$. With the lifetime budget, $\sum_h S(h)\ge1-\epsilon$, so whole-record total variation is at most $\epsilon$ by comparing any test in $[0,1]$ (SurvivorCode.common, both directions). An unconditional finite log bill needs support. In 391, on an arbitrary string there is at least one retained complete mask. Its prior is at least $2^{-m}$ and by (202) its integrated word likelihood dominates uniform word likelihood divided by the product of the count envelopes. Therefore even a lost truth costs at most $m+T\log_2 d+O(Kd\log(T+1))$ bits for fixed alphabet $d$ and $K$ names, plus a similar common flag charge if comparing to fixed flag parameters. The bad-event contribution in the prior average is at most $\epsilon$ times this worst case. Without a floor one missed atom can cost infinite log loss. None of this compares two different actors.
+
+**What can be merged exactly.** Two readings are predictively equivalent if the conditional laws of all finite future strings of observed rows coincide for every common sequence of inputs. The chain rule then covers any common history-dependent policy. The equivalence is closed under conditioning on a common positive-probability row. An equality of next reads alone is insufficient.
+
+For complete deterministic tables with half-count emissions this has a finite algebraic characterization. Index a direct sum by pairs of current states. Carry the constant, both tables' count coordinates and all monomials of degree at most two in them. For each observed word and flag, counts increment in known coordinates on each pair, hence substitution is a linear map on those monomials with a deterministic move of the pair index. Take the least invariant linear space containing the initial vector. Its dimension is at most $K^2\binom{2Kd+2}2$ with $d$ word choices and shared flag counts. Equivalence holds exactly when at every pair and word the linear functional
+$$
+        (c_{iw}+1/2)(N'_j+d/2)-(c'_{jw}+1/2)(N_i+d/2)
+$$
+vanishes on that space's local component. Indeed the space is spanned by the reached vectors, and every input has positive conditional word support. This is an existence criterion. No external record, learned-world training or hypothetical search is used by v15.
+
+For a partial table the criterion is equality of the mixtures over **persistent** completions. Grouping mass by complete predictive equivalence suffices, although different decompositions of one mixture may give the same law. Given a named content path, all addressed edges must be consistent on repeat visits. Conditional on that path, unused entries factor **by token** with each token's posterior role law. At source equal to own, the unique coincident entry can be integrated exactly by retaining both role-count possibilities weighted by the integrated column likelihood. This removes a binary branching for each such token. In general the exact sums are over the polynomial $\prod_{(i,j)}\sum_{h}p_h P(j\mid i,h)$ for the distinct addressed entries of a token. Integrate its monomials by the prior moments and take ratios for a new entry. No role is counted twice. Hence a list over paths alone is sufficient. It need not be small.
+
+### Lower bounds for explicit lists
+
+**Narrow class.** Use one word per row with alphabet $d\ge k\ge2$. Observe $k$ distinct words. For a mask let $c_t$ count earlier emissions at the issuing name. The likelihood relative to $d^{-k}$ is $\prod_t d/(d+2c_t)$. Since names are new whenever a word overwrites, a past emission at $s<t$ counts exactly when all bits from $s$ through $t-1$ kept. Thus $\mathbb E c_t<1$ under independent fair bits. The last bit is independent of this whole cost. At least one fourth of prior mass overwrites last and has $\sum_t c_t\le2k$. Call these masks good. Their relative likelihood is at least $\exp(-4k/d)$ by $\log(1+x)\le x$, including at every earlier prefix. No prefix relative likelihood exceeds one. Thus relative charges $d_t$ at each prefix remove at most $\exp(4k/d)d_t$ **prior** mass of good masks even if earlier removals changed the denominator.
+
+After the last overwrite the name is fresh. For any earlier $i$, immediately after another $i$ the probability of repeating $i$ is $3/(d+2)>1/d$ if $i$ keeps. If $i$ writes, its name has never emitted $i$, so this probability is at most $1/d$. Therefore distinct good masks require distinct predictive laws. This gives
+$$
+                   N_{\rm peak}\ \ge\ (1/4-e^4\epsilon)2^k.           \tag{220}
+$$
+Even before the last word, for $t<k$ the next probabilities above $1/d$ identify the suffix emitted by the current name, hence its last overwrite position $l$ (or no overwrite). Earlier bits $i<l$ are separated by the same repeat test: the current name has emitted at most $t-l\le d-2$ words, none equal to $i$. If there is a common binary flag effect required to keep, its fair bit halves the first term in (220). The single-word proof does not assert that 384 itself realizes these strings.
+
+NarrowPeak.lean uses $n=k-1$ free bits with the last fixed to overwrite. It proves the exact age and total-cost expectation bounds over all masks, the count of good masks, the relative likelihood floor and its prefix monotonicity, the prefix charging inequality, injectivity from the repeat probabilities, and (220) with those premises. By hand I identify the half-count code with that product, the filter's removal charges with the prefix premise, and the two actual repeat probabilities. This is a list bound, not a lower bound on symbolic encodings such as (206).
+
+**Predictions for the nameless run, before testing.** At 30k rows and rooms 100, 500, 2000, I predict 170, 90, 65 for 384 and 140, 95, 70 for swap. I expect at least 30 of 36 lives to pass at good in the second half on 384 at room 500, with a few bad tables left. The strongest rival is a preference for the single address at birth that keeps the whole population from ever splitting. For K I expect rare, unreachable edges to defeat nearest-neighbour transfer even in 384. For an unknown alphabet I expect fixed per-token simplicity and joint exchangeability to coexist, with no constant probability for simplicity of every finite prefix.
+
+
+**Wider class, by hand.** Even a terminal list of different predictive laws conditional on paths can be exponential. Take $d=D+1$ words, $D\ge20$, one start, $k=\lfloor D/10\rfloor$ and the first $k$ distinct words in order. Each new word's role is marginally uniform, independently. Use the symmetric Dirichlet with concentration per kind $0<a\le1$ or the seven sets. Let $z_t$ be the address after word $t$. For a future word $i>t$, $\Pr(z_t=i)\le1/(2D)$ by iterating $p'\le p/3+1/(3D)$. For $t\ge s$, $\Pr(z_t=z_{s-1})$ is at most its preceding value divided by three plus $1/(2D)$, counting an own hit with probability at most $1/(2D)$ before division by three. This gives $3^{-(t-s+1)}+3/(4D)$ as an upper bound. Hence $\mathbb E\sum_t c_t\le k/2+3k(k-1)/(8D)<.55k$. The chance of total cost above $2k$ is below .275. The chance any word is its own issuer is at most $k/(2D)$, the chance of reaching $k$ before the last word at most $k/(3D)$ by first hits. These conditions are determined before the last role. With probability at least .2 all hold in the good direction and the last role writes own.
+
+On that event address $k$ is fresh. For $i<k$, consider the repeat probability after one more $i$, minus $1/d$, divided by $3/(d+2)-1/d$. Destination $k$ scores one, all scores are at least $-k/D$ and at most one. Only $k$ and the original issuer of $i$ can score positive. An earlier stay gives a new stay probability at least half and score at least .45. After nonstay, stay is at most a quarter, own cannot help and other can hit either special address with probability at most $2/D$. Thus score is at most .35. For seven sets the repeated role has probability $11/14$, the other two $3/28$ each. Therefore each terminal predictive class fixes $k-1$ stay bits on the good event, so its good prior mass is at most $(2/3)^{k-1}$. The prefix argument of (220) gives
+$$
+      N_{\rm peak}\ge(.2-e^{.4}\epsilon)(3/2)^{k-1}.                  \tag{221}
+$$
+This assumes removal of paths and pooling of equal conditional laws. It does not cover a redecomposition into other basis laws. Nor is it a numerical result about 13 names.
+
+### Anonymous indices and the 402 return
+
+In v15 with $u$ unseen names and $b$ used anonymous indices, the unresolved injection is uniform. Score the word first. For a newly mentioned name, bind it to each index with mass $1/u$ or to none with mass $(u-b)/u$. Permute counts, both axes of links and current address together. Expand an untouched other address once with its multiplicity. Conditional symmetry proves these steps by induction. For $s$ named tokens so far and $t$ fields, a path-only list is bounded above by
+$\sum_{j=0}^t\binom tj(s+1)^{t-j}\mathrm{Bell}_{j,\le K-s-1}$,
+by choosing the positions occupied by anonymous addresses and partitioning them. This ignores table consistency. The actual implementation keeps role histories. The actor averages unresolved identities in the two fields without replacement inside the heaviest aggregate. This choice and the hard cap are shortcuts. A different aggregate can win from the heaviest individual. The cached approximate policy fit follows v13.
+
+Jobs 51971 and 52019 checked 1,920 quantities each against the uncut v13 sums on fixed strings, three priors, including forecasts and landing statistics. Worst discrepancy $1.21\,10^{-14}$. First two fresh fields reduced 170 to 18, five distinct fields 380,120 to 22,359. Jobs 51972–51977 used the seven sets and .001 budget, seeds 1–3 with 12 lives each. Losses are summed oracle action gaps. Peak before cutting at the three caps was 2,333 / 15,042 / 60,095. Binding and branching together can increase the peak. My 95 mean prediction for 384 at room 100 and 10k missed.
+
+|body|room|10k mean|30k mean|30k median|30k worst|
+|---|---:|---:|---:|---:|---:|
+|384|100|114.8|251.6|61.1|1487|
+|384|500|72.8|125.8|47.4|678|
+|384|2000|49.1|62.3|44.7|480|
+|swap|100|87.5|196.5|40.6|1533|
+|swap|500|52.6|96.8|39.6|1317|
+|swap|2000|41.8|62.9|37.5|820|
+
+**v16.** At each field, after scoring, all removed mass goes to one new reading with a blank table and word counts at start. The common flag fit continues. There are up to cap plus one readings. This is an exact adaptive mixture on histories with a survival test. Conditioning only on age generally does not give the unconstrained suffix posterior because the test selects its members.
+
+Track mass $p_t$ with likelihood $\ell_t$, mixture forecast $z_t$, posterior share $w_t=p_t\ell_t/z_t$. On survival use $d_t=w_t,e_t=1$. On removal let $d_t\ge w_t$ be the pool and $e_t$ the share of a compatible fresh event, so $p_{t+1}=d_te_t$. Then
+$$
+ \sum_t\log_2(\ell_t/z_t)=-\log_2 p_0+\log_2 p_T
+       -\sum_t\log_2 e_t-\sum_t\log_2(d_t/w_t).                       \tag{222}
+$$
+RebirthBill.step and course prove the step and upper bound in natural logs. When the tracked reading is removed, the pool pays for the transfer. There is no extra positive log inverse share fee. Every new segment pays its own prior and relearning costs, including all subsequent losses. A switch unrelated to the tracked share may instead need to pay for the pool. A comparator must be representable from the new start with positive prior, including mid-row starts. A finite full-support table can be relabelled accordingly. No bound here limits the number of segments or protects masses below floating-point range.
+
+For anonymous rebirth keep an unseen pool per reading starting at its own birth. Jobs 52027–52032 with one CPU, 36 lives per setting, 30k, seven sets and zero budget gave the following.
+
+|body|room|mean|median|worst|
+|---|---:|---:|---:|---:|
+|384|10|1050|623|7937|
+|384|100|156|64|654|
+|384|500|86.6|48|591|
+|swap|10|523|52|5372|
+|swap|100|86|44|1468|
+|swap|500|44.5|40|84|
+
+At room 100, of 808,450 births through row 29,900 on 384, 637,053 / 7,094 / 498 had a descendant after 2 / 20 / 200 fields. For swap it was 340,970 / 4,140 / 261 of 419,469. Final winners born after the first row were 8 and 12 of 36. Only .062% survived 100 rows on either body. This counts births equally. It cannot identify the useful births. No clear gain over v16.
+
+
+### A latent upper bound for selection and why I withdraw the nearest rule
+
+Transport each v16 reading to start by exchanging its current address and start in the complete table and word parameters. Keep token identities fixed. For the fresh prior $B$, write $f_i=d\mu_i/dB$ for the transported posterior of reading $i$. This exists since every table has positive mass and all word posteriors have densities. For common future inputs or a common adaptive actor and exact continuation, future rows are a channel of the same latent variable. For current weights $w$, proposed weights $v$ and fresh mass $\gamma>0$ with $\sum w=1=\gamma+\sum v$, let $\mu=\sum w_i\mu_i,\ \nu=\sum v_i\mu_i+\gamma B$. Then
+$$
+ D_2(P_\mu\Vert P_\nu)\le D_2(\mu\Vert\nu)
+ \le\log_2\left(1+{(w-v)'K(w-v)-\gamma^2\over\gamma}\right),
+ \quad K_{ij}=\int f_i f_j\,dB .                                      \tag{223}
+$$
+Here $D_2$ means KL in bits. Apply data processing, use Jensen to bound KL by log one plus chi squared, and lower bound the denominator by $\gamma B$. RebirthBill.density_bill proves the finite density inequality with natural logarithms. The integral and channel are by hand. With symmetric Dirichlet prior $\alpha$ each address contributes a factor
+$\mathrm{Beta}(\alpha+n_i+n_j)\mathrm{Beta}(\alpha)/[\mathrm{Beta}(\alpha+n_i)\mathrm{Beta}(\alpha+n_j)]$.
+Each token contributes the finite sum $\sum_c P_i(c)P_j(c)/B(c)$ over complete destination columns. The common flags cancel. An anonymous reading averages over all compatible injections. This is a one-compression bound. It does not add across approximate continuations.
+
+**Break on 384.** Two readings from the same start at the same field and now at the same address, with distinct visited destination tables, must disagree on their first path divergence. Thus $K_{ij}=0$. In particular let a pass at H be followed immediately by a replacement already known to map both H and U to U. One reading sends H to H on pass and one sends it to U. Assume identical remaining evidence, both flag entries already known and independent token columns as in v16. From now on under take alone, all forecasts coincide forever. Yet squared distance to the survivor is $K_{ii}+K_{jj}$ versus $K_{ii}-1$ to fresh. Moving a fraction $\eta$ from fresh toward $j$ adds $2\eta+\eta^2(K_{jj}-1)$ to the latter. Thus even partial nearest transfer rejects it. The record does not determine future exposure. If instead H pass occurs again without replacement and emissions differ, the two laws separate. No policy-independent equality can give both prices. The auxiliary v16 instrumentation (52085–87) was abandoned when a check failed. No empirical exclusion frequency is claimed. The support example alone rules out this transfer as a general criterion.
