@@ -6409,3 +6409,73 @@ $$
 Indeed the normalizer has zero first derivative and second derivative $(w^\top U)^2$. Completing the square gives $w=M^\top v$, hence the leading right singular direction of M, scaled by its singular value, and gain $\epsilon^2\sigma_1(M)^2/2$ to second order. It is a local statement about the exact joint law given a bank of candidate statistics and a fixed scalar read class. It does not give the bank, singular vectors or their repeated update for free. The price of storing those vectors is additional unless they are known shared structure.
 
 **Checks.** StaleEvidence.lean checks the scalar center derivative, the telescoping split of log densities, the finite reweighting identity, strict positivity of (291) under the numerical inequalities, and completing the square for a fixed contrast. ResponseOrders.lean supplies the triangular independence algebra. The calculus on distributions, concentration bound, examples realizing the inequalities, rank interpretation and singular-vector optimization are by hand. No learner change or new measurement.
+
+### How long does a narrow belief take to leave a saddle?
+
+**Rivals.** I expect early precision K to delay a mean driven by later gradients, but zero current Fisher information alone does not decide escape. I expect a projected silent product can reverse even the sign of precision change. The last product, if fused to a report, need not lose its own curvature.
+
+**Which width matters in the exchange.** In stuck_point_v1.py write M for HERE precision. The columns v of V satisfy $Hv=\lambda Mv$ with $V^\top M V=I$. The coordinate of a displacement along a mode is $v^\top M\delta$. Under covariance P its variance is $v^\top MPMv$. The linearized gradient move in mode coordinates involves $V^\top MPMV\operatorname{diag}(\lambda)$, including off-diagonal terms. The measured $v^\top Pv$ is instead the variance of the Euclidean projection and the early information fraction is a ratio of directional precisions with other coordinates held fixed. Neither is the actual coupled growth exponent. A fixed precision comparison can use H against each arm's own precision. The measured H is on old rows, not necessarily the derivative of the next rows' expected score.
+
+The v13 swap changes one component and removes all memory-to-weight cross covariances. Compare the exchanged component's own loss and the mixture separately. A switch in dominant component can hide either improvement or damage. A contrast among the three arms identifies a whole-covariance effect conditional on decoupling. It does not single out the six displayed directions. The PATH dump as examined took block means just after each block's first row, and trailing odds after row 9901 rather than 10000. The lead checked identity of winners and prior spread for the 10k cases. Both HERE and PATH use finite run-in on the history, so a dependence lasting beyond the run-in can bias both.
+
+**One fixed line.** All slopes and curvatures here are per fresh report. Let the expected loss curvature be $-a<0$ and $f=F(1-s)\ge0$ the later *assumed* precision increment. K already includes the prior and the whole prefix. A Gauss–Newton mean with zero expected score at the saddle has linearized drift $\dot x=ax/(K+ft)$. Changes of precision caused by a small displacement multiply an already first-order score. For local distance R and $0<|x_0|<R$,
+$$
+ t_R=\frac Kf\left[(R/|x_0|)^{f/a}-1\right]\ (f>0),\qquad
+ t_R=\frac Ka\log(R/|x_0|)\ (f=0).                                       \tag{294}
+$$
+A nonzero constant score b shifts the origin to $-b/a$. With exactly zero initial displacement, zero score and no disturbance there is no escape in this drift. A zero derivative does not preclude second-order evidence.
+
+For the discrete linear recursion let
+$$
+ G_n=\prod_{i=1}^n(1+a/(K+if)),\qquad
+ x_n/G_n=x_0+\sum_{i=1}^n\xi_i/[(K+if)G_i].
+$$
+This is exact for the mean multiplier plus additive score fluctuation $\xi_i/(K+if)$. For fixed positive f, summing the log expansion gives $\log G_n=(a/f)\log(1+nf/K)+O(1/K)$ uniformly in n as K grows. For zero f, $G_n=(1+a/K)^n$. With martingale differences of constant conditional variance $\sigma^2$, the variance contributed to the rescaled displacement over infinite time is asymptotic to $\sigma^2/[K(f+2a)]$. For positive f substitute the product estimate and integrate $(1+fu)^{-2-2a/f}$ over $u\ge0$ in the Riemann sum. At zero f use the geometric series. Thus an effective displacement of order $K^{-1/2}$ gives growth to fixed size on scale $K^{1+f/(2a)}$ for positive f, or $K\log K$ at zero f. Fixed nonzero initial displacement gives order K. These are growth scales, not an assertion about the mean first-passage time of a nonlinear stochastic learner. In particular when F itself vanishes at a smooth positive model, every supported outcome has zero score in the direction, so the additive fluctuation cannot supply that initial displacement.
+
+**Exact scalar precision change.** Let the incoming static law be $A\sim N(\rho,V)$. Fix the conditional report likelihood $L_y(x)$ at $A=x$. It can be the exact path law or the one from a joint Gaussian projection, as specified below. Write
+$$
+ J_y=\left.\partial_b^2\log\int L_y(x)\,N(dx;b,V)\right|_{b=\rho}.
+$$
+While differentiating b, keep $L_y$ fixed, including any regression coefficients inside it. Differentiating the Gaussian density gives posterior mean $\rho+V\partial_b\log E_b L_y$ and variance $V+V^2J_y$. Consequently for true conditional report probabilities $p_y^*$ the **exact expected change of reciprocal variance** is
+$$
+ \sum_y p_y^*\frac{-J_y}{1+VJ_y}.                                         \tag{295}
+$$
+This is the expectation of the actual precision changes. Inverting the average variance gives a different answer. As V tends to zero, for smooth positive likelihoods with controlled derivatives, the limit is the expected negative log likelihood Hessian, including the residual curvature. It can be negative under the body's true law at a wrong mean. If $p_y^*$ is the learner's own predictive law, the average variance cannot increase by total variance, and the expected reciprocal variance cannot decrease. The distinction matters. At a genuine negative curvature $-a$ the exact narrow static Gaussian tilt initially loses precision at rate a. Extrapolating $K-at$ to zero is invalid once the Gaussian is wide.
+
+**How many silent steps.** Start at fixed $M_0=c$ and use the same scalar symbol $M_j=1+A M_{j-1}$ repeatedly. The exact likelihood for binary y is $\sigma((2y-1)r(M_n(x)-c))$ with $M_n(x)=\sum_{i=0}^{n-1}x^i+c x^n$. In the other calculation match a Gaussian joint on $(A,M_j)$ after each silent step. Define $\mu_j=E M_j$, $b_j=\operatorname{Cov}(A,M_j)/V$, $s_j=\operatorname{Var}(M_j)$, initially $(c,0,0)$. From exact Gaussian product moments the recursion on the last triple $(\mu,b,s)$ is
+$$
+ \mu'=1+\rho\mu+Vb,\quad b'=\mu+\rho b,\quad
+ s'=\rho^2s+V\mu^2+2\rho\mu Vb+Vs+V^2 b^2.                              \tag{296}
+$$
+For $Z\sim N(0,1)$ put $U_j(x,Z)=\mu_j+b_j(x-\rho)+\sqrt{s_j-Vb_j^2}Z$. If n uses are silent, insert $E_Z\sigma((2y-1)r(U_n(x,Z)-c))$ as the likelihood in (295). If the final multiplication shares a step with the report, instead use $1+xU_{n-1}(x,Z)$ in place of $U_n$. These one-dimensional integrals give the full finite-width answer for any n and specified body probabilities, with no finite cloud. They price one stretch starting at a Gaussian, not exact filtering forever.
+
+For fixed n at small V, $b_j\to d_j=M_j'(\rho)$ and the residual variance is $O(V^2)$ by induction in (296). Write $e_j=M_j''(\rho)$. Then
+$$
+ d_j=M_{j-1}(\rho)+\rho d_{j-1},\qquad e_j=2d_{j-1}+\rho e_{j-1}.
+$$
+In the limit all three versions give probability $p=\sigma(r(M_n(\rho)-c))$ and logit slope $r d_n$. But in (295) the limiting precision increment is
+$$
+ p(1-p)r^2 d_n^2+(p-p^*_1)r
+ \begin{cases}
+ e_n &\text{exact path},\\
+ 0 &\text{projection before reading},\\
+ 2d_{n-1} &\text{last multiplication fused}.
+ \end{cases}                                                            \tag{297}
+$$
+Thus with a fixed start equal to $1/(1-\rho)$ at the evaluation point, held fixed in differentiation, $d_n=c\sum_{i=0}^{n-1}\rho^i$ and $e_n=2c\sum_{i=1}^{n-1}i\rho^{i-1}$. The fused fraction of curvature tends to $1-\rho$ for $|\rho|<1$. At two uses the fused version is exact for this affine model. With a squash g on the map, put $u=1+\rho M_{j-1}(\rho)$ and $l=M_{j-1}(\rho)+\rho d_{j-1}$. The full second derivative is $g''(u)l^2+g'(u)(2d_{j-1}+\rho e_{j-1})$. Fusing keeps both the local squash curvature and the current product term. It loses $g'(u)\rho e_{j-1}$ at leading order. For a nonlinear readout there can also be readout curvature.
+
+**Small sign reversal.** Take $c=1,\rho=0$, true $A=-2$, $r=(\log 3)/2$, exogenous stretches of one and two uses equally often. True probabilities are .25 and .75, both predicted .5 at the center. Both slopes are r, so the mean score is zero. The limiting true increment is $r^2/4-r/4<0$ while projection just before reading gives $r^2/4>0$. In the two-use case $M_2\mid A=x$ after projection has mean $1+V+x$ and variance $2V^2$. This example requires a projection after the second multiplication.
+
+**Reversal even with the final step fused.** Use $c=2,\rho=1/2$, true $A=-2$, $r=.8$, and lengths 1 and 4. True logits are $-4,20$. Let $u=.5-\sigma(-4),\ v=\sigma(20)-.5$. Choose the exogenous chance $w=2u/(2u+3.75v)$ of the long stretch to give zero expected score. Both center probabilities are .5. The slopes of the memory are 2 and 3.75. The long stretch has actual curvature 11, and the last multiplication retains 7. After division by $.8wv$ the limiting precision changes are respectively $L-11$ and $L-7$, where
+$$
+ L=\tfrac{.8\cdot3.75}{4}(3.75/v+2/u)\simeq8.737.
+$$
+Hence the signs are opposite also at all sufficiently small positive V by continuity. This uses just one unknown scalar, a known common initial value and a fixed readout. The varying lengths belong to the body. No act influences them. The sign reversal proves sufficiency of the mechanism in this model. It does not diagnose hybrid.
+
+**Bayes on the same law.** With genuine starting density $N(.5,1/K)$ the true point in the fused example starts $3.125K$ nats behind the center in log density. Its expected log density ratio increases by
+$(1-w)D(\operatorname{Ber}(\sigma(-4))\Vert\operatorname{Ber}(.5))+wD(\operatorname{Ber}(\sigma(20))\Vert\operatorname{Ber}(.5))$
+per independent problem. Divide the deficit by this positive constant for break-even in expected log odds. This is linear in K and needs no initial displacement. It is not the date of a sample mean crossing. If the old K is a projection artifact, the exact law owes only its actual old density deficit. More generally a nearby point at distance h from a stationary maximum of expected loss gains $ah^2/2+o(h^2)$ per report against the center, against an initial Gaussian log deficit $Kh^2/2$.
+
+At zero Fisher the distinction can be sharper. Take two multiplications from one, then report with logit $A^2$ and true positive chance above a half. At zero the score always vanishes and expected loss curvature is $-2(p_1^*-.5)$. Exact Gaussian tilting keeps the mean zero but increases width in expectation for sufficiently narrow V. A Gaussian projection after the square makes the square independent of A at the symmetric start. Neither mean nor variance of A then moves on reading. Exact Bayes with symmetric prior keeps zero mean too but learns the magnitude from repeated reports. Thus escape of the mean is not necessary for escape in forecast. In the earlier cubic blind case the curvature also vanishes, so there is no linear instability.
+
+**Checks.** SilentCurvature.lean proves the reciprocal variance algebra, the derivatives through four affine uses, score cancellation and the strict reversal at the limiting coefficients. The Gaussian integrations, small-width limits, stochastic growth estimates and Bayes log odds argument are by hand. No new runs.
