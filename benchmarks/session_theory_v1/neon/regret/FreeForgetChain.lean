@@ -724,3 +724,11 @@ theorem stagewise_telescoping_nonvacuous :
 
 end
 end FreeForgetChain
+
+#print axioms FreeForgetChain.chain_285_zero_bill_every_step
+#print axioms FreeForgetChain.chain_285_exact_final_error
+#print axioms FreeForgetChain.chain_285_concrete_and_unbounded
+#print axioms FreeForgetChain.chain_lookahead_B1_zero_error
+#print axioms FreeForgetChain.stagewise_telescoping_identity
+#print axioms FreeForgetChain.stagewise_zero_compounding
+#print axioms FreeForgetChain.stagewise_telescoping_nonvacuous

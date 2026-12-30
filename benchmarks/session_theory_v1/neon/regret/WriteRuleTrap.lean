@@ -620,3 +620,12 @@ theorem wide_rank1_keeps_E1_trap {N : ℕ} (hN : 0 < N) {c1 c2 γ1 γ2 : ℝ}
 
 end
 end WriteRuleTrap
+
+#print axioms WriteRuleTrap.stationary_moment_equations
+#print axioms WriteRuleTrap.J_full_le_J_star
+#print axioms WriteRuleTrap.F_chan_le_peak
+#print axioms WriteRuleTrap.trap_window_width
+#print axioms WriteRuleTrap.trap_window_local_and_global
+#print axioms WriteRuleTrap.concrete_trap_1_05_03_09
+#print axioms WriteRuleTrap.unbounded_ratio_trap
+#print axioms WriteRuleTrap.wide_rank1_keeps_E1_trap
