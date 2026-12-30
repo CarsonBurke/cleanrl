@@ -6755,3 +6755,22 @@ At the same prior center with $\lambda=s=1$, right mass at $(n,k)=(24,3),(32,4)$
 **Size and rotation.** M distinct affine tie planes in d weights give at most $\sum_{j=0}^d\binom Mj$ full-dimensional pieces by cutting previous cells along each new plane. Independent copies of (312) leave $2^d$ branches after common rows, though they factor. This counts regions, unlike (307)'s test rank. Near the rotation center both correct branches give mean information $3I/(2s^2)$ per episode. While there, regression contracts toward zero as information accumulates, with no global claim.
 
 WorthEvidence.lean checks square completion, cost difference, lock, zero sets and rotation quadratic. Integration, probability and counting by hand.
+
+### What a shared scale buys in (315)'s volume example
+
+**Prediction.** One telling pair can suffice under exact fit. A shared irreducible error restores the volume problem.
+
+**Check the experiment.** In worth_tolerance_check_v1.py n counts common pairs, k telling pairs. The supplied file fixes $n=10^4$ and 16 scales from .02 to 2. Its positive offset b leaves the common equations exactly soluble at $(1+2b,1+3b)$, telling cost $26b^2$ per pair. On $u\le1/2$ common cost is at least $2b^2$ per pair. Thus the common rows alone favor the right region. At zero offset the wrong region can pay only on telling rows, at $u=v=0$.
+
+**Exact fit.** Let $\tau=1/s^2$, $N=n+k$, S the unbiased squared miss sum. The grade is $\tau^N e^{-\tau S/2}$. A Gamma precision with fixed positive shape and rate $a,\beta$ integrates to a weight proportional to $(\beta+S/2)^{-N-a}$. One telling pair gives $S\ge5/4$ throughout $u\le1/2$. On a radius $1/n$ ball around truth, $S=O(1/n)$. Hence exponentially small wrong probability if this ball has at least $e^{-o(n)}$ prior mass. Even one of the two telling equations gives a fixed gap. With a regular two-dimensional density, integrating weights first near truth gives order $s^2$ at fixed n. The improper $ds/s$ prior therefore diverges at zero as $\int s^{1-2N}ds$. A prior proper on s can also fail this test.
+
+**Tail criterion.** Take Gaussian weights and $1\le k=O(\log n)$. Allow common RMS floor $\epsilon$ by splitting each common context equally into copies with opposite entering score offsets, adding exactly $2n\epsilon^2$ to S. Tilt the precision prior by $\tau^{N-1}\exp(-n\epsilon^2\tau)$ and normalize to W. For precision bounded away from zero with finite moments,
+$$
+ \frac{\Pi(u\le0)}{\Pi(u\ge1/2)}
+ \asymp \frac{\sqrt n}{k} E_W[\tau^{-1/2}e^{-5k\tau/2}].             \tag{316}
+$$
+Indeed the right integral costs area $1/(n\tau)$ by two independent squares. Left widths are $1/\sqrt{n\tau}$ in v and $1/(k\tau)$ into the negative half-line from zero by expanding $(1-u)^2$. The middle to right ratio is $O(E_W e^{-5k\tau/8})$ by two independent common squares there. Precision near zero is negligible for the Gamma examples by the high power in W.
+
+At exact fit the finite grid ultimately loses for fixed k. Even unbounded precision can fail. Density proportional to $\exp(-\exp(\exp\tau))$ on $[1,\infty)$ puts vanishing tilted mass above $2\log\log n$ by direct tail domination, too slow for (316). With $\epsilon>0$ and Gamma prior, evaluating the Gamma integrals gives odds of order $\sqrt n\,e^{-5k/(2\epsilon^2)}/k$, crossing at $k\sim(\epsilon^2/5)\log n$. Separate Gamma precisions fail even for exact common fit and fixed k. Common widths then scale as $1/n$, while the telling factor stays fixed, leaving order n odds against truth.
+
+**Actual evidence.** One stored estimated mean repeated exactly supplies one measurement. Shared error variance r plus independent variance v gives Gaussian precision $n/(v+nr)$, saturating at $1/r$. The honest grouping follows from the joint law of the estimation errors. Repetition alone cannot identify an unseen shared offset. WorthScale.lean checks the offsets, floor, gap and precision algebra. Integration and rates by hand.
