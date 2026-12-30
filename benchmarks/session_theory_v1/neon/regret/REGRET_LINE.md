@@ -4513,11 +4513,23 @@ It keeps every pair (worth, gain) that satisfies the lived equations within 2ε,
 
 *A repair* (Neon; Astra announced the same rate). Choose again whenever the belief has moved by γ. For two settings this happens at most 1/(4γ²) times on average, each at cost of order H, and between choices the claim is off by at most 3γ. With γ = (H/T)^(1/3) the loss is at most C_d H log(2+HT) + O(H^(1/3) T^(2/3)). In Lean: the drift in a window and the balance. By hand: the count of crossings and the join with 446. I checked both.
 
-*Logarithmic loss cannot be had from these assumptions alone* (Astra, by message, by hand; I checked the worths and the sum). Two settings, beliefs ½−a and ½+a, two laws that differ only in a place entered for good after the setting is revealed. In each live place one law wants to stay and the other to switch, staying wrongly costs a a step, switching wrongly about ¼, and a switch reveals with chance about 4a. With a near 1/√T one of the two laws costs order √T. The final place cannot be left; whether being able to return helps is open.
+*Logarithmic loss cannot be had from these assumptions alone* (Astra, `NOTES_RULE.md` before (304); final step in `PureGain.lean`, rest by hand; I checked the worths and the sum). Two settings, beliefs ½−a and ½+a, two laws that differ only in a place entered for good after the setting is revealed. In each live place one law wants to stay and the other to switch, staying wrongly costs a a step, switching wrongly about ¼, and a switch reveals with chance about 4a. With a near 1/√T one of the two laws costs order √T. The final place cannot be left; whether being able to return helps is open.
 
 *What H is.* −h is the pay a Bayes-optimal agent loses against one told the setting. For one safe act and one unknown act: at most the safe pay c when one try reveals all (in Lean), order log n when tries are noisy with two settings (lower end's arithmetic in Lean, rest by hand). It is of order √n in the hardest cases (Neon, by hand, not checked by me). So "H fixed" is a real assumption, and h depends on n even in the simplest case.
 
 *What this does not cover.* The belief is exact. For a carried, approximate belief G is no longer a martingale under the true law, and its drift is multiplied by the rows left. That is where the memory rule and the acting half meet, and it is open. Existence only, as in 446; the constants grow exponentially with d.
+
+**449. If the worth is also right for someone told the setting, the loss is only about log² T.** (Astra, `NOTES_RULE.md` (304), `PureGain.lean`, rechecked, clean.) As 448: finitely many settings, exact belief, V_n = n·G + h within H, d given features. Add one condition. The same pair (G, h) also satisfies the upper Bellman inequality at every setting the belief still allows, taken as certain, at each reached place. The agent can test this where it stands, since its belief gives the row each setting predicts. Then there is an agent with expected loss at most
+
+O_d((H+1) · log²(2+(H+1)T)).
+
+*Why.* The kept set of pairs has a centre z and width W, averaged over the belief. The pure inequalities give an upper certificate at G_z − cW, the pair acted from gives a lower one near G_z, and their difference pays for W row by row. A new pair is needed only when some positive martingale made of W and the gains moves by a fixed share, which happens order log T times per block; there are order log T blocks. No return to places is used.
+
+*It excludes the √T example of 448.* There one law says a setting is worth 0 for ever, while standing still already pays nearly ½ in it. That example is now written out in the same notes: the loss is at least min(aT/2, 1/(128a)) − ¼.
+
+*Status.* In Lean: the inequality for one row and the final step of the example, each given its premises. By hand: the conditioning on settings, the geometry, the count of new choices. I followed each and found no gap. Neon has not reviewed it.
+
+*Limits.* Existence only, constants exponential in d or worse, features given, belief exact, law of each setting known. H is the Bayes-optimal agent's own cost of learning (448) and one h must serve every n up to a bounded error. The agent keeps every pair not yet excluded and acts from one of highest gain; whether a high start is necessary or only convenient is open.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
