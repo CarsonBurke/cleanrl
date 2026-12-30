@@ -1322,3 +1322,61 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
   - `BAYES-gru` (`1,185 us/r`): `1k: 386.2`, `3k: 945.0`, `10k: 2,333.2`, **`30k: 5,077.1`** (`med 5,111.7`, `max 5,306.9`).
   - `BAYES-tf` (`454 us/r`): `1k: 425.2`, `3k: 1,035.9`, `10k: 2,789.1`, **`30k: 7,240.7`** (`med 7,248.9`, `max 7,410.5`).
   - `CTW d=8` (`0.70 us/r`): **`30k: 6,236.2`** (`d=4: 6,302.1`).
+
+
+---
+
+## 24. Late-Chain Age Audit of `v6` & Single-Setting Net Attack (`c669a348`)
+
+### 24.1 Pre-Registered Guesses (Written Before Running Any Job)
+
+**Part 1 — Separating the three mechanisms on `v6`'s own late-life (`10k–30k`) per-row word loss by age (`hybrid` and `wide8` only, `v6_age_audit.c`):**
+We separate (A) `erf` squash / Gaussian projection drift (`g_bar`, `|m|/B`, counterfactual `cf_no_nh_squash`), (B) "nothing happened" (`nw=0`, `pass`) map slightly off compounding (`||A_{nw=0}-I||_F`, `||c_{nw=0}||`, `||A_pass-I||_F`, `||c_pass||`, consecutive-pass slope `k_pass`, counterfactuals `cf_nw0_id` and `cf_pass_id`), and (C) growing memory uncertainty where truth is sharp (`tr(Cov(m,m))`, `tr(S)`, exact variance-flattening split `Δ_unc = L_full - L_mean` and `Δ_mem_unc = L_full - L_no_mm`).
+1. **`wide8` (`D = 2, 4, 8`):**
+   - **(C) Growing memory uncertainty is NOT the main culprit:** `tr(Cov(m,m))` will grow slightly during consecutive `a=0` passes, yet `Δ_unc = L_full - L_mean` will be small or negative (`<= +0.02 b/r`) — `v6`'s `age 31+` loss is dominated by a drifted mean `m`, not variance flattening of a sharp correct mean.
+   - **(A) Squash contraction + (B) imperfect "nothing happened" (`nw=0`, `pass`) maps drive the `age 31+` rise:** `g_bar < 0.90` on every symbol (twice per row!) and nonzero `||A_{nw=0}-I||_F, ||A_pass-I||_F > 0.1` cause `L_full` to climb with consecutive passes `k_pass` (`0 → 4+`). Setting `nw=0` and `pass` to exact identity (`cf_pass_id`) on frozen late weights will cut `age 31+` loss noticeably (`-0.02 to -0.08 b/r`), and `cf_no_nh_squash` will show how much is `erf` contraction alone vs map error.
+2. **`hybrid` (`D = 2, 4, 8`):**
+   - Loss actually decreases with `age` (`0.300 → 0.239` at `D=8`), so the `age 31+` gap vs `LSTM` (`0.239 vs 0.191`) is **primarily structural mean error** (`L_mean ≈ 0.23–0.24 b/r`: affine `c_u` + linear readout `R m` cannot flip the sign of `u` increments with `mode`), NOT growing uncertainty (`|Δ_unc| < 0.02 b/r`) and only mildly `nw=0` drift (`cf_nw0_id` saves `0 to 0.02 b/r`).
+
+**Part 2 — Attacking the headline with ONE fixed neural setting (tested ONLY on the 5 known streams; sealed pair is spent for nets):**
+Root causes identified in `nn_rivals_v2.py`: (1) `refresh_len = 64` wiped `h_cur` every 16 rows (a 64-step window lobotomy destroying long chains and slow regimes!), (2) additive `emb_tok + emb_nw` lacks multiplicative symbol-state transitions (explaining `age 0–2` loss right after `nw=1`), (3) slow early cadence (`U=16`, only 158 steps in first 1k rows) causes a `+40 to +80` bit cold-start deficit by row 1k.
+- **Proposed ONE fixed net (`nn_rivals_v3.py`, single `M=16` Bayes-mixed run spanning `(lr, wd)` inside one batched `bmm` — no 4-config portfolio!):**
+  - **Two-substep Multiplicative LSTM (`mLSTM`):** processes `tok_{t-1}` then `nw_{t-1}` sequentially (exact two-event structure), with multiplicative state-input interaction `m_t = (W_mx x_t) ⊙ (W_mh h_{t-1})` so every symbol (including `nw=1`) applies its own learned factorized transition matrix without hand-coded discrete resets.
+  - **Continuous carried `h_cur` (never wiped to 64!) + longer BPTT (`S = 128`, replay from stored hidden snapshots `h_snap` + burn-in on cold starts).**
+  - **Faster early update cadence (`U = 2` for `t < 256`, `U = 4` for `t < 2,000`, `U = 8` after).**
+- **Pre-registered guesses on the 5 known streams (ONE fixed setting, 36 lives `s1–3`):**
+  - **`384`:** drops from `453` to **`330–410`** (passing `v6 BAYES` `415`!).
+  - **`swap`:** drops from `287` to **`180–240`** (closing to or passing `v6 BAYES` `203`!).
+  - **`leaky`:** drops from `884` to **`500–700`** (closing most of the gap to `v6 BAYES` `554`!).
+  - **`hybrid`:** drops sharply from `4,261` to **`1,800–3,200`** (crushing `v6 BAYES` `4,439` once `refresh_len=64` lobotomy is gone and `nw=1` gets a multiplicative substep!).
+  - **`wide8`:** drops sharply from `6,618` to **`3,500–5,200`** (crushing `v6 BAYES` `6,579`!).
+
+### 24.2 Results (`52583`–`52586`, `52628`–`52632`) & Conceded Misses (`690b7159`)
+
+**Part 1 — `v6_age_audit.c` (`52583`–`52586`, late `10k–30k` `a=1` word loss by age `0–2 / 3–10 / 11–30 / 31–60 / 61+`):**
+
+| Stream & `D` (lives) | `L_full` by age (`0–2 / 3–10 / 11–30 / 31–60 / 61+`) | `Δ_unc = L_full - L_mean` | `tr(Cov(m,m))` (`0–2 → 61+`) | `g_bar` / `\|m\|/B` | `nw0` / `pass` diag (`\|\|A-I\|\|`) | `cf0_det` (`31–60 / 61+`) | `k_pass` (`age>=31`, `kp0 → kp4+`) |
+|---|---|---|---|---|---|---|---|
+| `hybrid s1 D=2` (12) | `.318 / .316 / .317 / .303 / .318` | `-0.000` | `.027 → .005` | `0.880` / `0.32` | `.577 (.78)` / `.972 (.55)` | `.311 / .316` | `.330 → .233` |
+| `hybrid s1 D=4` (12) | `.315 / .309 / .300 / .286 / .296` | `-0.000` | `.047 → .016` | `0.854` / `0.34` | `.510 (1.34)` / `.851 (.85)` | `.282 / .305` | — |
+| `hybrid s1 D=8` (6) | `.297 / .285 / .248 / .232 / .233` | **`-0.014..-0.022`** | `.125 → .074` | `0.774` / `0.38` | `.466 (2.24)` / `.817 (1.59)` | **`.481 / .508`** | `.245 → .201` |
+| `wide8 s1 D=2` (6) | `.656 / .589 / .620 / .637 / .630` | `-0.000` | `.012 → .010` | `0.857` / `0.35` | `.776 (.46)` / **`1.462 (.90)`** | — | **`.614 → .664` (`+.050`)** |
+| `wide8 s1 D=4` (6) | `.458 / .369 / .378 / .386 / .413` | `-0.003..+.001` | `.033 → .024` | **`0.687` / `0.51`** | `.858` / `1.345` | **`.523 / .532`** | **`.392 → .418` (`+.026`)** |
+| `wide8 s1 D=8` (3) | `.397 / .306 / .278 / .295 / .295` | **`-0.006..-0.003`** | `.049 → .024` | **`0.688` / `0.53`** | `.721 (1.84)` / `1.062 (1.66)` | `.329 / .332` | `.302 → .264` |
+
+- **Verdict separating the three suspects:**
+  - **(C) Growing memory uncertainty: REFUTED.** `tr(Cov(m,m))` shrinks with age across all 6 tables and `Δ_unc = L_full - L_mean <= 0` everywhere (`-0.000` to `-0.022`).
+  - **(B) "Nothing happened" (`nw=0`, `pass`) map error: SECONDARY / `D=2,4` only.** `v6` co-adapts `nw=0` (contractive `diag 0.47–0.86`) against `pass` (expansive `diag 1.06–1.46` on `wide8`), adding `+0.026 to +0.050 b/r` across consecutive passes at `wide8 D=2,4`, reversing at `D=8` because passes select low-`s` states.
+  - **(A) `erf` squash contraction & forward-map drift: PRIMARY.** At `wide8 D=4,8`, `|m|/B = 0.51–0.53` gives `g_bar = 0.688` per substep (`0.473×` per row), killing multi-step `Cov(m, weights)` credit; on `hybrid D=8`, deterministic forward rollout `cf0_det` more than doubles late loss (`.508` vs `.233`), showing `v6` relies on one-step `word()` Kalman nudges to mask a drifting forward map.
+
+**Part 2 — `nn_rivals_v3.py` seed-4 dev runs (`52628`–`52632`, `M=8, d=32, S=96, B=8, U=4/16, carry_snap=1`, 12 lives, 30k rows words+replies):**
+
+| Job | Stream & Cell | `1k` | `3k` | `10k` | **`30k` (w / nw)** | Pre-registered guess (`30k`) | Verdict |
+|---|---|---|---|---|---|---|---|
+| `52628` | `hybrid` `mlstm2` | `336.5` | `803.2` | `2,091.0` | **`4,590.5`** (`4,529.7 / 60.7`) | `1,800–3,200` | **MISSED** (worse than `v2` `4,261`) |
+| `52629` | `hybrid` `mlstm1` | — | — | `2,159.5` | **`5,101.5`** (`5,040.0 / 61.5`) | — | worse than `lstm1` |
+| `52630` | `hybrid` `lstm1` | — | — | `2,056.3` | **`4,587.1`** (`4,524.8 / 62.3`) | — | ties `mlstm2` (`4,590 v 4,587`) |
+| `52631` | `wide8` `mlstm2` | — | — | `3,816.6` | **`6,087.6`** (`5,991.9 / 95.8`) | `3,500–5,200` | **MISSED** (`-530` vs `v2`, far short) |
+| `52632` | `384` `mlstm2` | — | — | `401.5` | **`498.1`** (`433.9 / 64.2`) | `330–410` | **MISSED** (worse than `v2` `453`) |
+
+- **Plain concession:** All three pre-registered guesses missed. On `hybrid`, `mlstm2` cut `age 0–2` (`.410 → .348`) but gave it back on `age 31+` (`.221 → .231`), buying nothing over plain `lstm1` (`4,590 v 4,587`) and losing to `v2` (`4,261`). Dropped; moving directly to the one-pass memory update rule.
