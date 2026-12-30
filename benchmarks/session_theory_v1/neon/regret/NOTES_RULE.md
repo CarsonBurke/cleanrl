@@ -6900,3 +6900,41 @@ This eliminates the shift in a Bellman linear program (compare [de Farias and Va
 **Move.** In (323) an active slope is $\eta^\top\phi+(\eta^\top h)(P_i\phi'_\pi-\phi_i)$ using the reduced P. With cached mean, L successors and A acts it costs $O(dLA)$ once i is known. For G use weighted differences of opposite active residual slopes per stage, using the upper LP at ties. The negative minimum-norm point of the active slope hull gives descent when nonzero. Minimizing the convex upper bound along that ray fixes the move without a rate, but needs other rows. Even terminal residuals $w_1-1,0,-\delta+2(w_1\pm w_2)$ fit exactly. At zero the first two are extreme for $0<\delta<1$. Any improvement requires $w_1>0$. Choose the hidden sign and $\delta<w_1$ and the range grows.
 
 LiveUpper.lean checks the weighted step, shift and leverage-to-maximum algebra. Other steps by hand.
+### An actor and the dual of the ceiling
+
+**Prediction.** The weights on constraints are visits only with full flow balance. A tied maximum can hide an actor's loss. Use finite lives, exact conditional means at covered rows, $\eta$ a probability on rows, $H=\eta h$, $h=m-t$.
+
+**Actor error.** Let $g=\max Q-Q_\pi$, $Q_\pi(s)=E_{\pi}Q(s,a)$ and $e^\pi=Q-r-PQ_\pi$. Replacing max by the actor lowers b by between zero and $\max_i P_i g$. For episode pay R and visits d, telescoping with $Q_\pi$ gives
+$$
+ R^*-R^\pi=(d_\pi-d_*)e^\pi+d_*(Q-Q_\pi)
+ \le \sum_t\mathrm{span}_t(e^\pi)+\sum_t E_* g(s_t).                 \tag{324}
+$$
+Stage maxima of g suffice with coverage. This includes the first act.
+
+**A saddle can be wrong.** $J_\pi=\eta Q+H\max_i(-e_i^\pi)$ is a maximum of affine functions of mixed actions. Compulsory zero then pays $(1,0)$, uniform $\eta$, scores $(1,1+w,-w)$. Always taking zero gives $J_\pi=2/3+(4/3)\max(-1-w,-w,w)$ minimized at zero. There every actor maximizes it. The saddle returns exact Q and loses one. In an unrestricted table with positive $\eta$, minimizing for fixed actor forces shifted scores equal to that policy's worth. Every constraint then ties, so any improvable landing raises the maximum. No incoming row tests the initial choice.
+
+With full coverage one can also charge the same ceiling at the current actor's choice,
+$$
+ \eta Q+\eta_{\rm state}Q_\pi+2H\max_i(-e_i^\pi).                    \tag{325}
+$$
+Any move of probability to a higher score at one state raises the middle term strictly and cannot lower the maximum. Thus a local maximizing table actor is greedy. For affine Q, a local minimizing critic is global at fixed actor. Together these give a saddle. Optimal policy and realizable optimal Q attain one since every fixed-policy ceiling dominates that policy's worth. Positive $\eta$ then forces exact shifted scores at every saddle. Either term can take any positive weight with corresponding change to $2H$. No uniqueness or simultaneous convergence follows. A network need not admit those moves.
+
+**Whose visits?** For (323) maximize $\eta Q+u(r-Q)+vQ$ over nonnegative u,v with $\sum u_i=H$, $\sum_a v_{sa}=\sum_i u_iP_{is}$, then minimize over Q. This is bilinear. In a table, minimizing first forces $u=\eta+v$. Thus $u/H$ is normalized optimal traffic started with place **and act** drawn from $\eta$, following optimal continuations. Linear features force only $(u-\eta-v)\Phi=0$. At a minimum recover multipliers on tied extreme rows and best landing acts by these balance equations. On adding a row, an old dual remains feasible with zero new mass if old constraints and source stay fixed. Rebalance at the new bottom. Inactive rows can return. No count update alone gives these weights.
+
+**Missing acts.** Suppose every nonterminal landing has a lived act and $\eta$ is positive exactly on lived rows. Every ceiling dominates the restricted optimum there by induction. A table attains equality by lowering unseen acts. At each actual landing unseen scores can tie the restricted best, never exceed it at the minimum. Their true pay is unconstrained. A start without incoming traffic has no such cap. For affine scores the same bottom requires and suffices that the shifted class extend the restricted optimum with those caps. One sufficient condition for full transfer is common convex interpolation of features, reward, landing law and h from lived rows. With continuous acts a $\delta$-net at each state and L-Lipschitz residual adds at most $2L\delta$ per stage to the measured range.
+
+**Quadratic price.** At each chain state A,C exit to zero padding, B pays $-\delta$ and continues. Scores $(0,-\epsilon(1-w),-\delta+2\delta w)$, $\delta=m\epsilon/8\le1$. At zero both uniform errors are at most $\epsilon$. At one $b_t=0$ but greedy loses $m^2\epsilon/8$. Indeed $J(w)-J(1)\ge L(w-1)+H\epsilon(1-w)_+$ with $L=2\delta\eta(B)+\epsilon\eta(C)$. Thus one uniquely wins for $0<L<H\epsilon$, including stage-balanced weights for $m\ge4$, even with separate stage shifts. At fixed rank (323)'s quadratic dependence is real up to pay saturation.
+
+ActorCeiling.lean checks the saddle, current-state strict increase and last minimizer given the bounds. Other steps by hand.
+### What the extra value at each place buys
+
+**Prediction.** A shift and a target are different uses of this memory. A shift alone still pays the extra factor of m.
+
+**477.** Take finite covered rows with conditional means. For $V_s\ge r_i+P_iV$ on every row from s, terminal zero, write $\delta=\|Q-r-PV\|_\infty$. Minimize
+$$
+ \sum_s V_s+\delta,\qquad\text{or with a mixed actor}\qquad
+ \min_{Q,V}\max_\pi \sum_s V_s+2\delta+\rho Q_\pi,                    \tag{326}
+$$
+where $\rho$ is a positive state probability. By induction $V\ge V^*$, so $E=\sum(V-V^*)$ bounds every landing mean excess. Thus $\|Q-Q^*\|_\infty\le E+\delta$. Comparing at $V^*$ and a uniform $\epsilon$ fit gives $E+\delta\le\epsilon$ in the first problem. For the second, the actor must be greedy at a local maximum and the other side is convex. At greediness $\rho Q_\pi\ge\rho V^*-\delta$, so comparison gives $E+\delta\le3\epsilon$. Summing action gaps gives $2m\epsilon$ and $6m\epsilon$. Both require an unrestricted place table or equivalent realizability of $V^*$. With only one successor per place and one observed act this table can just fit the lived tail.
+
+**Why a place shift alone fails.** In (325) replace the shift by arbitrary state constants so shifted U satisfies $U\ge TU$. Charge the mean of U plus the mean of its state maxima. Mix two paths equally with equal stage and act weights. On the first keep just A and B of the chain above with $\delta=m\epsilon/16$. Its shifts are nonnegative by the exit and padding inequalities. At $w=1$ zero shifts suffice. For $w<1$ the unshifted terms can improve by at most $3\delta(1-w)$ per place. The other path is a clock. Two zero-pay acts to the same next clock have scores $0,-\epsilon(1-w)$. For $w\le1$ the least shift is remaining steps times $\epsilon(1-w)$ by induction, costing $(m+1/2)\epsilon(1-w)$ after averaging both terms. For $w>1$ the first path costs strictly more and the second has nonnegative shifted scores. Hence one wins, loss $m\delta/2$, though zero fits within $\epsilon$. ActorCeiling.lean also checks the last inequalities for (325) at a rest and (326). The Bellman arguments are by hand.
