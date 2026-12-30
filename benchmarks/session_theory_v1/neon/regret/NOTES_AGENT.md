@@ -1564,3 +1564,38 @@ Lived excess log loss $R$ controls **only** Term (4) cleanly (`(M + D)√(ln2 ·
 
 ### 3. Exact Unlived Term Needed
 To prevent $V$ from collapsing to $V^{\text{fix}}$ on $\mathcal{M}_2$, the objective must enforce Bellman dominance $V_t(b, o) \ge (\mathcal{T}^* V)_t(b, o)$ at **unlived reachable states/beliefs** — here specifically at $(B, 1/2)$ (which pulls in the unlived corners $(B, 1)$ and $(B, 0)$ where $V_t(B, 1) \ge T - t$ creates the strict Jensen bend at $(B, 1/2)$ that then propagates back to $(A, 1/2)$). Dropping Bellman dominance at even one unlived reachable state $(B, 1/2)$ restores $\Omega(T)$ birth under-statement inside the convex sandwich.
+
+
+---
+
+## 29. Price of Not Looking Ahead Under Finite Communicating Diameter $D$ (`e590ccfc`, Theory Only)
+
+**Audit of `LookAheadNeeded.lean` & concession:** Concede Lead's critique of `ConvexCriticNoGo`: our Lean theorem checked the arithmetic for a common $v$, while sharing $v$ required the objective to be blind to how the two beliefs differ about $B$ (and the sandwich differs between $\mathcal{M}_1, \mathcal{M}_2$). `LookAheadNeeded.lean` is clean and unbreakable for its irreversible door ($D = \infty$).
+
+**Guess (stated before proof):** Once every place can be reached from every other within $D$ expected steps, the price of not looking ahead **vanishes per step at exact rate $\Theta(S D / T)$** for finite places $S$ and known law (and still $O(1/T)$ per step for any unknown-law prior with finite actions $A$ and uniform diameter $D$), because finite actions + uniform diameter $D$ automatically force finite $S$, so a lived-place agent can visit every place in $O(1)$ expected steps independent of $T$. Linear regret $\Omega(T)$ returns even at diameter $D = 2$ **if and only if** both places and actions are infinite ($S = A = \infty$).
+
+### 1. Exact Dichotomy (Known Law and Unknown Law)
+
+**A. Finite actions $A < \infty$ + uniform finite diameter $D < \infty$ automatically forces finite $S$ (hand + `finite_states_of_uniform_reach` in Lean):**
+For any $s \in \mathcal{S}$, by Markov's inequality some policy hits $s$ from $s_0$ within $2D$ steps with prob $\ge 1/2$, so the uniform random policy hits $s$ within $2D$ steps with prob $p \ge \frac{1}{2} A^{-2D}$. Since a $2D$-step trajectory visits at most $2D + 1$ distinct states, $\sum_{s \in \mathcal{S}} \mathbb{P}(\tau_s \le 2D) \le 2D + 1$, giving **$S \le 2(2D + 1)A^{2D} < \infty$** (`finite_states_of_uniform_reach`, Lean).
+
+**B. Known law, finite $S$ places, diameter $\le D$: EXACT rate $\Theta(S D / T)$ per step (`known_law_regret_bound_SD`, `two_place_reversible_lower_bound`, `multi_spoke_lower_bound` in Lean):**
+- **Upper bound ($\le S D$ total, $\le S D / T$ per step — existence):**
+  1. *(Hand: SSP exit + automatic closure detection, no need to know $S$ or $D$.)* While $V_t \subsetneq \mathcal{S}$, every unvisited $u \notin V_t$ is reachable in $\le D$ expected steps, so the minimum expected first-exit time from $V_t$ is $\le D$ and depends **only** on the 1-step laws $P(\cdot \mid s, a)$ at visited places $s \in V_t$. Under $D < \infty$, $V_t$ is closed under all transitions ($\operatorname{supp}(P(\cdot \mid s, a)) \subseteq V_t\;\forall s \in V_t, a$) **iff** $V_t = \mathcal{S}$. Repeating at most $S - 1$ exits covers all $S$ places in expected time $\mathbb{E}[\tau_{\text{all}}] \le (S - 1) D$.
+  2. *(Hand + Lean `known_law_regret_bound_SD`.)* Once $V_\tau = \mathcal{S}$, all places are lived, so optimal play for the remaining $T - \tau$ steps earns $V_{T-\tau}^*(s_\tau)$. By horizon truncation ($V_T^*(s_0) - V_{T-\tau}^*(s_0) \le \tau$) and diameter ($V_{T-\tau}^*(s_0) - V_{T-\tau}^*(s_\tau) \le D$), total regret is at most **$\mathbb{E}[\tau] + D \le S D$** (constant in $T$; per-step price $\le S D / T$).
+- **Matching lower bound ($\Omega(S D)$ total, $\Omega(S D / T)$ per step — Lean):**
+  - *Two places, reversible door (`two_place_reversible_lower_bound`):* Hub $A$ (pay $1/2$) and tip $B$ (pay $1$ or $0$) with $d$-step zero-pay transit each way ($D = 2d$, $T \ge 4d$): every shared leaving-time law loses at least **$d/2 = D/4$** in one body.
+  - *$S = m + 1$ places, $D = 2d$ (`multi_spoke_lower_bound`):* Hub $A$ with $m = S - 1$ identical spokes (prob $1/d$ out and back, zero pay in transit, so $S$ and $D = 2d$ vary independently). Against the $m$ single-rich-spoke bodies ($T \ge 4 m d$), every exploration order incurs mean travel loss at least **$(m - 1) d / 2 = (S - 2) D / 4$** (together with $m = 1$: $\Omega(S D)$ total, $\Omega(S D / T)$ per step — tight within $4\times$).
+
+**C. Unknown law $\theta \sim \mu_0$ (finite $A$, every $\theta$ has diameter $\le D$): STILL $O(1/T)$ per step (hand):**
+- Under the pure uniform random policy (zero lookahead, needs neither $S$ nor $D$), each exit from $V_t \subsetneq \mathcal{S}$ takes at most $4 D A^{2D}$ expected steps for every $\theta$; $V_t$ becomes closed under the exact Bayes 1-step forecasts at lived places iff $V_t = \mathcal{S}$, in expected time $\mathbb{E}[\tau_{\text{all}}] \le 4(S - 1) D A^{2D}$.
+- Once $V_\tau = \mathcal{S}$, there are no unvisited places left, so the lived-place restriction disappears and executing the exact Bayes-optimal policy from $(b_\tau^*, s_\tau)$ earns $V_{T-\tau}^*(b_\tau^*, s_\tau)$. By Blackwell/Jensen convexity of $V_T^*$ ($\mathbb{E}[V_T^*(b_\tau^*, s_0)] \ge V_T^*(b_0^*, s_0)$) plus hitting $s_0$ from $s_\tau$ via uniform random in expected time $\le 4 D A^{2D}$:
+  $$V_T^*(b_0^*, s_0) - \mathbb{E}[V_{T-\tau}^*(b_\tau^*, s_\tau)] \;\le\; \mathbb{E}[\tau] + 4 D A^{2D} \;\le\; 4 S D A^{2D} = O_{S,A,D}(1),$$
+  so the excess price over Bayes-optimal **still vanishes at rate $O(1/T)$ per step**! (Caveat: the constant $4 S D A^{2D}$ is crude; existence and $1/T$ rate in $T$ are what is proved.)
+
+**D. Where linear regret $\Omega(T)$ returns despite return ($D = 2$) (`infinite_spokes_linear_regret`, Lean):**
+With $A = \infty$ and $S = \infty$ (hub $0$ paying $1/2$, countably many spokes $k \in \mathbb{N}$ reachable in 1 step and returning in 1 step, so **$D = 2$**), any $T$-step lived-place agent visits at most $T$ spokes in expectation, so some spoke $k^* < 2T$ is visited with probability $\le 1/2$, giving expected regret at least **$(T - 2)/4 = \Omega(T)$** in the known body where only $k^*$ pays $1$.
+
+### 2. Lean vs Hand Summary
+- **Proved in Lean (`CommunicatingPrice.lean`, zero sorries, standard axioms):** `finite_states_of_uniform_reach`, `known_law_regret_bound_SD`, `two_place_reversible_lower_bound`, `multi_spoke_lower_bound`, `infinite_spokes_linear_regret`.
+- **By hand:** SSP exit bound $\le D$ using lived-place 1-step laws only, automatic closure detection $\operatorname{supp}(P) \subseteq V_t \iff V_t = \mathcal{S}$, diameter value-span bound $V_k^*(s_0) - V_k^*(s) \le D$, uniform-random cover bound $4(S-1) D A^{2D}$, and the unknown-law Bayes convexity/Blackwell transfer.
