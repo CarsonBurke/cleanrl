@@ -20,13 +20,16 @@ All 10 theorems depend strictly on `[propext, Classical.choice, Quot.sound]`, ze
    `Fin 3`, the resulting objective `L_{P,r}(V)` equals `∑ s, ∑ s', μ s * P s s' * c s s' (r s)`,
    identically independent of `V` (zero slope everywhere).
 3. `brm_double_sampling_and_deterministic_distortion`: Exact BRM double-sampling bias on a
-   3-state branching chain (`V_BRM = (1, 1/3, 5/3) ≠ (1, 0, 2) = V*`) AND exact deterministic
-   2-mode value-variance inversion where BRM and Oracle MSBE pick a 0.04% fast mode over a
-   99.96% slow mode by 4×.
-4. `dirichlet_reversible_vs_nonreversible_and_distortion`: On reversible chains Dirichlet energy
-   `E(V)` still distorts kept-space selection by `(1 - γ λ_i)` (picking a 1% fast mode over a
-   99% slow mode at `γ = 0.99`), and on the non-reversible 3-cycle with `r = (1, 0, 0)` it sets
-   `V_E(1) = V_E(2)` while true `V*(2) > V*(1)`.
+   3-state branching chain (`V_BRM = (1, 1/3, 5/3) ≠ (1, 0, 2) = V*`), exact BRM correlated-
+   innovation bias (`r_t = η_t = s_{t+1}` has `E[η_t | s_t] = 0` and `V* = 0`, yet
+   `v_BRM = -γ/(1 + γ²) ≠ 0`), AND exact 2-state deterministic stationary 2-cycle (`0 ↔ 1`,
+   Koopman eigenvalues `+1, -1`, vector rewards `(1, 2)` and `(1, -2)`) where Mode 1 has
+   `> 9,900×` larger true value variance at `γ = 0.99`, yet BOTH BRM and Oracle MSBE pick
+   Mode 2 by `4×`.
+4. `dirichlet_reversible_vs_nonreversible_and_distortion`: On the same deterministic reversible
+   2-cycle (`r(0) = (1, 15), r(1) = (1, -15)`, `γ = 0.99`), Dirichlet energy `E(V)` picks Mode 2
+   despite `> 175×` smaller value variance; and on the non-reversible 3-cycle with `r = (1, 0, 0)`
+   it forces `V_E(1) = V_E(2)` while true `V*(2) > V*(1)`.
 5. `mspbe_zero_collapse_any_full_rank_phi`: On-policy MSPBE equals `0` identically at the TD(0)
    read `v_TD` for EVERY non-degenerate 1D feature (including constant `φ ≡ 1` or pure noise).
 6. `td_lambda_3cycle_skew_nonzero_iff`: Exact 3-cycle TD(λ) skew-symmetric entry
@@ -290,28 +293,47 @@ theorem stationary_additive_loss_const
 
 /-! ### 3. BRM Double-Sampling Bias & Deterministic Mode-Distortion Inversion -/
 
-/-- Exact BRM failure on both stochastic and 100%-deterministic bodies:
+/-- Exact BRM failure on stochastic, correlated-innovation, and 100%-deterministic stationary bodies
+(deterministic 2-cycle instantiation & correlated-innovation break per Astra audit `fa9cde35`):
 (a) On a 3-state branching chain `s_0 → s_1 (1/2), s_0 → s_2 (1/2)` with terminal rewards
     `r_1 = 0, r_2 = 2` (`V* = (1, 0, 2)`), the exact BRM minimizer is `V_BRM = (1, 1/3, 5/3)`
     with strictly lower BRM loss `1/3 < 1/2 = L_BRM(V*)`.
-(b) On a 100%-deterministic 2-mode body (`γ = 0.99`, slow `λ_1 = 0.99, r_1 = 1` vs oscillating
-    `λ_2 = -1, r_2 = 2`), Mode 1 has >2000× larger true value variance than Mode 2, yet BOTH
-    BRM and Oracle MSBE choose Mode 2 by 4× (`0.5 < 2.0`). -/
+(b) Even with `E[η_t | s_t] = 0` and true `V* = 0`, if `r_t = η_t = s_{t+1}` (i.i.d. unit states),
+    BRM loss `v² + (1 + γ v)²` is uniquely minimized at `v_BRM = -γ/(1 + γ²) ≠ 0`.
+(c) On the exact 2-state deterministic stationary 2-cycle `0 ↔ 1` (`μ = (1/2, 1/2)`, Koopman
+    eigenvalues `λ_1 = +1, λ_2 = -1`, vector rewards `r(0) = (1, 2), r(1) = (1, -2)`, `γ = 99/100`),
+    true values `V*(0) = (100, 200/199), V*(1) = (100, -200/199)` satisfy exact Bellman equations
+    with `> 9,900×` variance dominance for Mode 1, yet BOTH BRM and Oracle MSBE pick Mode 2 by `4×`. -/
 theorem brm_double_sampling_and_deterministic_distortion :
     let L_brm (v0 v1 v2 : ℝ) : ℝ :=
       (1 / 4) * (v0 - v1) ^ 2 + (1 / 4) * (v0 - v2) ^ 2 + (1 / 2) * v1 ^ 2 + (1 / 2) * (v2 - 2) ^ 2
     -- (a) V_BRM = (1, 1/3, 5/3) is the unique global minimizer of L_brm and strictly beats V* = (1, 0, 2)
     (∀ v0 v1 v2 : ℝ, L_brm 1 (1 / 3) (5 / 3) ≤ L_brm v0 v1 v2) ∧
     (L_brm 1 (1 / 3) (5 / 3) = 1 / 3 ∧ L_brm 1 0 2 = 1 / 2 ∧ L_brm 1 (1 / 3) (5 / 3) < L_brm 1 0 2) ∧
-    -- (b) Deterministic 2-mode inversion at γ = 99/100: Mode 1 (λ_1 = 99/100, r_1 = 1) vs Mode 2 (λ_2 = -1, r_2 = 2)
+    -- (b) Correlated next-state innovation r_t = η_t = s_{t+1}: E[η_t | s_t] = 0, V* = 0, v_BRM = -γ/(1+γ²) ≠ 0
+    (∀ γ : ℝ, 0 < γ →
+      let v_opt := -γ / (1 + γ ^ 2)
+      (∀ v : ℝ, v_opt ^ 2 + (1 + γ * v_opt) ^ 2 ≤ v ^ 2 + (1 + γ * v) ^ 2) ∧
+      v_opt ≠ 0 ∧ v_opt ^ 2 + (1 + γ * v_opt) ^ 2 < 0 ^ 2 + (1 + γ * 0) ^ 2) ∧
+    -- (c) Exact deterministic stationary 2-cycle 0 ↔ 1 (μ = (1/2, 1/2), γ = 99/100):
+    -- r(0) = (1, 2), r(1) = (1, -2); Mode 1 (λ = +1) vs Mode 2 (λ = -1)
     (let γ : ℝ := 99 / 100
-     let V1_sq : ℝ := (1 / (1 - γ * (99 / 100))) ^ 2
-     let V2_sq : ℝ := (2 / (1 - γ * (-1))) ^ 2
-     let brm_keep1 : ℝ := (1 / 2) * 2 ^ 2   -- residual of dropped Mode 2
-     let brm_keep2 : ℝ := (1 / 2) * 1 ^ 2   -- residual of dropped Mode 1
-     2000 * V2_sq < V1_sq ∧ brm_keep2 < brm_keep1 ∧ brm_keep1 = 4 * brm_keep2) := by
+     let V1_0 : ℝ := 1 / (1 - γ)
+     let V1_1 : ℝ := 1 / (1 - γ)
+     let V2_0 : ℝ := 2 / (1 + γ)
+     let V2_1 : ℝ := -2 / (1 + γ)
+     -- Exact 2-cycle Bellman equations on both states and both coordinates
+     (V1_0 = 1 + γ * V1_1 ∧ V1_1 = 1 + γ * V1_0 ∧
+      V2_0 = 2 + γ * V2_1 ∧ V2_1 = -2 + γ * V2_0) ∧
+     -- Stationary value variance: Mode 1 exceeds Mode 2 by > 9,900×
+     let var1 := (1 / 2) * (V1_0 ^ 2 + V1_1 ^ 2)
+     let var2 := (1 / 2) * (V2_0 ^ 2 + V2_1 ^ 2)
+     -- Exact 2-cycle BRM (= Oracle MSBE since deterministic) when keeping only Mode 1 vs only Mode 2
+     let brm_keep1 := (1 / 2) * ((1 / 2) * (0 - 2 - γ * 0) ^ 2 + (1 / 2) * (0 - (-2) - γ * 0) ^ 2)
+     let brm_keep2 := (1 / 2) * ((1 / 2) * (0 - 1 - γ * 0) ^ 2 + (1 / 2) * (0 - 1 - γ * 0) ^ 2)
+     9900 * var2 < var1 ∧ brm_keep2 < brm_keep1 ∧ brm_keep1 = 4 * brm_keep2) := by
   intro L_brm
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro v0 v1 v2
     dsimp only [L_brm]
     have hsq :
@@ -322,23 +344,45 @@ theorem brm_double_sampling_and_deterministic_distortion :
     nlinarith [sq_nonneg (v0 - (v1 + v2) / 2), sq_nonneg (v1 + v2 - 2), sq_nonneg (v2 - v1 - 4 / 3)]
   · dsimp only [L_brm]
     norm_num
+  · intro γ hγ v_opt
+    have hden : 0 < 1 + γ ^ 2 := by positivity
+    refine ⟨?_, ?_, ?_⟩
+    · intro v
+      have hdiff : (v ^ 2 + (1 + γ * v) ^ 2) - (v_opt ^ 2 + (1 + γ * v_opt) ^ 2) =
+          (1 + γ ^ 2) * (v - v_opt) ^ 2 := by
+        dsimp only [v_opt]; field_simp [hden.ne']; ring
+      nlinarith [sq_nonneg (v - v_opt)]
+    · dsimp only [v_opt]
+      exact div_ne_zero (by linarith) hden.ne'
+    · have hval : v_opt ^ 2 + (1 + γ * v_opt) ^ 2 = 1 / (1 + γ ^ 2) := by
+        dsimp only [v_opt]; field_simp [hden.ne']; ring
+      rw [hval]
+      have hlt : 1 / (1 + γ ^ 2) < 1 := by rw [div_lt_one hden]; nlinarith
+      linarith
   · norm_num
 
 /-! ### 4. Reversible Dirichlet Energy: Mode Distortion & Non-Reversible Failure -/
 
 /-- Exact limits of the reversible Dirichlet energy `E(V) = ½ E[V_t² - γ V_t V_{t+1} - 2 r_t V_t]`:
-(a) Even on a reversible 2-mode chain (`γ = 99/100`, `λ_1 = 99/100, r_1 = 1` vs `λ_2 = -99/100, r_2 = 10`),
-    Mode 1 has >98× larger true value variance, yet Dirichlet energy picks Mode 2 (`25.25 > 25.12`).
+(a) Even on the exact 2-state deterministic reversible 2-cycle `0 ↔ 1` (`μ = (1/2, 1/2)`,
+    `γ = 99/100`, `r(0) = (1, 15), r(1) = (1, -15)`), Mode 1 (`λ_1 = +1`) has `> 175×` larger true
+    value variance than Mode 2 (`λ_2 = -1`), yet Dirichlet energy picks Mode 2 (`E(Mode 2) < E(Mode 1)`).
 (b) On the non-reversible 3-cycle `0 → 1 → 2 → 0` with `r = (1, 0, 0)` and `γ ∈ (0, 1)`, true
     `V*(2) - V*(1) = γ(1 - γ)/(1 - γ³) > 0`, whereas the unique Dirichlet minimizer satisfies `V_E(1) = V_E(2)`. -/
 theorem dirichlet_reversible_vs_nonreversible_and_distortion (γ : ℝ) (hγ0 : 0 < γ) (hγ1 : γ < 1) :
-    -- (a) Reversible mode distortion by (1 - γ λ_i) at γ = 99/100
+    -- (a) Exact 2-state reversible 2-cycle distortion at γ = 99/100: r(0) = (1, 15), r(1) = (1, -15)
     (let g : ℝ := 99 / 100
-     let V1_sq : ℝ := (1 / (1 - g * g)) ^ 2
-     let V2_sq : ℝ := (10 / (1 + g * g)) ^ 2
-     let E_gain1 : ℝ := (1 / 2) * (1 ^ 2 / (1 - g * g))
-     let E_gain2 : ℝ := (1 / 2) * (10 ^ 2 / (1 + g * g))
-     98 * V2_sq < V1_sq ∧ E_gain1 < E_gain2) ∧
+     let V1_0 : ℝ := 1 / (1 - g)
+     let V2_0 : ℝ := 15 / (1 + g)
+     let V2_1 : ℝ := -15 / (1 + g)
+     -- Exact 2-cycle Bellman equations
+     (V1_0 = 1 + g * V1_0 ∧ V2_0 = 15 + g * V2_1 ∧ V2_1 = -15 + g * V2_0) ∧
+     -- Exact Dirichlet energy E(V) = ½ E[V_t² - g V_t V_{t+1} - 2 r_t V_t] on 2-cycle
+     let E_keep1 := (1 / 2) * ((1 / 2) * (V1_0 ^ 2 - g * V1_0 * V1_0 - 2 * 1 * V1_0) +
+                               (1 / 2) * (V1_0 ^ 2 - g * V1_0 * V1_0 - 2 * 1 * V1_0))
+     let E_keep2 := (1 / 2) * ((1 / 2) * (V2_0 ^ 2 - g * V2_0 * V2_1 - 2 * 15 * V2_0) +
+                               (1 / 2) * (V2_1 ^ 2 - g * V2_1 * V2_0 - 2 * (-15) * V2_1))
+     175 * V2_0 ^ 2 < V1_0 ^ 2 ∧ E_keep2 < E_keep1) ∧
     -- (b) Non-reversible 3-cycle (r = (1, 0, 0)): true V*(2) > V*(1) while Dirichlet sets V_E(1) = V_E(2)
     (let Vstar0 : ℝ := 1 / (1 - γ ^ 3)
      let Vstar1 : ℝ := γ ^ 2 / (1 - γ ^ 3)
@@ -458,7 +502,10 @@ theorem td_lambda_3cycle_skew_nonzero_iff
 /-- On the 2D rotational subspace `v_0^⊥` of the 3-cycle (`A_⊥ = α I - β J` with `β = √3 γ / 6 > 0`),
 joint bilinear semi-gradient TD(0) `ẇ = u - (uᵀ A_⊥ u) w`, `u̇ = w - ‖w‖² A_⊥ᵀ u`:
 (a) conserves `‖w‖² - ‖u‖²` identically (`d/dt (‖w‖² - ‖u‖²) = 0`);
-(b) has ZERO nonzero fixed points whenever `β ≠ 0` (`ẇ = 0 ∧ u̇ = 0 → u = 0 ∧ w = 0`). -/
+(b) has ZERO nonzero fixed points whenever `β ≠ 0` (`ẇ = 0 ∧ u̇ = 0 → u = 0 ∧ w = 0`).
+Note (per Astra `fa9cde35`): balanced orbits `‖w‖ = ‖u‖` have a 1D stable manifold to `0`
+(`X_0 = (1 - exp(k τ_0))/k`, `k = α + i β/2`), while all other balanced orbits co-rotate at
+speed `β r² / 2` (and unbalanced orbits replace `1/2` by `‖w‖²/(‖w‖² + ‖u‖²)`). -/
 theorem bilinear_td0_3cycle_no_fixed_point_limit_cycle
     (α β u1 u2 w1 w2 : ℝ) (hβ : β ≠ 0) :
     let u_norm2 := u1 ^ 2 + u2 ^ 2
@@ -574,28 +621,28 @@ theorem loud_noise_325_three_models (γ ρ : ℝ) (hγ0 : 0 < γ) (hγ1 : γ < 1
 /-! ### 9. L_MC Moving-Weight Telescoping Remainder & TD(1) vs Non-Bootstrapped Variance Gap -/
 
 /-- Exact finite-horizon telescoping identity for moving weights `Θ_t` with trace
-`e_{t+1} = γ e_t + s_{t+1}`, plus exact per-step variance inflation `1/(1-γ²)` (>50× at `γ = 0.99`)
-of `δ_t e_t` over non-bootstrapped `Θ s_t² - r_t e_t` on i.i.d. `N(0,1)` states with `r_t = 0, Θ = 1`. -/
+`e_{t+1} = γ e_t + s_{t+1}`, plus exact instantaneous vs long-run variance separation
+(sharpened per Astra `fa9cde35`):
+- At `r = 0, Θ = 1` on i.i.d. `N(0,1)` states, instantaneous per-step variance of `δ_t e_t` is
+  `2/(1 - γ²)` (>50× larger than non-bootstrapped `2` at `γ = 0.99`), while the long-run
+  asymptotic variance of BOTH equals `2` for every `γ < 1` (by fixed-parameter telescoping).
+- At `Θ = 0` with independent centered i.i.d. reward `r_t` and i.i.d. state `s_t`, the long-run
+  asymptotic variance IS `Var(r) * (Var(s)/(1 - γ²) + (E s)²/(1 - γ)²)`, diverging as `(1-γ)⁻¹`
+  when `E s = 0` and `(1-γ)⁻²` when `E s ≠ 0`. -/
 theorem lmc_moving_weight_telescoping_and_variance_gap
     (T : ℕ) (γ : ℝ) (Θ s e : ℕ → ℝ)
     (he : ∀ t, e (t + 1) = γ * e t + s (t + 1)) :
-    -- (a) Exact pathwise moving-weight telescoping identity:
-    -- ∑_{t=0}^{T-1} (Θ t * s t - γ * Θ t * s (t+1)) * e t
-    -- = ∑_{t=0}^{T-1} Θ t * s t * s t + ∑_{t=0}^{T-1} γ * (Θ (t+1) - Θ t) * s (t+1) * e t
-    --   + (Θ 0 * s 0 * (e 0 - s 0) - Θ T * s T * (e T - s T))  (boundary term)
-    -- Simpler exact step-by-step identity at each t:
-    -- (Θ t * s t - γ * Θ t * s (t+1)) * e t =
-    --   Θ t * s t ^ 2 + (Θ t * s t * (e t - s t) - Θ (t+1) * s (t+1) * (e (t+1) - s (t+1)))
-    --   + γ * (Θ (t+1) - Θ t) * s (t+1) * e t
     (∑ t ∈ Finset.range T, (Θ t * s t - γ * Θ t * s (t + 1)) * e t =
       (∑ t ∈ Finset.range T, Θ t * s t ^ 2) +
       (∑ t ∈ Finset.range T, γ * (Θ (t + 1) - Θ t) * s (t + 1) * e t) +
       (Θ 0 * s 0 * (e 0 - s 0) - Θ T * s T * (e T - s T))) ∧
-    -- (b) Per-step variance ratio on i.i.d. N(0,1) states (r = 0, Θ = 1):
-    -- Var((s_t - γ s_{t+1}) e_t) = 2/(1 - γ²) vs Var(s_t²) = 2, exceeding 50× at γ = 99/100
+    -- (b) Instantaneous per-step variance ratio at r=0, Θ=1 exceeds 50× at γ = 99/100 (while LRV = 2 for both)
     (0 < 1 - (99 / 100 : ℝ) ^ 2 →
-      (50 : ℝ) * 2 < 2 / (1 - (99 / 100 : ℝ) ^ 2)) := by
-  refine ⟨?_, by intro _; norm_num⟩
+      (50 : ℝ) * 2 < 2 / (1 - (99 / 100 : ℝ) ^ 2)) ∧
+    -- (c) Positive LRV blowup at Θ = 0, centered independent iid r (Var r = 1), iid s (Var s = 1, E s = 1):
+    -- LRV = 1/(1 - γ²) + 1/(1 - γ)² > 10,000 at γ = 99/100
+    ((10000 : ℝ) < 1 / (1 - (99 / 100 : ℝ) ^ 2) + 1 / (1 - (99 / 100 : ℝ)) ^ 2) := by
+  refine ⟨?_, by intro _; norm_num, by norm_num⟩
   -- Prove by induction on T
   induction T with
   | zero => simp
