@@ -1166,3 +1166,195 @@ $$
  P^+=P+\bar d I-I_0 vv^T-I_1(vx^T+xv^T)-I_2 xx^T .
 $$
 Thus quadrature involves only scalar integrands. The same expansion works on the single-variable density (7) in one dimension. If using only the means of (7), the mean of $d$ is $m+\sigma[\phi(-m/\sigma)-\phi((s-m)/\sigma)]/[\Phi((s-m)/\sigma)-\Phi(-m/\sigma)]$ with $m=b-\sigma^2/D$ and $\sigma^2=2s^2/n$. Here $\phi,\Phi$ are the standard normal density and distribution function. This identity is ill-conditioned in the tails if evaluated by literal subtraction. The precision claim is mathematical, not a floating-point test.
+
+## After the long-balance run, rivals before calculation
+
+I predict the lead is right about the long contrast and the short estimate leaving an intermediate range. For direct Gaussian observations I expect full-likelihood information of order $n/d^{3/2}$ at unit measurement noise when $n\sqrt d\gg1$ and $d$ is small. This should buy order $1/n$ excess per prediction at that age. My rival to a permanent bank of scales is a single running read whose own correlation or variance identifies the right response time. I expect pooling independent copies to reduce the relative long-balance fluctuations but not to replace the time information for a fixed number of copies. I will check the run's gain and variance conventions first.
+
+**Rival for the missing scale.** Differencing has exact diagonal covariance in sine frequencies. In the intermediate range I expect the low-frequency covariance trace of the long balance to have an effective sample size of order one, whereas the full record contains order $n\sqrt{d/r}$ usable contrasts. I will try to make those contrasts by a recurrent filter at its own estimated gain and use predictable martingale identities, not assume that substituting a gain estimated from the same data preserves independence.
+
+**Rival for a uniform pass.** Use the old fluctuating $D$ as a pilot only. A delayed gain of order $\sqrt{D/r}$ has the right positive and negative moments even though it never settles relatively. I predict a quadratic energy identity for a second recurrent trace can extract $d$ from every row with martingale error of order $(d/r)^{3/4}r$ per row. Accumulate with inverse-noise weighting so the same identity works when the effective gain falls like $1/i$.
+
+**Rival for prices from the new balance.** If $k_i$ is a predictable pilot, $q_i=1-k_i$, start $z_i=q_i z_{i-1}+Y_i-Y_{i-1}$, $u_i=q_i u_{i-1}+z_{i-1}$. I expect the hidden energy $w_i^2+(q_i^{-1}-q_i)w_i u_i$ with $w_i=z_i-\epsilon_i$ to give a sharp estimate through the observed product $z_{i-1}u_{i-1}$. I will also try to turn this estimate into a uniform logarithmic pay result for one mean, not just a rate for estimating $d$.
+
+### What 347 measures
+
+I read `long_balance_v1.py`. The proposed diagnosis fits the equations. Two implementation qualifications matter. It includes the first difference from zero, an endpoint change, and the law is integrated on a **fixed** grid of shares, with a positive floor on $D$. Neighboring positive grid values have ratio $10^{0.15}\simeq1.41$. At a fixed positive interior ratio that does not coincide with a grid point, a narrowing Gaussian will eventually put nearly all grid mass on a neighboring point. Even when the continuous rule is consistent the finite grid need not be. At zero a positive floor on $D$ also changes the limiting rate. Neither observation establishes the cause of the particular measured excess. I did not rerun it.
+
+For direct observations let $\ell=d/r$ with $r$ the measurement variance, and write $g$ for the stationary level gain. It solves $g^2/(1-g)=\ell$. Use $0<\ell\le1$ for uniform comparisons, so $g\asymp\sqrt\ell$. In the regime $ng\to\infty$ the tied-down displacement dominates measurement noise in the long balance. The eigenvalues in the preceding proof give
+$$
+ \frac{D_n}{d}\ \Longrightarrow\ \frac{90}{\pi^4}\sum_{j\ge1} Z_j^2/j^4,
+ \qquad \operatorname{var}(D_n/d)\to \frac{2\sum j^{-8}}{(\sum j^{-4})^2}=\frac{12}{7}.
+$$
+Here the $Z_j$ are independent standard normals, convergence also holds in moments by summable eigenvalue bounds, and $12/7$ follows from the fourth and eighth reciprocal-power sums. This is only $7/6$ independent squared normals in equivalent variance. When also $\sqrt n\ell\to0$, the short Gaussian factor in (7) is nearly constant across any fixed multiple of $D_n$, since its center is $O_P(r/\sqrt n)$ and its width is of this order. Its ratio to the value at zero is bounded in probability even at the maximum. The exponential tail in $d'/D_n$ then shows the continuous posterior mean divided by $D_n$ tends to one in probability. Thus the intermediate gap is real even with exact integrals. This statement concerns the scale read, not a claim that the particular measured pay ratios are universal.
+
+### The information in the intermediate range
+
+The differenced Gaussian likelihood has independent variance coordinates $v_j=d+r\lambda_j$ where $\lambda_j=4\sin^2(\pi j/(2n))$, $1\le j<n$. Its information about $d$ is $\tfrac12\sum v_j^{-2}$. For $\ell\to0$, $n\sqrt\ell\to\infty$,
+$$
+ I_{dd}\sim \frac{n}{8\sqrt r\,d^{3/2}}.
+$$
+Indeed set $u=\pi j/(n\sqrt\ell)$, use $\int_0^\infty (1+u^2)^{-2}du=\pi/4$, and dominate the summands using $\sin x\ge2x/\pi$ on the relevant interval. For unknown $r$, $I_{dr}=O(n/(r^2\sqrt\ell))$ and $I_{rr}\asymp n/r^2$, from the same sums with one or two factors $\lambda_j$. The subtraction $I_{dr}^2/I_{rr}$ costs a vanishing fraction. Including the initial level does not change the leading result. Whiten the full covariance at the truth. Differencing compresses the whitened covariance derivative to a codimension-one subspace, losing at most $O(1/d^2)$ in information since the derivative norm is at most $1/d$ by positivity of the other variance components. For the mixed information use the corresponding product bound $O(1/(dr))$. These estimates assume a fixed Gaussian birth law independent of the scales.
+
+Consequently the local root mean squared error for $d$ is of order $r\ell^{3/4}/\sqrt n$, relative error $1/\sqrt{ng}$. For a lower bound compare $d$ and $d+\delta$ with $\delta$ a small constant times this error. In the whitened full observation coordinates the relative variance increases are nonnegative, bounded by $\delta/d$, and their squared sum is $2\delta^2 I_{dd}$, so the Gaussian relative entropy is bounded by a small constant. The alternatives have positive overlap. This is a two-body local lower bound even with all rows retained. The pass below supplies the matching upper order. The corresponding gain error is of order $\sqrt{g/n}$ since the derivative is of order $1/(r g)$. For steady constant gain $k$ the exact excess posterior error variance over the optimum is
+$$
+ \frac{(r+d+rg)(k-g)^2}{k(2-k)}.
+$$
+This follows by subtracting the variance recurrences at the optimum. At comparable gains this predicts order $r/n$ excess per read. It does not justify treating a changing fit as a constant gain. A proof for the moving read follows below.
+
+### A fixed-size balance at the reader's own scale
+
+Use the preceding scalar Gaussian feedback model with known predictable $x_i$, $0<c\le|x_i|\le C$, and unknown $r>0$, $0\le d/r\le1$. By rescaling levels take $r=1$ in the proof. The rule need not know this normalization or bound. The constants below are uniform over this whole interval of change. All time scales in the proof refer to the true parameter, never supplied to the write.
+
+**How to get a rough gain without a chosen window.** In addition to the old totals keep $\sum_{j\le n} Q_j$. Put $D'_n=\sum Q_j/\sum A_j$, $s_n=S_n/n$ with the differences-only convention. At row $i\ge2$ use only data through $i-2$ for
+$$
+ \lambda_i=\frac{D'_{i-2}}{D'_{i-2}+s_{i-2}}+\frac{1}{i(i-1)},\qquad
+ k_i^2/(1-k_i)=\lambda_i,\qquad q_i=1-k_i .
+ \tag{8}
+$$
+Use zero for the unavailable first fraction. This pilot is a rough scale only. The first term uses the long displacement as a share of long plus short variation. The second is exactly the variance ratio whose steady gain is the static average's $1/i$. The share normalizes units and keeps $q_i$ bounded away from zero. Summing the long numerators before dividing makes the pilot vary slowly. These choices suffice and are not unique. No crossover age, horizon, decision threshold or bank of gains is used. The one-observation delay is important for the martingale calculation.
+
+**The write.** Start $z_1=u_1=0$. Update both traces from $i=2$, and begin accumulating $N,B,C_0$ at $i=3$. At $i\ge2$, with $a_i=1/x_i$ and the previous traces on the right, put
+$$
+ \begin{split}
+ z_i&=q_i z_{i-1}+Y_i-Y_{i-1},& u_i&=q_i u_{i-1}+z_{i-1},\\
+ W_i&=k_i^{-3},& f_i&=(1-q_i^2)^2/q_i,\qquad c_i=k_i^2/q_i,\\
+ N&\gets N+W_i,& B&\gets B+W_i f_i z_{i-1}u_{i-1},\qquad
+ C_0\gets C_0+W_i c_i a_{i-1}^2 .
+ \end{split}
+ \tag{9}
+$$
+Use the existing short noise estimate $\hat r=(-J/U)_+$, $\hat d=((B+C_0\hat r)/N)_+$. The third new total $C_0$ keeps past noise corrections in units of the latest estimate. At zero fitted noise and positive fitted drift the normalized ratio can be taken as infinite, corresponding to a full measurement update. Before any ratio is defined one may use the static mean. The price proof allows arbitrary finite initial conventions that preserve bounded level moments and covariance at least that of the static fit. All powers and coefficients of (9) follow from the energy calculation below and inverse local variance. There are two scalar traces, three information totals and the extra sum of the long numerators beyond the previous state. The denominator $\sum A_j$ is known from age.
+
+**The identity.** Let $e_i=a_i\epsilon_i$, $w_i=z_i-e_i$. For $i\ge3$, just before revealing $\epsilon_{i-1},\eta_{i-1}$, the hidden $w=w_{i-1}$, $u=u_{i-1}$, $q=q_i$, $a_{i-1}$ are fixed. Reveal $\eta_{i-2}$ before this conditioning. The exclusion of $i=2$ from the energy sum is necessary since $w_1=-e_1$ already uses the first measurement shock. The dynamics are
+$$
+ w_i=q w-k e_{i-1}+\eta_{i-1},\qquad u_i=q u+w+e_{i-1}.
+$$
+For $b=(1-q^2)/q$ set $H_b(w,u)=w^2+bwu$. The $w^2$ coefficient in the conditional expectation of the new energy is $q^2+bq=1$. Hence
+$$
+ H_b(w_i,u_i)-H_b(w,u)+ f_i z_{i-1}u_{i-1}+c_i a_{i-1}^2 r=d+M_i
+ \tag{10}
+$$
+with $M_i$ a martingale difference. The random part of the left side includes $f_i e_{i-1}u$ as well as the centered energy. No independence of the pilot and its earlier observations is assumed. The result holds because the two newest shocks have not been used in choosing it. In particular simply using the most recent $D'$ instead would change the proof.
+
+### Why this balance is uniformly sharp
+
+Write $g=\sqrt{d/r}$ **in the bounds below** and $h_i=g+1/i$. This differs by a bounded factor from the steady gain plus $1/i$. All norm estimates below are for every fixed finite moment power, with constants allowed to depend on that power and the input bounds. Work in units $r=1$.
+
+1. **Pilot.** $\|k_i\|_p\le C_p h_i$, $\|1/k_i\|_p\le C_p/h_i$, $\|k_i-k_{i-1}\|_p\le C_p h_i/i$. To check this, $\|Q_j\|_p\le C_p(j^2+d j^4)$ by the tied-down formula, and $\sum_{j\le n} A_j\asymp n^5$. Thus $\|D'_n\|_p=O(h_n^2)$ and $\|D'_n-D'_{n-1}\|_p=O(h_n^2/n)$. The earlier bounded-density proof gives all needed moments of $1/s_n$ for sufficiently large $n$, while $\|s_n-s_{n-1}\|_p=O(1/n)$. For $ng\ge1$ the earlier small-ball bound carries to $D'_n$: if the weighted average is below $d/u$, a fixed fraction of the last half of its indices have $D_j\le C d/u$. Average their probability bounds to get $C_p u^{-p}$ up to a constant times $ng$. At the cutoff the deterministic $k_i\ge1/i$ handles still smaller values with arbitrarily high polynomial savings. More explicitly $(D'_n+n^{-2})^{-1}$ has norm $O(h_n^{-2})$ by this bound and the worst bound $n^2$ beyond the cutoff. Since $\lambda_i$ is bounded and dominates a constant times $(D'_n+n^{-2})/(1+D'_n+s_n)$ for $n=i-2\ge2$, the two gain bounds follow. The change in $\lambda_i$ has norm $O(h_i^2/i)$, and dividing by a constant times $k_i+k_{i-1}$ bounds the change in the positive root. Finitely many initial rows use the deterministic bounds in (8).
+
+2. **Traces.** $\|w_i\|_p\le C_p\sqrt{h_i}$ and $\|u_i\|_p\le C_p/\sqrt{h_i}$. Here are details because treating products of adaptive gains as independent weights would be incorrect. For any interval of length $L$ the product of $q$'s has $L^p$ norm at most $C_{p,m}(1+Lg)^{-m}$ for every fixed $m$. Indeed $\prod q_i\le\exp(-\sum k_i)$, and by convexity the exponential raised to power $p$ is at most the average of $\exp(-pL k_i)$ over that interval. Apply the inverse moment bounds. Also $q_i\le(i-1)/i$ deterministically. In the first region $ig\le 2$ expand the recurrence for $i w_i$ whose old multiplier is in $[0,1]$. Its innovations $i(-k_i e_{i-1}+\eta_{i-1})$ are martingale differences of uniformly bounded moment norms there. The final weighted sum has norm at most twice the maximum partial sum pathwise by summation by parts, since the trailing weights increase to one. The martingale maximal and moment inequalities give $O_p(\sqrt i)$ in moment norm. This also follows by the even-moment induction above and the maximal inequality. In this region the $u$ recurrence sums $O(1/\sqrt j)$ from $w$ and a martingale of unit-order shocks with nonexpanding multipliers, giving $O(\sqrt i)$.
+
+   Beyond that region partition the expansion backwards in blocks of length $\lceil1/g\rceil$, stopping at the first region, allowing partial blocks. Within each such block $k_i=O_{L^p}(g)$ and the martingale forcing of $w$ has norm $O(g)$ per row. The same partial-sum bound gives $O(\sqrt g)$ per block. Multiply by the subsequent product using Hölder and the arbitrarily high polynomial decay with the number of blocks, then sum. The initial region's terminal contribution obeys the same bound. For $u$ use this bound on $w$ and sum absolute moment norms of $w$ in each block, plus the maximal bound on the $e$ sum. This gives $O(1/\sqrt g)$ per block before attenuation. No block is implemented.
+
+3. **Variance and the price of moving the pilot.** In (10), $\|M_i\|_p=O(h_i^{3/2})$. In fact $w_i-q_i w$ has norm $O(h_i)$, $u_i-q_i u-w$ has norm $O(1)$, $b=O_{L^p}(h_i)$ and $f_i=O_{L^p}(h_i^2)$. Expand the centered terms and apply Hölder with the trace bounds. Hence the weighted martingale sum has norm $O(\sqrt n\,h_n^{-3/2})$ by the martingale moment bound, since $W_i$ is predictable. The weighted energies telescope apart from changing coefficients. The endpoint cost has norm $O(h_n^{-2})$. Indeed $W_i=O_{L^p}(h_i^{-3})$, $W_i b_i=O_{L^p}(h_i^{-2})$, while $w_i^2=O_{L^p}(h_i)$ and $w_i u_i=O_{L^p}(1)$. Consecutive changes in the two coefficients are respectively $O_{L^p}(h_i^{-3}/i)$ and $O_{L^p}(h_i^{-2}/i)$ by step 1. The resulting total costs at most
+$$
+ C\sum_{i\le n} h_i^{-2}/i\le C h_n^{-2}[1+\log(1+ng)]\le C'\sqrt n\,h_n^{-3/2}.
+$$
+The last inequality uses $1+\log(1+x)\le C\sqrt{1+x}$. Finally $\|1/N\|_p=O(h_n^3/n)$ by restricting to the last half and bounding the inverse average by the average of the inverses. The noise correction has $\|C_0/N\|_p=O(h_n^2)$ since $W_i c_i=1/(q_i k_i)$. Multiplying by the short noise error $O(1/\sqrt n)$ costs no larger order. This proves
+$$
+ \boxed{\quad\|\hat d_n-d\|_p\le C_p r\,(\sqrt{d/r}+1/n)^{3/2}/\sqrt n.\quad}
+ \tag{11}
+$$
+At zero this is $O(r/n^2)$, and throughout the intermediate range it matches the local full-record order. Fixed size suffices. This does not assert equality of information constants or exact likelihood sufficiency.
+
+### One paid read, uniform price through the gap
+
+Use (9) to estimate the **ratio** $\ell=d/r$ and store the paid variance in measurement units. With $L_i=\hat d_{i-1}/\hat r_{i-1}$ and previous normalized posterior variance $p_{i-1}$, set
+$$
+ p_i=\frac{p_{i-1}+L_i}{1+x_i^2(p_{i-1}+L_i)},\qquad
+ K_i=x_i^2p_i,\qquad m_i=m_{i-1}+K_i(Y_i-m_{i-1}).
+ \tag{12}
+$$
+Use the continuous limit at infinity and zero change when both estimates are zero. Initialize at $m_1=Y_1$, $p_1=1/x_1^2$. Use $L_i=0$ until (9) supplies both estimates. In contrast to reweighting the whole record with a changing scale, the normalized covariance tracks a dimensionless ratio on each turn. Let stars denote the Gaussian conditional mean oracle with true ratio and true birth law. Assume the initial variance relative to $r$ is a fixed positive finite number. As above $g=\sqrt\ell$, $h_i=g+1/i$, and take $r=1$ in the proof. The following is uniform in $0\le\ell\le1$.
+
+**Variance and gain.** The input to the posterior map differs by at most $O_{L^p}(h_i^{3/2}/\sqrt i)$ in the metric $\min(1,|L_i-\ell|)$. Indeed on $\hat r\ge1/2$ use (11) and $\ell\le h_i^2$, and the complementary probability is smaller than any inverse power from the short noise estimate. Each map is 1-Lipschitz and bounded, so this also bounds the one-step variance perturbation at any previous variance. Both variances have $L^p$ norm $O(h_i)$. For $ig\le 2$ compare over the last half of the prefix to zero drift from arbitrary initial variance. The static map adds $x_i^2$ in reciprocal units, leaving $O(1/i)$. The perturbations relative to zero drift sum to $O(1/i)$ there. For $ig>2$ the oracle variance is at least $c_1g$ uniformly by comparison with constant maximum input magnitude and its steady variance, allowing also a smaller initial variance by reducing $c_1$. The oracle is at most $C_1 h_i$ by the analogous upper comparison or by the last $\lceil1/g\rceil$ rows and static comparison. The exact difference between two updates at the true ratio is the incoming difference times
+$$
+ [(1+x_i^2(p_{i-1}+\ell))(1+x_i^2(p_{i-1}^*+\ell))]^{-1}\le1-c_2g .
+$$
+Starting where $ig$ first exceeds one gives an initial difference $O_{L^p}(g)$. Sum the geometric propagation of the one-step errors. After halfway they contribute $O_{L^p}(\sqrt{g/i})$, and the preceding contribution is at most $C g(1+ig)e^{-c_2ig/2}$ by the bound $O(g^2)$ per step in this region. This proves
+$$
+ \|K_i-K_i^*\|_p\le C_p\sqrt{h_i/i}
+$$
+including the early region. This bound also covers fitted noise equal to zero on exceptional rows.
+
+**Mean.** Put $b_i=m_i-m_i^*$, $V_i=\sum_{j\le i} x_j^2$. Then
+$$
+ b_i=(1-K_i)b_{i-1}+(K_i-K_i^*)\nu_i ,
+$$
+where $\nu_i=Y_i-m_{i-1}^*$ is a centered conditional Gaussian innovation of bounded variance. The gain is predictable. The fitted variance is at least $1/V_i$ by comparison with the static recursion. Thus $V_i(1-K_i)\le V_{i-1}$. Expanding $V_i b_i$ with nonexpanding multipliers and using the pathwise partial-sum inequality from step 2 gives
+$$
+ \|b_i\|_4\le (C/i)\left(1+\sum_{j\le i} j^2 h_j/j\right)^{1/2}\le C\sqrt{h_i}.
+$$
+This already gives the required rate when $ig\le2$. Later $K_i^*\ge c g$, so $\Pr(K_i<c g/2)\le C_p(ig)^{-p/2}$. On that exceptional set the loss of contraction of the old **squared** error relative to $1-c'g$ is at most $c'g$ times the old squared error. Hölder and the fourth norm just proved bound its expectation by $C g/i$ using $p\ge4$. The fresh term costs $O(g/i)$ by the gain bound and the cross term has expectation zero. Thus
+$$
+ \mathbb E b_i^2\le(1-c'g)\mathbb E b_{i-1}^2+C g/i.
+$$
+Starting at $ig\asymp1$, the same geometric sum gives $O(1/i)$ uniformly. By oracle orthogonality,
+$$
+ \boxed{\quad\sum_{i=1}^T \mathbb E[(m_i-\theta_i)^2-(m_i^*-\theta_i)^2]\le C r(1+\log T),\quad 0\le d/r\le1 .\quad}
+$$
+This is an expected excess on the same feedback course. It applies also before the next measurement by the one-step shift. It does not compare two policies changing the next input law. The constant may depend on input bounds and relative birth variance. The earlier logarithmic lower proof on a positive interval applies verbatim on a closed interval inside $(0,1)$ by changing its smooth prior endpoints, so there is no better worst-case order over this class. No uniform claim about a small numerical constant at 30000 turns follows.
+
+**Rival before pricing pooling.** With independent simultaneous output columns the likelihood information should multiply by their count, and the local per-output price fall by that factor. Pooling only the old long balance should divide its variance by the count while missing the same factor $ng$ in time. I expect one common pilot to suffice for sharp pooling if its realized time variation is accounted for exactly. For a proof I will separate pilot and measured observations using independent columns, and then ask which parts fail for directions seen one after another.
+
+### Local pay and pooling
+
+**Local pay lower bound.** For direct observations and $ng\gg1$ compare two ratios $\ell$ and $\ell+\delta$ with $\delta=c g^{3/2}/\sqrt{mn}$ for $m$ independent simultaneous outputs sharing the ratio. At the upper boundary take a downward perturbation and order the pair from smaller to larger. The full information multiplies by $m$, so the paired laws still have arbitrarily small total variation for small $c$. On the last half the two oracle variances and gains are between fixed multiples of $g$. The difference of their normalized variances at each step is the preceding difference plus $\delta$, all divided by the product of the two variance denominators. It is nonnegative for common initial variance. Using the preceding order $1/g$ contributions, each retained by at least a constant factor, gives gain difference at least $c'\delta/g$ throughout the last order $1/g$ rows. For $g$ bounded away from zero one row suffices. The oracle means for one column evaluated on the same observations therefore differ by a centered Gaussian of variance at least $c''r\delta^2/g^3$, by expansion in the independent innovations under the first law. The retained product of the last order $1/g$ mean multipliers is bounded below for small $g$. Under the common part of the two measures at least half this second moment survives for sufficiently small $c$, by Cauchy, the Gaussian fourth moment and small total variation. Summing the two squared estimation errors against their respective oracles costs at least half the squared separation on the common part. This proves an order $r/(mn)$ worst-of-two lower bound per output at age $n$. It is a local price, not a sum over a changing adversary. For $m=1$ it matches the uniform upper order above.
+
+**What simple pooling achieves.** For independent copies the mean of the old $D$ has limiting relative variance $12/(7m)$ in the intermediate range. Its known direct noise bias $r(n^2-1)/(6A_n)$ can be subtracted if needed. The short estimate with corrected endpoints has error $O(r/\sqrt{mn})$. The full likelihood has relative error order $1/\sqrt{mng}$ for $ng\gg1$. Thus $m$ can make the old long statistic as precise as one complete trajectory if $m$ is as large as $ng$, but the same $m$ complete trajectories would still improve on it. The gap in temporal information does not close just by increasing the number of copies. With correlated Gaussian copies and common known shape, whitening on its range gives as many independent copies as its rank. Without whitening, averaging quadratic energies of equal-scale columns with covariance shape $R$ gives effective count $(\operatorname{tr}R)^2/\operatorname{tr}(R^2)$ by diagonalization. Unequal ratios do not reduce to this model.
+
+**Rival verified for one shared pilot, direct independent copies.** There is a way to get the full order in both $m$ and $n$ using only one pilot and one paid covariance. In this paragraph assume direct observations and independent identically distributed Gaussian columns with exactly common $d,r$. Use any one observed column for the pilot (8), two traces per column with these common $q_i$, and include **all** columns in the averages below. The choice of the pilot column has no effect on the guarantee. This is a sufficient construction, not a claim that breaking column symmetry is necessary.
+
+For the realized pilot sequence, compute the two formal coefficients of the second moments. These are scalar identities for sums on the record. Write $V_i,T_i$ as pairs of coefficients of $(d,r)$, so no value of either parameter is needed in the update. Initialize $V_2=d+r$, $T_2=0$ and propagate
+$$
+ V_i=q_i^2 V_{i-1}+d+k_i^2r,\qquad
+ T_i=q_i^2 T_{i-1}+q_i V_{i-1}-k_i r \qquad(i\ge3).
+$$
+For every column independent of the pilot these equal $\mathbb E[w_i^2\mid\text{pilot}]$ and $\mathbb E[z_i u_i\mid\text{pilot}]$, by direct expansion. Form the coefficient pair $(A,B_r)$ of $\sum_{i=3}^n W_i f_i T_{i-1}$. Let $\bar B$ denote the observed $B$ in (9) averaged over columns. With $\hat r=(-\bar J/(n-2))_+$, use
+$$
+                 \hat d=\left[(\bar B-B_r\hat r)/A\right]_+ .
+$$
+The denominator is positive from $n=4$ since $T_3$ has positive drift coefficient. Use the static convention before identification. This eliminates the boundary and moving-pilot bias for the independent columns. It uses four moment coefficients, two accumulated coefficients and the common pilot, not a separate certainty per output.
+
+Here is the rate proof. Write $V_i^d,T_i^d$ for the drift coefficients. The product bounds in step 2 give $V_i^d=O_{L^p}(1/h_i)$ and $T_i^d=O_{L^p}(1/h_i^2)$ by summing each recurrence. For early indices use the trivial bounds $i,i^2$. For later ones sum the polynomial product bound using Hölder, noting $h_j\ge h_i$ for earlier $j$. Also $\|1/T_i^d\|_p\le C_p h_i^2$ for $i\ge3$. To check the inverse, $T_i^d$ is uniformly positive since $q_i$ is bounded below and $V_{i-1}^d\ge1$. On a suffix of length $L\le i/2$ where $\sum k_j\le1$, every retained product is at least a fixed constant by the lower bound on $q$. Summing the two recurrences gives $T_i^d\ge c L^2$. Take $L$ of order $1/(h_i\sqrt u)$ for $u\ge1$, with a small constant, until the fixed lower bound suffices. The chance the sum exceeds one is at most $C_p u^{-p/2}$ since its moment norms are $O(Lh_i)$. This gives all required inverse moments. Since $W_i f_i=(1+q_i)^2/(q_i k_i)$, Jensen on the last half yields $\|1/A\|_p=O(h_n^3/n)$. In units $r=1$, the noise coefficient of $T_i$ is $O_{L^p}(1)$ by subtracting $d T_i^d$ from the conditional moment $\mathbb E[w_i u_i\mid\text{pilot}]$ on an independent copy and using the trace bounds. Thus $\|B_r/A\|_p=O(h_n^2)$.
+
+For any column the residual $B-dN+r C_0$ has norm $O(\sqrt n\,h_n^{-3/2})$ by (10) and step 3, including the pilot column. For an independent column subtract its conditional expectation given the pilot to obtain $B-dA-rB_r$ with at most twice this bound. For the pilot column the same bound follows by subtracting the conditional expectation **for an independent column** from its own residual. Averaging the conditionally independent centered terms gains $1/\sqrt m$ by the even-moment expansion conditional on the pilot followed by Hölder. The one dependent term costs only $1/m$. Finally the corrected short noise estimate has norm error $O(1/\sqrt{mn})$ by independence with exact centering before clipping. Division by $A$ gives
+$$
+                \|\hat d_n-d\|_p\le C_p r h_n^{3/2}/\sqrt{mn}\quad(n\ge4).
+$$
+This is a genuine pooling gain even at zero. The proof uses independent copies and does not allow steering the pilot with the errors of all columns and then conditioning on it as if independent.
+
+**Paid pooling.** With common initialization as in (12), these same estimates give per-output excess $O(r/i^2+r/(mi))$ for direct observations. Here are the extra details needed to avoid charging initialization $m$ times per age. Compare variances using the two-denominator difference identity. From $j$ through $i$ each of the two retained products is at most $C j/i$ by the static lower bound on variance. The oracle product also decays geometrically at rate $c g$. In fact the combined bound for the two products is $C(j/i)^2\exp[-c'g(i-j)]$. Before age $1/g$ use both static bounds, after it use the geometric oracle bound and absorb one polynomial factor $i/\max(j,1/g)$ into half the exponential. Therefore the finite initialization error costs $O(1/i^2)$ and the remaining gain error in each moment norm is $O(\sqrt{h_i/(mi)})$. Indeed in the early region sum $C(j/i)^2/(\sqrt m\,j^2)$, and in the late region use the same geometric sum as (12). For extreme fitted noise use the short estimate's arbitrary moment bounds to preserve $1/\sqrt m$. The fourth norm bound for the mean difference now becomes $C(1/i+\sqrt{h_i/m})$, since the squared weighted initialization terms sum as $\sum j^{-2}$. This proves the stated price in the early region. In the late region the exceptional contraction probability is at most $C_p(ig)^{-p/2}$ as before. Its contribution to the second-moment recursion is at most $C g(i^{-2}+1/(mi))$ by Hölder. The fresh term costs at most $C(i^{-4}+g/(mi))$ and $i^{-4}\le g/i^2$ there. Summing geometrically proves the claim. The order-one initial cost per output comes from initializing at the first observed level with unknown birth ratio. The bound matches the local price for $m=O(i)$, with no uniform match claimed when $m$ grows faster than age.
+
+**Directions are not automatically simultaneous copies.** For a concrete comparison take unit coordinate rows visiting each of $M$ independent walking coordinates once per cycle, with independent direct measurement errors. After $n$ scalar rows divisible by $M$ there are $M$ independent series of length $n/M$, each with drift variance $Md$ per observed step. The first levels can be eliminated by differencing. In the interior range $Md/r\ll1$ and $(n/M)\sqrt{Md/r}\gg1$, the number of informative frequency coordinates over all series is of order $n\sqrt{Md/r}$, not $Mn\sqrt{d/r}$. This is an accounting example on given rows. If all rows see the same direction and the other independent directions are unobserved, they supply no gain at all. General mixing under feedback does not justify treating coordinates as independent observed copies.
+
+[PilotBalance.lean](PilotBalance.lean) checks the pathwise expansion in (10), coefficient variation identity, pilot gain relations, exact steady price, covariance difference and static retention bounds. The likelihood, moment, pooling and regret arguments are by hand. I did not run the new balance.
+
+**Implementation order for the direct one-answer case.** The following spells out (8)–(12). The previous differences, long balance and new measurement are all for the same lived path. Cache the next pilot share before updating the current summaries, so the pilot used on row $i$ only sees through $i-2$. The initial share, preceding difference, traces and all totals are zero. The first measurement initializes the old level, running average and mean at $Y_1$, and $p=1$. The first difference is $Y_2-Y_1$.
+
+```
+for i = 2,3,...
+    L = previous drift / previous noise     # 0 if absent or both zero
+    p = (p+L)/(1+p+L)                      # 1 if L is infinite
+    mean += p*(Y_i-mean)
+    lam = cached_share + 1/(i*(i-1))
+    k = 2*lam/(sqrt(lam*lam+4*lam)+lam)
+    q = 1-k
+    cached_share = Dprime/(Dprime+s)       # data through i-1, 0 if absent
+    change = Y_i - old_level
+    if i >= 3:
+        N  += 1/k^3
+        B  += (1+q)^2/(q*k) * z*u
+        C0 += 1/(q*k)
+    (z,u) = (q*z+change, q*u+z)            # simultaneous
+    (S,J) = (S+change^2, J+change*old_difference)
+    (old_level,old_difference) = (Y_i,change)
+    update average, Q and its cross total by the three-total recurrence
+    Dprime = running_sum(Q) / running_sum(A)
+    s = S/i
+    noise = max(0,-J/i)
+    drift = max(0,(B+C0*noise)/N)          # 0 until N is positive
+```
+
+The cached share is a further scalar if the short and long totals are overwritten each turn. The two-trace rule is an order result. In particular neither using the old broad statistic to set the pilot nor inverse-variance weighting proves the best leading constant. The coefficient version for pooled outputs is also valid at $m=1$ for direct observations, but the two finite-life constants have not been compared.
