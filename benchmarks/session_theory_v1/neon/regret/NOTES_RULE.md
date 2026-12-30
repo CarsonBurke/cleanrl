@@ -5352,3 +5352,102 @@ No prior is forced by saying only that keep, replace, swap and fade must all be 
 The range B in $m'=B g((Am+c)/B)$ becomes a scale prior by the substitution $m\mapsto m/B,\ c\mapsto c/B,\ R\mapsto BR$. It does not enlarge the represented function class. An exactly leaky one-coordinate logit requires m affine in the true scalar z on infinitely many reached values with an accumulation point. Even pass followed by no replacement would then make a bounded analytic composition of two squashes agree with a nonconstant affine contraction on that set, impossible by analytic continuation on the real line. This argument is for one coordinate. It does not exclude another encoding in higher dimension.
 
 There is nevertheless a quantitative approximation. Store $m\simeq\epsilon z$ with linear coefficient .92 at the word or pass, shifts $.55\epsilon(u-1)$ on take, coefficient one at flag 0, exact zero at flag 1, and the two nonzero readout slopes $\pm2/\epsilon$ repeated across the nuisance words. Since $|g(x)|\le|x|$, all reached m are $O(\epsilon)$, and each squash contributes $O(\epsilon^3)$ error. The contraction sums these uniformly, so logit error is $O(\epsilon^2)$ and conditional KL $O(\epsilon^4)$ by bounded softmax curvature. For fixed dimension the construction embeds by setting unused coordinates and interactions to zero. Perturb all weights by at most $c\epsilon^3$. The two-step map stays uniformly contracting for sufficiently small $\epsilon$ and the same rates hold. A fixed full-support nonsingular Gaussian prior on the parameters charges at most $O(\epsilon^{-2}+k\log(1/\epsilon))$ nats for this neighborhood. By Jensen and prior dominance, expected exact-mixture excess on leaky is therefore $O(T^{1/3}+k\log T)$ taking $\epsilon=T^{-1/6}$ as a comparison only. This includes the ordinary logarithmic flag charge. It is neither a lower bound nor an upper bound for the projected filter. Scale, representation, and projection error can all contribute to late misses.
+
+### 410. What the point write buys
+
+**Predictions.** I expect the half-log coefficient with regular fixed features, a linear counterexample when the memory is hidden, and no way to infer literal non-use of a map from its final covariance. I expect the proposed finite split into narrower Gaussians to be impossible without a prior change. I expect a finite price only for nonsingular symbol transitions, with no unique direction under rotational symmetry.
+
+For a fixed affine readout with k weights, bounded features, softmax observations at true finite $\theta$, let $m,P,A=P^{-1}$ be the old moments and precision. A word y gives mean change $d_y$, covariance $P_y$ and probability $q_y$ in the matched-point rule. Let $s_y=\nabla\log p_y(m)$, $H=\sum p_y(m)s_y s_y^\top$, $e=\theta-m$. The whitened points are bounded and antithetic, with mean zero and covariance I. Use the exact square root on the score support, ignoring numerical jitter. The crucial identities are
+$$
+ \sum q_y d_y=0,\qquad \sum q_y P_y=P-D,\qquad
+ D=\sum q_y d_y d_y^\top.                                           \tag{231}
+$$
+The first proof below is conditional on regularity. A second proof removes the premises for a particular k-dimensional design. I have no unconditional theorem for the specific 256-point array in v2 on arbitrary fixed designs.
+
+**Regular case, by hand.** Assume $cI/t\preceq P_t\preceq CI/t$ and $E\|e_t\|^3=O(t^{-3/2})$. Then expected cumulative excess is at most $(k/2)\log T+O(1)$ nats. This allows predictable features. Work at row t and put $u=1/t$. Taylor expansion on the points gives uniformly in y
+$$
+ \log q_y=\log p_y(m)+\tfrac12(s_y^\top P s_y-\operatorname{tr}PH)+O(u^2),
+ \qquad d_y=P s_y+O(u^2),\qquad P_y=P+O(u^2).
+$$
+Indeed odd point moments vanish, softmax derivatives divided by the corresponding probability are bounded, and both the score displacement and the regression of weights on standardized scores have norm $O(\sqrt u)$. For the regression bound use that the explained covariance is at most P. Put $J_y=P_y^{-1}-A$. The inverse expansion gives $J_y=O(1)$ and by (231)
+$\sum q_y J_y=A D A+O(u)=H+O(u)$.
+Under the true row law this becomes $H+O(u+\|e\|)$ by Lipschitz continuity. Individual increments need not equal H, even to leading order.
+
+Write $V(m,A)=\tfrac12(\log\det A-e^\top A e)$. Its change at y is
+$$
+ \tfrac12\operatorname{tr}(P J_y)+s_y^\top e
+ -\tfrac12 e^\top J_y e-\tfrac12 s_y^\top P s_y+O(u\|e\|+u^2).
+$$
+Taylor-expand $\log p_y(\theta)-\log q_y$. Its conditional mean differs from the mean change in V by at most $C(\|e\|^3+u\|e\|+u\|e\|^2+u^2)$. These are summable in expectation. Telescope and drop the last negative square. The log determinant gives the coefficient. The proof needs no equality of fourth moments. Neither accuracy of m nor shrinkage at rate $1/t$ follows just from (231).
+
+**A fixed k-dimensional case without a calibration premise.** Consider k independent scalar logistic intercepts with positive finite initial variances, a predictable index at each visit, true finite logits and the two standardized points $-1,1$ in each observed contrast. Then expected excess is at most $\tfrac12\sum_j E\log(1+N_j)+O(1)$ for counts $N_j$, hence at most $(k/2)\log(1+T/k)+O(1)$. Here is a proof by hand. All estimates are per visited coordinate. Skipped turns leave its quantities unchanged.
+
+Let $v=1/A$. Reweight the points $m\pm\sqrt v$ by their likelihoods. Exactly $v_y=v-d_y^2>0$ and
+$J_y=(d_y/v)^2/(1-d_y^2/v)$ (HiddenEven.two_points). Thus A increases. On any compact variance range $[v_*,v_0]$ away from zero, $d_y/\sqrt v$ is the signed hyperbolic tangent of half the log likelihood ratio of the two points. At least one outcome has absolute log ratio at least $\sqrt v$ because the two log ratios differ by $2\sqrt v$. Each outcome has conditional probability at least $\min(t,1-t)>0$, where $t$ denotes the true success probability. Hence time in visits to any fixed large precision has an exponential tail, by bounding waiting times for a finite number of such increments. The overshoot of A is bounded there since the absolute log ratios are at most $2\sqrt v$. Also $\sum d_y^2\le v_0$, so mean displacement through n visits is at most $\sqrt{nv_0}$. This controls all initial costs and the expected initial hyperbolic potential at entry. The bounds remain valid at a stopped index by using the same conditional inequalities up to stopping.
+
+For large A, uniformly in m,
+$d_y=s_y/A+O(A^{-2}),\ J_y=s_y^2+O(A^{-1})$.
+Thus $E[J_y\mid m,A]=b+O(A^{-1})$ with $b=(p-t)^2+t(1-t)$, bounded below by a positive constant. Increments are bounded. Consequently $E\sum A^{-3/2}<\infty$ after entry, by comparing with the conditional expected decrease of $A^{-1/2}$. Repeat (230)'s Taylor estimate for $AF$ with this precision drift. The leading drift is now
+$$
+ bF-\tfrac32\sqrt V\,\sinh(m-\theta)(p-t)
+       =-F(b/2+3h(m)/2).
+$$
+The same error $O((F+\sqrt V)/A+1/A^2)$ is absorbed up to a summable $O(A^{-3/2})$. This gives $E\sum|m-\theta|^3<\infty$. Apply the preceding log density calculation with $u=1/A$ and use Young's inequality for $u|e|,u|e|^2$. Finally $A_{\rm end}\le A_0+C N_j$. This is a point-matched theorem for this design, not a reduction of every cloud to two points.
+
+### 410. The silent symbol
+
+Let static weights be X, memory M, $U=A(X)M+c(X)$, $Y=g(U)$. A Gaussian on $(X,M)$ has $M\mid X$ Gaussian with affine mean and fixed residual R. Before squashing, the true conditional mean of U includes the centered quadratic term in X from multiplying A by that affine mean. Its conditional covariance is $A(X)RA(X)^\top$. Even perfect Gaussian moment matching replaces the former by affine regression and the latter by a common residual including the unexplained squared error of the regression. It drops the dependence of both higher moments and the residual on X. A symbol alone conserves the marginal distribution of Gaussian X under exact joint moment projection. Thus it cannot spend static weight variance by itself. It can erase evidence or distort the uncertainty of subsequent predictions. The reuse example following (228) shows the latter.
+
+**Linear loss even with perfect word tilts.** One scalar $A\sim N(0,1)$ persists throughout life. Each report returns the content to the same known positive c. Between reports one forced token twice applies $m\mapsto g(Am)$ with g odd, increasing and bounded. The binary report has logit m. This is one continuing body with a recurrent observation cycle. No learning state restarts. The true report logit $g(A g(Ac))$ is nonconstant and even, so covariance with A vanishes. The first projected memory is centered by symmetry. At the second Gaussian product the cross covariance is $E[A]\operatorname{Cov}(m,A)+E[m]\operatorname{Var}A=0$, and the code's slope scaling preserves zero. Exact joint moment projection of the true even function also gives zero. Gaussian independence then makes every report update of A zero. The forecast q repeats. With $p(A)$ the true report probability, expected shortfall to exact Bayes on n reports is
+$$
+ n E\,D_{\rm KL}(p(A)\Vert q)-I(A;\text{reports})
+ \ \ge\ n E\,D_{\rm KL}(p(A)\Vert q)-\log(n+1).                      \tag{232}
+$$
+Indeed the success count suffices, and the first coefficient is strictly positive. The finite symmetric-prior cancellation, evenness, centered product algebra and induction that neither weight moment moves are in HiddenEven.lean. Gaussian independence, the continuous integral by reflection and the information comparison are by hand.
+
+**Dormancy.** For a fixed content value u, the affine image before g has covariance $L_u P_{oo} L_u^\top$ with $L_u$ applying the map and shift block to $(u,1)$. This describes what is uncertain there. It cannot certify literal non-use. A map followed by a known erasure before any informative read leaves its weight covariance unchanged. In (232) it is used twice per report yet its covariance never changes. Even a never-queried address may be determined by others. For genuine linear observations with information matrix $X^\top W X$ and prior $P_0$, the equality $v^\top(P_0-P)v=0$ holds exactly when $W^{1/2}X P_0v=0$ by whitening. Outside this special case, (231) gives an alternative fact. On the current row $v^\top Dv=0$ iff every positive-probability word leaves that functional's mean unchanged. A sum of such matrices along lived rows records this kind of exposure. Under the learner's own law, $P_0-P_t$ differs from the sum by a martingale. This describes sensitivity of the mean. In (232) even this test misses dependence through the square.
+
+**Cost.** A word updates the covariance by a signed matrix in the span of the W score cross-covariances. A symbol changes the D memory rows and columns only, hence rank at most $2D$, but the new cross-covariances can reach every weight. A list of exact low-rank changes to a sparse birth matrix costs $O(Nr)$ for accumulated rank r until dense. For unrestricted learned cross-block updates the rank can reach N. An exact conditional-independence completion given shared coordinates S preserves all $(S,\mathrm{block})$ marginals and is PSD, with storage $O(N|S|+\sum_b |b|^2)$. It only preserves their parts of (231) in general. Between-block conditional covariances need not vanish after even a single word.
+
+For given mean changes, the unique common posterior covariance preserving full (231) is $C=P-D\succeq0$, with $\operatorname{rank}D\le W-1$. This is an exact average constraint, not exact per-word uncertainty. Requiring all posterior covariances block diagonal fails if C has an off-block entry. For $a_yI+U_yU_y^\top$ with r positive slots per outcome, full balance with the same means is possible exactly when $\operatorname{rank}(C-\lambda_{\min}(C)I)\le Wr$ for W positive-probability outcomes. Necessity follows by summing ranks, since if $Wr<N$ the average background must equal the minimum eigenvalue. Sufficiency follows by distributing excess eigenpairs among outcomes with their coefficients divided by outcome probability. Even one nonzero paid direction in D from an isotropic prior can need $\lceil(N-1)/W\rceil$ such positive slots. This bound is for that covariance family only.
+
+
+### 410. Splitting and an information account
+
+**Finite split.** Along any standardized direction, equality of a Gaussian to a finite positive mixture would give
+$$
+             1=\sum_i w_i\exp(\mu_i t+(\sigma_i^2-1)t^2/2)
+$$
+for every real t by moment generating functions. A wider term, or one of equal variance with nonzero mean, diverges on at least one tail. Narrower terms vanish there. Thus all positive mass is on identical Gaussians. An exact split into narrower Gaussians needs continuous mixing (for example adding independent Gaussian location and residual), or keep non-Gaussian conditionals such as two truncated halves.
+
+A different question with a coefficient is to freeze K component report probabilities $q_i$ with positive weights and update only their odds. In (232) their limiting expected shortfall per report is
+$E\min_i D_{\rm KL}(p(A)\Vert q_i)$. The log sum differs from the best cumulative code by at most the largest negative log initial weight. Conditional frequencies converge and the full-Bayes advantage over knowing A is sublinear. For optimally chosen frozen probabilities the coefficient is $\Theta(K^{-2})$. The report probabilities lie in a compact subinterval of $(0,1)$ so equally spaced centers suffice by Taylor's theorem. On some interior interval of length L their density is bounded below by a positive b for the erf link. Pinsker and the minimum integrated squared error of a uniform interval give at least $bL^3/(6K^2)$ nats by summing the cubed cell lengths. This says nothing of a positive linear coefficient for adaptive components. In this scalar experiment the count and report total alone are exact sufficient statistics. There is no coefficient depending just on K for the proposed exact finite Gaussian split because the split does not exist.
+
+**One symbol, one information identity.** Under the currently assumed Gaussian let P be the true joint pushforward of $(X,Y)$ and G its exact matched Gaussian. Assume nonsingular densities and finite entropies for now. Because $P_X=G_X$ and Gaussian cross-entropies use only first and second moments,
+$$
+ I_P(X;Y)-I_G(X;Y)
+  =D(P_{XY}\Vert G_{XY})-D(P_Y\Vert G_Y)
+  = E_{P_Y}D(P_{X\mid Y}\Vert G_{X\mid Y})\ge0 .                     \tag{233}
+$$
+For invertible A almost surely and an invertible coordinatewise squash, take $R_*$ to be the residual covariance from linear regression of Y on X. The joint term alone equals
+$$
+ \tfrac12\log\frac{\det R_*}{\det R}
+    - E\log|\det A(X)|-E\log|\det g'(U)|.                            \tag{234}
+$$
+Use conditional entropy under change of variables. For a rectangular map with full output rank use $E\log\det(A R A^\top)$ in place of $\log\det R+2E\log|\det A|$. The Y term requires the entropy of the pushed marginal. The assumed Gaussian determines these integrals. They need not be cheap, and (233) does not hold with arbitrary approximate moments after the squash. A true non-Gaussian input is not determined by moments. For example let $M=A$ with symmetric A of variance one, either fair signs or mass half on zero and a quarter on each of $\pm\sqrt2$. Both give the same input moments but the square carries zero bits or one bit. With continuous A and deterministic square the lost information is infinite even if only one bit can ever follow.
+
+This is no direct lifetime log-loss budget. For a common course and exact intervening kernels, total variation on joint prefixes is at most the sum of the local joint TV changes averaged over the approximate prefixes by triangle inequality and contraction. Each such change is bounded by the square root of half (234). This also needs the corresponding word errors if words are approximated. Neither a sum of the MI differences nor the values on a single path provide a bound like the probability of dropping the truth. Different future exposure can make the same loss free or costly.
+
+**One finite repair in the accounting.** Preserve the Gaussian marginal of X by keeping the exact conditionals on a split S of X. Project just $Y\mid X$ onto a linear conditional Gaussian in each cell. With residual matrices $R_s$, the reduction in optimal conditional log loss is
+$$
+             \tfrac12(\log\det R_*-\sum_s p_s\log\det R_s).            \tag{235}
+$$
+Fit the least-squares regressions and evaluate cross entropy. If the truncated law of X is also Gaussianized in each cell, the difference between the old joint KL and the average of the cell joint KLs adds
+$\tfrac12(\log\det\operatorname{Cov}X-\sum_s p_s\log\det\operatorname{Cov}(X\mid s))-H(S)$.
+This compares labeled cells, not the KL after forgetting the label.
+
+For a closed example take X standard Gaussian and scalar $Y=X^\top QX$ for symmetric Q. With $S=\operatorname{sign}(v^\top X)$ for unit v, write $c=\sqrt{2/\pi}$. Conditional covariance of X is $I-c^2 vv^\top$. In the positive half the cross-covariance with Y is $c[2Qv-(v^\top Qv)v]$ by independent orthogonal decomposition and $E|Z|^3=2c$. The negative half reverses its sign. Since the conditional mean of Y is unchanged, the reduction of squared residual is
+$$
+ c^2\left(4\|(I-vv^\top)Qv\|^2+\frac{(v^\top Qv)^2}{1-c^2}\right).
+$$
+For the scalar square this leaves $2-2/(\pi-2)\simeq .2481$ instead of 2. Use squared residuals here because the law is singular. For $Q=I$ every direction ties. This is local accounting under the stated split family, not a unique direction forced by the objective or a guarantee on future pay.
