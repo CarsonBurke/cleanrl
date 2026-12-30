@@ -14,12 +14,15 @@ for e in (.2,.1,.03,.01):
     out=[]
     pb=np.array([.5,0,0])
     for k in range(5):
-        w=solve(pb); pay=((1-pb)*A[:,:2].sum(1)+pb*B[:,:2].sum(1)).mean(); out.append('A score %+.3f loss %.3f'%(w[0],1-pay-0*k)); pb=(B@w>A@w+1e-12).astype(float)
+        w=solve(pb); pay=((1-pb)*A[:,:2].sum(1)+pb*B[:,:2].sum(1)).mean(); out.append('A score %+.3f loss %.3f'%(w[0],1-pay)); pb=(B@w>A@w+1e-12).astype(float)
     w0=solve(np.zeros(3)); print('e',e,'| from always A:',np.round(w0[:2],4),'| from a fair tie:',' -> '.join(out),'| acts',pb)
-    # the same life going on: mean rows of the greedy act are added, s = share of the lived rows that come from after the lock
-    q=np.array(p); pb=np.array([1.,0,0]); path=[]
-    for s in np.r_[0,np.geomspace(1e-3,.999,60)]:
-        p=list((1-s)*q+s*(1-pb)); w=solve(pb); nb=(B@w>A@w+1e-12).astype(float)
-        if (nb!=pb).any(): path.append((round(float(s),4),nb.astype(int).tolist(),round(float(w[0]),3))); pb=nb
-        if pb.sum()==0: break
-    print('   life goes on: act changes (share new, acts, A score)',path if path else 'none; A score at the end %.3f'%w[0])
+    # the same life going on: mean rows really add up. n0 = lives lived before the lock, one life of mean rows of the greedy acts per step
+    for n0 in (30,1000,30000):
+        c=n0*np.array(p); n=n0; pb=np.array([1.,0,0]); path=[]; t=0; T=100*n0 if n0<30000 else 300000; step=1
+        while t<T:
+            c=c+step*(1-pb); n+=step; t+=step; p_=c/n; keep=p; p=p_; w=solve(pb); p=keep
+            nb=(B@w>A@w+1e-12).astype(float)
+            if (nb!=pb).any(): path.append((t,''.join('AB'[int(k)] for k in nb),round(float(w[0]),2)))
+            pb=nb; step=max(1,t//2000)
+        loss=1-((1-pb)*A[:,:2].sum(1)+pb*B[:,:2].sum(1)).mean()
+        print('   lives before',n0,'then',t,'more: changes',len(path),path[:3],'last change at',path[-1][0] if path else None,'end acts',''.join('AB'[int(k)] for k in pb),'loss %.3f'%loss)
