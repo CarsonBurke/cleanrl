@@ -6265,3 +6265,60 @@ with small positive $\lambda,\epsilon$ making both nonnegative. Both marginal la
 
 ReportCalibration.lean checks the finite subtraction in (279), the scalar algebra in (281), the missed-tail square and the age summation, all with standard axioms. Gaussian integrals, continuity and nonclosure are by hand.
 **A numerical failure distinct from projection.** My rival to interpreting the v12 outer point count as a test of exact moments is that even infinite outer Q can leave unbounded error on a binary report. The v12 inner rule at a fixed content uses just the two standardized points $\pm1$ on a single reply contrast, regardless of Q. Take fixed known content and a centered logit contrast $sX$ with $X\sim N(0,1)$. Both forecasts are exactly fair. The true posterior mean has magnitude $a=E[X\tanh(sX/2)]\le\sqrt{2/\pi}$ for $s>0$. The two-point rule gives $b=\tanh(s/2)$ and variance $1-b^2$. Equation (281) diverges as s grows, on the very first report. In the full rule averaging over uncertain content can mitigate this. Averaging random frame orientations for u also preserves a fixed radius, not the Gaussian radial law. Raising only the outer count cannot isolate projection error.
+
+### Which write lost the information used by a later report?
+
+**Rivals.** I expected an exact nonnegative charge on each write on a fixed course law, plus a separate cost for reading the code badly. I expected the best single write, even informed of the entire suffix law, could lose strictly when later writes are also small.
+
+**One report.** Take finite alphabets and logs in bits. Let $Y_1,\ldots,Y_T$ be the reports. Keep $Z_0$ constant and write $Z_j=f_j(W_j)$ from $W_j=(Z_{j-1},Y_j)$. Let $q_t$ be the issued distribution, a deterministic read of $Z_{t-1}$ with positive probability on the true support. Condition throughout on public initial information and any independent learner seed. All probabilities are under the true course law with the actual feedback. Changing acts can change this law.
+
+For $1\le j<t$ put $d_{jt}=I(Y_t;W_j\mid Z_j,Y_{j+1:t-1})$. Then
+$$
+ E D(P(Y_t\mid Y_{<t})\Vert q_t)
+ =\sum_{j<t}d_{jt}
+ +I(Y_t;Z_{t-1}\mid q_t)
+ +E D(P(Y_t\mid q_t)\Vert q_t).                                  \tag{282}
+$$
+The charges are loss of history on writing, loss on turning the surviving state into a forecast, and distributional miscalibration of that forecast. The last two together are $E D(P(Y_t\mid Z_{t-1})\Vert q_t)$. If the comparator knows the true static parameter, add $I(Y_t;\theta\mid Y_{<t})$ for that advantage. A random initial reading drawn independently has no private information about the truth. Its consequences appear in the other terms. Omission of actual privileged information at birth can be charged as a write before the first report.
+
+Proof. At cut j condition on $(Z_j,Y_{j+1:t-1})$. Moving the cut one step to the right replaces $W_{j+1}$ by its code while retaining every intervening report. The increase in conditional entropy of $Y_t$ is exactly $d_{j+1,t}$. Endpoints are the full history and the last code. Then coarsen to the forecast, and subtract the conditional entropy given that forecast from its cross entropy. No suffix needs to be carried by the learner. On an individual record log ratios telescope too but can have either sign. Nonnegativity is in expectation.
+
+**One write.** The other order of summation gives
+$$
+ \sum_{t>j} d_{jt}=I(W_j;Y_{j+1:T}\mid Z_j)
+   =\sum_w p_w D(P_w\Vert P_{f_j(w)}),                              \tag{283}
+$$
+where $p_w=P(W_j=w)$, $P_w$ is the law of all later reports given w, and $P_z$ on the right denotes the law given its code z. The first equality is the chain rule with the actual intervening reports in the conditioning set. The second follows by grouping by w. Summing (283) over writes and adding the two terminal read costs from (282) is the entire expected forecast excess. A check on the indexing uses $B_j=H(Y_{j+1:T}\mid Z_j)$. Each write costs $B_j-B_{j-1}+H(Y_j\mid Z_{j-1})$. The final write costs zero. Replacing $W_j$ by the whole history would charge old omissions again. Show a fair bit, discard it immediately, show a constant, then show the bit again. The first write costs one and the second zero. Using the whole prefix charges two.
+
+Inputs, including known acts, can be inserted as separate unscored arrivals. Keep intervening inputs in the conditioning sets and sum only columns for which a prediction is scored. The resulting row sum generally differs from ordinary mutual information with the whole future. An act determined by the same kept state costs zero at that cut. A policy with other private information need not. Conditioning on all future chosen acts in advance can leak the answers. The optimization below holds the law fixed and scores all arrivals.
+
+**Bounds.** Each (283) is at most $H(W_j\mid Z_j)$. If the future law factors through a hidden state S given the code, so $Y_{j+1:T}$ is conditionally independent of $W_j$ given $(S,Z_j)$, the charge is also at most $I(W_j;S\mid Z_j)$ by data processing. This is an upper bound from the true conditional law. It is not a KL measured under a learner that has already projected. Conversely after any cut j the total write loss up through that cut is at least
+$$
+ I(Y_{1:j};Y_{j+1:T}\mid Z_j)\ \ge\ I(Y_{1:j};Y_{j+1:T})-\log_2 K
+$$
+for a K-label code. Sum the rectangle $d_{it}$ for $i\le j<t$ by columns to obtain the first conditional information exactly. The inequalities use nonnegativity of the remaining cells and the entropy bound on $Z_j$. They concern the fully scored law.
+
+**Limit of the interpretation.** A Gaussian replacement incurs (283) only insofar as its code ceases to distinguish predictively different input histories. For finite T a single exact real could encode every prefix injectively and still issue a bad fixed forecast forever. Even a poor filter's Gaussian parameters can be injective on the finite set of possible prefixes. Its KL error can then consist entirely of the last two terms. Thus forecast KL alone does not date the Gaussian approximation errors. And (273) is signed. A constant uniform forecast has exactly zero surprise minus entropy on every outcome and can be maximally wrong. One cannot subtract 235 or 94 bits from the hybrid scores to estimate the cost of forgotten information.
+
+**Smallest exact code and best small code.** At a single write with unrestricted subsequent memory, storing the conditional future law $P_w$ is sufficient and coarsest up to renaming. For zero (283), every positive-mass w in a cell must have exactly its cell's law. Equal laws continue to agree on conditioning on a common next symbol of positive chance. With K labels, the best partition minimizes (283), and for any partition the optimal representative is the weighted arithmetic mean $P_z=\sum_{w\mapsto z}p_wP_w/p_z$. Replacing that mean by any other law Q adds exactly $p_z D(P_z\Vert Q)$ for that cell. A fixed count of unbounded-precision reals alone imposes no cardinality limit.
+
+For K labels at every write, let the available family be $\mathcal A_j=((p_w,P_w))_w$. Given partition f, the next family consists of pairs indexed by $(z,y)$
+$$
+ \mathcal A^{f}_{j+1}=
+   \left(\left(p_z P_z(y),\ P_z(\text{rest}\mid y)\right)\right)_{z,y},     \tag{284}
+$$
+omitting zero mass. With honest reads, the minimum remaining sum of write charges satisfies
+$$
+ V_T=0,\qquad V_j(\mathcal A_j)
+ =\min_{f:\,|\operatorname{im} f|\le K}
+   \left\{\sum_w p_w D(P_w\Vert P_{f(w)})+V_{j+1}(\mathcal A^f_{j+1})\right\}. \tag{285}
+$$
+Partition deterministic encoders by their first write and use (284). The minimum exists for finite alphabets and freely time-indexed writes. This is an existence statement about the exact law. It requires no simulated course for the proof. T is the end of the bill, not a horizon installed in an agent. Tying the same encoder across times imposes an extra constraint. With external independent randomization and an expected log score, fixing a best random tape can only improve on its average when time-indexed deterministic encoders are allowed.
+
+**Strict failure of pricing only this write, even with the entire future law.** Let A, B and C be independent fair bits, E an independent flip of chance $0<e<1/2$, and show
+$$
+ Y_1=(A,B),\qquad Y_2=(B\mathbin{\rm xor} E,C),\qquad Y_3=(A,C).
+$$
+With two codes, A is the unique best first retention up to names for (283). It saves a full bit. Any other full bit would have to be determined by the future, in which B remains noisy at each A. But keeping A costs $1-h_2(e)$ on the second forecast. The last forecast costs at least one bit because two independent fair bits must be read from one. Keeping B, then C, attains zero excess on the second forecast and one on the last, globally optimal. Equivalently the write charges are $(1-h_2(e),1)$ for the greedy first write followed by keeping C, versus $(1,0)$ for the optimal pair. Both readers can be calibrated. Repeating independent triples makes the gap linear. The failure is the later competition for the same slot.
+
+**Checks.** ForecastWrite.lean defines finite tape entropies from the cell masses, with indices shifted down by one. It checks nesting of the contexts, the report and write telescopes, the lifetime identity, the log-score centroid algebra and finite KL nonnegativity. The identification of differences of conditional entropies with mutual information, the conditional-law recursion, and the strict example are by hand.
