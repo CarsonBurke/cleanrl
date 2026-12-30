@@ -981,3 +981,44 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
   - **Held:** Learnt closure trunks cut closure error sharply (`0.644 → 0.438` on `f(o)`; `0.214 → 0.095` and `clos_pay 0.203 → 0.025` on `g(o,a)`); `(a1)+TRUE` (`+246.9`) and `(b2)+TRUE` (`+330.3`) jumped cleanly above zero (all 4 learnt-feature arms positive under true 1-step body vs every random-feature arm negative!); direct `argmax Q` slammed into thin corners (`bnd 66–97%`, `||a|| 2.06–2.42`, `d_oa 2.92–3.60` vs random `2.33`, scoring `-741 / -405`).
   - **Refuted:** Expected `46-cand` matched control (`51819`/`51820`) to rescue learnt-fact rollouts into positive territory once thin corners were removed — it did NOT (`-302` to `-375` vs `+247 / +330` true body!). Even with `trunk_q`'s own `do L_err/L0 = 0.057, pay = 0.027` facts (`myopic -175.2` near true `-133.2`), adding `v(o_hat')` dropped `-175 → -302` because `argmax` over 46 interior draws still exploits the 5.7% landing error (`||a|| = 1.76–1.93` vs true-body `1.35–1.48`).
 - **Clear two-part finding:** (1) **Features WERE the worth bottleneck** — learning closure features flips linear `(131)` from `-333` (random `d=128`) to **`+330.3` (`max +1,250.5`)** under true 1-step physics (`(a1)` MLP `+246.9`, `(a2)` `+68.6`, `(b1)` `+48.3`). (2) **Unpenalized `argmax` over learnt models kills every positive worth** via TWO mechanisms: thin-corner extrapolation (`bnd 66–97%, ||a|| 2.1–2.4`, costing `200–330` pts) AND adversarial exploitation of even 5.7% interior landing error (`+330 → -302`, `||a|| 1.76` vs `1.48`).
+
+
+---
+
+## 19. Test A (Evidence-Fitted Last-Layer Bayes Mean on Frozen `(b2)` Trunk) & Test B (Live `(b2)` Closure Trunk Agent) (`040726a9`)
+
+### 19.1 Pre-Registered Guesses (Written Before Launching Any Job)
+1. **Test A (Frozen 100k rows, exact MacKay evidence Bayes mean for last layer on `(b2)` trunk `g(o, a)`):**
+   - At `N = 100,000 >> d = 128`, MacKay evidence finds light shrinkage ($\gamma \approx 120–127$ of 128), reducing overrating slightly (`10–30%`) relative to OLS while still overclaiming landing worth at chosen acts (since the trunk `g(o,a)` stays one point reading).
+   - 16-ep returns: `(A1)` Bayes `(r, Delta o)` + `max Q(o_hat'_B, a')` (`46-cand`): **`-330 to -180 / ep`** (slightly better than `51820`'s `-302.3`, still `< 0`); `(A2)` purely linear Bayes `(r, z'_now)` -> `r_hat_B + w_q' z'_hat_B`: **`-380 to -100 / ep`** (`cont` still hits corners `bnd > 60%`, `46-cand` slightly cleaner, still `< 0`).
+2. **Test B (Live `(b2)` closure trunk + linear worth, updating every row, ZERO noise, 8 lives, seeds `1..8`, 5,000 rows):**
+   - **Speed & solve cadence:** `8` batched lives run in **`~4–12 ms/step`** (`5–10×` faster than `385`'s `53 ms/step`); `solve_every = 1` vs `solve_every = 10` matches within `±30 pts` on rows `0..2,000`.
+   - **`B_past_direct`** (on-policy linear past-acts worth on `g(o, a)`): pole-free (`min_sigma > 0.3`), improves on `385`'s `-377` by fitting `-0.1 ||a||^2`, landing around **`-350 to -100 / ep`** (may beat random `-266.4` via lower torque cost, unlikely to run `> 0`).
+   - **`B_now_direct` & `B_now_facts`** (off-policy linear present-way worth on `g(o, a)`): off-policy `M = A - B` still hits near-zero singular values (`||w||` spikes) and corner-pins (`bnd > 75%`), scoring **`-550 to -250 / ep`** (below random `-266.4`, triggering row-3,000 stop if gap grows).
+
+### 19.2 Results (`51835`–`51837`, `51842`, `51843`) & Verdict
+
+**Test A (`51835` — Frozen 100k rows, exact MacKay evidence-fitted Bayes last layer vs OLS on `(b2)` trunk `g(o, a)`):**
+- **Evidence hyperparameters:** `Gram lam_min = 0.00 (LayerNorm), lam_max = 44,203`; `[phys 18]` `alpha/beta med = 0.16 (max 0.9), gamma = 117.4/128`; `[z'_now]` `alpha/beta = 0.02, gamma = 123.6/128`; `[v_now]` `alpha/beta = 0.01, gamma = 124.9/128`. Held-out 2k `L_err/L0`: Bayes `do = 0.0542, pay = 0.0241` vs OLS `0.0541 / 0.0241`.
+- **16-ep frozen greedy returns (Bayes vs OLS — practically identical, all negative):**
+  - `(A1) Bayes(r,do)+Q (46-c)`: **`-261.0 ± 7.2`** (`||a|| = 1.64, bnd 2.6%`) vs OLS **`-255.5 ± 7.3`**.
+  - `(A2) Bayes(r,z') (cont)`: **`-577.7 ± 2.6`** (`bnd 99.7%, ||a|| = 2.45, d_a@o = 3.04`) vs OLS **`-577.2 ± 2.1`**.
+  - `(A2) Bayes(r,z') (46-c)`: **`-378.6 ± 5.9`** (`||a|| = 1.97`) vs OLS **`-394.8 ± 9.1`**.
+- **Forecast minus true at chosen acts beside 64 random acts (200 rollout states, measurement only):**
+  - `A1_Bayes_phys_46c`: `pay(hat - true)` chosen `+0.065 (r_tr -0.242)` vs rand `+0.063 (r_tr -0.110)` | **`worth(hat - true)` chosen `+2.195` vs rand `+1.023`**.
+  - `A2_Bayes_lin_cont`: `pay(hat - true)` chosen `+0.417` vs rand `+0.200` | **`worth(hat - true)` chosen `+2.931` vs rand `-0.819`** (OLS: `pay +0.411 v +0.188`, **`worth +3.166 v -0.754`** — Bayes trims only `7%` of the overclaim!).
+- **Why Test A fails:** On 100k rows with `d = 128`, the last layer is already tightly determined (`gamma = 117–125/128`), and LayerNorm in the point-estimate trunk maps OOD corners onto the same fixed-radius sphere as covered rows, so last-layer Bayes shrinkage does not fall back to the prior at corners.
+
+**Test B (`51836`, `51837`, `51842`, `51843` — Live `(b2)` closure trunk + linear `(131)` worth, 8 lives, seeds `1..8`, 5,000 rows, ZERO noise; vs `385` `past -377, present -473, myopic -502` and random `-266.4 ± 10.3`):**
+- **`solve_every` speed & parity check (`51836`, 1,000 rows, 8 lives):** `b_past_direct` `se=1 / 10 / 25`: `32.1 / 20.6 / 20.4 ms/step`, returns `-501.2±53 / -389.0±72 / -532.1±30` (`bnd 88–94%`); `b_now_direct` `se=1 / 10 / 25`: `32.9 / 24.1 / 23.5 ms/step`, returns `-443.6±92 / -568.6±38 / -570.9±24` (`bnd 92–93%`, `pk ||w|| = 102k / 3.1k / 3.6k`). Solving every 10 steps saves only ~30% (autograd act-search + replay step take ~20 ms/step) and trajectories agree within ~1.3 SE (all fail identically).
+
+| Live Arm (8 lives, seeds `1..8`, `d=128`) | Row 1k | Row 2k | Row 3k | Row 4k | Row 5k (`med`, `min`, `max`) | `bnd%` / `\|\|a\|\|` / `spr` | `res1k` / `\|\|w\|\|` (`pk`) / `rho` |
+|---|---|---|---|---|---|---|---|
+| `385` ref (`51680`, random `-266.4`) | `-395` | `-426` | `-399` | `-403` | `past -377 / pres -473 / myo -502` | `46–83%` | — |
+| **`b_past_direct`** (`se=1`, `34.6 ms/s`, `51837`) | `-501.2` | `-498.9` | `-297.8` | `-249.0` | **`-265.3 ± 57.8`** (`-310`, `-415`, `+95` [4k `+215`]) | `67.0%` / `2.15` / `.419` | `4.13sr` / `36.8 (64)` / `-.369` |
+| **`b_now_direct`** (`se=10`, `27.3 ms/s`, `51842`) | `-568.6` | `-377.0` | `-368.7` | `-283.0` | **`-298.1 ± 128.2`** (`-464`, `-550`, **`+538.8`**) | `71.0%` / `2.16` / `.791` | `2.30sr` / `35.4 (101k)` / `+.211` |
+| **`b_now_facts`** (`se=10`, `25.4 ms/s`, `51843`) | `-197.0` | `-194.6` | `-147.1` | `-188.6` | **`-178.1 ± 32.3`** (`-149`, `-350`, `-94`) | `4.8%` / `1.27` / `.288` | `1.76sr` / `9.5 (7.7k)` / `+1.80` |
+
+- **Pre-registered guesses scored:**
+  - **Held:** Test A Bayes shrinkage was tiny (`gamma = 117–125/128`), barely changing returns (`-261 v -256`, `-578 v -577`) or overrating (`+2.93 v +3.17`, `-7%`); Test B beat `385` (`-377..-502`) on all three arms while EVERY arm's mean stayed negative (`-178` to `-298`, near or below random `-266.4`); `b_past_direct` stayed pole-free (`min_s = 0.95`); `b_now_direct` still hit off-policy `||w||` spikes (`pk 100,574`) and pinned `71%` at bounds.
+  - **Partial surprise:** `b_now_direct` had 1–2 lives climb steadily to **`+538.8`** (`+325 → +513 → +539`, `SE = 128.2`), and `b_past_direct` had 1 life reach `+215.1` at row 4k — showing living self-correction CAN occasionally break positive on individual lives even with zero noise, while the median life (`-310` / `-464`) stays corner-locked! Meanwhile `b_now_facts` beat random (`-178.1`) solely via low torque (`||a|| = 1.27`, max life `-94`), not running.
