@@ -404,6 +404,70 @@ Lead's reading: `inv_rbar` is **optimism by selection** (untried acts are believ
   2. **`S=2, A=10` alternating (`s_hi: +10`, `s_lo: 0` + 9 cliffs `-100`, `opt=+5.0`):** Separates `rho` from `rbar` — at `T=100`, `seen = +4.00` (1 cliff), `rbar = +2.00` (`Δ = -2.00`, 3 cliffs — self-brakes when `rbar < 0` then re-triggers), **`rho = -4.00` (`Δ = -8.00`, all 9 cliffs immediately!)**; by `T=2000`, both `rbar` and `rho` hit all 9 cliffs (`+4.55` vs `seen +4.95`, `Δ = -0.40`).
   3. **`S=1, A=10` bandit (`+1, +2, 8×-50`, `opt=+2.0`):** `rbar` freezes after cliffs and misses `+2` (`+1.43`, `late +1.52`, same as `seen`), whereas `rho` pays all 8 cliffs then finds `+2` (`+1.76`, `late +2.00`).
 
+---
+
+## 9. Memory Burst Diagnosis & Forecast-Score Tangent Rule (`3be88a42`)
+
+### 9.1 Part 1 Diagnosis (`diag_v3_burst.py` job `51223`, `probe_pay_burst.py` job `51225`) & Pre-registered Guesses
+
+**Part 1 — Exact cause of `net_belief_v3.py` (`H=64, r=64`) early burst (`0.2642` first half, `pay = 2.9964`):**
+- **Not the 1% floor (`fl = 0` at every peak burst; `t < 20` is only `1.8%` of first-half error)** and **not `tanh` nonlinearity (`nonlin = 0.01–0.07`)**.
+- **Single culprit: Answer 17 (pay) + one shared luck `s2` + `r = 64` cross-covariance through shared `W1`:**
+  - Across the 18 unscaled answers, median std spans `0.0156` (answer 17, pay) to `1.7146` (velocities) — a **`110×` std (`12,000×` variance) mismatch**.
+  - Under `r = 64`, answers `0..16` average **`0.1035`** (already 21% better than `r = 18`'s `0.1313` and 28% better than Adam's `.143`), while **pay (`g = 17`) alone explodes to `2.9964`** across all 16 lives (`[1.17 .. 5.59]`, `27×` worse than `r = 18`'s `0.1101`, peaking at `t = 122..1020` with single-turn `nerr` up to `441`, `s2 ≈ 0.08–0.11`, `d ≈ 4e-4..1.1e-3`, `a ≈ 1.3–4.7`).
+  - *Mechanism (`probe_pay_burst.py` on `e = 2`):* On `t = 0`, `fl = 1` sets `s2 = 0.0101` at `t = 1`, loading `|B_on_17| = 13.19` into `B`. With `r = 18`, the 18 slots are immediately taken by loud velocity directions and drop pay's cross-terms (`|dm17_crosstalk| = 0.0001–0.0004`). With `r = 64`, `B` retains 3–4 turns of all 18 rows simultaneously, keeping strong cross-precision between shared `W1` and pay's private `(W0_17, W2_17)`. Because one shared `s2 ≈ 0.10` (`440×` pay's true variance) leaves velocity gradients `100×` larger than pay's gradient, velocity misses kick pay's private weights via `B` by `|dm17_crosstalk| = 0.058–0.191` (`500–950×` larger than `r = 18`, exceeding `|dm17_self|`!), inflating `|W0_17|, |W2_17|` to `4–6×` their true norm (`.17–.21` vs `.047/.029`).
+
+**Part 2 — Derivation (one forecast score $\mathcal{L}_T = \frac{1}{2}\sum_t (e_t^\top S_t^{-1} e_t + \log\det S_t)$ with $A_t = a_t I + B_t^\top B_t$):**
+- **Exact:** Mean-tangent recurrence $u_t^{(\psi)} = (I - K_t J_t) u_{t-1}^{(\psi)} + (A_t^+)^{-1}[J_t^\top (\partial_\psi R^{-1}) e_t^+ - (\partial_\psi A_{t-1})\Delta m_t]$ (for linear $f$), identity $S_t^{-1} e_t = R^{-1}(e_t - J_t \Delta m_t)$, Hellmann-Feynman eigenvalue tangents $\dot\mu_k^{(\psi)} = \hat r_k^\top (\partial_\psi A_t^+) \hat r_k$ computed in $O((r+G)^2)$ from $Q$, exact chain rule through harmonic drop + drift for $(\dot a_t^{(\psi)}, \dot\lambda_{t,i}^{(\psi)})$, and exact gradient $g_t^{(\psi)} = -(S_t^{-1} e_t)^\top J_t u_{t-1}^{(\psi)} + \frac{1}{2}[\operatorname{tr}(S_t^{-1} \dot S_t^{(\psi)}) - (S_t^{-1} e_t)^\top \dot S_t^{(\psi)} (S_t^{-1} e_t)]$ + PSD Fisher/observed curvature $C_t = \frac{1}{2}(F_t + M_t)$ ($\mathbb{E}[C_t] = F_t$, zero floor/window/rate).
+- **Dropped:** (i) Second derivative $\nabla_m^2 f$ (zero for linear models; neglected for the `tanh` net); (ii) Eigenvector rotation tangents $\partial_\psi \hat b_{t,i}$ of $B_t$ (exact at $r = 0$ and on fixed eigenaxes; dropped for rotating $r > 0$ so only $r+1$ eigenvalue tangent scalars are carried alongside the one tangent vector $u_t^{(\psi)} \in \mathbb{R}^P$); (iii) In the per-answer-luck variant (`tang_Gs`), the $G-1$ individual contrast mean-tangents beyond the shared overall luck tangent $u^{(s)}$.
+
+**Part 3 — Pre-registered Guesses (Written Before Running):**
+1. *Finite-difference check:* Exact (`< 1e-7`) at `r = 0`; `10–30%` relative discrepancy at `r = 4` from dropped eigenvector rotation.
+2. *200 made-up lives (`learnt_scales_v1.py`, `M=20, T=3000`):* At `d = 0`, tangent rule cuts `343`'s excess over `told` by `≥ 50%` (within `15–25%` of `told`); at steady `d ∈ {1e-4, 1e-3, 1e-2}` and `sd ∈ {0.1, 1, 3}`, stays within `5–15%` of `told`, beating `343` at small `d` and extreme `sd`. Possible weakness: slower initial decay from neutral `d_0` at `d = 0`, and slight bias when `some = 1` (3 of 20 directions moving).
+3. *Real HalfCheetah (`H=64`, unscaled answers, `r = 0, 18, 64`):*
+   - `tang_1s` (one shared luck `s^2`): **will STILL suffer the `pay17` cross-talk burst at `r = 64`** (`first half ~0.20–0.26`, `second half ~0.070`).
+   - `tang_Gs` (per-answer luck $s_g^2$ from the same forecast score + dimensionless head coordinates so all 18 heads share one scale-free forgetting ratio $\ell$): **cures the `r = 64` pay burst** (`pay < 0.12`), giving **`r = 64` first half `~0.10–0.115` and second half `~0.065–0.072`** (beating Adam's best `.143 / .087` on BOTH halves!).
+
+### 9.2 Results (`mlq` jobs `51227`–`51229`, `51243`–`51250`, `51254`–`51260`, CUDA)
+
+#### Finite-Difference Check (`tangent_scales_v1.py fd`, job `51227`, `M=20, T=40, d=1e-2, s2=0.5`)
+- `r = 0`: `rel_err(u_d) = 3.36e-9`, `rel_err(u_s) = 1.36e-9`, `score_grad_d rel = 9.06e-10`, `score_grad_s rel = 8.10e-10` (**exact**).
+- `r = 4` (dropping eigenvector rotation $\partial_\psi \hat b_i$): `rel_err(u_d) = 0.82`, `rel_err(u_s) = 0.25`, `score_grad_d` within **`5.7%`** (`+1.047` v `+1.111`), `score_grad_s` within **`1.2%`** (`+3.697` v `+3.654`).
+- `r = 19`: `score_grad_d` within **`1.7%`**, `score_grad_s` within **`0.12%`**.
+
+#### 200 Made-Up Lives (`learnt_scales_v1.py` setup, `M=20, n=200, T=3000, p=3`; `tang2` = unit prior `I_2` + Jeffreys-transported `H_data`)
+
+| True `(d, r, some, sd)` | Oracle `told` | `tang` (no transp., `v1`) | `tang` (buggy transp. on `I_2`) | **`tang2` (`I_2 + H_data` transp.)** | `343` | `tang2` learnt `d` [10%, 90%], `s2` |
+|---|---|---|---|---|---|---|
+| `0, r=4, some=0, sd=1` | `16.2 ± .8` | `33.7 ± .8` | `17.7 ± .7` | **`20.1 ± .7`** (`-78%` excess v 343) | `33.7 ± .9` | `7.5e-6 [5e-6, 1e-5]`, `s2=1.1` |
+| `0, r=0, some=0, sd=1` | `44.2 ± 2.9` | `32.8 ± 1.3` | `27.8 ± 1.6` | **`25.4 ± 1.3`** | `33.8 ± 1.3` | `1.1e-5 [6e-6, 2e-5]`, `s2=1.0` |
+| `0, r=19, some=0, sd=1` | `10.6 ± .4` | — | — | **`18.3 ± .5`** (`-67%` excess v 343) | `34.0 ± .7` | `7.3e-6 [4e-6, 1e-5]`, `s2=1.1` |
+| `1e-4, r=4, some=0, sd=1` | `31.4 ± .7` | `40.5 ± .8` | `43.2 ± 2.0` | **`33.5 ± .7`** (`+6.7%` v told) | `40.6 ± .9` | `1.1e-4 [1e-4, 1e-4]`, `s2=1.0` |
+| `1e-3, r=4, some=0, sd=1` | `88.2 ± 1.0` | `90.5 ± 1.0` | `205.9 ± 20.1` | **`90.6 ± 1.0`** (`+2.7%` v told) | `90.4 ± 1.0` | `9.7e-4 [9e-4, 1e-3]`, `s2=1.0` |
+| `1e-2, r=4, some=0, sd=1` | `471.2 ± 3.2` | `473.4 ± 3.3` | — | **`481.6 ± 3.3`** (`+2.2%` v told) | `473.4 ± 3.2` | `9.1e-3 [9e-3, 1e-2]`, `s2=1.3` |
+| `1e-3, r=4, some=0, sd=.1` | `52.5 ± .7` | `53.2 ± .7` | `518.7 ± 47.1` | **`53.7 ± .7`** (`+2.3%` v told) | `53.4 ± .8` | `9.1e-4 [8e-4, 1e-3]`, `s2=.036` |
+| `1e-3, r=4, some=0, sd=3` | `195.1 ± 2.7` | `242.5 ± 2.7` | `206.3 ± 2.6` | **`208.1 ± 2.5`** (`+6.7%` v told) | `207.7 ± 2.6` | `1.1e-3 [1e-3, 1e-3]`, `s2=9.1` |
+
+- **Two real curvature-transport lessons:** (1) Plain cumulative `H` without transport freezes `d` at `1/T ≈ 3.3e-4` on `d=0` (`33.7`, matching `343`) and slows `sd=3.0` (`242.5`); (2) Transporting total `H` (including unit prior `I_2`) shrinks `H < 1` on negative steps, causing a runaway plunge to `1e-13` on `d=1e-3` (`205.9`, `sd=0.1: 518.7`). Separating `I_2 + H_data` and transporting only `H_data` by `exp(0.25*(Δη − Δζ))` (`tang2`) eliminates both failures with zero floor, window, or rate.
+
+#### Real HalfCheetah Rows (`H=64`, 16 lives, 6000 turns, answers unscaled, causal one-pass)
+
+| Method (`H=64`, unscaled except Adam) | First half mean (med) | Second half mean (med) | Pay (1st / 2nd) | Learnt scales (`d`/`l`, `s`, `a`) |
+|---|---|---|---|---|
+| Adam best (past-spread scaled, 347) | `.143` | `.087` | — | — |
+| `v3` (`r=18`, 343, 1 luck) | `.1301` (`.1276`) | `.0883` (`.0864`) | `.110 / .076` | — |
+| `v3` (`r=64`, 343, 1 luck) | `.2642` (`.2584`) | `.0702` (`.0689`) | `2.996 / .101` | — |
+| `tang_1s` (`r=0`, 1 luck, `51245`) | `.1427` (`.1368`) | `.0978` (`.0928`) | `.122 / .095` | `d=1.2e-11`, `s2=.093`, `a=406` |
+| `tang_1s` (`r=18`, 1 luck, `51247`) | `.1274` (`.1223`) | `.0897` (`.0882`) | `.111 / .090` | `d=1.4e-12`, `s2=.086`, `a=302` |
+| `tang_1s` (`r=64`, 1 luck, `51249`) | **`.3261`** (`.2710`) | **`.1280`** (`.0954`) | **`4.085 / 1.084`** | `d=4.3e-13`, `s2=.069`, `a=173` |
+| **`tang_Gs_v2` (`r=0`, 18 lucks, `51258`)** | **`.1324`** (`.1267`) | `.0988` (`.0965`) | `.117 / .100` | `l=1.2e-10`, `s17=.021`, `s15=.35`, `a=54` |
+| **`tang_Gs_v2` (`r=18`, 18 lucks, `51259`)** | **`.1198`** (`.1139`) | `.0898` (`.0887`) | `.106 / .092` | `l=1.5e-10`, `s17=.021`, `s15=.34`, `a=41` |
+| **`tang_Gs_v2` (`r=64`, 18 lucks, `51260`)** | **`.1028`** (**`.0978`**) | **`.0714`** (**`.0689`**) | **`.203 / .077`** | `l=1.1e-10`, `s17=.021`, `s15=.32`, `a=24` |
+
+- **Verdict:** (1) `tang_1s` confirms replacing 343 alone does **not** cure `r=64`'s burst when one shared luck covers 18 answers spanning `12,000×` in variance (`pay 4.085`). (2) `tang_Gs_v2` (per-answer luck $s_g^2$ from the same forecast score + dimensionless head coordinates) cures the burst (`pay 2.996 → .203` 1st half, `.101 → .077` 2nd half), cutting `r=64` first half by **61%** vs `v3` (`.1028` v `.2642`) and beating Adam's best (`.143 / .087`) by **-28% first half** and **-18% second half**, with no floor, window, or rate. (Caveat: `r=64` 1st-half pay `.203` still slightly exceeds `r=18`'s `.106`, and learnt `l ≈ 1e-10` treats HalfCheetah as near-stationary, trailing `v3`'s `.0702` by `.0012` in 2nd-half mean while tying median `.0689`.)
+
+
+
 
 
 
