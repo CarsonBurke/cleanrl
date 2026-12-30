@@ -6700,3 +6700,34 @@ The optimum limit at one gains $5/33$ per episode. The strict peak persists near
 **All write instead.** Show the bit before one final choice. A writer using either of two labels equally on either bit leaves both honest chances below half throughout an open neighborhood. The optimal reader stays safe. This local plateau costs $b/2$ in writes at known b.
 
 TwoRowTrap.lean checks (310), the boundary comparison, (311), strict peak and gap. Other claims by hand.
+
+### A learned best continuation can have its own bad rest
+
+**Prediction.** Sharing across rows can hide an error even when the optimal Q is in the family. I examine the expected update at fixed weights, summed over one finite recurring problem with time included and terminal worth zero. The state contains the exact posterior.
+
+**Test.** Write $V=\max_a Q$, $e=Q-E[r+V'|s,a]$, D diagonal expected visits under the living rule, J the Q Jacobian. Holding the target fixed gives field $-J^\top D e$. Full row rank and coverage force $e=0$ at rest. Weaker, independent parameter blocks by time suffice if each can express the error to its own optimal scores in its tangent space. Backwards from the last row, take the inner product with that error to get zero squared error. Sharing across times lets those terms cancel.
+
+**Two rows suffice.** A compulsory zero then either one or zero, the good final act lived with chance $1/8$. Take $Q=(1+w,1+2w,0)$, exact at zero. On $w<-1/2$,
+$$
+ F=\max(1+2w,0)-1-3w/2=-3(w+2/3)/2,\quad
+ e^\top D e/2=1/6+3(w+2/3)^2/4 .                                   \tag{312}
+$$
+Thus even a point belief gives a stable wrong root and strict local residual minimum. Greedy loses one per problem. One row cannot do this with realizable affine scores and positive visits by the tangent test.
+
+**Exactly (311)'s logits.** Let $a=1/2-b$, $p=\sigma(w)$, $x=\sigma(2w)$. First scores safe and try are $1+kw,1+(k+2)w$. Final scores are $1/2,1/2\pm w$, plus only at known high. Softmax visits are identical for every k. For $w\le0$ the field is
+$$
+ -k(k+1)(1-x)w+(k+2)x[-a-(k+3-b)w]
+ +(1-x)(1-p)(a-w)+x[bp+(1-b)(1-p)](1/2-w).                           \tag{313}
+$$
+At $k=0$ it is at least $1/352$. At $k=1$ it is $-83/1056$ at zero and positive below $-a/(4-b)$. Analyticity on this branch gives an attracting negative root. Greedy loses $b/2$. This restores a trap at a different weight. These score differences cannot realize optimal Q.
+
+**No fixed strict descent.** Even a closed orbit occurs. Equiprobable observed context i, compulsory zero then one or zero as above, good last act lived with chance $1/5$. Scores $1+w_i,1+[(2I+R)w]_i,0$, R a quarter turn. Near zero the field is $[(I+R)-(2I+R)^\top(2I+R)/5]w/2=Rw/2$. This concerns expected flow, without a sample-path convergence claim.
+
+**What a scalar certifies.** For policy π, optimum * and expected visit counts d, telescoping and Cauchy give
+$$
+ J^*-J^\pi\le d_\pi\cdot(V-Q)+
+ \|D^{-1/2}(d_\pi-d_*)\|_2\sqrt{e^\top D e}.                          \tag{314}
+$$
+Require coverage of the difference. The first term vanishes for greedy. Squaring a sampled miss adds conditional target variance. The exact square equals $\sup_f E\sum[2f(s,a)(Q-r-V')-f(s,a)^2]$ by completing squares.
+
+[Baird (1995)](https://www.sciencedirect.com/science/article/pii/B978155860377650013X) already distinguishes unstable direct updates from residual gradients. The rank test and telescoping are standard. The particular witnesses here are my derivations. SharedQTrap.lean checks (312), rotation and the two bounds on (313) at baseline and shifted zero. Remaining claims by hand.
