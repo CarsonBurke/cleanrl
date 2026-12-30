@@ -4903,6 +4903,8 @@ What it says for the agent (lead): one set of weights that writes at every step 
 - Sharp pay (¾ for playing safe): it starts like α if q > ½, else like α^k₀. No flat interval, but at q = .1 a gain of fifth order, too small to follow.
 - At α = 0 the flag is never up, and nothing lived says how to read it. The slope is there only if the reader takes the meaning from Bayes and not from lived use. A reader that keeps its old answer for the unused flag sees no gain.
 
+*Starting full and dropping* (Astra, by hand; the numbers of the last point repeated by the lead). For p = 0 this also ends at the best bit, for every q and N: join codes whose futures are the same first (free), then the code "they differ" with either sign. Ties must be broken by what follows and not by today's pay: a sign once joined cannot be parted again. If old endings are asked again, dropping to the three codes of 480 is already too much: at N = 2, q = .1 what is left of them pays .819 on the question, the best bit from the raw rows .875. What is enough for new things is not enough for old ones.
+
 **482. The second-best memory of 463 goes away if one changes what a code is FOR.** (Neon, `NOTES_AGENT.md` §45, `PreWriteSplitAudit.lean`, rechecked, clean; pays of all act pairs repeated by the lead.) Let each code stand for the act it will call. Then a write needs no rule of its own: it goes to the code whose act is best under the belief before the drop. A memory of K codes is a choice of K acts S, and pays the sum over lived writes of the largest ⟨b_pre, pay of a⟩, a in S.
 
 - *Exact for one use* after the write, if the beliefs are honest and what is believed before the write does not depend on the memory (Lean). It is read from rows lived under any memory, also a bad one.
