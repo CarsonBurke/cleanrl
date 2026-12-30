@@ -4062,3 +4062,190 @@ $$
 Here $d$ indexes a family of physical laws, never an input to the empirical update. A bounded fixed pseudo-count at birth can change only the empirical comparisons in a bounded-width band around zero. The largest fair binomial mass at age $t$ is $O(t^{-1/2})$ by the central binomial coefficient bound, so applying the same TV argument to the smaller event outside that band changes the lower bound by at most $O(1)$. The exact population posterior would be optimal on this body since observations do not depend on the act after recoding. There is no lower bound here on all small memories. This locates a cost of discarding the common prior beyond a fixed pseudo-count, separate from failing to represent a current subject's uncertainty.
 
 **Proof status.** RecurringWorth.lean checks the one-row empirical residual identity, historical lower bound from the two error premises, conditional drift inequality from the inverse coefficient bounds, residual comparison, visit aggregation and contraction (136). It also checks the finite-context margin calculation (138), induction for the scalar rate recursion given its envelope sum bound, and the finite squared-score identity (143). RecurringOffers.lean checks the earlier lower certificate used in (141) and the value recursion in (129). By hand are the matrix inverse and reference comparison, concentration on adaptive histories, passage to the scalar rate premises, finite-age and posterior arguments, transfer of the lock across subjects, misspecification bounds and (146). The implementation comparison is a code review. No new simulation.
+
+## After 378. Predictions before derivation
+
+1. I expect a bound from the conditional score of pay plus next retained worth for an imperfect summary only if errors are transported to the histories of the comparison agent, or bounded uniformly there. Exposure of every act in each retained cell may still hide missing histories. I will try for a bound using only one worth per row, with no supremum over possible continuations.
+2. I predict an exact one-sided dominance for historical writes revalued at today's **full conditional continuation**, and a failure for the learned continuation of a code. In particular I expect a strict suboptimal fixed point even with one write, both codewords occupied, both acts seen in both codewords and exact refitting. That would be stronger than the separate-writes obstruction in 369. I will also ask which sharing condition restores the one-sided comparison.
+3. I predict too much and too little sharing can be priced by one squared discrepancy of the same read, separated into a within-class variance, estimation cost and an unobserved part. I expect the comparison law matters for all three.
+4. In worth_on_belief_v1.py I expect two distinct effects in the shared arm, a changed prior on surviving landings as well as a shared reset count. I also predict that the paid Bernoulli trial itself teaches the hidden bit even when there is no report, so the three labels may omit evidence available to the full observer. I will check both before treating 378 as a Bayes comparison.
+
+### The write first. Which maximum is valid?
+
+**Sharper rival.** I predict a strict one-bit lock in which another one-bit code attains the full-record optimum. In 379 v2 I expect an absorption test from counts alone. On an all-pass suffix the average pay approaches zero while obsolete historical pay at known subjects can stay negative. I expect an absorbing negative comparison even though the optimal average equation of a coherent fitted body with positive immediate pay before price forbids it.
+
+Let $i$ be the raw evidence at a write, $w$ its label and $d$ the downstream reader. Keep the physical conditional law fixed as the label varies. Let $J_d(i,w)$ be the resulting conditional continuation pay. For raw law $p_i$ and old encoder $W$,
+$$
+ \sum_i p_i J_d(i,W(i)) \le \sum_i p_i\max_w J_d(i,w).                 \tag{147}
+$$
+The gap to the best joint read and write is exactly
+$$
+ \underbrace{\sum_i p_i[\max_w J_d(i,w)-J_d(i,W(i))]}_{\text{one write}}
+ +\underbrace{\max_{d'}\sum_i p_i\max_w J_{d'}(i,w)
+                    -\sum_i p_i\max_w J_d(i,w)}_{\text{change in what the labels do}} .
+ \tag{148}
+$$
+These are accounting identities for a fixed finite raw law and a free encoder table. A shared parametric encoder needs a joint constrained optimum. Even given the fixed physical law, (147) gives only the first summand. In (133) the next state given the physical state and act has unchanged law as the policy changes. The law of $i$ **given a written label** generally changes with the write. Substituting the fitted average given the old label for $J_d(i,w)$ when rerouting $i$ is invalid.
+
+**A strict one-write lock.** A fresh sign $S=\pm1$ and $J=1,2$ are independent and fair, both observed before writing one bit. The next row reveals a fair independent question $Q=1,2$. Respond with a sign $a$, for pay
+$$
+              aS(3\,1_{\{J=Q\}}+1_{\{J\ne Q\}}).
+$$
+Then a fresh pair arrives. Multiplying pay by the issued sign discloses both responses. The sign of that product gives $S$, and the magnitude even recovers $J$. No missing act law is needed. For literal visits to both acts, an independent fraction $f<1$ of questions can require a given fair sign. That multiplies all pay differences below by $1-f$.
+
+Write $z=S$ on $J=1$, $z=-S$ on $J=2$. Read $a=z$ on question 1 and $a=-z$ on question 2. Conditional on any $(z,Q)$, the prescribed response earns $(3-1)/2=1$, and its opposite earns $-1$. This is the unique best decoder. Conditional on **any** raw $(S,J)$, writing the prescribed label earns the same 1, and changing it earns $-1$. Thus even replacing the entire encoder at once under today's decoder cannot help. The two kept labels have identical pre-question worth, so comparing scalar label worth alone misses even this strict preference. The full-record optimum is to return $S$, earning $(3+1)/2=2$. One bit carrying $S$ achieves it. The two charges of (148) are 0 and 1 per pair. Under small changes in the assignment probabilities the four strict decoder preferences persist by continuity. Hence even after exact decoder refitting, every sufficiently small nonzero reassignment loses. This lock needs only one write.
+
+Four raw types are minimal for this strict trap with two occupied labels and full Bayes attainable with those labels, for a single coding occasion and free decoder tables with common question support. With at most three types one cell is a singleton. Its unique best decoder must occur in any Bayes codebook. Every type in the other cell strictly prefers its current decoder to that singleton decoder, so all must use the one remaining decoder in any Bayes solution. Their common optimum would already win their old cell. Without a later question, two possible responses cannot give a strict trap because distinct decoders already make both available to every type.
+
+The score (143) **relative to the full past** detects the failure. On an unrestricted question the issued sign's full mean is 3 or $-1$, the retained forecast 1. The squared discrepancy is 4. The mean discrepancy conditioned on the code and question is zero. Scoring the pre-question continuation alone misses the loss because the questions average it away. The comparison must include what the act has just seen.
+
+### A bill when the summary itself is wrong
+
+**Rival for the comparison.** I expect a signed difference of visit counts, with the measured forecast error priced only on the part that does not cancel. I will try to keep the cost of an unexposed cell separate from the conditional spread concealed inside an exposed cell. A payoff shift must cancel.
+
+Run the actual read and the full-record comparator from the same start. On each history feed its issued observations and acts into the same causal write and fit, including on the comparator's histories. This defines random variables for analysis, with no replay or implementation of a second course. Let $H$ be the pre-offer history, $x$ the incoming context, $z$ the retained state, $h_t$ its current bounded pre-offer worth function. The fitted answer $F_t(z,x,a)$ includes pay and the same worth of the next code. Allow the fit and write themselves to change with the past. The full answer and three residuals are
+$$
+ \begin{aligned}
+ M_t(H,x,a)&=\mathbb E[R_t+h_t(z')\mid H,x,a],&
+ e_t&=M_t-F_t,\\
+ c_t(H)&=\mathbb E[\max_b F_t(z,x,b)\mid H]-h_t(z)-k_t,&
+ l_t&=\max_b F_t(z,x,b)-F_t(z,x,a).
+ \end{aligned}                                                     \tag{149}
+$$
+Use full physical history under the given prior, with the same conditional laws at common histories. The prime denotes the actual write. Use any deterministic centering $k_t$ common to both courses. A history-dependent fitted average must remain in the residual or have its difference separately charged. A context available before fitting can be included in $H$. For an exogenous known context law the expectation in $c_t$ uses only that law and the fitted read. With unknown context law its own prediction error has to be counted. In particular action forecasts alone cannot certify a badly fitted worth.
+
+Write $\mu_t^*,\mu_t$ for the respective laws of $(H,x,a)$, and use their marginals for functions of $H$. Put
+$$
+ B_\pi=\mathbb E_\pi\left[h_0(z_0)-h_{T-1}(z_T)
+             +\sum_{t=1}^{T-1}(h_t-h_{t-1})(z_t)\right] .
+$$
+The old function is evaluated on the code just written, even when its interpretation changes. A fixed bounded function of the whole carried state has no motion charge. Since the issued read has $l_t=0$, direct telescoping gives
+$$
+ V_{\rm Bayes}-V_{\rm read}
+ =B_*-B_{\rm read}+\sum_t\left[
+   \int e_t\,d(\mu_t^*-\mu_t)+\int c_t\,d(\mu_t^*-\mu_t)
+                      -\int l_t\,d\mu_t^*\right].                  \tag{150}
+$$
+Indeed the conditional expected row pay plus change of frozen worth is the sum of $k_t,e_t,c_t,-l_t$ after averaging the context. No Markov property of the code was used. A constant added to pay and the fitted answer cancels after shifting $k_t$ by it. The sign of the last charge helps. Even perfect prediction at an arbitrary wrong $h_t$ leaves $c_t$ to control. In a solved retained equation with context law given the code and a common rate this term vanishes. In a moving historical solve inspect the gap of that equation to the current maximum and allow for rate differences. It is not automatically zero from (131).
+
+For either $u=e,c$ partition by any row key on which the conditional mean of $u$ agrees between the two laws wherever both visit. Full histories always suffice. A smaller key must preserve this mean, which is a substantive transfer condition. Write $p,q$ for read and comparator masses and $\bar u$ for the mean. Use a common bound $|u|\le D_u$. Then
+$$
+ \sum_t\int u_t\,d(\mu_t^*-\mu_t)
+ \le
+ \sqrt{\underbrace{\sum_{t,i:p_i>0}(q_i-p_i)^2/p_i}_{C_u}
+       \underbrace{\sum_{t,i:p_i>0}p_i\bar u_i^2}_{S_u}}
+ + D_u\underbrace{\sum_{t,i:p_i=0}q_i}_{U_u}.                       \tag{151}
+$$
+Sums denote the corresponding integrals for general laws, using the density of the absolutely continuous part and charging the singular mass. This is Cauchy on the difference of visits. In particular a shared prefix cancels. If the two conditional means differ, add the signed sum of $q_i$ times their difference on the common support. Ignoring that term can certify a false merge. A key consisting of the scalar residual itself is sufficient mathematically but generally unobservable. A useful key can be a shared physical fact and the coefficients with which it enters the read. The comparator ratios are assumptions or accounting terms, not estimated from a single course merely by naming them.
+
+By Jensen, $S_e$ is at most the sum of expected squared misses to the full conditional means on **issued rows**, precisely the excess of (143). For bounded tests use full conditional forecast KL as in (142) if available. Thus with $C_e=O(T)$, average excess $e$, vanishing average endpoint and motion, vanishing closure cost and no missing comparison, average loss is $O(\sqrt e)+o(1)$ even for a wrong summary. This general bound needs overlap where residuals differ. If the issued scores are zero but a comparator reaches different histories under the same names, the overlap premise can fail. A uniform bound on the residuals over all histories substitutes for overlap by integrating under each law. The earlier (135)–(145) result dispenses with the separate closure comparison under stronger dynamics and sufficiency hypotheses.
+
+### Sharing a fact rather than a label
+
+**Rival for a single price.** I expect a sharper directional comparison than (151). For a shared linear fact the exposure required should be just the component of the visit difference that multiplies this fact. In the scalar case even opposite unsupported requests can cancel.
+
+Freeze the requested worth and units for this calculation. On a finite family of row types let $m_i$ be the full conditional answer, $b_i^\top\theta$ the proposed sharing law after removing known offsets, and $w_i=q_i-p_i$ the visit difference for (150). For example if a replacement sends every label to $u$ with chance $k_a$, the coefficient of this fact is $h(u)-\mathbb E[h(z')\mid\text{survive},i]$, generally different from cell to cell. Sharing the probability does not mean predicting the same next worth. Let $P=\operatorname{diag}p$, $B$ have rows $b_i^\top$, $G=B^\top P B$, and choose any least-squares projection $\theta_0$ of $m$ on these columns under $p$. Define $r=m-B\theta_0$, $v=B^\top w$, $v_0$ its orthogonal projection on $\ker G$, and $\delta=\theta_0-\hat\theta$. Then exactly
+$$
+ w^\top(m-B\hat\theta)
+ = w^\top r+(v-v_0)^\top\delta+v_0^\top\delta,\qquad
+ |(v-v_0)^\top\delta|\le
+ \sqrt{v^\top G^+v}\ \sqrt{\delta^\top G\delta}.                   \tag{152}
+$$
+Here $G^+$ is the inverse on its range and zero on the kernel. Diagonalizing $G$ gives the inequality. The last signed term and the off-support part of the first depend on the extension if $\theta_0$ is nonunique. Their sum does not. Under exact sharing and an unrestricted linear parameter, $v_0=0$ is necessary and sufficient to identify this contrast from population row means. Indeed changing the parameter in the direction $v_0$ leaves every exposed mean unchanged and moves the contrast by $\|v_0\|^2$ per unit change. Parameter restrictions can narrow this interval. For a single target replace $v$ by its feature. For several primitive observed outcomes use their actual design for $G$ and the coefficients of their use in the requested answer for $v$. This permits a replacement flag to be observed even where replacement has no effect on the current worth.
+
+In (152) pooling too widely costs the signed first term. Pooling too narrowly can leave the last term undetermined or make the middle price large. On support the squared error splits exactly as
+$$
+ \sum p_i(m_i-b_i^\top\hat\theta)^2
+   =\sum p_i r_i^2+\delta^\top G\delta .                            \tag{153}
+$$
+The normal equation kills the cross term. For two scalar cells of masses $u,v$ assigned one mean, the first term is $uv(m_1-m_2)^2/(u+v)$. More generally condition on a fixed code before further sharing. Orthogonal conditional-mean differences split the issued score into loss of raw history inside the code, further loss within the shared class and error of the fitted class mean. For a coarser scalar label $C$ of the retained inputs $Z$ these are the squared norms of $M-\mathbb E[M\mid Z]$, $\mathbb E[M\mid Z]-\mathbb E[M\mid C]$, and $\mathbb E[M\mid C]-F(C)$. All predictions and targets must use the same pre-row read. If the design is itself learned, these are conditional identities for a specified fit and evaluation law. In-sample agreement is no guarantee of future identification.
+
+In particular an empty cell gives **zero** within-group variance on the issued law whether the proposed equality is exactly right or completely wrong. If its true conditional mean can be $+b$ or $-b$ while every observed row agrees, the worst absolute error of any single extrapolated answer there is at least $b$. A signed comparison of weight $w$ can shift by $2|w|b$. An exact structural equality can remove this ambiguity. Repeated use of a different cell cannot establish the equality itself. Positive counts identify stable conditional moments with sufficient repetition, including differences contradicting sharing, provided the conditioning labels retain the relevant history. The exposure of primitive flags and the exposure of the actual response need not coincide.
+
+### 379 v2. Which loss is due to uncertainty?
+
+**Checks before calculation.** In v1, on an unknown subject at prior .3 a surviving take without a report still gives posterior high $27/34$ on paid success and $1/22$ on failure. The default unpooled prior also sends all unseen landings to unknown while the pooled arm starts conditional survival at stay. The lead corrected both in v2. There the detection on an unknown subject is the only occasion it pays before price, scaled by the inverse detection chance. The no-report result is uninformative at fixed population law. Both arms use the same conditional landing prior. The measured loss uses the known-law average optimality gaps. It does not specify a prior over population laws. Also the printed final nonpositive threshold alone need not imply an absorbing set.
+
+**Exact absorption test.** Consider v2 without compulsory contexts on a visit to unknown $U$. Normalize the historical solve to $h_U=0$. Let $n_j,T_j$ be actual counts and total net payments at $j=U,H,L$, $m_j$ the number of transitions from $U$ into $j=H,L$, $e_j$ transitions back to $U$. Known subjects can only stay or return. The historical solve has one extra row per state with pay zero landing at $U$. Hence
+$$
+ h_j=\frac{T_j-(n_j+1)\rho}{1+e_j},\qquad
+ \rho=\frac{T_U+\sum_j m_j T_j/(1+e_j)}
+             {n_U+1+\sum_j m_j(n_j+1)/(1+e_j)}=\frac{A}{D}.         \tag{154}
+$$
+Here and below the sums run over the two known states. On successive passes at $U$ the only change to this equation is that $D$ grows by one. A pass at $U$ stays at $U$ under the fitted factorization even as its replacement count changes. The fitted take mean before price $\mu$ and take landing probabilities $p_j$ are frozen on this suffix. Thus after $k$ further passes the fitted advantage before price is exactly
+$$
+ d(k)=b-\frac{C A}{D+k}
+     =\frac{D\,d(0)+k b}{D+k},\qquad
+ b=\mu+\sum_j p_j\frac{T_j}{1+e_j},\qquad
+ C=\sum_j p_j\frac{n_j+1}{1+e_j}.                                   \tag{155}
+$$
+Consequently a currently closed comparison $d(0)\le0$ stays closed for ever **iff** $b\le0$. If $b>0$, eventually a uniformly positive interval of prices is accepted and the probability of never leaving is zero. If $b<0$ but $d(0)>0$ a finite sequence of high prices can close it provided $d(0)<1$. If $b=0<d(0)$ the sum of positive thresholds diverges harmonically, giving zero probability of permanent passing. This is a diagnostic for measured records. The final print in v2 does not check $b$ or current state and even uses the previous solve's worth with the updated facts.
+
+**Rival for reachability.** I expect the pooled arm to enter this set with positive probability even with independent continuous prices, from just one bad disclosure, several near-threshold purchases on the low subject and ordinary passes thereafter. I will check a finite record algebraically.
+
+Use the following possible lived prefix. The first price is $.48$. The take discloses low, pays nothing before price and survives. The following eight prices on this known low subject are $.48,.24,.16,.12,.10,.10,.10,.10$. Every take fails to pay before price and only the last replaces the subject. For $i=0,\ldots,7$ completed low visits and cumulative prices $s_i$, (154) gives
+$$
+ h_L=\frac{.48(i+1)-2s_i}{i+3},\qquad
+ d_L=\frac{.5}{i+1}+
+       \left(.5-\frac{.5}{i+2}\right)h_L .
+$$
+The pass replacement chance is still estimated at $.5$. These eight thresholds are at least $.54,.25,.166,.135,.123,.119,.118,.117$, respectively, strictly above the given prices. After the return, $T_L=-1.40$, $e_L=m_L=1$, $A=-1.18$, $D=6.5$, $p_L=.425$ and $\mu=.25$. Hence $b=-.0475$ and $d(k)=-.0475+2.25675/(6.5+k)$. It starts below $.31$ and is strictly negative after 50 passes. Fifty prices above $.5$ suffice. All comparisons are strict, so a neighborhood has positive probability. Subsequent loss against the informed average optimum is the positive optimal average pay on every remaining row in expectation, since passing at unknown has zero payment and no change of known-law worth. This proves positive probability of linear loss. It gives no estimate of the frequency or claim that all 14 final flags were permanent.
+
+**Rival for the Bayesian price.** I predict that even for an unknown common law near v2 the Bayesian cost of not knowing it is at most logarithmic in the life length. I will try to establish this solely by ordering values on bodies with smaller availability on contexts where all the informed optima already agree. This is a comparison of classes, with no change to the original agent, and no informative action prescribed. I also expect a computable conditional price of uncertainty using the convex envelope of the uniform price payoff, but no numerical split of the 14 lives without a prior over the common law.
+
+**Sharper rival.** With a smooth uncertain population fraction of good subjects, I now expect a matching logarithmic lower bound. Each fresh subject changes the informed comparison at unknown. I will bound how well any rule can recover that comparison from the actual subject draws, even if given all of their latent signs after the fact.
+
+**The shutdown is not forced by posterior means.** Take any coherent fixed fitted law of this form with positive mean $\mu_U$ before price at unknown, passing there leaving it unknown, and free passing at the known labels returning to unknown with chance $k_0>0$. Suppose the optimal average-pay comparison at unknown were nonpositive. Then the gain would be zero by that equation at unknown. At known $j$ the option of passing gives $h_j\ge(1-k_0)h_j$ in the same normalization, so $h_j\ge0$. The unknown comparison would be at least $\mu_U>0$, a contradiction. This applies even to a fixed model made of the fitted means in v2. The historical solve has no such inequality at labels no longer visited. Its negative terms in (155) are capable of creating a permanent lock. No assertion about the value of choosing an act to obtain information is needed.
+
+**A conditional price at the same record.** Let $d_\xi$ denote the informed average optimality threshold before the uniform price for the current label under population law $\xi$. Define $\phi(d)=\int_0^1(d-c)_+\,dc$. For any issued threshold clipped to $f\in[0,1]$, and $\bar d=\mathbb E[d_\xi\mid H]$, its expected informed gap on this row given the full pre-price history is
+$$
+ \underbrace{\mathbb E[\phi(d_\xi)\mid H]-\phi(\bar d)}_{\text{uncertainty even with the whole history}}
+ +\underbrace{\phi(\bar d)-f\bar d+f^2/2}_{\text{extra loss of this comparison}}.      \tag{156}
+$$
+The integral of $d_\xi-c$ over accepted prices is $f d_\xi-f^2/2$. For a more general response accepting a set of measure $f$ the expression is a lower bound, since the cheapest such prices have total cost $f^2/2$. This remains true for randomized acts by integrating their conditional probabilities. Both terms are nonnegative. For interior informed thresholds the terms are $\operatorname{Var}(d_\xi\mid H)/2$ and $(\bar d-f)^2/2$. On a closed comparison the latter is $\bar d^2/2$. The first charge is unavoidable **at this history**. Bayes need not have the same histories, nor must it minimize this one-row loss. The posterior mean of an informed threshold is generally different from the threshold at posterior mean facts, and different again from using the historical worth in (154).
+
+**Upper price to Bayes without compulsory offers.** First consider the known-law reference for v2. Write $g$ for its average pay, $d_U,d_H,d_L$ for its thresholds and $r_H=.9,r_L=.1$. The unknown equation gives $g=\phi(d_U)>0$ by the preceding contradiction. Before the report, even the scaled payment on a take at unknown has gross conditional mean $.9$ or $.1$ given the real subject type, since the disclosure probability cancels its inverse. Every row therefore has expected payment at most $\phi(.9)=.405$ even with the type of subject known before the price, so $d_U<1$. For known $j$ the equations give
+$$
+ g+.02 h_j=\phi(d_j),\qquad d_j=r_j-.01 h_j,\qquad
+ d_j+\tfrac12\phi(d_j)=r_j+\tfrac12 g.                              \tag{157}
+$$
+The last right side is strictly between 0 and $1.25$, the left side's values at 0 and 1. Both known thresholds are interior too. The same strict interior property holds uniformly on a sufficiently small compact family around these laws by continuity of the normalized contraction in (132). In particular it holds with the other parameters fixed and the population fraction $q$ anywhere in $[.25,.35]$. Assume the same observation structure and probabilities of renewal, disclosure and each subject type bounded away from zero, and uniformly bounded pay.
+
+Here is an ordering argument **only for values**. Restrict availability on two positive-measure end intervals of the given uniform prices where all informed average optima agree at every label. Remove only the strictly dominated action there. The informed equation, gain and bias are unchanged. The Bayes value on the restricted body can only go down, since every feasible behavior there was already feasible on the original body, and availability adds no new information given price. On the restricted body both acts have compulsory contexts, every state is reachable with uniformly positive probability over bounded blocks through renewal and disclosure, and the near-tie bound follows from uniform prices. The historical reader theorem (131)–(140) therefore supplies a lower bound on **that** value within $O(1+\log T)$ of the expected informed gain times $T$, including endpoints. The unrestricted Bayes value lies between this and the informed upper bound. No extra offers, selection rule or interval parameters enter v2. The argument proves an upper bound on a value gap. It does not guarantee that v2 without restrictions meets the exposure premise.
+
+**Matching lower price for an uncertain population.** Fix everything in v2 except $q$, with prior density proportional to $(q-.25)^2(.35-q)^2$ on $[.25,.35]$. Put $d=d_U(q)$ and $a=.97\cdot .3$. The unknown equation and (157) give
+$$
+ d=.1+.8q+a[q h_H(g)+(1-q)h_L(g)],\qquad g=d^2/2,\qquad
+ h'_j(g)=-1/(.02+.01 d_j).
+$$
+At fixed $g$, (157) gives $d_H>d_L$ and then $h_H>h_L$ by strict increase of $\phi$ on these positive thresholds. Thus
+$$
+ d'(q)=\frac{.8+a(h_H-h_L)}
+            {1-a d[q h'_H+(1-q)h'_L]}\ \ge\ \frac{.8}{1+a/.02}=:b>0. \tag{158}
+$$
+
+For row $t\ge1$, let $A_t$ be the event of replacement immediately before this row. It has probability at least $.02$ and implies label $U$. Use the joint density of $q$ and the actual preceding record augmented with the true bits of subjects that have arrived, even those never disclosed. Write $Z_t$ for its log derivative in $q$. Only the prior and the at most $t+1$ actual Bernoulli subject draws contribute. Their centered scores are martingale differences since a new subject is drawn independently given its arrival. Consequently $\mathbb E Z_t^2\le I_{\rm prior}+C(t+1)$, where $I_{\rm prior}=\int (\pi')^2/\pi$ is finite. The policy is fixed as a function of its observed history, with no access to the actual $q$. For its accepted price mass $f_t$ at this history, integration by parts at fixed recorded data gives
+$$
+ \mathbb E[1_{A_t}(f_t-d(q)) Z_t]=\mathbb E[1_{A_t} d'(q)]\ge .02 b .
+$$
+The endpoint terms vanish by the prior density. Neither the action likelihood given history nor the recorded event is differentiated as a function of the unknown parameter. Cauchy and (156), or the same price integral at fixed $q$, give expected informed gap at least
+$$
+               \frac{(.02 b)^2}{2[I_{\rm prior}+C(t+1)]}.            \tag{159}
+$$
+Sum and allow the bounded terminal biases. The expected loss even of the full-record Bayes optimum against the informed optimum is therefore **of order $\log T$** for this smooth prior, both bounds on the original unrestricted class. This argument uses actual arrivals only. The positive-probability lock above instead gives order $T$ expected loss for the historical pooled read on this same prior, since the finite prefix event has uniformly positive probability and $g$ is bounded below.
+
+For the fixed known population parameters used by the numerical reference, only subject uncertainty remains. With that knowledge Bayes pays zero average optimality gap, subject to the finite-life endpoint distinction. With an unknown population, no prior on the joint parameters is specified by the four separate birth means and counts. There is no numerical split of the reported 14 lives into an inevitable Bayesian part and a posterior-mean part from those statistics. In particular the positive-probability linear bill cannot be attributed to a need to pay for discovering a law in the smooth class above.
+
+### What does a write have to preserve?
+
+**Rival for a positive result.** I expect the minimal memory for exact decisions to identify the optimal response profile and all of its distinct successors. This can require less than identity of the pay-plus-worth target. On the one-write lock I expect lived rows to identify a jointly useful code even though every separate response is strict. I will test whether minimizing the exact squared score suffices.
+
+For one coding occasion and free decoder tables, call a profile the list of best responses at each possible later question conditional on the raw input. Assume full question support and unique optima. A code attains full pay exactly when its cells refine equality of these profiles. Necessity follows from a strictly positive loss on any question where two types in a cell disagree. Sufficiency follows by using the common answer. The minimum number of labels is the number of profiles. With ties the requirement becomes a nonempty intersection of optimal responses in each cell at each question. Pairwise intersections need not suffice.
+
+For recurrent use fix a reference with unique demanded responses on the histories to be implemented. Take histories just before fresh contexts. Assume a common feasible alphabet of subsequent observed rows, including the issued act and incoming context, and require exact implementation on the specified histories and their extensions. Two histories can share a deterministic memory state only if their response profiles agree **after every common finite observed suffix**, including the empty suffix. Indeed a deterministic update on the same rows preserves equality of codes. Conversely this equivalence is preserved by appending one row, since any further suffix can be prefixed by that row. Its classes therefore admit a well-defined recurrent write and the demanded read. With common support and a finite index this proves exact minimality, counting all information available across rows, including fitted weights. For different supports the necessity still holds on common continuations, but pairwise compatibility alone need not be transitive. Requiring correctness off the actual reachable support is stronger than pay equality from one birth. This is an existence test for a reference, with no search over possible continuations. Equal response profiles today alone fail even for two raw signs with a compulsory identical act now and the sign question after the same blank row. And (149) demands more than this exact implementation test when the read must also forecast pay levels.
+
+**When lived rows suffice.** For finite recurring one-write problems, suppose actual paid rows identify the original type and question after payment and give a bounded unbiased response vector by known sharing, with each needed pair recurring with linear counts except for exponentially small tails. Future types and questions have action-independent law. Fit each response mean directly from those rows. At a write, equality of the fitted best-response profiles gives the proposed classes. The read can be the best response to their pooled facts since all members agree. This prices no learning act. For any fixed positive minimum gap, bounded martingale concentration and a finite union give exponentially small probability of any wrong profile beyond pair $n$. If the true number of profiles fits the budget, a wrong number of fitted classes also costs only that exceptional probability. Any behavior on irregular prefixes preserving sampling suffices for the bound. If labels are sent before any new row changes the profile table, the error probability is summable and expected total loss bounded. The fact table costs order types times questions times responses even when the message between rows is one bit. Permanent weights must not transmit the current raw input to the decoder outside that message. In the one-write lock the paid product itself identifies the raw type, question and both responses. Thus this positive result applies and the new classes group by $S$. The obstruction is to improvement with a frozen decoder. The argument does not recover missing raw labels from an arbitrary lossy recurrent code.
+
+**Failure of the squared score as a choice of memory.** Let a fresh $X$ be uniform on $-9,-1,1,9$. One bit is sent and a sign response earns $aX$. Multiplying by the sign recovers the response fact. At fixed sign during scoring, minimizing the squared score after best conditional mean refitting maximizes the second moment of the cell means. Isolating either extreme gives $(81+3\cdot9)/4=27$, isolating either inner point gives $1/3$, the three balanced splits give $25,16,0$. Randomization cannot improve the maximum, since each cell contribution is a squared sum divided by its mass, convex in assignment probabilities. Both extreme-isolating optima earn only $(9+3\cdot3)/4=4.5$ after best sign reading. Grouping by sign earns 5. The score controls a bill through (150)–(151). Its minimizer under a tight budget need not maximize pay.
+
+**Proof status.** WriteResponse.lean checks (147) for two labels, the strict write and read responses, full optimum and squared error of the lock, the finite residual comparison from the two return balances, the supported square inequality and the missing-row bound, and (153) given orthogonality. It also checks the suffix interpolation and nonpositive closure, the strict price comparisons and endpoint signs of the example, the contradiction for a coherent mean optimum, the finite variance split in (156) and the finite information inequality given the two moment bounds for (159). By hand are minimality and local stability, the conditional probability and telescoping steps, projection and identifiability, the historical equations and mapping of counts to the example, uniform-price integration, value inclusion, differentiation and integration by parts, the recurring profile argument and the score counterexample. No new simulation.
