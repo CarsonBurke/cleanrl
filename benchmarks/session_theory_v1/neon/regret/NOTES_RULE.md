@@ -6774,3 +6774,23 @@ Indeed the right integral costs area $1/(n\tau)$ by two independent squares. Lef
 At exact fit the finite grid ultimately loses for fixed k. Even unbounded precision can fail. Density proportional to $\exp(-\exp(\exp\tau))$ on $[1,\infty)$ puts vanishing tilted mass above $2\log\log n$ by direct tail domination, too slow for (316). With $\epsilon>0$ and Gamma prior, evaluating the Gamma integrals gives odds of order $\sqrt n\,e^{-5k/(2\epsilon^2)}/k$, crossing at $k\sim(\epsilon^2/5)\log n$. Separate Gamma precisions fail even for exact common fit and fixed k. Common widths then scale as $1/n$, while the telling factor stays fixed, leaving order n odds against truth.
 
 **Actual evidence.** One stored estimated mean repeated exactly supplies one measurement. Shared error variance r plus independent variance v gives Gaussian precision $n/(v+nr)$, saturating at $1/r$. The honest grouping follows from the joint law of the estimation errors. Repetition alone cannot identify an unseen shared offset. WorthScale.lean checks the offsets, floor, gap and precision algebra. Integration and rates by hand.
+
+### When honest counts still give a logarithm
+
+**Prediction.** Literal repeats have no such logarithm. Distinct inputs can still have it. In worth_tolerance_check_v2.py the floor in (316) is exactly the new score. For fixed positive e, any proper scale density continuous and positive around e concentrates W near $1/e^2$ by Laplace's method (log weight per n tends to $\log\tau-e^2\tau$). Multiplication by $\exp(-O(\log n)\tau)$ shifts the peak only $O(\log n/n)$, yielding the same leading threshold as Gamma. A finite scale grid selects the maximizer on its support.
+
+**One fixed draw per input.** Take the common and telling functions of (316) with zero offset as mean vectors, telling coordinates $u-1,2u-2$. Each distinct input has an independent Gaussian error vector with coordinate variance $e^2$, drawn once and fixed forever. Repeating a known input adds no likelihood. Let n and k count distinct pairs, truth $(1,1)$, smooth bounded weight density positive near $(1,1)$ and $(0,0)$, e fixed or with the regular prior above. Consider fixed counts $k\to\infty$, $k=O(\log n)$.
+
+Take the first minus second common coordinate averaged over inputs, D. Put $Z=1+(\bar y_1+2\bar y_2)/5$ for telling averages. Then $D\sim N(0,1/P)$, $Z\sim N(1,1/Q)$, $P=n/(2e^2)$, $Q=5k/e^2$. The common average coordinate fixes v to width of order $1/\sqrt n$ on either side. Remaining squared cost in precision units is
+$$
+ P(f(u)-D)^2+Q(u-Z)^2,\qquad f(u)=0,\ -u,\ u-1
+$$
+on the three successive regions. On the right, width $(P+Q)^{-1/2}$, minimum cost $O_P(1)$. On the negative side width of order $1/Q$ at the boundary, cost $PD^2+QZ^2$. The middle pays at least $Q(Z-1/2)^2$ with width at most order $1/\sqrt P$ when $Z>1/2$. Thus
+$$
+ \log\frac{\Pi(u\le0)}{\Pi(u\ge1/2)}
+ =\tfrac12\log P-\log Q-Q/2-\sqrt Q\,\xi+O_P(1),\qquad
+ \xi=\sqrt Q(Z-1).
+$$
+The residual scale in a joint fit fluctuates by $O_P(n^{-1/2})$, negligible on these log odds. Hence the leading crossover $k\sim(e^2/5)\log n$ is real for this prior at this particular truth. An atom at truth removes the right side's volume cost. This is no universal requirement for learning.
+
+**Which count?** A shared additive error on both common coordinates cancels in D. A persistent error of variance r in their difference instead gives $P=1/(r+2e^2/n)$, bounded even with unlimited distinct inputs. The direction of uncertainty matters. This extension is by hand.
