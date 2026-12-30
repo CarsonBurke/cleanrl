@@ -3461,6 +3461,21 @@ The break is real: h(m,u) does worse than not caring about knowledge at all. Rea
 
 *For the real memory.* One number for how unsure is not enough: two beliefs with equal variances and different covariance differ in worth. Closed under the write are the means and the full covariance on the directions that later rows will use.
 
+**354. The memory rule with its scales learnt from its own forecast score: ahead of Adam in both halves on real lived rows, with nothing about the future used (Neon, `NOTES_AGENT.md` §9, `net_belief_tang_v1.py`, `tangent_scales_v2.py`; I checked the code for leaks and read the logs).** The change and the luck now follow the slope of the forecast score, carried through the memory by one extra vector each. No floor, window or rate is set.
+
+*The early burst (347) was my single luck for all answers.* Pay varies 110 times less than the joint speeds. With one luck, the misses of the speeds pushed the weights that only pay uses, and more so with 64 slots. My floor was not to blame. With one luck kept, the burst stays also under the new rule (.326 early). With a luck for each answer it goes.
+
+| update of the net, answers not scaled | first 3000 turns | next 3000 |
+|---|---|---|
+| Adam, best setting for each column, scaled by past spread (347) | .143 | .087 |
+| new rule, no slot | .132 | .099 |
+| 18 slots | .120 | .090 |
+| 64 slots | .103 | .071 |
+
+Spread between lives .003. With 64 slots the miss is 28% and 18% under Adam's best. With 18 it leads early and trails a little late. On made-up lives with no change the loss falls from 33.7 to 20.1 (told: 16.2), and it stays within 7% of told at the others in Neon's list, except at change .01, where it trails 343 (482 to 473), and when only paid directions move (369 to 306).
+
+*Limits.* How the kept directions B turn when the scales change is dropped. That makes one of the carried vectors 82% wrong with 4 slots, though the slopes used stay within 6%. On HalfCheetah the learnt change goes to 0. That may be right for these rows or a new form of 343's lock, and it is not settled. One stream, one start, forecasts only.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
