@@ -3766,6 +3766,24 @@ Hidden good/bad subject, varying price, take or pass; 400 lives, 100,000 rows. L
 
 **377, continued (`hc_diag_v1.py`, 8 lives, r = 64, birth 1).** One version in the same script gives .0966 / .0666 on 16 lives and .0962 / .0700 on the first 8. The two reads agree to four digits, so averaging the weights is not the cause. Rare change alone gives .182 / .200, rare luck alone .104 / .085, both .108 / .087. Rows are really booked as luck 26% of the time (luck alone) and 18% (both). On those rows the miss agrees with the miss on the next similar row more than on normal rows (cosine .20 v .10). So part of what is called luck could have been learnt, though most could not. Both rare explanations hurt here and should go.
 
+**380. The lock came from valuing the future by past behaviour. Valuing it by the present way removes it (Astra's diagnosis; `worth_on_belief_v3.py`).**
+Same body and measure as 379. `past`: one solve over the acts really taken. `now`: one solve for what the agent would do today, from the same learnt means at the same three beliefs, once per row. No bonus, no noise, nothing drawn.
+
+| 400 lives, 100,000 rows | mean loss | median | lives locked |
+|---|---|---|---|
+| not forced, shared fact, past | 361 | 24 | 14 |
+| not forced, shared fact, now | 25 | 21 | 0 |
+| not forced, per belief, now | 392 | 449 | 318 on passing, 9 on taking |
+| forced, shared fact, past | 24 | 20 | 0 |
+| forced, shared fact, now | 20 | 17 | 0 |
+| forced, per belief, now | 67 | 54 | 0 |
+
+- *Why (Astra, by hand).* Early bad purchases at the known beliefs stay in the past-acts worth of those beliefs, although the agent would no longer make them. Taking on an unknown subject leads there, so it looks bad for good. A fitted worth for the best present acts cannot do this here: passing at a known belief is always open, so those beliefs are never worth less than the unknown one, and taking has positive mean pay.
+- *Both parts are needed.* With facts counted per belief, the lock on known-good subjects remains under `now`. Sharing supplies the evidence; the present way supplies the right question.
+- *Correction to 378's reading.* One solve over old acts is enough only where exposure is given. Where it is not, it can shut out the exposure it needs.
+- *Rate (Astra, by hand, not rechecked by the lead).* Against an agent told the law, even Bayes pays order log T here when the good fraction is smoothly unknown. So log T is the right order on this body; loss to Bayes itself is smaller than the table shows.
+- *Limits.* One small body with the belief's update given and the shared fact chosen by the lead. `now` is told the price law and the forced rate, which every row shows whatever the act. That `now` never locks was seen in 400 lives and argued for this body, not proved in general.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
