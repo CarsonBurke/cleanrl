@@ -3746,23 +3746,23 @@ The state includes the belief about the current subject; subjects change by them
 
 In Lean: the residual identity, drift, contraction, margin and rate inductions, given stated premises. By hand: concentration on the adaptive record, the inverse argument, the examples.
 
-**379. Built and measured: the bound holds when its exposure premise does, and sharing one fact between beliefs supplies most of that exposure (`worth_on_belief_v1.py`).**
-Hidden good/bad subject, varying price, take or pass; 400 lives, 100,000 rows, loss measured against the exact optimum. "Forced" = one row in ten offers a single act.
+**379. Built and measured: the bound holds when its exposure premise does, and sharing one fact between beliefs removes the most common lock (`worth_on_belief_v2.py`; replaces v1).**
+Hidden good/bad subject, varying price, take or pass; 400 lives, 100,000 rows. Loss is against the best agent told the law of the body, so it bounds the loss to Bayes from above. "Forced" = one row in ten offers a single act. The two "worth on belief" arms have the same birth and the same form of read. They differ only in whether the chance that an act gets the subject replaced is counted per belief or over all beliefs.
 
-| | mean loss | median loss |
-|---|---|---|
-| forced, short-sighted read | 240 | - |
-| forced, worth on belief | 73 | 62 |
-| forced, worth on belief, one shared fact | 22 | 19 |
-| not forced, short-sighted read | 270 | 266 |
-| not forced, worth on belief | 482 | 453 |
-| not forced, worth on belief, one shared fact | 95 | 21 |
+| | mean loss | median loss | lives locked |
+|---|---|---|---|
+| forced, short-sighted | 232 | 229 | 0 |
+| forced, per belief | 68 | 57 | 0 |
+| forced, shared | 24 | 20 | 0 |
+| not forced, short-sighted | 283 | 275 | 0 |
+| not forced, per belief | 702 | 452 | 336 |
+| not forced, shared | 361 | 24 | 14 |
 
-(First row: birth pay 0; all others: birth pay 1/2.)
-
-- *The lock is in what is learnt separately.* Without forced offers, 376 of 400 lives never again pass on a known-good subject. Each belief learns its own landing, and the birth row guesses that an untried pass loses the subject. They had seen passing many times at other beliefs. Making "how often this act gets the subject replaced" one fact for all beliefs removes this lock in every life.
-- *What is left.* 3 of 400 lives still stop taking on unknown subjects, and cost nearly all of the mean (95 v 21). An early unlucky record does it. With a birth guess that taking pays nothing, all 400 lives are locked, shared fact or not.
-- *Limits.* One small body. The lead chose which fact is shared; the agent did not find it. Loss per tenfold more rows still rose in the separate-facts forced arm (25, then 34 at birth pay 0), so it had not settled to log T; in the shared arm it was flat (7.5, 7.0).
+- *The common lock.* 322 of 400 lives never again pass on a known-good subject when each belief counts for itself. Shared counting removes that lock in every life.
+- *The lock that remains.* 14 of 400 lives stop taking on unknown subjects after an unlucky start, and each then loses about 9,400. That makes the shared agent's *mean* worse than the short-sighted one's (361 v 283) though its median is eleven times better. Not solved.
+- *With forced offers* loss per tenfold more rows is 8 then 7 when shared, and 24 then 32 per belief, so the second had not settled to log T.
+- *Limits.* One small body. The lead chose which fact to share; the agent did not find it.
+- *What was wrong in v1 (found by Astra).* There the pay on an unknown subject was evidence that the three beliefs dropped, so the reference was not Bayes. The shared arm also had a different birth guess, so its gain mixed two changes. Its numbers (453 to 21, 482, 95) should not be used.
 
 **377, continued (`hc_diag_v1.py`, 8 lives, r = 64, birth 1).** One version in the same script gives .0966 / .0666 on 16 lives and .0962 / .0700 on the first 8. The two reads agree to four digits, so averaging the weights is not the cause. Rare change alone gives .182 / .200, rare luck alone .104 / .085, both .108 / .087. Rows are really booked as luck 26% of the time (luck alone) and 18% (both). On those rows the miss agrees with the miss on the next similar row more than on normal rows (cosine .20 v .10). So part of what is called luck could have been learnt, though most could not. Both rare explanations hurt here and should go.
 
