@@ -5281,3 +5281,74 @@ Job 52179 with -DNAMELESS_PATH on the same checker had worst error $1.32\,10^{-1
 ### 409. Predictions before the remaining calculations
 
 I predict the Laplace step alone violates the total variance identity, even with no uncertain state. I expect a logarithmic bill under a regular stationary law but a linear one on a changing sequence against even a fixed best logit. I expect no unique Gaussian prior and a representation cost from the squash on leaky. Which of these dominates in a run is open.
+
+The two path comparisons already submitted were stopped at their original limits. Job 52181 on swap, seed 1 and room 100, gave 58.8 mean loss over 12 lives. Job 52180 on 384 reached only 11 of 12 lives before its three-minute limit. No estimate for the complete set. The exact-path reference is expensive.
+
+### 409. Score audit and lost uncertainty
+
+In belief_bounded_v1.c, word takes all nine mode evidences on the old word scores and normalizes their sum. The observed word selects the mode used in the write. The difference of the two log sums of component weights uses precisely this normalized pre-write probability. The flag uses the earlier counts for the chosen act, then the counts increment. Both fields move memory after scoring. The exporter uses the pre-write word probability, including the independent uniform third of the leaky word, and the common conditional flag probability. I found no score leak. This is a proper prequential code in exact arithmetic, distinct from the marginal likelihood of the proposed Gaussian prior. The belief weights compare eight separately approximated codes.
+
+Limits of the comparison include a flag model supplied separately, token factoring and eight starts. Averaging over birth means gives each R entry marginal variance twice the within-start variance. The buffers require $N\le1024$ in the word step, $D\le16$ and $DN\le16384$ for the symbol step and at most 64 lives. The reported $D=2,N=101$ fits. No uniform finite-precision guarantee follows.
+
+**One word suffices.** Let $X$ be a single binary logit with prior $N(0,v)$, $p(x)=1/(1+\exp(-x))$, $h=p(1-p)$. For $v=4\log 3$, Laplace after one bit has modes $\pm\log 3$, equal reported variance $v/(1+3v/16)$ and equal predictive probabilities. The ratio of expected remaining variance plus variance of the updated means to the old variance is
+$$
+ (1+3\log 3/4)^{-1}+\log 3/4=0.822911.                               \tag{227}
+$$
+The law of total variance requires one. Even the variance alone can be too small. Set $v=16\log15$, mode $\log15$ for a one. The Laplace ratio is $(1+15\log15/16)^{-1}<.35$. The exact second moment stays $v$ by symmetry. The absolute conditional mean is at most $E|X|$ because the signed response $2p(X)-1$ has absolute value at most one. The exact variance is thus at least $(1-2/\pi)v>.36v$. GaussianWordBill.mode, missing_variance and narrow check the scalar equation and inequalities in Lean. The identification of the modes, integrals and constants uses ordinary analysis by hand.
+
+**Correction.** For a Gaussian score $z$ with mean $s$, covariance $S$ and cross-covariance $H=\operatorname{Cov}(z,x)$ with the unknowns, take $Z_y=E\,p_y(z)$. Differentiating only in $s$ gives the forward-KL Gaussian projection under the joint Gaussian approximation,
+$$
+ m_y=m+H^\top\nabla_s\log Z_y,\qquad
+ P_y=P+H^\top\nabla_s^2\log Z_y\,H.                                  \tag{228}
+$$
+This follows by conditioning linearly on the scores and matching the first two tilted moments. It conserves both by summation over y. Equivalently, with the conditional mean and centered covariance of the standardized Gaussian score weighted by $p_y$, use linear regression back into the old joint Gaussian. Positive cubature with exact first and second moments, as in v2, preserves these *average* identities for its discrete law. It need not give the exact conditional Gaussian integrals. In particular a word may legitimately increase variance in a marginal.
+
+Two other failures exist independently. For two identical zero-centered Gaussian inputs with variance $v>0$ the actual two squashed coordinates remain identical. Their covariance is $\operatorname{Var}(g(X))>v(Eg'(X))^2$ by integration by parts and strict Cauchy–Schwarz. First-order off-diagonals understate variance of the sum and overstate variance of the difference. For joint Gaussian preactivations the missing covariance equals the integral over the input covariance from 0 to $C_{ij}$ of $E[g'(X_i)g'(X_j)]-Eg'(X_i)Eg'(X_j)$, by differentiating the bivariate density. This is a deterministic two-dimensional correction.
+
+For the product alone let A and m be independent standard normals and reuse A. After $u=Am$, Gaussian projection gives $A,u$ unit variances and zero covariance. It predicts $E(Au)^2=1$ instead of $E[A^4m^2]=3$ (here the square is inside the expectation). Every joint centered third moment of $(A,u)$ vanishes, so even retaining those is insufficient. The missing quantity here is $\operatorname{Cov}(A^2,u^2)=2$. For this example conditioning the moments on A through the second use restores the answer. A Gaussian product's first two moments being exact on one step does not make its reuse exact. None of these examples identifies a cause for 23 bits per thousand in one run.
+
+### 409. Exact bill for one Laplace word
+
+All logs here are natural. For a fixed affine score model write $A$ for old precision, $m$ for old mean, $n$ for the mode after the observed word, $\ell$ for its negative log likelihood, $H=\nabla^2\ell(n)$ and $B=A+H$. The mode solves $A(m-n)=\nabla\ell(n)$. Write $W$ for the sum of **unnormalized** Laplace evidences on this row, each calculated at its own mode. For any fixed comparator $\theta$ the normalized code pays exactly
+$$
+ \begin{aligned}
+ -\log \hat p_y-\ell(\theta)
+ &=\tfrac12(\|m-\theta\|_A^2-\|n-\theta\|_B^2)
+   +\tfrac12\log(\det B/\det A)+\log W\\
+ &\quad+\tfrac12\|n-\theta\|_H^2-D_{\rm KL}(p_n\Vert p_\theta).
+ \end{aligned}                                                       \tag{229}
+$$
+Expand the squares and use the log partition's Bregman identity. The first two terms telescope. The last line is a curvature error, with either sign. GaussianWordBill.step and course check the scalar algebra and summation. All analytic bounds below are by hand for exact modes. Numerical stopping error is not included.
+
+For bounded features in k dimensions, $A_t\succeq ct I$ and $E\|n_t-\theta\|^3=O(t^{-3/2})$ suffice for an upper bound $(k/2)\log T+O(1)$. Indeed the last line is cubic by bounded third derivatives. If $d_y=\nabla\log p_y(m)$ and $J$ is the common softmax Hessian at m, the log of the raw evidence differs from $\log p_y(m)$ by
+$\tfrac12(d_y^\top A^{-1}d_y-\operatorname{tr}(A^{-1}J))+O(\|A^{-1}\|^2)$.
+The first-order terms average to zero since $\sum p_y d_yd_y^\top=J$. Hence $\log W=O(t^{-2})$. No blanket assertion that the moment premise holds under feedback.
+
+**Scalar stationary theorem without a coverage or bounded-iterate premise.** For a single fixed binary logit with finite true $\theta$, any finite initial mean and positive precision, and observations with conditional probability $t=p(\theta)$, the expected cumulative excess in (229) is at most
+$$
+                          \tfrac12\log T + O_{\theta,A_0,m_0}(1).     \tag{230}
+$$
+The following details matter because the precision could otherwise grow very slowly.
+
+* Put $p=p(m)$ and $\Delta=n-m=(y-p(n))/A$. Then $|\Delta|\le1/A$, $B=A+h(n)$, and $|(\log h)'|\le1$. Until A reaches any given finite threshold the mean remains in a deterministic compact interval. A step crossing zero ends within $1/A_0$ of zero. On an outward step $|\Delta|\le 2h(n)/A$, which sums to at most a constant times $\log(A/A_0)$ since $h\le1/4$. Thus $h(n)$ has a positive lower bound until the threshold and this initial time has a deterministic finite bound.
+* For $A\ge1$ write $s_y=y-p$. The mode expansion is $\Delta=s_y/A+O(h(m)/A^2)$. The log raw evidence minus $\log p_y(m)$ is $(s_y^2-h(m))/(2A)+O(h(m)/A^2)$ uniformly. Indeed the likelihood curvature throughout the step is at most $e h(m)$, and the log determinant expands with the same remainder. Exponentiate and use $E_{p}s_y^2=h(m)$ and $E_p s_y^4\le h(m)$. Thus $|\log W|\le C h(n)/A^2$, summable by comparing with $1/A-1/B$. This bound is pathwise.
+* Write $d=m-\theta$, $V=\cosh d-1$, $F=V^{3/2}$. The algebra
+$$
+ h(m)V-\sinh(d)(p-t)=-V\big[(p-t)^2+t(1-t)\big]
+$$
+uses $V=(p-t)^2/(2h(m)t(1-t))$. Consequently
+$h(m)F-F'(d)(p-t)=-F[h(m)/2+3((p-t)^2+t(1-t))/2]$,
+strictly negative off target. GaussianWordBill.drift and cubic check these identities after substitution.
+* Taylor-expand $BF(d+\Delta)-AF(d)$ conditionally. Its mean is that last drift plus absolute error bounded by $C[(F+\sqrt V)/A+1/A^2]$. To see this, use $E\Delta=(t-p)/A+O(h(m)/A^2)$, $|F'|\le C(V+F)$, and $\sup_{|u|\le1/A}|F''(d+u)|\le C(\sqrt V+F+1/A)$ from the hyperbolic formulas. Replacing $h(n)$ by $h(m)$ costs at most $Ch(m)/A$ times F. Where $|d|>1$ absorb the error into the negative drift for large enough A. Where $|d|\le1$, use $\sqrt V/A\le\eta F+C_\eta A^{-3/2}$ with $\eta$ smaller than the drift constant. Here $h(n)$ is bounded below, so the remaining error is at most $C_\theta h(n) A^{-3/2}$. Its sum is bounded by the integral in precision. Nonnegativity of the terminal potential now gives $\sum E F(d)<\infty$.
+* $F(d)$ dominates $|d|^3$ up to a constant. Since the following old mean is this row's mode, the cumulative expected absolute curvature error is bounded. Drop the nonpositive terminal comparator square and use $A_T\le A_0+T/4$ to conclude (230).
+
+**Why the stationary condition matters.** There are deterministic records with linear excess even versus $\theta=\log3$. Begin with $A_0=1,m_0=0$. For N labels choose 1 when the preceding mode is nonpositive, 0 otherwise. This defines a fixed mathematical string. The modes stay in $[-1,1]$, precision grows linearly, and the mode tends to zero since the inward steps have divergent total size and vanishing overshoot. Then append ones until the mode reaches $\theta$. Before crossing, each increment is at least $1/(4A)$, so at most $3N+O(1)$ more rows suffice by the harmonic sum. The final overshoot is $O(1/N)$. In the first part the last line of (229) tends to $\theta^2/8-\log\cosh(\theta/2)=.00702758\ldots>0$. In the second part it is nonnegative between zero and $\theta$ because h decreases there. Any initial negative modes approach zero and still have positive error by continuity. Thus the sum grows linearly. The normalizer is summable, and the final square negligible. Exact Bayes with a positive smooth density near this comparator pays at most logarithmic excess by integrating a radius $1/T$ interval. This counterexample needs neither recurrence nor hidden feedback.
+
+
+### 409. Prior and representation price
+
+No prior is forced by saying only that keep, replace, swap and fade must all be cheap. A smooth density charges infinite bits for *exact* specified real matrices. For finite resolution, state the metric and what needs to be cheap. For example, among entrywise iid Gaussians around a free center M, require worst-case density on all $D\times D$ contractions with the Euclidean operator norm. At least one of $\pm I$ has squared Frobenius distance at least $D+\|M\|_F^2$. Zero attains worst distance D on the entire class. Minimizing $D^2\log s+D/(2s^2)$ gives $s^2=1/D$. Even in the scalar case centering at one pays two additional nats at the sign swap relative to identity at spread one. Identity centering expresses a persistence preference. The minimax calculation applies only to this stated density criterion. Cheaper structured mass, nonzero shifts, the distribution of visited inputs and which swaps matter all change the problem.
+
+The range B in $m'=B g((Am+c)/B)$ becomes a scale prior by the substitution $m\mapsto m/B,\ c\mapsto c/B,\ R\mapsto BR$. It does not enlarge the represented function class. An exactly leaky one-coordinate logit requires m affine in the true scalar z on infinitely many reached values with an accumulation point. Even pass followed by no replacement would then make a bounded analytic composition of two squashes agree with a nonconstant affine contraction on that set, impossible by analytic continuation on the real line. This argument is for one coordinate. It does not exclude another encoding in higher dimension.
+
+There is nevertheless a quantitative approximation. Store $m\simeq\epsilon z$ with linear coefficient .92 at the word or pass, shifts $.55\epsilon(u-1)$ on take, coefficient one at flag 0, exact zero at flag 1, and the two nonzero readout slopes $\pm2/\epsilon$ repeated across the nuisance words. Since $|g(x)|\le|x|$, all reached m are $O(\epsilon)$, and each squash contributes $O(\epsilon^3)$ error. The contraction sums these uniformly, so logit error is $O(\epsilon^2)$ and conditional KL $O(\epsilon^4)$ by bounded softmax curvature. For fixed dimension the construction embeds by setting unused coordinates and interactions to zero. Perturb all weights by at most $c\epsilon^3$. The two-step map stays uniformly contracting for sufficiently small $\epsilon$ and the same rates hold. A fixed full-support nonsingular Gaussian prior on the parameters charges at most $O(\epsilon^{-2}+k\log(1/\epsilon))$ nats for this neighborhood. By Jensen and prior dominance, expected exact-mixture excess on leaky is therefore $O(T^{1/3}+k\log T)$ taking $\epsilon=T^{-1/6}$ as a comparison only. This includes the ordinary logarithmic flag charge. It is neither a lower bound nor an upper bound for the projected filter. Scale, representation, and projection error can all contribute to late misses.
