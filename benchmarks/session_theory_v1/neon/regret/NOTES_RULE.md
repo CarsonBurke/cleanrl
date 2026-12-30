@@ -6553,3 +6553,29 @@ Already at two places use 444 with a return option from B succeeding with chance
 A maximizing pair exists by compactness and has supporting acts on lived rows. One fixed certificate suffices until the next new place is reached, including the move there. Renew it on arrival. Summing its conditional inequalities telescopes h at cost D per stretch, at most S stretches. So expected pay is at least $Tc-SD$, versus at most $Tc+D$. A bound on physical return times alone gives no such span guarantee on a changing belief space.
 
 **Lean.** ReturningDoors.loss_sum proves the aggregate inequality in (301) from the hit and pay bounds. Coupling, two places and upper bound by hand.
+
+### Four numbers for relative worth do not bound lifetime loss
+
+**Prediction.** I expected exponential dependence on dimension. Under 445 even fixed dimension fails for random laws. For optimal relative worth the price lies between $\Omega(\log T/\log\log T)$ and $O_d(D\log(2+DT))$ in the worst case at fixed $D\ge2$ and $d\ge4$. Simultaneous realization of all finite-life worths remains open here.
+
+**Lower.** Take $N\ge8$, $R=4096N^4$, $g_j=R^{-j}$, $t_j=N/g_j$ for $1\le j\le N$, $T\ge t_N$. Two halls have levels $0,\ldots,N$. Start at a root. Under null stay for $c=1/2$, switch to opposite root for $1/4$, or at i choose $i<k\le N$ for $c-(2k+1)g_k$ and advance one with probability $16Nk(k+1)g_k$, else stay. Everywhere one can go to any gate for zero. Gates offer either root for $1/4$ and one target for zero. Uniformly permute one target per hall level among $1024(N+1)T$ gates padded with roots. Each layout has diameter two.
+
+Law j changes a spare stay only in hall of parity j at $i\ge j$ to return to own root for $c+g_j+i/(8Nj)$. Gain $c+g_j$, bias $i/(8Nj)$ in active hall, $-1/4-g_j$ elsewhere. Center at gates for four features, intercept and normalized level per hall. Advance there gives excess including bias change
+$$
+ g_k[1+2(k+1)(k-j)/j]\le g_j,                                        \tag{302}
+$$
+negative for $k<j$, strict by spacing for $k>j$. Equality by $k=j$ or special return, elsewhere by taking active root. Null bias zero.
+
+On null let $\tau_j$ be first arrival where j differs. With $t_0=0$, $\Pr(\tau_j<t_{j-1})<1/64$ by union bound over special gates and advances through $j-1$, at most $2(N+1)T/(1024(N+1)T-T)+32N^3g_j t_{j-1}$. Couple to j until arrival. Pay before is at most c, afterwards telescope bias. Expected regret is at least $N\Pr(\tau_j\ge t_j)-1$. If every late miss probability is below a quarter, alternating hits in $[t_{j-1},t_j)$ force at least $N-1-2N(1/4+1/64)$ expected switches on null, each costing at least a quarter. Thus some fixed law loses $N/16$ or more. Take maximal N.
+
+**Upper, existence.** Allow sup error $\epsilon\le1$. F is the set of linear bias and gain pairs satisfying reached Bellman equations within $2\epsilon$ including the current place, span $\le D+2\epsilon$, gain in $[0,1]$. Use norm max(span, absolute gain) modulo constants, dimension $m\le d+1$. Thicken conv F by a ball of radius $\delta=\max(\epsilon,1/T)$. From block start K until volume loses fraction $\eta^m$, $\eta=1/[4(m+1)]$, each support falls at most $\eta$ times width w. Indeed a cap of fractional depth x contains a copy scaled by x. Integrating gives centroid z depth at least $4\eta w$.
+
+At a larger loss start a fresh block before acting. Partition K into $(1+2/\eta)^m$ or fewer cells of diameter $\eta(K-K)$ by packing. Fix a surviving maximum-gain anchor a and use tightest acts of survivors u in its cell until exhausted or block ends. For the executed row $n(h,g)=E\Delta h-g$, dual norm ≤2, u supports F within $4\epsilon$. Hence $n(a-z)\ge2\eta w-6\delta$, $n(a-u)\ge-\eta w$. Likewise $g_a\ge g_z-\delta$ at selection. Thus
+$$
+ E r-g^*\ge-E\Delta(3h_a-h_z)/2-5.5\delta .                            \tag{303}
+$$
+Here w is width along n. Telescope with a and z fixed per cell. Volume ratio at most $(1+(D+2)/\delta)^m$ gives $O_d(\log(2+DT))$ blocks. Add D for finite life. This costs $O_d(D\log(2+DT))+5.5\epsilon T$ with global feature geometry given.
+
+[Weisz et al., §§3–4](https://proceedings.mlr.press/v134/weisz21a/weisz21a.pdf) bound simulator queries for episodic cost and finite horizons, with polynomial upper cost for fixed act count at finite horizon. [Wei et al., §3](https://proceedings.mlr.press/v130/wei21d/wei21d.pdf) assume linear rewards and transitions for FOPO. TwoHalls.lean checks (302) given spacing, the loss arithmetic and (303) given support bounds. Remaining steps by hand.
+
+**Belief places.** Physical return need not restore a posterior. With finite settings and a common optimal continuation, worth is linear in their probabilities. Even scalar p needs infinitely many common linear features across tasks with worth $(p-c)_+$ at distinct prices, by independent kinks.
