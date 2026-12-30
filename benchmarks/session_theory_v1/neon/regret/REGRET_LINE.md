@@ -4655,6 +4655,15 @@ M places where the best act changes cut d weights into at most Σ C(M,i), i ≤ 
 
 Known: finite-state controllers (Hansen 1998, Meuleau et al. 1999), approximate information states (Subramanian et al. 2022).
 
+**464. How many telling rows the worth's evidence needs.** (Astra, `NOTES_RULE.md` (316), `WorthScale.lean`, rechecked, clean on the algebra; the rates are by hand and the lead's grid agrees.) The volume break of 462, with n common and k telling rows per context and a learnt tolerance.
+
+- *Common rows that can be fitted exactly:* any fixed k ≥ 1 is enough, given enough prior mass near s = 0. A Gamma prior on 1/s² has it. A prior with a floor on s does not, for n large enough, and a prior even in log s down to zero cannot be normalised.
+- *Common rows with an error e that no weights remove:* wrong-to-right odds grow like √n·exp(−5k/(2e²))/k. So k must grow like (e²/5)·log n. A tolerance set by hand has the same law with s for e.
+- *A separate tolerance per kind of row* is worse: it loses at any fixed k even when the common rows fit exactly, because the telling rows' own tolerance then excuses them.
+- *Repeats are not measurements.* If the error of a row's equation has a part of variance r shared by all n repeats and a part v of its own, their joint precision is n/(v+nr), never above 1/r. The same computed mean stored n times counts once.
+
+The last point changes the question. The log n came from counting repeats as fresh evidence. Which errors are shared is not for us to choose: it follows from the joint belief about the body and the worth. Repeating a row cannot itself show an offset that all repeats share.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
