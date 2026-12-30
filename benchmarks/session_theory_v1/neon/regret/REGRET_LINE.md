@@ -3165,7 +3165,26 @@ So the learner adds no noise, and the unevenness of what the world shows does th
 
 *Floor (against knowing the gains, or for one rule across many priors; not against Bayes with the same prior).* With strict turns and two gains, some store costs any learner, whatever its memory, order B·log(T/B) (Astra; I checked its main identity and not its last sum). Some rule attains that order (existence only, by hand). My own guess, a steady loss for every write, was beaten.
 
-*Why this may matter.* It is the first write here that learns from pay alone while acting, with weights moving each turn, and whose loss is bounded against full knowledge. It is not stopped by 330, because it fits totals over the life and does not credit each act with all later pay. *Limits:* the cost of acting is known, acts do not change what is seen next, the gains are linear in features given to it, and M² numbers. The last three are the memory question itself. No agent follows from it yet.
+*Why this may matter.* It is the first write here that learns from pay alone while acting, with weights moving each turn, and whose loss is bounded against full knowledge. It is not stopped by 330, because it fits totals over the life and does not credit each act with all later pay. *Limits:* the cost of acting is known, acts do not change what is seen next (334 shows this one is needed), the gains are linear in features given to it, and M² numbers. The last three are the memory question itself. No agent follows from it yet.
+
+**334. Running totals fail once acts move what comes next by chance. One-turn rows then teach, and they fail exactly where totals work (Astra, `NOTES_RULE.md`; my check and reading).** 333 assumed acts do not change what is seen.
+
+*What carries over.* Write pay as r = ρ − loss(s,a) + h(s) − h(s'), where the least loss over acts is 0 in every state. If landings are certain, any course loses at most the range of h plus the summed loss, also with weights moving. This is the average-pay optimality equation. The worth of where one stands is the hidden store. Exact gains for the present act are not enough: in a body with two states a greedy reader told them exactly earns 1/2 a turn for good and not 2.
+
+*What breaks.* With chance landings the totals also carry the sum of all past luck, which grows like the acts' own imbalance. x is ±1, x' has mean c·a, pay is x, acts are fair and given. My run, share of 2000 lives with the wrong sign for c:
+
+| c | turns | totals | turn by turn, h known | turn by turn, h learnt from the same rows |
+|---|---|---|---|---|
+| .1 | 300 | .46 | .05 | .05 |
+| .1 | 30000 | .48 | .00 | .00 |
+| .3 | 300 | .33 | .00 | .00 |
+| .3 | 30000 | .33 | .00 | .00 |
+
+Astra shows the totals' estimate tends to a spread-out law and never to c. Economists know this as spurious regression.
+
+*My reading.* This is 327 and 328 again, now with acts. What the kept state does not explain has two parts. Luck is fresh each turn, so one-turn rows are right for it and totals pile it up. A hidden store cancels over time, so totals are right for it and one-turn rows are fooled. The best way to join rows follows from how the leftover behaves over time, which is a fact of the lived record. That suggests a write that learns the leftover's behaviour along with the acts. *Not shown*, and 328 warns that it cannot be free.
+
+*Small memory.* A one-pass state that must keep even one coefficient of 333's fit exactly, under any later rows, needs M(M+1)/2 numbers (Astra, by hand). So a small rule has to aim at pay and give up the exact fit. `totals_chance_v1.py`.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
