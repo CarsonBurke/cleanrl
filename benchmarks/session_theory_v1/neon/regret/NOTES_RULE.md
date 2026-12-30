@@ -2484,3 +2484,235 @@ There is an explicit ambiguity even with the true marginal moments appended. Tak
 **What must be kept in general.** It is enough to retain the dependence of the **used conditional predictions** on the uncertain quantity, in any equivalent coordinates. For exact ongoing odds this can cost a mean per rate even when the current marginal prediction is a scalar. For the zero-rate slope two totals suffice. For approximate square-loss adaptation the scalar pass (8)–(12) uses two local traces and a few balances at the reader's own scale instead of exact odds. A statement that every useful memory must store a full conditional curve is therefore false. A statement that a single marginal mean and covariance plus odds always preserve the evidence is false too.
 
 [SharedRate.lean](SharedRate.lean) checks the squared-error change, the normalized energy inequality (50), the polynomial cancellation and strict sign in (52), the static contraction identity, the one-row Taylor discrepancy, the two-answer ambiguity formula, the suffix update and the return crossing, frequency and pay arithmetic. The probability, asymptotic, rank, stationarity and empirical-course arguments are by hand. The script uses drift before the first observation in the candidate filters and adds the generated drift after that observation, consistent at the static endpoint addressed here. No learning run.
+
+## After 363. Rivals before calculation
+
+* The count tracks a posterior redraw responsibility, not necessarily a switch or an honest expectation. Equal conditional densities should freeze every initial proportion exactly. In the correct binary row mixture I expect the relevant information to be a separation multiplied by the inverse age. Infinite ordinary evidence may therefore still leave the wrong counts. In 362 I suspect another missing derivative, because even the forecast conditional on the current rate changes with the switch chance through previous blends.
+* For a single merge on the real record my rival to “wait until forecasts tell them apart” is that both near-equality and immediate separation can be cheap, depending on what survives the merge and who bears the error. I will distinguish the price of erasing an observed context, the price of replacing two unresolved latent versions with one law, and the actual ability of a small Gaussian recurrence to realize that law. I expect an exact cumulative loss on shared observations via conditional variance or relative entropy, and a different condition for reusing one covariance background. No universal ranking without a later row law should be possible.
+* Splitting the two aliased landings should remove the entire $T/12$ loss on the specific three-place body. I expect one-step pay error alone to fail as a general split criterion, even with all the comparisons tried. I will check a delayed version where the lumped immediate rewards coincide and the same deficit survives, and whether predicting pay at all delays would suffice for controlled comparisons.
+
+**Sharper rival for an unresolved pair.** Model the merge as erasing only the dependence between a version label and its conditional facts while keeping both marginals. For the same later physical row law I expect the entire observable discrepancy to be a mixed difference, proportional to both the difference of the old conditional states and the difference in how the rate or age uses those states. The observable loss can be arbitrarily smaller than the immediate discarded dependence. I will check a sharp small example, then derive a small-matrix price on actual linear rows with a common covariance.
+
+**Rival for consistency of counting.** The weight a correctly specified binary responsibility puts on correcting the prior error should be the fraction of the Bernoulli variance explained by the row. I expect an exact scalar recursion with a martingale remainder and a separate predictable bias in the misspecified case. For the candidate law over many labels, a KL potential from true proportions should give a similar test under bounded likelihood ratios.
+
+**Rival for a paid geometry.** If a later row reveals something about a previously unresolved rate, merging to the marginal mean should lose according to how much the rate posterior *moves*, times the sensitivity of the later read to the old mean difference. If instead the label had been known and erased, the remaining posterior variance should replace the variance of that movement. Their sum should be the entire between-version spread at a fixed read. I will derive the analogue when the two versions transport the contrast differently, with the extra error when the merge changes its own evidence. For linear factual filters, differing ages should permit cheap sharing exactly when the required covariance differences project to few independent directions.
+
+### What counting one's own responsibilities learns
+
+First identify the event being counted. In `change_law_v2.py`, $h$ is the probability of **redrawing from the uniform law**, including the old rate. The probability of a different rate is $h(1-1/G)$ when there are $G$ distinct candidates. The reported count includes the initial half. It is not the number of physical changes. In the code $w_j$ denotes the old rate mass, $p_j=(1-h)w_j+h/G$, $a_j=(h/G)/p_j$ and $f_j$ the **already blended** conditional forecast density for the new rate. With the densities frozen at their current values set
+$$
+ P=\sum_j w_j f_j,\qquad Q=G^{-1}\sum_j f_j,\qquad M_h=(1-h)P+hQ .
+$$
+The increment of the count is exactly $\sum_j a_j p_j f_j(Y)/M_h(Y)=hQ(Y)/M_h(Y)$, ignoring numerical floors. This uses the same blended $f_j$ for both origins. In a true switching filter the conditional row law given redraw and new $j$ need not equal that given persistence and new $j$. Even at fixed $j$ those origins bring different facts. Also the fitted $f_j$ depends on $h$ both through the current blending and its own history. The increment minus $h$ equals $h(1-h)$ times the derivative of $\log M_h(Y)$ **holding all $f_j$ and $w_j$ fixed**. It omits $\sum p_j\partial_h f_j$ and the change in $w$ in the full predictive derivative. Equality of $P,Q$ already holds on rows with uniform $w$, even if the individual $f_j$ differ.
+
+For the general binary count let $\alpha_t=1/(N_0+t)$ on row $t\ge1$ with $N_0>0$. Write $r=hQ(Y)/M_h(Y)$, $h'=h+\alpha_t(r-h)$. Endpoints are absorbing if the observation has support. With $0<h<1$ the count stays exactly still on a row iff $P(Y)=Q(Y)$. For all possible rows this means equality on their support. The analogous v1 proportions are $w'_j=w_j[1+\alpha_t(f_j(Y)/M_w(Y)-1)]$. Identical densities preserve the ratio of two positive counts exactly, even if other counts move. Near equality is different. In 362 a small nonzero gap at 3000 rows does not prove that anything stays fixed forever. In particular the Gaussian variances for distinct rates in v1 are generally unequal.
+
+**Exactly specified row mixture.** Suppose the true conditional row law given the record is $M_{h_*}$ for the same predictable $P,Q$ and one constant $h_*$. Put
+$$
+ I_t=\int (Q-P)^2/M_h,\qquad
+ \lambda_t=h(1-h)I_t=\operatorname{Var}_{M_h}(r)/[h(1-h)]\in[0,1].
+$$
+The last equality follows from $r-h=h(1-h)(Q-P)/M_h$ and the variance bound for a variable in $[0,1]$. Then
+$$
+  \mathbb E_t(r-h)=\lambda_t(h_*-h),\quad
+  e_{t+1}=(1-\alpha_t\lambda_t)e_t+\alpha_t\xi_t,
+  \quad e_t=h_t-h_* ,\quad \xi_t=r-\mathbb E_t r . \tag{54}
+$$
+Here $h_t$ denotes the pre-row count proportion. This follows by integrating the centered responsibility first under $M_h$ (zero), then against $(h_*-h)(Q-P)$. Thus the ordinary expected responsibility under its own mixture **always** equals its prior, even when the row is informative. It is agreement between the body and a different prior's predictive density that creates a correcting drift.
+
+Let $A_n=\prod_{t=1}^n(1-\alpha_t\lambda_t)$. The exact error after $n$ rows is
+$$
+              e_{n+1}=A_n\left[e_1+\sum_{t\le n}\alpha_t\xi_t/A_t\right].
+$$
+If $\sum\alpha_t\lambda_t=\infty$ it tends to zero almost surely. Indeed the unweighted-in-$A$ series $\sum\alpha_t\xi_t$ converges almost surely by bounded martingale differences and square-summable steps. For a direct argument the probability of a maximal tail above any fixed tolerance is at most the tail sum of squared coefficients divided by the squared tolerance, by the martingale maximal inequality. Apply summation by parts on each tail with weights $A_n/A_t$ increasing from at least zero to one. The tail is bounded by twice the maximal partial tail, and the finite prefix vanishes. If $\sum\alpha_t\lambda_t<\infty$, $A_\infty>0$ and $1/A_t$ is increasing and bounded on each such path. The series in brackets converges by the same summation-by-parts argument. The error then converges to zero **iff that limiting bracket vanishes**. This is the exact alternative, which allows accidental cancellation. With $P=Q$ throughout, $A_n=1$ and $\xi_t=0$.
+
+For a false conditional model add $\alpha_t b_t$ to (54), where $b_t=\int(r-h)(dP_{\rm true}-dM_{h_*})$. In the divergent case consistency now holds iff $\sum_{t\le n}(A_n/A_t)\alpha_t b_t\to0$ almost surely. In the finite case insert $b_t$ alongside $\xi_t$ and require convergence of the bracket to zero. No universal consistency for the blended v2 approximation follows from (54). If $P,Q$ and the true conditional density given the past are fixed and the candidate density ratios are bounded above and away from zero, the count converges to the unique maximum of the expected log row density relative to a fixed candidate whenever $P,Q$ differ with positive true probability. Indeed for the maximizing $h^\dagger$, the conditional drift of Bernoulli KL from $h^\dagger$ to $h$ is
+$-\alpha_t(h^\dagger-h)\,\partial_h\mathbb E\log M_h+O(\alpha_t^2)$.
+The nonnegative product vanishes only at the maximizer by strict concavity. The centered increments have summable variances. Nonnegativity of KL forces the sum of the drift costs finite and KL to converge. Divergence of $\sum\alpha_t$ gives a subsequence at the maximizer and hence a zero KL limit. This argument assumes interior birth and also allows an endpoint maximizer.
+
+For many rates under a true conditional mixture $M_{w_*}$ and bounded likelihood ratios, the corresponding KL drift from $w_*$ to $w$ is
+$$
+ -\alpha_t\int (M_{w_*}-M_w)^2/M_w+O(\alpha_t^2).
+$$
+Expand the logarithms in the v1 update and sum using the true proportions. The same martingale argument proves convergence of KL and summability of the displayed nonnegative costs with weights $\alpha_t$. If the integral dominates $c_t\|w_*-w\|^2$ with $\sum\alpha_t c_t=\infty$, the whole vector is consistent by a subsequence and KL continuity on the positive support of $w_*$. Linear dependence or an absent rate at birth can defeat this conclusion. These sufficient ratio hypotheses are not assumed for the actual Gaussian runs.
+
+**Sparse and delayed evidence.** If only rows at indices $2^j$ reveal an independent binary switch perfectly and all others have identical candidate rows, $\sum\alpha_t\lambda_t<\infty$ despite infinitely many exact switches revealed. For instance at true zero all revealed switches are absent and the limit is the positive birth value times $\prod_j(1-\alpha_{2^j})$. This is an exogenous example, not a schedule for the reader. An even smaller delay example has independent redraw indicators $B_t$ of chance $h_*$ and a row reporting $Y_t=B_{t-1}$. The exact current responsibility of $B_t$ never changes from its pre-row probability. The whole observed record, however, contains all but the last indicator exactly. Full-history EM recomputes the smoothed responsibilities of **earlier** switches from later evidence. Its next count on this example is the observed total plus one unresolved probability, and its fixed point is the empirical observed fraction. There is no general EM consistency claim here. The bad count loses delayed evidence, even before any approximation of the conditional Gaussians.
+
+**Rival for the missing later-law assumption.** I expect a sharp minimax answer under log loss when the later row channel is unspecified. A later record that discloses both the rate and the facts should attain the discarded joint divergence, while actual rows can transmit just a fraction of it. A pooled Gaussian with a shared isotropic background should minimize that worst-case price by a common root over the spectra of the groups, not independent harmonic projections. I will distinguish its minimax meaning from realized control cost.
+
+**Rival for a small counter.** The delayed-information error of 362 should be repairable with one scalar per current rate when all relevant future rows are conditionally independent of the past given that rate. With hidden drifting coefficients, the scalar count should also need its dependence on the coefficients. I expect the count to be an exact likelihood derivative only with that transport.
+
+**What the missing count carries.** At one fixed interior $h$, let $N_t$ count redraws and $J_t$ be the current rate. In the ordinary finite hidden Markov case with emissions depending only on $J_t$, retain $w_i$ and $c_i=\mathbb E_h[N_{t-1}\mid J_{t-1}=i,Y_{<t}]$. With $T_{ij}=(1-h)1_{i=j}+h/G$, define
+$$
+ p_j=\sum_i w_i T_{ij},\qquad
+ c'_j=\frac{\sum_i w_i T_{ij}c_i+h/G}{p_j}.
+$$
+The current emission cancels given $j$. After updating $w'_j$ by the row the smoothed total is $\sum_j w'_j c'_j$. The difference from adding just the new responsibility is exactly the change in the conditional expectation of the old count. Differentiate the path probability, whose dependence on the fixed $h$ is $h^{N_t}(1-h)^{t-N_t}$, to obtain the exact score $(\sum w'_j c'_j-th)/(h(1-h))$. This is one scalar per state beyond the filter, at **one** parameter. Changing $h$ and keeping the same counts is not exact refitting. If the latent state includes physical coefficients $\theta$, the same identity generally needs $c_j(\theta)$ or its moments against future likelihoods. A scalar per rate is exact only if the omitted conditional covariance of the old count with every subsequent reweighting vanishes. This is a precise connection between the counter and the memory question.
+
+### A merge is a loss of dependence
+
+Consider one occupied instant of a lived course. Let $i$ be a latent version, with current masses $w_i$ and conditional facts $b_i(dz)$. Include in $z$ the state required for the body to continue. A version may denote a pair of rate and redraw chance or an age. The actual reader does not know which one holds. A merge to $k$ groups keeps the odds and replaces $b_i$ by $q_{c(i)}$ shared within each group. This prices **one** merge, followed by honest conditioning on subsequent observations with a common conditional law given $(i,z)$. Let $K_i(dY\mid z)$ denote the law of the later record of any length, including the actual common feedback convention. Use the same conditional action kernel at every shared prefix so its factors cancel. Do not condition retrospectively on the complete adaptive input sequence. These laws define the accounting comparison only. None is sampled or rolled forward to choose a merge or an act.
+
+Write $P(i,dz)=w_i b_i(dz)$, $Q(i,dz)=w_i q_{c(i)}(dz)$ and use subscripts $Y$ for observable record laws. Under the calibrated joint law $P$, the cumulative extra log loss on that record is **exactly**
+$$
+ \begin{aligned}
+ \mathcal L_Y
+ &=\sum_t\mathbb E_P D_{\rm KL}(P(Y_t\mid Y_{<t})\Vert Q(Y_t\mid Y_{<t}))\\
+ &=D_{\rm KL}(P_Y\Vert Q_Y)\\
+ &=\sum_i w_i D_{\rm KL}(b_i\Vert q_{c(i)})
+     -\mathbb E_{P_Y}D_{\rm KL}(P(i,z\mid Y)\Vert Q(i,z\mid Y)).
+ \end{aligned}\tag{55}
+$$
+These are two chain rules for the same joint log ratio. Take finite divergences or use the additive version with the final term on the left. The price is the part of the discarded dependence the **shared future observations actually expose**. A zero price is equivalent to equality of the two observable laws, and equality with the upper bound to equality of the two conditional laws given the record. In particular the upper bound is sharp uniformly in length and is attained when later rows disclose $(i,z)$. This is a minimax upper envelope over all possible later row channels, not a claim that such disclosure occurs in 363.
+
+A pathwise version requires no correctness assumption on the body. The realized log-score difference is $\log(P_Y/Q_Y)$ at the lived record. Under a different law $R$ its expectation is $D(R_Y\Vert Q_Y)-D(R_Y\Vert P_Y)$, which can be negative. If the two adaptive forecast programs themselves differ under the same $(i,z)$, their joint chain rule adds the expected KL of the differing conditional row laws to the right of (55). In particular the within-$h$ Gaussian moment projections in 363 are approximations. One cannot repeatedly apply (55) as if either such program were exact and then add the single-merge prices.
+
+For two versions with masses $1-p,p$ and the exact pooled $q=(1-p)b_0+p b_1$, expand the observed discrepancy:
+$$
+             P_Y-Q_Y=p(1-p)(K_1-K_0)(b_1-b_0). \tag{56}
+$$
+Here $K b$ means integrate the conditional law against $b$. Equality of the conditional facts **or** equality of the later channels given those facts suffices for zero loss. A common later law can reveal every detail of $z$ without making the discarded association observable. Conversely even agreement of the original version forecasts $K_0 b_0=K_1 b_1$ does not suffice. For equal masses let $z=i$ be a bit. One later row reporting $i$ alone gives zero loss from the merge, despite perfect identification of the version. A later row reporting $i$ XOR $z$ is always zero under both original versions but is fair after the merge. Log loss is $\log 2$, the entire discarded dependence. The full mean prediction is zero versus $1/2$, so the excess half squared error is $1/8$. This refutes both rankings by the unmerged forecast separation alone. It also shows why no unique best merge for the actual life follows from present odds or a present spectrum alone. With two independent distinctions the later row can expose either one and leave the other free.
+
+There is a quantitative version. For $P\ll Q$ let $f=dP/dQ-1$. Then
+$$
+ \mathcal L_Y\le\chi^2(P_Y\Vert Q_Y)
+     =\mathbb E_Q[\mathbb E_Q(f\mid Y)^2]
+     \le\mathbb E_Q f^2
+     =p(1-p)\int (db_1-db_0)^2/dq . \tag{57}
+$$
+The last equality is for the exact pooled pair. Conditional expectation projects the discrepancy onto the observable rows. The middle term is exactly $p^2(1-p)^2$ times the squared density of the mixed difference (56) in inverse $Q_Y$ weight. Thus the **interaction** of the two differences matters. The first inequality uses $\log x\le x-1$. If all conditional scalar forecasts under $Q$ have centered sub-Gaussian variance proxies $v_t$, then the corresponding sum of squared mean differences divided by $2v_t$, averaged under $P$, is at most $\mathcal L_Y$. Indeed tilt each conditional $Q$ by $\exp(\lambda Y_t)$ and use nonnegativity of KL to the tilt for all $\lambda$. For a Gaussian mixture, the maximum conditional component variance plus a quarter of the squared range of component means suffices. A bound on unnormalized squared errors requires control of those proxies. For unbounded projection inputs one cannot silently take a single constant.
+
+### The price in later squared forecasts on shared rows
+
+Here is a more direct bill for the quantity in 363. Write $i=0,1$ for unresolved versions with current masses $1-p,p$. On a later prefix let $q$ be the weight that the separated reader now assigns to version 1. First suppose the evidence updating this weight is preserved, and the required later answer under version $i$ is $a_t+R_t m_i$, with a common linear response to the old mean. The pooled memory retained $\bar m=(1-p)m_0+p m_1$. Put $\delta=m_1-m_0$. Then the squared difference of the two final reads is **exactly**
+$$
+             (q-p)^2\|R_t\delta\|^2 . \tag{58}
+$$
+This is twice the excess half square loss in conditional expectation when the separated read is the true conditional mean of the scored quantity. Otherwise add the cross term between its forecast error and the read difference. The identity itself is pathwise, with no requirement that the later inputs be independent.
+
+For calibrated odds, let $P_i$ be the laws of the shared prefix under the two labels, $M=(1-p)P_0+pP_1$. With a fixed response the exposure multiplier is
+$$
+  \mathbb E(q-p)^2
+    =p^2(1-p)^2\int(dP_1-dP_0)^2/dM
+    =p(1-p)-\mathbb E[q(1-q)] . \tag{59}
+$$
+If the label was previously known and erased, and later inferred again, the loss relative to still knowing it instead uses $\mathbb E[q(1-q)]$. The two bills go in opposite directions. The unresolved reader never knew the label. It lost the ability to apply **new** odds to **old** answers. When $R_t$ depends on the prefix use the expectation of the product in (58). A late disclosure can be harmless if the old answer has already been overwritten. When both readers can infer the same combination from the new observation, response and evidence effects can cancel. In particular one cannot assume (58) for ordinary Bayesian updating after removing a dependence. Equation (56) shows the problem.
+
+**An exact correction for the changed evidence and write.** Let $x_i,\tilde x_i$ be the version reads in the separated and merged programs and let $\tilde q$ be the merged program's current odds as a probability. Isolate the effect of the original mean difference by writing
+$$
+       x_0-\tilde x_0=-p R_0\delta+u_0,\qquad
+       x_1-\tilde x_1=(1-p) R_1\delta+u_1 .
+$$
+Here $R_i$ may transport the means differently. The final difference is
+$$
+ \begin{aligned}
+ E_t&=D_t+O_t+U_t,\\
+ D_t&=\big[(q-p)((1-p)R_1+pR_0)+p(1-p)(R_1-R_0)\big]\delta,\\
+ O_t&=(q-\tilde q)(\tilde x_1-\tilde x_0),\qquad
+ U_t=(1-q)u_0+q u_1,\\
+ \|E_t\|^2&\le 3(\|D_t\|^2+\|O_t\|^2+\|U_t\|^2).
+ \end{aligned}\tag{60}
+$$
+Sum on the actual rows. This is an equality before the last bound, so keeping cross terms can matter. $D_t$ includes an effect even with unmoved odds when two ages transfer the old answers differently. For odds updated by two versions' own sequential likelihoods, $|q-\tilde q|$ is at most one quarter the absolute accumulated difference of the two programs' log likelihood **contrasts**, by the logistic derivative (include initial log odds differences if any). For a linear mean update $m'=m+K(y-x^Tm)$,
+$$
+          m'-\tilde m'=(I-Kx^T)(m-\tilde m)
+                           +(K-\tilde K)(y-x^T\tilde m).
+$$
+So $R_i$ transports by the lived factors $I-Kx^T$, followed by the requested read. $u_i$ is the sum of transported gain differences times the corresponding misses. Mixing origins in 363 adds the corresponding difference of blending weights times origin reads. These are accounting identities. If only the merged output survives, the counterterms are not generally recoverable from it. In particular a slope through the old mean alone can omit most of the loss.
+
+**A finite budget for how much old evidence can matter.** For a common linear filter with prior covariance $C\succ0$, measurement variance $r>0$, $s=r+x^TCx$, $K=Cx/s$ and $C^+=C-Cxx^TC/s$, transport a difference $z$ to $z^+=(I-Kx^T)z$. Since $z^+=C^+ C^{-1}z$, on each actual input,
+$$
+   \frac{(x^T z)^2}{s}+(z^+)^T(C^+)^{-1}z^+=z^T C^{-1}z . \tag{61}
+$$
+Adding process covariance after the observation only decreases the second energy. With no other change of gain this telescopes, for arbitrary predictable rows and any length. Equivalently if $R_t=x_t^T\prod_{j<t}(I-K_j x_j^T)$ with the latest factor on the left, $\sum_t R_t^TR_t/s_t\preceq C_0^{-1}$. Thus (58) with those reads costs at most $\sup_t(q_t-p)^2\delta^TC_0^{-1}\delta$ in summed variance-normalized squares. For static facts there is equality in the energy accounting including the terminal unspent energy. More sharply, writing $G=\sum x_t x_t^T/r_t$, the response Gram for static facts is $C_0^{-1}-C_0^{-1}(C_0^{-1}+G)^{-1}C_0^{-1}$. It is the observed overlap of later rows with the old contrast, not its raw norm. For a covariance projection outside the common recursion include the energy jump it induces. Without common gains use (60).
+
+The script scores the full vector before the independent standard Gaussian input arrives. Its expected square difference equals that of the new scalar mean forecast since $\mathbb E[xx^T]=I$ and the two pre-row means are predictable. Replacing $1/s_t$ in (61) by one still requires bounds. For example with $C_t\preceq L I$ and $r_t\le r_{\max}$, Gaussian fourth moments and Cauchy give
+$\mathbb E_t[(x^Tz)^2/s_t]\ge\|z\|^2/(r_{\max}+(M+2)L)$
+in dimension $M$, by using $\mathbb E[(x^Tz)^2\|x\|^2]=(M+2)\|z\|^2$. This condition is sufficient, not assumed of the wandering version covariances.
+
+### Which versions share a background
+
+For a known conditional law, the true log-score criterion is (55), or the squared criterion is the expected sum of the exact squares in (60) when calibrated. There is a closed form for a useful special case and a sharp robust answer without a specified later channel.
+
+**Low-dimensional answers over versions.** Suppose odds and common later responses are preserved as in (58), for many versions. Let $M$ have the means as columns, $w$ the present weights and $q_t$ their later vectors. Store $Mw$ in full. A rank-$r$ contrast representation $N$ is read as $Mw+N(q_t-w)$. Keep the later record law and response matrices fixed across competing representations. The exact summed excess squared difference is
+$$
+      \sum_t\mathbb E\|R_t(M-N)(q_t-w)\|^2 . \tag{62}
+$$
+If the quadratic form separates into a feature Gram $G$ and an odds Gram $H$ (for example $R_t^T R_t=c_t G$ with $H=\sum\mathbb E c_t(q_t-w)(q_t-w)^T$), the loss equals $\|G^{1/2}(M-N)H^{1/2}\|_F^2$. The least rank-$r$ loss is the sum of the discarded squared singular values of $G^{1/2} M H^{1/2}$. Indeed for a fixed output space project all columns, then keep the $r$ largest eigenvalues of the column Gram on the output space. Lift the resulting matrix back by inverses on the two ranges. The least rank for zero loss is exactly the rank of this weighted matrix. Storage is one whole mean plus $r$ physical vectors and $r$ coefficients per version. Age or redraw chance can differ while the required correction has rank one. If the form does not separate the objective remains (62), with no general justification for this singular-value rule. If the weights or gains also change, (60) states what must be added. This is a criterion dependent on the later distribution, or a retrospective accounting identity on lived rows, not an assertion that the future Gram is known at the write.
+
+**Worst case over later disclosures.** For fixed groups the least upper envelope (55) over arbitrary $q_c$ is attained by $b_c=\sum_{i\in c} w_i b_i/w_c$, where $w_c=\sum_{i\in c}w_i$. Inserting $b_c$ into the log ratio separates the sum into $\sum_i w_i D(b_i\Vert b_{c(i)})+\sum_c w_c D(b_c\Vert q_c)$. For just two versions the irreducible first term is the weighted Jensen–Shannon divergence, at most the entropy of the two weights. For a budget of $k$ groups this specifies the partition objective exactly. With full Gaussian copies, finite component entropies and nonsingular covariances, let $m_c,V_c$ denote the mean and total covariance in each group, including the differences of means as in (43). The part depending on the grouping after minimizing over unrestricted Gaussian copies is $\tfrac12\sum_c w_c\log\det V_c$ up to a common constant. Thus the least worst-case charge for **one pair merge** is ordered by
+$$
+ (w_i+w_j)\log\det V_{ij}-w_i\log\det V_i-w_j\log\det V_j .
+$$
+Greedy repetition need not solve the whole partition problem. This direction of comparison is exact in worst-case later log loss because complete disclosure is a single channel attaining the upper bound for every candidate. It need not agree with the optimum for the actual body.
+
+**One common covariance background and few slots.** For each of $k$ groups allow $r_c<M$ positive precision slots with their own axes and one common background variance $b>0$. Sort the $M$ eigenvalues $v_{cj}$ of $V_c$ in increasing order. For fixed $b$ the first $r_c$ fitted variances are $\min(v_{cj},b)$, the rest $b$. This follows by the orientation argument of (41)–(43). With $m_c$ kept whole, twice the group cost up to constants is the weighted sum of $\log u+v_{cj}/u$ at these fitted variances $u$. Differentiating gives a unique common background:
+$$
+ \sum_c w_c\left[\sum_{j>r_c}(b-v_{cj})+
+            \sum_{j\le r_c}\min(0,b-v_{cj})\right]=0 . \tag{63}
+$$
+The left side is continuous strictly increasing from negative to positive, and equals $b^2$ times the derivative. With a **total** slot budget, at any fixed $b$ each available direction with $v<b$ saves $w_c(\log(b/v)+v/b-1)$ in twice the score. Keep the largest savings. One must still optimize the common $b$, since the ordering can change. The best per-group cost is not a sum of independent harmonic drops. If the axes must also be common, (63) is a lower bound on the optimal cost after optimizing independent orientations. It is attained when the selected eigenspaces fit in the allowed common span with the appropriate within-span representation. No search over possible worlds enters these formulas.
+
+**Rival for an actual size lower bound.** A last-reset age can give a triangular array of independent mean responses, one full vector per age, even with exactly isotropic conditional covariances. A geometric prior over those ages at several distinct hazards should preserve the rank by an invertible change of basis. I will check the derivative at the zero record, so that supplied likelihood odds and covariance entries cannot hide linear responses.
+
+**Rival for the pay calculation.** Inserting one zero-paid place on each landing path should preserve the aliasing failure with adjusted rewards, because the continuation difference then comes entirely from *where* the two zero-paid rows go. I predict a positive loss even with a perfect immediate reward model. For a stronger break I will check two places identical under the present way at every delay but different under a supported control change.
+
+### When one vector per age or hazard is necessary
+
+Take $L$ exogenously supplied observation blocks of dimension $M$. Each block reports the current vector plus independent unit Gaussian noise in each coordinate. A hidden last reset left the current vector in force for the last $j$ blocks, $1\le j\le L$. At reset the vector was drawn independently with law $N(0,I)$. The pre-reset observations can for instance come from one independent earlier vector of the same law. With no reset in the visible record put $j=L$. This is a body for an existence bound. No part of the learner chooses the observations.
+
+At the end let $y_1,\ldots,y_L$ be the actual records in **newest first** order. Conditional on $j$,
+$$
+             m_j=\frac{y_1+\cdots+y_j}{1+j},\qquad C_j=I/(1+j).
+$$
+These $L$ means have an invertible triangular map from the $L$ observations in every coordinate. Each conditional covariance needs only one coefficient, but two different isotropic covariances cannot both be represented by a common scalar background plus fewer than $M$ correction directions per version. At least one background difference is a full-rank scalar matrix. Separate background scalars remove this limitation, leaving the mean problem.
+
+The same example works with $L$ distinct hazard values $h_i\in(0,1)$ instead of revealing $j$. Use prior age probabilities $h_i(1-h_i)^{j-1}$ for $j<L$ and $(1-h_i)^{L-1}$ for $j=L$. The pre-reset observation law conditional on $j$ is independent of $i$. This is a single hidden last-reset model, not an assertion about the full repeated Gaussian switching filter in 363. These probability columns are $z^{j-1}-z^j$ and $z^{L-1}$ evaluated at $z_i=1-h_i$. They form a basis of polynomials through degree $L-1$, so the probability matrix is invertible. At any record, multiplying its columns by the strictly positive age likelihoods and normalizing rows preserves rank. In particular the derivative at the zero record of the array of hazard-conditional means is that matrix at zero times the earlier triangular derivative, of rank $LM$. The posterior odds, conditional covariance matrices and all differentiable even summaries have zero derivative there by sign symmetry.
+
+Suppose the body may next show the age (respectively hazard) and ask a common coordinate forecast of the current vector, with each coordinate possible. This is ordinary subsequent evidence, not a chosen probe. To preserve all these conditional predictions with a differentiable encoder and differentiable reads near the zero record therefore needs at least $LM$ real coordinates beyond the supplied even summaries, by the chain rule. Keeping the $L$ means suffices for these outputs given the age weights. The original $LM$ observations also suffice. Count all record-dependent inputs still available at disclosure as memory. A free surviving raw block can reduce the additional requirement by $M$. The bound is about exact smooth reads on this family, not finite-bit approximation or all actual rate mixtures. With a single hidden bit and two versions the XOR example already shows complete loss of a useful contrast. With many versions small effective rank in (62) is an additional property to measure, not a consequence of all versions having seen the same rows.
+
+### Does splitting when pay forecasts disagree remove the acting loss?
+
+**On the actual three-place body, yes under the other premises.** With two landing coefficients the indicator equations give $h_1=2s-\rho$ and $h_2=-\rho$. The decision equation with the cumulative mean $P_n$ gives $\rho=sP_n/(5/4+P_n)+o(1)$. These are direct count identities up to the same frequency errors as in 361. The B minus A comparison is $(h_1-s)/2=(s-\rho)/2$ because only the probability of landing 1 changes at the expense of returning to 0. Its sign is strictly that of $s$ with a uniform margin for $P_n\in[1/4,3/4]$. Both landings are supplied at positive rate, so eventual consistent reads choose the better act. For $s=-1$ the entire limiting deficit $1/12$ disappears. The split is visible in immediate pay at the two landings. The size of the old deficit is an occupation effect of the wrong comparison, not equal to a squared prediction error.
+
+**Immediate pay need not demand the right split.** Retain the choice probabilities and sign, but each landing now pays zero, moves to a distinct final place, and only the final place pays $5s/2$ on path 1 and zero on path 2 before returning to 0. Pool the two zero-paid landings, retain the two final places separately. The immediate conditional paid means everywhere are represented exactly, even for both controls. With $P$ the running mean of the chosen probabilities and $t=P+1/4$, the accumulating equations at complete returns give, up to vanishing errors,
+$$
+ \rho=-sP+t h,\qquad h=(5s/2)P/t-2\rho,\qquad
+ \rho=\frac{(3s/2)P}{1+2t}.
+$$
+Here the final-place values are $5s/2-\rho$ and $-\rho$. For $s=-1$ the sign of $h-s=(\rho-s/4)/t$ changes from positive to negative at $P=3/8$. The same monotone-attraction argument as for 361 gives B frequency $1/4$ and average pay $-1/4$. The best constant choice A earns $-3/16$. The loss is $1/16$ per turn despite exact immediate forecasts. Keeping the two zero-paid landing states separate restores the correct sign. Their next **paid** outcomes differ a turn later.
+
+**Even all future pay under one fixed way can omit a useful distinction.** In independent cycles a fair place label is observed. Under the present way the same control pays zero in either place and immediately renews. A second control pays $+1$ at one place and $-1$ at the other and also renews. The complete future pay laws under the present way agree. A merged reader earns at most zero and a reader retaining the bit can earn $1/2$ per cycle. The control relation may be given or identified from earlier recorded occurrences. Without it this example also has an identification problem. Controlled comparisons are what matter. With known correct conditional laws, retaining the immediate pay and the conditional successor action on the **necessary continuation contrasts** as in (32) suffices for evaluation. Preserving every conditional future paid law under every admissible continuation is stronger and also suffices. Differences of uncontrolled forecast loss and differences of control worth need not rank distinctions alike. For example an act-independent paid nuisance with no influence on later opportunities can carry arbitrarily large forecast variation and no comparison at all.
+
+[VersionMerge.lean](VersionMerge.lean) proves the finite conditional square decomposition and inequality behind (57), the interaction identity, exposed versus residual variance, transported comparison and its three-term bound, the scalar energy identity and telescoping bound, and the pointwise count algebra for (54). The measure, martingale, matrix, derivative rank and empirical-policy arguments are by hand. No new learning run.
+
+**Sharper rival for 363 itself.** When the only role of a fixed hazard label is to govern future independent redraw flags, the initial facts and the future flags are conditionally independent given the hazard. I predict the same explained fraction $\lambda$ as in (54) appears **twice**, as an exact product in the squared discrepancy between the linked and unlinked laws. This should give a direct bound scaling with the separation of hazards over the remaining record and a finite count statistic even when the flags are hidden. I will check whether it prices the script's internal merges, or only an honest one-time collapse across hazards.
+
+### The same separation factor twice for two hazards
+
+There is a tighter answer for a merge **across redraw chances**. Let $H$ be a binary label selecting $h_0,h_1$ with masses $1-p,p$. Let $Z$ include the current rate, latent facts and any other pre-merge information needed by the body. Conditional on $H$ the later redraw flags $V$ are independent of $Z$. Assume the observable record is obtained from $(Z,V)$ through the same conditional law for both hazards. This holds if the only subsequent role of the hazard is the probability of each redraw. The uniform new rates can be included in the common channel. Use the same history-based feedback law in both likelihoods. Here erase only the association between $H$ and $Z$, preserving their exact marginals.
+
+Let $b$ and $v$ denote the marginal laws of $Z$ and $V$, and $q_X=\Pr(H=1\mid X)$ for either variable under the unmerged law. After the merge $(Z,V)$ has law $b\otimes v$. Before the merge its density relative to that product is
+$$
+  1+\frac{(q_Z-p)(q_V-p)}{p(1-p)} .
+$$
+Indeed the density is $q_Z q_V/p+(1-q_Z)(1-q_V)/(1-p)$. Squaring the difference from one and integrating with respect to the product gives the exact factorization
+$$
+ \boxed{\quad
+ D(P_Y\Vert Q_Y)\le I_P(Z;V)\le
+     \log(1+\lambda_Z\lambda_V)\le\lambda_Z\lambda_V,\qquad
+ \chi^2(P_{Z,V}\Vert b\otimes v)=\lambda_Z\lambda_V,\quad
+ \lambda_X=\frac{\mathbb E(q_X-p)^2}{p(1-p)} .
+ \quad}\tag{64}
+$$
+The first inequality is conditional projection as in (55), the second Jensen applied to the log density under $P$. The $\lambda$ here is precisely the fraction in (54). This is the cumulative log-price bound for all subsequent observations through the stated length, not a cost to charge again each turn. The short side can be almost uninformative even when the long side identifies the label perfectly.
+
+For $n$ subsequent independent flags the sufficient statistic for $H$ is their total count. If $h_0=0$ and $a=(1-h_1)^n$, then $\lambda_V=(1-p)(1-a)/(1-p+p a)$ by separating zero from positive counts. Generally $\lambda_V\le\operatorname{TV}(v_1,v_0)\le1-(1-|h_1-h_0|)^n$. For the first bound split the integral of $(v_1-v_0)^2/v$ on the two signs and use $v\ge p v_1,(1-p)v_0$ respectively. For the second bound the overlap of product laws is at least the product of one-flag overlaps. For $0<h_0<1$ also
+$$
+ \lambda_V\le p\left[\left(1+\frac{(h_1-h_0)^2}{h_0(1-h_0)}\right)^n-1\right]
+$$
+by replacing the mixed denominator by $(1-p)v_0$ and multiplying second likelihood-ratio moments. With many hazards replace the product by $\sum_{ij}w_iw_j A_{ij}B_{ij}$, where $A$ is the Gram of the centered density ratios $db_i/db-1$ in $L^2(b)$ and $B$ is the analogous Gram for the flag counts. This follows by expanding the square of $\sum_i w_i(db_i/db-1)(dv_i/dv-1)$. No observations are generated for these bounds. The length $n$ is a comparison length, not a clock set in the memory.
+
+Equation (64) gives no automatic guarantee for the repeated moment-matching implementation of 363. In particular it retains the exact marginal of $Z$, which may itself be too large. It does quantify what preserving dependence is worth beyond preserving that marginal. If the marginal also changes, a new discrepancy must be paid. The two hazard simplification cannot be assumed for arbitrary ages affecting future rows in other ways.
+
+The `hazard_density` and `hazard_product` lemmas in [VersionMerge.lean](VersionMerge.lean) check the binary density identity and the exact finite product of the two separation factors in (64). The log-loss contraction, count sufficiency and upper bounds on flag separation are by hand.
