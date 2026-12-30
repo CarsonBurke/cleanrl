@@ -5900,3 +5900,154 @@ After averaging the two clouds per life, hybrid savings against unsplit 16 were 
 Effective count means the time average of the reciprocal sum of squared masses after compression. Separation counts a parent by posterior mass if its children finish that symbol in different retained components. It does not say how long that distinction lasted. Within bits have the definition just before (261). For instance, retaining a greater share of new distinctions on swap than hybrid coincided with less information from reports within ranges. This is consistent with the price problem in (261). It does not isolate the cause of either excess. CPU times include the diagnostics.
 
 The table transport_split_v1.csv contains 432 checkpoints. Zeros for effective count, top mass, separation and numerical audits in unsplit controls are placeholders for disabled split diagnostics. I verified the six-life means against every job summary. All 72 original-cloud unsplit-eight checkpoints matched jobs 52471–52478 within 0.049 bits (printed to 0.1). Largest measured relative errors with denominator one plus absolute reference were $3.1\,10^{-15}$ on branch checks and $1.3\,10^{-15}$ on compression checks. The pricing code corrected four pivots on 384 and 111 on swap, none on leaky or hybrid. These corrections only change the computed prices. The executable SHA256 was 9a572b7a9e1743f07ebdf19f86a755cacbfff4d9932098951af2f7f2329b2a99.
+
+### The cost of replacing two Gaussian readings by one
+
+**Rivals stated before working out the examples.** I expected information about the label to disagree with the cost of a Gaussian replacement. I expected a bound on the part of the latent state which later reports can use, and no way to know the actual exposure from the past alone. On the stronger proposal of summing the discrepancies in the learner's own update, I predicted a break from a single old error that keeps affecting reports. I give bounds and counterexamples below. All logs in this section are natural.
+
+**Which loss.** Compare two forecast programs on the same record, with the same rule for the availability of inputs given a common prefix. Denote their record laws by P (pair retained) and Q (merged). The exact pathwise bill is $\log(P(Y)/Q(Y))$. Its expectation under P is $D(P\Vert Q)$, the sum of the expected conditional forecast KLs. Under an actual law L it is $D(L\Vert Q)-D(L\Vert P)$ when finite. This last difference can have either sign. The formulas condition on available inputs, without retrospectively conditioning on a whole adaptive future.
+
+If the future laws of the two components are $P_i$ and their initial masses within the pair are $w_i$, then
+$$
+   \sum_i w_i D(P_i\Vert Q)
+   = I_P(i;Y)+D\left(\sum_i w_iP_i\,\middle\Vert\,Q\right).           \tag{262}
+$$
+This follows by inserting the mixture inside the log. The first term is the information that would be lost if the reader knew the component label. The second is what the reader actually pays. The reader has only the odds. The first term can vanish even with an arbitrarily large second term. For a pair occupying mass u within a larger exact odds mixture, the unchanged background gives an upper bound u times the second term by joint convexity. This assumes no further interaction with the background through a shared capacity decision.
+
+**Honest continuation.** Let $M=\sum_i w_i G_i$ be the present mixture of two joint Gaussians on content and weights. Let G match the mean and covariance of M. Suppose a known projection H suffices for the future record kernel, and condition exactly thereafter. For example H can retain the present content, all readouts and all maps still eligible to occur, including their joint correlations. Then
+$$
+ D(P\Vert Q)\le D(HM\Vert HG)
+ = \sum_i w_iD(HG_i\Vert HG)-I_M(i;H z).                            \tag{263}
+$$
+Here H applied to a law means its image. This is data processing through the same kernel and (262). It sharpens (55) because after pooling the label no longer enters the kernel. In the population sign example (261) both Gaussian halves agree on the current content and surviving readouts if all remaining weights are known or independent of the split. The unused map can be removed, giving zero. The actual v9 steps also agree there when none of the discarded coordinates is accessed in a later step and the used marginal is identical. A latent reparametrization preserving the physical kernel need not preserve finite numerical quadrature.
+
+For a linear H there is a closed bound avoiding information integrals. Whiten the common nonsingular support of HG to $N(0,I)$. Write $HG_i=N(m_i,C_i)$ in these coordinates. With $J_{ij}=C_i^{-1}+C_j^{-1}-I$ and $l_{ij}=C_i^{-1}m_i+C_j^{-1}m_j$, set
+$$
+ U_{ij}=\frac{\exp\{(l_{ij}^\top J_{ij}^{-1}l_{ij}
+                   -m_i^\top C_i^{-1}m_i-m_j^\top C_j^{-1}m_j)/2\}}
+                  {\sqrt{\det C_i\det C_j\det J_{ij}}}.
+$$
+Completing the square gives $U_{ij}=\int (HG_i)(HG_j)/(HG)$. Jensen bounds (263) by $\log\sum_{ij}w_iw_j U_{ij}$ when every $J_{ij}$ is positive definite. The first term alone on the right of (263) also bounds it and needs no second density moment. These statements use densities on the common support. For the equal scalar pair $N(\pm a,1-a^2)$ with $|a|<1$, the former bound is
+$$
+ \log\frac{e^{a^2/(1+a^2)}+e^{-a^2/(1-a^2)}}{2\sqrt{1-a^4}}
+ =a^8/6+O(a^{10}),
+$$
+where the weighted component KL alone is $-\tfrac12\log(1-a^2)$. The high order comes from matching moments of the mixture.
+
+**Unknown exposure.** A price using the Gaussian pair and even the entire past cannot be both sharp at zero and an upper bound uniformly over unknown future input laws. After the silent product in (261), one future can retire the map. Another future identical so far can overwrite content with a known constant and use the old map again. In the Gaussianized halves the standardized coefficient has the symmetric two-normal law above, with $a=E|Z|$ before Gaussianizing. In the pooled law it has a standard normal distribution. These laws differ in fourth moment by $2a^4$. After a known nonzero input the strictly increasing squash preserves the difference of laws. A known logistic report with some slope and offset distinguishes them, since steep sigmoids converge to indicators of half-lines. The first continuation has price zero and the second strictly positive. These are two accounting examples. If a full law of future inputs is supplied the underdetermination disappears. A worst-case bound can always charge a distinction even when it happens never to be used.
+
+**A safe gradual change.** Replacing the pair's *entire sequential code* P by $(1-\eta)P+\eta Q$ costs at most $-\log(1-\eta)$ on every future record, for $0\le\eta<1$. This even covers recursive projections inside the two programs. It requires keeping P alive. It does not by itself release a slot. Weakening the correlations of the two Gaussians has a different bill below.
+
+### What projection on later rows can undo
+
+In the following examples each surviving component continues with v9's Gaussian moment rule. There are **no later permanent splits**. New splits that immediately recombine give the same moments. A learner free to keep fresh alternatives later can behave differently. The proofs use population Gaussian moments except where finite point symmetry is specified. These are one-course examples with forced symbols. The repeated return of content to a known value is a property of a symbol. The belief on weights persists.
+
+**A repeating forecast.** Let $g(x)=\operatorname{erf}(\sqrt\pi x/2)=x-\kappa x^3+O(x^5)$ with $\kappa=\pi/12$. One known symbol writes c in $(0,1)$. A scalar unknown map applies $g(A m)$ twice with no informative report between. Project after each use. A separate known map then applies g to content with binary logit equal to that output. For $A\sim N(0,v)$ the first use has centered content. In the joint Gaussian after use one, the second use is even under simultaneous reflection of A and content. Its covariance with A vanishes. Projecting now gives independence before the read. The report cannot change A. Every cycle repeats a fixed forecast
+$$
+               q(v)=1/2+c v/4+O(v^2).                                 \tag{264}
+$$
+Indeed the linear part of the second use has mean $E[A g(cA)]=cv+O(v^2)$, unchanged by matching moments after the first. The products in the second use have third absolute moment $O(v^3)$ by Gaussian moments. The subsequent squash and logistic have cubic remainders after centering. This argument also works for a fixed standardized antipodal stencil. On the reading step A must be inactive with zero cross covariance to the used coordinates. The exact physical probability $p_*(A)=\sigma(g(g(A g(cA))))$ is $1/2+c A^2/4+O(A^4)$.
+
+Two centered Gaussian components of equal mass and variances s and 3s give $q(s),q(3s)$. Their merged forecast is $q(2s)$. For small s all three differ. An actual fixed coefficient can give $p_*(A)=q(s)$ by continuity. On this body the split reader using posterior odds pays at most $\log 2$ over the first component, whereas the merged reader pays $nD_{\rm Ber}(q(s)\Vert q(2s))$. Thus a finite initial latent KL does not give a finite lifetime price for repeatedly projected steps.
+
+**Two components with the same forecasts.** Take $N(\pm a,v)$. By symmetry the two component forecasts agree for every report history. The merged reader repeats $q(a^2+v)$. Let v tend to zero at fixed small a. The limiting forecast of each child on the first cycle is
+$$
+  1/2+(ca^2-\kappa c^3a^4)/4+O(a^6).
+$$
+The limiting merged forecast multiplies the fourth-order term by three. This follows as in (264) by retaining the fourth moment on use one. For an antipodal point rule the multiplier is the standardized fourth moment on that use, strictly greater than one for nonconstant squared radii. Hence there is a gap. Under the positive component's own report law its Gaussian expectation of $(A-a)^2$ is a nonnegative martingale by balance, initially v. By continuity of the forecast at a point belief, choose a fixed neighborhood where at least half the limiting gap persists. Markov's inequality puts the component in that neighborhood with probability at least one half at every cycle for v sufficiently small. Thus expected KL grows at least linearly under its own code. The mirror argument also works. This proof does not require a claim about convergence for fixed actual A. The experiments on fixed A were done separately by the lead.
+
+### One local error with a permanent effect
+
+**The local test.** At any common prefix retain the actual pair with its current odds. Compare updating both and pooling the resulting moments with first pooling the current moments and updating a single Gaussian. Use the same report in both orders. Price both forecast disagreement and the full post-step Gaussian discrepancy. This comparison always uses the **present** pair for its starting point. A single Gaussian that was merged earlier can be somewhere else.
+
+**Small example.** Start from either of two centered bivariate Gaussians over scalar content X of variance one and a persistent map weight A of variance v, with correlations $+r,-r$ for $0<r<1$ and equal odds. The initial moment Gaussian has independent coordinates. A known symbol writes two coordinates $g(b+X),g(b-X)$ for fixed $b>0$. Read their sum as a binary logit. The probability p of success is even and strictly decreasing in $|X|$ since $g'$ is even and strictly decreasing on the positive line. Both components and the pool agree exactly on this forecast.
+
+For either outcome y, the two posterior means of A remain zero. Their variances agree at
+$$
+  v_y=v(1-r^2+r^2 E[X^2\mid y])=\lambda_y v.                       \tag{265}
+$$
+For success, $E[X^2\mid y]<1$ by taking half the expected product of the differences of $X^2$ and $p(X)$ on independent copies. For failure it exceeds one. The pooled update leaves v unchanged. The mismatch after re-pooling the updated readings is finite. The content marginal is the same, the opposite cross covariances cancel, and the only differing variance is A's.
+
+Next a known symbol clears content. Now the two retained components have identical states. Every further local test costs zero, including all weight moments. The single Gaussian merged at the beginning still has v. Repeat (264) on one coordinate. The retained and merged readers repeat $q(v_y)$ and $q(v)$ forever. This also gives a floor under the **actual original prior**. The true marginal probability conditional on y is $t_y=1/2+c v_y/4+O(v^2)$ since $E[A^4\mid y]=O(v^2)$. The expected saving per cycle conditional on y is
+$$
+ D_{\rm Ber}(t_y\Vert q(v))-D_{\rm Ber}(t_y\Vert q(v_y))
+       =c^2(\lambda_y-1)^2 v^2/8+O(v^3).                            \tag{266}
+$$
+The term is positive for both outcomes at small fixed v. This uses the Taylor expansion about probability one half. Expectations add on the actual tape even though the hidden coefficient makes reports dependent. No multiple independent lives are required. Any finite local price of the initial error, summed with all the later zeros, fails against (266). A score comparing with the **previously merged** state on each row would see an accumulating cost, but already needs its propagated history.
+
+**Generated by an actual sign cut.** The preceding obstruction can occur with known initial content, Gaussian weights and criterion (259). Let $(X,A/\sqrt v)$ be jointly standard normal with correlation r. Let S be an independent standard normal. A known zero transport and unknown shift $\delta X$ write $g(\delta X)$. The next scalar map writes $Y=g(Sm)$ and is split on the sign of S. It is the only random transport on this symbol and has a nonzero mixed coefficient by monotonicity. In the two Gaussian halves,
+$$
+ \operatorname{Var}Y=\delta^2+O(\delta^4),\qquad
+ \operatorname{Cov}(A,Y)=\pm\sqrt v\, r\,\delta E|S|+O(\sqrt v\,\delta^3).
+$$
+The mean of Y is zero. This follows by expanding the squashes and matching the first two moments after the shift. S is independent of the other coordinates within each moment Gaussian by reflection of the centered input. The shift and A are correlated, which is important.
+
+Issue the same even report on Y. Write $p(Y)=p_0-kY^2+O(Y^4)$ with $k>0$ by $g''(b)<0$. For success put $u=-2kr^2\delta^2/p_0$ and for failure $u=2kr^2\delta^2/(1-p_0)$. With $\alpha=(E|S|)^2=2/\pi$, the normalized second moment of A after that outcome is
+
+| law | second moment divided by v |
+|---|---|
+| true conditional | $1+u+O(\delta^4)$ |
+| Gaussian on each side of the cut | $1+\alpha u+O(\delta^4)$ |
+| Gaussian pooled before the report | $1$ |
+
+For the true law the relevant covariance of $A^2/v$ with $Y^2$ is $2r^2\delta^2+O(\delta^4)$ by independence of S. For the projected pair it is twice the squared conditional covariance of $A/\sqrt v$ with Y. The inactive shift has the same sign reversal in its covariance with Y as A, so its joint update with A agrees on both sides. After the clear only S differs and stays independent and unused. Every remaining local moment comparison is zero even including dormant weights. The split pays less than the early merge by
+$$
+ \frac{c^2 v^2}{8}\{(2\alpha-\alpha^2)u^2+O(\delta^6)\}+O(v^3)       \tag{267}
+$$
+per cycle in expectation. First fix sufficiently small positive $\delta$, then sufficiently small v. The report never discloses the sign. The sign matters here because the within-component regression can change A's variance.
+
+**Weakening.** Damping both cross-covariances of Y with the shift and A by a factor $d\in[0,1]$ preserves the aggregate moments and positive semidefiniteness by interpolation. Replace $\alpha$ by $d^2\alpha$ above. For each fixed $d<1$ this loses linearly against the undamped pair in the same order of limits. Weakening gradually still loses if it weakens by a fixed amount before the informative report. This is not a theorem against all possible ways of carrying an alternative sufficient statistic.
+
+The population calculations of (265)–(267) use reflection identities. Fixed random clouds need not satisfy every reflection. In particular (267) is not an identified cause of the measured swap and leaky losses.
+
+### A sufficient price for propagation and where it applies
+
+At each shared prefix let s denote the Gaussian pooling the current pair, and b the Gaussian carried since a past merge. For each report y let $s'_y$ denote the moment pool **after** the pair updates, and $F_y$ the single Gaussian write. Write $p,q_s,q_b$ for the respective forecasts of pair, s, b. Form joint laws of a report and the next latent vector z,
+$$
+ R(y,dz)=p(y)s'_y(dz),\qquad S(y,dz)=q_s(y)(F_y s)(dz),\qquad
+ B(y,dz)=q_b(y)(F_y b)(dz).
+$$
+The local defect is $\Delta=D(R\Vert S)=D(p\Vert q_s)+E_p D(s'_y\Vert F_y s)$. It includes all weights and cross covariances. The propagated discrepancy is $V=D(s\Vert b)$. These are definitions on one prefix, including the silent case with one possible outcome. No future trajectory has been sampled. The report KL plus expected next V equals $D(R\Vert B)$. The following bound includes the lead's improvement to my exponent-one version. For $\ell>0$,
+$$
+ D(R\Vert B)=\Delta+E_R\log(S/B)
+ \le(1+1/\ell)\Delta+D_{1+\ell}(S\Vert B),\quad
+ D_{1+\ell}(S\Vert B)=\ell^{-1}\log\int S^{1+\ell}B^{-\ell}.           \tag{268}
+$$
+Subtract the KL of R against the normalized density proportional to $S^{1+\ell}B^{-\ell}$ divided by $\ell$. For each Gaussian cell the integral needs $(1+\ell)\Sigma_S^{-1}-\ell\Sigma_B^{-1}$ positive definite on the common support. Even if a small exponent works separately at each point, one uniform positive exponent needs control of the relative covariances and integrability over outcomes.
+
+Thus under the pair's own code, starting with $s=b$, total expected forecast loss is at most
+$$
+ (1+1/\ell)\sum_t E\Delta_t
+      +\sum_t E[(D_{1+\ell}(S_t\Vert B_t)-V_t)_+] .                 \tag{269}
+$$
+This follows by summing and dropping the final nonnegative V. The second sum uses the earlier merged learner too. No statement about a true external law follows without calibration. A sufficient condition to drop that sum is uniform contraction $D_{1+\ell}(S\Vert B)\le V$ on reached prefixes. A ratio $\rho<1$ for the **joint** KL together with a uniform regular local expansion motivates $(1+\ell)\rho<1$, giving a price approaching $1/(1-\rho)$. Infinitesimal contraction alone cannot establish that condition on a finite course.
+
+**Why it is too strong on static weights.** Under exact conditioning of Gaussian static states by a common likelihood with Gaussian posteriors, $S/B=s(z)/b(z)$ pointwise. The log is quadratic. If the pair step conserves the pooled first two moments on average under p, then $E_R\log(S/B)=V$ exactly. Thus cumulative expected forecast loss **plus terminal discrepancy** equals $\sum E\Delta_t$. This needs only balance on the pair side. No strict contraction is required. The joint KL ratio for the exact single step is one. Any shrinkage of posterior KL alone has already paid for the report.
+
+More generally suppose a regular one-dimensional static mean perturbation m with fixed variance v. Under the single step's joint law the next latent z still has mean m and variance v by balance. Its joint score $\partial_m\log S$ has covariance one with z by differentiating the mean. Cauchy gives joint Fisher information at least $1/v$, the original Gaussian information. This precludes strict local joint contraction in that tangent. One can apply the same argument to the least-information translation of a Gaussian along any scalar weight read.
+
+### How much an old defect costs
+
+**Rival.** I expected coherent mean errors to cost a factor of order age, but balance to prevent that in an informative affine family. Here are a bound and its boundary. They concern a class of filters with an exact variance path. They do not assert such a path for v9.
+
+At age $t\ge1$ write $h=1/(t+1)$, $w=1+1/t$. A single Gaussian has variance $1/t$, report forecast $N(k m,w)$ and posterior mean $m+h(y-km)$ and variance h. Both moments balance for any k. Take a reference update with the same variance path, mean m, report law p of mean $km+\beta$ and posterior mean $m+h(y-km)+e(y)$. Write r for its one-step forecast KL against the single step from m and $f=E_p e^2/(2h)$. Then $\Delta=r+f$. The Gaussian exponential tilt bound gives $\beta^2\le 2wr\le4r$. Mean balance gives $E_p e=-h\beta$. These are conditional on each prefix. No independence of e and y is needed.
+
+Let d be the old mean m minus the earlier merged learner's current mean. Then $d'=(1-hk)d+e$. For $1/2<k\le1$ write $\gamma=2k-1$ and use the slightly larger storage $U=(t+1)d^2/2$. The inequality $(1+h)(1-hk)^2\le1-h\gamma$ gives
+$$
+ E_p U'-U\le-\gamma d^2/2+2|d\beta|+2f.
+$$
+The actual one-row price against the earlier merged learner is $L=r+k d\beta/w+k^2d^2/(2w)\le2r+d^2$, using $\beta^2\le 2wr$. Complete the square in $\gamma|d|-4|\beta|$ to obtain
+$$
+ \gamma^2 L+4\gamma E_p U'\le(2\gamma^2+8\gamma+64)\Delta+4\gamma U.    \tag{270}
+$$
+Starting from the same mean, sum and divide by $\gamma^2$. The factor is independent of age. The same proof works for predictable k bounded above by one and below by a common constant strictly above one half, with the corresponding minimum $\gamma$.
+
+**Boundary.** On the first row alone reverse the reference gain h to $-h$, with the same forecast. The posterior variance and mean still balance. The discrepancy now has positive finite mean square and the one local defect is finite. Use identical rules thereafter. For $k=1/2$,
+$$
+ (t+1)(d')^2/2=t d^2/2+d^2/(8(t+1)).
+$$
+The multiplicative increments of $t d^2/2$ are $1+1/(4t(t+1))$, with bounded product. The later expected loss is of order $\log n$. For fixed $0<k<1/2$, summing $\log(1-k/(t+1))$ gives squared gaps of order $t^{-2k}$ and total loss of order $n^{1-2k}$. This example concerns general balanced updates, without requiring the reversed gain to arise from a particular v9 merge.
+
+**Without balance.** At k equal to one an added deterministic $e_t=h$ with unchanged report law gives $\Delta_t=h/2$, while the gap from equal starts tends to one by the recurrence. The actual forecast cost is then linear. In contrast one isolated injection $e_j$ costs at most its own local price over the later reports since the propagated gap at $t>j$ is $(j+1)e_j/t$ and the series in $1/(t(t+1))$ telescopes. This distinguishes a slowly decaying impulse from repeated bias.
+
+**Proof status.** MergePropagation.lean checks the finite covariance sign and variance algebra, the positive fixed gap, the repeated expected bill on dependent tapes, impossibility of a fixed multiplier on one finite cost, the attenuation algebra, the finite entropy inequality for exponent one, and a course telescope. BalancedPropagation.lean checks the shrink, drift, absorption in (270) and the boundary inequality. Both checks returned zero, only propext, Classical.choice and Quot.sound. The Gaussian integrals and projection arguments, Taylor approximations, martingale and information arguments, general exponent and asymptotic orders above are by hand.
