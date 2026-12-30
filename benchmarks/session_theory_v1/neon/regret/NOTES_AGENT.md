@@ -2096,3 +2096,35 @@ If $(1 - \varepsilon) b(\omega) \le (g \cdot b)(\omega) \le (1 + \varepsilon) b(
 ### 6. Lean vs Hand
 - **Proved in Lean (`BeliefSymmetry.lean`, zero sorries, standard axioms):** `finite_horizon_V_q_symmetry`, `small_memory_VB_symmetry`, `approx_symmetry_value_gap`, `approx_symmetry_acting_regret`, `approx_symmetry_bayes_preservation`, `approx_symmetry_tight_witness`.
 - **By hand:** Orbit-dimension counts ($2d$ vs $O((r+k)^2)$), Weyl $O(d)$ generators & spectral tokens, attention non-uniqueness, and 6-body representational vs recurrence split.
+
+
+---
+
+## 43. Putting Belief Orbits Under Astra's Convex ALP Ceiling $J(Q)$ (`6b2a796a`, Theory Only)
+
+**Objective:** $J(Q) = \frac{1}{n}\sum_{i=1}^n Q_i + \bar{h} \cdot \max_{i=1..n}((TQ)_i - Q_i)$, where $U = Q + h \cdot b(Q)$ satisfies $U \ge T U$ (`alp_ceiling_soundness`, Lean; de Farias & Van Roy 2003 ALP in one scalar).
+
+**Guesses (stated before proof):**
+1. Plugging single lived belief landings into the max picks the luckiest epistemic find ($Y_{\max}$): bias $(1-\mu)h$ (Bernoulli, never vanishing with $n$) or $\Theta(h\sigma\sqrt{\ln n})$ (Gaussian, diverging!). Orbit regression repairs this on well-covered finite orbits ($O(h\sqrt{|\mathcal{O}|\ln|\mathcal{O}|/n})$), **but** (a) requires **nonnegative** averaging weights (signed OLS breaks convexity of $J$!), and (b) is still hijacked by any rare orbit ($N_o = 1$) inside the hard $\max$.
+2. For an untried act with a free weight at a lived landing, $J$ pushes it **down** ($\le \max_{a_{\text{lived}}} Q$, never up). With shared invariants, the ceiling $U(a_{\text{un}}) \ge Q^*(a_{\text{un}})$ holds iff $a_{\text{un}}$ lies in the lived convex hull (or lived rows uniquely identify $w^*$); therefore **465's cold start is unchanged** (still locks without a $\mu_+ > c$ trigger, though after the trigger $J$ eliminates 460/469 false rests).
+3. With drops in $V_B$, **neither** convexity **nor** Lloyd escape holds: 463's per-world write operator $T_B$ is strictly **non-convex** in $V$, and 463's Lloyd trap (`0.73 < 0.776`) has exact zero Bellman residual under $J$ on its lived rows.
+
+### 1. Random Belief Landings, Sample-Max Bias, and Orbit Regression (`ConvexCeilingAudit.lean`: 1–3)
+- **Sample-max bias (`sample_max_minimizer_equals_ymax`, Lean):** Even in a deterministic body, epistemic surprise $\xi_i = \hat{T}_i Q^* - (TQ^*)_i$ is $\Theta(h)$ per try. On $n$ i.i.d. tries of one orbit with terminal/safe anchor $b(q) \ge 0$ and $h \ge 2$, $\hat{J}(q) = q + h\max(0, Y_{\max} - q)$ has **unique global minimizer $q = Y_{\max}$**! Thus sample $\hat{J}$ inflates $Q$ to the luckiest find: bias $(1-\mu)h$ on Bernoulli (never shrinking with $n$) and $\Theta(h\sigma\sqrt{2\ln n})$ on Gaussian (diverging with $n$!).
+- **Orbit regression (`nonneg_weights_preserve_convexity`, `signed_ols_breaks_convexity`, Lean):** Replacing $\hat{T}_i Q$ by orbit-averaged $\widehat{TQ}_i = \sum_j w_{ij}(r_j + \max_{a'} Q'_j)$:
+  1. **Convexity requires $w_{ij} \ge 0$:** Signed OLS weights ($w_{ij} < 0$) turn $\widehat{TQ}_i$ into a difference of convex functions and **strictly break convexity** (`signed_ols_breaks_convexity`, Lean), whereas nonnegative averaging (kernel / histogram / $k$-NN / simplex, cf. 388) preserves convexity (`nonneg_weights_preserve_convexity`, Lean).
+  2. **Rate & rare-orbit vulnerability (hand):** On $|\mathcal{O}|$ balanced orbits ($N_o = \Omega(n/|\mathcal{O}|)$), $\max_o (\widehat{TQ}(o) - (TQ)(o)) = O(h\sqrt{|\mathcal{O}|\ln|\mathcal{O}|/n}) \to 0$ (repaired!). **However**, because $J$ takes a hard $\max$ over all lived orbits, even **one** rare orbit ($N_o = 1$) injects an $O(h)$ lucky-find spike back into $b(Q)$ unless the $\max$ drops/downweights thin orbits (a new threshold/choice).
+
+### 2. Untried Acts, Shared-Invariant Ceiling, and Cold Start (`ConvexCeilingAudit.lean`: 4a–4b)
+- **What $J$ does to an untried act (`untried_act_pushed_down`, Lean):** An untried act $a_{\text{un}}$ never appears in $\frac{1}{n}\sum Q_i$, and appears in $TQ_i$ ONLY inside $\max_{a'} Q(x'_i, b'_i, a')$ at lived landings. Raising $Q(x'_i, a_{\text{un}})$ above $\max_{a_{\text{lived}}} Q$ strictly raises $J$; lowering it arbitrarily far below $\max_{a_{\text{lived}}} Q$ leaves $J$ unchanged. Thus $J$ pushes untried free acts **down** ($\le q_{\text{lived}}$, never high), and $U(a_{\text{un}})$ can sit arbitrarily below $Q^*(a_{\text{un}})$ at an exact minimizer of $J$ (while at unvisited states $J$ says nothing at all).
+- **When shared invariants keep $U(a_{\text{un}}) \ge Q^*(a_{\text{un}})$ (`shared_convex_hull_ceiling_valid`, Lean):** Holds whenever (a) $\phi(a_{\text{un}})$ lies in the **convex hull** of lived features with matching $h$ (and $Q^*$ is linear/concave in $\phi$), OR (b) lived Bellman equations already identify $w = w^*$ uniquely ($b(w^*) = 0$). Fails whenever $\phi(a_{\text{un}})$ has a free component orthogonal to all lived rows (e.g. only safe rows lived $\implies$ $J$ drives $w_{\text{try}} \le w_{\text{safe}}$!).
+- **Cold start (465):** **Unchanged** (same as 465). Without natural $\mu_+ > c$ diversity, $J$ has exact minimum at $b(Q) = 0$ with $Q_{\text{try}} \le Q_{\text{safe}}$ and locks forever. **After** 465's trigger spans the orbit features, $J$'s convexity removes 460/469's false rests cleanly.
+
+### 3. Drops in $V_B$: Non-Convexity and Persistence of the Lloyd Trap (`ConvexCeilingAudit.lean`: 5a–5b)
+- **Scalar fixed-law code-Q:** Convex in $Q$, but broken by wishful writing (455/463).
+- **Per-world scheme (i) (`scheme_i_operator_nonconvex`, Lean):** Even with fixed beliefs $\beta$, $(T_B V)(\omega; s, \beta) = V(\omega; s', \beta^*(V))$ selects $\beta^*$ by the $b_{\text{pre}}$-weighted average, not coordinate $\omega$ — strictly **NON-CONVEX** in $V$ (2-world witness: $(T_B V_1)(1) = (T_B V_2)(1) = 0$, while midpoint gives $(T_B \bar{V})(1) = 2 > 0$!).
+- **Lloyd trap persists (`lloyd_trap_zero_residual_under_J`, Lean):** On 463's 3-outcome 3-act 1-bit example, `Q_bad` on the lived rows of $\pi_{\text{bad}}$ (`{0}` with $\beta_0 = 0$, `{1, 2}` with $\beta_1 = 0.70$) achieves **exact zero Bellman residual** ($b(Q_{\text{bad}}) = 0$) at both codes and all 3 writes, making $J(Q_{\text{bad}}) = 0.73$ the exact minimum on $\pi_{\text{bad}}$'s rows (vs optimal $0.776$). Solving $(\pi, Q)$ jointly is bilinear/non-convex because $T_\pi$ depends on the code-meaning distribution $P_\pi(\omega \mid z)$, confirming Lead's guess!
+
+### 4. Lean vs Hand
+- **Proved in Lean (`ConvexCeilingAudit.lean`, zero sorries, standard axioms):** `alp_ceiling_soundness`, `sample_max_minimizer_equals_ymax`, `nonneg_weights_preserve_convexity`, `signed_ols_breaks_convexity`, `untried_act_pushed_down`, `shared_convex_hull_ceiling_valid`, `scheme_i_operator_nonconvex`, `lloyd_trap_zero_residual_under_J`.
+- **By hand:** Gaussian $\Theta(h\sigma\sqrt{2\ln n})$ sample-max scaling, balanced-orbit $O(h\sqrt{|\mathcal{O}|\ln|\mathcal{O}|/n})$ vs rare-orbit $O(h)$ spike, and bilinear non-convexity of joint $(\pi, Q)$.
