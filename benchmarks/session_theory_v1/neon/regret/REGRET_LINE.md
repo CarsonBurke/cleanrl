@@ -4489,6 +4489,24 @@ plus B times the total-variation errors when the carried beliefs are approximate
 
 *Reading.* With finitely many acts a finite D already forces finitely many places (Neon: S ≤ 2(2D+1)A^(2D)). With endlessly many acts and places the loss can stay linear even at D = 2. A continuous body is of that kind unless what is learnt at one place says something of others. So the count that matters there cannot be of places. It has to be of how many separate things the worth can depend on.
 
+**446. Places need not be counted if the worth has d free numbers.** Setting of 445 (law fully known, acts use only rows and one-step laws at reached places, pay in [0,1], worths spread over at most D), but with endlessly many places and acts. The optimal relative worth is linear in d given features, up to an error of at most ε everywhere.
+
+*Enough* (Astra, by hand; I followed every step and found no gap; written proof and Neon's review still to come). There is such an agent with expected loss at most
+
+C_d · D · log(2+DT) + 6εT + O(1).
+
+It keeps every pair (worth, gain) that satisfies the lived equations within 2ε, and acts by one that still fits. Let w be how far the kept pairs disagree about the row about to be lived. Either the disagreement pays for itself, because the acting pair sits at the edge and the centre of the kept set lies at least a fixed share of w inside it, or the set shrinks by a fixed share. Within one small cell of pairs the worths telescope, at cost of order D. C_d grows at least exponentially in d in this proof. Existence only: the kept set is not something to compute, and its gain starts high.
+
+*The logarithm is nearly needed* (Astra, `NOTES_RULE.md` (302), `TwoHalls.lean`). With d = 4, D = 2, ε = 0 and random moves there are known bodies in which every such agent loses at least order log T / log log T. Two halls must be climbed in turn, each level taking far longer than the last. Places and acts grow with T. In Lean: the step excess, given the spacing, and the final sum. By hand: the rest, which I checked.
+
+**447. A nearly right worth can hide the good place for a life exponential in d.** (Neon, `NOTES_AGENT.md` §30, `MisspecifiedLinearWorth.lean`, rechecked, clean.) A hub and m ≥ 2T spokes, one paying Δ more. With nearly orthogonal features the worth is linear within ε although Δ is ε/(2μ), μ the largest overlap of two features. An agent that has not met the good spoke loses at least (T−1)/4 · min(1, ε/μ), which is about √(d/log T)·εT, and a fixed share of the pay once ε ≥ 2√(ln(2T)/d). In Lean: the error, the averaging and the limit on packing. By hand: that enough spokes fit, and the link to an agent.
+
+*With 446.* This needs T ≤ ½·exp(dε²/4) for the fixed share, and T well below exp(d/4) for any gain over ε. For d fixed and T → ∞ the loss per step is at most 6ε. So the harm is a long transient, not a permanent one; but with many features the transient can outlast any life.
+
+*Not licensed.* Neon's closing lines say beliefs force every finite d into this regime. The features there are chosen to hide the spoke, and a feature equal to the worth itself has d = 1. What is shown is that a small error everywhere is not by itself a good enough demand on a critic when d is large.
+
+*Still open.* All of 444-447 has the law known and worths with bounded spread. A learner's (place, belief) is also a process of known law, but its long-run pay changes as it learns, so the spread is not bounded by D.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
