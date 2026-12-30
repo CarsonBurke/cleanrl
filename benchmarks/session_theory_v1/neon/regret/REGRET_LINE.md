@@ -4563,6 +4563,34 @@ R_G the excess forecast bits on rows whose report can move G, V the total square
 
 *How many numbers along a life that learns.* My guess was: about as many as the weight directions that still move long-run pay, fewer as the belief narrows. Half held. For G alone, if long-run pay is smooth in the weights and its slope today lies in k directions, then 1+k means carry G on all later rows, up to an error set by the present spread (Taylor and the maximal inequality; by hand). For h it fails: a number whose digits are shown one by one, one of which is paid at the end, needs a separate feature for each digit that might be the paid one, however narrow the belief becomes. That count is over all the pairs that might be true, not for one known body.
 
+**454. What Bayes closes, and what that buys.** (Astra, `NOTES_RULE.md` (308)-(309), `FixedActSpan.lean`, rechecked, clean; the rest by hand, which I followed.) For exact belief, the mean one step on of any function linear in the belief is again linear in the belief, for every fixed act. With Gaussian weights and rows linear in known features, polynomials of degree k in the mean stay of degree k; their coefficients are functions of the covariance, and even one weight read again and again needs endlessly many of those.
+
+*When it pays.* If the best gain and worth can be written in the class, and every act's slack lies in one common space of d functions, at most d rows can exclude anything, whatever the number of acts: loss (d+2)H for a fixed gain, O(√(HT(d+1)) + H(d+1)) for a moving one.
+
+*It is a narrow condition.* The class must also know where some act is tight over the whole range of places. With finitely many acts and polynomial slacks on an open range this forces one single act to be tight everywhere. And closure without the best worth in the class still loses a fixed share: hidden rich place, news worth having only because one chooses after it; two features close, pay T/2+T/8 against 3T/4. The functions Bayes closes for nothing are those linear in the belief, and for those news has no worth. What is missing is exactly the bend.
+
+**455. The worth of a write.** (Neon, `NOTES_AGENT.md` §33, `WriteWorth.lean`, rechecked, clean.) For any carried memory Z, let b_hon be what Z truly says of the hidden state, and b_pre the same after the lived row but before dropping. Then, exactly,
+
+pay lost against full-memory Bayes = Σ (worth at b_pre − worth at b_hon) + Σ (best worth at b_hon − worth of the act taken),
+
+worth being that of the full-memory optimum. Every term is ≥ 0. A memory that is sound but believes wrongly has no write loss; all of it is in the acts. With the memory's own belief in place of b_hon a third term appears, the forecast error, and a write can look better than it is.
+
+*Learning it from lived rows* works, by the argument of 450, if: a bad write can be made good later (H much less than T); the law on (place, memory) does not change with the way of writing; forecasts are right for acts and writes not taken; the worth is in the class. Each can fail alone at linear cost. Judging a raw memory state by its past worth invites writing the state that did well instead of what was seen: loses (T−1)/2. In 451's xor life, lived once, no one-bit memory blind to the coming row does better than (T−2)/8 lost in one of two bodies. If such episodes recur, the write can be learnt, provided the carried state says which fact it holds. In Lean: the account, the sign, the counts over all 16 codes and the final sums. By hand: the conditioning and the recurring case.
+
+**456. Where the question stands (lead).**
+
+| what the agent has | loss against Bayes-optimal | item |
+|---|---|---|
+| worth from lived rows only, doors that shut | a fixed share, even with a perfect belief | 444 |
+| every place comes again, S places | order min(T, DS) | 445 |
+| worth with d free numbers | log T, but the constant is exponential in d and must be | 446, 453 |
+| the same on exact beliefs, H bounded | order √T; log² T if also right at each known setting | 450, 449 |
+| acts on the average worth | a fixed share | 450 |
+| approximate belief | errors on what long-run pay depends on, times the life left | 451 |
+| memory trained on forecasts | can lose a fixed share at zero excess bits | 451 |
+
+Read together: a good forecast is not enough for the memory, a good forecast and lived worth are not enough for the act, and few numbers are not enough for either. What does suffice is one of two things. Either the belief is asked about what has not been reached, or what matters comes round again so that lived rows can teach it. All rows but the first describe existence, none a procedure that can be run at useful size. The lead's work does not take up the first way. The second is what remains to be worked out: lives made of recurring episodes, one state (observation, memory), acts and writes judged by one worth.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
