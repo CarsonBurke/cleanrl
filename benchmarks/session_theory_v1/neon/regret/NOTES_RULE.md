@@ -6579,3 +6579,23 @@ Here w is width along n. Telescope with a and z fixed per cell. Volume ratio at 
 [Weisz et al., §§3–4](https://proceedings.mlr.press/v134/weisz21a/weisz21a.pdf) bound simulator queries for episodic cost and finite horizons, with polynomial upper cost for fixed act count at finite horizon. [Wei et al., §3](https://proceedings.mlr.press/v130/wei21d/wei21d.pdf) assume linear rewards and transitions for FOPO. TwoHalls.lean checks (302) given spacing, the loss arithmetic and (303) given support bounds. Remaining steps by hand.
 
 **Belief places.** Physical return need not restore a posterior. With finite settings and a common optimal continuation, worth is linear in their probabilities. Even scalar p needs infinitely many common linear features across tasks with worth $(p-c)_+$ at distinct prices, by independent kinks.
+
+### Returning to a place without returning to its belief
+
+**Prediction.** Optional stopping can cost more than logarithmically. Its force depends on where the equation $G+h=\max E[r+h']$ holds. Here G is linear in a static setting's posterior and h has span H. This gives $|V_n-nG|\le H$. Exact equality $V_n=nG+h$ with one h even at zero would force $h=0$.
+
+**Reachable beliefs alone fail.** L and R have posterior chances $1/2\mp a$ of type 1. Stay pays $1/2-a$. Switching pays $1/4+a$ and crosses with chance $q=(1/2-a)/(1/2+a)$, otherwise revealing type and entering a terminal. From L, type 1 always crosses and type 0 crosses with chance $q^2$, reversed from R.
+
+Two known bodies differ only in terminal pay forever, respectively $\theta,1-\theta$. Gains are their posterior means. Bias is zero except $-1/4$ at R in body one, L in body two. Substitution gives average Bellman deficit a per stay or $(1+q)/8-a$ per switch until reveal. At least half a life in expectation precedes reveal or reveal has probability at least half, requiring $1/(8a)$ expected switches. For $a\le1/16$ some body loses at least $\min(aT/2,1/(128a))-1/4$. Thus order $\sqrt T$ is possible with one bit of initial entropy. This terminal prevents physical return. At L with known type zero, staying already violates body one's pure upper inequality.
+
+**Repair.** Suppose the same pair also satisfies the upper inequalities at every supported pure setting. Take finite settings with physical rows conditional on place, act and setting. From the exact joint forecast including posterior $b'$ recover each such conditional row by weighting by $b'_\theta/b_\theta$. Include those linear inequalities in (303)'s F before acting. Use sup norm for G and $\delta=1/T$.
+
+In each block the fixed copy $z+\eta(K-z)$ lies in every surviving thickened hull by centroid depth. For each setting take its lowest gain point in this copy. Average these points' separately centered pure biases with b to get U. Put $W=E_b\,{\rm width}_K(G_\theta)$ and $c=\eta^2$. Bayes conditioning, support depth and thickening give
+$$
+ E[r+\Delta U]\le G_z-cW+2\delta,\qquad G^*\le G_z+W .              \tag{304}
+$$
+Keep (303)'s anchor while $G_a-G_z\ge-c(W+8\delta/c)/4$. Its lower certificate with $L=(3h_a-h_z)/2$ gives $E[r+\Delta L]\ge(3G_a-G_z)/2-5\delta$. Combining pays regret by telescoping $L+3(L-U)/c$ plus $224\delta/c$ per row.
+
+**Switch count.** At selection $(G_a-G_z)/(W+8\delta/c)\ge-c/8$. In a maximum determinant basis v from $K-K$, coordinates of $a-z$ have magnitude at most one by column replacement. Hence crossing requires a fixed fractional move in some positive martingale $M=W+8\delta/c\pm G_v$. Otherwise sums and differences keep every normalized coordinate within $O(\text{fraction})$. Over stopped stretches charge $x-1-\log x$ for $x=M_{\rm end}/M_{\rm start}$. Expected charges telescope to $O_d(\log(2T))$ per block since $8\delta/c\le M\le6+8\delta/c$. Exhaustions still cost one per cell. Total expected loss is $O_d((H+1)\log^2(2+(H+1)T))$ including endpoints.
+
+**Approximation.** Lived bits alone certify neither pure rows nor untried acts, even at zero by (300). Expected course KL of R bits under each of learner and comparator separately adds at most $2T\sqrt{R\ln2/2}$ by Pinsker for fixed policies compared across laws. PureGain.lean checks the two deficit inequalities given their premises. Conditioning, geometry and stopping are by hand.
