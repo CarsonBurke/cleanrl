@@ -20,12 +20,12 @@ of `E[V*_0 - H_0]` via 485's restricted row-span test (`d8adf340`):
    (a) Hard sharing (`q = 1`, 1 lived door): `c(y) = y` identifies unlived Door 2 exactly.
    (b) Unknown `q ∈ [0, 1]`, 1 lived door (`μ = 1/2`): `shared` and `indep` give identical
        record law `(1/2, 1/2)` while Door 2 after `y_1 = 1` pays `1` vs `1/2` (silence).
-   (c) Unknown `q ∈ [0, 1]`, 2 lived doors, exchangeable unlived Door 3: linear score
-       `c(match) = 1`, `c(mismatch) = 1/4` equals exact pay `(5 + 3q)/8` for ALL `q ∈ [0, 1]`,
-       strictly beating safe `3/4` iff `q > 1/3` (`13/16` at `q = 1/2`, gain `+1/16`).
+   (c) Exchangeable binary triple (stronger than `(q, μ)` — holds for EVERY exchangeable triple!):
+       linear score `c(match) = 1`, `c(mismatch) = 1/4` matches the unconditional expected pay
+       of `π_3` on all count strata `S ∈ {0, 1, 2, 3}` (and for all `(q, μ)`).
 5. `unverified_membership_and_cold_start_silence`:
-   (a) `all 3 shared` vs `only 1&2 shared` induce identical 2-door records `(1/2, 1/2, 0)` while
-       Door 3 differs (`1` vs `5/8`), so lived Doors 1&2 must stay silent on Door-3 membership.
+   (a) `all 3 shared` vs `only 1&2 shared, 3 indep fair` induce identical 2-door records
+       `(1/2, 1/2, 0)` while `π_3` pays `1` vs `1/2` (always guesses since `y_1 = y_2` always!).
    (b) 465 cold-start: safe-only lived records (`1` for every law) leave unlived options silent.
 -/
 
@@ -139,16 +139,20 @@ theorem row_span_485_sound_and_silent
 (a) Hard sharing (`q = 1`, 1 lived door): `c(y) = y` matches Door 2 `(0, 1)` on `{(0,0), (1,1)}`.
 (b) Unknown `q`, 1 lived door (`μ = 1/2`): `shared` and `indep` both give `(1/2, 1/2)` on `y_1 ∈ {0, 1}`,
     while policy `guess Door 2 = y_1` pays `1` vs `1/2` — NO linear score `(c0, c1)` fits both!
-(c) Unknown `(q, μ)`, 2 lived doors, exchangeable unlived Door 3: linear score `c(match) = 1`,
-    `c(mismatch) = 1/4` equals the EXACT expected pay of `π_3` ("match if y1=y2, else safe 3/4")
-    for EVERY `(q, μ)` simultaneously! At `μ = 1/2` this equals `(5 + 3q)/8`, strictly beating
-    safe `3/4` iff `q > 1/3`, and giving `13/16` (`+1/16`) at `q = 1/2`. -/
-theorem sharing_479_one_vs_two_lived_doors (q μ : ℝ) :
+(c) Exchangeable binary triple (2 lived doors, unlived Door 3): linear score `c(match) = 1`,
+    `c(mismatch) = 1/4` matches the unconditional expected pay of `π_3` ("match if y1=y2, else
+    safe 3/4") on EVERY exchangeable binary triple (`S ∈ {0, 3}` pays `1`, `S ∈ {1, 2}` has
+    match prob `1/3` giving pay `0` and mismatch prob `2/3` giving safe `3/4`, mean `1/2` =
+    `(1 + 2*(1/4))/3`), and in particular for all `(q, μ)` (`(5 + 3q)/8` at `μ = 1/2`). -/
+theorem sharing_479_one_vs_two_lived_doors (q μ p03 p12 : ℝ) :
     -- (a) Hard sharing: c(0)=0, c(1)=1 fits both shared worlds
     ((0 : ℝ) * 1 + 1 * 0 = 0 ∧ (0 : ℝ) * 0 + 1 * 1 = 1) ∧
     -- (b) Unknown q, 1 lived door: no linear score (c0, c1) fits both shared (1) and indep (1/2)
     (¬ ∃ c0 c1 : ℝ, (1 / 2 : ℝ) * c0 + (1 / 2) * c1 = 1 ∧ (1 / 2 : ℝ) * c0 + (1 / 2) * c1 = 1 / 2) ∧
-    -- (c) Unknown (q, μ), 2 lived doors, exchangeable Door 3: c(match)=1, c(mismatch)=1/4 is exact
+    -- (c1) General exchangeable binary triple (prob p03 on S∈{0,3}, p12 on S∈{1,2})
+    (p03 * 1 + p12 * ((1 / 3 : ℝ) * 1 + (2 / 3) * (1 / 4)) =
+     p03 * 1 + p12 * ((1 / 3 : ℝ) * 0 + (2 / 3) * (3 / 4))) ∧
+    -- (c2) Specializing to (q, μ) model
     (let p_11 := q * μ + (1 - q) * μ ^ 2
      let p_00 := q * (1 - μ) + (1 - q) * (1 - μ) ^ 2
      let p_ne := 2 * (1 - q) * μ * (1 - μ)
@@ -160,19 +164,20 @@ theorem sharing_479_one_vs_two_lived_doors (q μ : ℝ) :
      (3 / 4 < (5 + 3 * q) / 8 ↔ 1 / 3 < q) ∧
      ((5 + 3 * (1 / 2 : ℝ)) / 8 = 13 / 16)) := by
   dsimp
-  refine ⟨⟨by norm_num, by norm_num⟩, ?_, by ring, ?_, by norm_num⟩
+  refine ⟨⟨by norm_num, by norm_num⟩, ?_, by ring, by ring, ?_, by norm_num⟩
   · rintro ⟨c0, c1, h1, h2⟩
     linarith
   · constructor <;> intro h <;> linarith
 
 /-- 5. Exact silence when Door-3 membership is unverified OR at 465 cold start:
-(a) `all 3 shared` vs `only 1&2 shared` give identical 2-door record law `(1/2, 1/2, 0)` while
-    Door 3's matching policy pays `1` vs `5/8` — NO linear score on lived Doors 1&2 fits both!
+(a) `all 3 shared` vs `only 1&2 shared, 3 indep fair` give identical 2-door record law `(1/2, 1/2, 0)`
+    while `π_3` always guesses (since `y_1 = y_2` always) and pays `1` vs `1/2` — NO linear score
+    on lived Doors 1&2 fits both!
 (b) 465 cold start: safe-only record (mass `1` for every law) cannot separate `μ1 ≠ μ2`. -/
 theorem unverified_membership_and_cold_start_silence (μ1 μ2 : ℝ) (hne : μ1 ≠ μ2) :
     (¬ ∃ c11 c00 cne : ℝ,
       (1 / 2 : ℝ) * c11 + (1 / 2) * c00 + 0 * cne = 1 ∧
-      (1 / 2 : ℝ) * c11 + (1 / 2) * c00 + 0 * cne = 5 / 8) ∧
+      (1 / 2 : ℝ) * c11 + (1 / 2) * c00 + 0 * cne = 1 / 2) ∧
     (¬ ∃ csafe : ℝ, 1 * csafe = μ1 ∧ 1 * csafe = μ2) := by
   constructor
   · rintro ⟨c11, c00, cne, h1, h2⟩; linarith
