@@ -7007,3 +7007,48 @@ for the two constants, zero and follow, one and follow respectively. Isolating .
 **A plan sharing its parts.** One independent plan swap repairs (330). Replacing one shared node can be arbitrarily worse. At each of L moments show a fresh fair independent sign, write one of two codes, then hide the sign. The answer reads only code and time. Pay $\delta$ for all signs correct in safe mode, one for all correct in high mode, zero otherwise. The safe plus and minus nodes earn $\delta$. Replace just one node with arbitrary time-specific answers, even granting new routing throughout. If it ever calls high, a safe sign is missing at that time. Safe success is at most half. High success requires the changed node throughout, hence at most $2^{-L}$. Total is strictly below $\delta$ for $\delta>2^{1-L}$. Both high nodes earn one. This bound extends to random tables by averaging deterministic choices. Both codes are used, and the observed signs disclose all payoffs.
 
 **Which other plans can be valued?** Finite latent outcome tapes with arbitrary distribution p, including external luck. Let L be the known column-stochastic channel to the actual record and f the fixed plan's payoff vector. Its mean is identified from Lp exactly when $f=L^\top c$ for some c. Then c of the record is unbiased. Otherwise perturb an interior p both ways in a null direction not orthogonal to f. Its sum is zero because L preserves mass. For deterministic records require equal pay on each fibre. For restricted laws require equal mean on every allowed fibre of Lp. Identification concerns the population. One observed tape need not estimate its distribution well.
+### Growing and merging a shared set of codes
+
+**Prediction.** New traffic is essential. Even exact successive prices need not identify a good final grouping.
+
+**488–490.** With unchanged acts and start, charge on the new course the old continuation difference at each changed route, evaluated at the new input. This telescopes by 488. Two writes suffice to break the old ledger. First k, then $k\to l,\ j\to k$. Terminal k,l pay one, j zero. Redirect k destinations to j. The first loss using old continuations is zero. The old course saw no later change. The new course sees $j\to j$ where the old rule would write k, costing one. Replacing acts also needs their own terms.
+
+N specialist acts each earn one on a single unit-mass label. A generalist earns .9 everywhere and one on an additional label of mass .01 where specialists earn zero. Cheapest deletion first removes the generalist. Any $K'$ surviving specialists earn at most $K'$ against $.9N$ or more with one.
+
+Even allowing every irreversible group to choose any new act, take M blocks of K colors each, unit cell masses. Private acts earn one on one cell, block acts $1-\delta$ on their block, color acts $1-\epsilon$ on their color, otherwise zero. Let $0<K\delta<\epsilon<1/2$. Merges inside a block lose at most $K\delta$. Across blocks the losses are at least $1-2\delta$ for a private act, $1-\delta$ for a block act, or $2(\epsilon-\delta)$ for a color act. Thus for $K\ge2$ all blocks form first. Each group of n blocks earns at most $\max(K,n)$, so $K'$ groups earn at most $KK'+M$ versus $(1-\epsilon)KM$ with K colors. The limiting ratio $1/K$ is sharp for nonnegative pay by using the single best comparator act everywhere. For K=2 make a wrong color pay −1 relative to default instead. Each whole-block group earns at most two. The gain ratio now vanishes unless the default can be selected separately inside a group. All by hand.
+
+**491–492.** At t use our honest pre-write tag b, $H_t(b)=\max_k b^\top\alpha^C_{tk}$ for comparator C, $F_t=E H_t$, $F_m=0$, and mean pay $R_t$. Let $\beta_s$ be the worth of our code's immediate act followed by switching to C at the next report. Use the best switch for each (written code, next sight), without earlier information. Then $E[b^\top\beta_s]=R_t+F_{t+1}$ by conditioning. Hence
+$$
+ J_C-J\le\sum_t E[H_t-b^\top\beta_s]                                  \tag{331}
+$$
+with slack $F_0-J_C$. In strict 484, high followed by our safe plan is worth zero, but the comparator starts at one. The first gap is one and the last is $-\delta$.
+
+If $R_t+F_{t+1}\ge a_t F_t-u_t$, nonnegative pay and errors, $0\le a_t\le1$, then $J\ge J_C\prod a_t-\sum u_t$. A single aggregate comparison suffices with suffix weights $\prod_{j>t}a_j$, by cancellation. For $a=1-(1-1/K)^n$ from 487, $n\ge K\ln(20m)$ suffices for 95% without errors. This assumes the fixed comparator columns are covered and the inequality holds on our final traffic. It does not generate the columns. LifeCodes.lean proves the three expectation identities or bounds. The link to the controllers is by hand.
+### The spare belief and the missing ways
+
+**Prediction.** Fitting through the actual drop can hide the whole gap. A spare can price later uses, but summing the waits can charge the same pay many times.
+
+**493.** Regressing $r_t+H_{t+1}$ on the pre-tag for the maximizing code, using the actual next tag, forces $E(H_t-r_t-H_{t+1})=0$ at a stationary population fit with separate stages. Sum the normal equations since tag coordinates sum to one. Thus $EH_0=J$. A high start and a positive self-ledger cannot coexist with those fits exact on their own traffic.
+
+This differs from total-return regression in (330). For code mean z the expected coarse posterior after the report conditional on earlier b is
+$$
+ z+\frac{z(1-z)}{(1+z)(2-z)}(b-z)
+$$
+by weighting the two posterior means with report probabilities $(1+b)/3,(2-b)/3$. The original .710 partition fails this test. Replace the two low beliefs by .30 and $1/3$. Code means become $19/60,41/60$, still strictly ignoring either report. The fitted scores cross at half by symmetry. This full-rank rest earns $41/60$ against $451/600$ with two codes. One extra row of fine belief shows $.6(2/3-.55)=.070$.
+
+**495.** For a common envelope H of feasible continuations, write $H_t^-,H_t^+$ for its values before and after each actual drop, terminal zero. Then
+$$
+ E V_0^*-J=E(V_0^*-H_0^-)+\sum_t E(H_t^--H_t^+)
+            +\sum_t E(H_t^+-r_t-H_{t+1}^-).                          \tag{332}
+$$
+The middle sum is nonnegative by conditional Jensen. The last is nonnegative with closure under taking the current act then the best known continuation. Without that closure it is signed. For an upper bound at other agents it suffices to verify the fine one-step upper inequalities for each of their acts on covering tags. Inside each region where the same code maximizes H, the left side is affine and the expected fine backup convex (sum of maxima of linear masses). Thus testing extends to the convex hull there. Comparator drops only lower expected next H.
+
+At one endpoint t, a spare begun at i retains the active pre-tag there and following reports, with the actual public state and routing randomness. These information sets nest as i increases. Successive differences of mean H are nonnegative and sum to the full-record versus current gap. One spare versus the current tag charges the suffix of drops. This holds with controlled sights on the actual course. It does not evaluate changing earlier acts. A single sign held through silent waits for one last guess can show $1/2$ at every wait, costing $1/2$ just once. One repeated identity write carries it. Simultaneously retaining L bits before a uniformly indexed question with no error needs $2^L$ states. Individual attribution needs support for each relevant start through its endpoint or a relation identifying the missing difference. Expected pay alone selects no start for a purely diagnostic spare.
+
+**What ignorance costs.** For feasible contingent returns $\alpha$ and known subset with envelope H, at belief b,
+$$
+ E_b\sup_\alpha\alpha-H(b)=[E_b\sup_\alpha\alpha-V^*(b)]+[V^*(b)-H(b)] .
+$$
+Bayes pays the first bracket. No part of the second is forced by ignorance alone. With d equiprobable settings, known safe $1/d$ and guesses of the setting, Bayes earns $1/d$ and the oracle one. Add a way outside the library paying one always. Same prior, oracle and safe record, gap now $1-1/d$.
+
+If only Z of the initial evidence is available with later access unchanged, the least excess is $E[V^*(B)-V^*(E[B|Z])]$ for full posterior B. It vanishes exactly when a common optimizer works within each cell in the finite case. Using a proxy $b'$ to pick library maximizer h instead costs an additional $H(b)-H(b')-(b-b')^\top\alpha_h$ over the best library choice at b. SpareLedger.lean proves (332) on expectations and the exact Jensen gap for one cell, including minimality among common continuations. Other claims by hand.
