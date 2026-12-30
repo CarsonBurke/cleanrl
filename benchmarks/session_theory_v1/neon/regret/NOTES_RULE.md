@@ -6971,3 +6971,22 @@ Instead take $R=\pm1/\sqrt N$ equally and pay for sign Y. At most one bit, yet l
 **Small memory.** At a code keep unnormalized masses $a_+,a_-,b$ for common signs and iid, and joint mass $c_i$ of each old bit positive there. New sign j has child mass $a_j+b/2$. Retain only its common mass, halve b, send old $c_i$ to $1_{j=+}a_++(c_i-a_+)/2$, append child mass for plus and zero for minus. For each map of children to codes sum these columns and take the largest continuation total. Pay now is the sum over codes of the larger child mass or $3/4$ of parent mass, whichever is higher. A repeat uses $c_i$ in place of positive child mass. This is an exact reference sum. The columns describe the law of a code, outside the carried bits.
 
 At N=2 with one bit, a uniform repeat with chance p costs $p\min(1/8,(1-q)/4)$ against full memory. Keeping the first member attains this. Parity gives only $3/4$ on return. Singling out one pattern of mass a gives $a+\max(1/2,3(1-a)/4)$, no better since $a\le(1+q)/4$. This exhausts two-code partitions. For $0<q<1$ keeping the exact posterior on the sharing law requires the parity partition. LabelKind.lean checks the pay algebra, geometric sum and singleton comparison. Other steps by hand.
+### The one-bit optimum and the path to it
+
+**Prediction.** One isolated unanimous sign wins on fresh questions. A stochastic edit moves the probability of the code, which can matter at first order.
+
+**Fresh endings only.** At k observations let $A=q/2,\ x=(1-q)2^{-k}$. Full gain over safe on the next question is $2(A-x)_+/4$. A deterministic bit either mixes both unanimous strings for no gain, or splits the iid mass into $u,v\ge x$ with $u+v=1-q$. The gain is convex in u, hence
+$$
+ [(A-u)_++(A-v)_+]/4\le[(A-x)_++(A-(1-q-x))_+]/4 .                 \tag{328}
+$$
+Randomized rules cannot improve the bound even with the randomness disclosed. Start up and stay up only on minus. This isolates one unanimous string every time. At $q=1/2$ loss against full is $(N-3+2^{2-N})/16$, exactly half the full gain. Its general limiting rate is $\min(q/8,(1-q)/4)$. For $0<q<1$ three codes are necessary and sufficient for bounded loss uniformly in N. Keep both unanimous signs and dissent. OneBitKind.lean checks the extremum and geometric sum.
+
+**Path.** From a blank output at every time it takes $k_0=\min\{k\ge1:2^{k-1}q>1-q\}$ consecutive changed time-specific writes before anything pays. Only the suffix since the last blank can count. Installing the flag over that prefix suffices if $N>k_0$, and neutral changes suffice one by one. Tying the survival entry across time makes this one change. At each prefix with full detail, dissent cells can first merge freely for fresh questions. Attach dissent to one unanimous sign. An isolated opposite sign still attains every later maximum. This gives a best path from above. It uses reoptimized reads. For repeats even three such codes can already be insufficient. At $q=.1,N=2$ the best two-code grouping from those three pays .81875 on return versus .875 from original detail.
+
+**Small edit.** Let a surviving flag persist on minus with probability $\alpha$, otherwise fall. For $u=\alpha^k$ the flag has mass $u(A+x)$ and predicts minus with probability $1/2+A/[2(A+x)]$. Its complement predicts plus with probability $1/2+uA/[2(1-u(A+x))]$. The exact next gain is
+$$
+ [u(A-x)_++(u(3A+x)-1)_+]/4 .                                     \tag{329}
+$$
+Thus the leading power is $k_0$ whenever gain is possible. A zero slope need not mean a flat interval. For smooth envelope F of optimal pay at plus probability p, symmetric with derivative zero at half, total leading term for $N\ge2$ is $\alpha[F((1+q)/2)-F(1/2)]/2$. This applies to the Gaussian-shaped pay above on zero and one since at half the unique maximizer is the midpoint. Squared loss gives exactly $u A^2/[4(A+x)(1-u(A+x))]$ improvement per question.
+
+**Time as input.** A table indexed by time retains the suffix obstruction. At $q=.1,N=6$ with a return, overwriting only at the end with the last sign earns $3/4+1/24$ on return. No single time-specific edit improves it. Tying the nonlast survival entry earns an extra $(.05-.9/32)/4$ on the sixth fresh question. Continuing the same flag through the last write would earn only $3/4+(.05+.9/64)/4$ on return. Which entries are tied matters. Except as noted, by hand.
