@@ -6872,3 +6872,31 @@ Conversely G can amplify small errors even at its global minimum. Give first act
 **Rows to keep.** On a fixed greedy region each range is the support function of the convex hull of affine residual differences evaluated at $(w,1)$. Keep exposed pairs for exactness, across regions if choices move. For rank r on one region, maximize log determinant of the weighted mean of pair outer products on their span. Its directional derivative toward any pair bounds that pair's squared inverse-matrix length by r. Cauchy then bounds full range by $\sqrt r$ times retained range. At most $1+r(r+1)/2$ pairs suffice by affine dependence. Conversely terminal features all sign vectors in r dimensions with zero pay need at least $\exp(r/(2f^2))/2$ retained rows for uniform factor f. At random sign weights full range is 2r, and any one row reaches absolute $r/f$ with chance at most $2\exp(-r/(2f^2))$ by $\cosh x\le e^{x^2/2}$. This prices lost certification. All acts here pay alike, hence zero actual drop loss in 461/463.
 
 SpanRest.lean checks persistence signs and the weighted summation in (321). Other steps by hand.
+### Live means and one extreme row
+
+**Prediction.** The certificate survives moving means with an additive bill. Two extreme rows can give a slope while hiding every safe step length.
+
+**The LP in span_descent_check_v1.py is sound**, including ties. It freezes only the upper side. For a tighter bound first cancel shared landing mass. Use the present means throughout this paragraph. With $\pi$ greedy at Q, $\Delta=P_i-P_j$, $\alpha_t=\max_{i,j}\|\Delta\|_{\rm TV}$ within stage t, set
+$$
+ M_t(U;Q)=\max_{i,j}\{U_i-r_i-U_j+r_j-\Delta^+ U'_\pi+\Delta^- \max U'\}.
+$$
+This convex upper bound on $S_t(U)$ is tight at Q. For comparator W and $D_t=\mathrm{span}(W_t-Q_t)$,
+$M_t(W;Q)\le S_t(W)+\alpha_tD_{t+1}$ and $D_t\le S_t(W)+S_t(Q)+\alpha_tD_{t+1}$. Thus weights $c_0=1,\ c_{t+1}=1+\alpha_t(2c_t-1)$ give, by multiplying the two bounds by $c_t,c_t-1$ and summing, for LP suboptimality u,
+$$
+ G_n(Q^+)\le G_n(Q)-S_n(Q)+\sum_t(2c_t-1)S_{n,t}(W)+u.                 \tag{322}
+$$
+Here n indexes updates, $G_n=\sum_t c_t S_{n,t}$ and $S_n$ uses unit weights. The original LP uses $\alpha_t=1$ in this proof.
+
+**Live bill.** Require coverage, correct state, time and terminal boundary. Add $B_n(Q)=\sum_t\mathrm{span}_t[(T-\widehat T_n)Q]$ to $S_n(Q)$ for true pay. This bounds even the disadvantage of today's act followed by optimal play, by backward induction. Thus for changing reads sum (322) over decisions, paying initial G, the comparator and solve terms, B and the positive rises $[G_{n+1}(Q^+)-G_n(Q^+)]_+$ including changed weights. Tiny movement need not imply descent near rest. Rechecking earlier candidates by today's S can only improve today's certificate, provided the descent track stays separate. Starting at the wrong global minimum of G above shows why this alone gives no robust guarantee.
+
+**One convex alternative.** Finite life, or average pay with a common landing sublaw $\nu\le P_i$ of mass $\lambda>0$. In the latter case subtract it from each transition in T. The resulting contraction has the same optimal acts, with original gain $\nu\max Q^*$. Put $h_i=m-t$ or $1/\lambda$, $H=\max h$. For affine Q minimize
+$$
+ J(Q)=\eta^\top Q+(\eta^\top h)b,\quad b=\max_i(TQ-Q)_i.             \tag{323}
+$$
+This eliminates the shift in a Bellman linear program (compare [de Farias and Van Roy, §3](https://web.stanford.edu/~bvr/pubs/discountedLP.pdf)). Indeed $U=Q+hb\ge TU$ dominates $Q^*$. Replacing max by min gives a lower bound. Thus comparator W has $0\le U_W-Q^*\le D=H\,\mathrm{span}(TW-W)$. Choose probability weights $\eta$ maximizing Gram determinant on the rank r space of parameter displacements, h and 1. For objective gap u, $f=U-U_W+D\ge U-Q^*\ge0$ has mean at most $D+u$. The leverage argument above gives $\max f^2\le r E_\eta f^2\le r\max f E_\eta f$. Hence each greedy disadvantage is at most $r(D+u)$. No wrong local minimum at exact fit. In finite life one can use separate shifts $\sum_{j\ge t}b_j$ with stage maxima, include stage indicators and take $D=S(W)$. These statements concern the fitted means. For true means use S plus B. For average pay use single ranges. Changing bias functions also leave endpoint terms and the sum of bias changes at visited states.
+
+**Average pay.** S alone bounds fixed greedy loss per step by telescoping. The pair LP gives $S^+\le[\alpha S+S(W)]/(1-\alpha)$ for $\alpha<1$, contracting at exact fit below $1/2$. Communication alone fails for S. Refresh uniformly with chance $1/4$, otherwise $A\to B,C\to C,B_g\to C,B_b\to A$. Pay one except zero on b. With scores $(2w/3,0,0,w-1)$ in order A,C,g,b, zero fits the bias. For $w>1$ residuals up to common shift are $(3/4-w/12,0,0,w/2)$, a strict wrong minimum of S at $9/7$.
+
+**Move.** In (323) an active slope is $\eta^\top\phi+(\eta^\top h)(P_i\phi'_\pi-\phi_i)$ using the reduced P. With cached mean, L successors and A acts it costs $O(dLA)$ once i is known. For G use weighted differences of opposite active residual slopes per stage, using the upper LP at ties. The negative minimum-norm point of the active slope hull gives descent when nonzero. Minimizing the convex upper bound along that ray fixes the move without a rate, but needs other rows. Even terminal residuals $w_1-1,0,-\delta+2(w_1\pm w_2)$ fit exactly. At zero the first two are extreme for $0<\delta<1$. Any improvement requires $w_1>0$. Choose the hidden sign and $\delta<w_1$ and the range grows.
+
+LiveUpper.lean checks the weighted step, shift and leverage-to-maximum algebra. Other steps by hand.
