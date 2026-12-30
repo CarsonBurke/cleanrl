@@ -5451,3 +5451,103 @@ $$
  c^2\left(4\|(I-vv^\top)Qv\|^2+\frac{(v^\top Qv)^2}{1-c^2}\right).
 $$
 For the scalar square this leaves $2-2/(\pi-2)\simeq .2481$ instead of 2. Use squared residuals here because the law is singular. For $Q=I$ every direction ties. This is local accounting under the stated split family, not a unique direction forced by the objective or a guarantee on future pay.
+
+### 412. Exact paths and Gaussian moments
+
+**Prediction.** A longer Gaussian window still misses the sign. Exact conditioning can settle it. I expected a local logarithmic bill for a moving off-center Gaussian. For the scalar link it holds globally.
+
+On a specified memory path each step says $W_o(m,1)=g^{-1}(m')$. With Gaussian map priors and reports depending only on these memories and independent readout, Gaussian conditioning on the independent constraints is exact. Dependent inputs have fixed outputs. Independent ones branch continuously with density transformed by g. Store at most $D+1$ independent source and image pairs per token, $O(SD^2)$ numbers for S tokens given the prior. Arbitrary dense priors within maps can themselves cost $O(SD^4)$. The distribution of paths and the readout posterior need not be Gaussian.
+
+In (232) count the window including the present content. Every three consecutive contents include $m_1=g(Ac)$ after the first use, fixing A. With two, $(m_2,c)$ reveals only $|A|$ and needs two point Gaussians per such key. With one, after reset and one success the density is proportional to $\phi(A)p(A)$. Its ratio to the standard normal tends on both tails to $p(\infty)/E p>1$. In any finite Gaussian mixture with bounded ratio, unit variance terms must be centered, narrower terms vanish in the ratio at infinity and wider ones are excluded. So this one-key conditional is no finite Gaussian mixture. The keys before reset are continuous. Joint Gaussian regression with any window still gives zero weight update on the even report by (232).
+
+Frozen representatives of K equal intervals of the probability range of length L pay at most $n L^2/[K^2 p_{\min}(1-p_{\max})]$ against full Bayes in prior expectation. Couple each value to its representative, apply the binary chi-square upper bound to conditional KL and marginalize. For exactness through n reports matching moments of p through degree n suffices and is necessary by considering runs of successes. Gaussian quadrature needs only $\lfloor n/2\rfloor+1$ nodes. Fewer fail on $\prod_i(p-p_i)^2$. This is a representation bound for a finite record. Two counts suffice over the whole life. Moving A after conditioning on an exact $m_1$ revises that path.
+
+**Centered Gaussian with full nonlinear credit.** Let $q(v)=E p(\sqrt v Z)$ for standard normal Z. This increases strictly in v. On success the exact matched variance is
+$$
+ v_+=v+\operatorname{Cov}(A^2,p(A))/q(v)>v.                          \tag{236}
+$$
+Subtract $p(\sqrt v)$ inside the covariance for the sign. Thus $d(t,q(v))+t\,d(t,q(v_+))$ is bounded away from zero for fixed true interior probability t, where d is binary KL. Both forecasts cannot equal t. Use continuity on compact intervals and the first term alone near zero and infinity. This lower bounds expected loss on each disjoint pair against the truth. MovingCells.lean proves strict increase, tilted variance increase and the pair obstruction for finite standardized squared nodes with positive weights. The continuous law, uniform separation and results below are by hand.
+
+### 412. Moving a free Gaussian through the exact report
+
+Let $g(x)=\operatorname{erf}(\sqrt\pi x/2)$, $c>0$, $p(x)=\sigma(g(xg(cx)))$. Fix a true magnitude $0<r<\infty$, $t=p(r)$. Reports are conditionally iid. Tilt by the **exact** likelihood of the whole report then replace the Gaussian on the weight by the tilted law's moment Gaussian. From any nonzero mean and positive variance, expected excess over the truth in nats satisfies
+$$
+                  E L_n\le \tfrac12\log n+O_{r,c,m_0,v_0}(1).          \tag{237}
+$$
+No assumption of staying near r. The constant is not claimed uniform at zero or infinity. Prior-averaged excess is sublinear by bounded per-report losses and dominated convergence.
+
+An odds mixture pays at most any component's cost minus log its birth share. Splitting at zero and matching the halves gives mirror images with identical forecasts. These free Gaussians cross the cell boundary immediately, and have changed the prior. Persistent truncation and the first-order product are different updates.
+
+**Motion.** Reflect once to make $m>0$. Every tilt keeps that sign by pairing x and $-x$. Write $R=m^2+v$, $q=q(m,v)=E_{N(m,v)}p$, primes for m derivatives, $a_1=1/q,\ a_0=-1/(1-q)$. Differentiating the Gaussian density twice gives, for $s_y=a_y q'$,
+$$
+ \Delta m=v s_y,\quad v_+=vD_y,\quad D_y=1+v(a_y q''-s_y^2),\quad
+ \Delta R=B\Delta m,\qquad B=2m+v q''/q'.                            \tag{238}
+$$
+Here $q'>0$ by pairing. Both likelihoods are bounded above and below by positive constants, so $D_y$ is bounded above and away from zero by comparing variances as minima of mean squared errors.
+
+**Geometry.** The continuous curves $dR/dm=B$ are strictly convex. With density proportional on $x>0$ to $p'(x)e^{-x^2/(2v)}\sinh(mx/v)$ put $u=E[x\coth(mx/v)]$. Then $B=m+u$ by differentiating the paired integral, and
+$$
+                       v/m\le u\le m+v/m .                         \tag{239}
+$$
+The lower bound is pointwise. For the upper compare to $p'(x)=x$, which attains equality, since $p'(x)/x$ decreases. Indeed for $b=xg(cx)$, $b'/x=g(cx)/x+cg'(cx)$ decreases, as do $g'(b)$ and $\sigma'(g(b))$.
+
+To evaluate the directional derivative of B along $(1,u-m)$, rescale x and m by the **fixed** current standard deviation, so variance at evaluation is one and p has the correspondingly rescaled argument. Denote rescaled m by a, put $T=x\coth(ax)$, $u=ET$, $V=\operatorname{Var}(T)$, $J=T^2-x^2$. Differentiating the density and T gives
+$$
+ DB=1+(1-a(u-a))(V-EJ)+(u-a)\operatorname{Cov}(T,x^2)/2.            \tag{240}
+$$
+If $u\ge a$, the coefficient of $V-EJ$ is between zero and $a^2$ by (239), $J<1/a^2$, and the covariance is nonnegative. Thus $DB>0$.
+
+For $u<a$ we need $\operatorname{Var} f\le 3 E(f')^2$ for smooth f of polynomial growth here. Up to a factor of ratio at most $2\cosh^2(1/2)<3$ the density is proportional to
+$$
+ e^{-x^2/2}\sinh(ax)g(c s x)\exp(-\pi b^2/4),\qquad b=sxg(cs x)
+$$
+where s is the fixed rescaling. The bounded factor is proportional to $\sigma'(g(b))(1+y\operatorname{erf}'(y)/\operatorname{erf}(y))$, $y=\sqrt\pi csx/2$. The displayed density has negative log with second derivative at least one. Indeed $b^2$ is convex since, for $h=y\operatorname{erf}'(y)/\operatorname{erf}(y)$, the sign reduces to $1+(4-2y^2)h+h^2>0$, using
+$1/h=\int_0^1 e^{y^2(1-z^2)}dz\ge1+2y^2/3+4y^4/15>2y^2-4$.
+On a compact subinterval with density proportional to $e^{-U}$, center f and solve $w'-U'w=f$ with w zero at both ends by integration. Integration by parts gives $E f^2=E[(w')^2+U''w^2]=-E[f'w]$. Cauchy gives constant one. Exhaust the half-line and compare densities using the minimum over constant centers.
+
+Now $a>1$, $d=a-u>0$, $A=1-a^2 EJ>0$, $W=x^2/2-uT$. Rewrite (240) as
+$$
+ DB=1-(1+ad)EJ+(1+d^2)V-d\operatorname{Cov}(T,W).
+$$
+Here $1+ad\le a^2$. We have $0<T'<1$ and $W'=(T-u)T'+e$, where
+$e=x-TT'=y\,\mathrm{csch}^2(y)(y\coth y-1)/a$ with $y=ax$.
+Since $y\coth y-1\le y^2/3$ and $\sinh^2 y\ge y^2(1+y^2/3)$ by power series, $Ee^2\le A/(3a^2)$. The variance inequality bounds the covariance above by $\sqrt{3V}(\sqrt V+\sqrt{Ee^2})$. Minimizing the resulting quadratic in $\sqrt V$ gives
+$$
+ DB\ge A-\frac{3d^2 Ee^2}{4(1+d^2-\sqrt3 d)}
+       \ge A-3Ee^2>0 .                                             \tag{241}
+$$
+This proves convexity for every $c>0$.
+
+**What convexity buys.** Label a curve by its variance H at $m=1$. The ODE $dv/dm=v q''/q'$ extends smoothly to zero variance on every compact m interval in $(0,\infty)$, with zero solution there. By (239), $-1\le (v/m)'\le0$ along a curve, so there is no finite positive m blowup. Uniqueness and smooth dependence give $H_v>0$, including at $v=0$. By (238) a step in $(m,R)$ lands on the tangent below the curve. Hence H decreases and $v\le (1+H_0)m$ throughout life. On each compact m interval in $(0,\infty)$ we have $H\asymp v$ and
+$$
+     H-H_+\ge c_1 v^2,\qquad \sum_{\text{visits}} v^{3/2}<\infty .    \tag{242}
+$$
+Indeed $|\Delta m|\ge c_2 v$ there, and on the relevant compact segments the curvature and $H_v$ have positive minima. At zero variance curvature tends to 2. End means stay bounded away from zero by continuity and positive tilt. Telescope $\sqrt H$ for the second assertion. Its bound is deterministic.
+
+**Expected cost.** Write $z=m-r$, $b=(t-p)p'/[p(1-p)]$ and $F=|z|^3\exp(Lz^2)$ for a sufficiently large L used only in the proof. On bounded m intervals, for small v, Taylor expansion of (238) yields
+$$
+ E\Delta(F/v)=F'b-Fb'+O(v|z|+v^2).                                \tag{243}
+$$
+All one-step expectations here condition on the old Gaussian under true t. The expansion uses $E s_y=b+O(v)$, $E s'_y=b'+O(v)$, by bounded derivatives, and $F''=O(|z|)$ locally. The leading term divided by F is $(3/z+2Lz)b-b'$. This tends to $2b'(r)<0$ at r, equals $-b'(0)<0$ at zero and is strictly negative everywhere else for large enough L on any fixed compact by $zb<0$. Absorb $v|z|$ into a small multiple of $|z|^3$ plus $O(v^{3/2})$. Near zero use $v\le C m$ to absorb the entire remainder. Away from zero on compacts, visits with large v are bounded in number by (242).
+
+At infinity, uniformly for $0<v\le C m$, $q\to p(\infty)>t$ and $q'$ is exponentially small in m by splitting the normal at $m/2$. Also $q'\ge c_3(1+m)^{-1/2}\exp(-c_4(m+1)^2)$ by integrating the paired derivative over $[m,m+\min(1,\sqrt v)]$ and using the explicit p. From (239), $-m\le v q''/q'\le v/m$, so $D_y\to1$ uniformly. The exact first two terms in the drift, with Taylor remainder for F only, are
+$$
+ (F'q'-Fq'')E[a_y/D_y]+F E[s_y^2/D_y]+O(v(q')^2\sup |F''|).
+$$
+Here $E[a_y/D_y]$ is bounded strictly below zero in sign, $q''\le q'/m$ and the supremum over the tiny step is $O((1+m^2)F)$. Thus drift is at most $-c_5 m F q'$ and for $L>c_4$ this pays at least $1+m^2$ eventually. To choose L without circularity, the sign test in (243) works on the entire half-line for one finite L. Indeed $-b'/b=O(1+m)$ at infinity by the explicit p and $p(\infty)>t$.
+
+Summing by nonnegativity now gives finite expected $\sum |z|^3$ on bounded m and finite expected $\sum (1+m^2)$ on the remaining tail. In particular the expected count outside any fixed small neighborhood of $(r,0)$ is finite by (242). Finally set $U=z^2/(2v)+\tfrac12\log v$. At $(r,0)$ write $I=p'(r)^2/[t(1-t)]$. Locally
+$$
+ E\Delta U=-d(t,q)+O(|z|^3+v|z|+v^2).
+$$
+Indeed the first part has drift $zb-z^2 b'/2+v I/2$ to this accuracy. The log contributes $-v I/2$ and $d(t,q)=I z^2/2$ to the same accuracy. The errors sum in expectation by (242) and the cubic bound. Elsewhere the drift and KL are $O(1+m^2)$ by (238), bounded $s_y,s'_y$, $v\le C m$ and bounded variance ratio. Since $1/v_+-1/v=-s'_y/D_y$ is bounded, terminal U is at least $-\tfrac12\log n-O(1)$. This proves (237).
+
+### 412. What the number of signs buys
+
+For d independent scalar weights read separately, one positive orthant plus its complement suffices for an upper bound. Moment match each cell at birth. The orthant gives independent off-center Gaussians, so the mixture pays at most $d\log2$ plus the sum of (237) on those streams. Listing every one-signed cell takes at least $2^d$ cells for a full-support prior, and at known positive magnitudes exact enumeration of the sign posterior needs that many point Gaussians if every sign pattern has positive probability. Factoring independent signs costs only d probabilities. Neither exponential count is a lower bound for forecasting in the separate case.
+
+**All four signs can fail.** Use the same diagonal token twice on two coordinates, giving $u_i=g(A_i g(c A_i))$. A fair shown context reads $S=u_1+u_2$ or, with one extra known token, $S=g(u_1)+g(u_2)$. Word logits are $(0,S,2S)$. Split independent standard Gaussians into all four orthants, moment match, tilt exactly on each report and rematch. After reflecting signs every Gaussian stays exchangeable. Almost surely the true $u_1,u_2$ differ. For a true sum s, the linear test of word probabilities with coefficients $(e^{2s},-2e^s,1)$ has expectation
+$$
+                  (e^S-e^s)^2/(1+e^S+e^{2S}).
+$$
+To make both tests tend to zero both sums must concentrate at their true values. No sequence of exchangeable Gaussians does this. Unbounded mean or standard deviation along a subsequence sends both magnitudes to infinity in probability and both u to one. Bounded parameters have a Gaussian limit, possibly singular. A nontrivial line in its support cannot have constant first sum, since every varying coordinate tends to saturation along the line and is strictly below it at finite arguments. A point has equal coordinates and misses the second sum if it matches the first, by strict concavity of g on positive inputs. Thus the sum of tests has a strictly positive infimum even for mixtures, and the mean KL per report is bounded below by a positive constant by bounded coefficients and Pinsker. Exact Bayes pays at most $O(\log n)$ in prior expectation by the two context counts of each word. This obstruction needs exchangeability within every component.
