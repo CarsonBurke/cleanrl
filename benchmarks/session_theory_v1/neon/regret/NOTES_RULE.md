@@ -6621,3 +6621,27 @@ Each deletion costs at most $L+2H$, at most K times. Add one such range and H fo
 **Necessary bits.** Fresh uniform context i among m, act $a\in[0,1]$ for zero, then at $(i,a)$ collect $1-(a-\theta_i)^2$ and renew, or name next context for zero. Diameter at most three. Gain half, context bias zero, score bias $1/2-(a-\theta_i)^2$, linear in $2m+1$ features. For independent uniform coordinates, B bits before a fresh context leave mean square error at least $2^{-2B/m}/(2\pi e)$ by Gaussian maximum entropy applied to the vector of possible answers. For an override use a hypothetical independent context and charge at most one to that override. Each round is charged at most twice. Thus error $\epsilon$ needs $\Omega(m\log(1/\epsilon))$ bits including all channels carrying past rows.
 
 **Lean.** MeanReading checks the two payoff calculations and (305)'s row arithmetic. Remaining arguments by hand.
+
+### Exact linear worth still costs exponentially many rows
+
+**Prediction.** Bounded span and return time both survive a distance example. The crucial distinction is the number of ways a Bellman equality can hold.
+
+**Lower.** [Weisz et al., COLT 2021, Thm 3.1 and §4](https://proceedings.mlr.press/v134/weisz21a/weisz21a.pdf) concern simulator queries, with an episodic total-cost lower bound and a finite-horizon polynomial upper bound for fixed act count. Adapt their distance idea to 445. Take $M=\lfloor e^{d/32}\rfloor$ sign vectors of length d with fractional Hamming distances $\ell\ge1/4$ between distinct vectors. Independent signs work with positive probability by Hoeffding and a union bound, $M^2e^{-d/8}<1$. From x jump to any different y for $1-\ell(x,y)$, or stay for one at the rich j and zero elsewhere. Every layout is known, disclosed only at reached places.
+
+Diameter one, gain one, bias $-\ell(x,j)=x\cdot j/(2d)-1/2$ by triangle and direct travel. Both feature and coefficient norms can be bounded by one modulo constants. Against the all-poor transcript, at most t candidates have been visited by the t-th decision. Average over j. Until row $\lfloor M/2\rfloor$ at least half pay at most $3/4$. The optimum loses at most one over the whole life. Thus some law costs
+$$
+ \min(T,\lfloor M/2\rfloor)/8-1.                                      \tag{306}
+$$
+Even $d+1$ acts suffice at diameter d on the full cube with single flips paying $1-1/d$, replacing 8 by $2d$. These claims concern bias. One-row optima may need more features.
+
+**Positive.** It suffices that at most r reached rows can each newly exclude a pair that had *some* tight act at each preceding row. This is a sufficient condition, with no claim of necessity. Keep the span and gain bounds. A tight act already pays the lower certificate. For A acts the row polynomial
+$$
+ P_x(w)=\prod_a\{E[r+\Delta h_w\mid x,a]-G_w(b)\}                     \tag{307}
+$$
+vanishes exactly on survivors of that row. Each strict exclusion requires a linearly independent polynomial by evaluation at the excluded witness. Hence $r\le\binom{d+A}A$ for d total coefficients. This uses TensorPlan's product observation with exact current rows. Between cuts the largest constant gain pays within H by telescoping, giving $(r+2)H$. For moving gains (305) gives $O(\sqrt{HT(r+1)}+H(r+1))$. Fixed A therefore suffices. A constant posterior already permits (306).
+
+**Continuous weights.** Count common linear features across possible pairs. On any record this is the least rank approximating their evaluation matrix within the requested entrywise error, if arbitrary record-specific features are allowed. A lower bound even then applies to fixed features. One uniform real reveals one binary digit per row for m rows. Then digit j is paid once and pay ends. All gains vanish. Terminal-normalized bias is the conditional mean of digit j by backward induction. Each life has $m+1$ vectors of these means separated by half in sup norm. At error $1/8$ packing in a bounded ball forces $\Omega(\log m)$ dimensions. Across histories the m centered digits are orthogonal, so RMS error $\epsilon$ for each requires at least $m(1-4\epsilon^2)$ dimensions after centering, even as posterior width falls to $2^{-m}$.
+
+A local positive result for G alone follows if all setting pay functions have Hessian norm at most L and gradients at today's mean in one k-space. The intercept and k projected posterior means suffice on all later rows with probability $1-\alpha$ at error $L\,{\rm tr}(C)/(2\alpha)$ for current covariance C. Taylor around today's fixed mean and apply the nonnegative martingale maximal inequality to conditional squared distance from it. This says nothing about updating those means.
+
+**Lean.** HammingWorth checks the linear form, diagonal, triangle and early loss given the hit bounds. Remaining arguments by hand.
