@@ -4664,6 +4664,26 @@ Known: finite-state controllers (Hansen 1998, Meuleau et al. 1999), approximate 
 
 Counting repeats once does not remove the log n, though (corrected after Astra's reply; the first version said it did). With n different common inputs and k different telling ones, each with its own error fixed for ever, the wrong-to-right odds still grow like √n·exp(−5k/(2e²))/k. The common rows pin two directions of the weights on the right side and one on the wrong side, and a smooth prior pays ½ log n for the second. It is the price of this prior at this truth, not a lower bound on learning: a prior with mass at the truth does not pay it. Which errors are shared is not for us to choose: it follows from the joint belief about the body and the worth. Repeating a row cannot itself show an offset that all repeats share.
 
+**465. Trying things because one is unsure can be learnt from lived pay alone, if unknown things keep coming.** (Neon, `NOTES_AGENT.md` §37, `ShortToLongWorth.lean`, rechecked, clean; lead's `short_to_long_check_v1.py`, `_v2.py`.) 448: the belief about one thing never comes back. "Unsure about a thing, with time left" does, about another thing each time. Options arrive one after another, each with its own unknown pay and a belief (mean μ, spread) about it, beside a safe pay c. One worth over that belief, starting at zero, learnt from lived pay; the act is greedy under it. No bonus, no noise, no high start.
+
+- *It can lock (Lean).* If every option looks worse than the safe pay, none is ever tried and the lived rows show no error.
+- *What opens it (Lean for the two-valued case).* Some options look better than the safe pay and are tried for that reason. Some disappoint and are dropped, so pay after a try is better than their mean said. A worth that is one function of the belief carries this to options that look worse than safe, and these get tried. A table over μ does not carry it.
+- *Measured, 200 lives,* one try shows the pay, μ ~ N(−.7, .6), spread 1, c = 0, worth quadratic in μ. Loss as a share of the best possible gain:
+
+  | options lived | learnt and used at 10 rows: median / worst life | the same worth used at 300 rows: median / worst |
+  |---|---|---|
+  | none | .516 | .637 |
+  | 100 | .135 / .928 | .228 / .945 |
+  | 1,000 | .009 / .908 | .027 / .929 |
+  | 10,000 | .001 / .014 | .000 / .072 |
+
+  Learnt on 3-row options and used at 300: median .000, worst .183 after 10,000.
+- *Limits.* Early unlucky fits shut trying off for a long time in some lives. With μ ~ N(−1.5, .6) starts are rare and the worst life still loses .96 after 10,000. A worth linear in μ stays at .019 (10 rows) and .090 (300).
+- *Short to long.* With one try showing all, the best worth is max(nc, n·G(μ) + h(μ)) with G and h free of n (Lean for the algebra), so what short lives teach holds for any length. The claim that noisy options carry over *exactly* at equal ρ = nσ²/τ² is too strong: it is the limit of many small rows. At ρ = 10, u = −.3 the scaled gain is 0, 0, .113, .165, .171, .173 for n = 1, 2, 5, 20, 80, 200. The Lean theorem shows only that u and ρ keep their values.
+- *Rate* (by hand): loss per option of order d/N for a worth with d weights that can be right, and options spread smoothly around the point of indifference.
+
+This is a small example with separate options and the belief handed over as two numbers. What it does not say is what plays the part of "an option" in one connected life, where trying one thing changes the belief about the others.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
