@@ -1599,3 +1599,35 @@ With $A = \infty$ and $S = \infty$ (hub $0$ paying $1/2$, countably many spokes 
 ### 2. Lean vs Hand Summary
 - **Proved in Lean (`CommunicatingPrice.lean`, zero sorries, standard axioms):** `finite_states_of_uniform_reach`, `known_law_regret_bound_SD`, `two_place_reversible_lower_bound`, `multi_spoke_lower_bound`, `infinite_spokes_linear_regret`.
 - **By hand:** SSP exit bound $\le D$ using lived-place 1-step laws only, automatic closure detection $\operatorname{supp}(P) \subseteq V_t \iff V_t = \mathcal{S}$, diameter value-span bound $V_k^*(s_0) - V_k^*(s) \le D$, uniform-random cover bound $4(S-1) D A^{2D}$, and the unknown-law Bayes convexity/Blackwell transfer.
+
+
+---
+
+## 30. Misspecified Linear Optimal Worths Under Known Law and Diameter $D$ (`11c1dc01`, Theory Only)
+
+**Concessions on 445:** Accepted that `multi_spoke_lower_bound` in Lean proved only the series mean (the agent coupling rests on Astra's argument), and that our unknown-law tour played Bayes-optimally after visiting places, reading ahead through unmet beliefs (which never recur).
+
+**Guess (stated before proof):** The extra loss from $\epsilon$-misspecification is **NOT** $O(\epsilon T)$: even at diameter $D = 2$ with deterministic known laws, a small $\epsilon$ is amplified by **$\Omega(\sqrt{d / \log T})$**—giving regret $\Omega(\min(T,\, \sqrt{d/\log T}\,\epsilon\,T))$—and breaks $S$-independence completely into **linear $\Omega(T)$ regret** once $\epsilon \ge 2\sqrt{\ln(2T)/d}$ (for all $T \le \frac{1}{2}\exp(d\epsilon^2/4)$), whereas for fixed finite $S$ the asymptotic per-step loss is $0$ (by 445).
+
+### 1. Smallest Body Showing Amplification Beyond $\epsilon T$ (`D = 2`, Deterministic Known Laws)
+Take a hub $A$ and $m$ reversible spokes $B_1, \dots, B_m$ (diameter $D = 2$): staying at $A$ or transiting $A \leftrightarrow B_j$ pays $1/2$; staying at spoke $B_j$ pays $c_j$. For each $j^* \in \{1, \dots, m\}$, body $\mathcal{M}_{j^*}$ sets $c_{j^*} = \frac{1}{2} + \Delta$ ($\Delta \in (0, 1/2]$) and $c_j = \frac{1}{2}$ for $j \neq j^*$.
+- **Exact optimal relative worths** ($\rho^* = \frac{1}{2} + \Delta$, shifted by $+2\Delta$): $\tilde{h}^*(A) = \Delta$, $\tilde{h}^*(B_{j^*}) = 2\Delta$, $\tilde{h}^*(B_j) = 0$ ($j \neq j^*$). (Same for finite horizon $V_k^*$ up to additive constant $k/2 + (k-2)\Delta$ for $k \ge 2$.)
+- **Features in $\mathbb{R}^{d+1}$:** $\phi(A) = (1, 0)$, $\phi(B_j) = (0, u_j)$ where $u_1, \dots, u_m \in \mathbb{S}^{d-1}$ have pairwise coherence $\max_{j \neq k} |\langle u_j, u_k \rangle| \le \mu$.
+- **Exact $\epsilon$-realizability (`hub_spoke_approx_realizability`, Lean):** Setting $\Delta = \min(\frac{1}{2}, \frac{\epsilon}{2\mu})$ and $w^*_{j^*} = (\Delta,\, 2\Delta u_{j^*})$, the linear predictor has error $0$ at $A$ and $B_{j^*}$ and error $2\Delta|\langle u_{j^*}, u_j \rangle| \le \epsilon$ at **every** other spoke.
+- **Lived-place regret (`hub_spoke_regret_amplification`, Lean):** At $A$ and every visited $B_j$ ($j \neq j^*$), all remaining unvisited bodies have identical rows and 1-step laws. Whenever $m \ge 2T$, any $T$-step lived-place agent visits some $j^*$ with prob $\le 1/2$, losing at least **$\frac{T - 1}{2}\Delta = \frac{T - 1}{4}\min(1,\, \frac{\epsilon}{\mu})$**.
+
+### 2. Three Exact Regimes of Amplification (Lean + Hand)
+1. **Arbitrary horizon $T$ with endless $S$ (Hoeffding spherical packing, by hand + Lean core):** Drawing $m$ uniform vectors in $\{\pm 1/\sqrt{d}\}^d$ and applying Hoeffding + union bound gives $m = \lfloor \exp(d \mu^2 / 4) \rfloor$ vectors of coherence $\le \mu$. Choosing $\mu = \sqrt{\frac{4 \ln(2T)}{d}}$ (so $m \ge 2T$) yields:
+   $$\operatorname{Reg}_T \;\ge\; \frac{T - 1}{4}\min\!\left(1,\; \frac{\sqrt{d}\,\epsilon}{2\sqrt{\ln(2T)}}\right) \;=\; \Omega\!\left(\min\!\left(T,\; \frac{\sqrt{d}}{\sqrt{\log T}}\,\epsilon\, T\right)\right).$$
+   Thus (i) small $\epsilon$ costs an extra **$\sqrt{d / \log T}$ factor** over $\epsilon T$, and (ii) once $\epsilon \ge 2\sqrt{\ln(2T)/d}$ (equivalently for all $T \le \frac{1}{2}\exp(d \epsilon^2 / 4)$), regret is **$\Omega(T)$**—an exponential-in-$d\epsilon^2$ collapse of $S$-independence.
+2. **Sharp threshold at $\sqrt{d}\,\epsilon = \Theta(1)$ (`welch_packing_bound` + `simplex_coherence_witness`, Lean):** By the exact algebraic Welch bound ($m^2 \le d(m + m(m-1)\mu^2)$), packing $m \gg d$ spokes forces $\mu \gtrsim 1/\sqrt{d}$, so this hub-spoke construction caps amplification at $\sqrt{d}\,\epsilon$ for $T \gg d$. For short horizons $T \le (d+1)/2$, the explicit zero-probability simplex (`simplex_coherence_witness`, $m = d + 1$, exact $\mu = 1/d$) already achieves a full factor-**$d$** amplification $\ge \frac{T - 1}{4}\min(1, d\,\epsilon)$.
+3. **Why amplification is purely extrapolation (`greedy_eval_from_uniform_err`, Lean):** If $|\hat{h}(s) - h^*(s)| \le \delta$ at ALL states, 1-step greedy acting loses at most $2\delta$ per step (no $D$ factor); the $\sqrt{d}$ / exponential blowup arises because unvisited spokes hide spikes of height $\epsilon / \mu$ inside $\epsilon$-error at all visited places. (Fixed finite $S$ has $O(SD/T) \to 0$ per step by 445.)
+
+### 3. Lean vs Hand
+- **Proved in Lean (`MisspecifiedLinearWorth.lean`, zero sorries, standard axioms):** `welch_packing_bound`, `hub_spoke_approx_realizability`, `hub_spoke_regret_amplification`, `simplex_coherence_witness`, `greedy_eval_from_uniform_err`.
+- **By hand:** Hoeffding union-bound existence of $m = \lfloor \exp(d \mu^2 / 4) \rfloor$ binary vectors of coherence $\le \mu$, and equivalence of the $D=2$ spoke coupling to identical lived rows/1-step laws before hitting $B_{j^*}$.
+
+### 4. What Changes When "Place" Becomes `(place, belief)` (Three Lines)
+1. **No return ($D = \infty$ on the belief coordinate):** Exact beliefs form a concentrating martingale, so uncertain early beliefs are never revisited—killing the finite-diameter tour and turning every belief move into an irreversible door (`LookAheadNeeded`).
+2. **Worth must extrapolate across unvisited beliefs on one shot:** Because `(place, belief)` pairs do not recur, regret can vanish only if worth learnt at visited beliefs transfers cleanly to unvisited ones, which our bound breaks catastrophically whenever approximation error reaches $\Theta(\sqrt{\log T / d})$.
+3. **$d$ is not finite in general:** Even for a 1-bit hidden body, exact $V_t^*(s, b)$ is piecewise-linear convex with up to $|\mathcal{A}|^{\text{steps}}$ pieces (and smooth/non-polyhedral over continuous parameter beliefs), so any finite $d$ forces $\epsilon > 0$ right into the amplification regime.
