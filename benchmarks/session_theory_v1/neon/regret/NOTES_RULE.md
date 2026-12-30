@@ -1712,3 +1712,140 @@ Cycles repeat independently. For **every** centered Gaussian law, putting $z=\ex
 **Positive example with a genuine uncertainty contrast at fixed mean.** Independent cycles have two stages. At the first stage the public place is fixed and the memory has just received a fair quality cue. The conditional hidden scalar is zero for one quality and a fair sign for the other. Thus both means are zero, and the uncertainty coordinate $u$ is zero or one. A compulsory row with zero pay reveals the scalar. At the second stage the now known scalar $Y$ yields pay $aY-a^2/2$ and the next cycle is independent. There are no action effects on evidence or transitions. A given way reading $a=Y$ at the second stage has rate $1/8$ and a first-stage value contrast of $1/2$ by (23). A way always issuing zero has contrast zero on the same state transitions. Both qualities and all successor endpoints recur, so (24) identifies the respective contrasts. Here even a single realized act at a given endpoint suffices to identify all immediate contrasts by the supplied payoff relation and observed $Y$. This body meets the closure criterion and the first way attains the reference. It demonstrates why worth of uncertainty depends on what the **present** way can do with a later answer.
 
 The `translated_course` and `mixture_price` lemmas in [LivedWorth.lean](LivedWorth.lean) also check the induction under a commuting change of coordinates and the final two-payoff square identity. The Gaussian characteristic-function evaluation is by hand.
+
+## After 352, rivals before calculation
+
+* I expect a wrong transfer even if the overvalued act is lived infinitely often. A least-squares equation shares compromises across cells. When continuation differs by a visible condition, restricting the read to the same mean and variance can force a wrong sign of the act comparison in one cell. I will distinguish this from a wrong read that suppresses all contrary evidence.
+* My first prediction is that a linear plus quadratic worth over the bit gives a biased limit even with exact stationary rows. I will derive the population equations of the actual script and compare the implied occupation of informative acts to the reported fraction. Retaining old policies may affect which limit is selected without causing the main shortage.
+* I predict the present predictive variance is not closed under even one exact update. For a fixed span of possible future rows the mean and entire covariance bilinear form on that span should suffice for exact static linear facts. Whether a still smaller quotient exists should depend on the actual row transitions, process noise and the compression.
+
+**Rival before solving the 352 population equations.** The (m,u) landing model is correctly specified, but the code uses instrumental policy evaluation rather than a regression on independent Bellman targets. I expect the fitted quadratic curvature to equal the coefficient of the quadratic in the least-squares projection of the positive part of the score difference under the policy's own occupation. This should have a unique interior crossing for each continuous interval. The fraction of *visits* among undecided intermediate bits will understate the fraction of fresh bits because declined ones persist. For the attack I expect homogeneous persistence with a visible but omitted payoff condition to suffice even with an exact landing fit.
+
+**Rival for a transfer attack with fully observed outcomes.** Keep the exact same renewal probability and landing map as 352. Let each bit have a visible cost, persistent until renewal, that the script uses exactly for immediate pay but omits from the continuation. I expect a rare high-cost class with mean just below its immediate cost to be tried for good even if that class itself supplies infinitely many observed outcomes. I will seek a population fixed point with full-rank landing regressions and strict margins. Conversely cheap hidden opportunities can be missed forever. A still stronger rival is to let the current known cost stay unchanged and make the pay when returning to a known bit depend on the public place.
+
+**Sharper rival for false transfer.** Varying the stake multiplying pay keeps the exact same true break-even comparison in the fresh bit, while changing the magnitude of the continuation at the known endpoint. I predict an exact four-type fixed point with a strict false positive, a strict false negative and full rank for the script's two landing fits. If the ranks and margins hold, the law of large numbers should make this a genuine local lock from sufficiently accurate finite records. I will not infer convergence from birth just from a fixed point.
+
+**Rival for convergence on the two intervals.** The stationary crossing alone need not establish convergence with a growing table of older ways. I suspect a stronger argument is possible. At each age the conditional landing regression has a correct linear target. Once its two act designs grow in rank with vanishing uncertainty, all asymptotic mixtures of earlier ways reduce to one submeasure of active fresh bits. A convex bound on its moments may force the same crossing for every limit, without declaring an age to discard past rows.
+
+**Rival for the mixture bound.** In the reduced population matrix I expect the third column to be independent of the threshold because the new-bit visit weight is exactly $1/(1+a)$. Determinant polarization in three independently indexed past thresholds would then give a rational enclosure by polynomial coefficients on boxes. I will use exact polynomial identities to test this claim. This is a proof about occupancy mixtures of the given law, not a search for counterfactual acts.
+
+**Rival for a checkable convergence proof.** Subject to consistency of the two action landing fits, I expect every subsequential occupation to be a mixture of stationary threshold occupations. The estimated values change by vanishing amounts even though yesterday's row already contains today's bit. Stationarity conditional on the slowly changing threshold should remove the need to pretend it is independent of that bit. I will try to certify a strict contraction for arbitrary mixtures by bounding the coefficients of three polynomials of degree four.
+
+**Stronger attack before checking the numbers.** A low-stake costly bit and a higher-stake cheaper bit can have the same $m,u$, with immediate pay order opposite to the correct order. I expect a single shared landing bonus to misclassify at least one on every renewal regardless of training, and a full-rank wrong fixed point to misclassify both. This would avoid needing a claim about which basin a cold run selects.
+
+**Rival before the compressed closure case.** With one-dimensional future inputs the exact Kalman block should close, but I expect a harmonic truncation outside that block to change its own future variance. I will check a three-dimensional one-slot example. The proposed repair is to retain the projected slot directions and their full lengths and baseline. Their small Gram should suffice to do the drop on the projected subspace without reconstructing the hidden directions, when the tie convention permits it.
+
+### First attack. A correct landing law with a permanently wrong transfer
+
+Keep 352's independent renewal probability $1/2$ and its exact belief. At every renewal draw one of the following four **visible** types uniformly. The stake $k$ and cost $c$ persist with the bit. The expected pay of act 1 is $k(m-c)$ and act 0 pays zero. Use the same independent centered luck on act 1 as in 352, with the bit revealed as there. Give the script the exact immediate contrast $k(m-c)$, but leave both its continuation fits on $(1,m,u)$, $u=m(1-m)$, as in the experiment.
+
+| type | fresh $q$ | $k$ | $c$ | full reference excess per turn of the type if active from birth | strict fitted sign below |
+|---|---:|---:|---:|---:|---:|
+| A | .1 | 1 | .4 | −.12 | − |
+| B | .3 | .1 | .6 | −.009 | + |
+| C | .3 | 1 | .4 | .04 | − |
+| D | .6 | 1 | .4 | .28 | + |
+
+The signed column compares immediate commitment upon arrival followed by the known-bit optimum to remaining inactive on that type. It is $S(q,k,c)=k[(1-c/2)q-c/2]$. Indeed a known high bit has $2k(1-c)$ more continuation pay than a known low bit. After subtracting the common renewal offset, the high and low values are $2k(1-c)$ and zero. The two branches at the fresh bit have scores $2S$ and half the fresh relative value. The reference relative value there is $2\max(0,S)$, with that same origin. These are small-body pay identities.
+
+**Failure from birth, independent of convergence.** The script's learned landing difference contracted with its value coefficients is the same scalar at B and C whenever their prior arrives. This remains true on the arrival row because the preceding update sees the new $m,u$, not the new stake and cost. Conditional on the old history and a fresh $q=.3$, the two types are equally likely. The immediate contrasts are $-.03$ and $-.1$, in the wrong order for a common adjustment. Any positive decision on C forces the same decision on B. Acting on B loses $.018$ in the reference equation, while declining C loses $.04$. At least one must be wrong. After the first row each of these fresh types has unconditional probability $1/8$ per turn. The expected shortfall is at least $9(T-1)/4000$ up to one bounded endpoint, even for continuously moving fits. No amount of contradictory evidence can fix this ordering within the stated interface.
+
+**A second failure, even at full rank.** Consider the stationary choices shown in the last column, with the usual known-bit choices. Define $\phi=(1,m,u)^T$, write the fitted value as $2b m-2g u$ and absorb the constant part of the renewal continuation and the rate into $z$. The conditional residual at type $(k,c)$ and act $a$ is
+$$
+                a k(m-c)-z-bm+g(1+a)u.
+ \tag{29}
+$$
+The exact landing law is common across types. Its act difference in $(m',u')$ is $(0,-u/2)$. The fitted gain adjustment is therefore $g u$. For each fresh type an inactive prior occupies its whole type mass, while an active one occupies half, with the other half split between the known endpoints in proportions $1-q,q$. Both act designs have rank three. The passive design sees $0,.1,.3$, the active design $.3,.6,1$. With that occupation the three equations of zero mean residual against $\phi$ give
+$$
+ z=-225863/8612750,\qquad b=401252/861275,\qquad
+ g=316603/1033530\simeq .306332.
+$$
+The signs are strict including the two wrong ones. The fitted policy loses $(.009+.04)/4=49/4000$ per turn. Infinitely many realized B outcomes are part of the very equations that keep B wrong. On C the missing outcomes are never seen.
+
+This is a local lock. The landing and value equations have invertible population matrices (the value argument below also follows by irreducibility on the observed cells), and the strict margins persist on a neighborhood of the joint normalized totals. For the fixed choices the independent renewals imply a strong law from each starting cell. From a sufficiently large initial record in a smaller neighborhood, the chance of staying inside the larger one forever tends to one as the initial count grows. To see it, the centered future partial sums divided by old count plus elapsed rows converge uniformly to zero almost surely as the old count increases, by the strong law and separating a finite prefix. Until first exit the actual choices are those fixed choices. This proves local persistence, **not** a claim that the script's particular cold initialization reaches this fixed point with a specified probability. The preceding ordering floor does apply from its first renewal.
+
+What has to be distinguished is the payoff law which remains in force after the bit is resolved. In this body the known-endpoint continuation contrast is proportional to $k(1-c)$, and the value of the unresolved state depends on $S(q,k,c)$. Reading the persistent public type, including its interaction with the bit, suffices here. An additive type offset alone cancels between known and unresolved branches. Having the exact posterior variance does not supply the missing dependence.
+
+### The regular limit of the actual 352 fit
+
+In the original two continuous bodies, put $k=1,c=2/5$ and let $F$ be the fresh uniform law on $[l,h]$. The result below is conditional only on the two landing fits remaining identified. A sufficient observable event is $\liminf\lambda_{\min}(X_n/n)>0$ with the script's full six-column act design. On this event the limiting numbers below hold almost surely, even retaining the whole earlier course. I have not assumed the 600 finite lives establish this infinite-time condition or proved all possible cold starts satisfy it.
+
+The program fits $\sum\phi_i(1,\phi_{i,2:}-\phi'_{i,2:})$ against $\sum\phi_i r_i$. This is the instrumental average-pay equation, not ordinary least squares on realized differences. Conditional on the row before landing,
+$$
+ \mathbb E[m']=\tfrac12(m+\mathbb E_F q),\qquad
+ \mathbb E[u']=\tfrac12((1-a)u+\mathbb E_F u(q)).
+$$
+The unknown active bit is resolved, and at known endpoints $u=0$ already. The linear act-interaction regression in the script therefore has the correct conditional target. With the rank condition, bounded martingale differences make its coefficient errors vanish. A purely linear read of $m$ has no mean landing contrast in this population equation. The script's intercept regularization $10^{-6}$ means exact shift invariance at every finite age is not algebraically guaranteed. Its effect vanishes at a regular limit. The lead's measured shift test is a separate result.
+
+For the quadratic read, (29) follows with $z$ equal to the rate minus half the fresh fitted worth. The gain has limiting form $m-c+g u$. For any bounded $g$ this polynomial has exactly one crossing $t$ in $(0,1)$, since it is negative at zero and positive at one. The known endpoints have strict signs. This is a description of the script's decisions, not a proposed act rule. For averaging over the fresh distribution, clip the crossing to $[l,h]$ when needed. For a polynomial $f$ define
+$$
+ \begin{split}
+ L_t(f)&=\tfrac12\int_t^h [f(q)+q f(1)]\,dF(q),\\
+ M_t(f)&=\int_l^t f(q)\,dF(q)+L_t(f)+\tfrac12 f(0)\int_t^h(1-q)\,dF(q).
+ \end{split}
+$$
+These are the active and total stationary occupation integrals. In particular $M_t(fu)+L_t(fu)=\int fu\,dF$ because a declined prior occurs twice as often as an accepted prior of the same fresh mass. Let
+$$
+ A(t)=M_t(\phi),\quad B(t)=M_t(m\phi),\quad C=\int u\phi\,dF,\quad
+ R(t)=L_t((m-c)\phi).
+$$
+Then $A z+B b-C g=R$ and
+$$
+ G(t)=\frac{\det[A(t),B(t),-R(t)]}{\det[A(t),B(t),C]},\qquad
+ t-c+G(t)t(1-t)=0.
+ \tag{30}
+$$
+Equivalently, at a fixed point the quadratic $z+bm-gu$ is the least-squares projection of $(m-c+gu)_+$ under $M_t$. Its coefficient of $m^2$ is $g$. The exact optimal bias instead has the kink $2\max(0,.8m-.2)$ above the common low endpoint. The negative $u$ coefficient here expresses curvature of a fit on the one-dimensional set $u=m(1-m)$, not an independent derivative in uncertainty.
+
+| fresh law | crossing $t$ | $g$ | coefficient of $u$ | coefficient of $m$ | average pay | share of possible gain | fraction of fresh middle bits taken | fraction of middle **visits** taken |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| $[0,.8]$ | .305350849 | .446223 | −.892446 | 1.292399 | .149718 | .863835 | .630994 | .460914 |
+| $[.2,.45]$ | .282246839 | .581257 | −1.162514 | 1.242704 | .062336 | .953784 | .785021 | .646119 |
+
+The pay is $\int_t^h(.8q-.2)\,dF$. The gain share equals $1-[(t-.25)/.15]^2$ by integrating a triangle of missed pay. The fresh fraction among $.25<q<.4$ is $(.4-t)/.15$. The script's `tr` counts undecided **visits**, so its limiting fraction is $(.4-t)/[(.4-t)+2(t-.25)]$. The script does not count every fresh bit once. This explains how a moderate try fraction coexists with high pay. The remaining shortage at the regular limit is intrinsic to the value projection and its induced visitation. The measured finite-age difference, particularly on the narrow law, is not apportioned among estimation noise, regularization and earlier rows by this argument.
+
+### Why mixtures of earlier ways do not shift this regular limit
+
+First the value coefficients stay bounded and their consecutive differences vanish. Along any subsequential occupation limit the current and successor marginals agree by telescoping. For any function $v$ in the value span, the mean of $v(m)[v(m)-v(m')]$ is half the mean of the squared difference. A renewal contributes at least $\operatorname{Var}_F v/4$ to this last half-expectation. On nonconstant linear combinations of $m,u$ this is positive definite. The rate equation has a constant first column in the design and the mean differences vanish. Equivalently center $v$ at its occupation mean to remove the rate. This proves nonsingularity for every subsequential limiting value matrix. By compactness the inverses of the normalized matrices are eventually bounded. The raw increments are bounded, so the fitted coefficients change by $O(1/n)$. The same holds for the landing coefficients under the stated rank condition.
+
+Take a subsequential limiting occupation of $m,a$ and the slowly moving scalar $g$. The empirical sum of $\psi(g_i)(f(m_{i+1})-f(m_i))$ divided by $n$ tends to zero for any continuous $\psi,f$ by summation by parts. The predicted conditional law can replace each landing by bounded martingale convergence (use countable dense test functions). Thus conditional on almost every limiting $g$, the corresponding occupation is stationary. On the interior its state marginal is half the fresh law plus half its passive submeasure. It has no atoms there. Consequently ties at the limiting crossing carry no mass. The consistent landing fit and bounded value coefficients imply the signs away from the crossing agree with those above. Solving the stationarity identity yields precisely $M_t,L_t$, including the endpoint masses. This argument does not condition on the current coefficients as if independent of the latest arriving bit. The limiting overall moments are therefore mixtures over past clipped crossings. This remains true if the coefficients themselves have not yet been shown to converge.
+
+For completeness the following exact arithmetic certifies that the mixture iteration shrinks. Write $N(x,y,z)=\det[A(x),B(y),-R(z)]$, $D(x,y,z)=\det[A(x),B(y),C]$ and symmetrize each over the six permutations of its arguments. By multilinearity the ratio for any mixture is $\mathbb E N/\mathbb E D$ with three independent indices drawn from the **occupation measure on crossings**. This is just a product integral of three columns. No histories are drawn to use it. Each polynomial has degree at most four in each argument. On an interval $I$ use degree-four Bernstein coefficients on $I^3$. Their basis functions are nonnegative and sum to one. If every denominator coefficient is positive then the ratio is between the smallest and largest coefficient ratios for every mixture supported there.
+
+[belief_limit_certificate.py](belief_limit_certificate.py) performs only rational polynomial arithmetic. It expands integral monomials in this basis using $z^j=\sum_i {i\choose j}/{4\choose j}\,B_i^4(z)$ on the unit interval. Checked enclosures for the possible clipping intervals are
+$$
+ \begin{split}
+ [0,.8]&\longrightarrow[0,.45]\longrightarrow[.25,1/3]\longrightarrow[.30,.31],\\
+ [.2,.45]&\longrightarrow[.2,.4]\longrightarrow[.25,1/3]\longrightarrow[.27,.30].
+ \end{split}
+$$
+These constrain the set of subsequential limiting crossings. They do not constrain the transient path. Both final intervals map inside themselves. On each final box let $d_0$ be the least denominator coefficient and $B_0$ the largest absolute Bernstein coefficient of $\partial_x(N-vD)$ for $v$ at either end of the coefficient-ratio interval. This derivative uses the adjacent control-point difference times $4/|I|$. Symmetry handles the other two arguments. Compare a mixture with the point fixed crossing $t_*$ by subtracting $G(t_*)D$ in its numerator. The mean value bound gives gain difference at most $3B_0\sup|t-t_*|/d_0$. The map from positive gain to crossing has derivative magnitude $t(1-t)/[1+g(1-2t)]\le1/4$ there. The rational checks bound $3B_0/(4d_0)$ by $.2$ and $1/3$ respectively. Opposite signs of (30) at adjacent billionths bracket roots in $(.305350848,.305350849)$ and $(.282246839,.282246840)$. Every limiting crossing is therefore within a strict fraction of the largest limiting distance to the corresponding root. Compactness forces that distance to zero. This proves convergence on the stated regular event, not just local stability of an iteration with a fixed policy. The certificate also rules out another regular interior solution. The constant-$q$ law has no such rank guarantee.
+
+### What the belief read needs for the next write
+
+There are two different closure questions. A statistic sufficient to compute one scalar value at the current point need not reproduce the conditional law of observed pay and its own next value. For a fixed way, the weakest mean equation needs only the conditional expectation of pay plus next worth to agree in each merged cell, including its future recurrences. For a reusable state under an entire set of continuations, distributions over the requested rows matter. If different external histories induce different physical row laws despite the same retained belief, even exposing the whole fitted matrix to the critic need not close the actual process. The following positive results assume calibrated Gaussian linear facts, or refer explicitly just to the update map.
+
+**Two directions already break present variance.** Start with zero mean and either covariance
+$$
+             C_0=I_2,\qquad C_1=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+$$
+A previous observed cue determined which covariance is present. The current physical input is $e_1$. Both diagonal variances are identical. A compulsory direct noisy measurement $Y=\theta_1+\epsilon$ with unit Gaussian noise is followed by a paid use $a\theta_2-a^2/2$ at physical input $e_2$. The next mean read is $a=C_{21}Y/2$, the next variance in direction 2 is $1-C_{21}^2/2$, and the expected pay is $C_{21}^2/4$. Thus the value differs by $1/16$ and even the next uncertainty differs, for identical present mean, place and $x^TCx$. The first measurement distribution itself is identical. Independent repetition makes this a difference of average-pay biases at the measurement state. Both precisions fit one direction plus an isotropic baseline. With one nonzero known scalar input and the same known scales, the single variance does determine a one-dimensional covariance, so two directions are minimal on that understanding. A zero input or an unobserved scale can of course hide uncertainty earlier.
+
+**Exact linear Gaussian update.** Let $V$ have orthonormal columns spanning the current and all possible future input rows of interest, $x=Vf$. For one scalar answer, with measurement variance $R$ and isotropic drift $d$, put $p=V^Tm$, $G=V^TCV$, $C=A^{-1}$. The needed mean and covariance updates in this subspace are
+$$
+ p^+=p+\frac{G f}{R+f^TGf}(Y-f^Tp),\qquad
+ G_{\rm next}=G-\frac{G f f^T G}{R+f^TG f}+dI .
+$$
+The corresponding cross term at a later input $y$ is $y^TCx$, not determined by the two marginal variances. For several outputs with shared Gaussian shape, $p$ contains all needed projected mean columns. One needs the output covariance or its relevant contractions as well. If some columns predict the landing, retain their joint law with pay to the extent the write or future inputs use it. Known correlated covariance with a common ratio can be whitened as above. Unequal ratios, changing features or unknown correlated scales need more in general. Deterministic scale-learning auxiliaries that affect the update must themselves close under the reduction. The formulas do not turn guessed scales into an honest posterior.
+
+The full projected Gram is sufficient for this update and is sometimes necessary even just to continue reading worth. For instance a later compulsory physical cue can have a direction $f$ with support on the unit sphere in this subspace. A forced noisy scalar observation in that direction followed by the same quadratic use in that direction has conditional expected optimal pay $z^2/[2(z+R)]$ for $z=f^TGf$ and zero starting mean. This is strictly increasing for $z>0$. Thus two matrices represented by one recurrent summary before the cue must agree on every such quadratic form, and by polarization must agree on the entire block. This argument assumes the omitted matrix cannot later be consulted by another part of the recurrent state. If the actor retains the full matrix and the critic only takes a scalar input extracted from it each turn, the critic's current input still need not be a closed state. For a span of dimension $p_0$ the open positive definite family requires at least $p_0(p_0+1)/2$ continuous real coordinates for that stand-alone summary by invariance of domain. For a single given visit law with fewer uses this is not a universal minimum. In particular a read of a fixed scalar functional alone can cost much less.
+
+**The harmonic write needs information outside the future input span.** With three coordinates and one slot let $A$ be either $\operatorname{diag}(1,3/2,1)$ or $\operatorname{diag}(1,3,1)$. Only $x=e_1$ will ever appear. The means and the entire projected covariance agree. A unit-noise observation raises the first precision to two in both. In the first case the slot keeps that coordinate and its variance becomes $1/2$. In the second case the slot keeps coordinate two. Harmonic pooling replaces the first variance by $(1/2+1)/2=3/4$. There is no eigenvalue tie. Thus even the **whole exact future block** can fail to close when the approximating write itself consults other directions.
+
+There is a smaller exact description of the specified write when the future span is small. With $A=aI+B^TB$ retain the baseline, $R_B=BV$, and the slot Gram $H_B=BB^T$. Then
+$$
+       G=a^{-1}[I-R_B^T(aI+H_B)^{-1}R_B].
+$$
+The stack after an observation appends row $x^T/\sqrt R$ to $B$. Its projection appends $f^T/\sqrt R$ to $R_B$. Its Gram appends off-diagonal $R_B f/\sqrt R$ and diagonal $f^Tf/R$. The spectral rotation and rescaling of the rows are therefore known in slot coordinates. Apply those same left factors to the projected stack and its Gram, updating $a$ by the full-dimensional harmonic formula. The subsequent isotropic drift changes eigenvalues only. This uses $O(kp_0+k^2)$ numbers beyond means and scales for $k$ slots, or $O(kp_0+k)$ with orthogonal canonical slot rows since then $H_B$ is diagonal. It assumes ties are resolved in available slot coordinates. A convention consulting unrecorded physical coordinates may break closure. The ambient dimension in the harmonic formula must still be known. This is a sufficiency result for the compressed update. The true external row law and hence $h$ can still depend on forgotten distinctions as in (28).
+
+[BeliefReadLimit.lean](BeliefReadLimit.lean) checks the scalar residual reduction, the occupation cancellation, crossing sensitivity, the incompatible ordering and its unconditional price, the four-type moment equations, strict signs and price, and scalar covariance identities. The root and contraction inequalities are checked by exact rational polynomial arithmetic in [belief_limit_certificate.py](belief_limit_certificate.py). The occupation argument, probabilistic conclusions and matrix closure proof are by hand. I did not run a learning experiment.
