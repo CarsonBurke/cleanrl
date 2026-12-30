@@ -5267,3 +5267,17 @@ The first eleven readings hold .999614 of the mass. Each has two addresses. The 
 |2000|1495|40|1104|12.17|678|22.61|
 
 At 500 and 2000 that is 41.53 eights per life, one every 722 rows. The first arrived on average at row 517 and 540, the first decisive 3 in an 8 segment at 1173 and 1362. Every life had at least seven such segments. Local evidence is quick but opportunities are sparse. A learner allowed to pollute U with 3s can still survive. That is a different likelihood ratio, measured with the integrated word scores above. These observations do not attribute the entire loss to cutting the list.
+
+### A path as one entry
+
+The v1 implementation sums joins to existing groups with identical output, but still lists different group introductions. The optional NAMELESS_PATH build sums those too. For a column assign each self-entry to input or its fixed destination, and all nonself entries to their destinations. For bucket sizes $m_b$ and numbers of groups $h_b$, let $g=\sum_b h_b$. Each term is
+$$
+ F_{ng}(q)2^{-g}\prod_b {m_b\brace h_b}\prod_{b\ne\mathrm{input}} X_b^{h_b}.       \tag{226}
+$$
+Braces count set partitions. Multiply the column polynomials and one $X$ for start. Replace each monomial with exponents $a$ by $\prod_j(a_j-1)!/(\sum_j a_j)!$ and integrate q to get $Z$. This is the probability of the visited table in first-appearance addressing. An unseen edge has probability $Z(\mathrm{extended})/Z$, with one branch per current address and one new one. No repeated edge draws. The carried quantities suffice as current address, partial table, take counts per address and mass (birth only for bookkeeping). The columns remain coupled by q and the global addresses. Memory for the sparse polynomial can itself grow exponentially.
+
+Job 52179 with -DNAMELESS_PATH on the same checker had worst error $1.32\,10^{-16}$ against the enumeration, peak 877 versus 3,263. This equality concerns uncut word forecasts. Capping and taking the heaviest path instead of the heaviest group reading changes the actor. A hypothetical fresh source in its solve has one additional restaurant draw. The prototype retains unused v1 struct fields for compatibility. The cache is a speed shortcut with full-key equality.
+
+### 409. Predictions before the remaining calculations
+
+I predict the Laplace step alone violates the total variance identity, even with no uncertain state. I expect a logarithmic bill under a regular stationary law but a linear one on a changing sequence against even a fixed best logit. I expect no unique Gaussian prior and a representation cost from the squash on leaky. Which of these dominates in a run is open.

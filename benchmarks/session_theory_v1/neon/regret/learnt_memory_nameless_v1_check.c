@@ -178,6 +178,9 @@ int main(void) {
   for (int i = 0; i < 6; i++)
     test(streams[i], LEN);
   printf("records=631 leaves=%ld checks=%ld worst=%.5Lg peak=%d\n", leaves, checks, err, top);
+#ifdef NAMELESS_PATH
+  release_path_cache();
+#endif
   free(buf);
   free(R);
 }

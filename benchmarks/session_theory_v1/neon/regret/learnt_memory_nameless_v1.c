@@ -510,6 +510,8 @@ static void facts(const rd *x, const double *nk, const double *n1, int n, double
 
 #ifdef NAMELESS_AUDIT
 #include "learnt_memory_nameless_v1_audit.h"
+#elif defined(NAMELESS_PATH)
+#include "learnt_memory_nameless_path_v1.h"
 #endif
 static int compare_loss(const void *a, const void *b) {
   double d = *(const double *)a - *(const double *)b;
@@ -755,6 +757,9 @@ int main(int argc, char **argv) {
            "always take %.3f | lives one act only %d\n",
            "UHL"[i], br[i] / b, 2000 * bl[i] / L / T, bd[i] / br[i], shut[i] / br[i], open1[i] / br[i], lk[i]);
   }
+#ifdef NAMELESS_PATH
+  release_path_cache();
+#endif
   free(buf);
   free(fin);
   free(R);
