@@ -13,7 +13,7 @@ out, a narrow one near its centre, where this becomes the first-order rule; noth
 Why: rules reading only derivatives at the centre can lock while the belief is wide (411, 413, 419). Known limit: one Gaussian
 that starts exactly on a symmetric point still loses linearly (412). F = 0: starts as in v6, only the word readouts' means
 differ. F > 0: off-centre as in v7, spread split into F between the starts' means and 1-F inside; in v7 that was worse. No guarantee is known for many weights. The reply is learnt like any word (v6).
-gcc -O3 -march=native -fopenmp-simd -o belief_points_v9 belief_points_v9.c -lm
+gcc -O3 -march=native -ffast-math -fno-finite-math-only -fopenmp-simd -o belief_points_v9 belief_points_v9.c -lm
 belief_points_v9 STREAM D MA SA S1 M ROWS LIVES L0 B0 NB SA2 F Q   (starts as v3: range B0 2^(i mod NB), map spread SA or SA2) */
 #include <math.h>
 #include <stdint.h>
@@ -21,6 +21,10 @@ belief_points_v9 STREAM D MA SA S1 M ROWS LIVES L0 B0 NB SA2 F Q   (starts as v3
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#pragma omp declare simd notinbranch
+extern double exp(double);
+#pragma omp declare simd notinbranch
+extern double log(double);
 #define W 9
 #define NT 12
 #define WT (W + 4)
@@ -75,8 +79,12 @@ static double step(bel *b, int o, int k0, int K, int y) {
       for (int k = 0; k < K; k++) { double dg = S[k][k]; for (int l = 0; l <= k; l++) { double t = S[k][l]; for (int j = 0; j < l; j++) t -= S[k][j] * S[l][j]; S[k][l] = k == l ? (t > 1e-13 * dg && t > 1e-300 ? sqrt(t) : 0) : S[l][l] > 0 ? t / S[l][l] : 0; }
         for (int a = 0; a < d2; a++) { double t = T[k][a]; for (int j = 0; j < k; j++) t -= S[k][j] * g[a * K + j]; g[a * K + k] = S[k][k] > 0 ? t / S[k][k] : 0; } }
       const double *ro = K == KX ? RO[q] : RO2[q];
-      for (int e = 0; e < 2 * K; e++) { const double *r = ro + (e >> 1) * K, sg = e & 1 ? -sc : sc; double z[KX], m = -INFINITY, t = 0; for (int k = 0; k < K; k++) { double c = zb[k]; for (int j = 0; j <= k; j++) c += S[k][j] * r[j] * sg; z[k] = c; if (c > m) m = c; }
-        for (int k = 0; k < K; k++) t += exp(z[k] - m); lw[q][e] = z[y] - m - log(t); if (lw[q][e] > mx) mx = lw[q][e]; } }
+      double z[KX][EX], m[EX], t[EX] = {0}; const int E = 2 * K;
+      for (int k = 0; k < K; k++) for (int e = 0; e < K; e++) { double c = 0; for (int j = 0; j <= k; j++) c += S[k][j] * ro[e * K + j]; z[k][2 * e] = zb[k] + sc * c; z[k][2 * e + 1] = zb[k] - sc * c; }
+      for (int e = 0; e < E; e++) m[e] = z[0][e]; for (int k = 1; k < K; k++) SIMD for (int e = 0; e < E; e++) m[e] = m[e] > z[k][e] ? m[e] : z[k][e];
+      for (int k = 0; k < K; k++) SIMD for (int e = 0; e < E; e++) t[e] += exp(z[k][e] - m[e]);
+      SIMD for (int e = 0; e < E; e++) lw[q][e] = z[y][e] - m[e] - log(t[e]);
+      for (int e = 0; e < E; e++) if (lw[q][e] > mx) mx = lw[q][e]; }
     double tot = 0; for (int q = 0; q < Q; q++) for (int e = 0; e < 2 * K; e++) tot += lw[q][e] = exp(lw[q][e] - mx); lpy = mx + log(tot / (Q * 2 * K));
     for (int q = 0; q < Q; q++) { const double *ro = K == KX ? RO[q] : RO2[q], *g = G[q]; double w0 = 0, e1[KX] = {0}, E2[KX][KX] = {{0}}, xi[NS];
       for (int e = 0; e < 2 * K; e++) { double w = lw[q][e] / tot, sg = e & 1 ? -sc : sc; const double *r = ro + (e >> 1) * K; w0 += w; for (int j = 0; j < K; j++) { e1[j] += w * sg * r[j]; for (int l = 0; l < K; l++) E2[j][l] += w * K * r[j] * r[l]; } }
