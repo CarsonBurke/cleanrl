@@ -5105,12 +5105,14 @@ E_b[max_α α(θ)] − H(b) = (E_b[max_α α(θ)] − V*(b)) + (V*(b) − H(b)).
 - In a stationary stream with one precision J for all moments, J ≤ step(J) + row stays a convex demand: no false rests. There the writer is "exact Bayes on the row, then keep the share U", the same U always, not free a and b.
 - 510's false rest in bits stays when the bits really written are charged, not only the bits about the state (for a budget large enough).
 
-**513. The keep-or-fade rule from the one objective.** (Neon, NOTES_AGENT §53, `PrecisionRoomRuleAudit.lean`, rechecked; one-direction form checked by the lead; Astra's red team pending.) In 508's setting, ν_t the price of room, G_t the step of the smoother from t+1 back to t:
+**513. The keep-or-fade rule from the one objective.** (Neon, NOTES_AGENT §53, `PrecisionRoomRuleAudit.lean`, rechecked; one-direction form checked by the lead; corrected after Astra's red team.) In 508's setting, ν_t the price of room, G_t the step of the smoother from t+1 back to t:
 - Worth of precision now: M_t = J_t⁻¹H'HJ_t⁻¹ + G_t Λ_{t+1} G_t', with Λ_{t+1} the later worth NET of the later price of room. A direction that will be dropped later sends nothing back, which is what 507 lacked.
 - Directions that do not mix: keep precision √(h_i/(ν − l_i)), h_i what the read uses now, l_i the net later worth, held between "nothing kept" and "all that Bayes gives"; one root for ν. No rate.
 - Without the future at hand: in a stationary stream the worth is the same sum run forward, M ← V + G Λ G', from own rows, no replay. That this settles is not shown; for streams that change it is not causal.
 - Cost: a row O(kD) with k the directions really kept; setting the shares O(D³) if all commute, else a small convex program each time.
-- Why the lead's climbs stuck: a writer with a missing direction has zero slope there although precision in it would pay. So move the precision itself (J − P) and take the writer from its root.
+- Why the lead's climbs stuck: a writer with a missing direction has zero slope there although precision in it would pay. So move the precision itself (J − P), in any allowed direction. (Astra: zero slope of a cut-down writer rules out the best, but does not by itself prove a false rest.)
+- The writer for a wanted J is NOT the root of J − P laid on the mean belief plus unit noise, as §53 had it (row x plus unit noise, J = 2 wanted: it gives 6/5). It is 511's: with L = √(X − E), X − J⁻¹ = L U L, whiten the mean by L and in the axes of U write √u of it plus √(1−u) of fresh noise. (Astra; checked by the lead.)
+- The root for ν may be a whole interval, room may be left over, and with the later worth held fixed the shares solve the straightened problem only, to be repeated.
 
 **514. What the precision count may cost against bits.** (Astra, by hand; checked by the lead.) Room of R bits about the state at each cut. The largest precision budget that never passes R bits is ρ = D(2^(2R/D) − 1). With it the best of 508 has total squared loss at most 2^(2R)/(1+ρ) times the best at R bits, and this is reached: D things seen exactly, only one ever scored. In numbers: 8 times at D = 2, R = 4; 216 times at D = 6, R = 6.
 - The other way there is no loss: if a competitor's memory fits the same precision budget, 508's best is at least as good.
