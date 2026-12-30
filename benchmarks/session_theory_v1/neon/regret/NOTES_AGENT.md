@@ -760,6 +760,53 @@ Remaining constants: budget `K ∈ {2,3,4}`, `d0_birth = 1e-3`, `d_max = 2.0`, `
   5. Older `354` memory birth/clip constants (`psi_0=0`, `±30`, `I_2`, `0.25` damping) — replaceable by `alike_clean`.
   6. Deterministic lowest-index tie-break (`NOSTART` stays `0%` without first variation).
 
+---
+
+## 15. Design, Cost & Self-Critique: First Acting One-Life HalfCheetah Agent (`3a1e5d56`, `284d164c` — No Run Yet)
+
+### 15.1 One-Page Design (Revised After Self-Critique; `K=1` Belief + `(131)` Worth, Updating Every Row)
+
+1. **Kept state $s_t = (o_t, \kappa_t) \in \mathbb{R}^{18}$:**
+   - Physical observation $o_t \in \mathbb{R}^{17}$ plus **1 hand-picked belief summary scalar $\kappa_t$** (Astra is on learning it; global sharpness $\log(v_{\text{bg}}/\bar{v}_{\text{sl}})$ was cut after self-critique flagged it as an uncontrollable age clock per item 45):
+     $$\kappa_t = \log\!\left(1 + \frac{1}{18}\operatorname{tr}\big(J(m_t; o_t, a=0)\, C_t\, J(m_t; o_t, a=0)'\big)\right).$$
+   - Changes every row from both $o_t \to o_{t+1}$ and $C_t \to C_{t+1}$; still explicitly hand-picked, blind to nonzero-torque doubt (50) and covariance alignment (53).
+
+2. **Facts (ONE shared `K=1` network, NO rare explanations):**
+   - Exact `K=1` direct-$l$ memory (`direct_l_scales_v2.py` / `hc_diag_v1.py k1`: `H = 64` tanh MLP with linear skip, `r = 18` slots [or `64`], per-head base noise `v_obs`, `Q = 5` averaged precision, zero caps/bonuses/noise).
+   - **Shared across beliefs (379):** Physical targets $(\Delta o_t \in \mathbb{R}^{17}, r_t \in \mathbb{R})$ read ONLY $(o_t, a_t, 1)$ (`D = 24`); summary landing $\Delta\kappa_t \in \mathbb{R}$ shares hidden units $h(o_t, a_t)$ plus a linear skip on $\kappa_t$ (`G = 19`, `P = 19·24 + 64·24 + 19·64 + 1 = 3,209` weights under one $A_t = a_t I + B_t' B_t$).
+   - On 1,000-step truncation resets (`t = 999 → 1000`), update only the pay head on the fact net; include the reset transition in `(131)` so the continuing life recurs through the start law $\nu$ ($\lambda = 1/1000$).
+
+3. **Worth — `(131)` average-pay solve on actual rows & actual acts, NO discount:**
+   - Linear in fixed stationary features $\phi(s) \in \mathbb{R}^{128}$: `arcsinh(o)` (17; linear near 0 for pitch/height, log-scaled for large velocities — replaces `o/10` after self-critique), `κ_t` (1), and `110` fixed unit-Gaussian random `tanh(W_rf [arcsinh(o), κ] + b_rf)` features.
+   - Exact accumulating `(131)` LSTD: $M_t = \lambda_0 \operatorname{diag}(0, I_{128}) + \sum_{i<t} [1, \phi_i]'[1, \phi_i - \phi_{i+1}]$, $b_t = \sum_{i<t} r_i [1, \phi_i]'$, $[\hat\rho_t, w_t]' = M_t^{-1} b_t$ (unpenalized intercept $\implies$ bit-exact pay-shift invariance).
+   - Solved directly via `np.linalg.solve` (with `lstsq` fallback if singular; Sherman-Morrison dropped after self-critique flagged blowup on nonsymmetric $M_t$) every row for `t < 200` and every 10 rows thereafter (`~0.015 ms/row` amortized).
+
+4. **Act — 1-step max under pay + worth of mean landing, NO noise/bonuses/caps:**
+   - $a_t = \arg\max_{a \in [-1,1]^6} F_t(a)$ with $F_t(a) = \hat r(o_t, a) + w_t' \phi(o_t + \widehat{\Delta o}(o_t, a),\, \kappa_t + \widehat{\Delta\kappa}(o_t, \kappa_t, a))$.
+   - **Optimization:** 14 deterministic starts (`0`, `a_{t-1}`, `±e_1..±e_6`) × 10 batched steps of projected gradient ascent (Barzilai-Borwein + backtracking) on `[-1, 1]^6`.
+   - **Where the model has never been & `379` lock (`worth_on_belief_v2.py`: 14/400 unforced lives lock at unknown, mean 361 v myopic 283):**
+     - *OOD exploitation:* early `w_t` and linear-skip extrapolation slam $a_t$ into extreme box corners (`{-1,+1}^6`), risking delusion surfing or flipping onto its back.
+     - *How a `379` lock shows on HalfCheetah (note: overclaim and `L_err` BOTH vanish in a lock, item 21!):* (i) **lived vs untested doubt gap** — lived `u_lived = tr(J(o_t, a_t) C_t J')` collapses while box doubt `u_box = mean_{±e_i} tr(J(o_t, a) C_t J')` at the *same* lived postures stays `> 5–10×` larger (item 50); (ii) **act/posture collapse** — episode `std(a_t) < 0.1` or inverted pitch `|o_1| > 1.5` for `> 80%` of turns with flat/negative pay; (iii) **delusion surfing** shows early (rows 2k–5k) as persistent positive overclaim $F_t(a_t) - (r_t + h_t(s_{t+1})) \gg 0$ and `|a_j| > .99` corner saturation `> 80%`. Detecting probabilistic locks (like `14/400`) requires multi-seed reporting (median, mean, worst life), not seed 1 alone.
+
+5. **Corrected cost per row for ONE life (`E = 1`, single-threaded CPU BLAS/LAPACK):**
+   - Previous `7–14 ms/row` (`hc_diag_v1 K=2`) was FP64 GPU cuSOLVER Cholesky/sync overhead (`merge 56.5%`, `branches 26.8%`); GPU `K=1` was `16.8 ms/step`.
+   - **Exact single-life CPU cost** (audited by adversary — initial estimate was 2–3× too low due to missing 2× MAC factor, `Q_perp`, `Gp`, `J_0 U'`, and 14×10 act-search dispatch):
+     - **`r = 18` (`r+G = 37`, `~16.5M` FLOPs GEMM):** `K=1` projections/rotation `~0.9–1.2 ms` (or `~0.5–0.7 ms` in FP32 GEMM) + LAPACK `eigh(37)/chol(19)` `0.12 ms` + act search `0.35–0.6 ms` + env `0.05 ms` + `(131)` `0.02 ms` $\implies$ **`~1.5–2.0 ms/row`** (`~1.0–1.3 ms/row` with FP32 basis GEMMs) $\implies$ **2-minute run reaches `~60k–100k` rows** (`60–100` episodes).
+     - **`r = 64` (`r+G = 83`, `~65M` FLOPs GEMM):** basis rotation `Q_top' U_til` (`35M` FLOPs) + projections dominate (`~3.5–4.5 ms`) + `eigh(83)` `0.3 ms` + rest `0.6 ms` $\implies$ **`~4.5–5.5 ms/row`** $\implies$ **2-minute run reaches `~22k–26k` rows**.
+     - *Dominant cost:* `r × P` basis projections/rotations (`~60–75%`) and 14×10 act search (`~20–25%`).
+
+6. **Baselines & tightened drop criteria (before any run):**
+   - **Baselines at equal rows (`100k` at `r=18` / `50k` at `r=64`, all rows counted):** random `U([-1,1]^6)` (`~ -280/ep`); own ablations myopic (`h_t ≡ 0`) and `o`-only `(131)`; item `34` single-life baselines: `natural_v2/v5` median **`184k` at 50k / `474k` at 100k (`6,060/ep` late)**, repo `TD7` **`110k` at 50k / `603k–618k` at 100k (`11,000–11,500/ep` late)**.
+   - **Drop the design (no tuning!) if:** (a) last-10-ep mean return **`< +1,500 / ep`** (`< 25%` of `natural_v5`, tightened from `+500` after self-critique caught crippled-lock pass) OR fails to beat myopic `h_t ≡ 0` by `> +200 / ep`; OR (b) overclaim stays `> 50%` of `|h_t|` span or `L_err/L0_err > 0.50` past row 10k; OR (c) drop hand-picked `κ_t` if `(o, κ)` loses to `o`-only `(131)` by `> 15%`.
+
+### 15.2 Adversarial Self-Critique (Unresolved Flaws Left Open Before Running)
+An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes adopted above: cut clock `κ_{t,1}`, replaced `o/10` with `arcsinh(o)`, cut Sherman-Morrison, corrected `2–3×` FLOP undercount, tightened drop bar to `+1,500/ep`, added `u_box/u_lived` lock detection. **Five serious flaws remain UNRESOLVED by design:**
+1. **Mean-landing greedy max erases learning value (items 49, 57):** Evaluating `φ` at the mean landing drops `½ V_mm` and `½ KCK':V_xx + KC:V_xθ`, leaving only first-order `∂h/∂κ · Δκ̂` (whose sign is arbitrary in general).
+2. **`(131)` loses its proof guarantees in continuous 19-D:** Non-tabular LSTD has no `G_t ≥ 0` monotonicity; unweighted `∑_{i<t}` permanently mixes early bad flailing/back-crawl rows into `w_t` (26); periodic reset every 1,000 steps violates `P_{sa} ≥ 2λν` and amplifies LSTD bias `~1000×`; 110 random `tanh` features smear contact/flip cliffs.
+3. **Hand-picked `κ_t` is still blind and leaks into physics:** `J_0` at `a=0` ignores nonzero-torque uncertainty (50) and covariance alignment (53); a linear skip on `κ_t` cannot fit `ΔL = -L²/(σ²+L)`; sharing `W_1` and `A_t` with `Δκ` injects nonstationary `κ` drift into physical slots.
+4. **Remaining hand-set dials:** `λ_0`, `W_rf, b_rf`, 14 starts (`±e_i` misses coupled multi-joint corners), and `K=1` births (`l_0, w1_init, v_obs, r, Q`).
+5. **Zero-noise exposure failure (378, 379):** Without forced offers or variation, `378`'s `αt` exposure premise fails; back-crawl or timid-gait locks will happen on a fraction of lives that seed 1 alone cannot measure.
+
 
 
 
