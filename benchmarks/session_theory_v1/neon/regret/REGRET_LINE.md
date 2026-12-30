@@ -3967,6 +3967,8 @@ Nearly every start gets close. So 390's "moves to a poor peak and stays" is wron
 - No life of 192 locks, worst loss 87, all find the right coins. Astra's prediction (under 384 bits on every life) and mine (loss under 50) both held. Seeds 2 and 3 are there because the claim is about every life.
 - *Why the lock goes.* That passing keeps the content is one fact for all contents, so passes at bad and unknown teach what passing at good does. Nothing makes the agent try it.
 - *What is assumed.* 384's body lies inside the class. That is why it works this well, and most bodies do not: an effect that depends on the present content (a count, a toggle, a position) is outside. Cost doubles with each symbol seen. Acting uses one reading, not the whole posterior.
+- *Exact and not exact (Astra).* The forecast posterior is exact up to arithmetic. Acting is approximate even given the right coins: transitions times .999999, few improvement steps, periodic solves.
+- *Price outside the class (Astra, by hand, rechecked by the lead).* A hidden bit flips on X and is reported and reset otherwise, each with chance 1/2. Under any choice of coins further X's change nothing, so the best reading loses H2(1/3)/4 = .2296 bits per row for ever. Bits, not pay.
 - *Form.* Keep-or-overwrite per symbol is the form of a gate in a recurrent net. Here the gate is a belief settled by evidence within one life, with no gradient and no step size. An observation about form, not a claim about large models.
 
 **392. On HalfCheetah learnt features carry worth that random ones do not; the agent's own facts at the chosen act now fail (Neon, `hc_learnt_feat_v1.py`, jobs 51804-51807, 51819, 51820; returns checked against the logs).**
