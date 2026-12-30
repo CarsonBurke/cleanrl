@@ -4016,8 +4016,8 @@ How much of 391's success is its class? Yardstick: v5's general memory (any link
 | 500 | .971 | .0035 | .0100 | .86 |
 | 1,000 | .986 | .0017 | .0050 | .43 |
 
-  So the lock opens after about 500 informative passes at each of the other two, with nothing making the agent try pass at good. (Astra's .973 also counts one set that fixes good but not the rest.)
-- *Price.* If good alone were the exception and never tried, this prior would be sure and wrong. No prior avoids that; it can only say how likely such bodies are.
+  Letting the pass's effect on all three contents move together (Astra; recomputed), the take threshold at good is 1.53 / 1.08 / 1.01 / .97 / .88 at n = 100 / 300 / 400 / 500 / 1,000; below 1 means some passes. So the lock opens between 400 and 500 informative passes at each of the other two, with nothing making the agent try pass at good. The contents' names are taken as known, and the acts come from posterior means, not from a full Bayes solve. (Astra's .973 also counts one set that fixes good but not the rest.)
+- *Price.* If good alone is the exception, passes elsewhere make this prior surer of the wrong thing. That need not cost for ever: being sure that pass keeps good makes pass recur there, and then it is seen. The lasting loss can come the other way, when borrowed evidence shuts an act that is in fact good. In bits an exceptional symbol costs order K^2 log T more (Astra, by hand).
 
 **395. Live HalfCheetah agent with learnt features: better than 385, still worse than doing nothing (Neon, `hc_test_ab_v1.py`, jobs 51835-51837, 51842, 51843; checked against the logs; zero-act runs by the lead).**
 *A bar that was missing.* Zero torque returns 0 (8 seeds, -1.4 to 1.0). Random acts return -266, much of it the price of effort. "Above random" in 385, 388 and 392 is therefore a low bar, and 0 is the one to beat. 392's +247 and +330 with the true one-row body pass it.
