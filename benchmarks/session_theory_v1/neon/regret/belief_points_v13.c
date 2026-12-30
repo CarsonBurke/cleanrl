@@ -137,7 +137,7 @@ static double step(bel *b, int o, int k0, int K, int y) {
   for (int i = 0; i < D; i++) for (int l = 0; l < D; l++) P[i * N + l] = CM[i][l];
   return lpy;
 }
-static double CUT = 0; static long steps;
+static double CUT = 0, at0, tr0; static long steps; static int SW = -1;
 static double learn(bel *B, int M, int o, int k0, int K, int y) {
   double z0 = -INFINITY, z1 = -INFINITY;
   double top = -INFINITY; for (int i = 0; i < M; i++) top = top > B[i].lw ? top : B[i].lw;
@@ -152,7 +152,7 @@ int main(int c, char **v) {
   if (RU > 8 || RW > 8 || RR > 8 || 2 * RW * (W - 1) > EX) return 2; lengths(RU, D, RAD[0], RWT[0]); lengths(RW, W - 1, RAD[1], RWT[1]); lengths(RR, 1, RAD[2], RWT[2]);
   n1 = D * D + D; n2 = D + 1; N = D + NT * n1 + WT * n2; int nm = D + n1 + W * n2; if (N > NN || nm > NS || Q > QX || Q < 4 * D || 2 * D * RU * Q > PX || Q % 2 || D > 16) return 2; if (T > h[1]) T = h[1]; if (L0 + Lv > h[0]) Lv = h[0] - L0; points(D);
   bel *B = malloc(M * sizeof *B); for (int i = 0; i < M; i++) { B[i].x = malloc(8 * N); B[i].P = malloc(8L * N * N); }
-  const long MK[] = {1000, 3000, 10000, 20000}; clock_t t0 = clock(); const char *nam = strrchr(v[1], '/');
+  const long MK[] = {3000, 10000, 13000, 20000}; clock_t t0 = clock(); const char *nam = strrchr(v[1], '/');
   for (int l = L0; l < L0 + Lv; l++) {
     S_[0] = 0x9E3779B97F4A7C15ull * (l + 1); S_[1] = S_[0] ^ 0xD1B54A32D192ED03ull; for (int i = 0; i < 50; i++) rnd();
     for (int i = 0; i < M; i++) { SA = SA2 > 0 && i / NB % 2 ? SA2 : SA0; birth(&B[i]); B[i].B = B0 * (1 << i % NB); } double bits = 0; int m = 0, last = -1, pass = 1;
@@ -161,6 +161,10 @@ int main(int c, char **v) {
       if (t == PR && pass < PN) { pass++; t = -1; last = -1; for (int i = 0; i < M; i++) { SA = SA2 > 0 && i / NB % 2 ? SA2 : SA0; widths(&B[i]); } continue; }
       if (A) lp += learn(B, M, last, 0, W, w[q]); else learn(B, M, last, 0, 0, 0);
       lp += learn(B, M, A ? w[q] : W, W + 2 * A, 2, R); last = W + 1 + R; if (pass == 1 || t >= PR) bits += (tl[q] - lp) / M_LN2;
+      if (getenv("SWAP") && t + 1 == atol(getenv("SWAPAT"))) { int j = 0; for (int i = 0; i < M; i++) if (B[i].lw > B[j].lw) j = i; char fn[512]; snprintf(fn, sizeof fn, "%s_l%d.bin", getenv("SWAP"), l); FILE *g = fopen(fn, "rb"); int n = N - D; double *z = malloc(8L * n * n), e = 0; if (!g || fread(z, 8, (long)n * n, g) != (size_t)((long)n * n)) return 3; fclose(g);
+        for (int i = 0; i < D; i++) for (int k = D; k < N; k++) B[j].P[i * N + k] = B[j].P[k * N + i] = 0; for (int i = 0; i < n; i++) for (int k = 0; k < n; k++) { double *q = &B[j].P[(D + i) * N + D + k]; e += fabs(*q - z[i * n + k]); *q = z[i * n + k]; } printf(" [widths of version %d replaced at row %ld, mean change %.3g]", j, t + 1, e / n / n); free(z); SW = j; at0 = B[j].lw; tr0 = -tl[q]; }   /* a causal test, never part of the learner */
+      if (getenv("DUMP") && t % 100 == 0) { static FILE *g; if (!t) { char fn[512]; snprintf(fn, sizeof fn, "%s_path_l%d.bin", getenv("DUMP"), l); g = fopen(fn, "wb"); } for (int i = 0; i < M; i++) fwrite(B[i].x, 8, N, g); if (t + 100 >= T) { for (int i = 0; i < M; i++) fwrite(&B[i].lw, 8, 1, g); fclose(g); } }   /* the way of every version, for measurement */
+      tr0 += tl[q]; if (SW >= 0 && (t + 1) % 5000 == 0 && t + 1 > atol(getenv("SWAPAT"))) printf(" {version %d alone since: %.1f}", SW, (tr0 - (B[SW].lw - at0)) / M_LN2);
       if (m < 4 && t + 1 == MK[m] && (pass == 1 || t >= PR)) { printf(" %.1f", bits); m++; } }
     if (getenv("DUMP")) { int j = 0; for (int i = 0; i < M; i++) if (B[i].lw > B[j].lw) j = i; char fn[512]; snprintf(fn, sizeof fn, "%s_l%d.bin", getenv("DUMP"), l); FILE *g = fopen(fn, "wb"); double hd[4] = {N, D, B[j].B, T}; fwrite(hd, 8, 4, g); fwrite(B[j].x, 8, N, g); fwrite(B[j].P, 8, (long)N * N, g); fclose(g); }   /* the leading version, for measurement */
     double mx = -INFINITY, z = 0; for (int i = 0; i < M; i++) if (B[i].lw > mx) mx = B[i].lw; for (int i = 0; i < M; i++) z += exp(B[i].lw - mx); printf(" | weight"); for (int i = 0; i < M; i++) printf(" %.2f", exp(B[i].lw - mx) / z); printf(" | versions carried %.2f | %.0f us/row\n", steps / 2.0 / T / (l - L0 + 1), 1e6 * (clock() - t0) / CLOCKS_PER_SEC / (l - L0 + 1) / T); fflush(stdout);
