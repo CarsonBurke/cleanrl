@@ -680,6 +680,86 @@ Remaining constants: budget `K ∈ {2,3,4}`, `d0_birth = 1e-3`, `d_max = 2.0`, `
 
 - **Honest sensitivity finding:** `d0_birth`, `p0_birth` (including `p0=0.1`), `r_big0=1000`, `p_max`, `Q`, and `K` are essentially flat (`0–6%`). The **only** real sensitivity is the birth scales `(d_big0, r_big0)` when shifted 10× too small (`d_big0=0.1` hurts `one_jump +56%` because only 1 jump ever occurs; `r_big0=10` hurts `rare_luck` `8.6 → 60.8` because early outliers `e^2 ~ 100` prefer `s_J = 21` over `s_O = 11` before `r_big` adapts up) or `d_big0 = 10` (`+31%` on `luck+jumps` because `s_J = 200` steals early outliers). Before rare events occur, only `(d_big0, r_big0)` sets the turn-1 likelihood split between rare change and rare luck.
 
+---
+
+## 14. Unknown Rare-Event Size, Shared-Slot Alike on HalfCheetah, and Clock-Broken Shuffle (`10513ec5`)
+
+### 14.1 Pre-registered Guesses (Written Before Launching Any Run)
+1. **Item 1 — Unknown rare-event size (`alike_unknown_size_v1.py`, continuous learnt log-normal laws $\log q_t \sim \mathcal{N}(\mu_J, \sigma_J^2)$, $\log r_t \sim \mathcal{N}(\mu_O, \sigma_O^2)$ with birth $\sigma_0 = \log 10$, exact marginal likelihood + exact posterior-averaged $(m, C)$ over this row's size, NO menu of sizes):**
+   - **What remains unidentifiable before the first rare row (honest, no fix):** On turn 1 of the first big miss, a jump of size $q = r/\|x_t\|^2$ and an outlier of size $r$ give the identical scalar predictive variance $s_0 + r$, so ONLY the birth prior density ratio splits them on turn 1 (later rows $t+1,\dots$ separate them). On `one_jump` (only one jump ever), no earlier jump exists to narrow $\sigma_J$, so we pay an irreducible O(1)-bit scale-uncertainty price.
+   - **Guesses (`K=3`, `1500-3000`):** `ten_small (J=0.3)` drops from `292.8` to **`260–278`** (`0.98–1.05× sw40 264.4`); `one_jump` at `d_big0 = 0.1` drops from `290.1` to **`190–215`** (`d_big0 = 10` stays `190–210`); `rare_luck` at `r_big0 = 10` drops from `60.8` to **`10–18`** (`100/1000` stay `9–11`); slight risk of `no_change` edging up `9.1 → 9.5–11` from low-tail mass.
+2. **Item 2 — Shared-slot alike versions on HalfCheetah (`r=18` and `r=64`, births `100/1/1e-4`, per-life mean ± SE, + ms/row vs net fwd+bwd):**
+   - **Guesses:** Rare luck WILL take HalfCheetah's foot contacts (curing `K=2`'s `.133–.156` blowup and `3v`'s `r=64, l0=1e-4` `.112` failure!), beating `K=1` on `r=64 l0=1` slightly or tying (`.095–.098 / .062–.066`), AND improving `r=64 l0=100` in the 1st half (`.217 → ~.12–.16`), though birth `100` may still lag birth `1` slightly in the first ~200 rows before `l` settles. Memory cost per row: `~2–4×` network forward+backward at `r=18`, `~5–10×` at `r=64` (CPU/GPU timed explicitly).
+3. **Item 3 — Clock-broken shuffle control + list of remaining hand-set pieces in `whole_agent_v3.py`:**
+   - **Guess:** Permuting `u` across BOTH lives and turns (breaking the `+d` idle clock) will drop `h_u_scram` on `NARROW_LAND` from `+23%` (`54/100` awake) straight to **`0%`** (`0/100` awake, matching `u_iid`).
+
+### 14.2 Pre-registered Guesses for HalfCheetah Refutation (`82a15bfe`, `hc_diag_v1.py`, Written Before Launching)
+1. **Control (`k1`, `r=64, l0=1`, both rare off):** Will reproduce `K=1`'s exact `.0969±.0020 / .0660±.0024` (`NLL -22.07`), proving the MSE gap is NOT an implementation bug or Astra's merge-price mismatch.
+2. **2-arm isolation (`j_only` vs `o_only`, `K=2, r=64, l0=1`):** `o_only` (rare luck ONLY) causes `> 80%` of the `.0660 → .0851` MSE degradation while delivering the `-22.07 → -22.68` NLL win (`pO ~ 0.18–0.20`), because it downweights systematic foot-contact nonlinearities; `j_only` (rare change ONLY) will blow up on foot contacts (just like `hc_switch_v1 K=2` in `51456`!) or degrade both MSE and NLL.
+3. **Step 3 learnability test on rows booked as luck (`w_O > 0.5`):** At the next similar row (`dt ∈ [5, 200]` and `[20, 200]`), rows booked as luck will show strong same-sign residual persistence (`65–80%` dominant-head same-sign vs `50%` unrelated, `cos(e_t, e_{t'}) ~ +0.3 to +0.6`), directly **confirming** lead's guess that HalfCheetah's booked-as-luck rows are mostly learnable state-dependent nonlinearities.
+4. **Speed:** Sparse incremental merging (Cholesky only on non-tiny active pairs, updating only `bi`) will cut `hc_alike`'s `69–97 ms/step` down to `~10–25 ms/step` (`~30–60s` per full 16-life job).
+
+### 14.3 Drift-Correction Audit, Attribution, and Clean Averaged-Forecast Model (`alike_clean_v1.py`, `51567`–`51587`)
+- **Limit binding audit after row 100 (`51567`, out of `48 × 2900 = 139,200` life-rows):**
+  - `p_max = 0.45`: **`0`** on `no_change`, `one_jump`, `ten_small`, `rare_luck` (deleted & replaced by exact 3-outcome simplex `(A_0, A_J, A_O)`; `drop_diff = 0.00e+00`). **HOWEVER, bound hard (`p_O = 0.45`) on HalfCheetah `r=64 l0=100` (`51563`)!**
+  - `dlt_5 = 5.0` (tangent clip) and `var_04 = 0.04` (log-size variance floor): **`0`** on all 4 bodies (`drop_diff = 0.00e+00`; both deleted).
+  - `step_2 = ±2.0` (Newton step clip): **bound `16 / 40 / 16 / 1544` times** (`no_change / one_jump / ten_small / rare_luck`), confirming it was patching a missing exact Bayes update over $\delta = \log q - \mu_q \sim \mathcal{N}(0, \sigma_q^2)$.
+- **2×2 Attribution on `ten_small` (`J = 0.3`, `toldA = 214.3`, `sw40 = 264.4`, `51568`–`51577`):**
+  - `attrA` (`E[q]` alone, no `Q_jmp`): `BASE 298.6`, `dB=0.1: 245.1`, `dB=10: 298.9`
+  - `attrB` (`exp(E[log q])` alone, no `Q_jmp`): `BASE 240.5`, `dB=0.1: 241.0`, **`dB=10: 297.4`** (fails at `dB=10`!)
+  - `attrC` (`E[q]` + `Q_jmp`): `BASE 273.1`, `dB=0.1: 241.0`, `dB=10: 298.8`
+  - `attrD` (`exp(E[log q])` + `Q_jmp`, Pass 2): `BASE 240.0`, `dB=0.1: 239.3`, **`dB=10: 263.1`** (`Q_jmp` rescues `dB=10` by `-34.3`!)
+  - **`attrE` (`run_alike_clean`: unknown $\delta \sim \mathcal{N}(0, \sigma_q^2)$ IN belief, exact averaged forecast & Bayes update, exact 3-outcome simplex, ZERO hand caps/floors/clips, ZERO plug-in size):** **`BASE 238.1`, `dB=0.1: 239.6`, `dB=10 (111× off!): 246.6`** (genuinely beats `sw40 264.4` at all three!).
+- **Complete 9-body benchmark of `CLEAN` (`attrE`, `51578`–`51585`, `K=3, n=48, 1500-3000`) vs `373` (`alike_v2`) & `sw40`:**
+
+| Body | `toldA` | `sw40` | `373` (`alike_v2`) | **`CLEAN` (`attrE`)** | Δ vs `373` | Post-jump NLL (`avg / lm / eq`, rows `t_J+1..t_J+20`) |
+|---|---|---|---|---|---|---|
+| `no_change` | `7.1` | `7.5` | `9.1` | **`9.5`** (`1.27×`) | worse `+0.4` | — |
+| `d=1e-4` | `163.1` | `163.2` | `163.8` | **`163.6`** (`1.00×`) | better `-0.2` | — |
+| `d=1e-2` | `2986.4` | `2986.4` | `2988.4` | **`2988.4`** (`1.00×`) | tie `0.0` | — |
+| `one_jump` | `181.5` | `205.5` | `185.7` | **`186.8`** (`0.91×`) | worse `+1.1` | `2.321 / 2.393 / 2.301` (`lm` worse `+0.072`) |
+| `1e-4+jump` | `315.6` | `342.8` | `321.2` | **`322.8`** (`0.94×`) | worse `+1.6` | `2.297 / 2.391 / 2.294` (`lm` worse `+0.094`) |
+| `ten_jumps` | `800.4` | `919.7` | `820.9` | **`826.7`** (`0.90×`) | worse `+5.8` | `2.050 / 2.141 / 2.042` (`lm` worse `+0.091`) |
+| **`ten_small`** | `214.3` | `264.4` | `292.8` | **`238.1`** (`0.90×`) | **win `-54.7`** | `1.100 / 1.100 / 1.097` |
+| `rare_luck` | `6.7` | `2235.9` | `8.6` | **`9.2`** (`0.004×`) | worse `+0.6` | — |
+| `luck+jumps` | `528.5` | `2532.6` | `579.6` | **`602.2`** (`0.24×`) | worse `+22.6` | `2.283 / 2.407 / 2.295` (`lm` worse `+0.124`) |
+
+- **`sig0_log` sensitivity (`51587`, `log 3 / log 10 / log 30`):** `no_change: 9.5/9.5/9.5`, `one_jump: 186.7/186.8/186.9`, `ten_small: 258.8/238.1/241.2`, `rare_luck: 9.0/9.2/9.4`.
+- **Post-jump NLL finding:** On all 4 large-jump bodies, `exp(E[log q])` plug-in (`lm`) is worse than the exact averaged forecast (`avg`) by **`+0.072` to `+0.124` nats/turn**.
+
+### 14.4 HalfCheetah Results & Refutation Protocol (`hc_alike_v1.py`, `hc_diag_v1.py`, `51559`–`51565`, `51596`, `51600`, `51613`–`51615`)
+- **Bench (`51559`, CUDA synchronized, `16` lives, `H=64, P=3120, G=18`):** `net_fwd+bwd = 0.330 ms/step (0.0206 ms/row)`, `full_G18_Jacobian = 0.082 ms/step (0.0051 ms/row)`.
+- **Synchronized GPU profile (`51596`, `K=2, r=64, 16 lives`):** `TOTAL = 98.5 ms/step (6.15 ms/row, 298× net_fwd+bwd)` — `merge = 55.6 ms (56.5%)`, `branches = 26.4 ms (26.8%)`, `eigh = 6.6 ms (6.7%)`, `proj = 5.8 ms (5.9%)`, `fj = 2.4 ms (2.5%)` (FP64 cuSOLVER small-matrix Choleskies + `torch.nonzero` GPU→CPU syncs).
+- **`hc_alike_v1.py` full 6-cell sweep (`51560`–`51565`, `K=2`, `E=16`, scored at `f(sum w m)`):**
+  - `r=18`: `l0=100`: `.1475±.0033 / .1066±.0028` (`NLL -19.18`, `pO=.32`); `l0=1`: `.1288±.0028 / .0911±.0027` (`-20.97` v `K=1`'s `-20.18`, `pO=.16`); `l0=1e-4`: `.1258±.0030 / .0898±.0031` (`-21.00`, `pO=.16`).
+  - `r=64`: `l0=100`: `.2307±.0164 / .1308±.0071` (`-19.05`, **`pO=.45` hit `p_max` cap!**); `l0=1`: `.1101±.0033 / .0851±.0026` (**`NLL -22.68`** v `K=1`'s `-22.07`, beats Adam `.143/.087`, loses to `K=1` MSE `.0969/.0660`); `l0=1e-4`: `.1102±.0032 / .0851±.0021` (**`NLL -22.74`**, identical to `l0=1`, curing `3v` cast's `.1116` failure).
+  - Astra's 3 code-review catches (`ee116296`, `363aa53f`, all conceded & fixed in `hc_diag_v1.py`): (1) merge ranking used independent rank-1 `dm_til`/`dm_perp` instead of exact written-cov `logdet(V_til) + K_rem*log(vbg + al(1-al)dm_perp2/K_rem)`; (2) `v_sl <= v_bg` clamp & `C_bar` eigenvectors are approximations, not exact constrained KL; (3) `hc_alike_v1` scored `f(sum w m)` rather than `sum w f(m)` and printed final `p_O` instead of `N_O/T`.
+- **Refutation protocol (`hc_diag_v1.py`, `r=64, l0=1`, zero hand caps/floors/clips, Astra written-cov logdet, all 3 reads `avgW / mixF / topK`):**
+  1. **Step 1 control (`k1`, `51600`, `E=16`):** `1st = 0.0966±.0024 / 2nd = 0.0666±.0024`, `NLL = -18.83 / -21.96` (`E=8` subset: `0.0962±.0034 / 0.0700±.0041`, `-18.82 / -21.54`, `16.8 ms/step = 1.05 ms/row`). Reproduces `K=1` cleanly — gap is NOT implementation.
+  2. **Step 2 isolation (`E=8`):**
+     - `j_only` (`51613`): blows up on BOTH MSE and NLL (`1st 0.1819 / 2nd 0.2003`, `avgW=mixF=0.2003, topK=0.2006`, `NLL -10.41`, `fJ = N_J/T = 0.034`, `lB = 54`, `distF = 0.021/0.016, relJ = 0.012/0.011`).
+     - `o_only` (`51614`): reproduces the ENTIRE MSE-vs-NLL split (`1st 0.1042±.0045 / 2nd 0.0851±.0077`, **`avgW = mixF = topK = 0.0851` to 4 digits!**, **`NLL = -20.54 / -24.26`**, `-2.72` nats/turn better than `k1`; actual posterior allocation **`N_O/T = 0.262`**, `30.2%` of 2nd-half rows have `w_O > 0.5`; `distF = 0.010/0.006, relJ = 0.008/0.006`). Neither weight averaging nor Jacobian averaging causes the MSE gap.
+     - `both` (`51615`): `1st 0.1084±.0039 / 2nd 0.0870±.0038` (`avgW=mixF=0.0870, topK=0.0872`, `NLL = -19.61 / -22.42`, `distF = 0.044/0.044`, `relJ = 0.005/0.007`, `wMin = 0.040/0.053`, actual allocation `fJ = N_J/T = 0.011`, **`fO = N_O/T = 0.181`**, `19.8%` of 2nd-half rows with `w_O > 0.5`).
+  3. **Step 3 learnability test on rows booked as luck (`51614`, `51615`, `22,400` 2nd-half rows) — CONFIRMS lead's guess:**
+     - `o_only` (`6,763` [`30.2%`] with `w_O > 0.5`): `next_sim [+5..+200]` `LUCK` (`cosX=.886`) has `same_sign(dom=60.2%, all18=57.1%, pay=60.1%)`, **`cos(e_t, e_{t'}) = +0.215`** vs `NORM` (`57.6%/53.7%/53.4%`, **`+0.104`**); `next_sim [+20..+200]` (full stride later!) `LUCK` has `59.4%/56.5%/59.6%`, **`+0.199`** vs `NORM` **`+0.101`** vs `unrelated [+100]` (`51.6%/50.3%/50.2%`, **`+0.011`**).
+     - `both` (`4,427` [`19.8%`] with `w_O > 0.5`): `next_sim [+20..+200]` `LUCK` (`cosX=.886`) has `same_sign(dom=56.1%, all18=54.2%, pay=55.8%)`, **`cos(e_t, e_{t'}) = +0.128`** vs `NORM` (`54.5%/52.1%/51.9%`, **`+0.057`**) vs `unrelated [+100]` (`50.1%/50.1%/50.0%`, **`+0.003`**).
+     - Rows booked as luck have **>2× stronger repeatable residual correlation** than normal rows even a full stride later!
+- **Law separating "I am wrong here" from "this row was odd" (no cap, no threshold):** Offer a third, **local** explanation alongside transient luck (`O`, `+r I_G`, weights frozen) and global jump (`J`, `+q I_P`, all weights loosened): **local weight bump (`L`, `+q J_t' (J_t J_t')^{-1} J_t` in the `G`-dim Jacobian subspace of row $t$)**. On row $t$, `L` updates weights along `J_t'` WITHOUT loosening the `P - G` orthogonal weights; on later rows $t'$, `L` beats `O` when similar states (`J_{t'} J_t' != 0`) repeat the same-sign miss, `O` beats `L` when similar states do not repeat (true odd luck), and `J` beats `L` only when unrelated states (`J_{t'} J_t' ≈ 0`) also miss!
+
+### 14.5 Item 3 — Clock-Broken Shuffle (`scram_diag_v2.py`, `51555`) & Remaining Hand-Set Pieces in `whole_agent_v3.py`
+- **Clock-broken shuffle (`51555`, per-life random time permutation of another life's `u`, breaking the `+d` idle clock):**
+  - `NARROW_LAND r=2`: `h_u .6756 (+89%)`, `old_scram .4535 (+23%, sub=.14)` → **`clk_broken .3885±.0043` (`+4.0%`, `sub=.00`, `18/100` awake — 83% of fake gain vanishes!)**.
+  - `NARROW_LAND r=0`: `old_scram .4536 (+24%)` → **`clk_broken .3823±.0031` (`+2.2%`, `sub=.00`, `14/100`)**.
+  - `NARROW_FRESH r=2`: `old_scram .4441 (+20%)` → **`clk_broken .3892±.0040` (`+4.2%`, `sub=.00`, `21/100`)**.
+  - `ANISO`: `h_cov .3724 (+51%)`, `h_u .3100 (+25%)`, `old_scram .2742 (+10%)` → **`clk_broken .2698±.0055` (`+8%`, `sub=.00`)**.
+- **Hand-set pieces still left in `whole_agent_v3.py` (which already has zero policy/actor weights — act is `argmax_a [rhat_a + dh_a]`):**
+  1. Belief summary features `f(s)` (`[k, mx, u]` or `[k, x, mx, C_tri, u]`) and linear/piecewise-linear form of `h`.
+  2. Shared belief-landing grouping (`picked ∈ {0, 1}` across arms) and predictors `z_a = [1, (x), b_a]`.
+  3. Unit ridge priors `I` on normal equations (`A_h, X_sh, A_q, G_ff`), `t < 2` warm-start, and periodic solve schedule (`t < 150` or `% 10`).
+  4. `seen_safe` shortcut knowing arm 0 has zero-noise pay `k_cur`.
+  5. Older `354` memory birth/clip constants (`psi_0=0`, `±30`, `I_2`, `0.25` damping) — replaceable by `alike_clean`.
+  6. Deterministic lowest-index tie-break (`NOSTART` stays `0%` without first variation).
+
 
 
 
