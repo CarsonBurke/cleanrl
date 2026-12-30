@@ -4705,6 +4705,30 @@ This is a small example with separate options and the belief handed over as two 
 
 *Not taken up:* giving the worth an "effective horizon" built from the features still to be visited. That needs the future visits, and it is a hand-made price of information. The lead's reading, not proved: both failures come from asking what the ACT's spread is worth. Ask instead what the place and belief one arrives in are worth. The two acts in (b) leave the same belief, so they differ by δ alone. In (a) spread about a thing that never returns does not go with later pay, and the recursion over places, not a formula, counts the returns.
 
+**468. Judging the place and belief arrived in; and the smallest whole agent so far.** (Neon, `NOTES_AGENT.md` §39, `PostWriteWorth.lean`, rechecked, clean; small examples.) The lead's reading in 467 holds in part.
+
+- *Two acts on the same unknown* leave the same belief, so they differ by their pay alone. Repaired.
+- *Things that never return against things that do:* repaired if some returning things look good enough to be tried first. If none ever does, still locked with no error on the lived rows, as in 465.
+- *The worth after an act must be the average over what one may find,* not the worth of the average finding. With a finite life left, the second always speaks against trying something that looks bad.
+- *Local reading is not enough.* Learn θ at place 0, pass place 1 where θ plays no part, use it at place 2. If the worth at place 1 reads only what matters there, the chain is cut and the lesson lost. So the worth must read beliefs about things not used here.
+- *One passage.* If all features only shrink and never rise again, the information for 466's root stays bounded and with noise its error grows without limit. Returning unknowns are needed, not only useful.
+
+The smallest agent this supports:
+
+| part | what | standing |
+|---|---|---|
+| state | what is seen now, and a memory of limited size | derived; the size is chosen |
+| memory, first step | Bayes on the lived row | derived |
+| memory, second step | drop down to size by the memory's own worth, belief before the drop held fixed (461, 463) | derived; can settle on a second-best split |
+| worth | of the place and belief arrived in, fitted to lived rows only | derived |
+| what the worth reads | also beliefs not used here | needed; how to read them is unknown |
+| update of the worth | 466's exact step, no rate | derived for fixed acting; unknown when the best act moves |
+| act | the best under the worth fitted for (place, belief, act) | derived as far as the worth is right |
+| start | some unknown things that look good | a property of the world, not guaranteed |
+| spreads | prior and noise learnt together | derived need (467) |
+
+Neon's list had the act averaging over findings drawn from its own belief. That is not taken up. A worth fitted to lived rows by (place, belief, act) takes that average from what was in fact found.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
