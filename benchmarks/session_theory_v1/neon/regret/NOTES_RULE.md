@@ -3336,3 +3336,184 @@ where $m_n$ is the full posterior mean and $m_0$ the common initial mean. This f
 For a permanent case, use two coordinates, no slot, true covariance $(1,2)$ and the scalar write $2I$ exact on the currently used second coordinate. Observe the first coordinate once with unit noise, then only the second forever. If subsequent use changes to the first, the two gains on its one observation were $1/2$ and $2/3$. The difference in the means now costs $2(2/3-1/2)^2=1/18$ each use forever. A covariance drop by itself before any further observation had changed neither mean. It was the allocation of the intervening miss that could not be undone.
 
 **Proof status.** FactSlope.lean checks the finite-row envelope cancellation, pulling credit back to the regressors, the separable contraction in (88) and scalar (87) from the two forward solves and transpose solve. The Gaussian moments, singularity, stationary derivative, backward recursions, limiting matrix logarithm, writes and movement bounds are hand derivations. No new simulation. The lead's 370 result concerns a different, repeatedly compressed filter. None of (92)–(97) predicts its six numbers.
+
+## After 371. Rivals before calculation
+
+* I predict the move that is locally determined is the displacement of a **stationary policy parameter when a fact is written**. Its scale should come from the policy Hessian and the change of the slope under the posterior update. Hessian and posterior must refer to the same pay. I expect no generic shrinkage from slope variance alone. A Gaussian linear actuator may shrink through the second moment of its physical gain, while the same uncertain slope with known curvature should not. For a softmax, ordinary logit curvature can change sign under a change of coordinates away from stationarity.
+* I expect the sum of expected gains from reoptimizing a static posterior objective after each row to telescope, even when the actor determined the data. Under strong curvature this should bound total squared actor movement with no chosen relative step. I will look for a stability result for **one** local correction per row, and distinguish the relation to actual average pay. A joint fit under drift or a projected fit need not have this property.
+* For 361 I predict the true derivative has no interior maximum. Correct curvature in probability should be positive. With the two landings pooled and their common factual answer held fixed while the policy moves, I expect even exact optimization to preserve the wrong switch point. A different use of the paid rows, including how the mixture of those two answers changes, should remove it. I will price both.
+* For 351 I expect a full simultaneous perturbation on the augmented state to see the pay of learning under a given continuation only where the controlled rows are identified. Variation of the acts alone will fail even at full support if the actor is shared too tightly. I will test the same one-bit law on a class that can represent the optimum but is locally stuck despite variation.
+
+**Sharper rival.** At the three reachable beliefs of 351 I predict the exact stationary pay is a ratio of two affine functions of the departure probability, with a numerator containing products with the endpoint actions. This should let me separate a correct physical slope, a correct augmented slope and a missing feasible improvement direction without doing any lookahead. I will check whether strict local suboptimality survives positive probabilities and full belief resolution.
+
+
+**Rival for the exact interior break.** I will use logit slopes $(29,16,-64)$ at (prior, high, low) and positive base probabilities $(1/2,1/24,1/32)$. They make the bad slope from leaving the prior cancel the improvement in the endpoint acts. I predict strictly negative curvature because the improvement at low is already saturating. The good endpoint of this one-dimensional actor should attain the full gain in the closure. These numbers specify a counterexample, not a proposed actor.
+
+
+**Rival for the scale obstruction.** Two recurrent three-act laws can have the same positive first derivative and strictly negative second derivative at the origin of a shared logit, yet have their best finite-probability limits at opposite ends. A triple product of actions should allow that difference without changing either derivative. I will also check a case where the correct denominator is the posterior mean of the physical curvature and a case where there is no physical denominator.
+
+**Rival for the speed bound.** If the objective is the static-law posterior average of stationary gains on a common policy domain, its value at any unaltered way should be a martingale. I expect the total expected advantage of reoptimizing to be at most the initial gap to being told the law. With a uniformly negative Hessian this should bound the total expected squared motion. One correction using the new slope and curvature should then have summable tracking loss under a local small-displacement condition. I will check the residual condition instead of choosing a step.
+
+
+### Actor curvature is a second read of the same rows
+
+For fixed law $\xi$ write $\rho_\xi(\theta)$ for the stationary pay of a given way on a specified sufficient state. For a posterior $\mu_t$ given the pre-act record, consider
+$$
+ J_t(\theta)=\mathbb E_{\mu_t}\rho_\xi(\theta).
+$$
+This is the conditional pay criterion for a **frozen way**. A stationary equation on a sufficient state containing the belief and its actual write can describe an adapting way as well. Applying the physical equation while leaving out the write does not describe that way. Neither interpretation makes one step of a changing optimizer equal to its stationary gain. The following concerns supported derivatives, conditional moments of facts and identities on rows, without sampling laws or rolling out alternative ways.
+
+For one law take the common support and differentiability conditions of (73), and a smoothly solvable bias equation. Let $P,r,d,H$ be the policy transition, mean pay, invariant row and bias. Subscripts $i,j$ denote derivatives in policy parameters. Put $Q_i=r_i+P_iH$. From $(I-P)H=r-\rho\mathbf 1$,
+$$
+ g_i=dQ_i,\quad (I-P)H_i=Q_i-g_i\mathbf 1,\quad
+ d_i(I-P)=dP_i,\quad d_i\mathbf 1=0.
+$$
+Thus $d_j Q_i=dP_j H_i$ and
+$$
+ \mathcal H_{ij}=d(r_{ij}+P_{ij}H)+dP_i H_j+dP_j H_i . \tag{99}
+$$
+Both movement terms are necessary. With score $u_i=\partial_i\log\pi$, arrival credit $z_i=d_i/d$, $v_{ij}=\partial_j u_i+u_i u_j$, and the actual transition residual $B=R-\rho+H(S')-H(S)$, this is equivalently
+$$
+ g_i=\mathbb E[u_i B],\qquad
+ \mathcal H_{ij}=\mathbb E[(v_{ij}+z_i u_j+z_j u_i) B] . \tag{100}
+$$
+Indeed the two credit terms are $d_i Q_j+d_j Q_i$. All three coefficients have zero conditional mean given the source. For a linear-logit softmax with features $f$, $u=f-\mathbb E_\pi f$ and $v=u u^\top-\operatorname{Cov}_\pi f$. For a Gaussian with mean $D\theta$ and fixed positive action covariance $S$, $u=D^\top S^{-1}(a-D\theta)$ and $v=uu^\top-D^\top S^{-1}D$. With nonlinear logits or mean the corresponding second derivatives also enter. At a deterministic boundary a probability-direction derivative may still exist while the score loses that direction.
+
+Equations (99)–(100) price curvature in pay units, including the movement of landing worth in (89). The last two terms can dominate the sign. No new target beyond the controlled facts and the score moments is needed if they are identifiable. A shared projected fit from (84) need not equal these physical derivatives. Nor does one prefix identify posterior averages over laws with different stationary occupations. To average (99) take the expectation of the **whole** expression, with differentiation under the posterior justified for example by dominated derivatives. Multiplying posterior-mean factors is generally wrong.
+
+### What fixes a move, and what does not
+
+Let $g=\nabla J_t$, $K=-\nabla^2 J_t$ at the current parameter, in fixed identifiable coordinates. The posterior is held fixed during differentiation. For a displacement $h$ the local improvement through second order is
+$$
+ g^\top h-\tfrac12 h^\top K h
+ =\tfrac12 g^\top K^{-1}g-\tfrac12(h-K^{-1}g)^\top K(h-K^{-1}g)
+ \quad (K\succ0). \tag{101}
+$$
+The unique move for this quadratic is $K^{-1}g$. At a constrained boundary use the corresponding feasible quadratic maximum if it exists. With a semidefinite $K$ and a gradient in its range, add arbitrary null vectors to the minimum-norm solution. A positive direction of the pay Hessian or a nonzero slope along a flat direction leaves the unconstrained quadratic unbounded above. Rescaling pay by a positive constant cancels in (101). A nonsingular affine change of actor coordinates preserves the displacement. Under a nonlinear reparameterization the Hessian acquires a gradient times the acceleration of the coordinate change. Away from a stationary point the finite quadratic answer need not be invariant.
+
+The strongest interpretation is the **response to a new row at an old optimum**. For a smooth change of facts or belief, the stationary equation gives
+$$
+ \delta\theta=K^{-1}\delta_\mu g . \tag{102}
+$$
+For a fixed family of laws and a Bayesian row with likelihood $L$, the exact change of gradient at the old way is $\operatorname{Cov}_{\mu}(g_\xi,L)/\mathbb E_\mu L$ componentwise. This is an identity for the write, requiring no candidate-law simulation. With stored version probabilities it is just the change of their weighted slope at the same parameter if the within-version slopes are unchanged. Otherwise include the within-version changes. In a linearized Gaussian fact write it contracts the slope sensitivity from (87) or (89) with the actual innovation times its belief gain. The displacement then shrinks with the amount that the row changes the relevant belief. If the change is small and the stationary point remains regular, (102) is the actual first-order change of the optimum, invariant under smooth coordinate changes to that order. One correction with the new curvature gives the bound below. In particular a settled actor need not take a fixed fraction of a gradient on every row.
+
+**Uncertainty alone imposes no caution term.** With a single state, action $A$ of mean $u$ and variance $v$, uncertain gain $b$ of mean $\mu$ and variance $\sigma^2$, pay $b A-k A^2/2$ with known $k>0$ has posterior expectation $\mu u-k(u^2+v)/2$. The optimum in the Gaussian closure is $u=\mu/k,v=0$ at every uncertainty. On the other hand pay $-(b A-1)^2/2$ has the same slope at zero but curvature $-(\mu^2+\sigma^2)$. Now $u=\mu/(\mu^2+\sigma^2)$ and $v=0$ if that second moment is positive. Uncertainty shrinks the move here through physical pay curvature. A posterior on the slope alone is identical in these examples. With $k=\mu^2>0$ even the curvature at the mean fact agrees. Under a strict positive-variance Gaussian restriction the supremum in either example is approached only in the limit. For one-state two-act linear pay and a positive posterior mean contrast, every finite binary logit can likewise improve by increasing it. No finite temperature or positive variance follows.
+
+**Even strictly negative local curvature need not fix a finite change.** Three compulsory phases use independent signs from one shared logit with mean $x\in(-1,1)$. The last pay is $a_1-a_1a_2/4$ in one law and $a_1-a_1a_2/4-2a_1a_2a_3$ in another. The first two phases pay zero. Per three rows the means are $x-x^2/4$ and $x-x^2/4-2x^3$. At zero both have slope 1 and curvature $-1/2$ in $x$, hence identical first and second derivatives in a common logit. The first is increasing throughout. The second attains $3/4$ at $-1$. For $0\le x\le1$ it is at most $\max(x-2x^3)=2/(3\sqrt6)$, and on $[-1,0]$ the only interior stationary point is a minimum. The two best limits are opposite. Higher-order controlled pay, the feasible boundary or another supplied objective is needed for a global choice. A logit Newton step is not an exact solution to this missing information.
+
+### How quickly can the actor follow the write?
+
+Here is an exact budget without separating two clocks. Assume the true posterior on nested histories for a single fixed unknown law and a fixed family of integrable stationary pay functions. The records can be chosen by the changing way. For each old, record-measurable parameter $\theta_t$,
+$$
+ \mathbb E[J_{t+1}(\theta_t)\mid\mathcal R_t]=J_t(\theta_t).
+$$
+This follows from the tower law, regardless of which informative rows the actor actually generates. Assume measurable maximizers $\theta_t^*$ with $V_t=J_t(\theta_t^*)$, and an integrable full-law supremum. They are comparison quantities. Consequently
+$$
+ \sum_{t<T}\mathbb E[V_{t+1}-J_{t+1}(\theta_t^*)]
+   =\mathbb E[V_T-V_0]
+   \le\mathbb E[\sup_\theta \rho_\xi(\theta)-V_0]. \tag{103}
+$$
+For a uniform quadratic gap at each new maximum, $V_t-J_t(\theta)\ge m\|\theta-\theta_t^*\|^2/2$ at the preceding maximizer, this bounds $\sum_t\mathbb E d_t^2$ by twice the right side divided by $m$, with $d_t=\|\theta_{t+1}^*-\theta_t^*\|$. It controls movement, not convergence to the full-law optimum. If no diagnostic rows ever occur both sides of the equality may be zero despite a large remaining gap. With a nonnested compressed record, drift of the target or an approximate belief, the sum also contains
+$\sum_t\mathbb E[J_t(\theta_t^*)-J_{t+1}(\theta_t^*)]$.
+That defect has no general sign. Its positive part must be budgeted. A static posterior on the parameters of a changing body can still obey (103) if the stationary pay functional given those parameters really is fixed.
+
+**One correction per row.** Suppose the maxima are interior and in a shared region with $m I\preceq K_t\preceq M I$, Hessian Lipschitz bound $L$, and valid line segments to each new optimum. Let $e_t=\|\theta_t-\theta_t^*\|$. Use (101) at the old parameter for the **new** objective. Subtract the new stationary equation, integrate its Hessian along the segment and apply the inverse bound. This gives
+$$
+ e_{t+1}\le \frac{L}{2m}(e_t+d_t)^2 . \tag{104}
+$$
+For $L=0$ the response is exact. Otherwise if $e_0$ and every $d_t$ are at most $m/(2L)$ and the neighborhoods contain the resulting steps, induction gives $e_{t+1}\le(e_t+d_t)/2$. Hence
+$$
+ \sum_{t=1}^T e_t^2 \le e_0^2+\sum_{t<T}d_t^2.
+$$
+The size assumption is a sufficient condition on the actual course. It does not clip or damp a step. There is no slower actor clock here. Each row may move it as far as the updated stationary point moved, to first order. With a residual error in the implemented step of norm $b_t$ add $b_t$ to (104). For example the same local argument with an invariant neighborhood and $e_{t+1}\le(e_t+d_t)/2+b_t$ gives a square-sum bound by the geometric convolution with ratio $1/2$. One must then budget $\sum b_t^2$. In particular the full price of solving projected rather than true slope equations can persist.
+
+Together (103)–(104) give bounded expected **summed posterior stationary loss from tracking** under those hypotheses, by the upper curvature bound $M/2$ times the square sum. For actual pay on a sufficient controlled state, add (81) for the implemented sequence. Bounded normalized physical biases Lipschitz in $\theta$ make the extra absolute expected motion charge at most a constant plus $O(\sqrt{T})$, by Cauchy and $\|\theta_{t+1}-\theta_t\|\le e_{t+1}+d_t+e_t$. This compares with $\sum_t\mathbb E V_t$, and leaves the full-law or Bayes comparison open. If the posterior pay surfaces converge uniformly to a continuous limit on a compact parameter set with a unique maximum, their maxima converge there, and the square-summable tracking errors vanish. This extra identification premise matters. A posterior can settle on a wrong restricted class, or on several indistinguishable laws.
+
+### The 361 switch survives exact optimization of the pooled facts
+
+Write $p=1/4+b/2$ where $b$ is the decision probability of B. On the negative body a completed decision stretch pays $p$ then $-2$ on landing 1, zero on landing 2. Their probabilities are $p$ and $1/4$. Thus the true gain, slope and curvature in $p$ are
+$$
+ \rho(p)=\frac{-p}{5/4+p},\qquad
+ \rho'(p)=\frac{-5/4}{(5/4+p)^2},\qquad
+ \rho''(p)=\frac{5/2}{(5/4+p)^3}.
+$$
+There is no interior concave Newton optimum. The true gain is decreasing throughout and the boundary gain is $-1/6$. These are facts of the return counts. With both landing pay facts identified, or with an identified relation between the decision and total paid return, the strict sign is consistent on that whole interval. A correct probability-boundary optimum then makes no more switches once the sign is uniformly right. There is no assertion that an unconstrained finite logit Newton step would do this.
+
+At the old accumulated $P_n$ the pooled landing fact is $\ell_n=-2R_n/D_n=-2P_n/(P_n+1/4)+o(1)$ almost surely in the notation of 361. If treated as a fixed fact at a changed policy, its implied gain and derivative are
+$$
+ \widehat\rho(p)=\frac{p+(p+1/4)\ell_n}{5/4+p},
+ \qquad
+ \widehat\rho'(p)=\frac{5/4+\ell_n}{(5/4+p)^2}. \tag{105}
+$$
+This derivative has a constant sign for every $p$ on this update. Even maximizing the pooled gain **exactly** in the closed probability interval gives the same end choice as 361, with switching boundary $P_n=5/12+o(1)$. The proof there gives infinitely many switches, limiting B frequency $1/3$, and pay $-1/4$. A policy frozen at the limiting B frequency would also earn $-1/4$. A smooth local method that settles at the zero of this reported derivative has not removed the deficit. The logit version need not have a defined finite maximizing step.
+
+The missing term is $(p+1/4)\ell'(p)/(5/4+p)$, with $\ell'(p)=-(1/2)/(p+1/4)^2$. Adding it to (105) at the current stationary mixture gives the true derivative. At the crossing this is $-9/40$ in $b$, exactly the credit price in 368. The pooled pay is a policy-dependent mixture of two facts. In the alternative return accounting, the observed total pay of the stretch has mean $-p$ and its duration mean $5/4+p$. These two relations can also be identified on a record with both decision kinds recurring, or with the given structural contrasts of 361. A record observing only one unconstrained kind does not in general identify the other. No relative speed of a more accurate fit of the wrong pooled law supplies this derivative.
+
+### What augmenting the state buys in 351
+
+On the single-bit body of 351 the physical optimum with the belief frozen loses exactly $(T-2)/15+1/30$ for $T\ge2$ and zero earlier. This is the count-minimal public state, two acts, two hidden possibilities and known renewal law from that item. On the augmented state let $x,y,z$ be the probabilities of the paid act at the prior, known high and known low, respectively. The stationary masses satisfy $d_1=d_p x/3$, $d_0=2d_p x/3$ by counting arrivals up to renewal. Hence
+$$
+ d_p=\frac1{1+x},\qquad
+ \rho=\frac{x}{15(1+x)}\,(-1+3y-4z). \tag{106}
+$$
+This is an identity for the pay of a given way. The prior score derivative in probability now depends on the two endpoint reads. For $y=1,z=0$ the derivative at $x=0$ is $2/15$, while for $y=z=0$ it is $-1/15$. Both extensions of the same neutral course agree on every visited row at birth. Thus a correct $F$ on an identified augmented state contains the change of future pay caused by the current way using what the write revealed. It is not the value of an arbitrary improved continuation. A deterministic course can still identify a contrast through shared structure and other lived rows as in 355. Variation in raw acts by itself neither ensures those contrasts nor ensures that the policy class can use them.
+
+**Strict interior trap despite full coverage and an attainable optimal limit.** Use the shared logistic actor specified in the rival above, with $x,y,z$ obtained by adding $(29,16,-64)\theta$ to the respective base logits. All acts have positive probabilities at all three beliefs for every finite $\theta$. Let $q=x/(1+x)$ and $f=-1+3y-4z$. Using $p'=a p(1-p)$ and $p''=a^2 p(1-p)(1-2p)$ at slope $a$ gives at zero
+$$
+ (q,q',q'')=(1/3,29/9,-841/27),\qquad
+ (f,f',f'')=(-1,29/3,-3932/9).
+$$
+Consequently
+$$
+ \rho(0)=-1/45,\qquad \rho'(0)=0,\qquad \rho''(0)=-1409/405<0.
+$$
+All three belief masses are positive, so even exact augmented facts and credit give a strict local maximum. The same actor approaches $x=y=1,z=0$ at positive infinity, with limiting gain $1/15$, a gap of $4/45$ per turn. Neither the lack of actor variation in the data nor a limited best achievable pay explains this gap. It comes from the accessible **local** directions in a shared parameterization. This checks a limitation of stationary policy derivatives, with no act rule based on the value of resolving the bit.
+
+### Which weight the actor supplies for a write
+
+**Rival after the lead's 371 result.** I expect the second moment of the payoff gradient to price an actor error only after weighting by inverse pay curvature. I expect (88)'s fact directions $g_i$, one per component of the policy slope, to occur in that contraction. The actual optimizing move should still use the mean slope. A posterior second moment over the directions themselves may overcharge uncertainty shared by both reads. I will distinguish a change in the maximizing policy from predicting a random law's slope.
+
+Return to a regular interior maximum of the current posterior pay. Write $K$ for the positive pay curvature there, $s=\nabla_\theta J$ for the policy slope and $G_i$ for the fact gradient of its component $s_i$ in common coordinates. This distinguishes $s_i$ from (87)'s **input vector** $g_i$. Suppose a write changes the read of the slope at that maximum by $b$ and changes curvature by $O(\delta)$, with $b=O(\delta)$ and a smooth stable local maximizing branch. The displacement is $K^{-1}b+O(\delta^2)$ by (102). Its loss evaluated on the original posterior pay is
+$$
+ \tfrac12 b^\top K^{-1}b+O(\delta^3). \tag{107}
+$$
+For a quadratic with unchanged curvature this is exact. This supplies a metric on errors of the entire slope vector, independent of local actor coordinates. It gives no finite universal price at a flat maximum, at an active probability boundary, or on a switch between separated maxima.
+
+For example let the later error in the common mean facts be $E$, with zero conditional mean and separable covariance $D\otimes\Omega$ in row order. Assume the coefficients and $K$ are given conditional on the same information, and $b_i=\langle G_i,E\rangle_F$ to first order. Then the leading expected price in (107) is
+$$
+ \boxed{\quad \tfrac12\operatorname{tr}(D W_{\rm act}),\qquad
+ W_{\rm act}=\sum_{ij}(K^{-1})_{ij}G_i\Omega G_j^\top .\quad} \tag{108}
+$$
+Here $D$ is the covariance of the **difference in the mean reads after later evidence**, as in (92). At a drop preserving the mean there may still be a direct change in the slope of an integrated nonlinear objective if its expectation uses the posterior covariance. Include that change in $b$ too. When $G_i=g_i y^\top$ from (87) with a common $y$, (108) becomes
+$$
+ W_{\rm act}=(y^\top\Omega y)[g_1\ \cdots\ g_k]K^{-1}[g_1\ \cdots\ g_k]^\top .
+$$
+At one scalar slope with fixed coefficients this is proportional to the proposed $gg^\top$. With many slopes it is a sum of outer products in coordinates whitened by **pay curvature**. The added derivative in (89) can change even its range. In the exogenous one-drop calculation, when the local read and the loss assumptions hold at each use, this is the paid weight to carry into (92) or the average in (93). The same inverse curvature controls the move and the consequence of moving wrongly. It is not generally a posterior second moment of the policy gradient.
+
+An honest conditional average over uncertain *later uses* takes the expectation of the entire quadratic. A simple $\mathbb E[gg^\top]$ suffices with common scalar factors and a mean error covariance independent of those uses. In contrast, if the actor maximizes **posterior expected pay**, its slope is a posterior mean. For a common fact perturbation $E$ of every component law, the derivative of that slope at fixed posterior weights is the **mean** of the gradients $G_{i,\xi}$, before squaring. Changes of version weights add their own derivative. For two equally likely signs with local pay $-\theta^2/2\pm e\theta$, a common change in $e$ changes neither the posterior slope nor its optimum. Averaging the squared law-specific derivatives gives one. Thus the order of averaging matters even with identical curvatures. And an isotropic prior over unknown pay coefficients need not make $gg^\top$ isotropic. The supported actor contrast can always couple only to the first regressor.
+
+There is another exact use of a second moment. For a common fixed quadratic pay curvature $K$, set $S_\xi$ to the law's slope at the old posterior optimum. Conditional on the record the next posterior mean of this slope has mean zero. Completing the square in (103) and applying total covariance gives
+$$
+ \mathbb E_t[V_{t+1}-J_{t+1}(\theta_t^*)]
+ =\tfrac12\operatorname{tr} K^{-1}
+ \left(\operatorname{Cov}_t S_\xi-\mathbb E_t\operatorname{Cov}_{t+1} S_\xi\right). \tag{109}
+$$
+Keep the **old** parameter fixed inside both covariances. This is accounting for the row actually received. Only the part of uncertainty resolved by that row generates expected movement. No payment for a prospective observation has been added to an act. The lead's run 371 supports testing a distinction-sensitive write. It does not by itself resolve the difference between (107), (108) and forecasting a random law's gradient.
+
+### An actual stable feedback course
+
+**Rival for a positive case.** The quadratic example with the physical gain bounded away from zero on the positive side should need no assumption of a separate actor clock or supplied probing. The actor's own conditional optimum should keep every measurement informative. I predict a logarithmic lifetime bound against an agent told the gain, even without Gaussian posterior approximation.
+
+Let the prior on $b$ be supported on $[1,2]$. Each turn has one state and pay $R_t=b A_t-A_t^2/2+\eta_t$ with independent unit normal luck. The actor is the mean in the zero-variance closure of the Gaussian family. On the actual record the posterior over $b$ is the prior tilted by
+$$
+ \exp\left(b\sum_{i<t} A_i(R_i+A_i^2/2)-\frac{b^2}{2}\sum_{i<t} A_i^2\right).
+$$
+There are two sufficient sums. Write $m_t$ for its mean. As $K=1$ and $g=m_t-\theta$, (101) has the exact solution $A_t=m_t$ on each turn. It changes the likelihood that supplies the next update. There is no choice of gain for the actor or the evidence. The predictable actions remain between one and two because of the stated physical prior. On $n$ completed rows the observable average of $(R_i+A_i^2/2)/A_i$ estimates $b$ with mean squared error at most $1/n$, since the errors $\eta_i/A_i$ are orthogonal with conditional variance at most one. The posterior mean has no greater integrated squared error. Therefore
+$$
+ \mathbb E\sum_{t=0}^{T-1} [b^2/2-R_t]\le
+ \tfrac12\operatorname{Var}(b)+\tfrac12\sum_{n=1}^{T-1}1/n,\qquad
+ \sum_{t<T}\mathbb E(A_{t+1}-A_t)^2\le\operatorname{Var}(b).
+$$
+The latter follows by posterior martingale orthogonality. The actions converge almost surely to $b$ by bounded martingale convergence and the error bound. The told comparator dominates Bayes, so this is also an upper bound on expected loss against Bayes. This example has a genuine feedback of the act into evidence, but no derivative through occupancy. Its identification argument depends on the physical prior. A symmetric prior with mean zero gives an uninformative zero row forever under the identical local equation.
+
+**Proof status.** ActorResponse.lean checks the balance cancellation in (99), the finite-dimensional quadratic optimum in (101), the telescoping and tracking inequalities of (103)–(104) given their one-step premises, the missing numerator in (105), and the mass-weighted payment and full-support trap arithmetic of (106). The differentiation, statistical assumptions, posterior tower and convergence arguments, regularity and metric interpretations and the stable feedback bound are by hand. The switch limit also uses the count argument in 361. No new simulation.
