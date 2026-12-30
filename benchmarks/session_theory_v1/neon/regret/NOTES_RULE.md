@@ -6479,3 +6479,29 @@ per independent problem. Divide the deficit by this positive constant for break-
 At zero Fisher the distinction can be sharper. Take two multiplications from one, then report with logit $A^2$ and true positive chance above a half. At zero the score always vanishes and expected loss curvature is $-2(p_1^*-.5)$. Exact Gaussian tilting keeps the mean zero but increases width in expectation for sufficiently narrow V. A Gaussian projection after the square makes the square independent of A at the symmetric start. Neither mean nor variance of A then moves on reading. Exact Bayes with symmetric prior keeps zero mean too but learns the magnitude from repeated reports. Thus escape of the mean is not necessary for escape in forecast. In the earlier cubic blind case the curvature also vanishes, so there is no linear instability.
 
 **Checks.** SilentCurvature.lean proves the reciprocal variance algebra, the derivatives through four affine uses, score cancellation and the strict reversal at the limiting coefficients. The Gaussian integrations, small-width limits, stochastic growth estimates and Bayes log odds argument are by hand. No new runs.
+
+### Acting from R forecast bits on one life, by hand
+
+**Prediction.** Only the difference in visits needs coverage. Coverage of the learner's preferred acts alone can buy nothing.
+
+Fix T and a common start. On every prefix-act pair x, P is the exact Bayesian report law generating the course and Q the learner's forecast, including pay. Use the same predictable rule for reading h on both courses, including moving weights, with $h_T=0$. Put $g=r+h_{t+1}-h_t$ of range at most B over both report supports at each x. Let $\nu$ count expected visits by Bayes under P and N actual visits by the learner. Assume $(P_x-Q_x)g/B=e_z$ is shared within classes $z=z(x)$. Singleton classes always work but may make the bound useless. Set $\Delta_z=\nu_z-N_z$ and $A=\int Q_xg\,d(\nu-N)(x)$ on full rows.
+
+For R bounding the lived $\sum_t\log_2(P_t(Y_t)/Q_t(Y_t))$ conditional on the acts, with probability at least $1-\delta$, $l=\ln(2/\delta)$,
+$$
+ E_{\rm Bayes}\sum r-\sum r_{\rm lived}
+ \le A+B\sqrt{Tl/2}
+ +B\inf_{b\ll N}\left\{\|\Delta-b\|_1+
+ \sqrt{(R\ln 2+2l)\sum_{N_z>0} b_z^2/N_z}\right\}.                     \tag{298}
+$$
+Here b is signed and supported on visited classes. For an exact Q Bellman read, $Q_xg\le0$ everywhere with equality on executed acts, so $A\le0$. Greediness for arbitrary h gives no such guarantee.
+
+**Proof.** Telescoping gives $A+B\Delta\cdot e+\sum_t(P_tg-g_t)$. Conditional Hoeffding bounds the last sum. For positive affinities $\alpha_t=\int\sqrt{dP_t\,dQ_t}$ the product of $\sqrt{Q_t(Y_t)/P_t(Y_t)}/\alpha_t$ is a mean-one martingale. Thus except with probability $\delta/2$, by Markov,
+$$
+ \sum_z N_z e_z^2\le\sum_t{\rm TV}(P_t,Q_t)^2
+ \le -2\sum_t\ln\alpha_t\le R\ln2+2l .
+$$
+Split $\Delta=(\Delta-b)+b$, apply $|e|\le1$ and Cauchy. For expected regret with expected excess R, use expected visits throughout, omit the martingale penalty and replace $R\ln2+2l$ by $R\ln2/2$ by Pinsker.
+
+If $|\Delta_z|\le C N_z$ on covered classes, their cost is at most $BC\sqrt{T(R\ln2+2l)}$. Uncovered mass costs B per visit. Changed arrivals count even where acts now match. Neither overlap nor bounded continuation span follows from R.
+
+**Smallest break.** One state, two acts. Safe pays half, other pays one. Q is right on safe but predicts mean a quarter on the other. Greedy safe loses $T/2$ at zero bits. Even full support fails quantitatively. If Q predicts a fair bit on the other and a tied policy puts probability $T^{-2}$ there, expected excess is $1/T$ bit, regret $(T-1/T)/2$. A ceiling on Bayes loss gives a lower bound on realized excess, whereas (298) needs an upper bound.
