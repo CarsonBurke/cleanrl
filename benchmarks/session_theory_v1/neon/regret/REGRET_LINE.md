@@ -4848,6 +4848,28 @@ The worth goes down J, the actor goes up J. The middle term is what 475's joint-
 
 *In between there can be a cliff* (Astra, by message; re-derived by the lead). V = a class value plus nonnegative corrections at k kept places. A chain whose last step has N equally likely endings, each paying ε, where the class misses that pay: with corrections at all N endings the right acts come out; with any one missing, the whole class value is lifted by ε per step left and the greedy act loses about m²ε/4 again. So nothing is gained up to N−1 kept places. The lead's guess, keep a place by its own price (its visit weight at the bottom), fails here: each ending has a price of 1/N and looks free to drop, while the group is not. One correction shared by all N endings is enough. So what should be kept is a KIND of place (473), and its price is that of the kind. This is for corrections of this form, not for every memory.
 
+**478. Between one row and all rows; and what a memory cannot see about itself.** (Neon, `NOTES_AGENT.md` §44, `WeightedCeilingAudit.lean`, rechecked, clean for the parts marked.) The worth's ceiling (474) asked against nonnegative weights over the lived rows, spread over at least W rows.
+
+- *Narrow or wide.* Narrow weights believe lucky finds, wide ones pass over rare rows. Weighing by the spread of each row's mean gives width 1 where the row is exact and wider where it is not, but how many weightings are tried still asks for a constant (hand).
+- *The wrong rest of 460 comes back at a sharp width* (Lean): right below W = 6k/(1+2p), wrong above, k the number of telling rows and p their share.
+- *A lucky find from early on stays the largest row for ever* under equal weights, also after the belief has sharpened (Lean).
+- *463's second-best split cannot be seen from the merged rows* (Lean; sums repeated by the lead). Two bodies, beliefs (0, .55, 1) and (0, .70, .70), give the same rows and the same pay .73 under the split {0},{1,2}. The other split pays .776 in the first and .686 in the second. So something finer than the kept memory must be seen for a time. The belief before the drop is finer, and it is there at every write.
+
+**479. Bayes finds what is alike, at a bounded price; symmetry does not.** (Astra, by message, not yet in the notes; re-derived by the lead; `sharing_belief_check_v1.py`.) This corrects how the lead read 473 and 477. "All endings share one unknown" and "each ending has its own" are both unchanged by every swap of endings. So being swappable does not say that a lesson about one tells about another. That is a matter of dependence, and it has to be believed or learnt.
+
+A life meets N new endings. Each hides a fair bit: all the same with chance q, else each its own. A right guess pays 1, a wrong one 0, not guessing ¾. The loss is against someone told which law holds:
+
+| | Bayes over both laws | always assume shared | never |
+|---|---|---|---|
+| expected loss | at most (1−q)/2 | (1−q)(N−1)/4 | q(N−1)/4 |
+| q = .1, N = 5 / 20 / 100 | .10 / .13 / .13 | .9 / 4.3 / 22.3 | .1 / .5 / 2.5 |
+| q = .5, N = 5 / 20 / 100 | .23 / .25 / .25 | .5 / 2.4 / 12.4 | .5 / 2.4 / 12.4 |
+
+- Not knowing what is shared costs a bounded amount of pay, for a life of any length, and at most one bit. Fixing it by hand costs more with every new thing met.
+- So a "kind" need not be put in. It is part of the one belief: what shares its unknowns with what.
+- *Memory is another matter.* If the endings come back, being exact asks for all N bits, even though the law was only one bit unsure. What to keep of them is again 461/463.
+- With K possible ways of sharing in place of two, the cost in bits is at most log K (hand, known); which ways to allow is the prior, and that is still ours to state.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
