@@ -4978,6 +4978,7 @@ equal but for C's own first choice. Proof: with the best such choice E<b_t, β_{
 - Conditions: C's codes are in the list at every write; each chosen code keeps its worth of going on as C under our own final beliefs, not those of the life the list was fitted on; one list for all moments must be grown on the writes of all moments together.
 - 3K codes alone (487) give no such thing for a life.
 - It says what suffices if C is known. It does not find C.
+- One list shared by all moments is enough (Astra, checked by the lead): with a = 1−q, weigh the final writes of moment t by a^(m−1−t) and use 487 once on all of them together. The sum cancels to J_ours ≥ a^m · J_C − u. The weights belong to the proof, not to the agent. It is still a statement about the final life, not a promise while the worths are moving.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
