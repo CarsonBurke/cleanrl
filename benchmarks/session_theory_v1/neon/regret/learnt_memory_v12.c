@@ -6,6 +6,8 @@ gcc -O3 -march=native -o learnt_memory_v12 learnt_memory_v12.c -lm;  learnt_memo
 B < 1 means no fixed number: B is then the belief that may be dropped over a whole life. By row t at most B t/(t+1) is
 spent, lightest readings first, each priced at its share of what is still kept (at least its true share). Under the
 prior the true reading is then ever dropped with chance at most B, for any acts. */
+/* A last argument "swap" changes the body: `replaced` then turns good into bad and bad into good (an unknown content is
+still redrawn), which no keep-or-overwrite class can hold. */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -21,13 +23,15 @@ static double rnd(void) {
   return ((S[1] + b) >> 11) * 0x1.0p-53;
 }
 static double cut(double d) { return d < 0 ? 0 : d > 1 ? 1 : d; }
+static int SW[3];                                           /* where `replaced` sends each true content */
 static void best(double *ds) {
   double h[3] = {0}, b[3] = {QH, 1, 0};
   for (int it = 0; it < 400000; it++) {
     double v[3];
     for (int i = 0; i < 3; i++) {
-      double q0 = (1 - REP[0]) * h[i] + REP[0] * h[0], st = i ? h[i] : (1 - SHOW) * h[0] + SHOW * (QH * h[1] + (1 - QH) * h[2]);
-      double d = .1 + .8 * b[i] + (1 - REP[1]) * st + REP[1] * h[0] - q0;
+      double q0 = (1 - REP[0]) * h[i] + REP[0] * h[SW[i]], st = i ? h[i] : (1 - SHOW) * h[0] + SHOW * (QH * h[1] + (1 - QH) * h[2]);
+      double sr = i ? h[SW[i]] : (1 - SHOW) * h[SW[0]] + SHOW * (QH * h[SW[1]] + (1 - QH) * h[SW[2]]);
+      double d = .1 + .8 * b[i] + (1 - REP[1]) * st + REP[1] * sr - q0;
       ds[i] = d; v[i] = q0 + (d <= 0 ? 0 : d >= 1 ? d - .5 : .5 * d * d);
     }
     double v0 = v[0]; for (int i = 0; i < 3; i++) h[i] = .5 * h[i] + .5 * (v[i] - v0);
@@ -77,6 +81,7 @@ static void prune(void) {
 }
 int main(int argc, char **argv) {
   long seed = atol(argv[1]), T = atol(argv[2]); int L = atoi(argv[3]), watch = !strcmp(argv[4], "watch"); B_ = atoi(argv[5]); eps = atof(argv[5]) < 1 ? atof(argv[5]) : 0; double wid[6] = {0}, all = 0; int top = 0; int worst[4096], gone = 0; double rk[6] = {0};
+  if (argc > 6 && !strcmp(argv[6], "swap")) { SW[1] = 2; SW[2] = 1; }
   double ds[3]; best(ds); double pb[3] = {QH, 1, 0};
   for (int d = 0; d < 2; d++) for (int y = 0; y < 2; y++) TR[0][(y ? 2 : 0) * 3 + 1 + d] = SHOW * (d ? 1 - QH : QH) * ((y ? .1 : .9) + (d ? 0 : (y ? .8 : -.8)));
   TR[0][0] = 1 - SHOW; for (int s = 1; s < 3; s++) { TR[s][3] = .1 + .8 * pb[s]; TR[s][0] = 1 - TR[s][3]; }
@@ -113,7 +118,7 @@ int main(int argc, char **argv) {
         if (s == 0) { w = (show && y ? 2 : 0) * 3 + (show ? (bit ? 1 : 2) : 0); if (show) s2 = bit ? 1 : 2; }
         else w = (y ? 1 : 0) * 3;
       }
-      int nw = rnd() < REP[a]; if (nw) { s2 = 0; bit = rnd() < QH; }
+      int nw = rnd() < REP[a]; if (nw) { double u = rnd(); if (SW[1] && s2) { s2 = SW[s2]; bit = !bit; } else { s2 = 0; bit = u < QH; } }
       double tl = log((a ? TR[s0][w] : 1) * (nw ? REP[a] : 1 - REP[a])), mx = -1e300, z0 = 0, z1 = 0;
       for (int q = 0; q < nm; q++) if (lm_[q] > mx) mx = lm_[q];
       if (a) { for (int q = 0; q < nm; q++) { z0 += exp(lm_[q] - mx); int k = cur[q]; lm_[q] += log((CC[q][k][w] + .5) / (CT[q][k] + .5 * W)); CC[q][k][w]++; CT[q][k]++; z1 += exp(lm_[q] - mx); } }
