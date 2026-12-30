@@ -1154,3 +1154,65 @@ An independent `Design Adversary` subagent (`b4b584eb`) attacked §15.1. Fixes a
   - **Held almost across the board:** Pay/landing `spread/common` was small (`0.08–0.42`, `75–92%` common error on lived next-rows); worth closure spread was much larger (`0.37–0.83` `b_past`, `1.01–3.13` `b_now`); cross-checkpoint and prior-to-future rank correlation collapsed near zero; causal forecast-score weighting collapsed to `ESS = 1.00–1.05/8` and **lost to the plain equal-weight mean** (blowing up `b_now` worth closure by `35×` at 20k); off-support `std(Q)` and `std(r)` jumped **`3.5×–5.4×`** (`b_past`), with greedy-act spread `0.8–1.6` and massive single-start **winner's curse `+1.3 to +2.5` (`b_past`) / `+2.3 to +12.3` (`b_now`) per step**!
   - **One surprise:** Within-window `500v500` rank correlation was much higher than predicted (`+.49 to +.96` vs `+.05 to +.35`), proving local gait-specific skill persists within a 1,000-row cycle even while failing to persist across gait shifts (`5k → 10k → 20k`).
   - **Bottom line:** HalfCheetah's failure is **NOT** 398's "pruning to the one true reading via running one-step forecast likelihood" — no single start is persistently best, and likelihood pruning collapses to `ESS=1` and hurts. Yet carrying multiple readings STILL matters for a different reason invisible on lived next-rows: **single-reading `argmax` exploits `3.5×–5.4×` off-support disagreement (`+1.5 to +2.5/step` winner's curse)**, which equal-weight averaging over whole readings (`mean_m Q_m`) directly cuts (and cuts worth closure MSE `35–84%`), even though the plain mean still leaves `bnd = 52%` on these rows.
+
+
+---
+
+## 22. Whole Readings (`v16`) vs Online Recurrence, Attention, and CTW in One Life (`a89fb052`)
+
+### 22.1 Fairness Disclosure, Third Stream (`leaky`), & Pre-Registered Guesses (Written Before Any Run)
+
+**What is unfair in `v16`'s favour on `384` and `swap`:**
+- `v16` is handed the exact structural ontology of `384` and `swap`: (i) at most `13` discrete contents named by symbols, (ii) deterministic one-destination transitions `(content, symbol) -> content`, (iii) a shared per-symbol 3-kind subset prior (`stay / own name / other`) that directly rewards pure keep and pure overwrite laws, and (iv) an exact separate Jeffreys counter for `nw | a` assuming replacement depends only on `a`. Both `384` and `swap` live inside this class.
+
+**Third stream chosen BEFORE seeing any result (`leaky` — continuous leaky-balance body):**
+- Uses the exact same token interface (`a ∈ {0, 1}`, `w ∈ {0..8}`, `nw ∈ {0, 1}`, `T = 30,000`, `12` lives, seeds `1..4`) so unmodified `v16` and all rivals run identically.
+- Hidden state is a **continuous scalar** `z_t ∈ R` (`z_0 = 0`). Each row:
+  - Informed watch act: `a_t ~ Bernoulli(cut(0.15 + 0.70 * sigmoid(z_t)))`.
+  - If `a_t = 1`: emit `w_t = 3 * y_t + u_t ∈ {0..8}`, where `y_t ∈ {0, 1, 2}` has `P(y_t | z_t) = softmax(2.0 * [-z_t, 0, +z_t])` and `u_t ∈ {0, 1, 2}` is independent uniform (`1/3` each), so exact `P_true(w_t | z_t) = P(y_t | z_t) / 3`.
+  - Replaced flag: `nw_t ~ Bernoulli(REP[a_t])` (`0.02 / 0.03`).
+  - Deterministic continuous state update: `z_{t+1} = 0` if `nw_t = 1`, else `z_{t+1} = 0.92 * z_t + a_t * 0.55 * (u_t - 1)`.
+- Why it separates the classes: `z_t` is a continuous bell-shaped OU balance (`std ≈ 0.81`, zero bistable collapse, `~11k` bits of continuous-memory signal per 30k life) driven by additive increments `u_t - 1` (violating discrete named-content overwrite rules for `v16`), yet is **exact** for a 1-unit gated linear recurrence / GRU / LSTM and well within a 128-step causal Transformer's window (`0.92^64 = 0.005`).
+
+**Pre-registered guesses (cumulative bits behind truth at 30k, mean over 12 lives, seeds `1–3`):**
+1. **`384` (`v16` watch 30k means: `533, 477, 442`):**
+   - `v16` wins decisively. `CTW`: **`3,500–8,000` bits** (misses long silent stretches beyond depth `m`). `GRU` & `LSTM`: **`1,200–3,500` bits** (`2.5×–7×` behind `v16` from early GD sample cost, closing the slope late). `Transformer` (`ctx = 128–256`): **`1,000–3,000` bits** (may beat GRU/LSTM via direct attention to the last `show`/`nw`, still loses `2×–6×` to `v16`).
+2. **`swap` (`v16` watch 30k means: `142, 179, 391`):**
+   - `v16` wins by an even larger multiple. `CTW`: **`4,000–9,000` bits**. `GRU` & `LSTM`: **`1,000–3,000` bits** (`4×–12×` behind `v16`). `Transformer`: **`1,200–3,500` bits** (parity across `nw` flips slightly harder than for recurrence).
+3. **`leaky` (continuous state — `v16`'s assumption FALSE):**
+   - **`GRU`, `LSTM`, and `Transformer` CRUSH `v16`!** `v16`: **`4,000–12,000` bits** (linear growth forever). `GRU` & `LSTM`: **`400–1,800` bits** (`3×–15×` better than `v16`). `Transformer`: **`500–2,000` bits**. `CTW`: **`3,500–9,000` bits** (loses badly to neural rivals from finite depth and 20-token branching).
+
+### 22.2 Results (`52051`, `52067`–`52075`, `52088`–`52090`, `52104`–`52112`) & Verdict
+
+- **Exact stream verification (`52051`):** `export_v16_streams.c` reproduced Lead's `v16` `watch` room-500 30k seed means bit-for-bit (`384`: `532.9, 476.5, 441.6` vs `533, 477, 442`; `swap`: `142.4, 179.4, 391.3` vs `142, 179, 391`).
+- **Seed-4 tuning (never peeking at seeds `1–3`):**
+  - `CTW`: `5` depths (`d ∈ {2, 4, 6, 8, 12}`) on seed 4 -> best `d=4` on `384` (`2,143.5`) & `swap` (`1,520.9`), `d=12` on `leaky` (`3,535.2`).
+  - `GRU`, `LSTM`, `Causal Transformer`: **`12` settings each** on seed 4 (`8` in round 1 `52067`–`52075`, `4` refined in round 2 `52088`–`52090`; note an initial unregularized `d=64, R=2..4, wd=1e-4` sweep `52064`–`52066` overfit catastrophically to `3,265–13,280` bits and was cancelled). Well-regularized light replay (`d=32, wd=0.03–0.05, R=1, B=8–16, U=16–32, S=64`) won every cell:
+    - `384`: `GRU cfg10` (`701.3`), `LSTM cfg9` (`713.3`), `TF cfg11` (`1,006.7`).
+    - `swap`: `GRU cfg9` (`419.8`), `LSTM cfg9` (`419.7`), `TF cfg11` (`769.1`).
+    - `leaky`: `GRU cfg5` (`1,236.3`), `LSTM cfg10` (`1,052.7`), `TF cfg9` (`2,080.3`).
+
+- **Scored head-to-head on seeds `1–3` (`36` lives per cell, `30,000` rows, strictly pre-row bits behind truth; format: `mean [seed medians] / worst of 36`):**
+
+| Body | Learner (compute/row) | `1k` mean / worst | `3k` mean / worst | `10k` mean / worst | **`30k` mean `[s1, s2, s3]`** | **`30k` seed medians** | **`30k` worst (of 36)** | `10k→30k` mean |
+|---|---|---|---|---|---|---|---|---|
+| **`384`** | **`v16` room 500** (`18.4 us` CPU) | **`106.2`** / `151.9` | **`153.5`** / `210.0` | **`264.1`** / `468.5` | **`483.7`** `[533, 477, 442]` | `351, 188, 191` | `1,166.4` | `+219.6` |
+| | **`GRU`** `cfg10` (`65.4 us` GPU) | `385.0` / `826.4` | `512.5` / `956.9` | `623.3` / `1,107.8` | **`722.5`** `[720, 704, 743]` | `712, 679, 709` | `1,195.4` (`920, 933, 1195`) | **`+99.2`** |
+| | **`LSTM`** `cfg9` (`61.3 us` GPU) | `352.0` / `862.3` | `475.6` / `1,047.5` | `612.1` / `1,201.5` | **`751.9`** `[747, 746, 763]` | `747, 771, 710` | `1,371.3` | `+139.8` |
+| | **`TF`** `cfg11` (`58.1 us` GPU) | `241.9` / `353.0` | `424.5` / `521.4` | `713.1` / `838.5` | **`1,043.4`** `[1057, 1025, 1048]` | `1068, 1025, 1060` | `1,191.1` | `+330.3` |
+| | **`CTW`** `d=4` (`0.16 us` CPU) | `215.4` / `307.8` | `440.4` / `504.2` | `989.5` / `1,068.4` | **`2,131.1`** `[2136, 2120, 2138]` | `2127, 2112, 2137` | `2,226.2` | `+1,141.6` |
+| **`swap`** | **`v16` room 500** (`14.9 us` CPU) | **`101.3`** / `201.2` | **`131.8`** / `358.9` | **`176.2`** / `1,162.3` | **`237.7`** `[142, 179, 391]` | `131, 136, 129` | `2,325.4` | `+61.5` |
+| | **`GRU`** `cfg9` (`59.3 us` GPU) | `235.7` / `425.2` | `282.7` / `494.2` | `357.4` / `558.7` | **`468.3`** `[455, 504, 445]` | `451, 487, 436` | **`669.1`** (`555, 669, 588`) | `+110.9` |
+| | **`LSTM`** `cfg9` (`57.2 us` GPU) | `264.7` / `495.6` | `315.0` / `551.7` | `381.7` / `611.2` | **`490.4`** `[474, 520, 477]` | `457, 482, 432` | `749.3` | `+108.7` |
+| | **`TF`** `cfg11` (`51.1 us` GPU) | `188.0` / `274.6` | `309.7` / `424.1` | `513.8` / `667.3` | **`797.5`** `[787, 808, 798]` | `778, 817, 804` | `960.5` | `+283.7` |
+| | **`CTW`** `d=4` (`0.14 us` CPU) | `202.4` / `239.2` | `386.0` / `431.9` | `779.1` / `865.5` | **`1,541.2`** `[1542, 1525, 1556]` | `1525, 1508, 1553` | `1,682.8` | `+762.1` |
+| **`leaky`** | **`LSTM`** `cfg10` (`57.5 us` GPU) | `321.0` / `406.8` | **`469.3`** / `540.8` | **`706.8`** / `820.9` | **`1,080.1`** `[1083, 1092, 1065]` | `1087, 1058, 1062` | **`1,278.3`** | **`+373.3`** |
+| | **`GRU`** `cfg5` (`34.4 us` GPU) | `318.7` / `398.5` | `561.8` / `687.6` | `862.7` / `1,068.0` | **`1,280.8`** `[1295, 1289, 1258]` | `1291, 1272, 1258` | `1,442.0` | `+418.1` |
+| | **`TF`** `cfg9` (`31.5 us` GPU) | `309.1` / `385.2` | `638.7` / `717.3` | `1,246.8` / `1,436.1` | **`2,144.3`** `[2134, 2166, 2133]` | `2122, 2156, 2151` | `2,347.6` | `+897.5` |
+| | **`CTW`** `d=12` (`0.71 us` CPU) | **`211.1`** / `242.2` | `518.5` / `558.1` | `1,412.0` / `1,524.0` | **`3,563.2`** `[3568, 3568, 3553]` | `3570, 3557, 3543` | `3,759.1` | `+2,151.2` |
+| | **`v16` room 500** (`102.1 us` CPU) | `221.4` / `240.6` | `632.7` / `709.0` | `2,094.8` / `2,239.5` | **`6,233.6`** `[6242, 6266, 6193]` | `6230, 6254, 6171` | `6,428.0` | `+4,138.8` |
+
+- **Pre-registered guesses scored & verdict:**
+  - **Held:** `v16` won `384` and `swap` on 30k mean and median; `CTW` lost badly on `384` (`2,131`) and `swap` (`1,541`); `Transformer` lost to `GRU`/`LSTM` on `swap` (`798` vs `468`/`490`); on `leaky`, every rival crushed `v16` (`6,234`, right inside our `4,000–12,000` prediction) and `LSTM`/`GRU` landed right inside `400–1,800` (`1,080` / `1,281`, `5.8×` and `4.9×` better than `v16`!).
+  - **Surprises (our side nearly lost!):** Tuned `GRU` and `LSTM` beat our `1,000–3,500` predictions by `2×` (`723 / 752` on `384`, `468 / 490` on `swap` — only `1.5×–2.0×` behind `v16`!), **`GRU` actually beat `v16` on `384` late-life bits (`10k→30k`: `+99.2` vs `+219.6`)**, and **`GRU`/`LSTM` beat `v16`'s worst life by `3.5×` on `swap` (`669` vs `2,325`)** and on seeds 1–2 of `384` (`920/933` vs `1,166/1,152`)! Also `TF` (`2,144`) struggled more than `GRU`/`LSTM` on `leaky` (slightly above our `500–2,000` guess), and `CTW` (`2,131` / `1,541`) was sharper than our `3,500–9,000` guess while costing `< 1 us/row`.
+  - **Bottom line:** `v16`'s genuine edge over online gradient-descent recurrence is **first-3k-row sample efficiency (`3×` fewer bits)** when its discrete-automaton prior matches the world (plus `3–4×` cheaper CPU compute on matching worlds). Its two major liabilities exposed here are **room-500 tail drops (`worst 2,325` on `swap`, worse late mean slope than `GRU` on `384`)** and **catastrophic linear misspecification (`6,234` bits, `102 us/row`)** on continuous latent dynamics where `LSTM`/`GRU` cope cleanly in one life.
