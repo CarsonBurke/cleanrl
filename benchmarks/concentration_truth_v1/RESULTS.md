@@ -50,3 +50,23 @@ Guesses: pooled |g1| under a fifth of per-state: wrong at four of six (.18-.32).
 7.50M leftover: mean +0.12 (reward a step 17.5), size 4.21; alike after 1, 5, 20 steps: -0.15 -0.06 0.07
 ```
 All heads regress one shared target. Mean leftover / (1 - gamma) reproduces the level bias at all four checkpoints, as the exact identity (critic error = - expected discounted sum of future leftovers) requires. Choice truth is only repeatable at .5M and 1.5M (halves correlate .29, .16; .02 and .06 later), so later choice errors are not established. Part of the level bias is the trainer's deliberate pessimism. Guess on spread: right. Guess that leftovers are alike in time: wrong.
+
+# Does a belief fitted only to lived equations know its error? No. (critic_belief.py, jobs 53784-53786)
+```
+0.51M set by evidence: reach states 2.0, acts 2.3 sds, height 11.1, level 119.2, unsaid 0.89; leftover size 7.59
+0.51M level: critic's error 66.7; belief's error 27.7, claimed 1.1
+0.51M choice: critic's error 14.4 (corr with truth 0.03); belief's error 14.4 (corr 0.06), claimed 0.2, belief's size 1.2
+0.51M no feature limit, level: error 43.7, claimed 3.0; choice: error 14.4 (corr 0.03), claimed 0.7
+0.51M share of all squared leftover held by the largest 1% of rows: 0.16; share of squared choice held by the top 1% of states: 0.47
+0.75M set by evidence: reach states 1.9, acts 5.0 sds, height 9.7, level 57.3, unsaid 0.47; leftover size 3.07
+0.75M level: critic's error 51.9; belief's error 15.6, claimed 1.1
+0.75M choice: critic's error 5.6 (corr with truth 0.14); belief's error 5.8 (corr 0.01), claimed 0.1, belief's size 1.0
+0.75M no feature limit, level: error 13.4, claimed 2.3; choice: error 5.6 (corr 0.15), claimed 0.3
+0.75M share of all squared leftover held by the largest 1% of rows: 0.38; share of squared choice held by the top 1% of states: 0.37
+1.51M set by evidence: reach states 2.0, acts 1.5 sds, height 7.7, level 33.8, unsaid 0.42; leftover size 3.20
+1.51M level: critic's error 21.8; belief's error 14.3, claimed 1.0
+1.51M choice: critic's error 6.7 (corr with truth 0.26); belief's error 6.8 (corr 0.14), claimed 0.2, belief's size 1.0
+1.51M no feature limit, level: error 11.0, claimed 1.8; choice: error 6.7 (corr 0.23), claimed 0.4
+1.51M share of all squared leftover held by the largest 1% of rows: 0.61; share of squared choice held by the top 1% of states: 0.44
+```
+Guesses: claimed within 2 times of true: wrong (level 14-25 times too sure, exact kernel 6-15). Exact kernel raises the claim at least 5 times: wrong (1.8-2.7). Choice error does not fall: right. The top 1% of states is only 5 states, so its share is rough. Whether rare cliffs are the cause of the false sureness is a guess, not shown; sizes came from 70 evidence steps on 2,000 rows, convergence not checked.
