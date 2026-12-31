@@ -87,3 +87,32 @@ Guesses: claimed within 2 times of true: wrong (level 14-25 times too sure, exac
 7.50M squared stake caught by flagging 5% of states by: chance .05, similar states 0.14, heads 0.08, action spread 0.07, half the runs judged on the other 0.03
 ```
 Stake is hardly a property of the state: two halves of the same state's runs rank it alike only .09-.16, and flagging by one half catches .03-.08 of the other's stake (chance .05). So the concentration in few states, here and in critic_belief.py, is mostly which states a rare bad run happened to hit. The earlier 'cliff states' reading is withdrawn. Collapses are .1-.2% of runs yet carry 15-44% of squared stake. Not tested: whether a stumble is recognisable a few steps before it. Guesses: over 40% in the top 5%: right at 1.5M and 7.5M, wrong at .5M, and misleading; mostly collapses: wrong (9-13%); similar states above .3: wrong; heads under .15: right.
+
+# Sharpening and stumbles; how early a stumble is settled (stumbles.py, jobs 53863-53865)
+```
+0.51M runs with a stumble in 200 steps: x1 0.0110 +-0.0007, x2 0.0051 +-0.0005 (already low at the start: 0.050, left out)
+0.51M gain from x2: +30.5; among runs with no stumble +30.2
+0.51M restarted  0 steps before (40 stumbles): chance of a stumble in 60 steps 0.96, quartiles [0.98 1.   1.  ]
+0.51M restarted  5 steps before (40 stumbles): chance of a stumble in 60 steps 0.80, quartiles [0.68 0.97 1.  ]
+0.51M restarted 10 steps before (40 stumbles): chance of a stumble in 60 steps 0.58, quartiles [0.27 0.59 0.88]
+0.51M restarted 20 steps before (40 stumbles): chance of a stumble in 60 steps 0.41, quartiles [0.15 0.28 0.7 ]
+0.51M restarted 40 steps before (40 stumbles): chance of a stumble in 60 steps 0.02, quartiles [0. 0. 0.]
+0.51M usual chance in 60 steps: 0.0021
+1.51M runs with a stumble in 200 steps: x1 0.0036 +-0.0004, x2 0.0006 +-0.0002 (already low at the start: 0.057, left out)
+1.51M gain from x2: +12.6; among runs with no stumble +11.8
+1.51M restarted  0 steps before (40 stumbles): chance of a stumble in 60 steps 0.99, quartiles [1. 1. 1.]
+1.51M restarted  5 steps before (40 stumbles): chance of a stumble in 60 steps 0.89, quartiles [0.93 1.   1.  ]
+1.51M restarted 10 steps before (40 stumbles): chance of a stumble in 60 steps 0.82, quartiles [0.64 1.   1.  ]
+1.51M restarted 20 steps before (40 stumbles): chance of a stumble in 60 steps 0.66, quartiles [0.36 0.71 1.  ]
+1.51M restarted 40 steps before (40 stumbles): chance of a stumble in 60 steps 0.14, quartiles [0.02 0.05 0.11]
+1.51M usual chance in 60 steps: 0.0008
+7.50M runs with a stumble in 200 steps: x1 0.0041 +-0.0004, x2 0.0000 +-0.0000 (already low at the start: 0.046, left out)
+7.50M gain from x2: +9.8; among runs with no stumble +8.6
+7.50M restarted  0 steps before (40 stumbles): chance of a stumble in 60 steps 0.98, quartiles [1. 1. 1.]
+7.50M restarted  5 steps before (40 stumbles): chance of a stumble in 60 steps 0.93, quartiles [1. 1. 1.]
+7.50M restarted 10 steps before (40 stumbles): chance of a stumble in 60 steps 0.86, quartiles [0.81 1.   1.  ]
+7.50M restarted 20 steps before (40 stumbles): chance of a stumble in 60 steps 0.73, quartiles [0.4  0.92 1.  ]
+7.50M restarted 40 steps before (40 stumbles): chance of a stumble in 60 steps 0.41, quartiles [0.11 0.21 0.82]
+7.50M usual chance in 60 steps: 0.0015
+```
+Guesses: stumbles halve at x2: right at .5M, more than halve later; under half the gain: right (1-12%); over .5 at 5 steps: right; under .1 at 40 steps: right only at .5M. Onset is the first step of the first low ten, so at 0-5 steps the fall may already be visible in the pay. Restarts begin from runs known to have stumbled, so they say what the state settles, not how well anyone could pick such states out.
