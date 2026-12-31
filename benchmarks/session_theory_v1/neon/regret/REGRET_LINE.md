@@ -5536,6 +5536,13 @@ the MEAN is held by pseudo-targets y - f(old) + J old, each wrong by about d'(f'
 A net has no fixed-size record that keeps past rows exactly, so moving must cost certainty: a past row's noise is
 r plus the variance of that error. No movement, no loss; no forgetting rate. To derive and test next.
 
+**564. Several shared directions in one unbroken linear life (Neon, NOTES_AGENT 58, reported, not rerun by Lead);
+the linear line stops here.** Growth per ln n, c=.9/.99/.999, k=20, r=.1, 200 lives (64 for the small one at d=4),
+least 18 (d=2) and 32 (d=4). Fast and slow in one Gaussian: 20.6/23.4/27.7 and 51.5/65.1/95.1. 546's rule:
+38/96/101 and 77/154/175. No life off the plane. One spread per input loses most of the gain at slow drift. Keeping
+in full only the part the world does not fix (the basis within the plane) plus one block per input does as well as
+everything, 21/23/27 and 49/57/92, with numbers growing as k, not k^2. Slowest drift at d=4 stays 3 times the least.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
