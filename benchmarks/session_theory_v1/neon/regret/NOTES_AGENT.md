@@ -2826,3 +2826,56 @@ World (546): $y_t = x_t^\top L g_t + \sqrt{r}\,\varepsilon_t$, $g_{t+1} = c g_t 
   - `miss_cal_net_v1`: Guess 1 (linear control `t/c 0.85–1.25x` within 5%) **CONFIRMED** (`0.99x`, beats `exact_diag`); Guesses 2–3 (`gamma/2` beats Adam on both `r`) **CONFIRMED on sum** (`1096 < 1916`, `2462 < 2756`), **REFUTED on `t/c`** (`6.3x / 14.1x` diag, `10.1x / 9.9x` full — caused by exact lag $o r$).
   - `miss_cal_net_v2`: Guess 1 (linear `sqrt_gamma 0.90–1.15x`, `unit_1step` wider spread, `exp1_1d` skewed) **CONFIRMED** (`1.01x [0.87,1.24]`, `1.42x [0.85,4.66]`, `0.51x`); Guess 2 (`diag r=0.01` `t/c 0.8–2.0x` and `sum 700–1050`; `r=0.1` `t/c 0.8–2.5x` and `sum 1700–2300`) **CONFIRMED on `r=0.1`** (`1893`, `1.32x`) and **`t/c` on `r=0.01`** (`1.02x`), **barely missed `sum <= 1050` on `r=0.01`** (`1102`); Guess 3 (`full_sqrt` `r=0.01 < 0.005`, `t/c 0.8–2.0x`) **CONFIRMED at `r=0.01`** (`0.00483`, `1.70x`) and **missed at `r=0.1`** (`0.0347`, `2.26x`, still `12x` above `reread_v1`'s `0.0029`).
 - **Verdict:** Unearned certainty was the primary failure of one-pass Gaussian learning (`sqrt_gamma` with $2p$ memory beats best tuned Adam on every single life at both `r=0.01` and `r=0.1` with `t/c = 1.02x / 1.32x`), but `H` is an installed dial and even full 384×384 remains `12x–17x` above `reread_v1`'s `0.00028 / 0.0029`. Line closed here; moving to emergent fixed-size memory design.
+
+---
+
+## Section 60 — Deterministic Misspecified Learning ($r = 0$), Shared-Miss Certainty, and Audit of Item 570 (`129182fb`)
+
+### 1. Theory & Formal Lean 4 Proofs (`SharedMissCertainty.lean` — verified clean via `check.sh`)
+Drop noise $r$ altogether: $y_t = f^*(x_t) = f_{\theta^*}(x_t) + b(x_t)$ with zero chance ($r = 0$), deterministic law residual $b \not\equiv 0$, population best-in-class $\theta^* = \arg\min_\theta \mathbb{E}_\mu[\|f^*(x) - f_\theta(x)\|^2]$ ($\mathbb{E}_\mu[J^\top b] = 0$), bread $A = \mathbb{E}[J^\top J]$, and meat $B = \mathbb{E}[J^\top b b^\top J]$.
+
+- **(a) What a row tells us about the weights when its miss is shared with similar rows:**
+  For a linear write $\theta_t = \theta_{t-1} + g_t e_t$ ($e_t = -\phi_t^\top \delta_{t-1} + b_t$, $\Sigma_{t-1} = \mathbb{E}[\delta_{t-1}\delta_{t-1}^\top]$, $\sigma_b^2 = \mathbb{E}[b_t^2]$) with cross-covariance $c_t = \mathbb{E}[\delta_{t-1} b_t]$ (how much earlier writes already absorbed the shared miss $b_t$):
+  1. *Exact optimal 1-step write (`optimal_shared_miss_gain`, `postVar_ge_opt` in Lean):*
+     $$g_t^* = \frac{\Sigma_{t-1}\phi_t - c_t}{\phi_t^\top \Sigma_{t-1}\phi_t - 2\phi_t^\top c_t + \sigma_b^2}, \qquad \Sigma_t^* = \Sigma_{t-1} - \frac{(\Sigma_{t-1}\phi_t - c_t)(\Sigma_{t-1}\phi_t - c_t)^\top}{\phi_t^\top \Sigma_{t-1}\phi_t - 2\phi_t^\top c_t + \sigma_b^2}.$$
+  2. *Exact repeat ($\rho = 1$) gives zero weight information (`repeat_row_zero_info` in Lean):* After seeing a row once ($c = 0$), $\Sigma_1\phi = \frac{\sigma_b^2}{\phi^\top \Sigma_0\phi + \sigma_b^2}\Sigma_0\phi = c_2$, so $\Sigma_1\phi - c_2 = 0 \implies g_2^* = 0$ and $\Sigma_2^* = \Sigma_1$. A repeat teaches nothing about $f^*(x)$ (only the frequency $\mu(x)$ if $\mu$ is unknown). For a similar row with residual correlation $\rho \in [0, 1]$ (`similar_row_innovation` in Lean), innovation shrinks by $(1 - \rho)$ and precision gain by $(1 - \rho)^2$.
+  3. *General GP residual $b \sim \mathcal{GP}(0, K)$, $r = 0$:* Row $t$ adds only $\Delta\Lambda_t = \tilde\phi_t \tilde\phi_t^\top / \sigma_t^2$ from the conditional innovation orthogonal to past similar rows ($\tilde\phi_t = \phi_t - \Phi_{<t}^\top K_{<t}^{-1} k_t$, $\sigma_t^2 = K(x_t,x_t) - k_t^\top K_{<t}^{-1} k_t$). Computing $c_t$ or $K_{<t}^{-1} k_t$ requires $O(n)$ stored past rows and is impossible in $O(p)$ fixed memory.
+
+- **(b) Does certainty grow slower than the count $n$, and at what rate (as a consequence, not a part)?**
+  Two distinct targets must be separated:
+  1. *Bayesian precision of latent $\theta$ under $y = \theta^\top\phi(x) + b(x)$, $b \sim \mathcal{GP}(0, K)$, $r = 0$:*
+     - In a similarity neighborhood visited $m$ times with pairwise residual correlation $\rho \in (0, 1]$ (`cluster_precision_ceiling`, `cluster_precision_strict_lt`, `cluster_precision_limits` in Lean): $\Lambda(m) = \frac{1}{\sigma_b^2}\frac{m}{1 + (m-1)\rho} \le \frac{1}{\sigma_b^2 \rho}$ — **saturates at $1/\rho$ effective rows ($O(1)$, rate $n^0$)** rather than $m$ (at $\rho = 0$ recovers $m/\sigma_b^2$; at $\rho = 1$ freezes at $1/\sigma_b^2$).
+     - On continuous $\mathbb{R}^d$, $\Lambda_n = \Lambda_0 + \Phi^\top K_n^{-1}\Phi \preceq \Lambda_0 + G_{\mathcal{H}_K} = O(1)$ whenever $\phi \in \mathcal{H}_K$ (smooth `tanh` net fitting rougher piecewise-smooth MuJoCo contact dynamics: certainty saturates at $O(1)$ because $\theta^\top\phi$ and $b$ are non-identifiable). If $\phi \notin \mathcal{H}_K$ ($s_\phi < s_b$), $\Lambda_n$ grows at fractional power $n^{\min(1, 2(s_b - s_\phi)/d)}$ (or $\log n$ at $s_\phi = s_b$).
+  2. *Frequentist precision of the population projection $\theta^* = A^{-1}\mathbb{E}_\mu[\phi f^*]$ under whole-life squared miss:*
+     - On **i.i.d.** inputs from stationary $\mu = \mu_{\text{fut}}$, $g_t = J(x_t)^\top b(x_t)$ are i.i.d., so $\operatorname{Cov}(\hat\theta_n - \theta^*) = \frac{1}{n} A^{-1} B A^{-1}$: **certainty still grows linearly as $n$**, rescaled by White's sandwich $A^{-1} B A^{-1}$ instead of $r A^{-1}$ (consistent with 569's i.i.d. `1000->3000->10000` excess dropping ~3× per 3× rows with a 10–30× larger constant!).
+     - Certainty about $\theta^*_{\text{fut}}$ grows strictly slower than $n$ when visits are autocorrelated ($n_{\text{eff}} = n / (1 + 2\sum (1-k/n)\rho_k) \sim n^\alpha$ for $\rho_k \sim k^{-\alpha}$) or saturates at **$O(1)$** under distribution shift $\mu_{\text{fut}} \neq \mu_{\text{past}}$ (`shift_excess_exact` in Lean: $4(p-q)^2 b^2 > 0$ permanent excess because $b \neq 0$ shifts $\theta^*$).
+
+- **(c) Fixed-memory $r$-free writes & exact cases where they lose to tuned Adam:**
+  - *Exact $r$-free 1-row projection (Polyak step $\Delta\theta = \frac{\frac{1}{2}\|e\|^2}{\|g\|^2} g$, $1p$ memory; Block-Kaczmarz $J^\top(JJ^\top)^{-1} e$, $1p$ memory):* Zero $r$, zero rate, zero extra state. **Exact loss to Adam (`kaczmarz_misspec_floor` in Lean):** under irreducible miss $v = \mathbb{E}[b^2]$, stationary excess miss is $\frac{\alpha}{2-\alpha} v$ ($v$ for Kaczmarz $\alpha=1$, $v/3$ for Polyak $\alpha=1/2$), strictly worse than any tuned small-rate $\eta < \alpha$ whenever $v$ is large (e.g. high-miss / noisy regimes).
+  - *Exact $r$-free unweighted online Gauss-Newton (`ogn_diag`, $2p$ memory, $1/t$ curvature):* Loses to tuned Adam on nonlinear nets (stale early curvature locks weights) and under policy drift (`ep 0..59 -> 60..69`, equal weighting over past gaits shifts $\theta^*_{\text{past}} \neq \theta^*_{\text{fut}}$).
+
+### 2. Audit of Item 570 & One-Minute GPU Run on Saved Lived Rows (`lived_misspec_v1.py`, job `53572`)
+- **Part 1 — Attack on item 570 (lives `n0`, `n1`, `h=64` and `n0`, `h=128`; `60` LM steps vs `200` LM steps):**
+
+| Life / width / LM budget | `train` | `inDist` (`ep 0..59`) | `fut` (`ep 60..69`) | `fut all` (`d=1.13–1.15`): `raw570` / `sign` / `rowUnit` / `e2` / `noHub` | `inDist all` (`d=1.13`): `raw` / `sign` / `rowUnit` |
+|---|---:|---:|---:|---|---|
+| `n0 h=64` 60-LM | `.00469` | `.00525` | `.00876` | `.374` / `.328` / **`.455`** / `.363` / `.397` | `.202` / `.235` / `.318` |
+| `n0 h=64` 200-LM | `.00408` (`-13%`) | `.00463` (`-12%`) | `.00776` (`-11%`) | `.387` / `.348` / **`.459`** / `.347` / `.408` | — |
+| `n1 h=64` 60-LM | `.00563` | `.00624` | `.00963` | `.423` / `.373` / **`.483`** / `.393` / `.435` | `.271` / `.259` / `.347` |
+| `n1 h=64` 200-LM | `.00322` (`-43%`) | `.00376` (`-40%`) | `.00689` (`-28%`) | `.376` / `.325` / **`.421`** / `.329` / `.387` | — |
+| `n0 h=128` 60-LM | `.00384` | `.00441` | `.00723` | `.349` / `.307` / **`.408`** / `.314` / `.346` | `.159` / `.202` / `.265` |
+| `n0 h=128` 200-LM | `.00265` (`-31%`) | `.00331` (`-25%`) | `.00558` (`-23%`) | `.295` / `.278` / **`.365`** / `.276` / `.310` | — |
+
+  - **Verdict on 570:** (1) **NOT uneven spread:** sign-only (`.278–.348`) and row-unit-normalized correlations (`.365–.459`, higher than raw!) are immune to per-row spread; heteroscedasticity (`e2 = .276–.393`) coexists and slightly dilutes raw Pearson corr, while hubness and centering change nothing. (2) **Unfinished fitting IS real:** 60 LM steps stopped early (`-13%` to `-43%` train miss, `-11%` to `-28%` future miss when run to 200 LM), yet similarity corr stays `.295–.387` (`rowUnit .365–.459`) after 200 LM. (3) **Distribution shift (`ep 0..59 -> 60..69`) inflates 570's number:** `fut` miss is `1.7–1.8×` larger than `inDist`, and `fut` all-corr (`.349–.423`) is much higher than `inDist` all-corr (`.159–.271`) at identical neighbor distance `d=1.13`.
+
+- **Part 2 — $r$-free online writes on `lived_adam_v1.py` bar (60k lived rows, `h=64`, `p=2706`, 31.5s GPU; Adam bar `.0198, .0154, .0196, .0678`; reread-all `.007–.023`):**
+
+| World | Tuned Adam (`3p`, best of 5) | **`polyak` (`1p`, 0 dials)** | `kaczmarz` (`1p`, $\alpha=1$) | `ogn_diag` (`2p`, $1/t$) | `polyak_avg` (`2p`) |
+|---|---:|---:|---:|---:|---:|
+| `lived 0` | `.0198` | **`.0238`** | `.0727` | `.0679` | `.1690` |
+| `lived 1` | `.0154` | **`.0161`** | `.0429` | `.0512` | `.1565` |
+| `lived 2` | `.0196` | **`.0207`** | `.0612` | `.0631` | `.1734` |
+| `lived 3` | `.0678` | `.1352` | `.2929` | `.0805` | `.1378` |
+| `random 0–3` (`.004` floor) | — | **`.0086–.0091`** | `.0206–.0497` | `.1291–.1302` | `.0333–.0347` |
+
+- **Pre-registered guesses scored:** All Part 1 guesses **CONFIRMED** (`sign`/`rowUnit` strongly positive, `e2` positive, `200-LM` cuts miss `11–43%` while keeping corr `~0.30–0.39`); only `inDist` all-corr (`.159–.271`) was lower than guessed (`0.35–0.55`), exposing the `ep 0..59 -> 60..69` shift inflation. All Part 2 guesses **CONFIRMED** (`polyak` `.0161–.0238` on lives 0–2, `.1352` on life 3 matching Part (c) bounce floor; `kaczmarz` and `ogn_diag` ~3× worse on lives 0–2; `polyak_avg` degraded by nonlinear basin averaging, even on `random`).
