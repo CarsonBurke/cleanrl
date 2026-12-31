@@ -1,39 +1,48 @@
 import Mathlib.Tactic
 
 /-!
-One-pass O(p) memory lower bound and exact derived proximal AdaGrad optimality (r = 0,
-squared whole-life miss, deterministic richer law):
-  1. diag_anisotropy_lower_bound: any scalar/diagonal 1/t step achieving O(1/t) bias contraction
-     on a slow coupled mode lambda_m must pay > (kappa/2) * v predictive variance on the fast
-     mode lambda_p (against O(p^2) OLS's v).
-  2. polyak_half_is_loose_bound: exact proof that Polyak's 1/2 step on 1D noiseless squared
-     loss leaves 1/4 of the squared weight error, while 2*ell/g^2 = 1/phi^2 gives 0.
-  3. adagrad_sqrt_sum_step: exact per-step telescoping bound a / sqrt(S + a) <= 2*(sqrt(S+a) - sqrt(S)).
-  4. adagrad_opt_constant: exact unique minimizer c* = D / sqrt(2) of the whole-life regret
-     bound (1/2)*(D^2/c + 2*c)*R (deriving the constant, zero hand-set 1/2).
-  5. prox_regret_identity & prox_tighter_than_explicit: exact 1-step proximal linearized
-     squared-miss regret identity and proof that the proximal energy (w j^2 e^2)/(1 + w j^2)
-     is strictly tighter than explicit AdaGrad's w j^2 e^2 while strictly capping row-1 overshoot.
+One-pass O(p) memory lower bounds (scoped honestly!) and exact 1D/linearized proximal AdaGrad
+identities (r = 0, squared whole-life miss, deterministic richer law):
+  1. diag_anisotropy_lower_bound: for unaveraged scalar 1/t SGD, achieving O(1/t) squared bias
+     contraction on slow mode lm (gamma * lm > 1/2, tightened from >= 1 after red-team!) forces
+     asymptotic predictive variance > (kappa/4) * v on fast mode lp (against OLS's v).
+     (Bypassed by tail-averaged / accelerated SGD in 2p-3p, or Kronecker preconditioning.)
+  2. polyak_ruppert_slow_mode_bias: for unaccelerated first-order SGD with stability cap
+     eta in [0, 1/lp], slow-mode contraction stays >= 1/2 for all n <= kappa/2.
+     (Bypassed by momentum/accelerated tail-averaged SGD in O(sqrt(kappa)).)
+  3. polyak_half_is_loose_bound: on 1D noiseless (b = 0) quadratic loss, Polyak's 1/2 step leaves
+     1/4 of squared weight error while full step 2*ell/g^2 gives 0. (Under b != 0, 1/2 acts as
+     miss-variance damping.)
+  4. adagrad_sqrt_sum_step & adagrad_opt_constant(_min): exact 1D telescoping bound and unique
+     minimizer c* = D / sqrt(2) of (1/2)*(D^2/c + 2*c)*R (requires bounded max_t |th_t - th*| <= D).
+  5. prox_regret_identity & prox_tighter_than_explicit: exact 1D linearized proximal squared-miss
+     regret identity and non-strict (strict when j*e != 0) energy bound vs explicit AdaGrad.
+  6. diag_le_rank1_zero: for any coupled rank-1 row (phi1, phi2) with phi1, phi2 != 0, the only
+     nonnegative diagonal matrix D <= phi * phi^T is D = 0.
 -/
 namespace OnePassLowerAndProx
 
-/-- Anisotropy lower bound for diagonal/scalar O(p) 1/t learning:
-    If gamma * lm >= 1 (required for O(1/t) bias decay on slow mode lm), then on fast mode
-    lp > lm the asymptotic predictive excess coefficient gamma^2 * lp^2 * v / (2*gamma*lp - 1)
-    strictly exceeds (lp / (2 * lm)) * v = (kappa / 2) * v (versus OLS's v). -/
+/-- Anisotropy lower bound for unaveraged scalar 1/t SGD (tightened after red-team):
+    If gamma * lm > 1/2 (necessary for O(1/t) squared bias decay (E[delta_t])^2 ~ t^{-2*gamma*lm}
+    on slow mode lm), then on fast mode lp > lm the asymptotic predictive excess coefficient
+    gamma^2 * lp^2 * v / (2*gamma*lp - 1) strictly exceeds (lp / (4 * lm)) * v = (kappa / 4) * v
+    (versus OLS's v). -/
 theorem diag_anisotropy_lower_bound (lp lm gamma v : ℝ)
-    (hlm : 0 < lm) (hlt : lm < lp) (hv : 0 < v) (hbias : 1 ≤ gamma * lm) :
-    (lp / (2 * lm)) * v < (gamma ^ 2 * lp ^ 2 * v) / (2 * gamma * lp - 1) := by
+    (hlm : 0 < lm) (hlt : lm < lp) (hv : 0 < v) (hbias : (1 / 2 : ℝ) < gamma * lm) :
+    (lp / (4 * lm)) * v < (gamma ^ 2 * lp ^ 2 * v) / (2 * gamma * lp - 1) := by
   have hgamma : 0 < gamma := by nlinarith
-  have hglp : 1 < gamma * lp := by nlinarith
+  have hglp : (1 / 2 : ℝ) < gamma * lp := by nlinarith
   have hden : 0 < 2 * gamma * lp - 1 := by linarith
-  have h2lm : 0 < 2 * lm := by linarith
+  have h4lm : 0 < 4 * lm := by linarith
   rw [mul_div_right_comm]
   apply mul_lt_mul_of_pos_right _ hv
-  rw [div_lt_div_iff₀ h2lm hden]
-  have hsq : 2 * lm * (gamma ^ 2 * lp ^ 2) - lp * (2 * gamma * lp - 1) =
-      2 * gamma * lp ^ 2 * (gamma * lm - 1) + lp := by ring
-  nlinarith [sq_nonneg lp, mul_nonneg (by nlinarith : 0 ≤ 2 * gamma * lp ^ 2) (sub_nonneg.mpr hbias)]
+  rw [div_lt_div_iff₀ h4lm hden]
+  have hdiff : 4 * lm * (gamma ^ 2 * lp ^ 2) - lp * (2 * gamma * lp - 1) =
+      2 * gamma * lp ^ 2 * (2 * gamma * lm - 1) + lp := by ring
+  have hlp : 0 < lp := by linarith
+  have hpos1 : 0 < 2 * gamma * lm - 1 := by linarith
+  have hpos2 : 0 < 2 * gamma * lp ^ 2 := by positivity
+  nlinarith [mul_pos hpos2 hpos1]
 
 /-- Polyak's 1/2 step on 1D exact quadratic loss ell = (1/2)*(phi*(th* - th))^2:
     g = phi^2*(th* - th). Full step 2*ell/g^2 = 1/phi^2 gives 0 error; Polyak's ell/g^2 = 1/(2*phi^2)
@@ -114,8 +123,8 @@ theorem prox_regret_identity (th0 thStar e j w : ℝ) (hw : 0 < w) :
   field_simp [hden, hwne]
   ring
 
-/-- Proximal step energy is strictly bounded by explicit AdaGrad energy w*(j*e)^2 and
-    the post-step residual e / (1 + w*j^2) never overshoots e. -/
+/-- Proximal step energy is bounded by explicit AdaGrad energy w*(j*e)^2 (strictly when
+    j != 0 and e != 0), and the post-step residual e / (1 + w*j^2) never overshoots e. -/
 theorem prox_tighter_than_explicit (e j w : ℝ) (hw : 0 < w) :
     w * j ^ 2 * e ^ 2 / (1 + w * j ^ 2) ≤ w * (j * e) ^ 2 ∧
     (e / (1 + w * j ^ 2)) ^ 2 ≤ e ^ 2 := by
@@ -129,13 +138,12 @@ theorem prox_tighter_than_explicit (e j w : ℝ) (hw : 0 < w) :
     have h1 : 1 ≤ (1 + w * j ^ 2) ^ 2 := by nlinarith
     nlinarith [sq_nonneg e]
 
-/-- Polyak-Ruppert finite-sample bias lower bound on slow mode lm when stability bounds step
-    eta <= 1 / lp (so a := eta * lm <= lm / lp = 1 / kappa):
-    Since (1 - a)^t >= 1 - t*a >= 1 - n*a for every t < n (Bernoulli, a in [0,1]), the
-    averaged contraction factor is >= 1 - n*a >= 1 - n / kappa. Thus for all n <= kappa / 2,
-    squared predictive bias stays >= (1/4) * lm * d0^2 (no slow-mode learning before n ~ kappa). -/
+/-- Unaccelerated first-order slow-mode bias bound when stability caps eta in [0, 1/lp]
+    (so a := eta * lm <= lm / lp = 1 / kappa): for all n <= kappa / 2, 1 - n*a >= 1/2
+    and squared predictive bias stays >= (1/4) * lm * d0^2 (Bernoulli step (1-a)^t >= 1-t*a
+    and averaging factor by hand; bypassed by momentum/acceleration in O(sqrt(kappa))). -/
 theorem polyak_ruppert_slow_mode_bias (lp lm eta n d0 : ℝ)
-    (hlm : 0 < lm) (hlp : 0 < lp)
+    (hlm : 0 < lm) (hlp : 0 < lp) (_heta : 0 ≤ eta)
     (hstab : eta ≤ 1 / lp) (hn : 0 ≤ n) (hsmall : n * lm ≤ lp / 2) :
     (1 / 2 : ℝ) ≤ 1 - n * (eta * lm) ∧
     (1 / 4 : ℝ) * lm * d0 ^ 2 ≤ lm * ((1 - n * (eta * lm)) * d0) ^ 2 := by
@@ -151,5 +159,28 @@ theorem polyak_ruppert_slow_mode_bias (lp lm eta n d0 : ℝ)
   have hsq : (1 / 4 : ℝ) ≤ (1 - n * (eta * lm)) ^ 2 := by nlinarith
   have hd : 0 ≤ lm * d0 ^ 2 := mul_nonneg (le_of_lt hlm) (sq_nonneg d0)
   nlinarith
+
+/-- Diagonal-dominance impossibility for per-row quadratic cancellation:
+    For any rank-1 row (phi1, phi2) with phi1 != 0 and phi2 != 0, the ONLY nonnegative
+    diagonal matrix diag(d1, d2) <= phi * phi^T is diag(0, 0). Thus no diagonal O(p) metric
+    M_{t+1} - M_t can cancel -(1/2)*||J_t (theta_t - theta*)||^2 per row the way O(p^2)
+    Vovk / online Gauss-Newton does. -/
+theorem diag_le_rank1_zero (phi1 phi2 d1 d2 : ℝ)
+    (hp1 : phi1 ≠ 0) (hp2 : phi2 ≠ 0) (hd1 : 0 ≤ d1) (hd2 : 0 ≤ d2)
+    (hle : ∀ v1 v2 : ℝ, d1 * v1 ^ 2 + d2 * v2 ^ 2 ≤ (phi1 * v1 + phi2 * v2) ^ 2) :
+    d1 = 0 ∧ d2 = 0 := by
+  have h := hle phi2 (-phi1)
+  have hzero : phi1 * phi2 + phi2 * (-phi1) = 0 := by ring
+  rw [hzero] at h
+  have hp1_pos : 0 < phi1 ^ 2 := sq_pos_of_pos (abs_pos.mpr hp1) |> fun x => by simpa [sq_abs] using x
+  have hp2_pos : 0 < phi2 ^ 2 := sq_pos_of_pos (abs_pos.mpr hp2) |> fun x => by simpa [sq_abs] using x
+  have hsum : d1 * phi2 ^ 2 + d2 * phi1 ^ 2 ≤ 0 := by nlinarith
+  have ht1 : 0 ≤ d1 * phi2 ^ 2 := mul_nonneg hd1 (le_of_lt hp2_pos)
+  have ht2 : 0 ≤ d2 * phi1 ^ 2 := mul_nonneg hd2 (le_of_lt hp1_pos)
+  have heq1 : d1 * phi2 ^ 2 = 0 := by linarith
+  have heq2 : d2 * phi1 ^ 2 = 0 := by linarith
+  constructor
+  · exact (mul_eq_zero.mp heq1).resolve_right (ne_of_gt hp2_pos)
+  · exact (mul_eq_zero.mp heq2).resolve_right (ne_of_gt hp1_pos)
 
 end OnePassLowerAndProx
