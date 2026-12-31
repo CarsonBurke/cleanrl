@@ -22,7 +22,7 @@ import sys
 import numpy as np
 
 k, d, K, a, c, r = *map(int, sys.argv[1:4]), *map(float, sys.argv[4:7])
-LIVES, ROWS = 40, int(sys.argv[7])
+LIVES, ROWS = int(sys.argv[8]) if len(sys.argv) > 8 else 40, int(sys.argv[7])
 rng = np.random.default_rng(1)
 orth = lambda A: np.linalg.qr(A)[0]
 T = lambda A: np.swapaxes(A, -1, -2)
