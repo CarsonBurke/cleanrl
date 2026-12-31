@@ -5436,6 +5436,16 @@ covariance: averages of y_t^2 x x' and y_t y_(t-j) x_t x_(t-j)' give C_j = L A^j
 if L has full column rank C_1 C_0^+ is the operator on the plane, and a scalar c = <C_1, C_0>/|C_0|^2.
 None of 551-554 is in Lean.
 
+**555. About the plane itself there is no trap (Lead; c=0 in Lean, `PlaneNoTrap.lean`, axioms standard; c>0 by hand).**
+Rows y ~ N(0, x'W*x + r), any finite design, any true rank, W free in the positive semidefinite cone. If W is
+first-order stationary there for the mean log-likelihood (u'Gu <= 0 for all u, tr(GW) = 0) then x'Wx = x'W*x at every
+row with weight: every resting point already forecasts as well as the truth. Reason: tr(G(W*-W)) is <= 0 by
+stationarity and equals a sum of squares. By hand, one unbroken life with drift c told: the covariance of the whole
+record is linear in W, S(W)_ts = c^|t-s| x_t'W x_s + r 1[t=s], and with D = S(W*)-S(W) the same step gives
+tr(S^-1 D S^-1 D) <= 0, so D = 0. So 552's saddle belongs to writing W as one column l l', not to the question.
+Limits: the MEAN objective, not one noisy life; W full, k^2 numbers; says nothing of speed, of an online write,
+or of how sure to be. With W held in few columns saddles return (552 is the one-column case).
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
