@@ -5165,8 +5165,8 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - Exact, by hand, for one family only (equal spreads, no noise, r directions already known and kept clean, each new row used off them): the error left falls by 1 - 1/(k - r) per row, not 1 - 1/k. So with equal spreads a belief of few directions buys almost nothing; r must be a fair share of k. With unequal spreads a few directions can carry most of the gain.
 - Known theory, abstracts only read: at most d^2/4 bits need order d log log(1/eps) rows in the noise-tiny case where d^2 log(1/eps) bits need d (Sharan, Sidford, Valiant 2019, arXiv 1904.08544); tuned slopes match any ridge with log-factor more rows on a broad class, ridge wins on others (Zou et al. 2021, arXiv 2108.04552).
 
-**521. Over a whole life, a full belief beats a well-shaped slope by at most a log factor (fixed linear law, no noise).** (Lead; slope half in Lean, `ShapedSlopeLife.lean`; floor by hand; `life_loss_check_v1.py`.) k unknowns, prior covariance I, independent rows with covariance S, eigenvalues s_1 >= s_2 >= ..., loss = squared error at each row before it is learnt from, summed over the life.
-- Floor for every learner, by hand: after n rows at least k - n directions are untouched, so the next loss is at least the sum of the k - n smallest s; summed, sum_i i s_i.
+**521. Over a whole life, a full belief beats a well-shaped slope by at most a log factor (fixed linear law, no noise).** (Lead; slope half in Lean, `ShapedSlopeLife.lean`; floor by hand; `life_loss_check_v1.py`.) k unknowns, GAUSSIAN prior with covariance I, independent rows with covariance S, eigenvalues s_1 >= s_2 >= ..., loss = squared error at each row before it is learnt from, summed over the life.
+- Floor for every learner, by hand (corrected after Astra: the Gaussian prior is needed, or a learner linear in the targets; with weights that are +-1 one row of continuous inputs can reveal them all): after n rows at least k - n directions are untouched, so the next loss is at least the sum of the k - n smallest s; summed, sum_i i s_i, or sum_i min(i,T) s_i over T rows.
 - Slope with a fixed shape M and rate c with c x.Mx <= 1 on every row: total <= e0.M^-1.e0 / c, for ANY rows (Lean). The bound is least at M = S^(-1/2) and gives beta (sum sqrt s)^2, where x.Mx <= beta sum sqrt s on every row.
 - Cauchy: (sum sqrt s)^2 <= (1 + 1/2 + ... + 1/k) sum_i i s_i. So this slope is within beta (1 + ln k) of any learner. Equal spreads: k against (k+1)/2 for Bayes, a factor below 2 (Astra).
 - Any known prior covariance P reduces to this by writing w = P^(1/2) u, S -> P^(1/2) S P^(1/2). In this setting what is shared among the unknowns enters the slope only through its shape.
@@ -5185,6 +5185,20 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - 520's r-directions form is not the best use of a count of real numbers: without noise the set of weights still possible can be written exactly with at most floor((k+1)^2/4) numbers (2550 for k = 100), reaching zero at n = k. Counting real numbers does not settle what is best; with noise the exact peak is k(k+1)/2 + k.
 - The direction that saves most NOW is not always the one to keep. Means with prior covariance diag(4,1), posterior diag(3,1/4), one kept, two reads, a refit between: keeping the first costs 4 + sqrt 3 = 5.73, the second 5.25.
 - Equal spreads, no noise, memory of s ordinary k-vectors plus any rotation-invariant scalars, a write that treats all axes alike: the least next error after n >= s rows is (1 - s/k)(1 - 1/(k-s))^(n-s), attained by keeping s - 1 past inputs and the mean and learning only off their span. So a sublinear number of vectors buys no first-order gain there.
+
+**523. The log is real, and the shaped slope is the best of its kind.** (Astra, by hand; lead rechecked the first part, not the rate for Bayes.) Setting of 521.
+- Any learner that adds a fixed function of the row, b(x), times the miss pays at least (sum sqrt s)^2 over an endless life. Whitened, the tail cost V obeys V = I + E[(I - b z')' V (I - b z')]; multiplied by V^-1 and traced, 2 b.z - (b.Vb)(z.V^-1 z) <= 1 by Cauchy, so tr V^-1 <= 1, and Cauchy again gives tr(S V) >= (tr sqrt S)^2. Rows of independent signs reach it with M = S^(-1/2), rate 1/tr sqrt S.
+- For s_i = i^-2 Bayes pays order ln k and the best such slope order (ln k)^2. So the gap of 521 can be of order ln k, no more. Gains that change with time or averaging are not covered.
+
+**524. Carrying the last m means.** (Astra's form of 522's best write; `last_means_check_v1.py`, k = 100, 40 lives.) Learn each row only along the part of the input off the span of the last m values of the weights, by the full miss. No rate and no choice of directions; what was learnt over the last m writes stays exactly intact. Agrees with 522's formula for equal spreads. Total loss over 1000 rows:
+
+| spreads | plain (m=0) | m=1 | m=10 | m=50 |
+|---|---|---|---|---|
+| a=0 | 100.3 | 99.3 | 90.9 | 63.1 |
+| a=1 | 96.0 | 94.2 | 71.9 | 41.3 |
+| a=2 | 45.3 | 45.9 | 24.0 | 8.6 |
+
+- Best only for equal spreads and no noise; with noise the exactness breaks. Ten means still lose to the k-number shape of 521 (66.6 and 16.6 after 4000 rows), which is told the spreads.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
