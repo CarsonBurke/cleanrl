@@ -5543,6 +5543,18 @@ least 18 (d=2) and 32 (d=4). Fast and slow in one Gaussian: 20.6/23.4/27.7 and 5
 in full only the part the world does not fix (the basis within the plane) plus one block per input does as well as
 everything, 21/23/27 and 49/57/92, with numbers growing as k, not k^2. Slowest drift at d=4 stays 3 times the least.
 
+**565. Stale evidence is the cause (run, `../settle/reread_v1.py`, 5 lives; a diagnosis that stores every row, not the
+method).** 562's Gaussian over all weights, but past rows read again at the present belief until it settles. Miss on
+fresh rows, true / claimed, at 13,500 rows: r=.1 .0027-.0033 / .0028-.0029, r=.01 .00026-.00031 / .00029, in every life.
+At 1,500 rows .037-.050 / .026 and .0028-.0035 / .0028. As guessed. So same net, same prior, same single Gaussian:
+sure and RIGHT. No bad peak, no need of a richer family once a thousand or so rows are in; at 500 rows with r=.1 it is
+still about 3 times too sure. Carried forward one row at a time, the same belief misses .08 to .13 (r=.1) and .10
+(r=.01), mean over the last 9,000 rows.
+Size of the prize: best tuned Adam over those rows missed .136 (r=.1, 20 lives) and .068 (r=.01), some 50 and 250
+times the reread belief's end value (not the same rows, and an end value against a mean, so read the order only).
+Reading rows again from scratch is what the method may not do; the question is how much of this a fixed-size record
+can keep. 563's proposal, that moving costs certainty, is one candidate and is untested.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
