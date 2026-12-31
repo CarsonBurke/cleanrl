@@ -33,3 +33,20 @@ Guesses: pooled |g1| under a fifth of per-state: wrong at four of six (.18-.32).
 1.51M return 1613; +0.25 sd: +1.2 +-1.3, +0.5 sd: +1.9 +-1.9, +1 sd: -11.1 +-1.6, -0.5 sd: -45.6 +-2.8, +0.5 sd agreed: +1.1 +-1.1, -0.5 sd agreed: -14.6 +-1.6; same again -0.1
 7.50M return 1697; +0.25 sd: +5.6 +-1.6, +0.5 sd: +3.4 +-1.9, +1 sd: -8.3 +-2.0, -0.5 sd: -34.7 +-4.5, +0.5 sd agreed: +4.8 +-1.7, -0.5 sd agreed: -6.1 +-2.4; same again -1.2
 ```
+
+# How wrong is the critic, and does it know? (critic_error.py, jobs 53757-53760)
+```
+0.51M level: true return 1284, bias -64.8, error 66.7, heads' spread 1.9
+0.51M choice: true size 14.6, critic's size 0.7, error 14.6, heads' spread 0.6, corr critic-truth (noisy truth) 0.03, truth with its own other half 0.29
+0.51M leftover: mean +0.66 (reward a step 13.1), size 10.22; alike after 1, 5, 20 steps: -0.20 -0.17 0.02
+1.51M level: true return 1640, bias -20.7, error 21.8, heads' spread 1.2
+1.51M choice: true size 6.8, critic's size 0.8, error 6.5, heads' spread 0.4, corr critic-truth (noisy truth) 0.26, truth with its own other half 0.16
+1.51M leftover: mean +0.21 (reward a step 16.7), size 3.91; alike after 1, 5, 20 steps: -0.05 -0.02 -0.05
+3.01M level: true return 1687, bias -5.5, error 7.8, heads' spread 1.0
+3.01M choice: true size 2.2, critic's size 0.7, error 1.3, heads' spread 0.3, corr critic-truth (noisy truth) 0.23, truth with its own other half 0.02
+3.01M leftover: mean +0.06 (reward a step 17.1), size 4.53; alike after 1, 5, 20 steps: -0.05 -0.02 -0.07
+7.50M level: true return 1731, bias -11.2, error 11.4, heads' spread 1.0
+7.50M choice: true size 3.9, critic's size 0.5, error 3.9, heads' spread 0.3, corr critic-truth (noisy truth) 0.04, truth with its own other half 0.06
+7.50M leftover: mean +0.12 (reward a step 17.5), size 4.21; alike after 1, 5, 20 steps: -0.15 -0.06 0.07
+```
+All heads regress one shared target. Mean leftover / (1 - gamma) reproduces the level bias at all four checkpoints, as the exact identity (critic error = - expected discounted sum of future leftovers) requires. Choice truth is only repeatable at .5M and 1.5M (halves correlate .29, .16; .02 and .06 later), so later choice errors are not established. Part of the level bias is the trainer's deliberate pessimism. Guess on spread: right. Guess that leftovers are alike in time: wrong.
