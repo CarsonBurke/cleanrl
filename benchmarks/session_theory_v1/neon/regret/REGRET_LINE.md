@@ -5501,6 +5501,26 @@ A caution for the reformulation of 553: a free W is k(k+1)/2 numbers, of which t
 is priced at anything like half a log each, W finds the plane safely but pays far more than L does. Unproven; it
 says W may serve to find the plane while L is what should be refined.
 
+**562. Refocus (user): prospective configuration, and "do not reduce variance until you are certain". First test in a
+nonlinear net, one row at a time (`../settle/settle_first_v1.py`, `settle_full_v1.py`).** Song et al. infer the
+activity learning should lead to, then change weights to hold it; read in the bioRxiv v2 preprint only, partly
+through a summary, where weight uncertainty was not found. With weights as a belief the write has that shape: settle the layer's
+input sum u (prior spread s = x'Px, after the row C), then regress the weights on it, so spread falls by
+(Px)(Px)'(s-C)/s^2. An activity left as unsure as before makes no weight surer.
+World y = A tanh(Bx) + noise, 20-16-4, 13,500 rows, 20 lives; summed miss at 500 / 1,500 / 4,500 / 13,500 rows, r=.01:
+settle 257/506/1110/2745; same belief without settling 281/572/1242/2974; best tuned Adam 286/592/1156/1916, slope
+295/596/1219/2018, prospective configuration with a tuned step 306/631/1490/2790. r=.1 has the same order of settle
+over once; Adam passes settle by the end (2756 against 3241). Guess "1.5 to 3 times better than Adam" failed.
+WHY it loses: it stops learning. Spread down 10^4 times at r=.01 while the miss is still .18 a row.
+Cause, 5 lives, last 9,000 rows, true against claimed miss per row. One spread per weight: .247 against .005 (r=.1),
+.221 against .0005 (r=.01). ONE Gaussian over all 384 weights, every dependence kept: .126 against .004 and .100
+against .0004; without settling .080 against .005. Guess "full keeps learning, so lost dependence is the cause"
+failed: it is better but as falsely sure. What is left is that evidence read off at an old wrong place, through
+the slopes there, is counted for ever as if still true. And per-row settling HELPS the small belief (8%) and HURTS the
+full one (2269 against 1568), so settling hard on a single row is itself a commitment made too early.
+Consequence: 538-561 polished how a linear world is remembered, where evidence never goes stale. The open problem
+is what a row is still worth after the belief has moved. Nothing here is in Lean.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
