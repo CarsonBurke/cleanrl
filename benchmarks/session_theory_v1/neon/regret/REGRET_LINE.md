@@ -5323,6 +5323,30 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - One spread number is enough in the mean for a plane under equal spreads.
 - Carrying D directions of equal weight when only d are used costs (D - d)/2 per task for ever; empty directions must lose their weight, not merely be there.
 
+**541. 539's rule has a wrong drift, and one number of uncertainty is the reason.** (Astra, by hand, read by the lead.) For d = 2, k large, a plane with one right and one missing direction: 539's write jostles the right direction (loss of order 1/k a task) and gains only order 1/k^2 on the missing one, even with the true D told. One number D does not say WHICH direction is wrong. The posterior of g in 539 is also not the exact one, and its "average" is a ratio of averages. The plain correction of 539 does get there in finite time from any start, with constants that may be hopeless.
+- Carrying K > d directions with learnt weights under 539's one number (`shared_plane_rank_v1.py`, 50 lives): unused weights fall to 1e-4 to 1e-8, but some lives settle on too few directions and pay for ever. The lead's guess held for the median life only.
+
+**542. One belief over what is shared, with uncertainty per direction and per input: no rate, no window, no threshold, d not told.** (Lead's derivation and runs, `shared_plane_belief_v1.py`, `_v2.py`; 60 to 100 lives, one seed; nothing proved.) y = X L g + noise of variance r (told), g ~ N(0, I) fresh each task, L (k x K) for life. Belief: L = M + E, entries of row i of E ~ N(0, w_i Sig). Memory k K + k + K^2.
+- Write, all from the belief: posterior N(m, S) of g; M moves by the exact Gaussian step averaged over g; the new spread is what is left when g is known PLUS the spread of that step over g (total variance, closed form); then the nearest product form w_i Sig. The learning rate, the preconditioner per input and the confidence are all read off this one belief.
+- Left: known method family (assumed-density filtering for a matrix factorisation); what is new here to us is that it meets the one-off price of 528-531 with K > d and uneven inputs, both untold.
+
+| k, d, K, input spread, noise r | excess over told plane at 2, 6, 12 d k ln k tasks | plane error left, median (max) | error believed |
+|---|---|---|---|
+| 40, 4, 4, equal, 0 (v1) | 1101 at 2, 1117 at 4 | 7e-8 | 4e-7 |
+| 40, 2, 8, equal, 0 (v1) | 285 at 2 | 2e-9 | 2e-5 |
+| 40, 2, 2, i^-2, 1e-6 | 131, 133, 133 | 4e-8 (5e-8) | 4e-8 |
+| 40, 2, 4, i^-2, 1e-6 | 101, 102, 102 | 9e-9 (1e-8) | 9e-8 |
+| 40, 4, 4, i^-2, 1e-6 | 294, 297, 297 | 3e-8 (4e-8) | 5e-8 |
+| 40, 2, 4, i^-2, 0.1 | 76, 89, 97 | 8e-4 (1e-3) | 8e-3 |
+| 40, 4, 4, i^-1, 0.1 | 605, 672, 710 | 2e-3 (2e-3) | 2e-3 |
+| 80, 2, 2, i^-2, 0.1 | 148, 188, 210 | 2e-3 (2e-3) | 2e-3 |
+
+- No life lost the plane in any run with r > 0. Compare 539 at k=40, d=4: 2586 reading D from misses, 1554 with D told; here 1117. (Rows per task are K + 1, so K > d also sees more rows; do not read K = 4 against K = 2 as a gain.)
+- With noise the excess grows about as the log of the number of tasks, as it must while the law is still being learnt.
+- Believed error matches the true one to about a factor 2 at K = d; at K > d it is about 10 times too large (too unsure, the safe side).
+- With r exactly 0 and w per input, runs reach 1e-5 and later LOSE the plane: consistent with rounding (spreads formed as small differences, floors), since r = 1e-6 cures it. A square-root form is owed.
+- Not covered: r told, input axes are the coordinates, Gaussian rows and g, linear, a fresh g per task with the task borders given, no comparison yet with well-tuned gradient learning, no exact Bayes to compare with.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
