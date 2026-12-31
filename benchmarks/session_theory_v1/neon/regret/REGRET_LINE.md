@@ -5165,6 +5165,27 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - Exact, by hand, for one family only (equal spreads, no noise, r directions already known and kept clean, each new row used off them): the error left falls by 1 - 1/(k - r) per row, not 1 - 1/k. So with equal spreads a belief of few directions buys almost nothing; r must be a fair share of k. With unequal spreads a few directions can carry most of the gain.
 - Known theory, abstracts only read: at most d^2/4 bits need order d log log(1/eps) rows in the noise-tiny case where d^2 log(1/eps) bits need d (Sharan, Sidford, Valiant 2019, arXiv 1904.08544); tuned slopes match any ridge with log-factor more rows on a broad class, ridge wins on others (Zou et al. 2021, arXiv 2108.04552).
 
+**521. Over a whole life, a full belief beats a well-shaped slope by at most a log factor (fixed linear law, no noise).** (Lead; slope half in Lean, `ShapedSlopeLife.lean`; floor by hand; `life_loss_check_v1.py`.) k unknowns, prior covariance I, independent rows with covariance S, eigenvalues s_1 >= s_2 >= ..., loss = squared error at each row before it is learnt from, summed over the life.
+- Floor for every learner, by hand: after n rows at least k - n directions are untouched, so the next loss is at least the sum of the k - n smallest s; summed, sum_i i s_i.
+- Slope with a fixed shape M and rate c with c x.Mx <= 1 on every row: total <= e0.M^-1.e0 / c, for ANY rows (Lean). The bound is least at M = S^(-1/2) and gives beta (sum sqrt s)^2, where x.Mx <= beta sum sqrt s on every row.
+- Cauchy: (sum sqrt s)^2 <= (1 + 1/2 + ... + 1/k) sum_i i s_i. So this slope is within beta (1 + ln k) of any learner. Equal spreads: k against (k+1)/2 for Bayes, a factor below 2 (Astra).
+- Any known prior covariance P reduces to this by writing w = P^(1/2) u, S -> P^(1/2) S P^(1/2). In this setting what is shared among the unknowns enters the slope only through its shape.
+
+| s ~ i^-a, k=100, 4000 rows, 60 lives | floor | full belief (k^2) | own spreads (k) | best shape | plain slope, best of 4 rates |
+|---|---|---|---|---|---|
+| a=0 | 50.5 | 50.8 | 99.2 | 99.9 | 99.9 |
+| a=1 | 19.3 | 30.5 | 58.7 | 66.6 | 95.9 |
+| a=2 | 3.2 | 6.2 | 10.5 | 16.6 | 62.5 |
+
+- Reading: the plain slope can be off by about k/ln k, and nearly all of that is SHAPE, not carried uncertainty about the weights. The late error may still differ without bound (520); it is just small in the sum.
+- Not new in kind: the power -1/2 is the shape of AdaGrad, itself derived from summed loss.
+- Limits: needs S and P (if their axes are not the coordinates, M is itself k^2 numbers); no noise; fixed law; linear; rows independent and without rare huge rows (beta). The run used Gaussian rows with the scaled step, for which the exact identity is on the scaled losses.
+
+**522. What a small belief should hold.** (Astra, by hand; checked by the lead: the first two in full, the third at its ends.)
+- 520's r-directions form is not the best use of a count of real numbers: without noise the set of weights still possible can be written exactly with at most floor((k+1)^2/4) numbers (2550 for k = 100), reaching zero at n = k. Counting real numbers does not settle what is best; with noise the exact peak is k(k+1)/2 + k.
+- The direction that saves most NOW is not always the one to keep. Means with prior covariance diag(4,1), posterior diag(3,1/4), one kept, two reads, a refit between: keeping the first costs 4 + sqrt 3 = 5.73, the second 5.25.
+- Equal spreads, no noise, memory of s ordinary k-vectors plus any rotation-invariant scalars, a write that treats all axes alike: the least next error after n >= s rows is (1 - s/k)(1 - 1/(k-s))^(n-s), attained by keeping s - 1 past inputs and the mean and learning only off their span. So a sublinear number of vectors buys no first-order gain there.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
