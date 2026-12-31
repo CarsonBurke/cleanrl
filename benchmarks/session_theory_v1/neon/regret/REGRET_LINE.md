@@ -5228,6 +5228,22 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - After one row each, the best estimate of the line from q groups is off by order k/q, not sqrt(k/q): the spread of y given x is |x.u|, and rows nearly perpendicular to u are very telling. Existence only.
 - With 528: one shared line costs order k once, side by side or in turn (in turn less, if there are too few rows to learn it). For a shared plane of d > 1 the summed price is still open.
 
+**530. A k-number belief learns what tasks share at a one-off price; a plain slope, or the same vector taken as sure, does not.** (Lead's rule and run, `shared_line_check_v1.py`, 200 lives; the slope's floor by Astra.) Setting of 528, two rows per task, k unknowns, no noise.
+- Plain slope on a product b v with ANY common step chosen before the row, even with v = u handed over: at least 2/3 per new task (Lean, `SharedLineCost.lean`; at least 2(k-1)/(3k) if the step may use the row's length, by hand). So it pays without end. Not a bound on every rule: a step scaled by (x.v)^2 is exact once v is exactly right and has infinite mean loss before that.
+- Rule: carry v (k numbers) from a random start. After a task, c = y1 x2 - y2 x1 is perpendicular to the shared line, and c.v is the row-2 miss of "v is right" times x1.v; remove that part: v -= c (c.v)/|c|^2. Forecast row 2 as Bayes would from the belief that the line is v plus an even spread off v of energy e_t = (k-1)(1 - 1/(k-1))^t. No rate; e_t is what the law says is left on average, not a chosen schedule, but it does rest on Gaussian rows and equal spreads.
+
+| k, tasks 25k | full record (k^2) | v with honest spread | the same v, spread read off its own length | v taken as sure | plain slope, floor |
+|---|---|---|---|---|---|
+| 25 | 21 | 153 | 8e4 | 1e5 | 400 |
+| 50 | 44 | 332 | 6e4 | 2e5 | 817 |
+| 100 | 92 | 785 | 5e6 | 6e5 | 1650 |
+| 200 | 194 | 1714 | 5e6 | 1e6 | 3317 |
+
+- Summed excess over being told the line. The honest one stops growing (its error dies off); total / (k ln k) = 1.90, 1.70, 1.70, 1.62, as guessed beforehand (order k ln k). Not proved. The two false-certainty columns have no finite mean, their numbers only say "huge".
+- The first version read the spread from |v|^2 and failed: where v's true part along the line is short, the reading reaches zero while v is still wrong. What decides is not only what is carried but that what was NOT kept is still counted as unknown.
+- Limits: one shared line, no noise, known law of the rows, two rows per task, a multiple of about 8 above the full record at k = 100.
+- Also in Lean (Astra): the paired loss and constraint of 528, the reflection step of 526 (`SharedLineCost.lean`); the invariant behind 524 (`RollingMeans.lean`).
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
