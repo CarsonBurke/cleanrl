@@ -26,3 +26,10 @@
 7.50M truth: return 1691; change with concentration x0.25: -269.3 +-7.2, x0.5: -65.5 +-4.3, x2: +11.4 +-0.5, x4: +14.7 +-0.5; same again +0.8 +-1.0
 ```
 Guesses: pooled |g1| under a fifth of per-state: wrong at four of six (.18-.32). Sharpening does nothing clear by 5M: wrong, it still helps (+14 at 5M, +11 at 7.5M).
+
+# Are the per-state peaks real? (peak_truth.py, jobs 53736-53738)
+```
+0.51M return 1260; +0.25 sd: -8.0 +-3.2, +0.5 sd: -21.6 +-2.4, +1 sd: -68.6 +-3.0, -0.5 sd: -7.1 +-2.1, +0.5 sd agreed: -9.1 +-2.4, -0.5 sd agreed: +0.8 +-2.2; same again +4.0
+1.51M return 1613; +0.25 sd: +1.2 +-1.3, +0.5 sd: +1.9 +-1.9, +1 sd: -11.1 +-1.6, -0.5 sd: -45.6 +-2.8, +0.5 sd agreed: +1.1 +-1.1, -0.5 sd agreed: -14.6 +-1.6; same again -0.1
+7.50M return 1697; +0.25 sd: +5.6 +-1.6, +0.5 sd: +3.4 +-1.9, +1 sd: -8.3 +-2.0, -0.5 sd: -34.7 +-4.5, +0.5 sd agreed: +4.8 +-1.7, -0.5 sd agreed: -6.1 +-2.4; same again -1.2
+```
