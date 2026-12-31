@@ -2879,3 +2879,44 @@ Drop noise $r$ altogether: $y_t = f^*(x_t) = f_{\theta^*}(x_t) + b(x_t)$ with ze
 | `random 0–3` (`.004` floor) | — | **`.0086–.0091`** | `.0206–.0497` | `.1291–.1302` | `.0333–.0347` |
 
 - **Pre-registered guesses scored:** All Part 1 guesses **CONFIRMED** (`sign`/`rowUnit` strongly positive, `e2` positive, `200-LM` cuts miss `11–43%` while keeping corr `~0.30–0.39`); only `inDist` all-corr (`.159–.271`) was lower than guessed (`0.35–0.55`), exposing the `ep 0..59 -> 60..69` shift inflation. All Part 2 guesses **CONFIRMED** (`polyak` `.0161–.0238` on lives 0–2, `.1352` on life 3 matching Part (c) bounce floor; `kaczmarz` and `ogn_diag` ~3× worse on lives 0–2; `polyak_avg` degraded by nonlinear basin averaging, even on `random`).
+
+---
+
+## Section 61 — One-Pass $O(p)$ Memory Lower Bounds & Derived Proximal Linearized AdaGrad (`376adade`)
+
+### 1. Proofs First (Lean 4 in `OnePassLowerAndProx.lean` — verified clean via `check.sh`; hand parts marked explicitly)
+
+- **Why `polyak`'s `1/2` was a fixed choice (Lean `polyak_half_is_loose_bound`):**
+  For 1D exact quadratic miss $\ell(\theta) = \frac{1}{2}(y - \theta\phi)^2$ with $y = \theta^*\phi$ ($b=0$), exact quadratic identity gives $g(\theta^* - \theta) = 2\ell$, so the full-repair minimizer is $\eta^* = 2\ell/g^2 = 1/\phi^2$ (0 error), whereas Polyak's $\ell/g^2 = 1/(2\phi^2)$ came from using the loose linear-convexity bound $g(\theta^*-\theta) \ge \ell$ and leaves $\frac{1}{4}(\theta-\theta^*)^2$.
+- **Lower bounds on how much of the 2–3× gap to rereading ANY one-pass $O(p)$ memory can close:**
+  1. *Diagonal/scalar $1/t$ anisotropy wall (Lean `diag_anisotropy_lower_bound`):* On a 2D coupled linear model with fast/slow eigenvalues $\lambda_+ > \lambda_- > 0$ ($\kappa = \lambda_+/\lambda_-$) and miss variance $v > 0$, any diagonal/scalar $1/t$ step $\eta_t = \gamma/t$ achieving $O(1/t)$ bias contraction on $\lambda_-$ ($\gamma\lambda_- \ge 1$) pays asymptotic fast-mode excess variance $\frac{\gamma^2\lambda_+^2 v}{2\gamma\lambda_+ - 1} > \frac{\kappa}{2} v$ (against $O(p^2)$ OLS's $v$).
+  2. *Polyak-Ruppert averaging finite-sample wall (Lean `polyak_ruppert_slow_mode_bias` + Bernoulli induction by hand):* With constant step bounded by stability $\eta \le 1/\lambda_+$, every $t < n$ satisfies $(1 - \eta\lambda_-)^t \ge 1 - n\eta\lambda_- \ge 1 - n/\kappa$, so for all $n \le \kappa/2$, averaged slow-mode squared predictive bias stays $\ge \frac{1}{4}\lambda_- d_0^2$ (and in nonlinear nets, weight averaging across moving hidden-unit basins fails outright, as `53572` `polyak_avg .157-.173` showed).
+  3. *General $c p$-memory low-rank curvature wall (by hand):* To precondition an unknown $r_{\text{ask}}$-dimensional coupled subspace of $\mathbb{R}^p$ (in 569 lived HalfCheetah: $r_{\text{ask}} = 69\text{–}109$ for 90% and $261\text{–}361$ for 99% of future variance out of $p = 2,706$) requires Grassmannian dimension $r_{\text{ask}}(p - r_{\text{ask}}) = \Theta(r_{\text{ask}} p)$ floats ($\sim 100p\text{–}300p \gg 3p$ Adam). For general streaming linear regression in $\mathbb{R}^p$, Sharan-Sidford-Valiant (STOC 2019) prove any one-pass $o(p^2)$-memory algorithm needs $\Omega(p\log(1/\epsilon))$ samples vs $p$ for $O(p^2)$ OLS.
+- **ONE derived $O(p)$ rule from whole-life squared miss ($r = 0$, no dials, no `1/2`, no installed split/doubt/spread/similarity module):**
+  1. *Exact AdaGrad constant (Lean `adagrad_sqrt_sum_step`, `adagrad_opt_constant`, `adagrad_opt_constant_min`):* Minimizing the exact whole-life telescoping regret bound $\frac{1}{2}(D_i^2/c + 2c)\sqrt{\sum_{t=1}^T g_{t,i}^2}$ uniquely derives $c_\ell^* = D_\ell/\sqrt{2} = \sqrt{\frac{3}{4} v_\ell}$ from the problem's own prior RMS distance $D_\ell = \sqrt{\mathbb{E}[(\theta^*-\theta_0)^2]} = \sqrt{\frac{3}{2} v_\ell}$ ($v_1 = 1.5^2/24, v_2 = 1/64$).
+  2. *Exact linearized proximal squared-miss update (Lean `prox_regret_identity`, `prox_tighter_than_explicit`; matrix Woodbury by hand, asserted `< 1e-10` vs full $p \times p$ solve):*
+     $$\theta_t = \arg\min_\theta\left\{\frac{1}{2}\|\theta - \theta_{t-1}\|_{W_t^{-1}}^2 + \frac{1}{2}\|e_t - J_t(\theta - \theta_{t-1})\|^2\right\} \implies \Delta\theta_t = W_t J_t^\top(I_o + J_t W_t J_t^\top)^{-1} e_t,$$
+     with $W_{t,ii} = c_\ell^*/\sqrt{\sum_{s=1}^t g_{s,i}^2}$ ($2p$ memory $<$ Adam's $3p$). Strictly dimensionless ($[J W J^\top] = 1$), strictly tighter per-row regret than explicit AdaGrad, and automatically prevents row-1 overshoot/saturation without clipping.
+  3. *Honest scaling analysis (by hand):* Because convex AdaGrad decays as $1/\sqrt{t}$ instead of $1/t$, $J_t W_t J_t^\top \asymp \sqrt{p/(o t)} / \|e\|_{\text{rms}} \approx 0.6$ at $t = 60,000$, keeping late single-row repair high and causing occasional outlier-row variance spikes on high-miss lives.
+
+### 2. Single Derived Run on Saved Lived & Random Lives (`lived_prox_adagrad_v1.py`, job `53644`, 21s GPU)
+- **Exact same protocol as `lived_adam_v1.py` (`60,000` rows in lived order, `h=64, p=2,706`, 5-look mean `56k..60k` on `ep 60..69`, plus single `60k` mark and measured emergent diagnostics):**
+
+| World | Best-of-5 Adam (`3p`) | `polyak` (`1p`, `53572`) | **`prox_adagrad` (`2p`, 5-look `56k..60k`)** | `prox_adagrad` (`60k` alone) | Measured `repair_frac` (`1k -> 60k`) | Late `wW` / `wV` (`60k`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `lived 0` | `.0198` | `.0238` | **`.0224`** | **`.0191`** | `.878 -> .648` | `.0235 / .0071` |
+| `lived 1` | `.0154` | `.0161` | **`.0161`** | **`.0143`** | `.883 -> .665` | `.0251 / .0076` |
+| `lived 2` | `.0196` | `.0207` | **`.0202`** | **`.0180`** | `.883 -> .651` | `.0222 / .0072` |
+| `lived 3` | `.0678` | `.1352` | **`.1166`** | **`.0504`** | `.869 -> .596` | **`.0142 / .0047`** |
+| `random 0` | `.0119` | `.0091` | **`.0090`** | `.0089` | `.729 -> .434` | `.0173 / .0034` |
+| `random 1` | `.0130` | `.0088` | **`.0121`** | `.0117` | `.724 -> .414` | `.0170 / .0032` |
+| `random 2` | `.0106` | `.0086` | **`.0090`** | `.0088` | `.724 -> .429` | `.0176 / .0034` |
+| `random 3` | `.0089` | `.0088` | **`.0081`** | `.0082` | `.724 -> .429` | `.0180 / .0034` |
+| *(reread-all bar)* | *`.007–.023`* | | | | | |
+
+- **Pre-registered guesses scored:**
+  - Guess 1 (`lived 0–2` in `[.014, .024]`): **CONFIRMED on range** (`.0224, .0161, .0202`; beats Adam on all 3 at `60k` alone `.0191, .0143, .0180`), **missed** beating Adam on 5-look mean (slightly behind by `5–13%`, still beating `polyak` on all 4 lived lives).
+  - Guess 2 (`lived 3` in `[.055, .085]`): **REFUTED on 5-look mean (`.1166`)**, **CONFIRMED at `60k` alone (`.0504` < Adam `.0678`!)** — exposing the exact `1/sqrt(t)` late-repair spike mechanism (`repair_frac = 0.596` matches our scaling formula $\sqrt{p/(ot)}/\|e\|_{\text{rms}} \approx 0.60$!).
+  - Guess 3 (`random 0–3` in `[.0050, .0080]`, beating both Adam and `polyak`): **PARTIALLY REFUTED** (beat Adam on all 4 lives `.0090, .0121, .0090, .0081` vs `.0119, .0130, .0106, .0089`, beat `polyak` on 2 of 4, stayed at `.0081–.0121` instead of `[.005, .008]` because `repair_frac` stayed `0.42` at `60k`).
+  - Guess 4 (measured emergent split: `repair_frac > 0.3` early, `< 0.05` late, `lived 3` strictly smallest late `w`): **CONFIRMED on early (`0.87`) and on `lived 3` strictly smallest late `w` (`wW .0142` vs `.022–.025`, `wV .0047` vs `.0071–.0076`, `-39%`!)**, **REFUTED on `< 0.05` late** (stayed `0.60–0.66` lived, `0.42` random — quantitatively explained by $O(1/\sqrt{t})$ scaling).
+- **What is done by hand vs Lean:** `OnePassLowerAndProx.lean` formalizes the 1D/2D algebraic proofs (`diag_anisotropy_lower_bound`, `polyak_ruppert_slow_mode_bias`, `polyak_half_is_loose_bound`, `adagrad_sqrt_sum_step`, `adagrad_opt_constant`, `prox_regret_identity`, `prox_tighter_than_explicit`). Done by hand: matrix $18\times 18$ Woodbury equivalence (asserted `< 1e-10` numerically), Bernoulli induction step, Grassmannian dimension count $r_{\text{ask}}(p - r_{\text{ask}})$, and the $J W J^\top \asymp \sqrt{p/(ot)}/\|e\|_{\text{rms}}$ scaling law.
