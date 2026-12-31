@@ -5578,6 +5578,22 @@ AGAINST it: H IS a dial. g/2 is what the record honestly knows about ONE constan
 and sqrt(g/2) say how fast the scale may change and were picked by hand and compared afterwards. Also steps cut at 3.
 And .031 is still 100 times rereading's .0003. Owed: H from the objective; other worlds; bigger nets.
 
+**568. Emergence, not parts (user). What any fixed-size memory pays (Neon; identity rechecked by hand by Lead, a
+standard chain-rule fact, not in Lean).** Memory s = W(s, x, y), forecast q(y | x, s), h the whole past, inputs not
+chosen by the learner. Whole-life log-loss above full-record Bayes is
+  sum_t E KL(p(y | x, s) || q(y | x, s))  +  sum_t I(y_t; h | x_t, s).
+First sum: reading the memory badly; zero only if q is the honest mixture over all pasts that lead to the same s. So
+being rightly sure is a consequence of the objective, never a part to add. Second sum: what the memory let go that
+the future asks about. Nothing in either names a mean, a spread or a scale; 567's correction is a patch by this light,
+kept as evidence only. The identity says what is best, not how to find it, nor that one life suffices to.
+Two ideas, neither built:
+(a) Neon: a few unnamed numbers per weight, one small shared write learnt from the life's own loss by derivatives
+through the learning. Known relatives: learned optimisers, real-time recurrent learning.
+(b) Lead, written after reading (a), so not independent as promised: keep a fixed number of made-up experiences, not
+conclusions; they are read again by the net as it now is. The objective moves them so that rereading them says about
+the future what the whole past would. Known relatives: Bayesian coresets, inducing points. Reinterpretation needs no
+rule there. Wrong if writing a new row into them has to trust the present net so much that 566's failure returns.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
