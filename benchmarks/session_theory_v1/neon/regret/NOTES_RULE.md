@@ -7406,3 +7406,43 @@ $$
 Uniform integrability follows from inverse moments of the independent remaining Wishart columns. Nonzero first column occurs on an open set, for example near orthogonal first three columns with the task along the missing axis. This sign proof is for sufficiently large k. It does not give the sign at four for the averaged rule.
 
 The formula is a ratio of expectations. Averaging the correction itself would involve $E[g/\|g\|^2]$, even undefined for a nonsingular scalar Gaussian. Under a Gaussian map $Z=\sqrt{1-D}V+\sqrt{D/(k-d)}(I-Q)W$ with standard normal matrix W, the covariance of y given g is $D\|g\|^2 X(I-Q)X^\top/(k-d)$, potentially singular. The script's Gaussian law for g does not follow. With a stated orientation prior the spectral write above instead averages the target projector itself. On one fixed principal-angle orbit with invariant prior around V, its nonnegative average overlap gain holds at each orbit member by symmetry, since retaining V is available. A scalar D does not specify that orbit. Equal angles and one right plus one orthogonal direction can have the same D.
+
+### What the product Gaussian loses in one task (542–545)
+
+**Prediction.** I expected the sign of (355) to survive at fixed nonzero uncertainty on a correct column, and calibration to fail before projection of the covariance blocks. Both happen. Hand results, ignoring floating point floors.
+
+**Expected squared error under the stated prior.** For one latent coefficient let $L=a v+e$ with unit v, e standard normal, $y=XLg+\xi$ with scalar standard normal g and independent noise $N(0,rI)$, $r>0$. Put
+$$
+ H=X^\top(XX^\top+rI)^{-1}X,\quad z=X^\top(XX^\top+rI)^{-1}y,\quad
+ t_i=v^\top H^i v,\quad T_i=\operatorname{tr}H^i,\quad j=(v^\top z)^2-t_1.
+$$
+After at least two of the script's passes $m=a v^\top z+O(a^3)$, $S=1-a^2t_1+O(a^4)$ and $q=m^2+S=1+a^2j+O(a^4)$. Replacing the coefficient of $XX^\top$ in H,z by q gives $H_q=H-a^2jH^2+O(a^4)$ and $z_q=z-a^2jHz+O(a^4)$. The write before product projection is
+$$
+ M^+=av+z_q m-aH_qv q,\qquad
+ \operatorname{tr}C^+=k-q\operatorname{tr}H_q+S\|z_q-2amH_qv\|^2+2a^2 S^2\|H_qv\|^2 .
+$$
+At $a=0$, $z\mid g$ has covariance $H+(g^2-1)H^2$. The coefficient of $a^2$ in the true mean squared error is
+$$
+ E\|(zz^\top-H)v\|^2-2E[e^\top\partial_a(zz^\top v)]
+ =-T_1 t_1-t_2+2T_2t_2+4t_4.
+$$
+Here the second expectation is $T_1t_1+t_2$. In the trace calculation $E\|z\|^2=T_1+a^2t_2$ and $E[j z^\top H z]$ at zero is $2t_3+2T_3t_2+4t_5$ by the Gaussian fourth moment conditional on g. Subtracting yields
+$$
+ E[\|L-M^+\|^2-\operatorname{tr}C^+]
+ =a^2(2T_2t_2+4t_4+4t_3+4T_3t_2+8t_5)+O(a^4). \tag{356}
+$$
+The expansions are even after averaging, with integrable derivatives by the fixed positive lower bound r in each inverse. For a single input $x=1,r=1$ the coefficient is $5/4$. At $K=1$ the product projection keeps every diagonal exactly.
+
+At the script's birth divide L and its centre by $\sqrt{w}$ with $w=(1-1/k)/k$ and multiply X by $\sqrt w$. Only the centre projected onto the two-row span enters the calculation. Its mean square is $2/((1-1/k)k)$ and fourth moment $O(k^{-2})$ by rotation. On that span the scaled H tends to $tI_2$, $t=1/(1+r)$, with all fixed moments controlled. Undoing scaling gives true minus believed trace $(8t^3+16t^4+32t^5+o(1))/k^2$. Here truth is under the birth Gaussian. This is a small one-row result with no implied amplification.
+
+**On what is identifiable.** Even learning $LL^\top$ exactly leaves a sign ambiguity. For one column under the same birth law the sign log odds given its unsigned value are $2M_0^\top L/w$ up to sign. Expected irreducible loss on L is at least $(k-1)w E\operatorname{sech}^2(a^2+aZ)$ from the perpendicular coordinates, with $a^2=1/(1-1/k)$ and Z standard normal. This has a strictly positive limit even though forecasts depend only on $LL^\top$. For a scalar with zero centre and unit variance, (356) vanishes at zero but the identifiable spread fails a stronger test. The script writes $C^+=1+t^2(y^2-1/t)$. Future clean squared reports have conditional mean $L^2$ given L. Since $E L^2 y^2=3+r$ and $E y^4=3/t^2+6$,
+$$
+                      E[(C^+-1)(L^2-C^+)]=-6t^4 .
+$$
+Thus some histories are too sure even conditional on the retained statistic alone.
+
+**Separate effect of the product restriction.** Exact covariance blocks $a\,\operatorname{diag}(4,1)$ and $bI_2$ give $w_1/w_2=41a/(20b)$ after two alternating passes from identity. Trace error written minus true is $((-0.9)a+(100/41-2)b)/2$. At the exact forward relative-entropy optimum the ratio is $2a/b$, giving $(-a+b/2)/2$. Both give opposite signs at $a=b$ and $b=4a$. This is a statement about projection of blocks, without a reachability claim.
+
+**Partial overlap.** For $M=(e_1,e_3)$, $U=(e_1,e_2)$, $w_i=1/k$, $\Sigma=\operatorname{diag}(s_1,s_2)$, put $H=XM$ for this paragraph. The update is $M+X^\top F_k/k$ with $F_k=(qXX^\top/k+rI)^{-1}(ym^\top-HG)\Sigma$, $G=mm^\top+S$. For fixed positive spreads and r, $F_k$ tends in moments to the same expression with $XX^\top/k$ replaced in all passes by identity. The same overlap expansion as (355) gives $k E\Delta\operatorname{tr}(PQ)\to-E\|F_\infty e_1\|^2<0$. At $s_1=0$ the correct column stays fixed and overlap cannot decrease. At $s_2=0$ the wrong column stays fixed, so full overlap is impossible. For positive r a positive spread cannot collapse exactly in finite time. The subtracted term in block i is bounded by $\ell_i w_i\Sigma$, where $\ell_i=q w_i x_i^\top(q X\operatorname{diag}(w)X^\top+rI)^{-1}x_i<1$ for input column $x_i$. Use $\Sigma G\Sigma\preceq q\Sigma$ and a rank-one inverse update. The added covariance is positive semidefinite and the product fit preserves positive definiteness. Neither this nor the fixed-spread asymptotic controls the probability of long waits when a spread shrinks with k.
+
+**Noise.** With fixed positive r even a learner with unlimited room incurs at least logarithmic total excess against one told U. For $k=2,d=1$ and two rows, pair uniform line angles differing by $\delta=c_r/\sqrt t$ at task t. Earlier record KL is bounded by $C_r t\delta^2$ by granting all earlier coefficients, hence overlap is at least half for small $c_r$. With first input near the first line, first report near one and second input near the perpendicular, both current densities are bounded below and the two told second forecasts differ by at least $c'_r\delta$. Integrate the paired squared-loss inequality on that box and average the initial angle. This costs order at least $1/t$ each task. A finite one-off price concerns noiseless tasks.
