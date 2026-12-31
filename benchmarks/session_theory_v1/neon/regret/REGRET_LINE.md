@@ -5342,7 +5342,7 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 | 80, 2, 2, i^-2, 0.1 | 148, 188, 210 | 2e-3 (2e-3) | 2e-3 |
 
 - No life lost the plane in any run with r > 0. Compare 539 at k=40, d=4: 2586 reading D from misses, 1554 with D told; here 1117. (Rows per task are K + 1, so K > d also sees more rows; do not read K = 4 against K = 2 as a gain.)
-- With noise the excess grows about as the log of the number of tasks, as it must while the law is still being learnt.
+- With noise the price is NOT one-off: at any fixed r > 0 the excess of ANY learner grows at least as the log of the number of tasks (Astra, by hand, for k = 2, d = 1). The runs with r = 0.1 show such growth; at r = 1e-6 it is too small to see. "Levels off" and "one-off" here hold for r = 0 or for practical purposes at tiny r.
 - Believed error matches the true one to about a factor 2 at K = d; at K > d it is about 10 times too large (too unsure, the safe side).
 - With r exactly 0 and w per input, runs reach 1e-5 and later LOSE the plane: consistent with rounding (spreads formed as small differences, floors), since r = 1e-6 cures it. A square-root form is owed.
 - Not covered: r told, input axes are the coordinates, Gaussian rows and g, linear, a fresh g per task with the task borders given, no comparison yet with well-tuned gradient learning, no exact Bayes to compare with.
@@ -5358,6 +5358,7 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - The same sign holds for every set of rows with K = 1 and spreads kept per input exactly (Astra, by hand; the lead checked that it gives the scalar case): with L = a v + e and H = X'(XX' + rI)^-1 X, true minus believed is a^2 (2 T_2 t_2 + 4 t_4 + 4 t_3 + 4 T_3 t_2 + 8 t_5), t_i = v'H^i v, T_i = tr H^i, positive unless X v = 0. Leading order in a only; so the product form is not the cause.
 - The product form w_i Sig can err on its own, in either direction (Astra, checked by the lead): exact blocks a diag(4,1) and b I give, after 542's two passes, a total spread off by ((4.1-5)a + (100/41-2)b)/2: too small at a = b, too large at b = 4a. The exact nearest product form has the same signs. Whether such blocks arise in a life is not shown.
 - At 542's own start, K = 1, two rows, k large (Astra, constant checked by the lead): true minus believed total error is (8 t^3 + 16 t^4 + 32 t^5)/k^2 after one task, t = 1/(1+r). If nothing amplifies it, that is of order ln k / k over the k ln k tasks of learning. Not pursued further.
+- Even against its own memory the spread overreacts to one surprising row (Astra, exact, M = 0, one number): E[(C - 1)(L^2 - C)] = -6 t^4, not 0. A better reading of the same number would forecast slightly better.
 
 **545. Uncertainty per direction shrinks 541's wrong drift but does not remove it; exact false certainty cannot be reached in finite time when r > 0.** (Astra, by hand, read by the lead; the no-collapse step checked.) 542's write at the partial plane of 541 (one right, one missing direction, d = 2).
 - For fixed spreads s_1 (right) and s_2 (missing), both positive, and k large, the overlap with the true plane still falls on average, by an amount of order 1/k that goes to zero with s_1. At s_1 = 0 the drift is no longer wrong. Nothing is claimed when s_1 shrinks with k, which is what a life does.
