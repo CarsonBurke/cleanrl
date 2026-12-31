@@ -5594,6 +5594,30 @@ conclusions; they are read again by the net as it now is. The objective moves th
 the future what the whole past would. Known relatives: Bayesian coresets, inducing points. Reinterpretation needs no
 rule there. Wrong if writing a new row into them has to trust the present net so much that 566's failure returns.
 
+**569. A few kept experiences do not replace Adam's memory on lived rows; and lived learning has no cliff (measured on saved rows, diagnosis only).**
+Neon's rank wall against 568(b) is conceded for structureless worlds: K made-up rows inform at most K times (answers a row) directions. Its further claim that
+matching the whole past by made-up rows cannot be done at small size was asserted, not shown. The lead's reply, that the test world has nothing to understand, was measured
+(`settle/lived_structure_v1.py`, four natural HalfCheetah lives, net of 2,706 weights, future = next ten episodes; excess over rereading 40,000 past rows, share of variance):
+
+| rows reread | 100 | 300 | 1,000 | 3,000 | 10,000 | directions for 90 / 99% of what the future asks |
+|---|---|---|---|---|---|---|
+| lived | .062-.098 | .037-.055 | .010-.028 | .0025-.010 | .0009-.0028 | 69-109 / 261-361 |
+| lived inputs, random law | .14-.17 | .13-.16 | .004-.043 | -.001-.006 | about 0 | 138-249 / 795-1,166 |
+| random inputs, random law | .24 | .30-.33 | .0005-.0015 | .0001-.0004 | 0 | 864-914 / 1,886-1,919 |
+
+Guesses: lived excess at 1,000 under a fifth of random's: wrong, it is 10-30 times LARGER. K(99%) lived under 200: wrong (261-361); random over 800: right.
+Mixed near lived: wrong, so the law matters as well as what is asked. Reading: a law the net can say exactly is a one-time price (nothing, then everything once
+rows outnumber weights); lived rows teach the gist early and then never stop teaching. The two worlds rank methods differently, so 562-567 need not carry over.
+Same net, one pass of Adam over 60,000 lived rows (`lived_adam_v1.py`, best of five rates picked afterwards): total miss .0198 .0154 .0196 .0678, against .046-.078 for 300
+kept rows and .007-.023 for rereading all. Adam's two numbers a weight would hold 132 rows. So randomly kept rows lose at equal memory; well-made made-up rows are not tested.
+**570. The leftover lived miss looks like chance in time but is largely law (measured, two lives).** `lived_misses_alike_v1.py`: after settling on 20,000 rows, a row's
+miss correlates -.09 to .03 with those 1, 2, 5, 20 steps later, but .42 and .38 with that of the most similar row lived at least 50 steps apart (.49 for the closest tenth; random row 0).
+Guess above .3 for both: right for similar rows, wrong for the next step. `lived_no_chance_v1.py`: width 16 to 128 cuts the miss on rows read 4.4-4.7 times and on the
+next episodes 2.7-3.2 times; guess of 1.5 times each doubling failed (most comes from 16 to 32; how much is unfinished fitting is not known).
+What follows: a belief that takes the leftover as independent chance counts each row as a fresh vote and must grow too sure; its own miss stream, read in time order, would not tell it.
+Only similar situations show it. This is one cause of false sureness that 562-567's worlds could not contain, since there the net could say the law and the noise was real.
+Limits: two lives, one net kind; correlation between similar rows is a lower mark of the lawful share only if rows' misses have equal spread; no learning rule follows yet.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
