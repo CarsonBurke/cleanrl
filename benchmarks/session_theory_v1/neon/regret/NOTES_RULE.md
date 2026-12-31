@@ -7198,3 +7198,125 @@ Filter lag at the running average costs $O_{L^4}(1/n)$ in the forecast by geomet
 **Lower bound by hand.** Exact Bayes minimizes prior risk. Its excess equals conditional mutual information between parameter and next report. Normalized likelihood Hessians converge uniformly to their expectations by ergodicity, smoothness and integrable geometric envelopes (finite nets suffice). Thus at almost every interior truth Laplace expansion about the consistent likelihood maximum gives posterior covariance $I^{-1}/n+o_P(1/n)$ and absolute third central moment $O_P(n^{-3/2})$, with Gaussian tails locally by the Hessian bound. For a lower bound restrict to a small ball about truth and multiply by its posterior mass by the chain rule. On bounded current derivative envelopes, expected conditional KL to the law at the posterior mean is half the trace of conditional Fisher times posterior covariance to first order. Subtracting KL of the predictive mixture to that law costs $O_P(n^{-2})$ by cancellation of the linear density term and the chi-square bound (Gaussian density derivatives square integrable relative to the central law on a sufficiently small ball). Nonnegativity and then removal of the envelope truncation give the lower limit $k/2$ after scaling. For squared error apply conditional variance instead. This avoids differencing two cumulative asymptotic formulas.
 
 A raw scalar $c/n$ step in the linearized score recursion with Fisher eigenvalues $\lambda_i$ and $2c\lambda_i>1$ replaces k by $\sum_i(c\lambda_i)^2/(2c\lambda_i-1)$ from the scalar variance recursion. Equality needs $c\lambda_i=1$ in every direction. A fixed positive raw gain leaves a noise floor. The averaging result assumes the correct likelihood and local stability. It does not cover a detached recurrent gradient, an arbitrary start, an unidentifiable chart, or a state smaller than the oracle needs. No Lean claim for (341).
+
+### A few clean equations (520–524)
+
+**Prediction.** The count of directions overcharges a general subspace. With ordinary vectors and rotational symmetry, however, its answer is nearly sharp.
+
+A standard Gaussian prior, independent standard Gaussian rows, no noise, measure next risk divided by k. After n rows the affine set still possible is a graph of n dependent coordinates over $k-n$ free ones, for $n\le k$. Intersect with each new equation. Its graph needs $n(k-n+1)$ reals plus pivot labels, peak $\lfloor(k+1)^2/4\rfloor$. This dimension is necessary for exact continuous storage on an open chart. Different means separate on the next forecast. For equal means, distinct projectors P give different $Px/(x^\top P x)$ on a set of positive measure, separating the next update almost surely there. Hence injection is necessary. With positive noise the analogous full information matrix and vector require $k(k+1)/2+k$ entries once the design has full rank. Unlimited coding into real digits would invalidate dimension as a size measure.
+
+**Ordinary vectors.** Allow s vectors and any orthogonally invariant scalars. Require equivariance under all orthogonal changes of axes. Conditional mean lies in the vector span S, by invariance under its stabilizer (take an equivariant version by orthogonal averaging). The next span lies in $S+\operatorname{span}(x)$ by reflection fixing both the state and x. Independent spherical input removes on average only $1/(k-\dim S)$ of the unseen energy. Since $\dim S\le\min(n,s)$, for $s<k$ the minimum normalized risk after n rows is
+$$
+ 1-n/k\ \ (n\le s),\qquad (1-s/k)(1-1/(k-s))^{n-s}\ \ (n>s).        \tag{342}
+$$
+Keep the last s means starting at zero. For current mean m, put $u=(I-P_S)x$ and write $m^+=m+u(y-x^\top m)/\|u\|^2$. Since $\theta-m\perp S$, the new error is perpendicular both to S and to u, hence to the retained means. The span grows by one until full almost surely while error remains. Thus the lower bound holds with equality. The mean itself is a clean direction. RollingMeans.lean checks the orthogonality, norm and one-step floor given spherical averaging. No assertion that this remains safe with noise.
+
+**Uncertainty dropped.** For any retained statistic T, with pre-cut posterior mean m and covariance P,
+$$
+ E[\theta\mid T]=E[m\mid T],\quad
+ \operatorname{Cov}(\theta\mid T)=E[P\mid T]+\operatorname{Cov}(m\mid T).
+$$
+Retaining m leaves the first term alone. The resulting law is generally a mixture. Matching its covariance gives the best next linear correction, not a Gaussian posterior by itself. An upper covariance guarantee at every old history requires domination of each old second moment about the new read, including the squared shift. An average does not imply that order.
+
+**The next use can turn the best direction around.** Whiten independent Gaussian inputs. Prior covariance $\operatorname{diag}(4,1)$, posterior covariance $\operatorname{diag}(3,1/4)$ after fixed noisy rows. Keep one scalar of the mean, then allow a full read after the next noiseless report. Covariance left is $C=\operatorname{diag}(4,1)-vv^\top$ for $v=(\cos t,\sqrt{3/4}\sin t)$. First-coordinate retention saves one now, second saves $3/4$. With eigenvalues a,b the expected trace after one new equation is the circular average of $ab/(a\cos^2 t+b\sin^2 t)$, namely $\sqrt{ab}$ by tangent substitution. Hence total risk for two reads is $\operatorname{tr} C+\sqrt{\det C}$, concave in $\cos^2 t$. The second coordinate wins globally, $4.25+1$ against $4+\sqrt3$.
+
+**The log is real.** Let whitened row $z=S^{-1/2}x$ and error $u=S^{1/2}(\theta-m)$, with S positive definite, original prior I. Allow any stationary gain b(z) multiplying the scalar residual. For finite total loss the expected remaining sum from u is $u^\top V u$, where
+$$
+ V=I+E[(I-bz^\top)^\top V(I-bz^\top)].
+$$
+Minimizing the quadratic in b gives $I\preceq E[zz^\top/(z^\top V^{-1}z)]$ (zero contribution at zero). Trace after multiplying by $V^{-1}$ yields $\operatorname{tr}V^{-1}\le1$, hence
+$$
+                \operatorname{tr}(SV)\ge(\operatorname{tr}\sqrt S)^2. \tag{343}
+$$
+For independent signs z the normalized update of 521 attains equality. For Gaussian z, set $V=3\operatorname{tr}(\sqrt S) S^{-1/2}$ and $b=V^{-1}z/(z^\top V^{-1}z)$. The same matrix inequality follows by Cauchy since $E[(v^\top z)^2 z^\top V^{-1}z]\le1$ for each unit v. This V upper bounds total loss by telescoping.
+
+For $s_i=i^{-2}$ Bayes pays $O(\log k)$. After n rows fit the first $m=\min(k,\lfloor n/600\rfloor)$ whitened coordinates if their Gram dominates $nI/2$, otherwise use the prior. Omitted coordinates give conditionally uncorrelated noise of expected variance $\sum_{i>m}s_i$, so success costs at most $(1+2m/n)\sum_{i>m}s_i$. For any unit v and $q=(v^\top z)^2$, $E q=1,E q^2\le3$ and $E\exp(\lambda q)\le(1-2\lambda)^{-1/2}$ for both designs (integrate a scalar normal and use $\cosh u\le e^{u^2/2}$). At $\lambda=1/16$, using $E e^{-\lambda q}\le1-\lambda+3\lambda^2/2$, either deviation of the mean by $1/4$ costs at most $e^{-n/128}$. A $1/4$-net of size $9^m$ suffices for the Gram bound, so failures have summable cost. Compare (343), of order $\log^2 k$. The floor in 521 requires the Gaussian prior or linearity in labels, and becomes $\sum_i\min(i,T)s_i$ on T rows. No extension of (343) to arbitrary adaptive gains is implied.
+
+
+### What transfers across groups (525–529)
+
+**Prediction.** Many outputs should identify only the parts of their shared law the designs expose. With separate designs I expected the parameter count to predict recovery time more directly than total loss. Take noiseless independent standard Gaussian inputs and squared loss on a fresh prediction. Conditional on a common orthonormal frame U of width d in k dimensions the weights are independent centred Gaussians with covariance $(p/d)UU^\top$. Use uniform orientation. Its invariance gives minimax statements too, since the posterior mean has constant risk over orientations. All statistical proofs here are by hand.
+
+If the prior on weights is given independently of input covariance, conditioning on the displayed inputs eliminates their law. Learning that covariance costs zero with full regression statistics. Conversely even knowing a single realized weight exactly cannot identify its general covariance. Two positive definite Gaussian laws are mutually absolutely continuous.
+
+**Same rows.** After n common rows the projections of all weights onto the row span are known. Reflecting the joint prior in that span leaves the whole record unchanged, so all remaining conditional means vanish. The same argument in U applies to a reader told U. Thus the two risks per output are $p(1-n/k)_+$ and $p(1-n/d)_+$. The lifetime excess on q outputs is
+$$
+                          qp(k-d)/2. \tag{344}
+$$
+This holds even when q is arbitrarily large. In particular a single unknown line on one output already costs $(k-1)/2$ when $p=1$.
+
+**Different simultaneous rows.** For $q\ge d$, exact recovery occurs almost surely by
+$$
+         n_*=\min\{k,d+\lfloor d(k-d)/q\rfloor+1\}. \tag{345}
+$$
+Fix generic true columns. An alternative d-plane V unequal to U contains exactly $\ell<d$ true columns. Its dimension of choice is $(d-\ell)(k-d)$. Each of the other columns of an alternative matrix has d coordinates, and its nonzero difference imposes n independent linear conditions on the entries of that group's design. The incidence set projects to a null set of designs if $(q-\ell)(n-d)>(d-\ell)(k-d)$, implied by $q(n-d)>d(k-d)$. Use countably many smooth charts and finitely many subsets. Within U the answer is unique for $n\ge d$. Conversely below $qn=d(k+q-d)$ the regular fibres have positive dimension almost everywhere. Indeed the maximal-rank minors in local rank-d matrix coordinates are rational functions and a nonzero one vanishes on a null set. The prior has positive local density, so constant rank gives nontrivial conditional uncertainty. At equality no general assertion here. For $q\le d$ the columns have a density in the ambient matrix space and need $n=k$. This is existence by conditional expectation.
+
+The exact excess is the sum before recovery over n and j of the expected conditional variance trace of the told mean given only the record. It is at most the lesser of (344) and $qp\sum_{0\le n<n_*}\min(n/d,1)$ by ignoring sharing or using the prior until recovery. Reflecting outside the union of all seen input spans gives the lower sum $qp\sum_{n\ge0}[(1-nq/k)_+-(1-n/d)_+]_+$. These need not match for general d.
+
+**One line, unit trace.** Each task has weights $gu$ with g standard normal and u a common unit vector. Within a task every $c_i=y_1x_i-y_i x_1$ is perpendicular to u. Conditional on g and the inputs' projections on u the remaining Gaussian coordinates give generic normals, so $k-1$ constraints suffice. The told loss vanishes after one row. For q tasks in sequence with R rows each, the total excess has order
+$$
+                         \min\{q(R-1),k-1\}. \tag{346}
+$$
+For the lower bound use reflection outside all inputs so far while their number is at most $k/2$. Count only second and later rows. For the upper bound each such row costs at most one and supplies a constraint until recovery. For general d and $R\ge k$, d full tasks suffice to identify the plane.
+
+For q simultaneous independent tasks the corresponding total is $\Theta(k-1)$ whenever $k\ge2$. For $q\le k/2$ use the union-span bound up to $\lfloor k/(2q)\rfloor$ and the constraint bound $q\lceil(k-1)/q\rceil$. When $q\ge k/2$ it suffices to analyse the second row. For $q<k-1$ at most one more row costs anything in this regime.
+
+Here are details of the large-q proof. With one row per group, the conditional law of y given x is normal with scale $|x^\top u|$. Squared Hellinger distance between the joint laws for two lines is comparable to their acute angle $\delta$. Split at $|x^\top u|\le\delta$ for the upper bound. Outside, the squared relative scale change is bounded by $C(\delta^2+\delta^2 Z^2/(x^\top u)^2)$ for an independent standard normal Z. For the lower bound the projections onto consistently oriented lines can lie in $[\delta/4,\delta/2]$ and $[-2\delta,-\delta]$ with probability at least $c\delta$ by the bivariate Gaussian density. The two scales are then separated.
+
+Condition on the other $q-1$ groups. The mean angle of a pair under the product of the resulting posterior with itself is at least $c\min(1,k/q)$. To see this, use a separated packing in an angular cap of radius $h=c_0\min(1,k/q)$, of size exponential in k by Euclidean volume. Relative to the reference conditional normal of variance $(x^\top u_0)^2+h^2$ at the cap centre, each one-row KL is $O(h)$. The expected variance ratio is at most one by conditioning on the central projection. The log term is bounded by $E\log(1+h^2/Z^2)=O(h)$ by substitution. Thus the index information is $O(qh)$, smaller than half the log packing for small $c_0$, so decoding error is bounded below by the entropy inequality (two points suffice in bounded dimension). Apply this bound to the posterior kernel, whose angular risk is constant by rotation. In the posterior pair integral, even revealing the unordered pair with equal odds leaves squared error at least $c\delta$ on average after the target group's first row. On the opposite-projection event above, the two densities overlap on $|y|\in[\delta/4,\delta/2]$ by a constant and the two implied weights $uy/(x^\top u)$ and $vy/(x^\top v)$ differ by a constant. Sum over groups.
+
+For the reverse inequality take $h=C_0k/q$ small, since bounded ratios are immediate. Partition the lines into cells about h-separated centres of covering radius h. The posterior pair probability for cells A,B is bounded on integration by $\int\min(\pi_A f_A,\pi_B f_B)$, with $\pi$ their masses and f their conditional data densities. For centres at distance $r\gg h$ this is at most $(\pi_A+\pi_B)e^{-cqr}$. Indeed the bounded statistic $(\sqrt f-\sqrt g)/(\sqrt f+\sqrt g)$ for the two one-row centre densities has mean gap equal to squared Hellinger distance and second moments $O(r)$. Perturbing within a cell changes the means by $O(\sqrt{hr}+h)$ by Cauchy and leaves second moments $O(r)$. Bernstein on the independent rows at each fixed line proves the overlap bound. At most $(Cr/h)^k$ cells lie within r, so summing dyadic shells gives posterior pair mean square angle $O(h^2)$. For any v the linear read $v y(x^\top v)/((x^\top v)^2+h^2)$ costs $O(h+\delta^2/h)$ by Gaussian integration. Integrating this comparison in the product posterior bounds the conditional mean's risk by $O(h)$ per group. These are inequalities on the law, requiring no sampling procedure.
+
+**Plain simultaneous product slope.** Let the fresh coefficient start at zero and shared vector be v. On row one the vector gradient vanishes and the coefficient becomes $\eta(x^\top v)y$. For any predictable scalar step, put $a=\eta\|v\|^2$, $t=(v^\top u)^2/\|v\|^2$. Gaussian fourth moments give second loss $1-2at+a^2(1+2t)\ge2/3$, including the aligned case. Conditioning the step also on input length leaves at least $2(k-1)/(3k)$ by spherical moments. Exact division by $(x^\top v)^2$ solves the aligned case but gives an infinite second moment for any nonparallel nonzero v. This leaves room for different data-dependent gains.
+
+**Lean scope.** SharedLineCost checks unchanged rows on reflection, paired squared loss, subtraction of the summed curves, the constraint normal and the scalar $2/3$ inequality. RollingMeans checks the projection identity and its conditional floor given the spherical average. The probability laws and rates above are hand proofs.
+
+
+### A few vectors and the logarithm (530–534)
+
+**Prediction.** I expected a log for the convergence of one vector from a random start. The stronger obstruction is that each of a fixed number of vectors starts almost perpendicular to the line, and the reports hide which end of the line was used. All proofs in this section are by hand.
+
+Use the setting of (346), $R=2$. Project $v_0$ uniform of length $\sqrt k$ off each successive constraint normal. Let $A=(u^\top v_0)^2$, $B_t$ the off-line squared norm and $N_t=A+B_t$. Given u, each normal is uniform up to length in $u^\perp$. Thus for $k\ge3$
+$$
+ A/k\sim\operatorname{Beta}(1/2,(k-1)/2),\qquad B_t=(k-A)\prod_{i=1}^t W_i,\qquad
+ W_i\sim\operatorname{Beta}((k-2)/2,1/2) \tag{347}
+$$
+with independent multipliers and initial A. At $k=2$ one projection solves it. Keeping only v and t, the true along-vector variance is $E[A\mid N_t]/N_t$ by rotation. At $t>0$ the conditional density on $0<a<N_t$ is proportional to $f_A(a) f_{\prod W}((N_t-a)/(k-a))/(k-a)$. At birth the share is $1/k$. Conditioning only on the normals and assuming a uniform line in their nullspace discards information in the report sizes. A Gaussian covariance read gives a best linear forecast under the corresponding second moments. In general the exact conditional mean after seeing a report is nonlinear.
+
+**Cost of the proxy used in 530.** Drop indices, write $d_0=k-1$, $D=B/N$, $e=EB=d_0(1-1/d_0)^t$, $\delta=\min(e/N,1-1/k)$ and $p=1-\delta$. Read by linear conditioning with covariance p in the direction of v and $\delta/d_0$ on each other axis. Write $X$ for the first input's projection on the unit v, $Z^2$ for its transverse squared length divided by $d_0$, $H=pX^2+\delta Z^2$. Integrating the second input and the transverse direction of the first gives the exact expected cost conditional on the angle and p,
+$$
+ L=D(1-1/d_0)+E\frac{(Z^2+X^2/d_0)((1-D)\delta^2 Z^2+D p^2 X^2)}{H^2}. \tag{348}
+$$
+The expectation term is at most $C[(1-D)\sqrt\delta + D p^2/\sqrt\delta]$. For $\delta<1/2$ integrate X at scale $\sqrt\delta Z$ using its bounded density for the decaying terms and $X^4/H^2\le4$. For $\delta\ge1/2$ use inverse moments through $Z^{-4}$ when $d_0>4$, or the uniform lower eigenvalue bound for the finitely many smaller dimensions.
+
+For $e\ge1$, $E(1-D)\le2/e+\Pr(B<e/2)$ and $Ep^2\le C[e^{-2}+(t+1)/k^2]$. Indeed $p\le1/k+|N/e-1|$ and the second moment ratio of W is $1+2/((k-2)(k+1))$. Use the product formula up to $t\le k\ln k$. Also $D/\sqrt\delta\le\sqrt D(\sqrt2+\sqrt{B/e})$. Cauchy therefore bounds $E|L-1|$ by $C(1/e+\sqrt{t+1}/k)$, summing to $O(k)$. For $e<1$, $E(D+\delta)\le C e^{1/4}$ from $EA^{-1/4}=O(1)$ and (347). Cauchy gives $EL\le C e^{1/8}$ and again $O(k)$ in total. Thus through T tasks expected excess is $\min(T,k\ln k)+O(k)$ uniformly.
+
+**Why a fixed number of equivariant vectors cannot remove the log.** Assume the state consists of $\ell$ ordinary k-vectors, $\ell$ fixed, plus arbitrary rotation-invariant scalars. All writes commute with orthogonal changes of axes. Independent scalar coins and an independent initial isotropic frame are allowed. Pad a rank-deficient frame with old or fresh directions. The proof below uses the old frame and the two inputs as the available directions, which suffices for deterministic equivariant writes because the stabilizer fixes exactly their span. Fresh isotropic directions can be included by adding a bounded number of fresh orthogonal coordinates as detailed below. This is a restriction on the representation. A count of arbitrary exact real numbers alone would have no such implication.
+
+Let h be the hidden coordinates of u in the retained orthonormal frame. Decompose the two fresh standard Gaussian rows in that frame and an orthonormal frame of their perpendicular parts. Their products with u are $Mh+Lz$, with M standard Gaussian of size $2\times\ell$, $LL^\top$ a two-row Wishart Gram with $n=k-\ell$ columns, and z the first two coordinates of a uniform sphere of radius $\sqrt{1-|h|^2}$ in n dimensions. These draws are conditionally independent given the past. Even grant $|g|$ at the write. The reduced observation is M,L and
+$$
+              w=\sigma(z+b),\quad b=L^{-1}Mh,\quad \sigma=\operatorname{sign}(g).
+$$
+The independent fair sign is hidden. By equivariance the new coordinates obey $h'=Ah+Bz$ where $AA^\top+BB^\top=I_\ell$ and A,B are functions of the visible reduced history, including the scalar coins. In particular the absolute orientation of the fresh frame is unavailable as a scalar side channel.
+
+Compare with an auxiliary process in which the displayed w always has its $h=0$ law, retaining the true conditional sign law given $h,M,L,w$ wherever defined. For $|h|\le k^{-1/3}$ squared Hellinger distance of the one-step kernels, including the hidden sign, is $O(k^{-4/3}\log^C k)$ uniformly. Here are details. Discard $|M|>C\sqrt{\log k}$, $\|L^{-1}\|>2/\sqrt k$ and $|w|>C\sqrt{\log k/k}$ with probability $O(k^{-10})$ under either law by Gaussian and spherical tails. On the remainder the density of w is the average of
+$$
+ f_h(\pm w-b),\qquad f_h(z)=\frac{n-2}{2\pi(1-|h|^2)}
+ (1-|z|^2/(1-|h|^2))_+^{(n-4)/2}.
+$$
+Relative to $f_0(w)$ the even part of the log ratio is $O(|h|^2\log^2 k)$ by expanding the log with arguments bounded away from zero. Its odd part is $O(k|w||b|)=O(|h|\log k)$. Averaging the exponentials cancels the linear term, giving the claimed squared bound. Stop the comparison at first threshold exit, using identical kernels thereafter. Conditional affinities multiply as lower bounds by iterated integration, so through $T=\lfloor c k\log k\rfloor$ tasks total variation is $o(1)$. It remains to bound the exit probability under the auxiliary law.
+
+Generate the whole auxiliary visible history first, without conditioning on survival. Conditional on this history $z=\sigma w-b$ has drift of norm at most
+$$
+ d_i|h|,\qquad d_i=C(1+k|w|^2)\|L^{-1}M\|
+$$
+before exit, by the odd log ratio and $|\tanh x|\le|x|$. Its centered part is a sign innovation of size at most $2|w|$. Stop these innovations at exit. With probability tending to one the displayed tail bounds hold on all rows and $\sum d_i^2\le C' c\log k$ by independence and bounded second and fourth moments of $\sqrt k d_i$ on the good L event. Write $G_{ti}=A_{t-1}\cdots A_{i+1}B_i$. Telescoping gives $\sum_{i<t}G_{ti}G_{ti}^\top\preceq I$. The centered sums for each t are therefore $O(\log k/\sqrt k)$ simultaneously with high probability by the bounded martingale difference inequality coordinatewise and a union bound. The drift sums have squared norm at most $\sum_{i<t}d_i^2|h_i|^2$ by the same matrix inequality. Including the initial projection gives, up to and including a first exit,
+$$
+ |h_t|^2\le O(\log^2 k/k)+2\sum_{i<t}d_i^2|h_i|^2
+ \le O(\log^2 k/k)\exp(2\sum_{i<t}d_i^2). \tag{349}
+$$
+Choose c sufficiently small. This excludes exit with high probability. With fresh private isotropic directions, decompose them into the existing span and a fresh orthogonal frame. The latter's hidden coordinates conditional on z are centred sphere coordinates. They are unseen, have conditional scalar sub-Gaussian scale $O(k^{-1/2})$ by the sphere moments, and their B blocks enter the same telescoping sum. The auxiliary law can use arbitrary centred draws on null conditional events outside the good range.
+
+Finally condition only on the current memory. By symmetry, even granting g and the projection of u onto the retained frame and first row for this prediction leaves expected second loss $(1-1/n)E(1-|h|^2)$. The extra information is withheld from the write. Summing proves $\Omega(k\ln k)$ in this class. The proof fails if old axes can be recalled from another store.
+
+**One line versus a plane.** For general d let $X$ be an $R\times k$ task matrix and $C=X^\top y^\perp$, $d<R\le k$. The true plane U meets $C^\perp$ in the task's weight line almost surely. Other directions in U generally do not satisfy the constraints. The nearest feasible plane to V in squared projector distance replaces a unit $s\in V$ minimizing $\|\Pi_C s\|$ by normalized $\Pi_{C^\perp}s$, keeping the other orthogonal directions. Indeed every feasible plane contains a unit vector in $C^\perp$, whose squared distance from V lower bounds half the squared projector distance. The top singular pair realizes this lower bound and is orthogonal to the retained directions. Require a nonzero image under X, automatic for the generic local case. At truth the derivative is orthogonal projection of the tangent onto the kernel of $E\mapsto \Pi_{C\cap U^\perp} E g$, where g is the task direction in U. This follows by differentiating incidence, allowing the direction inside U to change freely. The derivative of nearest projection onto the resulting smooth locus fixes tangents and kills normals. Conditional on U, equal spreads give uniform g and an independent uniform $(R-d)$-plane $C\cap U^\perp$ in $U^\perp$. The mean squared linearized factor is $1-(R-d)/(d(k-d))$. The exact change from truth is bounded by twice the old distance by nearest projection, so dominated convergence applies locally. No global rate follows. Carrying V needs $O(kd)$ numbers, the within-task basis $O(kR)$, or use a block of $d+1$ rows for one normal.
