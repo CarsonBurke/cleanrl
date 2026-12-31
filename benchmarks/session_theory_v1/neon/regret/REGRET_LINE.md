@@ -5489,6 +5489,18 @@ So most of 546's freedom from sticking comes with its per-input spread, not with
 is not needed for it. Mean, spread and link (3k numbers) is both cheaper and safer here than k^2; it still pays more
 in the typical life, and at slow drift keeps a wrong length (558). Why the full covariance grows falsely sure: open.
 
+**561. Sureness from noise alone: real, but only part of the answer to 560 (run, `false_sure_v1.py`, half a million
+rows per size, exact moments, at 552's saddle, c=0).** There the evidence about a third direction averages zero, yet
+the spread's typical (log) size keeps falling, since a random factor of mean one lowers the mean log. Carried
+forward for k=20 this gives a spread of 2.0e-5 at 32,000 rows; 552's lives claimed 2.7e-4/20 to 4e-4/20, the same size.
+It is slower with one spread per input, as guessed, but by 2, 3 and 4 times at k=10, 20, 40 (small spreads), not by
+(k+2)/3 = 4, 7, 14. The second guess failed: growth of the way out over 8,000 rows is e^0.7 (full) and e^1.1 (per
+input) at k=20, not below 1 and above 3, and its error bars are about a third of it. That difference is too small to
+explain 20 stuck lives against 0. So the lives are probably decided earlier, while the spread is large; not shown.
+A caution for the reformulation of 553: a free W is k(k+1)/2 numbers, of which the plane needs d(k-d). If the rest
+is priced at anything like half a log each, W finds the plane safely but pays far more than L does. Unproven; it
+says W may serve to find the plane while L is what should be refined.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
