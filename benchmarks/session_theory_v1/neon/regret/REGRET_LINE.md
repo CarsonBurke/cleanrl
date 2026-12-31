@@ -5230,7 +5230,7 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 
 **530. A k-number belief learns what tasks share at a one-off price; a plain slope, or the same vector taken as sure, does not.** (Lead's rule and run, `shared_line_check_v1.py`, 200 lives; the slope's floor by Astra.) Setting of 528, two rows per task, k unknowns, no noise.
 - Plain slope on a product b v with ANY common step chosen before the row, even with v = u handed over: at least 2/3 per new task (Lean, `SharedLineCost.lean`; at least 2(k-1)/(3k) if the step may use the row's length, by hand). So it pays without end. Not a bound on every rule: a step scaled by (x.v)^2 is exact once v is exactly right and has infinite mean loss before that.
-- Rule: carry v (k numbers) from a random start. After a task, c = y1 x2 - y2 x1 is perpendicular to the shared line, and c.v is the row-2 miss of "v is right" times x1.v; remove that part: v -= c (c.v)/|c|^2. Forecast row 2 as Bayes would from the belief that the line is v plus an even spread off v of energy e_t = (k-1)(1 - 1/(k-1))^t. No rate; e_t is what the law says is left on average, not a chosen schedule, but it does rest on Gaussian rows and equal spreads.
+- Rule: carry v (k numbers) from a random start. After a task, c = y1 x2 - y2 x1 is perpendicular to the shared line, and c.v is the row-2 miss of "v is right" times x1.v; remove that part: v -= c (c.v)/|c|^2. Forecast row 2 as the best linear forecast from the belief that the line is v plus an even spread off v of energy e_t = (k-1)(1 - 1/(k-1))^t. No rate; e_t is what the law says is left on average, not a chosen schedule, but it does rest on Gaussian rows and equal spreads.
 
 | k, tasks 25k | full record (k^2) | v with honest spread | the same v, spread read off its own length | v taken as sure | plain slope, floor |
 |---|---|---|---|---|---|
@@ -5239,10 +5239,16 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 | 100 | 92 | 785 | 5e6 | 6e5 | 1650 |
 | 200 | 194 | 1714 | 5e6 | 1e6 | 3317 |
 
-- Summed excess over being told the line. The honest one stops growing (its error dies off); total / (k ln k) = 1.90, 1.70, 1.70, 1.62, as guessed beforehand (order k ln k). Not proved. The two false-certainty columns have no finite mean, their numbers only say "huge".
+- Summed excess over being told the line. The honest one stops growing (its error dies off); total / (k ln k) = 1.90, 1.70, 1.70, 1.62, as guessed beforehand (order k ln k; proof in 531). The full record is the best linear forecast from the constraints alone, NOT Bayes: sizes of past targets also tell of the line (Astra). Bayes pays at most that and still order k by 528. The two false-certainty columns have no finite mean, their numbers only say "huge".
 - The first version read the spread from |v|^2 and failed: where v's true part along the line is short, the reading reaches zero while v is still wrong. What decides is not only what is carried but that what was NOT kept is still counted as unknown.
 - Limits: one shared line, no noise, known law of the rows, two rows per task, a multiple of about 8 above the full record at k = 100.
 - Also in Lean (Astra): the paired loss and constraint of 528, the reflection step of 526 (`SharedLineCost.lean`); the invariant behind 524 (`RollingMeans.lean`).
+
+**531. The small belief of 530 pays order k ln k, no more and no less.** (Astra, by hand; lead checked the summing, not each moment bound.) A = v's energy along the line, fixed; B_t = energy off it, multiplied each task by an independent Beta((k-2)/2, 1/2); e_t = E B_t.
+- Above: with D = B/N, N = A + B, the row-2 risk is at most C (sqrt(delta) + D/sqrt(delta)), delta the spread the rule uses; bounded early, at most C e_t^(1/8) late. The sum is order k ln k.
+- Below: before (k ln k)/2 tasks B_t still tends to infinity, so v is nearly all wrong and the risk per task tends to one.
+- The spread used in 530 is a stand-in for the exact E[A | N]/N, which has a known density but no simple form.
+- Whether ln k is forced on every belief of a few k-vectors is open (Astra expects yes).
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 

@@ -2,7 +2,8 @@
 
 Task j: weights g_j u (u one unknown unit line for life), two rows. Being told u, row 2 is exact,
 so its squared miss is the whole excess. c = y1 x2 - y2 x1 is perpendicular to u.
-full: Bayes, uniform on the lines perpendicular to every c so far (k^2 numbers).
+full: best linear forecast from every constraint c so far (k^2 numbers); not Bayes, which
+      also learns from the sizes of past targets.
 one:  v only (k numbers), v -= c (c.v)/|c|^2. Forecast of row 2 from the belief
       cov = p v^v^' + r (I - v^v^')/(k-1), with r = |v|^2 - |v0|^2/k read off v's own length
       (the part of v along u never changes and is |v0|^2/k on average).
