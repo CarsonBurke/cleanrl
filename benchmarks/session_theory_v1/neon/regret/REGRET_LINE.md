@@ -5521,6 +5521,21 @@ full one (2269 against 1568), so settling hard on a single row is itself a commi
 Consequence: 538-561 polished how a linear world is remembered, where evidence never goes stale. The open problem
 is what a row is still worth after the belief has moved. Nothing here is in Lean.
 
+**563. What the paper itself says (published text, PMC7615830, main text and Methods through a reader; supplement not
+read), and the question it leaves.** Energy sum_l |x_l - w_(l-1) f(x_(l-1))|^2 / 2; activity relaxes on it with input and
+output held (step .1, at most 128 steps, about 60 used); then dw = alpha err f(x)' once. So every layer's miss has
+the SAME weight and alpha is tuned. It has no uncertainty of weights and no rule for holding a change back; "do not
+reduce variance until certain" is the user's reading, not the paper's claim. It does say that an energy equal to
+variational free energy makes it variational Bayes, that at one example at a time it has a "notable advantage" over
+backprop, and that "compensatory changes are made to other weights" to keep right outputs right.
+562's "pc" used the same energy and step .1, but 32 steps, no early stop, one small regression world, not their tasks:
+its falling behind Adam there does not test their claims.
+Where 562 stands after rereading its numbers (reasoning, untested): .1 x 384 / 9,000 = .0043 is about the miss the full
+belief claimed. That is the right certainty for a learner already at the right place. So the width is not absurd;
+the MEAN is held by pseudo-targets y - f(old) + J old, each wrong by about d'(f'')d/2 once the belief has moved by d.
+A net has no fixed-size record that keeps past rows exactly, so moving must cost certainty: a past row's noise is
+r plus the variance of that error. No movement, no loss; no forgetting rate. To derive and test next.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
