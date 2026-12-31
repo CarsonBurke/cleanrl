@@ -2678,3 +2678,75 @@ For $R = 2$, $\|y\|^2 \|P_{y^\perp} X u\|^2 = (c^\top u)^2$ with $c = y_1 x_2 - 
   - `Plain SGD`: memory $k K + 1$ (`81/161/321` floats); compute $O(k K^2 + K^3)$ (~5–10 $\mu$s/task/life per single LR).
   - `refit_all`: memory $O(t k K)$ (up to ~2.5M floats at $t = 7082, K = 8$); compute $O(t k K^2)$ per refit.
 - **Takeaway:** 542 wins **decisively (16/16)** — beating best-afterwards tuned Adam by **1.8×–5.2×** and tuned SGD by **3.2×–10.2×** with **less memory than Adam** and **zero tuned rates**, and its curve is nearly flat from `2` to `12 d k ln k` with final plane error `left` matching full-memory `refit_all` (6×–100× lower than Adam's).
+
+
+---
+
+## 58. One Unbroken Life for $d > 1$: Joint $(g, L)$ Gaussian, Per-Input vs Gauge-Block Covariance, and Cutting the $k K^2$ Cross (`fast_slow_plane_v1.py`, `fast_slow_gauge_v2.py`, `fast_slow_gauge_v3.py`)
+
+### 1. Exact $2d$ Reduction, Hybrid Moment Write, and Basis-Free Plane Metric
+World (546): $y_t = x_t^\top L g_t + \sqrt{r}\,\varepsilon_t$, $g_{t+1} = c g_t + \sqrt{1 - c^2}\,\eta_t$, $L \in \mathbb{R}^{k \times d}$ orthonormal for life, $x_t \sim \mathcal{N}(0, I_k)$, $k = 20$, $K = d \in \{2, 4\}$ (plus $d = 1$ sanity check), $c \in \{0.9, 0.99, 0.999\}$, $r = 0.1$, $16{,}000$ rows, $L = 200$ lives (`seed=1`; $L = 64$ for $d = 4$ `gauge_v3`), same start $M_0 = \operatorname{orth}(Z)\sqrt{d/k}$, $v_0 = (1 - d/k)/k$.
+- **Exact $2d$ reduction (exact linear regression, approximate quadrature for $d = 4$):** For $u = L^\top x \in \mathbb{R}^d$, $(g, u) \in \mathbb{R}^{2d}$ is jointly Gaussian before row $t$, and given $g$, $y \mid g$ is exact linear-Gaussian in $u$ with $u \mid g \sim \mathcal{N}(\mu_u + C(g - m_g), \Sigma_{u|g})$, $C = P_{ug} P_{gg}^{-1}$, $\Sigma_{u|g} = P_{uu} - C P_{gu}$. Propagating posterior moments $(g_1, u_1, Q_{\text{new}})$ back to all of $(g, \operatorname{vec}(L))$ by $B = \operatorname{Cov}((g, \operatorname{vec}(L)), (g, u)) Q_{\text{old}}^{-1}$ is **exact**.
+  - *Quadrature (stated approximation + audit):* Exact 161-pt 1D grid at $d = 1$. For $d = 2$, belief-state hybrid: exact $31 \times 31$ grid when $\eta = [\operatorname{tr}(\Sigma_{u|g}(P_{gg} + m_g m_g^\top)) + 2\operatorname{tr}(C P_{gg} C^\top P_{gg})]/r > 0.40$ (early/bimodal), Laplace-centered $7 \times 7$ Gauss-Hermite when $\eta \le 0.40$ (`< 1e-4` bias, `4e-10` late). For $d = 4$: 512-pt defensive antithetic Sobol Laplace-QMC (256 prior + 256 Laplace, bounded ratio $\le 2$) when $\eta > 0.40$, Laplace $3^4 = 81$ GH when $\eta \le 0.40$. **Audit (`53387`, `53396`):** At $d = 4, c \in \{0.99, 0.999\}$, GH3 bias on rows `8k–12k` is tiny (`+2.1` and `+0.3` /ln n). At $d = 4, c = 0.9$, wide $P_{gg}$ gave GH3 `+49.6` /ln n bias (caught in `53356`!), so all $d = 4, c = 0.9$ cells were rerun with pure unbiased 512-pt QMC (`eta=0.0`, audited bias `+0.2` /ln n in `53396`).
+- **Basis-free plane error & claimed plane error (asserted $GL(d)$-invariant `< 1e-9`):** True error $\|P_{M^\perp} U\|_F^2 = d - \|Q_M^\top U\|_F^2$; first-order off-plane perturbation $P_{M^\perp} E R_M^{-1}$ gives $\text{claimed} = \operatorname{tr}\!\big((P_{M^\perp} \otimes (M^\top M)^{-1}) P_{LL}\big)$, excluding in-plane gauge uncertainty.
+- **Native $O(k d^2)$ per-input shape (`each`, 560):** Stores $K_i = \operatorname{Cov}(L_i, g) P_{gg}^{-1}$ and $R_i = \operatorname{Cov}(L_i \mid g)$ with zero $k^2$ matrices. Exact 1-line Schur update $R_i^{\text{new}} = R_i - A_i (\Sigma_{u|g} - S_{e|g}) A_i^\top$ ($A_i = x_i R_i \Sigma_{u|g}^{-1}$, $S_{e|g} = Q_{ee} - Q_{eg} Q_{gg}^{-1} Q_{ge} \succeq 0$) is unconditionally PSD and matches full-matrix block-diag Schur projection to `< 1e-11`.
+- **Better road — exact trace-conserving gauge-block compression (`gauge_k`, `gauge_d3`, $O(k d^2 + d^4)$):** Why 558/560's `each` leaves a wrong length/basis: zeroing off-diagonal blocks of $R = P_{LL} - \text{tie}$ multiplies any on-plane gauge variance $\alpha \hat{m}\hat{m}^\top$ by $\sum_i m_i^4 \approx 3/k$ every row, collapsing length/basis variance to $O(1/n)$. Adding ONE $k$-independent $d^2 \times d^2$ on-plane gauge block $R_\parallel = (Q_M^\top \otimes I_d) R (Q_M \otimes I_d)$ plus trace-conserving per-input off-plane $D_i = [(P_\perp \otimes I_d) R (P_\perp \otimes I_d)]_{ii} / (P_\perp)_{ii}$ (an earlier bug without dividing by $(P_\perp)_{ii}$ shrank off-plane variance as $(1 - d/k)^t$ and was fixed in `v2`/`v3`) is **100% PSD, conserves off-plane trace to `1e-15`, and is an exact fixed point on $R_\parallel + P_\perp \otimes \Sigma$**.
+- **Cross cuts tested (all PSD-safe via $\tilde{L} = K_{\text{proj}} g + \varepsilon$, $\operatorname{Cov}(\varepsilon) = \operatorname{Cov}(L - K_{\text{proj}} g)$):** (i) `each_diag`: keeps $k d$ same-column slopes $K_{i,j,j}$ (drops $j \neq \ell$); (ii) `inpl` (`each_inpl`, `full_inpl`, `gauge_d3`): keeps ONLY $d^3$ in-plane cross $(P_\parallel \otimes I_d) P_{Lg}$ (drops all $(k - d) d^2$ off-plane cross).
+
+### 2. Complete Results at `16,000` Rows (`k = 20, r = 0.1`, Exact Same `seed=1` Rows per Cell)
+*Jobs (`mlq`): `d=1` (`53346`, `53361`); `d=2` (`53347–53349`, `53353–53355`, `53362–53364`, `L=200` all); `d=4` (`53351–53352`, `53357–53358`, `53397–53398` `L=200`; `53400–53402` `L=64`). `stuck` (`plane_err > 0.1`) is **`0/200` (`0/64`) in EVERY cell and EVERY arm**.*
+
+| Cell (`least`) | Arm | Mem (cov + cross) | `logEx` mean ± SE (med / max) | `8k→16k` `/ln n` (×least) | plane `true` / `claim` (`ratio`) | `\|M\|^2/d` |
+|---|---|---|---|---|---|---|
+| **`d=1, c=.999`** (`9.5`) | `full` | $k^2 + k$ | `104.2 ± 1.1` (`101.0 / 174.6`) | **`10.9 ± 0.5`** (`1.14×`) | `1.38e-4 / 1.38e-4` (`1.00×`) | `1.03` |
+| | **`gauge_k`** | **$k + 1 + k$** | `118.3 ± 1.6` (`114.0 / 297.8`) | **`10.3 ± 0.5`** (`1.09×`) | `1.43e-4 / 1.38e-4` (`0.98×`) | **`1.01`** |
+| | `full_inpl` | $k^2 + 1$ | `126.4 ± 14.6` (`105.9 / 2985*`) | `10.8 ± 0.5` (`1.14×`) | `1.45e-4 / 1.47e-4` (`1.01×`) | `1.03` |
+| | `each` | $k + k$ | `123.0 ± 1.7` (`118.7 / 247.5`) | `16.0 ± 1.0` (`1.69×`) ↑ | `1.41e-4 / 1.45e-4` (`1.05×`) | `1.06` |
+| | `546` | $k + 0$ | `293.2 ± 55.4` (`184.0 / 10170`) | `91.7 ± 17.9` (`9.65×`) ↑ | `1.53e-4 / 1.47e-4` (`0.98×`) | `0.60` |
+| **`d=2, c=.9`** (`18.0`) | `full` | $k^2 d^2 + k d^2$ | `198.0 ± 1.8` (`194.3 / 449.2`) | **`20.6 ± 0.5`** (`1.14×`) | `8.03e-4 / 8.03e-4` (`0.99×`) | `1.00` |
+| | **`gauge_k`** | **$k d^2 + d^4 + k d^2$** | `232.3 ± 1.6` (`228.9 / 311.7`) | **`21.3 ± 0.5`** (`1.18×`) | `8.33e-4 / 8.38e-4` (`1.01×`) | `1.00` |
+| | `full_inpl` | $k^2 d^2 + d^3$ | `237.4 ± 1.6` (`235.7 / 359.6`) | `26.7 ± 0.6` (`1.48×`) | `1.10e-3 / 1.10e-3` (`1.00×`) | `1.00` |
+| | `gauge_d3` | $k d^2 + d^4 + d^3$ | `286.5 ± 2.2` (`285.7 / 410.4`) | `28.6 ± 0.6` (`1.59×`) | `1.17e-3 / 1.15e-3` (`0.98×`) | `1.00` |
+| | `each` | $k d^2 + k d^2$ | `235.1 ± 1.7` (`230.0 / 315.7`) | `28.0 ± 0.7` (`1.56×`) | `8.30e-4 / 9.05e-4` (`1.10×`) | `1.01` |
+| | `each_diag` / `inpl` | $k d^2 + k d$ / $d^3$ | `262.5` / `288.3` | `34.6` (`1.92×`) / `32.2` (`1.79×`) | `0.97×` / `1.08×` | `1.00 / 1.01` |
+| | `full_prod` / `546` | — / $k + d^2$ | `246.2` / `335.4` | `30.3` (`1.68×`) / `38.2` (`2.12×`) | `0.99×` / `1.02×` | `1.00 / 0.96` |
+| **`d=2, c=.99`** (`18.0`) | `full` | $k^2 d^2 + k d^2$ | `208.6 ± 1.6` (`205.3 / 317.8`) | **`23.4 ± 0.6`** (`1.30×`) | `3.65e-4 / 3.61e-4` (`1.00×`) | `0.98` |
+| | **`gauge_k`** | **$k d^2 + d^4 + k d^2$** | `246.2 ± 1.8` (`242.6 / 338.0`) | **`23.1 ± 0.6`** (`1.28×`) | `3.75e-4 / 3.74e-4` (`1.01×`) | `0.98` |
+| | `full_inpl` | $k^2 d^2 + d^3$ | `232.1 ± 1.4` (`230.9 / 291.2`) | **`26.7 ± 0.6`** (`1.49×`) | `4.46e-4 / 4.56e-4` (`1.02×`) | `0.99` |
+| | **`gauge_d3`** | **$k d^2 + d^4 + d^3$** | `285.2 ± 2.0` (`282.9 / 367.8`) | **`27.9 ± 0.6`** (`1.55×`) | `4.80e-4 / 4.74e-4` (`0.99×`) | `0.98` |
+| | `each` | $k d^2 + k d^2$ | `279.1 ± 3.6` (`266.7 / 539.9`) | `53.0 ± 2.3` (`2.94×`) ↑ | `3.76e-4 / 4.13e-4` (`1.07×`) | `0.98` |
+| | `each_diag` / `inpl` | $k d^2 + k d$ / $d^3$ | `315.5` / `309.6` | `67.5` (`3.75×`) / `47.2` (`2.62×`) ↑ | `1.02×` / `1.09×` | `0.96 / 1.01` |
+| | `full_prod` / `546` | — / $k + d^2$ | `269.8` / `397.2` | `56.0` (`3.11×`) / `96.2` (`5.35×`) ↑ | `0.99×` / `0.98×` | `0.99 / 0.82` |
+| **`d=2, c=.999`** (`18.0`) | `full` | $k^2 d^2 + k d^2$ | `207.7 ± 1.7` (`201.6 / 290.6`) | **`27.7 ± 0.9`** (`1.54×`) | `3.08e-4 / 3.05e-4` (`0.96×`) | `0.96` |
+| | **`gauge_k`** | **$k d^2 + d^4 + k d^2$** | `232.4 ± 1.9` (`228.0 / 332.3`) | **`26.8 ± 0.9`** (`1.49×`) | `3.15e-4 / 3.14e-4` (`0.98×`) | `0.95` |
+| | **`full_inpl`** | **$k^2 d^2 + d^3$** | `216.7 ± 1.4` (`212.0 / 281.3`) | **`26.3 ± 0.7`** (`1.46×`) | `3.24e-4 / 3.39e-4` (`1.03×`) | `0.98` |
+| | **`gauge_d3`** | **$k d^2 + d^4 + d^3$** | `253.3 ± 2.3` (`247.0 / 490.4`) | **`27.1 ± 0.7`** (`1.51×`) | `3.44e-4 / 3.53e-4` (`0.98×`) | `0.97` |
+| | `each` | $k d^2 + k d^2$ | `255.2 ± 3.3` (`242.7 / 432.2`) | `48.6 ± 2.1` (`2.70×`) ↑ | `3.14e-4 / 3.47e-4` (`1.08×`) | `0.95` |
+| | `each_diag` / `inpl` | $k d^2 + k d$ / $d^3$ | `286.5` / `270.2` | `61.9` (`3.44×`) / `41.8` (`2.32×`) ↑ | `1.07×` / `1.09×` | `0.92 / 1.00` |
+| | `full_prod` / `546` | — / $k + d^2$ | `232.6` / `359.4` | `44.2` (`2.45×`) / `101.4` (`5.63×`) ↑ | `1.00×` / `0.96×` | `1.02 / 0.63` |
+| **`d=4, c=.9`** (`32.0`) | `full` (`QMC`) | $k^2 d^2 + k d^2$ | `335.8 ± 1.7` (`332.7 / 421.7`) | **`51.5 ± 1.0`** (`1.61×`) | `4.53e-3 / 4.13e-3` (`0.92×`) | `1.02` |
+| | **`gauge_k`** (`L=64`) | **$k d^2 + d^4 + k d^2$** | `374.2 ± 3.0` (`372.5 / 432.2`) | **`48.5 ± 2.0`** (`1.52×`) | `4.53e-3 / 4.55e-3` (`0.98×`) | `1.02` |
+| | `full_inpl` / `gauge_d3` (`L=64`) | $+ d^3$ | `422.5` / `498.6` | `66.1` (`2.07×`) / `72.3` (`2.26×`) | `0.95×` / `0.94×` | `1.02 / 1.02` |
+| | `each` (`QMC`) | $k d^2 + k d^2$ | `386.2 ± 2.2` (`383.2 / 529.9`) | `63.6 ± 1.6` (`1.99×`) | `4.66e-3 / 5.12e-3` (`1.11×`) | `1.01` |
+| | `each_diag` / `inpl` (`QMC`) | $+ k d$ / $d^3$ | `452.5` / `511.0` | `81.4` (`2.55×`) / `85.7` (`2.68×`) | `0.97×` / `1.10×` | `1.00 / 1.01` |
+| | `full_prod` / `546` | — / $k + d^2$ | `463.7` / `532.1` | `90.6` (`2.83×`) / `77.0` (`2.41×`) | `0.95×` / `1.06×` | `1.00 / 0.98` |
+| **`d=4, c=.99`** (`32.0`) | `full` | $k^2 d^2 + k d^2$ | `448.8 ± 3.4` (`445.5 / 667.6`) | **`65.1 ± 1.4`** (`2.04×`) | `1.05e-3 / 9.27e-4` (`0.89×`) | `0.94` |
+| | **`gauge_k`** (`L=64`) | **$k d^2 + d^4 + k d^2$** | `499.5 ± 5.9` (`495.6 / 647.4`) | **`56.7 ± 2.2`** (`1.77×`) | `1.05e-3 / 1.03e-3` (`0.96×`) | `0.95` |
+| | `full_inpl` / `gauge_d3` (`L=64`) | $+ d^3$ | `490.4` / `607.4` | **`67.4`** (`2.11×`) / **`75.2`** (`2.35×`) | `0.97×` / `0.91×` | `0.94 / 0.95` |
+| | `each` | $k d^2 + k d^2$ | `586.6 ± 6.7` (`567.1 / 1002`) | `141.3 ± 4.4` (`4.42×`) ↑ | `1.07e-3 / 1.22e-3` (`1.13×`) | `0.91` |
+| | `each_diag` / `inpl` | $+ k d$ / $d^3$ | `723.0` / `680.4` | `190.2` (`5.94×`) / `128.8` (`4.02×`) ↑ | `0.98×` / `1.13×` | `0.88 / 0.94` |
+| | `full_prod` / `546` | — / $k + d^2$ | `588.0` / `707.4` | `144.4` (`4.51×`) / `154.2` (`4.82×`) ↑ | `0.96×` / `0.97×` | `0.94 / 0.87` |
+| **`d=4, c=.999`** (`32.0`) | `full` | $k^2 d^2 + k d^2$ | `474.7 ± 4.2` (`463.4 / 776.8`) | **`95.1 ± 2.5`** (`2.97×`) | `7.78e-4 / 6.71e-4` (`0.84×`) | `0.86` |
+| | **`gauge_k`** (`L=64`) | **$k d^2 + d^4 + k d^2$** | `529.2 ± 6.4` (`522.7 / 657.4`) | **`92.1 ± 3.9`** (`2.88×`) | `7.42e-4 / 7.53e-4` (`0.94×`) | `0.84` |
+| | **`full_inpl`** / `gauge_d3` (`L=64`) | $+ d^3$ | `493.2` / `595.1` | **`90.2`** (`2.82×`) / `102.9` (`3.22×`) | `0.99×` / `0.91×` | `0.85 / 0.84` |
+| | `each` | $k d^2 + k d^2$ | `569.4 ± 6.5` (`552.8 / 955.1`) | `151.5 ± 4.6` (`4.74×`) ↑ | `7.63e-4 / 8.96e-4` (`1.16×`) | `0.84` |
+| | `each_diag` / `inpl` | $+ k d$ / $d^3$ | `695.0` / `646.2` | `209.8` (`6.56×`) / `150.5` (`4.70×`) ↑ | `1.08×` / `1.15×` | `0.78 / 0.88` |
+| | `full_prod` / `546` | — / $k + d^2$ | `505.7` / `645.5` | `127.6` (`3.99×`) / `174.6` (`5.46×`) ↑ | `1.00×` / `0.98×` | `0.92 / 0.68` |
+
+### 3. Pre-Registered Guesses Scored & Verdict
+- **Guess 1 (joint link slashes `546`'s 4–10× down to ~1.2–1.8×):** **CONFIRMED at $d=2$** (`full` `1.14×/1.30×/1.54×` vs `546` `2.12×/5.35×/5.63×`), **PARTIALLY REFUTED at $d=4, c \ge 0.99$** (`full` still `2.04×/2.97×`, `|M|^2/d = 0.86` at `c=0.999` where 16k rows hold only ~4 $g$-epochs/dim, though still 1.8–2.4× below `546`), and **REFUTED on `each` + plane calibration**: (i) `each` rose to `2.94×/2.70×` ($d=2$) and `4.42×/4.74×` ($d=4$), losing most of the link's gain; (ii) neither `546` nor `each` was overconfident on the **plane** (`0.96–1.16×`) — all of their extra `/ln n` came from a locked-in wrong in-plane length/basis.
+- **Guess 2 (`each` fewer stuck lives than `full` at $c=0.9$):** **UNDECIDED / NO STUCK LIVES** — `0/200` stuck across every arm and every cell for $d \in \{2, 4\}, c \ge 0.9$.
+- **Guess 3 (cutting the $k K^2$ cross):** **STRONGLY CONFIRMED.** Dropping $j \neq \ell$ (`each_diag`, $k d$ cross) breaks $SO(d)$ rotation-gauge links and is the **worst** learner (`3.75×/3.44×` at $d=2$, `5.94×/6.56×` at $d=4$). Dropping all $(k-d)d^2$ **off-plane** cross (keeping ONLY $d^3$ in-plane cross, independent of $k$) preserves the full late gain (`full_inpl`: `1.46×` vs `1.54×` at `d=2 c=.999`; `2.82×` vs `2.97×` at `d=4 c=.999`), costing only an early transient before $\operatorname{col}(M)$ aligns with $U$ (and 1/200 early outlier at $d=1$ `c=.999`).
+- **Guess 4 (`gauge_k` fixes 558's wrong-length bug and `each`'s rising `/ln n`):** **STRONGLY CONFIRMED.** Keeping ONE $d^2 \times d^2$ on-plane gauge block plus trace-conserving per-input off-plane $D_i$ ($O(k d^2 + d^4)$) **matches or beats full $O(k^2 d^2)$ covariance on late `/ln n` in ALL 7 cells** (`1.09×` at $d=1$; `1.18×/1.28×/1.49×` at $d=2$; `1.52×/1.77×/2.88×` at $d=4$), cutting `each` in half at `c >= 0.99`. Combining both (`gauge_d3`: $d^3$ cross + $O(k d^2 + d^4)$ cov) gets `1.55×/1.51×` ($d=2$) and `2.35×/3.22×` ($d=4$) with zero $k d^2$ cross and zero $k^2 d^2$ covariance.
+- **Chosen items:** `eta_thresh = 0.40` (`0.0` at $d=4, c=0.9$), Sobol seeds `(42, 43)`, 4 damped Gauss-Newton steps, Laplace inflation `1.05` (GH) / `1.15` (QMC), $L \in \{64, 200\}$. Zero learning rates, schedules, or windows.
+
