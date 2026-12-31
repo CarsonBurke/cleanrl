@@ -17,7 +17,7 @@ import numpy as np
 
 k, c, r, ROWS = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])
 SHAPE, START = sys.argv[5:7]
-LIVES, NAMES = 40, ("joint", "product")
+LIVES, NAMES = int(sys.argv[7]) if len(sys.argv) > 7 else 40, ("joint", "product")
 rng = np.random.default_rng(1)
 l = rng.standard_normal((LIVES, k))
 l /= np.linalg.norm(l, axis=1, keepdims=True)

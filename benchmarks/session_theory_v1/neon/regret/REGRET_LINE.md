@@ -5480,6 +5480,15 @@ not the third digit.
 Guess, untested: what frees it is that the spread is written against ONE averaged noise and so can grow again after
 a large miss. Wanted: one derivation with both properties, not a mixture of the two rules.
 
+**560. Correction to 558 and 559: the shape of the uncertainty DOES matter (run, 400 lives, `fast_slow_cross_v3.py`,
+start "one", 8,000 rows).** 558 dismissed it on 40 lives. Lives off the line (|cos| < .9), exact moments throughout:
+  c=0:  full covariance 20 of 400; one spread per input 0 with the link, 1 without.
+  c=.9: full 6 with the link, 2 without; per input 1 with, 0 without.
+Means at c=0: 434+-66 full against 165+-9 per input with the link; medians the other way, 102 against 127.
+So most of 546's freedom from sticking comes with its per-input spread, not with its averaged noise, and 559's guess
+is not needed for it. Mean, spread and link (3k numbers) is both cheaper and safer here than k^2; it still pays more
+in the typical life, and at slow drift keeps a wrong length (558). Why the full covariance grows falsely sure: open.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
