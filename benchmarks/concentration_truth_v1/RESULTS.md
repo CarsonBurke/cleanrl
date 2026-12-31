@@ -70,3 +70,20 @@ All heads regress one shared target. Mean leftover / (1 - gamma) reproduces the 
 1.51M share of all squared leftover held by the largest 1% of rows: 0.61; share of squared choice held by the top 1% of states: 0.44
 ```
 Guesses: claimed within 2 times of true: wrong (level 14-25 times too sure, exact kernel 6-15). Exact kernel raises the claim at least 5 times: wrong (1.8-2.7). Choice error does not fall: right. The top 1% of states is only 5 states, so its share is rough. Whether rare cliffs are the cause of the false sureness is a guess, not shown; sizes came from 70 evidence steps on 2,000 rows, convergence not checked.
+
+# Are high-stake states near-falls, and marked beforehand? No. (cliffs.py, jobs 53821-53823)
+```
+0.51M return 1108; stake (sd) median 34.1, top 5% of states 72.6; share of squared stake in top 1/5/20%: 0.10 0.22 0.48
+0.51M runs that collapse: all states 0.002, top 5% 0.014; of the worst tenth of runs there 0.11; share of squared stake left when collapsed runs are dropped 0.85
+0.51M rank corr with stake: other half of the runs 0.15; similar states 0.23; heads' spread -0.02; action spread -0.02
+0.51M squared stake caught by flagging 5% of states by: chance .05, similar states 0.05, heads 0.07, action spread 0.05, half the runs judged on the other 0.07
+1.51M return 1412; stake (sd) median 12.9, top 5% of states 68.1; share of squared stake in top 1/5/20%: 0.23 0.50 0.79
+1.51M runs that collapse: all states 0.001, top 5% 0.012; of the worst tenth of runs there 0.09; share of squared stake left when collapsed runs are dropped 0.66
+1.51M rank corr with stake: other half of the runs 0.16; similar states 0.16; heads' spread 0.11; action spread 0.12
+1.51M squared stake caught by flagging 5% of states by: chance .05, similar states 0.07, heads 0.19, action spread 0.15, half the runs judged on the other 0.08
+7.50M return 1495; stake (sd) median 4.6, top 5% of states 65.5; share of squared stake in top 1/5/20%: 0.27 0.60 0.92
+7.50M runs that collapse: all states 0.002, top 5% 0.016; of the worst tenth of runs there 0.13; share of squared stake left when collapsed runs are dropped 0.56
+7.50M rank corr with stake: other half of the runs 0.09; similar states 0.02; heads' spread 0.10; action spread 0.06
+7.50M squared stake caught by flagging 5% of states by: chance .05, similar states 0.14, heads 0.08, action spread 0.07, half the runs judged on the other 0.03
+```
+Stake is hardly a property of the state: two halves of the same state's runs rank it alike only .09-.16, and flagging by one half catches .03-.08 of the other's stake (chance .05). So the concentration in few states, here and in critic_belief.py, is mostly which states a rare bad run happened to hit. The earlier 'cliff states' reading is withdrawn. Collapses are .1-.2% of runs yet carry 15-44% of squared stake. Not tested: whether a stumble is recognisable a few steps before it. Guesses: over 40% in the top 5%: right at 1.5M and 7.5M, wrong at .5M, and misleading; mostly collapses: wrong (9-13%); similar states above .3: wrong; heads under .15: right.
