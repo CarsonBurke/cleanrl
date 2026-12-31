@@ -1,0 +1,28 @@
+# Results (one saved run, qsd_checkpoint_dense_v1; jobs 53708-53713)
+```
+0.51M concentration 126
+0.51M per state: charge mean 0.77; |g1/g2| median 3.43 sds; g2<=0 in 0.06; all heads agree on sign of g1 0.29, g2 0.49
+0.51M pooled: charge by action [0.41 0.47 0.2  0.53 0.06 0.64]; |g1| pooled / per state 0.321; g1 in standard errors [ 5.3 10.2  7.6 -8.9 -1.5  5.8], g2 [3.2 4.9 6.2 4.8 3.  2.5]; true pooled g2 [0.043  0.0539 0.0298 0.0647 0.0313 0.0392] vs seen [0.041  0.0772 0.0924 0.0581 0.0369 0.0267]
+0.51M truth: return 1256; change with concentration x0.25: -138.1 +-2.9, x0.5: -64.9 +-3.1, x2: +35.3 +-2.0, x4: +57.1 +-1.3; same again +3.8 +-2.3
+0.75M concentration 144
+0.75M per state: charge mean 0.66; |g1/g2| median 1.86 sds; g2<=0 in 0.13; all heads agree on sign of g1 0.35, g2 0.59
+0.75M pooled: charge by action [0.29 0.03 0.08 0.06 0.   0.2 ]; |g1| pooled / per state 0.296; g1 in standard errors [ 5.8  2.9  1.7 -4.4 -0.1  2.2], g2 [4.  7.4 3.8 8.2 4.7 2.6]; true pooled g2 [0.0377 0.2126 0.0315 0.2291 0.0739 0.0321] vs seen [0.083  0.2553 0.0528 0.2345 0.0663 0.0398]
+0.75M truth: return 1436; change with concentration x0.25: -202.8 +-3.7, x0.5: -64.4 +-2.2, x2: +16.5 +-0.9, x4: +24.3 +-0.9; same again -0.9 +-1.7
+1.51M concentration 178
+1.51M per state: charge mean 0.69; |g1/g2| median 2.09 sds; g2<=0 in 0.17; all heads agree on sign of g1 0.36, g2 0.52
+1.51M pooled: charge by action [0.17 0.   0.09 0.02 0.05 0.03]; |g1| pooled / per state 0.211; g1 in standard errors [ 3.5  0.1  1.7 -2.3 -2.1  1.5], g2 [3.4 6.7 4.  8.7 5.  2.3]; true pooled g2 [0.013  0.1259 0.0118 0.2271 0.0358 0.0266] vs seen [0.0469 0.1244 0.0358 0.1853 0.0594 0.101 ]
+1.51M truth: return 1607; change with concentration x0.25: -241.6 +-5.1, x0.5: -70.7 +-3.8, x2: +15.6 +-0.9, x4: +21.7 +-0.9; same again -3.5 +-1.7
+3.01M concentration 208
+3.01M per state: charge mean 0.65; |g1/g2| median 1.79 sds; g2<=0 in 0.15; all heads agree on sign of g1 0.41, g2 0.55
+3.01M pooled: charge by action [0.1  0.08 0.03 0.   0.01 0.  ]; |g1| pooled / per state 0.272; g1 in standard errors [ 2.6  3.1 -1.3  0.3 -0.7 -0.4], g2 [4.5 2.6 3.2 9.5 4.9 3.9]; true pooled g2 [0.0153 0.084  0.0105 0.244  0.0282 0.0203] vs seen [0.053  0.1886 0.0418 0.2423 0.0541 0.0479]
+3.01M truth: return 1659; change with concentration x0.25: -246.4 +-5.6, x0.5: -67.7 +-3.7, x2: +16.4 +-0.7, x4: +22.3 +-0.6; same again +0.3 +-1.2
+5.00M concentration 232
+5.00M per state: charge mean 0.66; |g1/g2| median 1.83 sds; g2<=0 in 0.19; all heads agree on sign of g1 0.29, g2 0.51
+5.00M pooled: charge by action [0.01 0.04 0.   0.   0.01 0.37]; |g1| pooled / per state 0.184; g1 in standard errors [ 0.6 -1.8 -0.1  0.5  0.6  3.1], g2 [4.3 3.3 3.  6.8 2.7 2.3]; true pooled g2 [0.0105 0.0806 0.0083 0.2047 0.0269 0.0154] vs seen [0.0476 0.1092 0.0242 0.2199 0.0447 0.0258]
+5.00M truth: return 1653; change with concentration x0.25: -265.0 +-5.8, x0.5: -68.9 +-3.2, x2: +14.4 +-0.7, x4: +17.4 +-0.8; same again -1.0 +-1.2
+7.50M concentration 253
+7.50M per state: charge mean 0.67; |g1/g2| median 2.19 sds; g2<=0 in 0.22; all heads agree on sign of g1 0.34, g2 0.50
+7.50M pooled: charge by action [0.09 0.   0.1  0.   0.08 0.79]; |g1| pooled / per state 0.191; g1 in standard errors [ 1.7 -0.3  0.7  0.5  2.2  0.2], g2 [ 5.7  2.4  1.7 12.   4.3  0.1]; true pooled g2 [0.0101 0.0516 0.0052 0.2336 0.0214 0.0152] vs seen [0.0479 0.1025 0.0236 0.2373 0.0426 0.0008]
+7.50M truth: return 1691; change with concentration x0.25: -269.3 +-7.2, x0.5: -65.5 +-4.3, x2: +11.4 +-0.5, x4: +14.7 +-0.5; same again +0.8 +-1.0
+```
+Guesses: pooled |g1| under a fifth of per-state: wrong at four of six (.18-.32). Sharpening does nothing clear by 5M: wrong, it still helps (+14 at 5M, +11 at 7.5M).
