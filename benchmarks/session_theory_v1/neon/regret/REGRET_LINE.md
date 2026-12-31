@@ -5446,6 +5446,31 @@ tr(S^-1 D S^-1 D) <= 0, so D = 0. So 552's saddle belongs to writing W as one co
 Limits: the MEAN objective, not one noisy life; W full, k^2 numbers; says nothing of speed, of an online write,
 or of how sure to be. With W held in few columns saddles return (552 is the one-column case).
 
+**556. The fair fight (Neon, NOTES_AGENT 57, `fair_fight_542_v1.py`; script and logs read by Lead, not rerun).**
+Tasks of 542, k=40, d=2 and 4, K=d and 2d, spreads i^0 and i^-2, r=.1 and .01. Opponent: Adam or plain slope on the
+exact task log loss through the ridge solve, same start, same rows, r told, 7 rates fixed and falling as 1/sqrt(t),
+best picked afterwards. Excess squared miss after 12 d k ln k tasks: 542 lower in 16 of 16; best Adam 1.8 to 5.2
+times it. Refit on all past tasks (a point, no uncertainty) beats 542 by 1.5 to 4.5 times when K = 2d, so there is
+room; at K=d it is sometimes worse. Limits: linear worlds made to 542's own model; no 1/t fall, no other betas.
+And 551 applies: this fight has task borders, where 542 does well; unbroken life is where it falls short.
+
+**557. A spare column removes the trap from the mean objective (Lean, `PlaneSpare.lean`, c=0) but was not what
+mattered (run, `no_borders_v3.py`).** W = VV' in K columns, one zero: slope zero in the others and no rise from
+growing the spare one along any u give the true law at every row. Guess: 546's rule sticks at K=1 and not at K=2, 4.
+Wrong: it sticks at no K (0 of 40, c=0 and .9), and spare columns only cost: growth per ln n 17, 26, 46 at c=0.
+
+**558. With slow drift one Gaussian that keeps the dependence is close to the least price (run, 200 lives, d=1, k=20,
+`fast_slow_cross_v4.py`).** Growth per ln n over 8,000 to 16,000 rows, least 9.5: c=.99 10.5+-.3, c=.999 10.8+-.4,
+no stuck life in either. Same without the dependence: 29.7+-1.8 and 25.4+-1.3, with the squared error of l 70 and 200
+times what it claims. Told c, r; l's covariance full, k^2 numbers. In 552's 40 lives at c=.99 one did stick
+(other start, other draws), so "none in 200" is not "never".
+With fast drift it still fails: stuck lives 10 of 200 at c=0, 3 of 200 at c=.9, and they own the mean.
+What does NOT explain sticking (two guesses failed, `fast_slow_cross_v3.py`): the starting size, or keeping the full
+covariance instead of one number per input. Nor is the cure to average the evidence of each part over the other
+(third guess failed): that sticks in 194 of 200 lives at c=0 and 59 at c=.9.
+One number per input plus the link (3k numbers) has medians 142 against 111 at c=.999 and leaves a wrong length.
+Open: why 546's cruder write does not stick; fast drift; d > 1 with the link; c and r not told.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
