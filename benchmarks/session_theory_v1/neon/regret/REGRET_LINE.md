@@ -5148,6 +5148,23 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - So "Bayes takes more from each row than the delta rule" is false in the long run in this case. What may still differ: few rows against k, where the prior decides; not having to set a rate; starts far from the truth; laws that change; a memory too small even for the known law, which costs a constant per row whatever the learner.
 - For the main question this moves the weight to the first of these: one life with far more unknowns than rows, and what is shared among them (479).
 
+**519, proof and limits.** NOTES_RULE.md (341), by hand (Astra; the lead read the summary, not each step). Local only: identifiable law, truth inside a small strongly convex basin, stable predictor, iterates kept there by projection, gains n^-a with 1/2 < a < 1, one forward sensitivity, a second predictor under the averaged weights. Without averaging, gain c/n costs sum (c l)^2/(2 c l - 1)/(2n) over Fisher values l (needs c l > 1/2); a fixed gain leaves a floor. No claim from far starts.
+
+**520. Few rows: the belief does have an edge, large when noise is small and rows are about as many as unknowns.** (Lead; `few_rows_check_v1.py`, one run, 200 lives, k = 100, fixed linear law, prior known and right; not in Lean.) Excess error at the next row over its value at the start.
+- Exact, equal spreads, no noise: Bayes 1 - n/k; the projection slope (rate one) (1 - 1/k)^n. Equal to first order when n is far below k; at n = k it is 0 against .37.
+
+| input spread i^-a, noise sd (signal 1) | rows | full belief (k^2) | own spreads only (k) | best fixed delta rate, picked afterwards |
+|---|---|---|---|---|
+| a=0, 0.1 | 100 | .098 | .372 | .374 |
+| a=1, 0.1 | 100 | .059 | .196 | .282 |
+| a=2, 0.1 | 100 | .013 | .023 | .076 |
+| a=2, 1.0 | 400 | .056 | .057 | .108 |
+| a=0, 1.0 | 100 | .605 | .627 | .634 |
+
+- Limits: the spreads lie along the coordinates, which favours the own-spreads belief; the delta rule here has no falling rate, averaging or preconditioning, so the noisy rows overstate the gap to slopes (519 says it closes). The prior is handed over.
+- Exact, by hand, for one family only (equal spreads, no noise, r directions already known and kept clean, each new row used off them): the error left falls by 1 - 1/(k - r) per row, not 1 - 1/k. So with equal spreads a belief of few directions buys almost nothing; r must be a fair share of k. With unequal spreads a few directions can carry most of the gain.
+- Known theory, abstracts only read: at most d^2/4 bits need order d log log(1/eps) rows in the noise-tiny case where d^2 log(1/eps) bits need d (Sharan, Sidford, Valiant 2019, arXiv 1904.08544); tuned slopes match any ridge with log-factor more rows on a broad class, ridge wins on others (Zou et al. 2021, arXiv 2108.04552).
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
