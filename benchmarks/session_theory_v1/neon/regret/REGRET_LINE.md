@@ -5357,11 +5357,30 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - Whether such gaps add up over a life is open; in 542's runs believed and true errors stayed within about a factor 2. So 542 has no guarantee of honesty, only evidence.
 - The same sign holds for every set of rows with K = 1 and spreads kept per input exactly (Astra, by hand; the lead checked that it gives the scalar case): with L = a v + e and H = X'(XX' + rI)^-1 X, true minus believed is a^2 (2 T_2 t_2 + 4 t_4 + 4 t_3 + 4 T_3 t_2 + 8 t_5), t_i = v'H^i v, T_i = tr H^i, positive unless X v = 0. Leading order in a only; so the product form is not the cause.
 - The product form w_i Sig can err on its own, in either direction (Astra, checked by the lead): exact blocks a diag(4,1) and b I give, after 542's two passes, a total spread off by ((4.1-5)a + (100/41-2)b)/2: too small at a = b, too large at b = 4a. The exact nearest product form has the same signs. Whether such blocks arise in a life is not shown.
+- At 542's own start, K = 1, two rows, k large (Astra, constant checked by the lead): true minus believed total error is (8 t^3 + 16 t^4 + 32 t^5)/k^2 after one task, t = 1/(1+r). If nothing amplifies it, that is of order ln k / k over the k ln k tasks of learning. Not pursued further.
 
 **545. Uncertainty per direction shrinks 541's wrong drift but does not remove it; exact false certainty cannot be reached in finite time when r > 0.** (Astra, by hand, read by the lead; the no-collapse step checked.) 542's write at the partial plane of 541 (one right, one missing direction, d = 2).
 - For fixed spreads s_1 (right) and s_2 (missing), both positive, and k large, the overlap with the true plane still falls on average, by an amount of order 1/k that goes to zero with s_1. At s_1 = 0 the drift is no longer wrong. Nothing is claimed when s_1 shrinks with k, which is what a life does.
 - If s_2 were exactly 0 the missing direction could never be found. With r > 0 the write cannot get there in finitely many steps: what one task removes is strictly less than what was there, and the added spread is not negative. Long waits or a slow slide towards it are not excluded.
 - So 542 still lacks a proof of a one-off price. Runs show no such wait up to k = 80.
+
+**546. One life with no task borders: a fast hidden part carried from row to row, a slow shared part learnt beside it.** (Lead's rule and run, `no_borders_v1.py`, 40 lives, one seed; nothing proved.) y_t = x_t.(L g_t) + noise, g_{t+1} = c g_t + sqrt(1-c^2) fresh, L for life. Told: c and the noise r = 0.1. Not told: L, input spreads, d when K > d. One row at a time, no past rows stored, no rate. Belief: g ~ N(m, S) carried through the drift; L as in 542, same write. Memory k K + k + 2 K^2 + K.
+
+| k, d, K, inputs, c | share of variance missed in the last eighth: told L | belief | full k^2 filter that ignores sharing | belief in the first eighth |
+|---|---|---|---|---|
+| 20, 2, 2, equal, .99 | .072 | .073 | .280 | .120 |
+| 20, 2, 4, equal, .99 | .073 | .076 | .280 | .128 |
+| 20, 2, 2, i^-2, .99 | .068 | .071 | .152 | .093 |
+| 20, 2, 2, equal, .9 | .359 | .360 | .820 | .455 |
+| 20, 4, 4, equal, .99 | .090 | .092 | .263 | .160 |
+| 40, 2, 2, equal, .99 | .069 | .071 | .417 | .187 |
+
+- Ran 16000 rows (12000 at k = 40). The k^2 filter is exact for one who knows the drift but not that a plane is shared; it never improves. Worst life at i^-2 stays at .168 against a mean of .071; not looked into.
+- Plane error believed and true agree within a factor 2 at K = d, about 10 times too unsure at K = 4.
+- This is the shape asked for in the main question, in the linear case: a recurrence whose state is a belief and whose weights are a belief, written by one rule. Known family again (dual estimation of state and parameters). It has not been set against a recurrence or attention trained by gradients.
+- Dropped: the correlation between g and the error in L, which now lasts across rows.
+
+**547. Which certainty can be asked for.** (Astra, by hand.) L g = (-L)(-g), so L itself can never become certain, whatever the number of tasks; at 542's start the error of raw L keeps a floor of order one. Forecasts depend on L L' only. All comparisons of believed and true error in 542 and 546 are of the PLANE, and a belief whose spread goes to zero is claiming certainty of one of the equal answers, not of L.
 
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
