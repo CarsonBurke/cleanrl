@@ -5555,6 +5555,29 @@ times the reread belief's end value (not the same rows, and an end value against
 Reading rows again from scratch is what the method may not do; the question is how much of this a fixed-size record
 can keep. 563's proposal, that moving costs certainty, is one candidate and is untested.
 
+**566. Two fixed-size records that do not close the gap of 565 (Lead, full 384 x 384, runs).** Moving costs certainty
+(`../settle/moving_costs_v1.py`, 2 lives): at r=.01 the end miss falls from .044 and .049 to .021 and .013; at r=.1
+nothing (.071, .061 against .065, .062); claims stay 20 to 60 times too small. Likely reason, not measured: the slope
+errors of old rows lean one way and add up, and were charged as if independent. Reading the past through the
+present net, gain 1/n (`present_slopes_v1.py`, 5 lives; known, on-line natural gradient): guess "within 3 times of
+rereading" failed badly. End miss .045 to .148 at r=.1 against .003, and at r=.01 it blows up early and never
+recovers (.75 to 20). Its curvature is never stale, so staleness of slopes is not the fault by itself: what is false is
+that the mean is already a fair account of the past. Certainty was given for rows counted, not for being right.
+
+**567. Certainty held back until the belief's own misses agree beats tuned Adam (Neon, `miss_cal_net_v2.py`, jobs 53528
+and 53529; code read by Lead, not rerun).** World, rows, start and score of 562, 20 lives, one spread per weight
+(2 numbers a weight, Adam 3), no rate. After each row the whole data part of the precision is scaled by exp(-dz), dz
+the row's own evidence that the claimed spread is too small, over H plus its information. Summed miss at 13,500 rows,
+best tuned Adam 1916 (r=.01) and 2756 (r=.1); 562's settle rule 2745 and 3241:
+  H = sqrt(g/2): 1102+-40 and 1893+-53, last 9,000 rows .031 and .082 (Adam .068, .136); true over claimed 1.02, 1.32
+  H = 1:         1255+-44 and 2216+-59; true over claimed .73 and .84
+  H = g/2:       1096+-35 and 2462+-67; true over claimed 6.3 and 14
+All seven versions tried beat Adam at both noises. This is the user's rule, "do not reduce variance until you are
+certain", with the misses as judge.
+AGAINST it: H IS a dial. g/2 is what the record honestly knows about ONE constant scale, and it is falsely sure; H=1
+and sqrt(g/2) say how fast the scale may change and were picked by hand and compared afterwards. Also steps cut at 3.
+And .031 is still 100 times rereading's .0003. Owed: H from the objective; other worlds; bigger nets.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
