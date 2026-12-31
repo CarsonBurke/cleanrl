@@ -5399,6 +5399,43 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - 546's rule drops the same dependence. There inputs vary in size and the start is not symmetric, so it does learn; how much it loses is being measured against 548.
 - The least that must be added to get the next MEAN right is b = Cov(L, g) summed over the directions, k numbers. A full Gaussian cross has k K^2 numbers and is still not exact.
 
+**551. The rule of 546 is not near the least price (run, `no_borders_v2.py`; guess "within 1.5 times" failed).**
+Summed log-loss excess over told, growth per ln n over the last doubling (16,000 to 32,000 rows), against
+d(k-d)/2 of 548, r=.1, 40 lives. k=20 d=2: c=0 21.5 (least 18), c=.9 44, c=.99 174, c=.999 181.
+d=4 c=.99: 237 (least 32). d=1 c=.99: 152 (9.5). k=40 d=2 c=.99: 160 (38). K=4 for d=2, c=.99: 366.
+For c>=.99 the growth itself keeps rising, so within these rows it is not a log: a steady part per row is left.
+546's "within 1-4% of told" was a ratio of squared errors and hid this.
+
+**552. The dropped dependence is a cause, and one peaked Gaussian has a second fault (run, exact moments per row,
+d=1, k=20, `fast_slow_cross_v1.py`).** Same learner with and without cov(g, l), k numbers; nothing else differs.
+c=.999, 32,000 rows: with it, growth per ln n 10.7+-0.9 (least 9.5), without 31.9+-5.4 and rising. Without it
+the direction is found (cos .9999) but the length stays about .90 instead of 1 and is held as sure: squared error
+2.5e-2 against a claimed 7e-5. With it .97 and closing. BUT with it some lives never find the line: 4 of 40 at c=0
+(both learners are the same there), 1 of 40 at c=.9 and .99, so its mean excess is far worse there.
+Those lives are not at a false peak. For c=0 the mean log-likelihood has a stationary point at a right angle to l
+with length 2.07 at r=.1; curvature towards l is +.176 per row, a saddle, and positive at all seven r tried from
+.001 to 10 (1-D integrals, `false_peak_v1.py`, numeric, not a proof). Predicted loss there .992 a row, seen .97.
+The evidence points out; the write has become too sure to follow it in 32,000 rows.
+
+**553. The honest start has no stuck life, and shows what the belief should be about (run, `fast_slow_cross_v2.py`).**
+552 broke l -> -l by a random starting mean, a thing put in by hand. Prior mean zero, cov(g, l) kept: means stay
+zero, evidence collects in the covariance, and its top eigenvector finds l in 160 of 160 lives (worst cos .9988 at
+32,000 rows, c=0, .9, .99, .999). But it pays a steady .11 to .52 per row, as a Gaussian about zero cannot say
+"plus or minus l". Both as guessed. Without the cross the zero mean is left through rounding error only, so that
+arm says nothing about a start. Reading: evidence held in the uncertainty was global, held in the mean local.
+The sign (d=1) or rotation is not a fact about the world. W = L L' is, and with theta = L g the world is
+theta' = c theta + fresh of covariance (1-c^2) W: knowing W is worth exactly knowing L. So the belief wanted is on
+(theta, W). Owed: its write, with an honest uncertainty on W, at less than k^4. Not claimed: that it has no saddle
+trouble once W is held in few columns.
+
+**554. More on what independence loses (Astra, by hand, read not rerun).** Under a prior unchanged by rotation both
+means are zero for ever and Cov(L_ij, g_l) = delta_jl b_i / d: k free numbers. Marginals plus that cross still do not
+fix the next write in general (two joint laws, same marginals, zero cross, different next variance). For an unknown
+A the product write can get no evidence at all (L = x = 1, A = +-c). Stable world, Gaussian inputs of known
+covariance: averages of y_t^2 x x' and y_t y_(t-j) x_t x_(t-j)' give C_j = L A^j Gamma L' from one life;
+if L has full column rank C_1 C_0^+ is the operator on the plane, and a scalar c = <C_1, C_0>/|C_0|^2.
+None of 551-554 is in Lean.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
