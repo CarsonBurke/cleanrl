@@ -5286,6 +5286,22 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 - Run, k = 100, 10^4 tasks: equal 1323 (count law 785, later-half mean 947); i^-1 2150 (1571; count law 3e4); i^-2 5521, still growing (4433). Worst single miss 1.6e4, so its tail is much heavier than the later-half mean's.
 - What it is not: the form t^2 M is a safe witness, not derived from the one objective. The best use of these numbers under a stated prior costs no more on average, but is an integral. With uneven leftovers one number is not the best summary. The constant for a given spectrum may be very large.
 
+**537. A small belief that is told nothing about its inputs learns what tasks share at a one-off price.** (Lead's rule and run, `shape_from_life_v1.py`, 200 lives, 40k tasks.) Setting of 530: one shared line, two rows a task, no noise, input spreads i^-a not told. Carried: v, a running sum of squared inputs per coordinate, past readings. Write: v -= M c (c.v)/(c.M c), M = 1/(mean squared input so far); spread from the learner's own misses in the metric of M^-1 (534's window).
+
+| excess over being told the line, whole life | no shape | shape from the life | shape told |
+|---|---|---|---|
+| k=100, a=0 | 947 | 955 | 947 |
+| k=100, a=1 | 1537, growing | 761 | 755 |
+| k=100, a=2 | 2387, growing, line 90% unlearnt | 436 | 417 |
+| k=200, a=2 | 5276, growing | 809 | 792 |
+
+- Guessed within 1.3 times of told; it was within 1.06. Both shaped versions stop growing.
+- The power: M = S^-q with q = .25, .5, .75, 1 (`spread_from_misses_v1.py`, third argument). k = 100, a = 2: 1669, 582, 373, 417; a = 1: 1108, 924, 814, 755. The lead's guess of q = .5, carried over from 521, was wrong: near-full whitening is best here (.75 and 1 are not told apart by the noise).
+- Limits: the input axes must be the coordinates, else the shape is k^2 numbers; the window is chosen; no safety proof for this combination (536 covers a fixed shape and the two-smallest reading); no noise; one line; Gaussian rows.
+
+**538. What the best could be with very unequal inputs.** (Astra, by hand, read by the lead, not rechecked.) Spreads i^-2. Full record: order sqrt k over a life, and no learner does better. A memory of order k: at most order sqrt k (ln k)^1.5, by a fixed number of vectors written with shape near S^(-1/2); that number (13) is for the proof only. 521's reason for a shape does not carry over: here the price is an angle, not a squared error.
+- 537's rule grows about as k^.9 from k = 100 to 200 (436 to 809), so it is NOT at this order: there is room, larger as k grows.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.

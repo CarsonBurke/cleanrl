@@ -7,20 +7,25 @@ misses: r = mean of (c.v)^2/(|c|^2 |v|^2) over the later half of the tasks so fa
 all:    the same mean over every task so far (no window).
 two:    r = t^2 M, M the second smallest reading ever (Astra; proved finite for every fixed
         positive spectrum, nothing chosen but the form). Guess: about 3x count at a=0, safe elsewhere.
+Third argument q: v -= M c (c.v)/(c.M c) with M = S^-q (told S), done by the change of
+coordinates x -> M^.5 x, u -> M^-.5 u, which leaves y, the misses and the loss as they are.
+Guess: a=2, q=.5 many times below q=0; q=1 in between.
 Guess: a=0 misses about 2x count; a>0 count ruinous, misses finite.
 """
 import sys
 import numpy as np
 
 k, a, LIVES = int(sys.argv[1]), float(sys.argv[2]), 200
+q = float(sys.argv[3]) if len(sys.argv) > 3 else 0.
 TASKS = 100 * k
 rng = np.random.default_rng(1)
 unit = lambda z: z / np.linalg.norm(z, axis=-1, keepdims=True)
 dot = lambda p, q: (p * q).sum(-1)
 s = np.arange(1, k + 1.0) ** -a
-root = np.sqrt(s * k / s.sum())
-u = unit(rng.standard_normal((LIVES, k)))
-v = unit(rng.standard_normal((LIVES, k))) * np.sqrt(k)
+s *= k / s.sum()
+root = np.sqrt(s ** (1 - q))
+u = unit(rng.standard_normal((LIVES, k))) * s ** (q / 2)
+v = unit(rng.standard_normal((LIVES, k)) * s ** (q / 2)) * np.sqrt(k)
 cum = np.zeros((TASKS + 1, LIVES))
 names = ("count", "misses", "all", "two")
 low = np.full((2, LIVES), np.inf)
@@ -50,7 +55,7 @@ for t in range(TASKS):
     low = np.sort(np.concatenate([low, z[None]]), 0)[:2]
     v -= c * dot(c, v)[:, None]
     if t + 1 in marks:
-        off = np.median(1 - dot(unit(v), u) ** 2)
-        print(f"k={k} a={a:.0f} tasks={t+1}: " + "  ".join(
+        off = np.median(1 - dot(unit(v), unit(u)) ** 2)
+        print(f"k={k} a={a:.0f} q={q} tasks={t+1}: " + "  ".join(
             f"{n} {x.mean():.4g}+-{x.std()/LIVES**.5:.2g} (worst {w:.2g})" for n, x, w in zip(names, tot, worst))
             + f"  off-line {off:.0e}", flush=True)
