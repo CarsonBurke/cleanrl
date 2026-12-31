@@ -5302,6 +5302,27 @@ written bits = ½[log det J + log det(B − P) − log det P − log det(B − J
 **538. What the best could be with very unequal inputs.** (Astra, by hand, read by the lead, not rechecked.) Spreads i^-2. Full record: order sqrt k over a life, and no learner does better. A memory of order k: at most order sqrt k (ln k)^1.5, by a fixed number of vectors written with shape near S^(-1/2); that number (13) is for the proof only. 521's reason for a shape does not carry over: here the price is an angle, not a squared error.
 - 537's rule grows about as k^.9 from k = 100 to 200 (436 to 809), so it is NOT at this order: there is room, larger as k grows.
 
+**539. Several shared directions: correcting the best-matching direction at full strength fails; averaging the same correction over what is not known works.** (Lead's rule and runs, `shared_plane_check_v1.py`, `shared_plane_honest_v1.py`, `_v2.py`; 100 to 200 lives each, one seed.) Tasks y = X U g, U an unknown d-dimensional plane of R^k fixed for life, g fresh, d + 1 rows a task, equal input spreads, no noise, d told. Memory: V (k d numbers) and the readings of the spread.
+- Plain correction (exact for d = 1): within 12 d k ln k tasks the plane was missed in 72 of 200 lives at k=20, d=2, in 117 at k=40, d=2, and in ALL at d = 4 and 8. The lead's guess (always found, about d k ln k) was wrong. Reason (Astra, exact case k=4, d=2, by hand): at planes sharing one right direction the correction moves away from the truth on average. Not a trap, a wrong drift.
+- Honest write: given g, the least change of V that fits the rows is X^+(y - X V g) g'/|g|^2. g is not known, so average over its posterior N(m, S) under the belief "V, plus an even spread off V of share D": V += X^+(y m' - H(m m' + S))/(|m|^2 + tr S), H = X V sqrt(1-D), then make V orthonormal. No rate. D near 0 gives back the plain correction, D near 1 a small step along the mean slope.
+- D from the life: the part of y that no weights inside the plane can explain, over |y|^2/rows; its mean is close to D whatever D is believed. Later-half mean, as in 534 (chosen).
+
+| k, d | plain: lives missed | honest, D from misses: missed | tasks to find it / (d k ln k), median, worst | total excess, D from misses | D told |
+|---|---|---|---|---|---|
+| 20, 1 | 0 of 200 | 0 of 100 | 2.8, 6.8 | 159 | 153 |
+| 20, 2 | 72 of 200 | 0 | 3.5, 7.0 | 472 | 288 |
+| 20, 4 | 200 of 200 | 0 | 2.9, 6.3 | 1138 | 684 |
+| 40, 2 | 117 of 200 | 0 | 3.5, 6.5 | 1089 | 592 |
+| 40, 4 | 200 of 200 | 0 | 2.6, 5.9 | 2586 | 1554 |
+
+- Also 0 missed at k=20, d=8 and k=80, d=2. Excess is the squared miss on the last row, which a learner told U never pays; run to 12 d k ln k tasks it has levelled off (last sixth adds 0.5 to 3.4 per cent, falling). So the price looks one-off and of order d k ln k. Not proved.
+- Two readings of D failed first, both by confirming themselves: one held the belief's own expected error, the other used a forecast that a too large D had made bad. A confidence must be read from something the confidence does not change.
+- "Averaged over the posterior" is a derived approximation, not Bayes: V's own uncertainty is one number, and V and g are treated as independent given the rows.
+
+**540. A polynomial one-off price for several directions exists.** (Astra, by hand; lead checked the averaging fact and the one-step descent, the rest read.) For unknown rank d <= D < R: keep the plane minimising the expected squared error given the old memory and the new task, beside a running mean of (I - (k-1) c c')A for a fixed random A, c a unit constraint of the task. Mean of c c' is (I - P/d)/(k-1), so the mean finds the plane; one-step descent with factor about 1 - 1/(4 k d^4) then makes the summed excess finite, polynomial in k and D. Conditional means are not computed cheaply, so this is existence, not a rule; and it does not cover 539's rule.
+- One spread number is enough in the mean for a plane under equal spreads.
+- Carrying D directions of equal weight when only d are used costs (D - d)/2 per task for ever; empty directions must lose their weight, not merely be there.
+
 **What 222-230 do not license** (lead, correcting the lead's own drift). The size of the memory is the one thing given. The price a bit in 224, 227 and 229 is only the multiplier of that size, not a dial. The noise in the state stands for finite precision, not something to add. 'Born carrying' (227) and 'hold, then let go' (229) are what a good memory was found to do in small models; if the one objective does not bring them about, that is a fault to explain, not a start value or a schedule to install. The state before and after a write (230) is a way to account, not a second net or a second loss.
 
 **What 255-258 do not license** (lead's own drift, put right). Not an agent put together from a body model, a critic, a noise cut and a rule for mixing them. The feature maps, ridge sizes and reaches of 255 and 257, and the split of episodes, are measuring gear. H/J, the share of true effect and the likeness of neighbours are yardsticks, not dials to install. In an agent there is one net and one state; it foretells what it will live (next row and pay, at every delay) before it happens, and is changed by how well it foretold; slopes are that net's own slopes; which moments are alike is whatever its features come to share; how far to trust itself is the spread of its own belief. If a piece does not follow from that, it has to be shown to, or left out.
